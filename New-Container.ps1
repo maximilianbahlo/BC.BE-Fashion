@@ -72,3 +72,12 @@ New-BcContainer @newBcContainerParams
 
 # Clone repos and deploy apps
 . (Join-Path -Path "$PSScriptRoot" -ChildPath "AdditionalSetup.ps1") -ContainerName $ContainerName
+
+$myPath = Join-Path -Path "$($bcContainerHelperConfig.hostHelperFolder)" -ChildPath "Extensions\$ContainerName\my\"
+$libraryPath = Join-Path -Path "$myPath" -ChildPath "lib"
+if (Test-Path -Path "$libraryPath") {
+    Remove-Item -Path "$libraryPath" -Recurse -Force
+}
+$null = New-Item -Path "$libraryPath" -ItemType Directory
+Copy-Item -Path "$(Join-Path -Path "$PSScriptRoot" -ChildPath "Scripts\ps-xliff-sync")" -Destination "$libraryPath" -Recurse
+Copy-Item -Path "$(Join-Path -Path "$PSScriptRoot" -ChildPath "Scripts\Sync-Translation.ps1")" -Destination "$myPath"
