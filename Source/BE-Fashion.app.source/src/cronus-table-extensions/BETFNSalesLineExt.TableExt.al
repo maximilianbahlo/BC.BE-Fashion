@@ -799,7 +799,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                 BETFNBeforeOnLookUpNo2(Rec, CurrFieldNo, IsHandled);
                 if IsHandled then
                     exit;
-                
+
                 Item_LT.Reset();
                 if (Type = Type::Item) and ("No." <> '') then
                     Item_LT.Get("No.");
@@ -819,7 +819,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                 BETFNBeforeOnValidateNo2(Rec, CurrFieldNo, IsHandled);
                 if IsHandled then
                     exit;
-                
+
                 if "BET FN No 2" <> '' then begin
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
@@ -1040,9 +1040,13 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         }
         key(BETFNKey4; "Bill-to Customer No.", "Currency Code", "Document Type", "Document No.", "Line No.")
         {
+            Enabled = false;
             SumIndexFields = "Outstanding Amount", "Shipped Not Invoiced", "Outstanding Amount (LCY)", "Shipped Not Invoiced (LCY)", "Return Rcd. Not Invd. (LCY)", "Prepmt. Amount Inv. (LCY)", "Prepmt. VAT Amount Inv. (LCY)";
         }
-
+        key(BETFNKey5; "Bill-to Customer No.", "Currency Code", "Document No.", "Document Type", "Line No.")
+        {
+            IncludedFields = "Outstanding Amount", "Shipped Not Invoiced", "Outstanding Amount (LCY)", "Shipped Not Invoiced (LCY)", "Return Rcd. Not Invd. (LCY)", "Prepmt. Amount Inv. (LCY)", "Prepmt. VAT Amount Inv. (LCY)";
+        }
         key("BET FN Key7"; "Blanket Order No.", "Blanket Order Line No.", "Document Type")
         {
         }
@@ -1052,9 +1056,13 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         }
         key(BETFNKey11; "Sell-to Customer No.", "Shipment No.", "Document Type", "Document No.", "Line No.")
         {
+            Enabled = false;
             SumIndexFields = "Outstanding Amount (LCY)";
         }
-
+        key(BETFNKey12; "Sell-to Customer No.", "Shipment No.", "Document No.", "Document Type", "Line No.")
+        {
+            IncludedFields = "Outstanding Amount (LCY)";
+        }
         key("BET FN Key15"; "BET FN Size Run", "BET FN Size", "BET FN Colour", "BET FN Lot Code")
         {
         }
