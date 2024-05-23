@@ -12,5 +12,13 @@ codeunit 5407903 "BET FN C5752GetSrcDocOutbndEH"
         // [cronus-object-functions] Replace GetSingleOutboundDoc().
         GetSourceDocOutboundFunc_LC.GetSingleOutboundDoc_FN(WarehouseShipmentHeader, IsHandled);
     end;
-}
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Get Source Doc. Outbound", OnBeforeCreateFromOutbndTransferOrder, '', false, false)]
+    local procedure "Get Source Doc. Outbound_OnBeforeCreateFromOutbndTransferOrder"(var TransferHeader: Record "Transfer Header")
+    var
+        BETFNRejTransferOrderMgt: Codeunit "BET FN Rej. Transfer Order Mgt";
+    begin
+        // [item-request] Check if Transfer total Quantity is == to the Lines on Item Request
+        BETFNRejTransferOrderMgt.CheckRejectOnBeforeTransferOrderPost(TransferHeader);
+    end;
+}

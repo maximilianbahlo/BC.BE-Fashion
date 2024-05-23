@@ -73,7 +73,6 @@ page 5232591 "BET FN Item Request"
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies if the Contact is already informed.';
-                    Importance = Additional;
                 }
                 field(Canceled; Rec.Canceled)
                 {
@@ -670,34 +669,28 @@ page 5232591 "BET FN Item Request"
         }
         area(Promoted)
         {
-            group(Category_Process)
+            actionref("Create Transfer Orders_Promoted"; "Create Transfer Orders")
             {
-                Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
+            }
+            actionref("Open Matrix_Promoted"; "Open Matrix")
+            {
+            }
+            group(StatusGroup)
+            {
+                Caption = 'Status';
+                ShowAs = SplitButton;
 
-                actionref("Create Transfer Orders_Promoted"; "Create Transfer Orders")
+                actionref(Release_Promoted; Release)
                 {
                 }
-                actionref("Open Matrix_Promoted"; "Open Matrix")
+                actionref(Reopen_Promoted; Reopen)
                 {
                 }
             }
-            group(Category_Report)
+            group("Transfer Orders")
             {
-                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
-            }
-            group(Category_Category4)
-            {
-                Caption = 'Navigate', Comment = 'Generated from the PromotedActionCategories property index 3.';
-
-                actionref("View archiv entries_Promoted"; "View archiv entries")
-                {
-                }
-                actionref(ContactCard_Promoted; ContactCard)
-                {
-                }
-                actionref(ContactSearch_Promoted; ContactSearch)
-                {
-                }
+                Caption = 'Transfer Orders';
+                ShowAs = SplitButton;
                 actionref(TransferHeader_Promoted; TransferHeader)
                 {
                 }
@@ -714,20 +707,28 @@ page 5232591 "BET FN Item Request"
                 {
                 }
             }
-            group(Category_Category5)
+            group(Contact)
             {
-                Caption = 'Action', Comment = 'Generated from the PromotedActionCategories property index 4.';
-
-                actionref(Release_Promoted; Release)
+                Caption = 'Contact';
+                ShowAs = SplitButton;
+                actionref(ContactCard_Promoted; ContactCard)
                 {
                 }
-                actionref(Reopen_Promoted; Reopen)
-                {
-                }
-                actionref("Archive Document manually_Promoted"; "Archive Document manually")
+                actionref(ContactSearch_Promoted; ContactSearch)
                 {
                 }
                 actionref(RefreshCustomerData_Promoted; RefreshCustomerData)
+                {
+                }
+            }
+            group(Archive)
+            {
+                Caption = 'Archive';
+                ShowAs = SplitButton;
+                actionref("View archiv entries_Promoted"; "View archiv entries")
+                {
+                }
+                actionref("Archive Document manually_Promoted"; "Archive Document manually")
                 {
                 }
             }

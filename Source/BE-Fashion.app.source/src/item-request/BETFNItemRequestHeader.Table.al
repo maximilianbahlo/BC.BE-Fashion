@@ -99,6 +99,17 @@ table 5079283 "BET FN Item Request Header"
         field(10; "Contact informed"; Boolean)
         {
             Caption = 'Contact informed';
+
+            trigger OnValidate()
+            var
+                TransferLine: Record "Transfer Line";
+            begin
+                TransferLine.Reset();
+                TransferLine.SetRange("BET FN Source Type", Database::"BET FN Item Request Line");
+                TransferLine.SetRange("BET FN Source No", Rec."No.");
+                if TransferLine.IsEmpty() then
+                    Rec.Validate(Status, Rec.Status::Finished);
+            end;
         }
         field(12; Canceled; Boolean)
         {
@@ -508,5 +519,8 @@ table 5079283 "BET FN Item Request Header"
 
         if Rec.Status = Rec.Status::Open then
             StatusStyleText := 'Attention';
+
+        if Rec.Status = Rec.Status::Finished then
+            StatusStyleText := 'Subordinate';
     end;
 }

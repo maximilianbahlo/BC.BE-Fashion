@@ -222,9 +222,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
         OpenMatrix := IsOpenMatrix;
     end;
 
-    procedure GetLastScanInformation(BETFNItemRequestHeader: Record "BET FN Item Request Header"; EANCode: Code[20]; var LastScanItemNo: Code[20]; var LastScanItemDescription: Text[50];
-                                    var LastScanSize: Code[10]; var LastScanSizeRun: Code[10]; var LastScanColour: Code[35]; var LastScanColourText: Text[50]; var LastEAN: Code[20];
-                                    var QtyScannedLastSKU: Decimal; var QtyTotalScanned: Decimal)
+    procedure GetLastScanInformation(BETFNItemRequestHeader: Record "BET FN Item Request Header"; EANCode: Code[20]; var LastScanItemNo: Code[20]; var LastScanItemDescription: Text[50]; var LastScanSize: Code[10]; var LastScanSizeRun: Code[10]; var LastScanColour: Code[35]; var LastScanColourText: Text[50]; var LastEAN: Code[20]; var QtyScannedLastSKU: Decimal; var QtyTotalScanned: Decimal)
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
         EAN: Record "BET FN EAN";
@@ -305,6 +303,8 @@ codeunit 5079295 "BET FN Item Request Mgt"
         BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNItemRequestLineArchive: Record "BET FN Item Request Line Arch";
         RecordLinkManagement: Codeunit "Record Link Management";
+        Notification: Notification;
+        ArchiveSuccessfullMsg: Label 'Item request %1 successfully archived.', Comment = '%1 = ItemRequestNo';
     begin
         // Archive Header
         BETFNItemRequestHeaderArchive.Init();
@@ -329,6 +329,10 @@ codeunit 5079295 "BET FN Item Request Mgt"
                 RecordLinkManagement.CopyLinks(BETFNItemRequestLine, BETFNItemRequestLineArchive);
                 BETFNItemRequestLineArchive.Insert();
             until BETFNItemRequestLine.Next() = 0;
+
+        Notification.Scope := NotificationScope::LocalScope;
+        Notification.Message := StrSubstNo(ArchiveSuccessfullMsg, BETFNItemRequestHeader."No.");
+        Notification.Send();
     end;
 
     /// <summary>

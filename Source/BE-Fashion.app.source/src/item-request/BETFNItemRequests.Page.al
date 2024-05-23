@@ -47,6 +47,11 @@ page 5232593 "BET FN Item Requests"
                 {
                     ToolTip = 'Specifies the name of the customer who will receive the items.';
                 }
+                field("Quantity Received"; Rec."Quantity Received")
+                {
+                    ToolTip = 'Specifies the total amount of received items.';
+                    DecimalPlaces = 0 : 2;
+                }
                 field("Contact informed"; Rec."Contact informed")
                 {
                     ToolTip = 'Specifies if the contact received the information about the status of the request.';
@@ -75,6 +80,14 @@ page 5232593 "BET FN Item Requests"
 
         area(Processing)
         {
+            action("View archiv entries")
+            {
+                ApplicationArea = All;
+                Caption = 'Archiv entries';
+                ToolTip = 'view all archiv entries for the current document.';
+                Image = ShowList;
+                RunObject = Page "BET FN Item Request Archives";
+            }
             action(ArchiveDocument)
             {
                 ToolTip = 'Execute archive document.';
@@ -120,38 +133,24 @@ page 5232593 "BET FN Item Requests"
         }
         area(Promoted)
         {
-            group(Category_Report)
+            group(Category_Category8)
             {
-                Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
-            }
-            group(Category_Category4)
-            {
-                Caption = 'Release', Comment = 'Generated from the PromotedActionCategories property index 3.';
-            }
-            group(Category_Category5)
-            {
-                Caption = 'Posting', Comment = 'Generated from the PromotedActionCategories property index 4.';
-            }
-            group(Category_Category6)
-            {
-                Caption = 'Print', Comment = 'Generated from the PromotedActionCategories property index 5.';
+                Caption = 'Archive';
+                actionref("View archiv entries_Promoted"; "View archiv entries")
+                {
+                }
+                actionref(ArchiveDocument_Promoted; ArchiveDocument)
+                {
+                }
             }
             group(Category_Category7)
             {
-                Caption = 'Navigate', Comment = 'Generated from the PromotedActionCategories property index 6.';
+                Caption = 'Navigate';
 
                 actionref(Setup_Promoted; Setup)
                 {
                 }
                 actionref(ContactCard_Promoted; ContactCard)
-                {
-                }
-            }
-            group(Category_Category8)
-            {
-                Caption = 'Archive', Comment = 'Generated from the PromotedActionCategories property index 7.';
-
-                actionref(ArchiveDocument_Promoted; ArchiveDocument)
                 {
                 }
             }

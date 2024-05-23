@@ -425,9 +425,16 @@ table 5079284 "BET FN Item Request Line"
 
     trigger OnDelete()
     var
+        TransferLine: Record "Transfer Line";
         BETFNItemReqSourceMgt: Codeunit "BET FN Item Req. Source Mgt.";
+        TransferLinesExistErr: Label 'You are not allowed to delete the item request because transfer lines existing for the item request %1.', Comment = '%1: Item request';
     begin
-        TestStatusOpen();
+        TransferLine.Reset();
+        TransferLine.SetRange("BET FN Source Type", Database::"BET FN Item Request Line");
+        TransferLine.SetRange("BET FN Source No", Rec."Document No.");
+        if not TransferLine.IsEmpty() then
+            Error(TransferLinesExistErr, Rec."Document No.");
+
         BETFNItemReqSourceMgt.UpdateSourceLineFromDelete(Rec);
     end;
 
