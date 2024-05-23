@@ -486,6 +486,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoice Recipient Country Code"));
         end;
+        OnAfterCheckEDIInfoOnSlsInvHeaderExtension(EDIExportHandler_PT, SalesInvoiceHeader_PT, EDIMgt_PC);
     end;
 
     local procedure CheckEDIInfoOnSlsInvLine(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; SalesInvoiceLine_PT: Record "Sales Invoice Line"; EDIMgt_PC: Codeunit "BET FN EDI Mgt")
@@ -565,6 +566,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption(EAN));
         end;
+        OnAfterCheckEDIInfoOnSlsInvLine(EDIExportHandler_PT, SalesInvoiceHeader_PT, SalesInvoiceLine_PT, EDIMgt_PC);
     end;
 
     procedure CheckEDIInfoOnSlsCrMemo(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"): Boolean
@@ -824,6 +826,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeaderExtension_LT.FieldCaption("Invoice Recipient Country Code"));
         end;
+        OnAfterCheckEDIInfoOnSlsCrMemoHeaderExtension(EDIExportHandler_PT, SalesCrMemoHeader_PT, EDIMgt_PC);
     end;
 
     local procedure CheckEDIInfoOnSlsCrMemoLine(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; SalesCrMemoLine_PT: Record "Sales Cr.Memo Line"; EDIMgt_PC: Codeunit "BET FN EDI Mgt")
@@ -902,6 +905,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption(EAN));
         end;
+        OnAfterCheckEDIInfoOnSlsCrMemoLine(EDIExportHandler_PT, SalesCrMemoHeader_PT, SalesCrMemoLine_PT, EDIMgt_PC);
     end;
 
     procedure CreateOUTINVOICFromSlsInvoice(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesInvoiceHeader_PT: Record "Sales Invoice Header")
@@ -1048,7 +1052,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICHeader_PT."Electronic Signature" := '';
         OUTINVOICHeader_PT."Taxable Amount VAT % 1" := '';
         OUTINVOICHeader_PT."Taxable Amount VAT % 2" := '';
-
+        OnAfterCreateOUTINVOICHeaderFromSlsInvoiceHeaderOnBeforeModifyHeader(OUTINVOICHeader_PT, SalesInvoiceHeader_PT);
         OUTINVOICHeader_PT.Modify();
     end;
 
@@ -1153,6 +1157,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICLine_LT."Recommended Sales Price" := '';
         OUTINVOICLine_LT."Free Text" := '';
         OUTINVOICLine_LT."Order Position No." := '';
+        OnAfterCreateOUTINVOICLineFromSlsInvoiceLineOnBeforeModifyLine(OUTINVOICHeader_PT, OUTINVOICLine_LT, SalesInvoiceHeader_PT, SalesInvoiceLine_PT);
         OUTINVOICLine_LT.Modify();
     end;
 
@@ -1270,7 +1275,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICHeaderExtension_LT."Base Amount Document Cond. 2" := '';
         OUTINVOICHeaderExtension_LT."Base Amount Document Cond. 3" := '';
         OUTINVOICHeaderExtension_LT."Free Text" := '';
-
+        OnAfterCreateOUTINVOICExtensionFromSlsInvoiceOnBeforeModifyExtension(OUTINVOICHeader_PT, SalesInvoiceHeader_PT, OUTINVOICHeaderExtension_LT);
         OUTINVOICHeaderExtension_LT.Modify();
     end;
 
@@ -1497,7 +1502,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICHeader_PT."Electronic Signature" := '';
         OUTINVOICHeader_PT."Taxable Amount VAT % 1" := '';
         OUTINVOICHeader_PT."Taxable Amount VAT % 2" := '';
-
+        OnAfterCreateOUTINVOICHeaderFromSlsCrMemoHeaderBeforeModifyHeader(OUTINVOICHeader_PT, SalesCrMemoHeader_PT);
         OUTINVOICHeader_PT.Modify();
     end;
 
@@ -1601,6 +1606,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICLine_LT."Recommended Sales Price" := '';
         OUTINVOICLine_LT."Free Text" := '';
         OUTINVOICLine_LT."Order Position No." := '';
+        OnAfterCreateOUTINVOICLineFromSlsCrMemoLineBeforeModifyLine(OUTINVOICHeader_PT, OUTINVOICLine_LT, SalesCrMemoHeader_PT, SalesCreditMemoLine_PT);
         OUTINVOICLine_LT.Modify();
     end;
 
@@ -1718,7 +1724,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICHeaderExtension_LT."Base Amount Document Cond. 2" := '';
         OUTINVOICHeaderExtension_LT."Base Amount Document Cond. 3" := '';
         OUTINVOICHeaderExtension_LT."Free Text" := '';
-
+        OnAfterCreateOUTINVOICExtensionFromSlsCrMemoBeforeModifyHeader(OUTINVOICHeader_PT, SalesCrMemoHeader_PT, OUTINVOICHeaderExtension_LT);
         OUTINVOICHeaderExtension_LT.Modify();
     end;
 
@@ -1993,5 +1999,55 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         BETFNEDIExportHandler.Get(BETFNOUTINVOICHeader."Export Entry No.");
         BETFNEDIExportHandler.Status := BETFNEDIExportHandler.Status::Export;
         BETFNEDIExportHandler.Modify();
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckEDIInfoOnSlsInvHeaderExtension(var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; SalesInvoiceHeader: Record "Sales Invoice Header"; BETFNEDIMgt: Codeunit "BET FN EDI Mgt")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckEDIInfoOnSlsInvLine(var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; SalesInvoiceHeader: Record "Sales Invoice Header"; SalesInvoiceLine: Record "Sales Invoice Line"; BETFNEDIMgt: Codeunit "BET FN EDI Mgt")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckEDIInfoOnSlsCrMemoHeaderExtension(var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; SalesCrMemoHeader: Record "Sales Cr.Memo Header"; BETFNEDIMgt: Codeunit "BET FN EDI Mgt")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckEDIInfoOnSlsCrMemoLine(var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; SalesCrMemoHeader: Record "Sales Cr.Memo Header"; SalesCrMemoLine: Record "Sales Cr.Memo Line"; BETFNEDIMgt: Codeunit "BET FN EDI Mgt")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateOUTINVOICHeaderFromSlsInvoiceHeaderOnBeforeModifyHeader(var BETFNOUTINVOICHeader: Record "BET FN OUT INVOIC Header"; SalesInvoiceHeader: Record "Sales Invoice Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateOUTINVOICLineFromSlsInvoiceLineOnBeforeModifyLine(BETFNOUTINVOICHeader: Record "BET FN OUT INVOIC Header"; var BETFNOUTINVOICLine: Record "BET fN OUT INVOIC Line"; SalesInvoiceHeader: Record "Sales Invoice Header"; SalesInvoiceLine: Record "Sales Invoice Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateOUTINVOICExtensionFromSlsInvoiceOnBeforeModifyExtension(BETFNOUTINVOICHeader: Record "BET FN OUT INVOIC Header"; SalesInvoiceHeader: Record "Sales Invoice Header"; var BETFNOUTINVOICHdrExt: Record "BET FN OUT INVOIC Hdr Ext")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateOUTINVOICHeaderFromSlsCrMemoHeaderBeforeModifyHeader(var BETFNOUTINVOICHeader: Record "BET FN OUT INVOIC Header"; SalesCrMemoHeader: Record "Sales Cr.Memo Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateOUTINVOICLineFromSlsCrMemoLineBeforeModifyLine(BETFNOUTINVOICHeader: Record "BET FN OUT INVOIC Header"; var BETFNOUTINVOICLine: Record "BET FN OUT INVOIC Line"; SalesCrMemoHeader: Record "Sales Cr.Memo Header"; SalesCrMemoLine: Record "Sales Cr.Memo Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateOUTINVOICExtensionFromSlsCrMemoBeforeModifyHeader(BETFNOUTINVOICHeader: Record "BET FN OUT INVOIC Header"; SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var BETFNOUTINVOICHdrExt: Record "BET FN OUT INVOIC Hdr Ext")
+    begin
     end;
 }
