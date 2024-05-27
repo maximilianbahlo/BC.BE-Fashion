@@ -1,89 +1,88 @@
 {
-    "id": "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
-    "name": "BE-terna Fashion",
-    "publisher": "BE-terna",
-    "version": "24.0.0.0",
-    "brief": "BE-terna Fashion",
-    "applicationInsightsConnectionString": "InstrumentationKey=90db2c02-dcd5-4871-a99c-dbef52f73777;IngestionEndpoint=https://westeurope-5.in.applicationinsights.azure.com/;LiveEndpoint=https://westeurope.livediagnostics.monitor.azure.com/",
-    "description": "BE-terna Fashion verbindet umfassendes Branchen-Know-how mit modernsten Microsoft-Technologien zu einer Business-Lösung, die bis ins Detail überzeugt: voll integriert in Microsoft Dynamics 365 BC steuern Sie Ihr Unternehmen damit sicher durch jede Saison.",
-    "privacyStatement": "https://www.be-terna.com/legal",
-    "EULA": "https://fashion.help.be-terna.com/About/License-Agreement/",
-    "help": "https://fashion.help.be-terna.com/",
-    "url": "https://www.be-terna.com/be-fashion/",
-    "logo": "images/logo.png",
-    "dependencies": [
-        {
-            "id": "46a88887-fa1f-45fc-9593-fc4effc00002",
-            "name": "BE-License-Management",
-            "publisher": "BE-terna",
-            "version": "24.0.0.0"
-        },
-        {
-            "id": "ad3767a6-5022-4d44-86a1-31fde3ad90d1",
-            "name": "BE-terna Barcode Service",
-            "publisher": "BE-terna",
-            "version": "24.0.0.0"
-        },
-        {
-            "id": "b7410277-5d42-4ef0-84a6-d7094455e1aa",
-            "name": "BE-terna Controladdins",
-            "publisher": "BE-terna",
-            "version": "24.0.0.0"
-        },
-        {
-            "id":"8b77d0e0-3090-4f5b-82e6-38f958f9074e",
-            "name": "BE-terna Shipping Labels",
-            "publisher": "BE-terna",
-            "version": "24.0.0.0"
-        }
-    ],
-    "screenshots": [],
-    "platform": "24.0.0.0",
-    "application": "24.0.0.0",
-    "idRanges": [
-        {
-            "from": 5079200,
-            "to": 5079499
-        },
-        {
-            "from": 5138632,
-            "to": 5138731
-        },
-        {
-            "from": 5232532,
-            "to": 5232731
-        },
-        {
-            "from": 5407507,
-            "to": 5407906
-        },
-        {
-            "from": 5581062,
-            "to": 5581099
-        },
-        {
-            "from": 5594062,
-            "to": 5594400
-        }
-    ],
-    "target": "Cloud",
-    "contextSensitiveHelpUrl": "https://www.be-terna.com/en/services/support/",
-    "supportedLocales": [
-        "de-DE",
-        "de-AT",
-        "de-CH",
-        "en-US"
-    ],
-    "resourceExposurePolicy": {
-        "allowDebugging": true,
-        "allowDownloadingSource": false,
-        "includeSourceInSymbolFile": false
+  "id": "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
+  "name": "BE-terna Fashion",
+  "publisher": "BE-terna",
+  "version": "24.1.0.0",
+  "brief": "BE-terna Fashion",
+  "applicationInsightsConnectionString": "InstrumentationKey=90db2c02-dcd5-4871-a99c-dbef52f73777;IngestionEndpoint=https://westeurope-5.in.applicationinsights.azure.com/;LiveEndpoint=https://westeurope.livediagnostics.monitor.azure.com/",
+  "description": "BE-terna Fashion verbindet umfassendes Branchen-Know-how mit modernsten Microsoft-Technologien zu einer Business-Lösung, die bis ins Detail überzeugt: voll integriert in Microsoft Dynamics 365 BC steuern Sie Ihr Unternehmen damit sicher durch jede Saison.",
+  "privacyStatement": "https://www.be-terna.com/legal",
+  "EULA": "https://fashion.help.be-terna.com/About/License-Agreement/",
+  "help": "https://fashion.help.be-terna.com/",
+  "url": "https://www.be-terna.com/be-fashion/",
+  "logo": "images/logo.png",
+  "dependencies": [
+    {
+      "id": "46a88887-fa1f-45fc-9593-fc4effc00002",
+      "name": "BE-License-Management",
+      "publisher": "BE-terna",
+      "version": "24.0.0.0"
     },
-    "runtime": "13.0",
-    "features": [
-        "TranslationFile",
-        "NoImplicitWith"
-    ],
-    "preprocessorSymbols": [
-     ]
+    {
+      "id": "ad3767a6-5022-4d44-86a1-31fde3ad90d1",
+      "name": "BE-terna Barcode Service",
+      "publisher": "BE-terna",
+      "version": "24.0.0.0"
+    },
+    {
+      "id": "b7410277-5d42-4ef0-84a6-d7094455e1aa",
+      "name": "BE-terna Controladdins",
+      "publisher": "BE-terna",
+      "version": "24.0.0.0"
+    },
+    {
+      "id": "8b77d0e0-3090-4f5b-82e6-38f958f9074e",
+      "name": "BE-terna Shipping Labels",
+      "publisher": "BE-terna",
+      "version": "24.0.0.0"
+    }
+  ],
+  "screenshots": [],
+  "platform": "24.0.0.0",
+  "application": "24.1.0.0",
+  "idRanges": [
+    {
+      "from": 5079200,
+      "to": 5079499
+    },
+    {
+      "from": 5138632,
+      "to": 5138731
+    },
+    {
+      "from": 5232532,
+      "to": 5232731
+    },
+    {
+      "from": 5407507,
+      "to": 5407906
+    },
+    {
+      "from": 5581062,
+      "to": 5581099
+    },
+    {
+      "from": 5594062,
+      "to": 5594400
+    }
+  ],
+  "target": "Cloud",
+  "contextSensitiveHelpUrl": "https://www.be-terna.com/en/services/support/",
+  "supportedLocales": [
+    "de-DE",
+    "de-AT",
+    "de-CH",
+    "en-US"
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": false,
+    "includeSourceInSymbolFile": false
+  },
+  "runtime": "13.0",
+  "features": [
+    "TranslationFile",
+    "NoImplicitWith"
+  ],
+  "preprocessorSymbols": []
 }
