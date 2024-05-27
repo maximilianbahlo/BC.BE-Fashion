@@ -11525,7 +11525,7 @@
         </trans-unit>
         <trans-unit id="Table 851178406 - Field 4115008177 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Block Order</source>
-          <target state="translated">Blockauftrag</target>
+          <target state="translated">Auftrag sperren</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Customer Block Reason - Field Block Order - Property Caption</note>
         </trans-unit>
