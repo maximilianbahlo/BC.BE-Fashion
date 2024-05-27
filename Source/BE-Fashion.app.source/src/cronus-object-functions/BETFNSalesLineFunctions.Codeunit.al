@@ -280,7 +280,8 @@ codeunit 5079401 "BET FN Sales Line Functions"
         // Übernommen aus TAB37
         SalesInvoiceLine_LT.Reset();
         SalesInvoiceLine_LT.SetCurrentKey("No.", "Variant Code", "Bill-to Customer No.", Type);
-        SalesInvoiceLine_LT.SetRange("Sell-to Customer No.", SalesLine_PT."Sell-to Customer No.");
+        // SalesInvoiceLine_LT.SetRange("Sell-to Customer No.", SalesLine_PT."Sell-to Customer No.");
+        SalesInvoiceLine_LT.SetRange("Bill-to Customer No.", SalesLine_PT."Bill-to Customer No.");
         SalesInvoiceLine_LT.SetRange(Type, SalesInvoiceLine_LT.Type::Item);
         SalesInvoiceLine_LT.SetRange("No.", SalesLine_PT."No.");
         SalesInvoiceLine_LT.SetRange("Variant Code", SalesLine_PT."Variant Code");
