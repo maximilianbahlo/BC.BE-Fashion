@@ -43,14 +43,21 @@ codeunit 5079430 "BET FN Sales Post Yes No Funcs"
     local procedure ConfirmPost(var SalesHeader: Record "Sales Header"): Boolean
     var
         ConfirmManagement: Codeunit "Confirm Management";
+        Confirmed: Boolean;
+        IsHandled: Boolean;
         Selection: Integer;
         PostConfirmQst: Label 'Do you want to post the %1?', Comment = '%1 = Document Type';
         ReceiveInvoiceQst: Label '&Receive,&Invoice,Receive &and Invoice';
         ShipInvoiceQst: Label '&Ship,&Invoice,Ship &and Invoice';
         ShipTxt: Label '&Ship';
     begin
+        OnBeforeConfirmPost(SalesHeader, Confirmed, IsHandled);
+        if IsHandled then
+            exit(Confirmed);
+
         // beterna SKe 24.04.2019
         // analog CU 81 ConfirmPost().
+
         case SalesHeader."Document Type" of
             SalesHeader."Document Type"::Order:
                 if SalesHeader."BET FN Transfer Customer" then begin
@@ -105,6 +112,11 @@ codeunit 5079430 "BET FN Sales Post Yes No Funcs"
                     end
             end;
         exit(true);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeConfirmPost(var SalesHeader: Record "Sales Header"; var Confirmed: Boolean; var IsHandled: Boolean)
+    begin
     end;
 }
 
