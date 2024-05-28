@@ -267,9 +267,12 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                         end else
                             PrepaymentAmountLCY_L := SalesLine_PT."Prepmt. Line Amount";
 
-                    //BEDAV LT 17.03.16 bei Vorauszahlung ist der Betrag bereits gefüllt...
-                    //DecimalBuffer_L := Round((SalesLine_PT."Amount (LCY)" + PrepaymentAmountLCY_L) / SalesLine_PT.Quantity);
-                    DecimalBuffer_L := Round(SalesLine_PT."BET FN Amount LCY" / SalesLine_PT.Quantity);
+                    if SalesLine_PT.Quantity = 0 then
+                        DecimalBuffer_L := 0
+                    else
+                        //BEDAV LT 17.03.16 bei Vorauszahlung ist der Betrag bereits gefüllt...
+                        //DecimalBuffer_L := Round((SalesLine_PT."Amount (LCY)" + PrepaymentAmountLCY_L) / SalesLine_PT.Quantity);
+                        DecimalBuffer_L := Round(SalesLine_PT."BET FN Amount LCY" / SalesLine_PT.Quantity);
                     //...BEDAV LT 17.03.16
 
                     PickingProposalLine_LT."Amount (LCY)" := PickingProposalLine_LT.Quantity * DecimalBuffer_L;
