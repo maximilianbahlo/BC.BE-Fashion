@@ -1312,6 +1312,18 @@ page 5232667 "BET FN Generic Matrix"
         isVisibleField39 := NoOfSizes > 38;
         isVisibleField40 := NoOfSizes > 39;
     end;
+
+    [Obsolete('#31833. Pending removal - Replaced by function CreateMatrix', '24.1')]
+    procedure CreateMatrix(LocationGroupCode: Code[10]; ItemCode: Code[10]; SizeRunCode: Code[10]; ColourCode: Code[35]; Date: Date; OwnLocation: Code[10])
+    var
+        BETFNGenericMatrixMgt: Codeunit "BET FN Generic Matrix Mgt";
+        NoOfSizes: Integer;
+    begin
+        BETFNGenericMatrixMgt.SetRecordFilters(LocationGroupCode, ItemCode, SizeRunCode, ColourCode, Date, OwnLocation);
+        NoOfSizes := BETFNGenericMatrixMgt.CreateMatrix(Rec);
+        DisplaySizes(NoOfSizes);
+    end;
+
     /// <summary>
     /// 
     /// </summary>
@@ -1320,12 +1332,12 @@ page 5232667 "BET FN Generic Matrix"
     /// <param name="SizeRunCode">Optional</param>
     /// <param name="ColourCode">Optional</param>
     /// <param name="Date">Optional, default Workdate</param>
-    procedure CreateMatrix(LocationGroupCode: Code[10]; ItemCode: Code[10]; SizeRunCode: Code[10]; ColourCode: Code[35]; Date: Date; OwnLocation: Code[10])
+    procedure CallCreateMatrix(LocationGroupCode: Code[10]; ItemCode: Code[20]; SizeRunCode: Code[10]; ColourCode: Code[35]; Date: Date; OwnLocation: Code[10])
     var
         BETFNGenericMatrixMgt: Codeunit "BET FN Generic Matrix Mgt";
         NoOfSizes: Integer;
     begin
-        BETFNGenericMatrixMgt.SetFilter(LocationGroupCode, ItemCode, SizeRunCode, ColourCode, Date, OwnLocation);
+        BETFNGenericMatrixMgt.SetRecordFilters(LocationGroupCode, ItemCode, SizeRunCode, ColourCode, Date, OwnLocation);
         NoOfSizes := BETFNGenericMatrixMgt.CreateMatrix(Rec);
         DisplaySizes(NoOfSizes);
     end;

@@ -450,14 +450,24 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
                     BETFNItemRequestLine.Reset();
                     BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
                     BETFNItemRequestLine.SetRange("Target No.", TransferHeader."No.");
-
-                    if not BETFNItemRequestLine.FindSet(true) then
+                    if BETFNItemRequestLine.IsEmpty() then
                         exit;
-                    repeat
-                        if TransferLine.Get(BETFNItemRequestLine."Target No.", BETFNItemRequestLine."Target Line No.") then
-                            if BETFNItemRequestLine.Quantity - BETFNItemRequestLine."Canceled Quantity" <> TransferLine.Quantity then
-                                RejectItemRequest(TransferHeader, false);
-                    until BETFNItemRequestLine.Next() = 0;
+
+                    BETFNItemRequestLine.CalcSums(Quantity);
+                    BETFNItemRequestLine.CalcSums("Canceled Quantity");
+                    BETFNItemRequestLine.CalcSums("Outstanding Quantity");
+
+                    TransferLine.Reset();
+                    TransferLine.SetRange("Derived From Line No.", 0);
+                    TransferLine.SetRange("Document No.", TransferHeader."No.");
+                    TransferLine.CalcSums(Quantity);
+                    TransferLine.CalcSums("Quantity Shipped");
+
+                    if BETFNItemRequestLine.Quantity - BETFNItemRequestLine."Canceled Quantity" <> TransferLine.Quantity then
+                        RejectItemRequest(TransferHeader, false)
+                    else
+                        if TransferLine."Quantity Shipped" = 0 then
+                            RejectItemRequest(TransferHeader, true);
                 end;
         end;
     end;

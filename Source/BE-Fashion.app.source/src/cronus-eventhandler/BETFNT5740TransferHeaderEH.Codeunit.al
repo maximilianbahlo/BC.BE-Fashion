@@ -107,7 +107,6 @@ codeunit 5407844 "BET FN T5740TransferHeaderEH"
     local procedure OnDeleteOneTransferOrderOnBeforeTransHeaderDelete(var TransferHeader: Record "Transfer Header"; var HideValidationDialog: Boolean);
     var
         BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
-        BETFNRejTransferOrderMgt: Codeunit "BET FN Rej. Transfer Order Mgt";
         BETFNRestackingMgt: Codeunit "BET FN Restacking Mgt.";
     begin
         // [scancheck] [pmde] Finish Scan Check if Transfer Header was created from a Pull Back Scan Request
@@ -115,9 +114,16 @@ codeunit 5407844 "BET FN T5740TransferHeaderEH"
 
         // [scancheck] [pmde] Finish Scan Check if Transfer Header was created from a Restacking Scan Request
         BETFNRestackingMgt.FinishScan(TransferHeader);
+    end;
 
+    [EventSubscriber(ObjectType::Table, Database::"Transfer Header", OnBeforeDeleteTransferLines, '', false, false)]
+    local procedure "Transfer Header_OnBeforeDeleteTransferLines"(var Sender: Record "Transfer Header"; var IsHandled: Boolean; var TransferHeader: Record "Transfer Header")
+    var
+        BETFNRejTransferOrderMgt: Codeunit "BET FN Rej. Transfer Order Mgt";
+    begin
         // [Item-request] Reject Item Request if Transfer Header was created from an Item Request
         BETFNRejTransferOrderMgt.RejectItemRequestOnDeleteTransferHeader(TransferHeader);
     end;
+
 }
 

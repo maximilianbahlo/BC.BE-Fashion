@@ -26,6 +26,18 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
 
 
     // ------------------------------------ Setter Functions ------------------------------------
+
+    [Obsolete('#31833. Pending removal - Replaced by function SetRecordFilters', '24.1')]
+    procedure SetFilter(LocationGroupCode: Code[10]; ItemCode: Code[10]; SizeRunCode: Code[10]; ColourCode: Code[35]; Date: Date; OwnLocation: Code[10]);
+    begin
+        SetLocationGroupCode(LocationGroupCode);
+        SetItemNo(ItemCode);
+        SetSizeRunCode(SizeRunCode);
+        SetColourCode(ColourCode);
+        SetDateFilter(Date);
+        SetOwnLocation(OwnLocation);
+    end;
+
     /// <summary>
     ///  Set the filter to built the Matrix 
     /// </summary>
@@ -34,7 +46,7 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
     /// <param name="SizeRunCode">Optional</param>
     /// <param name="ColourCode">Optional</param>
     /// <param name="Date">Optional, default Workdate</param>
-    procedure SetFilter(LocationGroupCode: Code[10]; ItemCode: Code[10]; SizeRunCode: Code[10]; ColourCode: Code[35]; Date: Date; OwnLocation: Code[10]);
+    procedure SetRecordFilters(LocationGroupCode: Code[10]; ItemCode: Code[20]; SizeRunCode: Code[10]; ColourCode: Code[35]; Date: Date; OwnLocation: Code[10]);
     begin
         SetLocationGroupCode(LocationGroupCode);
         SetItemNo(ItemCode);
