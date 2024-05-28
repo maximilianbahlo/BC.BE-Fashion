@@ -409,7 +409,7 @@ codeunit 92058 "BET FN Pr Calculation"
     begin
         // beterna SKe 03.03.2022
         // [FEATURE] [Purchase]
-        // [SCENARIO] Create purchase order, add total discount, update unit prices and check if discount ist kept.
+        // [SCENARIO] Create purchase order, add total discount, update unit prices and check if discount is kept.
         // related test: CheckWholeDiscountForSalesReturnOrderV16
 
         Initialize();
@@ -958,7 +958,7 @@ codeunit 92058 "BET FN Pr Calculation"
     begin
         // beterna SKe 19.07.2021
         // [FEATURE] [Return]
-        // [SCENARIO] Create sales return order, add whole discount, update unit prices and check if discount ist kept.
+        // [SCENARIO] Create sales return order, add whole discount, update unit prices and check if discount is kept.
         // related test: CheckTotalDiscountForPurchaseOrderV16
 
         Initialize();

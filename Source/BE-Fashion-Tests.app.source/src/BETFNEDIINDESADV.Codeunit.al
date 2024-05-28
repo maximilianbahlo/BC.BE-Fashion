@@ -110,7 +110,7 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNINDESADVLine."Customer Item No." := PurchaseLine."No.";
         BETFNINDESADVLine."Colour Description" := 'White'; // Mandatory
         BETFNINDESADVLine.Colour := 'WHITE'; // Mandatory
-        BETFNINDESADVLine."Delivery Qty" := '5'; // Mandatory
+        BETFNINDESADVLine."Delivery Qty" := Format(PurchaseLine.Quantity); // Mandatory
         BETFNINDESADVLine."Order Response No." := '';
         BETFNINDESADVLine."GLN Branch" := BETFNGLNLocation.GLN;
         BETFNINDESADVLine.Insert();
@@ -325,7 +325,7 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNINDESADVLine."Customer Item No." := PurchaseLine."No.";
         BETFNINDESADVLine."Colour Description" := 'White'; // Mandatory
         BETFNINDESADVLine.Colour := 'WHITE'; // Mandatory
-        BETFNINDESADVLine."Delivery Qty" := '5'; // Mandatory
+        BETFNINDESADVLine."Delivery Qty" := Format(PurchaseLine.Quantity); // Mandatory
         BETFNINDESADVLine."Order Response No." := '';
         BETFNINDESADVLine."GLN Branch" := BETFNGLNLocation.GLN;
         BETFNINDESADVLine.Insert();
@@ -461,7 +461,7 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNINDESADVLine."Customer Item No." := PurchaseLine."No.";
         BETFNINDESADVLine."Colour Description" := 'White'; // Mandatory
         BETFNINDESADVLine.Colour := 'WHITE'; // Mandatory
-        BETFNINDESADVLine."Delivery Qty" := '5'; // Mandatory
+        BETFNINDESADVLine."Delivery Qty" := Format(PurchaseLine.Quantity); // Mandatory
         BETFNINDESADVLine."Order Response No." := '';
         BETFNINDESADVLine."GLN Branch" := BETFNGLNLocation.GLN;
         BETFNINDESADVLine.Insert();

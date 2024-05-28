@@ -1985,7 +1985,7 @@ codeunit 92003 "BET FN Sales Documents"
     begin
         // beterna SKe 19.09.2019
         // [FEATURE] [Return]
-        // [SCENARIO] Create sales return order, add whole discount, update unit prices and check if discount ist kept.
+        // [SCENARIO] Create sales return order, add whole discount, update unit prices and check if discount is kept.
 
         // [GIVEN] Create sales return order.
         Initialize();
