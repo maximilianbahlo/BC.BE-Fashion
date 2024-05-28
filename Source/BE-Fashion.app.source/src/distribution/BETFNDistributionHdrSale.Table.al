@@ -35,7 +35,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
             begin
                 if "No." <> xRec."No." then begin
                     FashionSetup_GT.Get();
-                    NoSeriesMgmt_GC.TestManual(FashionSetup_GT.Distributions);
+                    NoSeries.TestManual(FashionSetup_GT.Distributions);
                     "No. Series" := '';
                 end;
             end;
@@ -314,7 +314,11 @@ table 5079291 "BET FN Distribution Hdr Sale"
         FashionSetup_GT.Get();
         if "No." = '' then begin
             FashionSetup_GT.TestField(FashionSetup_GT."Sales Distribution");
-            NoSeriesMgmt_GC.InitSeries(FashionSetup_GT."Sales Distribution", xRec."No. Series", 0D, "No.", "No. Series");
+            if NoSeries.AreRelated(FashionSetup_GT."Sales Distribution", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup_GT."Sales Distribution";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
 
         "Distribution Option" := FashionSetup_GT."Default Distribution Option";
@@ -346,7 +350,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
         TempSize_GT: Record "BET FN Sizes Assigned" temporary;
         Item_GT: Record Item;
         TempItem_GT: Record Item temporary;
-        NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         LotCode_G: array[30] of Code[10];
         SizeCode_G: array[30] of Code[10];
         InventoryQty_G: array[3, 30] of Decimal;
@@ -358,12 +362,12 @@ table 5079291 "BET FN Distribution Hdr Sale"
         DistributionHeader_GT := Rec;
         FashionSetup_GT.Get();
         FashionSetup_GT.TestField(Distributions);
-        if NoSeriesMgmt_GC.SelectSeries(FashionSetup_GT.Distributions, OldDistributionHeader_PT."No. Series",
+        if NoSeries.LookupRelatedNoSeries(FashionSetup_GT.Distributions, OldDistributionHeader_PT."No. Series",
            DistributionHeader_GT."No. Series")
         then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField(Distributions);
-            NoSeriesMgmt_GC.SetSeries(DistributionHeader_GT."No.");
+            NoSeries.GetNextNo(DistributionHeader_GT."No.");
             Rec := DistributionHeader_GT;
             exit(true);
         end;

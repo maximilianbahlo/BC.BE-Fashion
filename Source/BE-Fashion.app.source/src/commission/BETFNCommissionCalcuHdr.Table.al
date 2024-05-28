@@ -342,14 +342,18 @@ table 5079327 "BET FN Commission Calcu Hdr"
     trigger OnInsert()
     var
         CommissionSetup_LT: Record "BET FN Commission Setup";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if "No." = '' then begin
             CommissionSetup_LT.Get();
             if CommissionSetup_LT."Commission Nos." = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN Commission Setup", CommissionSetup_LT.FieldNo("Commission Nos."));
-            NoSeriesManagement_LC.InitSeries(CommissionSetup_LT."Commission Nos.", xRec."No. Series", "Creation Date", "No.", "No. Series");
+            if NoSeries.AreRelated(CommissionSetup_LT."Commission Nos.", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := CommissionSetup_LT."Commission Nos.";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
     end;
 
@@ -361,16 +365,16 @@ table 5079327 "BET FN Commission Calcu Hdr"
     procedure AssistEdit(CommisionHeader_PT: Record "BET FN Commission Calcu Hdr"): Boolean
     var
         CommissionSetup_LT: Record "BET FN Commission Setup";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         CommissionSetup_LT.Get();
         if CommissionSetup_LT."Commission Nos." = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Commission Setup", CommissionSetup_LT.FieldNo("Commission Nos."));
-        if NoSeriesManagement_LC.SelectSeries(CommissionSetup_LT."Commission Nos.",
+        if NoSeries.LookupRelatedNoSeries(CommissionSetup_LT."Commission Nos.",
                                               CommisionHeader_PT."No. Series",
                                               "No. Series") then begin
-            NoSeriesManagement_LC.SetSeries("No.");
+            NoSeries.GetNextNo("No.");
             exit(true);
         end;
     end;

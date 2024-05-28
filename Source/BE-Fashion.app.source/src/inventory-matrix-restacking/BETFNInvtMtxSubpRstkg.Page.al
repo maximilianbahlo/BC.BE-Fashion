@@ -2183,7 +2183,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         InvRestackingLines_LT: Record "BET FN Inventory Rstkg Lns";
         RegInvRestackingLines_LT: Record "BET FN Regd Invt Rstkg Lns";
         ConfirmManagement: Codeunit "Confirm Management";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         RegistrationNo_L: Code[20];
         FinishRestackingQst: Label 'Finish restacking?';
@@ -2255,7 +2255,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         FashionSetup_LT.Get();
         if FashionSetup_LT."Reg. Inv. Restacking Nos." = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Reg. Inv. Restacking Nos."));
-        RegistrationNo_L := NoSeriesMgt_LC.GetNextNo(FashionSetup_LT."Reg. Inv. Restacking Nos.", WorkDate(), true);
+        RegistrationNo_L := NoSeries.GetNextNo(FashionSetup_LT."Reg. Inv. Restacking Nos.", WorkDate(), true);
 
         InvRestackingLines_LT.Reset();
         InvRestackingLines_LT.SetRange("User ID", UserId());

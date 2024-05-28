@@ -23,11 +23,11 @@ table 5079396 "BET FN Replenishment Header"
             trigger OnValidate()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
-                NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+                NoSeries: Codeunit "No. Series";
             begin
                 if "No." <> xRec."No." then begin
                     FashionSetup_LT.Get();
-                    NoSeriesMgt_LC.TestManual(FashionSetup_LT.Replenishments);
+                    NoSeries.TestManual(FashionSetup_LT.Replenishments);
                     "No. Series" := '';
                 end;
             end;
@@ -218,14 +218,18 @@ table 5079396 "BET FN Replenishment Header"
     trigger OnInsert()
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
         if "No." = '' then begin
             if FashionSetup_LT."Replenishments" = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Replenishments"));
-            NoSeriesMgt_LC.InitSeries(FashionSetup_LT.Replenishments, xRec."No. Series", 0D, "No.", "No. Series");
+            if NoSeries.AreRelated(FashionSetup_LT.Replenishments, xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup_LT.Replenishments;
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
         "Create Date" := WorkDate();
         "Create Time" := Time();
@@ -244,20 +248,20 @@ table 5079396 "BET FN Replenishment Header"
     procedure AssistEdit(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         ReplenishmentHeader_GT := Rec;
         FashionSetup_LT.Get();
         if FashionSetup_LT."Replenishments" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Replenishments"));
-        if NoSeriesMgt_LC.SelectSeries(FashionSetup_LT.Replenishments, ReplenishmentHeader_PT."No. Series",
+        if NoSeries.LookupRelatedNoSeries(FashionSetup_LT.Replenishments, ReplenishmentHeader_PT."No. Series",
            ReplenishmentHeader_GT."No. Series")
         then begin
             FashionSetup_LT.Get();
             if FashionSetup_LT."Replenishments" = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Replenishments"));
-            NoSeriesMgt_LC.SetSeries(ReplenishmentHeader_GT."No.");
+            NoSeries.GetNextNo(ReplenishmentHeader_GT."No.");
             Rec := ReplenishmentHeader_GT;
             exit(true);
         end;

@@ -1418,7 +1418,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         SalesHeader_LT: Record "Sales Header";
         SalesLine_LT: Record "Sales Line";
         DialogManagement_LC: Codeunit "BET FN Dialog Mgt";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         ReleaseSalesDoc_LC: Codeunit "Release Sales Document";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         SalesCreditMemo_LP: Page "Sales Credit Memo";
@@ -1446,7 +1446,11 @@ codeunit 5079326 "BET FN Commission Mgt"
 
         SalesHeader_LT.Init();
         SalesHeader_LT."No." := '';
-        NoSeriesMgt_LC.InitSeries(CommissionSetup_LT."Account Document Nos.", '', WorkDate(), SalesHeader_LT."No.", SalesHeader_LT."No. Series");
+        if NoSeries.AreRelated(CommissionSetup_LT."Account Document Nos.", '') then
+            SalesHeader_LT."No. Series" := ''
+        else
+            SalesHeader_LT."No. Series" := CommissionSetup_LT."Account Document Nos.";
+        SalesHeader_LT."No." := NoSeries.GetNextNo(SalesHeader_LT."No. Series", WorkDate());
         SalesHeader_LT.Validate("Document Type", SalesHeader_LT."Document Type"::"Credit Memo");
         SalesHeader_LT.Insert(true);
 
@@ -1509,7 +1513,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         PurchaseHeader_LT: Record "Purchase Header";
         PurchaseLine_LT: Record "Purchase Line";
         DialogManagement_LC: Codeunit "BET FN Dialog Mgt";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         ReleasePurchDoc_LC: Codeunit "Release Purchase Document";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         FashionPurchaseInvoice_LP: Page "Purchase Invoice";
@@ -1538,7 +1542,11 @@ codeunit 5079326 "BET FN Commission Mgt"
 
         PurchaseHeader_LT.Init();
         PurchaseHeader_LT."No." := '';
-        NoSeriesMgt_LC.InitSeries(CommissionSetup_LT."Account Document Nos.", '', WorkDate(), PurchaseHeader_LT."No.", PurchaseHeader_LT."No. Series");
+        if NoSeries.AreRelated(CommissionSetup_LT."Account Document Nos.", '') then
+            PurchaseHeader_LT."No. Series" := ''
+        else
+            PurchaseHeader_LT."No. Series" := CommissionSetup_LT."Account Document Nos.";
+        PurchaseHeader_LT."No." := NoSeries.GetNextNo(PurchaseHeader_LT."No. Series", WorkDate());
         PurchaseHeader_LT.Validate("Document Type", PurchaseHeader_LT."Document Type"::Invoice);
         PurchaseHeader_LT.Insert(true);
 

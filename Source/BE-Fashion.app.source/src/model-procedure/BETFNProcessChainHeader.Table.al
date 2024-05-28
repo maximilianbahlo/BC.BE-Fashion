@@ -25,7 +25,7 @@ table 5138688 "BET FN Process Chain Header"
                 FashionSetup_GT.Get();
                 FashionSetup_GT.TestField("Process Chain Nos.");
                 if "No." <> xRec."No." then begin
-                    NoSeriesMgt_GC.TestManual(FashionSetup_GT."Process Chain Nos.");
+                    NoSeries.TestManual(FashionSetup_GT."Process Chain Nos.");
                     "No. Series" := '';
                 end;
             end;
@@ -280,7 +280,11 @@ table 5138688 "BET FN Process Chain Header"
         FashionSetup_GT.Get();
         if "No." = '' then begin
             FashionSetup_GT.TestField("Process Chain Nos.");
-            NoSeriesMgt_GC.InitSeries(FashionSetup_GT."Process Chain Nos.", xRec."No. Series", 0D, "No.", "No. Series");
+            if NoSeries.AreRelated(FashionSetup_GT."Process Chain Nos.", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup_GT."Process Chain Nos.";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
     end;
 
@@ -293,15 +297,15 @@ table 5138688 "BET FN Process Chain Header"
 
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
-        NoSeriesMgt_GC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
 
     procedure AssistEdit(): Boolean
     begin
         FashionSetup_GT.Get();
         FashionSetup_GT.TestField("Process Chain Nos.");
-        if NoSeriesMgt_GC.SelectSeries(FashionSetup_GT."Process Chain Nos.", xRec."No. Series", "No. Series")
+        if NoSeries.LookupRelatedNoSeries(FashionSetup_GT."Process Chain Nos.", xRec."No. Series", "No. Series")
         then begin
-            NoSeriesMgt_GC.SetSeries("No.");
+            NoSeries.GetNextNo("No.");
             exit(true);
         end;
     end;

@@ -301,12 +301,15 @@ codeunit 5079300 "BET FN Create Items From Order"
     procedure CreateNewItemNo(ItemCategoryCode: Code[10]; var NoSeriesCode: Code[10]) NewItemNo: Code[20]
     var
         InventorySetup: Record "Inventory Setup";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
     begin
         InventorySetup.Get();
         InventorySetup.TestField("Item Nos.");
-        NoSeriesManagement.InitSeries(InventorySetup."Item Nos.", '', 0D, NewItemNo, InventorySetup."Item Nos.");
-        NoSeriesCode := InventorySetup."Item Nos.";
+        if NoSeries.AreRelated(InventorySetup."Item Nos.", '') then
+            NoSeriesCode := ''
+        else
+            NoSeriesCode := InventorySetup."Item Nos.";
+        NewItemNo := NoSeries.GetNextNo(NoSeriesCode);
         exit(NewItemNo);
     end;
 

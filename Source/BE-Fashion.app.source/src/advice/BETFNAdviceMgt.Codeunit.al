@@ -287,7 +287,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         WhseReceiptLine_LT: Record "Warehouse Receipt Line";
         WHSPostMgt_LC: Codeunit "BET FN Whse Posting Mgt";
         ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         WhsePostReceipt_LC: Codeunit "Whse.-Post Receipt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         FinishAdviceAfterTransfer_L: Boolean;
@@ -315,7 +315,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         WHSPostMgt_LC.AdvicePostingPreparePosting(AdviceHeader_LT);
 
         AdviceHeader_LT."Shipping No. Series" := FashionSetup_LT."Posted Advice Nos.";
-        AdviceHeader_LT."Shipping No." := NoSeriesManagement_LC.GetNextNo(AdviceHeader_LT."Shipping No. Series", WorkDate(), true);
+        AdviceHeader_LT."Shipping No." := NoSeries.GetNextNo(AdviceHeader_LT."Shipping No. Series", WorkDate(), true);
 
         if IsCalledFromWhseRcptPosting_G then begin
             CodeBuffer_L := AdviceHeader_LT."Shipping No.";  // BEDAV SF 18.05.16 Damit auf geb. WE Zeile auch geb. Herkunftsnr. gefüllt
@@ -969,7 +969,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         UserSetup_LT: Record "User Setup";
         WhseRequest_LT: Record "Warehouse Request";
         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         RecordRef_LRR: RecordRef;
         IsHandled: Boolean;
@@ -996,7 +996,7 @@ codeunit 5079203 "BET FN Advice Mgt"
             if FashionSetup_LT."Posted Advice Nos." = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Posted Advice Nos."));
             AdviceHeader_PT."Shipping No. Series" := FashionSetup_LT."Posted Advice Nos.";
-            AdviceHeader_PT."Shipping No." := NoSeriesManagement_LC.GetNextNo(AdviceHeader_PT."Shipping No. Series", WorkDate(), true);
+            AdviceHeader_PT."Shipping No." := NoSeries.GetNextNo(AdviceHeader_PT."Shipping No. Series", WorkDate(), true);
         end;
 
         AdviceHeader_PT.Modify();

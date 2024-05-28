@@ -124,7 +124,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         DstPurchaseLine_LT: Record "Purchase Line";
         SrcPurchaseLine_LT: Record "Purchase Line";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         IsHandled: Boolean;
         OrderCreated_L: Boolean;
         VariantArray_L: array[40] of Code[10];
@@ -180,7 +180,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
                                 if BETFNFashionSetup."Split Order Nos." = '' then
                                     DstPurchaseHeader_LT."No." := SrcPurchaseHeader_LT."No." + '+' + Format(SplitNo_L)
                                 else
-                                    DstPurchaseHeader_LT."No." := NoSeriesManagement.GetNextNo(BETFNFashionSetup."Split Order Nos.", WorkDate(), true);
+                                    DstPurchaseHeader_LT."No." := NoSeries.GetNextNo(BETFNFashionSetup."Split Order Nos.", WorkDate(), true);
 
                             DstPurchaseHeader_LT."Buy-from Vendor No." := '';
                             DstPurchaseHeader_LT.Insert();

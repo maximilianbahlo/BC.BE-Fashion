@@ -371,30 +371,34 @@ table 5079418 "BET FN Advice Header"
     trigger OnInsert()
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if "No." = '' then begin
             FashionSetup_LT.Get();
             if FashionSetup_LT."Advices" = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Advices"));
-            NoSeriesMgt_LC.InitSeries(FashionSetup_LT.Advices, xRec."No. Series", WorkDate(), "No.", "No. Series");
+            if NoSeries.AreRelated(FashionSetup_LT.Advices, xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup_LT.Advices;
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
     end;
 
     procedure AssistEdit(OldQualityControlHeader_PT: Record "BET FN Advice Header"): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
         if FashionSetup_LT."Advices" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Advices"));
-        if NoSeriesMgt_LC.SelectSeries(FashionSetup_LT.Advices,
+        if NoSeries.LookupRelatedNoSeries(FashionSetup_LT.Advices,
            OldQualityControlHeader_PT."No. Series", "No. Series")
         then begin
-            NoSeriesMgt_LC.SetSeries("No.");
+            NoSeries.GetNextNo("No.");
             exit(true);
         end;
     end;

@@ -17,11 +17,11 @@ table 5594100 "BET FN Pull Back Header"
             trigger OnValidate()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
-                NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+                NoSeries: Codeunit "No. Series";
             begin
                 FashionSetup_LT.Get();
                 if "No." <> xRec."No." then begin
-                    NoSeriesMgt_LC.TestManual(FashionSetup_LT."Pull Back Nos.");
+                    NoSeries.TestManual(FashionSetup_LT."Pull Back Nos.");
                     "No. Series" := '';
                 end;
             end;
@@ -349,14 +349,18 @@ table 5594100 "BET FN Pull Back Header"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         UserSetup_LT: Record "User Setup";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
         if "No." = '' then begin
             if FashionSetup_LT."Pull Back Nos." = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Pull Back Nos."));
-            NoSeriesMgt_LC.InitSeries(FashionSetup_LT."Pull Back Nos.", xRec."No. Series", WorkDate(), "No.", "No. Series");
+            if NoSeries.AreRelated(FashionSetup_LT."Pull Back Nos.", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup_LT."Pull Back Nos.";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
 
         if not UserSetup_LT.Get(UserId()) then
@@ -375,16 +379,16 @@ table 5594100 "BET FN Pull Back Header"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         PullBackHeader_LT: Record "BET FN Pull Back Header";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
         PullBackHeader_LT := Rec;
         if FashionSetup_LT."Pull Back Nos." = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Pull Back Nos."));
-        if NoSeriesMgt_LC.SelectSeries(FashionSetup_LT."Pull Back Nos.", OldPullBackHeader_PT."No. Series", PullBackHeader_LT."No. Series")
+        if NoSeries.LookupRelatedNoSeries(FashionSetup_LT."Pull Back Nos.", OldPullBackHeader_PT."No. Series", PullBackHeader_LT."No. Series")
         then begin
-            NoSeriesMgt_LC.SetSeries(PullBackHeader_LT."No.");
+            NoSeries.GetNextNo(PullBackHeader_LT."No.");
             Rec := PullBackHeader_LT;
             exit(true);
         end;

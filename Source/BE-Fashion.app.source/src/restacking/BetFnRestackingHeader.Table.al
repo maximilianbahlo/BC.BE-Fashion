@@ -17,11 +17,11 @@ table 5594111 "BET FN Restacking Header"
             trigger OnValidate()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
-                NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+                NoSeries: Codeunit "No. Series";
             begin
                 FashionSetup_LT.Get();
                 if "No." <> xRec."No." then begin
-                    NoSeriesMgt_LC.TestManual(FashionSetup_LT."Restacking Nos.");
+                    NoSeries.TestManual(FashionSetup_LT."Restacking Nos.");
                     "No. Series" := '';
                 end;
             end;
@@ -420,14 +420,18 @@ table 5594111 "BET FN Restacking Header"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         UserSetup_LT: Record "User Setup";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
         if "No." = '' then begin
             if FashionSetup_LT."Restacking Nos." = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Restacking Nos."));
-            NoSeriesMgt_LC.InitSeries(FashionSetup_LT."Restacking Nos.", xRec."No. Series", WorkDate(), "No.", "No. Series");
+            if NoSeries.AreRelated(FashionSetup_LT."Restacking Nos.", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup_LT."Restacking Nos.";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
 
         if "Central Warehouse" = '' then
@@ -459,16 +463,16 @@ table 5594111 "BET FN Restacking Header"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         RestackingHeader_LT: Record "BET FN Restacking Header";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
         RestackingHeader_LT := Rec;
         if FashionSetup_LT."Restacking Nos." = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Restacking Nos."));
-        if NoSeriesMgt_LC.SelectSeries(FashionSetup_LT."Restacking Nos.", RestackingHeader_PT."No. Series", RestackingHeader_LT."No. Series")
+        if NoSeries.LookupRelatedNoSeries(FashionSetup_LT."Restacking Nos.", RestackingHeader_PT."No. Series", RestackingHeader_LT."No. Series")
         then begin
-            NoSeriesMgt_LC.SetSeries(RestackingHeader_LT."No.");
+            NoSeries.GetNextNo(RestackingHeader_LT."No.");
             Rec := RestackingHeader_LT;
             exit(true);
         end;

@@ -22,12 +22,12 @@ table 5407653 "BET FN Logistic Correction Hdr"
 
             trigger OnValidate()
             var
-                NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+                NoSeries: Codeunit "No. Series";
             begin
                 FashionSetup_GT.Get();
                 if "No." <> xRec."No." then begin
                     FashionSetup_GT.TestField("Logistic Corr. Nos.");
-                    NoSeriesMgt_LC.TestManual(FashionSetup_GT."Logistic Corr. Nos.");
+                    NoSeries.TestManual(FashionSetup_GT."Logistic Corr. Nos.");
                     "No. Series" := '';
                 end;
             end;
@@ -225,12 +225,16 @@ table 5407653 "BET FN Logistic Correction Hdr"
 
     trigger OnInsert()
     var
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
     begin
         FashionSetup_GT.Get();
         if "No." = '' then begin
             TestNoSeries();
-            NoSeriesMgt_LC.InitSeries(GetNoSeriesCode(), xRec."No. Series", 0D, "No.", "No. Series");
+            if NoSeries.AreRelated(GetNoSeriesCode(), xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := GetNoSeriesCode();
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
 
         "Document Date" := WorkDate();
@@ -263,14 +267,14 @@ table 5407653 "BET FN Logistic Correction Hdr"
 
     procedure AssistEdit(OldLogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"): Boolean
     var
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
     begin
         LogisticCorrectionHeader_GT := Rec;
         TestNoSeries();
-        if NoSeriesMgt_LC.SelectSeries(
+        if NoSeries.LookupRelatedNoSeries(
              GetNoSeriesCode(), OldLogisticCorrectionHeader_PT."No. Series", LogisticCorrectionHeader_GT."No. Series")
         then begin
-            NoSeriesMgt_LC.SetSeries(LogisticCorrectionHeader_GT."No.");
+            NoSeries.GetNextNo(LogisticCorrectionHeader_GT."No.");
             Rec := LogisticCorrectionHeader_GT;
             exit(true);
         end;

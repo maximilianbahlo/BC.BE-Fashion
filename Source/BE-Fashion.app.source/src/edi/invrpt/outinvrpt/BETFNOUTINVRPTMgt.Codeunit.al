@@ -973,7 +973,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         Location: Record Location;
         BETFNEDISetup: Record "BET FN EDI Setup";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNOUTINVRPTCalcInv: Query "BET FN OUT INVRPT Calc. Inv.";
         IsHandled: Boolean;
@@ -1029,7 +1029,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                 Clear(BETFNEDIExportEntry);
                 BETFNEDIExportEntry."Entry No." := EntryNo;
                 if BETFNEDISetup."OUT INVRPT Full Export-Nos." <> '' then
-                    BETFNEDIExportEntry."Document No." := NoSeriesManagement.GetNextNo(BETFNEDISetup."OUT INVRPT Full Export-Nos.", WorkDate(), true);
+                    BETFNEDIExportEntry."Document No." := NoSeries.GetNextNo(BETFNEDISetup."OUT INVRPT Full Export-Nos.", WorkDate(), true);
                 BETFNEDIExportEntry."EDI Export Entry Type" := BETFNEDIExportEntry."EDI Export Entry Type"::"OUT INVRPT";
                 BETFNEDIExportEntry."OUT INVRPT Type" := BETFNEDIExportEntry."OUT INVRPT Type"::Inventory;
                 BETFNEDIExportEntry."OUT INVRPT Document Type" := BETFNEDIPartner."OUT INVRPT Phy. Inv. Doc Type";

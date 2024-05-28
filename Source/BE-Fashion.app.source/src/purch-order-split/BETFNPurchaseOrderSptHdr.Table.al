@@ -20,7 +20,7 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
                 if "No." <> xRec."No." then begin
                     FashionSetup_GT.Get();
                     FashionSetup_GT.TestField("Delivery Distribution Nos.");
-                    NoSeriesManagement_GC.TestManual(FashionSetup_GT."Delivery Distribution Nos.");
+                    NoSeries.TestManual(FashionSetup_GT."Delivery Distribution Nos.");
                     "No. Series" := '';
                 end;
             end;
@@ -229,7 +229,11 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         FashionSetup_GT.Get();
         if "No." = '' then begin
             FashionSetup_GT.TestField("Delivery Distribution Nos.");
-            NoSeriesManagement_GC.InitSeries(FashionSetup_GT."Delivery Distribution Nos.", xRec."No. Series", 0D, "No.", "No. Series");
+            if NoSeries.AreRelated(FashionSetup_GT."Delivery Distribution Nos.", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup_GT."Delivery Distribution Nos.";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
     end;
 
@@ -240,7 +244,7 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
 
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
-        NoSeriesManagement_GC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
 
     procedure AssistEdit(OldPurchaseOrderSplitHeader_PT: Record "BET FN Purchase Order Spt Hdr"): Boolean
     var
@@ -249,8 +253,8 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         PurchaseOrderSplitHeader_LT := Rec;
         FashionSetup_GT.Get();
         FashionSetup_GT.TestField("Delivery Distribution Nos.");
-        if NoSeriesManagement_GC.SelectSeries(FashionSetup_GT."Delivery Distribution Nos.", OldPurchaseOrderSplitHeader_PT."No. Series", PurchaseOrderSplitHeader_LT."No. Series") then begin
-            NoSeriesManagement_GC.SetSeries(PurchaseOrderSplitHeader_LT."No.");
+        if NoSeries.LookupRelatedNoSeries(FashionSetup_GT."Delivery Distribution Nos.", OldPurchaseOrderSplitHeader_PT."No. Series", PurchaseOrderSplitHeader_LT."No. Series") then begin
+            NoSeries.GetNextNo(PurchaseOrderSplitHeader_LT."No.");
             Rec := PurchaseOrderSplitHeader_LT;
             exit(true);
         end;

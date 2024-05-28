@@ -22,7 +22,7 @@ table 5232710 "BET FN Order Proposal Header"
             begin
                 if "No." <> xRec."No." then begin
                     FashionSetup_GT.Get();
-                    NoSeriesMgt_GC.TestManual(FashionSetup_GT."Order Proposal Nos.");
+                    NoSeries.TestManual(FashionSetup_GT."Order Proposal Nos.");
                     "No. Series" := '';
                 end;
             end;
@@ -287,7 +287,11 @@ table 5232710 "BET FN Order Proposal Header"
         FashionSetup_GT.Get();
         if "No." = '' then begin
             FashionSetup_GT.TestField("Order Proposal Nos.");
-            NoSeriesMgt_GC.InitSeries(FashionSetup_GT."Order Proposal Nos.", xRec."No. Series", 0D, "No.", "No. Series");
+            if NoSeries.AreRelated(FashionSetup_GT."Order Proposal Nos.", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup_GT."Order Proposal Nos.";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
         "Creation Date" := WorkDate();
         "Creation Time" := Time();
@@ -302,7 +306,7 @@ table 5232710 "BET FN Order Proposal Header"
 
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
-        NoSeriesMgt_GC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     procedure AssistEdit(OldOrderProposalHeader_PT: Record "BET FN Order Proposal Header"): Boolean
@@ -312,10 +316,10 @@ table 5232710 "BET FN Order Proposal Header"
         OrderProposalHeader_LT := Rec;
         FashionSetup_GT.Get();
         FashionSetup_GT.TestField("Order Proposal Nos.");
-        if NoSeriesMgt_GC.SelectSeries(FashionSetup_GT."Order Proposal Nos.", OldOrderProposalHeader_PT."No. Series", OrderProposalHeader_LT."No. Series") then begin
+        if NoSeries.LookupRelatedNoSeries(FashionSetup_GT."Order Proposal Nos.", OldOrderProposalHeader_PT."No. Series", OrderProposalHeader_LT."No. Series") then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField("Order Proposal Nos.");
-            NoSeriesMgt_GC.SetSeries(OrderProposalHeader_LT."No.");
+            NoSeries.GetNextNo(OrderProposalHeader_LT."No.");
             Rec := OrderProposalHeader_LT;
             exit(true);
         end;

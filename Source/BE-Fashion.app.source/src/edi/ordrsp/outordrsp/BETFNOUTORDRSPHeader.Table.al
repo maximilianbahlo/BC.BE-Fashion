@@ -141,14 +141,18 @@ table 5079473 "BET FN OUT ORDRSP Header"
     trigger OnInsert()
     var
         EDISetup_LT: Record "BET FN EDI Setup";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if "No." = '' then begin
             EDISetup_LT.Get();
             if EDISetup_LT."OUT ORDRSP-Nos." = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("OUT ORDRSP-Nos."));
-            NoSeriesMgt_LC.InitSeries(EDISetup_LT."OUT ORDRSP-Nos.", xRec."No. Series", WorkDate(), "No.", "No. Series");
+            if NoSeries.AreRelated(EDISetup_LT."OUT ORDRSP-Nos.", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := EDISetup_LT."OUT ORDRSP-Nos.";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
     end;
 }

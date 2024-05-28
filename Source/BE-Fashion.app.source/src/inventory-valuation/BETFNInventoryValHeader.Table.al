@@ -21,7 +21,7 @@ table 5594080 "BET FN Inventory Val. Header"
             begin
                 if "No." <> xRec."No." then begin
                     FashionSetup_GT.Get();
-                    NoSeriesManagement_GC.TestManual(FashionSetup_GT."Inventory Valuation Nos.");
+                    NoSeries.TestManual(FashionSetup_GT."Inventory Valuation Nos.");
                     "No. Series" := '';
                 end;
             end;
@@ -262,7 +262,11 @@ table 5594080 "BET FN Inventory Val. Header"
 
         if "No." = '' then begin
             FashionSetup_GT.TestField("Inventory Valuation Nos.");
-            NoSeriesManagement_GC.InitSeries(FashionSetup_GT."Inventory Valuation Nos.", xRec."No. Series", 0D, "No.", "No. Series");
+            if NoSeries.AreRelated(FashionSetup_GT."Inventory Valuation Nos.", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup_GT."Inventory Valuation Nos.";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
 
         "Creation Date" := WorkDate();
@@ -279,14 +283,14 @@ table 5594080 "BET FN Inventory Val. Header"
 
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
-        NoSeriesManagement_GC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
 
     procedure AssistEdit(): Boolean
     begin
         FashionSetup_GT.Get();
         FashionSetup_GT.TestField("Inventory Valuation Nos.");
-        if NoSeriesManagement_GC.SelectSeries(FashionSetup_GT."Inventory Valuation Nos.", xRec."No. Series", "No. Series") then begin
-            NoSeriesManagement_GC.SetSeries("No.");
+        if NoSeries.LookupRelatedNoSeries(FashionSetup_GT."Inventory Valuation Nos.", xRec."No. Series", "No. Series") then begin
+            NoSeries.GetNextNo("No.");
             exit(true);
         end;
     end;

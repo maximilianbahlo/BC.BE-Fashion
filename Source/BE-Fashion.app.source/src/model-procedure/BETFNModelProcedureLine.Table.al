@@ -477,7 +477,7 @@ table 5138678 "BET FN Model Procedure Line"
         PurchHead_LT: Record "Purchase Header";
         PurchLine_LT: Record "Purchase Line";
         PurchSetup_LT: Record "Purchases & Payables Setup";
-        NoSerMngt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         F_L: Dialog;
         I_L: Integer;
         LineNo_L: Integer;
@@ -501,7 +501,7 @@ table 5138678 "BET FN Model Procedure Line"
 
         PurchHead_LT.Init();
         PurchHead_LT."Document Type" := PurchHead_LT."Document Type"::Order;
-        PurchHead_LT."No." := NoSerMngt_LC.GetNextNo(PDM_Production_Setup_LT."Sample Orders", WorkDate(), true);
+        PurchHead_LT."No." := NoSeries.GetNextNo(PDM_Production_Setup_LT."Sample Orders", WorkDate(), true);
 
         PurchSetup_LT.Get();
         PurchSetup_LT.TestField("Order Nos.");
@@ -885,7 +885,7 @@ table 5138678 "BET FN Model Procedure Line"
         SalesSetup_LT: Record "Sales & Receivables Setup";
         SalesHead_LT: Record "Sales Header";
         SalesLine_LT: Record "Sales Line";
-        NoSerMngt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         F_L: Dialog;
         I_L: Integer;
         LineNo_L: Integer;
@@ -910,7 +910,7 @@ table 5138678 "BET FN Model Procedure Line"
 
         SalesHead_LT.Init();
         SalesHead_LT."Document Type" := SalesHead_LT."Document Type"::Order;
-        SalesHead_LT."No." := NoSerMngt_LC.GetNextNo(PDM_Production_Setup_LT."Sample Orders", WorkDate(), true);
+        SalesHead_LT."No." := NoSeries.GetNextNo(PDM_Production_Setup_LT."Sample Orders", WorkDate(), true);
 
         SalesSetup_LT.Get();
         SalesSetup_LT.TestField("Order Nos.");

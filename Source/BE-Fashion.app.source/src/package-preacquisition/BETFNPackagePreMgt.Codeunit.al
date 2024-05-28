@@ -600,14 +600,18 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
                                              BETFNPackagePreSetup: Record "BET FN Package Pre. Setup")
     var
         Vendor: Record Vendor;
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         IsHandled: Boolean;
     begin
         Clear(BETFNWhseReceiptPHeader);
         BETFNWhseReceiptPHeader.Init();
         OnCreateWhseReceiptPackageHeaderBeforeNoSeries(BETFNWhseReceiptPHeader, VendorNo, PackagePreNo, BETFNPackagePreSetup, IsHandled);
         if not IsHandled then
-            NoSeriesManagement.InitSeries(BETFNPackagePreSetup."Whse. Receipt Package Nos.", '', WorkDate(), BETFNWhseReceiptPHeader."No.", BETFNWhseReceiptPHeader."No. Series");
+            if NoSeries.AreRelated(BETFNPackagePreSetup."Whse. Receipt Package Nos.", '') then
+                BETFNWhseReceiptPHeader."No. Series" := ''
+            else
+                BETFNWhseReceiptPHeader."No. Series" := BETFNPackagePreSetup."Whse. Receipt Package Nos.";
+        BETFNWhseReceiptPHeader."No." := NoSeries.GetNextNo(BETFNWhseReceiptPHeader."No. Series", WorkDate());
         BETFNWhseReceiptPHeader."Vendor No." := VendorNo;
         Vendor.Get(VendorNo);
         BETFNWhseReceiptPHeader."Vendor Name" := Vendor.Name;

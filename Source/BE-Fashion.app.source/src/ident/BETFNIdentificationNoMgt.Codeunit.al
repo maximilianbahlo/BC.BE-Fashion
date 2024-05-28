@@ -1213,7 +1213,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
         IdentCard_LT: Record "BET FN Identification Card";
         Item_LT: Record Item;
         ItemTrackingCode_LT: Record "Item Tracking Code";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         CreateLotNo_L: Boolean;
         LotNo_L: Code[20];
     begin
@@ -1224,11 +1224,11 @@ codeunit 5079473 "BET FN Identification No Mgt"
             CreateLotNo_L := ItemTrackingCode_LT."Lot Specific Tracking";
             if CreateLotNo_L then begin
                 Item_LT.TestField("Lot Nos.");
-                LotNo_L := NoSeriesManagement_LC.GetNextNo(Item_LT."Lot Nos.", WorkDate(), true);
+                LotNo_L := NoSeries.GetNextNo(Item_LT."Lot Nos.", WorkDate(), true);
             end;
             while QtyToCreate_P > 0 do begin
                 IdentCard_LT.Init();
-                IdentCard_LT."No." := NoSeriesManagement_LC.GetNextNo(Item_LT."Serial Nos.", WorkDate(), true);
+                IdentCard_LT."No." := NoSeries.GetNextNo(Item_LT."Serial Nos.", WorkDate(), true);
                 IdentCard_LT."Main Ident No." := LotNo_L;
                 IdentCard_LT."Inventory Posting Group" := Item_LT."Inventory Posting Group";
                 AddIdentCardFieldsFromPurchLine(IdentCard_LT, PurchaseLine_PT);
@@ -1239,7 +1239,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
         end else begin
             Item_LT.TestField("Lot Nos.");
             IdentCard_LT.Init();
-            IdentCard_LT."No." := NoSeriesManagement_LC.GetNextNo(Item_LT."Lot Nos.", WorkDate(), true);
+            IdentCard_LT."No." := NoSeries.GetNextNo(Item_LT."Lot Nos.", WorkDate(), true);
             IdentCard_LT."Main Ident No." := IdentCard_LT."No.";
             IdentCard_LT."Inventory Posting Group" := Item_LT."Inventory Posting Group";
             AddIdentCardFieldsFromPurchLine(IdentCard_LT, PurchaseLine_PT);

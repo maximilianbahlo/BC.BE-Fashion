@@ -94,7 +94,7 @@ table 5138689 "BET FN Admeasurement Scale"
             begin
                 // beterna FD 21.06.17...
                 if "No." <> xRec."No." then begin
-                    NoSeriesManagementGlobal.TestManual(GetNoSeriesCode());
+                    NoSeries.TestManual(GetNoSeriesCode());
                     "No. Series" := '';
                 end;
                 // ...beterna FD 21.06.17
@@ -214,8 +214,13 @@ table 5138689 "BET FN Admeasurement Scale"
         BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
     begin
         // beterna FD 21.06.17...
-        if "No." = '' then
-            NoSeriesManagementGlobal.InitSeries(GetNoSeriesCode(), xRec."No. Series", 0D, "No.", "No. Series");
+        if "No." = '' then begin
+            if NoSeries.AreRelated(GetNoSeriesCode(), xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := GetNoSeriesCode();
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
+        end;
 
         BETFNAdmeasurementScale.Reset();
         BETFNAdmeasurementScale.SetCurrentKey("Item No.", "Size Run", "Version No.");
@@ -239,7 +244,7 @@ table 5138689 "BET FN Admeasurement Scale"
         BETFNAdmeasurementScaleTxtGlobal: Record "BET FN Admeasurement Scale Txt";
         BETFNPDMSetupGlobal: Record "BET FN PDM Setup";
         ItemGlobal: Record Item;
-        NoSeriesManagementGlobal: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         StatusCheckSuspended: Boolean;
 
     /// <summary>
@@ -249,8 +254,8 @@ table 5138689 "BET FN Admeasurement Scale"
     procedure AssistEdit(): Boolean
     begin
         // beterna FD 21.06.17
-        if NoSeriesManagementGlobal.SelectSeries(GetNoSeriesCode(), xRec."No. Series", "No. Series") then begin
-            NoSeriesManagementGlobal.SetSeries("No.");
+        if NoSeries.LookupRelatedNoSeries(GetNoSeriesCode(), xRec."No. Series", "No. Series") then begin
+            NoSeries.GetNextNo("No.");
             exit(true);
         end;
     end;

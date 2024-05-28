@@ -324,29 +324,33 @@ table 5232714 "BET FN Picking Proposal Header"
     trigger OnInsert()
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
         if "No." = '' then begin
             if FashionSetup_LT."Allocations" = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Allocations"));
-            NoSeriesMgt_LC.InitSeries(FashionSetup_LT.Allocations, xRec."No. Series", "Creation Date", "No.", "No. Series");
+            if NoSeries.AreRelated(FashionSetup_LT.Allocations, xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup_LT.Allocations;
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
     end;
 
     procedure AssistEdit(OldPickingProposalHeader_PT: Record "BET FN Picking Proposal Header"): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
         if FashionSetup_LT."Allocations" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Allocations"));
-        if NoSeriesMgt_LC.SelectSeries(FashionSetup_LT.Allocations,
+        if NoSeries.LookupRelatedNoSeries(FashionSetup_LT.Allocations,
            OldPickingProposalHeader_PT."No. Series", "No. Series") then begin
-            NoSeriesMgt_LC.SetSeries("No.");
+            NoSeries.GetNextNo("No.");
             exit(true);
         end;
     end;

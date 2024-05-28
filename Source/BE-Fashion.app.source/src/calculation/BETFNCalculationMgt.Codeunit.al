@@ -387,12 +387,12 @@ codeunit 5138651 "BET FN Calculation Mgt"
         CalcHeaderCopyFromBOM_LT: Record "BET FN Calculation Header";
         CalcTemplateHeader_LT: Record "BET FN Calculation Tmplt Hdr";
         PDM_Production_Setup_LT: Record "BET FN PDM Setup";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
     begin
         PDM_Production_Setup_LT.Get();
 
         CalcHeader_LT.Init();
-        CalcHeader_LT."No." := NoSeriesMgt_LC.GetNextNo(PDM_Production_Setup_LT.Calculations, WorkDate(), true);
+        CalcHeader_LT."No." := NoSeries.GetNextNo(PDM_Production_Setup_LT.Calculations, WorkDate(), true);
         CalcHeader_LT."Item No." := ItemNo;
         CalcHeader_LT.Season := SeasonNewCalc;
         CalcHeader_LT.Insert(true);

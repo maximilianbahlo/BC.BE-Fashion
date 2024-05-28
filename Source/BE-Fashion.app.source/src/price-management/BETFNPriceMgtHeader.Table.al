@@ -29,7 +29,7 @@ table 5079251 "BET FN Price Mgt Header"
             begin
                 if "No." <> xRec."No." then begin
                     FashionSetup_LT.Get();
-                    NoSeriesMgmt_GC.TestManual(FashionSetup_LT."Retail Price Reductions");
+                    NoSeries.TestManual(FashionSetup_LT."Retail Price Reductions");
                     "No. Series" := '';
                 end;
             end;
@@ -305,7 +305,11 @@ table 5079251 "BET FN Price Mgt Header"
         if "No." = '' then begin
             if FashionSetup_LT."Retail Price Reductions" = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Reductions"));
-            NoSeriesMgmt_GC.InitSeries(FashionSetup_LT."Retail Price Reductions", xRec."No. Series", 0D, "No.", "No. Series");
+            if NoSeries.AreRelated(FashionSetup_LT."Retail Price Reductions", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup_LT."Retail Price Reductions";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
 
         "Reduction Date" := WorkDate() + 1;
@@ -327,22 +331,22 @@ table 5079251 "BET FN Price Mgt Header"
     end;
 
     var
-        NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
 
     procedure AssistEdit(PriceManagement_PT: Record "BET FN Price Mgt Header"): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
         if FashionSetup_LT."Retail Price Reductions" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Reductions"));
-        if NoSeriesManagement_LC.SelectSeries(FashionSetup_LT."Retail Price Reductions",
+        if NoSeries.LookupRelatedNoSeries(FashionSetup_LT."Retail Price Reductions",
                                               PriceManagement_PT."No. Series",
                                               "No. Series")
         then begin
-            NoSeriesManagement_LC.SetSeries("No.");
+            NoSeries.GetNextNo("No.");
             exit(true);
         end;
     end;

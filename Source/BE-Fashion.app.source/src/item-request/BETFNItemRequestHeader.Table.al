@@ -18,13 +18,13 @@ table 5079283 "BET FN Item Request Header"
             trigger OnValidate()
             var
                 BETFNItemRequestSetup: Record "BET FN Item Request Setup";
-                NoSeriesMgt: Codeunit NoSeriesManagement;
+                NoSeries: Codeunit "No. Series";
             begin
                 TestStatusOpen();
 
                 if "No." <> xRec."No." then begin
                     BETFNItemRequestSetup.Get();
-                    NoSeriesMgt.TestManual(BETFNItemRequestSetup."Item Request Nos.");
+                    NoSeries.TestManual(BETFNItemRequestSetup."Item Request Nos.");
                     "No. Series" := '';
                 end;
             end;
@@ -73,13 +73,13 @@ table 5079283 "BET FN Item Request Header"
             trigger OnValidate()
             var
                 BETFNItemRequestSetup: Record "BET FN Item Request Setup";
-                NoSeriesManagement: Codeunit NoSeriesManagement;
+                NoSeries: Codeunit "No. Series";
             begin
                 TestStatusOpen();
 
                 if "No." <> xRec."No." then begin
                     BETFNItemRequestSetup.Get();
-                    NoSeriesManagement.TestManual(BETFNItemRequestSetup."Item Request Nos.");
+                    NoSeries.TestManual(BETFNItemRequestSetup."Item Request Nos.");
                     "No. Series" := '';
                 end;
             end;
@@ -423,14 +423,18 @@ table 5079283 "BET FN Item Request Header"
     trigger OnInsert()
     var
         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
-        NoSeriesMgt: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if "No." = '' then begin
             BETFNItemRequestSetup.Get();
             if BETFNItemRequestSetup."Item Request Nos." = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN Item Request Setup", BETFNItemRequestSetup.FieldNo("Item Request Nos."));
-            NoSeriesMgt.InitSeries(BETFNItemRequestSetup."Item Request Nos.", xRec."No. Series", WorkDate(), "No.", "No. Series");
+            if NoSeries.AreRelated(BETFNItemRequestSetup."Item Request Nos.", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := BETFNItemRequestSetup."Item Request Nos.";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
         InitRecord();
     end;
@@ -501,12 +505,12 @@ table 5079283 "BET FN Item Request Header"
     procedure AssistEdit(OldItemRequest: Record "BET FN Item Request Header") Result: Boolean
     var
         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
-        NoSeriesMgt: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
     begin
         Copy(Rec);
         BETFNItemRequestSetup.Get();
-        if NoSeriesMgt.SelectSeries(BETFNItemRequestSetup."Item Request Nos.", OldItemRequest."No. Series", "No. Series") then begin
-            NoSeriesMgt.SetSeries("No.");
+        if NoSeries.LookupRelatedNoSeries(BETFNItemRequestSetup."Item Request Nos.", OldItemRequest."No. Series", "No. Series") then begin
+            NoSeries.GetNextNo("No.");
             exit(true);
         end;
     end;

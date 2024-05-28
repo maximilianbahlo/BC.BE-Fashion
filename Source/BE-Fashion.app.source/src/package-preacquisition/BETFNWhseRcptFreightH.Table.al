@@ -12,10 +12,10 @@ table 5581074 "BET FN Whse. Rcpt. Freight H."
             Caption = 'No.';
             trigger OnValidate()
             var
-                NoSeriesManagement: Codeunit NoSeriesManagement;
+                NoSeries: Codeunit "No. Series";
             begin
                 if "No." <> xRec."No." then begin
-                    NoSeriesManagement.TestManual(GetNoSeriesCode());
+                    NoSeries.TestManual(GetNoSeriesCode());
                     "No. Series" := '';
                 end;
             end;
@@ -96,12 +96,16 @@ table 5581074 "BET FN Whse. Rcpt. Freight H."
     trigger OnInsert()
     var
         UserSetup: Record "User Setup";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         IsHandled: Boolean;
     begin
         if "No." = '' then begin
             TestNoSeries();
-            NoSeriesManagement.InitSeries(GetNoSeriesCode(), xRec."No. Series", WorkDate(), "No.", "No. Series");
+            if NoSeries.AreRelated(GetNoSeriesCode(), xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := GetNoSeriesCode();
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
 
         "Created From" := CopyStr(UserId(), 1, 50);
@@ -145,11 +149,11 @@ table 5581074 "BET FN Whse. Rcpt. Freight H."
 
     procedure AssistEdit(var BETFNWhseRcptFreightH: Record "BET FN Whse. Rcpt. Freight H."; xBETFNWhseRcptFreightH: Record "BET FN Whse. Rcpt. Freight H."): Boolean
     var
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
     begin
         TestNoSeries();
-        if NoSeriesManagement.SelectSeries(GetNoSeriesCode(), xBETFNWhseRcptFreightH."No. Series", BETFNWhseRcptFreightH."No. Series") then begin
-            NoSeriesManagement.SetSeries(BETFNWhseRcptFreightH."No.");
+        if NoSeries.LookupRelatedNoSeries(GetNoSeriesCode(), xBETFNWhseRcptFreightH."No. Series", BETFNWhseRcptFreightH."No. Series") then begin
+            NoSeries.GetNextNo(BETFNWhseRcptFreightH."No.");
             exit(true);
         end;
     end;

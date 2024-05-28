@@ -112,7 +112,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
             begin
                 // beterna FD 21.06.17...
                 if "No." <> xRec."No." then begin
-                    NoSeriesManagement.TestManual(GetNoSeriesCode());
+                    NoSeries.TestManual(GetNoSeriesCode());
                     "No. Series" := '';
                 end;
                 // ...beterna FD 21.06.17
@@ -241,8 +241,13 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
     trigger OnInsert()
     begin
         // beterna FD 21.06.17...
-        if "No." = '' then
-            NoSeriesManagement.InitSeries(GetNoSeriesCode(), xRec."No. Series", 0D, "No.", "No. Series");
+        if "No." = '' then begin
+            if NoSeries.AreRelated(GetNoSeriesCode(), xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := GetNoSeriesCode();
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
+        end;
 
         // ...beterna FD 21.06.17
     end;
@@ -257,7 +262,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
 
     var
         BETFNPDMSetup: Record "BET FN PDM Setup";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
 
     /// <summary>
     /// Assist Edit.
@@ -266,8 +271,8 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
     procedure AssistEdit(): Boolean
     begin
         // beterna FD 21.06.17
-        if NoSeriesManagement.SelectSeries(GetNoSeriesCode(), xRec."No. Series", "No. Series") then begin
-            NoSeriesManagement.SetSeries("No.");
+        if NoSeries.LookupRelatedNoSeries(GetNoSeriesCode(), xRec."No. Series", "No. Series") then begin
+            NoSeries.GetNextNo("No.");
             exit(true);
         end;
     end;

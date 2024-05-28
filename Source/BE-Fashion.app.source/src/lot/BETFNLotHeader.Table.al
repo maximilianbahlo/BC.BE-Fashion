@@ -429,7 +429,7 @@ table 5079211 "BET FN Lot Header"
         LotLine_LT: Record "BET FN Lot Line";
         Item_LT: Record Item;
         CreateVariants_LC: Codeunit "BET FN Create Vrnts And More";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         Item_LT.Get(LotHead_PT."Item No.");
@@ -444,7 +444,7 @@ table 5079211 "BET FN Lot Header"
         EAN2_LT.SetRange("Lot Code", LotHead_PT."Lot Code");
         if EAN2_LT.IsEmpty() then begin
             EAN_LT.Init();
-            EAN_LT.Code := NoSeriesMgt_LC.GetNextNo(FashionSetup_LT."EAN Codes", WorkDate(), true);
+            EAN_LT.Code := NoSeries.GetNextNo(FashionSetup_LT."EAN Codes", WorkDate(), true);
             EAN_LT.Code := CreateVariants_LC.CreateNewEAN(EAN_LT.Code);
             EAN_LT."Size Run" := LotHead_PT."Size Run";
             EAN_LT."EAN Type" := EAN_LT."EAN Type"::Lot;

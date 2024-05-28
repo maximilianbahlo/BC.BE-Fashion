@@ -26,7 +26,7 @@ table 5079261 "BET FN Order Correction Header"
             begin
                 if "No." <> xRec."No." then begin
                     FashionSetup_GT.Get();
-                    NoSeriesMngmt_GC.TestManual(FashionSetup_GT."Sales Order Corrections");
+                    NoSeries.TestManual(FashionSetup_GT."Sales Order Corrections");
                     "No. Series" := '';
                 end;
             end;
@@ -235,7 +235,11 @@ table 5079261 "BET FN Order Correction Header"
         if "No." = '' then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField("Sales Order Corrections");
-            NoSeriesMngmt_GC.InitSeries(FashionSetup_GT."Sales Order Corrections", xRec."No. Series", 0D, "No.", "No. Series");
+            if NoSeries.AreRelated(FashionSetup_GT."Sales Order Corrections", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup_GT."Sales Order Corrections";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
         "Processing Date" := WorkDate();
 
@@ -250,19 +254,19 @@ table 5079261 "BET FN Order Correction Header"
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
         CorrectionDoc_GT: Record "BET FN Order Correction Header";
-        NoSeriesMngmt_GC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
 
     procedure AssistEdit(OldCorrectionDoc_PT: Record "BET FN Order Correction Header"): Boolean
     begin
         CorrectionDoc_GT := Rec;
         FashionSetup_GT.Get();
         FashionSetup_GT.TestField("Sales Order Corrections");
-        if NoSeriesMngmt_GC.SelectSeries(FashionSetup_GT."Sales Order Corrections", OldCorrectionDoc_PT."No. Series",
+        if NoSeries.LookupRelatedNoSeries(FashionSetup_GT."Sales Order Corrections", OldCorrectionDoc_PT."No. Series",
            CorrectionDoc_GT."No. Series")
         then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField("Sales Order Corrections");
-            NoSeriesMngmt_GC.SetSeries(CorrectionDoc_GT."No.");
+            NoSeries.GetNextNo(CorrectionDoc_GT."No.");
             Rec := CorrectionDoc_GT;
             exit(true);
         end;

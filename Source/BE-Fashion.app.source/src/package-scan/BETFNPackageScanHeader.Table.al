@@ -16,11 +16,11 @@ table 5079298 "BET FN Package Scan Header"
             trigger OnValidate()
             var
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
-                NoSeriesManagement: Codeunit NoSeriesManagement;
+                NoSeries: Codeunit "No. Series";
             begin
                 BETFNFashionSetup.Get();
                 if "No." <> xRec."No." then begin
-                    NoSeriesManagement.TestManual(BETFNFashionSetup."Package Scan Nos.");
+                    NoSeries.TestManual(BETFNFashionSetup."Package Scan Nos.");
                     "No. Series" := '';
                 end;
             end;
@@ -85,12 +85,16 @@ table 5079298 "BET FN Package Scan Header"
     trigger OnInsert()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
     begin
         BETFNFashionSetup.Get();
         if "No." = '' then begin
             BETFNFashionSetup.TestField("Package Scan Nos.");
-            NoSeriesManagement.InitSeries(BETFNFashionSetup."Package Scan Nos.", '', WorkDate(), "No.", "No. Series");
+            if NoSeries.AreRelated(BETFNFashionSetup."Package Scan Nos.", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := BETFNFashionSetup."Package Scan Nos.";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
     end;
 }

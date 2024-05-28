@@ -95,14 +95,18 @@ table 5079487 "BET FN EDI Event Journal"
     trigger OnInsert()
     var
         EDISetup_LT: Record "BET FN EDI Setup";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if "Event No." = '' then begin
             EDISetup_LT.Get();
             if EDISetup_LT."Event Nos." = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("Event Nos."));
-            NoSeriesMgt_LC.InitSeries(EDISetup_LT."Event Nos.", xRec."No. Series", WorkDate(), "Event No.", "No. Series");
+            if NoSeries.AreRelated(EDISetup_LT."Event Nos.", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := EDISetup_LT."Event Nos.";
+            "Event No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
     end;
 }

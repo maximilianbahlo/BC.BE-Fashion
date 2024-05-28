@@ -763,7 +763,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
 
     local procedure InsertTransShptHeader(TransferHeader: Record "Transfer Header")
     var
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
     begin
         PostedWhseShptHeader_GT.LockTable();
         TransferShipmentHeader.LockTable();
@@ -775,7 +775,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
             TransferShipmentHeader."No." := TransferHeader."BET FN Shipping No"
         else
             TransferShipmentHeader."No." :=
-            NoSeriesMgt_LC.GetNextNo(
+            NoSeries.GetNextNo(
               InvtSetup_GT."Posted Transfer Shpt. Nos.", TransferHeader."Posting Date", true);
 
         TransferShipmentHeader."BET FN Transfer From Zone Code" := TransferHeader."BET FN Transfer From Zone Code";
@@ -827,7 +827,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
 
     local procedure InsertTransRcptHeader(TransferHeader: Record "Transfer Header")
     var
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
     begin
         TransferReceiptHeader.LockTable();
         TransferReceiptHeader.Init();
@@ -838,7 +838,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
             TransferReceiptHeader."No." := TransferHeader."BET FN Receiving No"
         else
             TransferReceiptHeader."No." :=
-            NoSeriesManagement.GetNextNo(
+            NoSeries.GetNextNo(
               InvtSetup_GT."Posted Transfer Rcpt. Nos.", TransferHeader."Posting Date", true);
 
         TransferReceiptHeader."BET FN Transfer From Zone Code" := TransferHeader."BET FN Transfer From Zone Code";

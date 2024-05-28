@@ -23,7 +23,7 @@ table 5407590 "BET FN Quality Check Header"
             begin
                 if "No." <> xRec."No." then begin
                     QualityCheckSetup_GT.Get();
-                    NoSeriesMgt_GC.TestManual(QualityCheckSetup_GT."Quality Check Document Nos.");
+                    NoSeries.TestManual(QualityCheckSetup_GT."Quality Check Document Nos.");
                     "No. Series" := '';
                 end;
             end;
@@ -454,7 +454,11 @@ table 5407590 "BET FN Quality Check Header"
         if "No." = '' then begin
             QualityCheckSetup_GT.Get();
             QualityCheckSetup_GT.TestField("Quality Check Document Nos.");
-            NoSeriesMgt_GC.InitSeries(QualityCheckSetup_GT."Quality Check Document Nos.", xRec."No. Series", WorkDate(), "No.", "No. Series");
+            if NoSeries.AreRelated(QualityCheckSetup_GT."Quality Check Document Nos.", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := QualityCheckSetup_GT."Quality Check Document Nos.";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
 
         GetFirstShipmentDate(Rec);
@@ -474,14 +478,14 @@ table 5407590 "BET FN Quality Check Header"
 
     var
         QualityCheckSetup_GT: Record "BET FN Quality Check Setup";
-        NoSeriesMgt_GC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
 
     procedure AssistEdit(): Boolean
     begin
         QualityCheckSetup_GT.Get();
         QualityCheckSetup_GT.TestField("Quality Check Document Nos.");
-        if NoSeriesMgt_GC.SelectSeries(QualityCheckSetup_GT."Quality Check Document Nos.", xRec."No. Series", "No. Series") then begin
-            NoSeriesMgt_GC.SetSeries("No.");
+        if NoSeries.LookupRelatedNoSeries(QualityCheckSetup_GT."Quality Check Document Nos.", xRec."No. Series", "No. Series") then begin
+            NoSeries.GetNextNo("No.");
             exit(true);
         end;
     end;

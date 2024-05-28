@@ -79,7 +79,7 @@ codeunit 5079410 "BET FN Item Functions"
         ItemVariant_LT: Record "Item Variant";
         Vendor_LT: Record Vendor;
         CreateVariants_LC: Codeunit "BET FN Create Vrnts And More";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         IsHandled: Boolean;
     begin
@@ -102,7 +102,7 @@ codeunit 5079410 "BET FN Item Functions"
                 EAN2_LT.SetRange("Variant Code", ItemVariant_LT.Code);
                 if EAN2_LT.IsEmpty() then begin
                     EAN_LT.Init();
-                    EAN_LT.Code := NoSeriesManagement_LC.GetNextNo(FashionSetup_LT."EAN Codes", WorkDate(), true);
+                    EAN_LT.Code := NoSeries.GetNextNo(FashionSetup_LT."EAN Codes", WorkDate(), true);
                     EAN_LT.Code := CreateVariants_LC.CreateNewEAN(EAN_LT.Code);
 
                     EAN_LT."Item No." := Item_PT."No.";
@@ -164,7 +164,7 @@ codeunit 5079410 "BET FN Item Functions"
                 EAN2_LT.SetRange("Item No.", Item_PT."No.");  // BEDAV USC 05.05.14 korrigiert
                 if EAN2_LT.IsEmpty() then begin
                     EAN_LT.Init();
-                    EAN_LT.Code := NoSeriesManagement_LC.GetNextNo(FashionSetup_LT."EAN Codes", WorkDate(), true);
+                    EAN_LT.Code := NoSeries.GetNextNo(FashionSetup_LT."EAN Codes", WorkDate(), true);
                     EAN_LT.Code := CreateVariants_LC.CreateNewEAN(EAN_LT.Code);
 
                     EAN_LT."Item No." := Item_PT."No.";
@@ -281,15 +281,15 @@ codeunit 5079410 "BET FN Item Functions"
     procedure AssistEditIngredients_FN(var Item_PT: Record Item; var xItem_PT: Record Item): Boolean
     var
         PDMSetup_LT: Record "BET FN PDM Setup";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
     begin
         // beterna KWE 26.07.2019
         // Übernommen aus TAB27
 
         PDMSetup_LT.Get();
         PDMSetup_LT.TestField(Ingredients);
-        if NoSeriesManagement_LC.SelectSeries(PDMSetup_LT.Ingredients, xItem_PT."No. Series", Item_PT."No. Series") then begin
-            NoSeriesManagement_LC.SetSeries(Item_PT."No.");
+        if NoSeries.LookupRelatedNoSeries(PDMSetup_LT.Ingredients, xItem_PT."No. Series", Item_PT."No. Series") then begin
+            NoSeries.GetNextNo(Item_PT."No.");
             exit(true);
         end;
     end;

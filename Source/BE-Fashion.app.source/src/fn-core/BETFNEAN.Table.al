@@ -42,7 +42,11 @@ table 5079220 "BET FN EAN"
                 if Code = '' then begin
                     FashSetup_GT.Get();
                     FashSetup_GT.TestField(FashSetup_GT."EAN Codes");
-                    NoSeriesMgmt_GC.InitSeries(FashSetup_GT."EAN Codes", xRec."Vendor Item No. 50", 0D, Code, "Vendor Item No. 50");
+                    if NoSeries.AreRelated(FashSetup_GT."EAN Codes", xRec."Vendor Item No. 50") then
+                        "No. Series" := xRec."No. Series"
+                    else
+                        "No. Series" := FashSetup_GT."EAN Codes";
+                    Code := NoSeries.GetNextNo("No. Series", WorkDate());
                 end;
 
                 if (StrLen(Code) <> 12) then
@@ -519,7 +523,7 @@ table 5079220 "BET FN EAN"
         Item_GT: Record Item;
         ItemUnitOfMeasure_GT: Record "Item Unit of Measure";
         CreateEAN_GC: Codeunit "BET FN Create Vrnts And More";
-        NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
 
     local procedure GetItem()
     begin
@@ -558,11 +562,11 @@ table 5079220 "BET FN EAN"
         EAN2_GT := Rec;
         FashSetup_GT.Get();
         FashSetup_GT.TestField("EAN Codes");
-        if NoSeriesMgmt_GC.SelectSeries(FashSetup_GT."EAN Codes", OldEAN_PT."Vendor Item No. 50", EAN2_GT."Vendor Item No. 50")
+        if NoSeries.LookupRelatedNoSeries(FashSetup_GT."EAN Codes", OldEAN_PT."Vendor Item No. 50", EAN2_GT."Vendor Item No. 50")
         then begin
             FashSetup_GT.Get();
             FashSetup_GT.TestField("EAN Codes");
-            NoSeriesMgmt_GC.SetSeries(EAN2_GT.Code);
+            NoSeries.GetNextNo(EAN2_GT.Code);
             Rec := EAN2_GT;
             exit(true);
         end;

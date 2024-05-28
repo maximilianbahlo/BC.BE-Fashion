@@ -1185,7 +1185,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         ScanRequest2_LT: Record "BET FN Restacking Scan Request";
         ScanRequest_LT: Record "BET FN Restacking Scan Request";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         ConfirmManagement: Codeunit "Confirm Management";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         CreateScanRequests_Lbl: Label 'Create Scan Requests';
@@ -1228,13 +1228,9 @@ codeunit 5594111 "BET FN Restacking Mgt."
                 // Teilbelegnr. finden
                 ScanRequest2_LT.Init();
                 ScanRequest2_LT."No. Series" := FashionSetup_LT."Restacking Scan Nos.";
-                NoSeriesMgt_LC.InitSeries(ScanRequest2_LT."No. Series",
-                                          ScanRequest2_LT."No. Series",
-                                          WorkDate(),
-                                          ScanRequest2_LT."Sub Document No.",
-                                          ScanRequest2_LT."No. Series");
-
-                ScanRequest_LT."No. Series" := ScanRequest2_LT."No. Series";
+                if NoSeries.AreRelated(ScanRequest2_LT."No. Series",
+                                          ScanRequest_LT."No. Series") then
+                    ScanRequest_LT."No. Series" := ScanRequest2_LT."No. Series";
                 ScanRequest_LT."Sub Document No." := ScanRequest2_LT."Sub Document No.";
                 ScanRequest_LT.Insert(true);
 

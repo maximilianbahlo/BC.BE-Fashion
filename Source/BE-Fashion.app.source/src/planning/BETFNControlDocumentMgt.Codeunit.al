@@ -29,7 +29,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
         PlanView_LT: Record "BET FN Planning View";
         RefValueMgmt_LC: Codeunit "BET FN Reference Value Mgt";
         ConfirmManagement: Codeunit "Confirm Management";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         NewDocNo_L: Code[20];
         CreateControlDocumentQst: Label 'Create control document?';
@@ -42,7 +42,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
         PlanSetup_LT.Get();
         if PlanSetup_LT."No. Series" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Planning Setup", PlanSetup_LT.FieldNo("No. Series"));
-        NewDocNo_L := NoSeriesMgt_LC.GetNextNo(PlanSetup_LT."No. Series", 0D, true);
+        NewDocNo_L := NoSeries.GetNextNo(PlanSetup_LT."No. Series", 0D, true);
 
         //### wenn nicht gespeicherte Views existieren, dann Warnmeldung!
         //if PlanDocMgmt_LC.ExistUnsavedLines(DocNo_P) then

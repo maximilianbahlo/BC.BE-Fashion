@@ -31,7 +31,7 @@ codeunit 5079249 "BET FN Lib. Utility"
     var
         NoSeries: Record "No. Series";
         NoSeriesLine: Record "No. Series Line";
-        NoSeriesMgt: Codeunit NoSeriesManagement;
+        NoSeries_LC: Codeunit "No. Series";
     begin
         if not NoSeries.Get('GUID') then begin
             NoSeries.Init();
@@ -43,7 +43,7 @@ codeunit 5079249 "BET FN Lib. Utility"
             CreateNoSeriesLine(NoSeriesLine, NoSeries.Code, '', '');
         end;
 
-        exit(NoSeriesMgt.GetNextNo(NoSeries.Code, WorkDate(), true));
+        exit(NoSeries_LC.GetNextNo(NoSeries.Code, WorkDate(), true));
     end;
 
     procedure GetEmptyGuid(): Guid

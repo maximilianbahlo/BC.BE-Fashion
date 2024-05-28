@@ -24,7 +24,7 @@ table 5138666 "BET FN Calculation Header"
             begin
                 PDM_Prod_Setup_GT.Get();
                 if "No." <> xRec."No." then begin
-                    NoSeriesMgt_GC.TestManual(PDM_Prod_Setup_GT.Calculations);
+                    NoSeries.TestManual(PDM_Prod_Setup_GT.Calculations);
                     "No. Series" := '';
                 end;
             end;
@@ -614,7 +614,11 @@ table 5138666 "BET FN Calculation Header"
         if "No." = '' then begin
             PDM_Prod_Setup_GT.Get();
             PDM_Prod_Setup_GT.TestField(Calculations);
-            NoSeriesMgt_GC.InitSeries(PDM_Prod_Setup_GT.Calculations, xRec."No. Series", Today(), "No.", "No. Series");
+            if NoSeries.AreRelated(PDM_Prod_Setup_GT.Calculations, xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := PDM_Prod_Setup_GT.Calculations;
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
     end;
 
@@ -643,7 +647,7 @@ table 5138666 "BET FN Calculation Header"
 
     var
         PDM_Prod_Setup_GT: Record "BET FN PDM Setup";
-        NoSeriesMgt_GC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
 
     procedure AssistEdit(OldCalcHeader: Record "BET FN Calculation Header"): Boolean
     var
@@ -653,9 +657,9 @@ table 5138666 "BET FN Calculation Header"
         CalcHeader_LT := Rec;
         PDM_Prod_Setup_GT.Get();
         PDM_Prod_Setup_GT.TestField(Calculations);
-        if NoSeriesMgt_GC.SelectSeries(PDM_Prod_Setup_GT.Calculations, OldCalcHeader."No. Series", CalcHeader_LT."No. Series")
+        if NoSeries.LookupRelatedNoSeries(PDM_Prod_Setup_GT.Calculations, OldCalcHeader."No. Series", CalcHeader_LT."No. Series")
         then begin
-            NoSeriesMgt_GC.SetSeries(CalcHeader_LT."No.");
+            NoSeries.GetNextNo(CalcHeader_LT."No.");
             Rec := CalcHeader_LT;
             exit(true);
         end;

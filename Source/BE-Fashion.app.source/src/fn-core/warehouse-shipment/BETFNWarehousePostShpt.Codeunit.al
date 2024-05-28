@@ -44,7 +44,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         WhseShptHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLineGlobal: Record "Warehouse Shipment Line";
         ItemTrackingMgt: Codeunit "Item Tracking Management";
-        NoSeriesMgt: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         WhseJnlRegisterLine: Codeunit "Whse. Jnl.-Register Line";
         WMSMgt: Codeunit "WMS Management";
         CreateInvoice_G: Boolean;
@@ -109,7 +109,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         if WhseShptHeader."Shipping No." = '' then begin
             WhseShptHeader.TestField("Shipping No. Series");
             WhseShptHeader."Shipping No." :=
-              NoSeriesMgt.GetNextNo(
+              NoSeries.GetNextNo(
                 WhseShptHeader."Shipping No. Series", WhseShptHeader."Posting Date", true);
         end;
 

@@ -25,7 +25,7 @@ table 5407837 "BET FN Collective Inv Lt Hdr"
                 if "No." <> xRec."No." then begin
                     FashionSetup_GT.Get();
                     FashionSetup_GT.TestField("Collective Invoice Nos.");
-                    NoSeriesManagement_GC.TestManual(FashionSetup_GT."Collective Invoice Nos.");
+                    NoSeries_G.TestManual(FashionSetup_GT."Collective Invoice Nos.");
                     "No. Series" := '';
                 end;
             end;
@@ -133,12 +133,16 @@ table 5407837 "BET FN Collective Inv Lt Hdr"
 
     trigger OnInsert()
     var
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
     begin
         if "No." = '' then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField("Collective Invoice Nos.");
-            NoSeriesMgt_LC.InitSeries(FashionSetup_GT."Collective Invoice Nos.", xRec."No. Series", 0D, "No.", "No. Series")
+            if NoSeries.AreRelated(FashionSetup_GT."Collective Invoice Nos.", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup_GT."Collective Invoice Nos.";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
 
         "Document Date" := WorkDate();
@@ -155,7 +159,7 @@ table 5407837 "BET FN Collective Inv Lt Hdr"
 
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
-        NoSeriesManagement_GC: Codeunit NoSeriesManagement;
+        NoSeries_G: Codeunit "No. Series";
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     procedure AssistEdit(OldInvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr"): Boolean
@@ -165,8 +169,8 @@ table 5407837 "BET FN Collective Inv Lt Hdr"
         InvoiceListHeader_LT := Rec;
         FashionSetup_GT.Get();
         FashionSetup_GT.TestField("Collective Invoice Nos.");
-        if NoSeriesManagement_GC.SelectSeries(FashionSetup_GT."Collective Invoice Nos.", OldInvoiceListHeader_PT."No. Series", InvoiceListHeader_LT."No. Series") then begin
-            NoSeriesManagement_GC.SetSeries(InvoiceListHeader_LT."No.");
+        if NoSeries_G.LookupRelatedNoSeries(FashionSetup_GT."Collective Invoice Nos.", OldInvoiceListHeader_PT."No. Series", InvoiceListHeader_LT."No. Series") then begin
+            NoSeries_G.GetNextNo(InvoiceListHeader_LT."No.");
             Rec := InvoiceListHeader_LT;
             exit(true);
         end;

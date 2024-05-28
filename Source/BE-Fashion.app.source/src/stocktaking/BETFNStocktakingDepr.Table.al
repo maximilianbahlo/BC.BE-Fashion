@@ -24,7 +24,7 @@ table 5079350 "BET FN Stocktaking Depr"
             begin
                 if "No." <> xRec."No." then begin
                     FashionSetup_GT.Get();
-                    NoSeriesMgmt_GC.TestManual(FashionSetup_GT.Stocktakings);
+                    NoSeries.TestManual(FashionSetup_GT.Stocktakings);
                     "No. Series" := '';
                 end;
             end;
@@ -193,7 +193,11 @@ table 5079350 "BET FN Stocktaking Depr"
         FashionSetup_GT.Get();
         if "No." = '' then begin
             FashionSetup_GT.TestField(Stocktakings);
-            NoSeriesMgmt_GC.InitSeries(FashionSetup_GT.Stocktakings, xRec."No. Series", 0D, "No.", "No. Series");
+            if NoSeries.AreRelated(FashionSetup_GT.Stocktakings, xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup_GT.Stocktakings;
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
     end;
 
@@ -205,19 +209,19 @@ table 5079350 "BET FN Stocktaking Depr"
         "Stocktaking%ItemCat/Season_GT": Record "BET FN Stock Depr Item Cat Prd";
         StocktakingAmortise_GT: Record "BET FN Stocktaking Depr";
         StocktakingInventory_GT: Record "BET FN Stocktaking Depr Invt";
-        NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
 
     procedure AssistEdit(OldStockTaking_PT: Record "BET FN Stocktaking Depr"): Boolean
     begin
         StocktakingAmortise_GT := Rec;
         FashionSetup_GT.Get();
         FashionSetup_GT.TestField(Stocktakings);
-        if NoSeriesMgmt_GC.SelectSeries(FashionSetup_GT.Stocktakings, OldStockTaking_PT."No. Series",
+        if NoSeries.LookupRelatedNoSeries(FashionSetup_GT.Stocktakings, OldStockTaking_PT."No. Series",
            StocktakingAmortise_GT."No. Series")
         then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField(Stocktakings);
-            NoSeriesMgmt_GC.SetSeries(StocktakingAmortise_GT."No.");
+            NoSeries.GetNextNo(StocktakingAmortise_GT."No.");
             Rec := StocktakingAmortise_GT;
             exit(true);
         end;

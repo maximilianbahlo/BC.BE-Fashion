@@ -11,7 +11,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistribHead_LT: Record "BET FN Distribution Hdr Purch";
         FashionSetup_LT: Record "BET FN Fashion Setup";
         PurchLine_LT: Record "Purchase Line";
-        NoSeriesMngmt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         xLocation_L: Code[10];
         xSizeRun_L: Code[10];
         xNo_L: Code[20];
@@ -56,7 +56,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                     if DistribHead_LT.IsEmpty() then begin
                         DistribHead_LT.Init();
                         DistribHead_LT."Allocation Type" := DistribHead_LT."Allocation Type"::Purchase;
-                        DistribHead_LT."No." := NoSeriesMngmt_LC.GetNextNo(FashionSetup_LT.Distributions, WorkDate(), true);
+                        DistribHead_LT."No." := NoSeries.GetNextNo(FashionSetup_LT.Distributions, WorkDate(), true);
                         DistribHead_LT."Source Document No." := PurchHead_PT."No.";
 
                         //BEDAV FG 30.06.15...Validierung der Felder, um Existenz der Daten zu sichern
@@ -88,7 +88,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistribHead_LT: Record "BET FN Distribution Hdr Purch";
         FashionSetup_LT: Record "BET FN Fashion Setup";
         PstdWhseRcptLine_LT: Record "Posted Whse. Receipt Line";
-        NoSeriesMngmt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         xLocation_L: Code[10];
         xSizeRun_L: Code[10];
         xNo_L: Code[20];
@@ -128,7 +128,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                     if DistribHead_LT.IsEmpty() then begin
                         DistribHead_LT.Init();
                         DistribHead_LT."Allocation Type" := DistribHead_LT."Allocation Type"::Receipt;
-                        DistribHead_LT."No." := NoSeriesMngmt_LC.GetNextNo(FashionSetup_LT.Distributions, WorkDate(), true);
+                        DistribHead_LT."No." := NoSeries.GetNextNo(FashionSetup_LT.Distributions, WorkDate(), true);
                         DistribHead_LT."Source Document No." := PstdWhseRcptHeader_PT."No.";
 
                         // Validierung der Felder, um Existenz der Daten zu sichern

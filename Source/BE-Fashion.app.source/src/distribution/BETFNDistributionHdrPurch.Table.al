@@ -37,7 +37,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
             begin
                 if "No." <> xRec."No." then begin
                     FashionSetup_GT.Get();
-                    NoSeriesMgmt_GC.TestManual(FashionSetup_GT.Distributions);
+                    NoSeries.TestManual(FashionSetup_GT.Distributions);
                     "No. Series" := '';
                 end;
             end;
@@ -346,7 +346,11 @@ table 5079311 "BET FN Distribution Hdr Purch"
         FashionSetup_GT.Get();
         if "No." = '' then begin
             FashionSetup_GT.TestField(Distributions);
-            NoSeriesMgmt_GC.InitSeries(FashionSetup_GT.Distributions, xRec."No. Series", 0D, "No.", "No. Series");
+            if NoSeries.AreRelated(FashionSetup_GT.Distributions, xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup_GT.Distributions;
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
 
         "Distribution Option" := FashionSetup_GT."Default Distribution Option";
@@ -371,7 +375,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
     var
         DistributionHeader_GT: Record "BET FN Distribution Hdr Purch";
         FashionSetup_GT: Record "BET FN Fashion Setup";
-        NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
 
     procedure AssistEdit(OldDistributionHeader_PT: Record "BET FN Distribution Hdr Purch"): Boolean
     begin
@@ -379,10 +383,10 @@ table 5079311 "BET FN Distribution Hdr Purch"
 
         FashionSetup_GT.Get();
         FashionSetup_GT.TestField(Distributions);
-        if NoSeriesMgmt_GC.SelectSeries(FashionSetup_GT.Distributions, OldDistributionHeader_PT."No. Series", DistributionHeader_GT."No. Series") then begin
+        if NoSeries.LookupRelatedNoSeries(FashionSetup_GT.Distributions, OldDistributionHeader_PT."No. Series", DistributionHeader_GT."No. Series") then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField(Distributions);
-            NoSeriesMgmt_GC.SetSeries(DistributionHeader_GT."No.");
+            NoSeries.GetNextNo(DistributionHeader_GT."No.");
             Rec := DistributionHeader_GT;
             exit(true);
         end;

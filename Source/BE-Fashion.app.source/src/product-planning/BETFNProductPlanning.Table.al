@@ -27,7 +27,7 @@ table 5079305 "BET FN Product Planning"
             begin
                 if Code <> xRec.Code then begin
                     FashSetup_GT.Get();
-                    NoSeriesMgt_GC.TestManual(FashSetup_GT.Productplanning);
+                    NoSeries.TestManual(FashSetup_GT.Productplanning);
                     "No. Series" := '';
                 end;
             end;
@@ -138,7 +138,11 @@ table 5079305 "BET FN Product Planning"
         FashSetup_GT.Get();
         if Code = '' then begin
             FashSetup_GT.TestField(Productplanning);
-            NoSeriesMgt_GC.InitSeries(FashSetup_GT.Productplanning, xRec."No. Series", 0D, Code, "No. Series");
+            if NoSeries.AreRelated(FashSetup_GT.Productplanning, xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashSetup_GT.Productplanning;
+            Code := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
 
         "Creating Date" := WorkDate();
@@ -153,7 +157,7 @@ table 5079305 "BET FN Product Planning"
 
     var
         FashSetup_GT: Record "BET FN Fashion Setup";
-        NoSeriesMgt_GC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         CompanyName_G: Text[30];
 
     procedure FindPlan(ItemNo_P: Code[20]; ColourCode_P: Code[35]; VendorNo_P: Code[20]; DivisCode_P: Code[10]; ItemCatCode_P: Code[20]; SeasCode_P: Code[10]; FirstDeliveryDate_P: Date; var PlanningCode_P: Code[10]) FullAvailabDate: Date
@@ -285,8 +289,8 @@ table 5079305 "BET FN Product Planning"
         ProdPlanning_LT := Rec;
         FashSetup_GT.Get();
         FashSetup_GT.TestField(Productplanning);
-        if NoSeriesMgt_GC.SelectSeries(FashSetup_GT.Productplanning, OldPlanning_PT."No. Series", ProdPlanning_LT."No. Series") then begin
-            NoSeriesMgt_GC.SetSeries(ProdPlanning_LT.Code);
+        if NoSeries.LookupRelatedNoSeries(FashSetup_GT.Productplanning, OldPlanning_PT."No. Series", ProdPlanning_LT."No. Series") then begin
+            NoSeries.GetNextNo(ProdPlanning_LT.Code);
             Rec := ProdPlanning_LT;
             exit(true);
         end;

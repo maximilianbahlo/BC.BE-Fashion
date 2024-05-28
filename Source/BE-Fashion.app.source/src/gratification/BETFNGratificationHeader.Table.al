@@ -23,7 +23,7 @@ table 5079247 "BET FN Gratification Header"
             begin
                 if "No." <> xRec."No." then begin
                     FashionSetup_GT.Get();
-                    NoSeriesMgt_GC.TestManual(FashionSetup_GT.Gratifications);
+                    NoSeries.TestManual(FashionSetup_GT.Gratifications);
                     "No. Series" := '';
                 end;
             end;
@@ -142,7 +142,11 @@ table 5079247 "BET FN Gratification Header"
         if "No." = '' then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField(Gratifications);
-            NoSeriesMgt_GC.InitSeries(FashionSetup_GT.Gratifications, xRec."No. Series", 0D, "No.", "No. Series");
+            if NoSeries.AreRelated(FashionSetup_GT.Gratifications, xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup_GT.Gratifications;
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
         "Creation Date" := WorkDate();
         "Created by" := BETFNHelpersGeneral.ReturnUserId();
@@ -157,7 +161,7 @@ table 5079247 "BET FN Gratification Header"
         FashionSetup_GT: Record "BET FN Fashion Setup";
         GratificationHeader_GT: Record "BET FN Gratification Header";
         GratificationLine_GT: Record "BET FN Gratification Line";
-        NoSeriesMgt_GC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     procedure AssistEdit(OldBonus_PT: Record "BET FN Gratification Header"): Boolean
@@ -165,12 +169,12 @@ table 5079247 "BET FN Gratification Header"
         GratificationHeader_GT := Rec;
         FashionSetup_GT.Get();
         FashionSetup_GT.TestField(Gratifications);
-        if NoSeriesMgt_GC.SelectSeries(FashionSetup_GT.Gratifications, OldBonus_PT."No. Series",
+        if NoSeries.LookupRelatedNoSeries(FashionSetup_GT.Gratifications, OldBonus_PT."No. Series",
            GratificationHeader_GT."No. Series")
         then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField(Gratifications);
-            NoSeriesMgt_GC.SetSeries(GratificationHeader_GT."No.");
+            NoSeries.GetNextNo(GratificationHeader_GT."No.");
             Rec := GratificationHeader_GT;
             exit(true);
         end;

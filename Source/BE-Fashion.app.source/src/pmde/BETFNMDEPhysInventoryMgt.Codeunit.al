@@ -496,7 +496,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         WarehouseJournalLine_LT: Record "Warehouse Journal Line";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNWarehouseJnlLnFuncs: Codeunit "BET FN Warehouse Jnl Ln Funcs";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         WhseJnlRegisterBatch_LC: Codeunit "Whse. Jnl.-Register Batch";
         DocumentNo_L: Code[20];
     begin
@@ -509,7 +509,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         SourceCodeSetup_LT.Get();
         WarehouseJournalBatch_LT.Get(BEWarehouseSetup_LT."Phys. Invt. W. T. Name", BEWarehouseSetup_LT."Phys. Invt. W. B. Name", InventoryBuffer_PT."Location Code");
         if DocumentNo_P = '' then
-            DocumentNo_L := NoSeriesManagement_LC.GetNextNo(WarehouseJournalBatch_LT."No. Series", RegisteringDate_P, false)
+            DocumentNo_L := NoSeries.GetNextNo(WarehouseJournalBatch_LT."No. Series", RegisteringDate_P, false)
         else
             DocumentNo_L := DocumentNo_P;
 

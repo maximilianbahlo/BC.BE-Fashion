@@ -19,7 +19,7 @@ table 5079374 "BET FN NOS Proposal Header"
             begin
                 if "No." <> xRec."No." then begin
                     FashionSetup_GT.Get();
-                    NoSeriesMgt_GC.TestManual(FashionSetup_GT."NOS Proposal");
+                    NoSeries.TestManual(FashionSetup_GT."NOS Proposal");
                     "No. Series" := '';
                 end;
             end;
@@ -160,7 +160,11 @@ table 5079374 "BET FN NOS Proposal Header"
         if "No." = '' then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField("NOS Proposal");
-            NoSeriesMgt_GC.InitSeries(FashionSetup_GT."NOS Proposal", xRec."No. Series", 0D, "No.", "No. Series");
+            if NoSeries.AreRelated(FashionSetup_GT."NOS Proposal", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup_GT."NOS Proposal";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
         "Start Date" := WorkDate();
     end;
@@ -181,19 +185,19 @@ table 5079374 "BET FN NOS Proposal Header"
         FashionSetup_GT: Record "BET FN Fashion Setup";
         NOSHeader_GT: Record "BET FN NOS Proposal Header";
         PrListLine_GT: Record "BET FN NOS Proposal Line";
-        NoSeriesMgt_GC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
 
     procedure AssistEdit(OldDoc_PT: Record "BET FN NOS Proposal Header"): Boolean
     begin
         NOSHeader_GT := Rec;
         FashionSetup_GT.Get();
         FashionSetup_GT.TestField("NOS Proposal");
-        if NoSeriesMgt_GC.SelectSeries(FashionSetup_GT."NOS Proposal", OldDoc_PT."No. Series",
+        if NoSeries.LookupRelatedNoSeries(FashionSetup_GT."NOS Proposal", OldDoc_PT."No. Series",
            NOSHeader_GT."No. Series")
         then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField("NOS Proposal");
-            NoSeriesMgt_GC.SetSeries(NOSHeader_GT."No.");
+            NoSeries.GetNextNo(NOSHeader_GT."No.");
             Rec := NOSHeader_GT;
             exit(true);
         end;

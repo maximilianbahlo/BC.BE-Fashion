@@ -19,7 +19,7 @@ table 5594090 "BET FN Deficiency Header"
             begin
                 if "No." <> xRec."No." then begin
                     FashionSetup.Get();
-                    NoSeriesMgt.TestManual(FashionSetup."Deficiency Nos.");
+                    NoSeries.TestManual(FashionSetup."Deficiency Nos.");
                     "No. Series" := '';
                 end;
             end;
@@ -191,7 +191,11 @@ table 5594090 "BET FN Deficiency Header"
         if "No." = '' then begin
             FashionSetup.Get();
             FashionSetup.TestField("Deficiency Nos.");
-            NoSeriesMgt.InitSeries(FashionSetup."Deficiency Nos.", xRec."No. Series", 0D, "No.", "No. Series");
+            if NoSeries.AreRelated(FashionSetup."Deficiency Nos.", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup."Deficiency Nos.";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
 
         "Creation Date" := WorkDate();
@@ -200,14 +204,14 @@ table 5594090 "BET FN Deficiency Header"
     var
         FashionSetup: Record "BET FN Fashion Setup";
         DeficiencyMgt: Codeunit "BET FN Deficiency Mgt";
-        NoSeriesMgt: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
 
     procedure AssistEdit(): Boolean
     begin
         FashionSetup.Get();
         FashionSetup.TestField("Deficiency Nos.");
-        if NoSeriesMgt.SelectSeries(FashionSetup."Deficiency Nos.", xRec."No. Series", "No. Series") then begin
-            NoSeriesMgt.SetSeries("No.");
+        if NoSeries.LookupRelatedNoSeries(FashionSetup."Deficiency Nos.", xRec."No. Series", "No. Series") then begin
+            NoSeries.GetNextNo("No.");
             exit(true);
         end;
     end;

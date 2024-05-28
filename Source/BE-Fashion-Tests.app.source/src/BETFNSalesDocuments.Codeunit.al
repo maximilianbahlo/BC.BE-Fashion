@@ -207,7 +207,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         SalesShipmentLine: Record "Sales Shipment Line";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         PostedSaleShipmentNo: Code[20];
     begin
         // beterna SKe 29.05.2019
@@ -228,7 +228,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
-        PostedSaleShipmentNo := NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), false);
+        PostedSaleShipmentNo := NoSeries.PeekNextNo(SalesHeader."Shipping No. Series");
 
         // Post warehouse document as ship.
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
@@ -262,7 +262,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         SalesLine2: Record "Sales Line";
         SalesShipmentLine: Record "Sales Shipment Line";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         PostedSaleInvoiceNo: Code[20];
         PostedSaleShipmentNo: Code[20];
     begin
@@ -280,7 +280,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
-        PostedSaleShipmentNo := NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), false);
+        PostedSaleShipmentNo := NoSeries.PeekNextNo(SalesHeader."Shipping No. Series");
 
         // Post warehouse document as ship.
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
@@ -496,7 +496,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesShipmentHeader: Record "Sales Shipment Header";
         SalesShipmentLine: Record "Sales Shipment Line";
         WarehouseEntry: Record "Warehouse Entry";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         PostedSaleShipmentNo: Code[20];
         ILECountBeforePosting: Integer;
         SalesLineCount: Integer;
@@ -524,7 +524,7 @@ codeunit 92003 "BET FN Sales Documents"
         ILECountBeforePosting := ItemLedgerEntry.Count();
 
         // [WHEN] Post Sales Order with Warehouse Shipment.
-        PostedSaleShipmentNo := NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), false);
+        PostedSaleShipmentNo := NoSeries.PeekNextNo(SalesHeader."Shipping No. Series");
 
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
@@ -588,7 +588,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesShipmentHeader: Record "Sales Shipment Header";
         SalesShipmentLine: Record "Sales Shipment Line";
         WarehouseEntry: Record "Warehouse Entry";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         PostedSaleShipmentNo: Code[20];
         ILECountBeforePosting: Integer;
         SalesLineCount: Integer;
@@ -618,7 +618,7 @@ codeunit 92003 "BET FN Sales Documents"
         ILECountBeforePosting := ItemLedgerEntry.Count();
 
         // [WHEN] Post Sales Order with Warehouse Shipment.
-        PostedSaleShipmentNo := NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), false);
+        PostedSaleShipmentNo := NoSeries.PeekNextNo(SalesHeader."Shipping No. Series");
 
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
@@ -860,7 +860,7 @@ codeunit 92003 "BET FN Sales Documents"
         BETFNCustomerBlockReason: Record "BET FN Customer Block Reason";
         Location: Record Location;
         SalesHeader: Record "Sales Header";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         ExpErrorMsgENLbl: Label 'Customer';
         ExpErrorMsgDELbl: Label 'Debitor';
     begin
@@ -883,7 +883,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
-        NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), false);
+        NoSeries.PeekNextNo(SalesHeader."Shipping No. Series");
 
         // [WHEN] WA freigeben/buchen
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
@@ -910,7 +910,7 @@ codeunit 92003 "BET FN Sales Documents"
         Customer: Record Customer;
         Location: Record Location;
         SalesHeader: Record "Sales Header";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
     begin
         // beterna SKe 11.07.2019
         // [FEATURE] [Sales] [edi]
@@ -937,7 +937,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
-        NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), false);
+        NoSeries.PeekNextNo(SalesHeader."Shipping No. Series");
 
         // [WHEN] WA Freigabe
         ReleaseWarehouseDocument(SalesHeader."No.");
@@ -2476,7 +2476,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesLine: Record "Sales Line";
         SalesShipmentLine: Record "Sales Shipment Line";
         ShippingAgent: Record "Shipping Agent";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         SalesGetShipment: Codeunit "Sales-Get Shipment";
         CustomerCode: Code[20];
         PostedSaleShipmentNo: Code[20];
@@ -2502,7 +2502,7 @@ codeunit 92003 "BET FN Sales Documents"
         SalesHeader.Modify();
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
-        PostedSaleShipmentNo := NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), false);
+        PostedSaleShipmentNo := NoSeries.PeekNextNo(SalesHeader."Shipping No. Series");
         // Post first warehouse shipment
         // BETFNHelpersSetup.EnableInitQtyToShipInWhseShipment(); // init with zero
         BETFNLibrarySales.ClearQtyToShipInWarehouseDocument(SalesHeader."No."); // init with zero
@@ -2518,7 +2518,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Create 2nd sales order, create & post warehouse shipment.
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
-        PostedSaleShipmentNo2 := NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), false);
+        PostedSaleShipmentNo2 := NoSeries.PeekNextNo(SalesHeader."Shipping No. Series");
 
         // Post warehouse document as ship.
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0); //ship all other lines

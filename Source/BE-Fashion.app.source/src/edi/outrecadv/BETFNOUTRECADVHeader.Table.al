@@ -206,14 +206,18 @@ table 5232662 "BET FN OUT RECADV Header"
     trigger OnInsert()
     var
         EDISetup_LT: Record "BET FN EDI Setup";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if "No." = '' then begin
             EDISetup_LT.Get();
             if EDISetup_LT."OUT RECADV-Nos." = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("OUT RECADV-Nos."));
-            NoSeriesMgt_LC.InitSeries(EDISetup_LT."OUT RECADV-Nos.", xRec."No. Series", WorkDate(), "No.", "No. Series");
+            if NoSeries.AreRelated(EDISetup_LT."OUT RECADV-Nos.", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := EDISetup_LT."OUT RECADV-Nos.";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
     end;
 }

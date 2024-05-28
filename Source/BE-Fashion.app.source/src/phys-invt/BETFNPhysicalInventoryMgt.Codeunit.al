@@ -25,7 +25,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
     //     ItemJnlLine_LT: Record "Item Journal Line";
     //     Item_LT: Record Item;
     //     FashionSetup_LT: Record "Fashion Setup";
-    //     NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+    //     NoSeries: Codeunit "No. Series";
     //     CalcInventory_LR: Report "Calculate Inventory";
     //     Text002_L: Label 'Inventur %1 am %2';
     //     BatchName_L: Code[10];
@@ -67,7 +67,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
               Clear(DocumentNo_L);
               Clear(NoSeries_L);
               if PhysInventoryMgtLine_LT."Document No." = '' then begin
-                NoSeriesMgt_LC.InitSeries(FashionSetup_LT."Phys. Inventory Doc. Nos.",'',0D,DocumentNo_L,NoSeries_L);
+                NoSeries.AreRelated(FashionSetup_LT."Phys. Inventory Doc. Nos.", '');
               end else
                 DocumentNo_L := PhysInventoryMgtLine_PT."Document No.";
         
@@ -81,9 +81,9 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
                  (PhysInventoryMgtLine_LT."Item Filter" <> ''))
               then begin
                 PartialPhysInventory_L := true;
-                BatchName_L := NoSeriesMgt_LC.GetNextNo(FashionSetup_LT."Inventory Adjustment Nos.",0D,false);
+                BatchName_L := NoSeries.GetNextNo(FashionSetup_LT."Inventory Adjustment Nos.",0D,false);
               end else
-                BatchName_L := NoSeriesMgt_LC.GetNextNo(FashionSetup_LT."Phys. Inventory Nos.",0D,false);
+                BatchName_L := NoSeries.GetNextNo(FashionSetup_LT."Phys. Inventory Nos.",0D,false);
         
               ItemJournalTemplate_LT.Get(PhysInventoryMgtLine_LT."Journal Template Name");
               if not ItemJournalBatch_LT.Get(PhysInventoryMgtLine_LT."Journal Template Name",BatchName_L) then begin
@@ -92,9 +92,9 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
                 Clear(BatchName_L);
                 Clear(NoSeries_L);
                 if PartialPhysInventory_L then begin
-                  NoSeriesMgt_LC.InitSeries(FashionSetup_LT."Inventory Adjustment Nos.",'',0D,BatchName_L,NoSeries_L);
+                  NoSeries.AreRelated(FashionSetup_LT."Inventory Adjustment Nos.", '');
                 end else
-                  NoSeriesMgt_LC.InitSeries(FashionSetup_LT."Phys. Inventory Nos.",'',0D,BatchName_L,NoSeries_L);
+                  NoSeries.AreRelated(FashionSetup_LT."Phys. Inventory Nos.", '');
                 ItemJournalBatch_LT.Name := BatchName_L;
                 ItemJournalBatch_LT.Insert(true);
         
@@ -358,11 +358,11 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
     var
         ItemJnlBatch_LT: Record "Item Journal Batch";
         ItemJnlLine_LT: Record "Item Journal Line";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         NextDocNo_L: Code[20];
     begin
         ItemJnlBatch_LT.Get(PhysInventoryMgt_PT."Journal Template Name", PhysInventoryMgt_PT."Journal Batch Name");
-        NextDocNo_L := NoSeriesMgt_LC.GetNextNo(ItemJnlBatch_LT."No. Series", PhysInventoryMgt_PT."Phys. Inventory Date", false);
+        NextDocNo_L := NoSeries.GetNextNo(ItemJnlBatch_LT."No. Series", PhysInventoryMgt_PT."Phys. Inventory Date", false);
         ItemJnlLine_LT.Reset();
         ItemJnlLine_LT.SetRange("Journal Template Name", PhysInventoryMgt_PT."Journal Template Name");
         ItemJnlLine_LT.SetRange("Journal Batch Name", PhysInventoryMgt_PT."Journal Batch Name");

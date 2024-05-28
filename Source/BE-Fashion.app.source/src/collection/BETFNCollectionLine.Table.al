@@ -536,7 +536,7 @@ table 5138709 "BET FN Collection Line"
         MWG_LT: Record "BET FN Main Waregroup";
         Item_LT: Record Item;
         ItemCat_LT: Record "Item Category";
-        NoSeriesMgmt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         NoSeries_L: Code[10];
         i: Integer;
         k: Integer;
@@ -594,7 +594,7 @@ table 5138709 "BET FN Collection Line"
                             NoSeries_L := ItemCat_LT."BET FN Def No Series";
                         end;
                 end;
-                Item_LT."No." := NoSeriesMgmt_LC.GetNextNo(NoSeries_L, WorkDate(), true);
+                Item_LT."No." := NoSeries.GetNextNo(NoSeries_L, WorkDate(), true);
                 Item_LT."No. Series" := NoSeries_L;
                 Item_LT.Validate(Description, CollLine_PT."Source Description" + ' ' + Format(k));
                 Item_LT."Description 2" := StrSubstNo(ItemWithColoursMsg, Format(CollLine_PT."Nos. Colours per Item planned"));

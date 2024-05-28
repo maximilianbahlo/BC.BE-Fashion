@@ -31,7 +31,7 @@ table 5079390 "BET FN Receipt Book"
             begin
                 if "No." <> xRec."No." then begin
                     FashionSetup_GT.Get();
-                    NoSeriesMgmt_GC.TestManual(FashionSetup_GT."Receipt Book");
+                    NoSeries.TestManual(FashionSetup_GT."Receipt Book");
                     "No. Series" := '';
                 end;
             end;
@@ -223,7 +223,11 @@ table 5079390 "BET FN Receipt Book"
         FashionSetup_GT.Get();
         if "No." = '' then begin
             FashionSetup_GT.TestField("Receipt Book");
-            NoSeriesMgmt_GC.InitSeries(FashionSetup_GT."Receipt Book", xRec."No. Series", 0D, "No.", "No. Series");
+            if NoSeries.AreRelated(FashionSetup_GT."Receipt Book", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup_GT."Receipt Book";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
         if "Receipt Date" = 0D then
             "Receipt Date" := WorkDate();
@@ -234,7 +238,7 @@ table 5079390 "BET FN Receipt Book"
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
         ReceiptBook_GT: Record "BET FN Receipt Book";
-        NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     procedure AssistEdit(OldReceiptBook_PT: Record "BET FN Receipt Book"): Boolean
@@ -242,12 +246,12 @@ table 5079390 "BET FN Receipt Book"
         ReceiptBook_GT := Rec;
         FashionSetup_GT.Get();
         FashionSetup_GT.TestField("Receipt Book");
-        if NoSeriesMgmt_GC.SelectSeries(FashionSetup_GT."Receipt Book", OldReceiptBook_PT."No. Series",
+        if NoSeries.LookupRelatedNoSeries(FashionSetup_GT."Receipt Book", OldReceiptBook_PT."No. Series",
            ReceiptBook_GT."No. Series")
         then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField("Receipt Book");
-            NoSeriesMgmt_GC.SetSeries(ReceiptBook_GT."No.");
+            NoSeries.GetNextNo(ReceiptBook_GT."No.");
             Rec := ReceiptBook_GT;
             exit(true);
         end;

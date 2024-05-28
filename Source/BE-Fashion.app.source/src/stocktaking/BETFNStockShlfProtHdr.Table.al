@@ -21,7 +21,7 @@ table 5079285 "BET FN Stock Shlf Prot Hdr"
             begin
                 if "No." <> xRec."No." then begin
                     FashionSetup_GT.Get();
-                    NoSeriesMgmt_GC.TestManual(FashionSetup_GT."Stocktaking Bin Check");
+                    NoSeries.TestManual(FashionSetup_GT."Stocktaking Bin Check");
                     "No. Series" := '';
                 end;
             end;
@@ -112,7 +112,11 @@ table 5079285 "BET FN Stock Shlf Prot Hdr"
         FashionSetup_GT.Get();
         if "No." = '' then begin
             FashionSetup_GT.TestField("Stocktaking Bin Check");
-            NoSeriesMgmt_GC.InitSeries(FashionSetup_GT."Stocktaking Bin Check", xRec."No. Series", 0D, "No.", "No. Series");
+            if NoSeries.AreRelated(FashionSetup_GT."Stocktaking Bin Check", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup_GT."Stocktaking Bin Check";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
     end;
 
@@ -120,19 +124,19 @@ table 5079285 "BET FN Stock Shlf Prot Hdr"
         FashionSetup_GT: Record "BET FN Fashion Setup";
         StocktakingAreaHeader_GT: Record "BET FN Stock Shlf Prot Hdr";
         StocktakingAreaLines_GT: Record "BET FN Stock Shlf Prot Ln";
-        NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
 
     procedure AssistEdit(OldDoc_PT: Record "BET FN Stock Shlf Prot Hdr"): Boolean
     begin
         StocktakingAreaHeader_GT := Rec;
         FashionSetup_GT.Get();
         FashionSetup_GT.TestField(FashionSetup_GT."Stocktaking Bin Check");
-        if NoSeriesMgmt_GC.SelectSeries(FashionSetup_GT."Stocktaking Bin Check", OldDoc_PT."No. Series",
+        if NoSeries.LookupRelatedNoSeries(FashionSetup_GT."Stocktaking Bin Check", OldDoc_PT."No. Series",
            StocktakingAreaHeader_GT."No. Series")
         then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField(FashionSetup_GT."Stocktaking Bin Check");
-            NoSeriesMgmt_GC.SetSeries(StocktakingAreaHeader_GT."No.");
+            NoSeries.GetNextNo(StocktakingAreaHeader_GT."No.");
             Rec := StocktakingAreaHeader_GT;
             exit(true);
         end;

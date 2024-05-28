@@ -159,7 +159,11 @@ table 5079256 "BET FN Posted Price Mgt Header"
         if "No." = '' then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField("Posted Retail Price Reductions");
-            NoSeriesMgmt_GC.InitSeries(FashionSetup_GT."Posted Retail Price Reductions", xRec."No. Series", 0D, "No.", "No. Series");
+            if NoSeries.AreRelated(FashionSetup_GT."Posted Retail Price Reductions", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup_GT."Posted Retail Price Reductions";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
 
         "Posting Date" := WorkDate();
@@ -167,6 +171,6 @@ table 5079256 "BET FN Posted Price Mgt Header"
 
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
-        NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
 }
 

@@ -20,10 +20,10 @@ table 5407832 "BET FN Component Providing Hdr"
 
             trigger OnValidate()
             var
-                NoSeriesManagement_LC: Codeunit NoSeriesManagement;
+                NoSeries: Codeunit "No. Series";
             begin
                 if "No." <> xRec."No." then begin
-                    NoSeriesManagement_LC.TestManual(GetNoSeriesCode());
+                    NoSeries.TestManual(GetNoSeriesCode());
                     "No. Series" := '';
                 end;
             end;
@@ -131,21 +131,25 @@ table 5407832 "BET FN Component Providing Hdr"
 
     trigger OnInsert()
     var
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
     begin
         if "No." = '' then begin
             TestNoSeries();
-            NoSeriesManagement_LC.InitSeries(GetNoSeriesCode(), xRec."No. Series", WorkDate(), "No.", "No. Series");
+            if NoSeries.AreRelated(GetNoSeriesCode(), xRec."No. Series") then
+                Rec."No. Series" := xRec."No. Series"
+            else
+                Rec."No. Series" := GetNoSeriesCode();
+            Rec."No." := NoSeries.GetNextNo(Rec."No. Series", WorkDate());
         end;
     end;
 
     procedure AssistEdit(): Boolean
     var
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
     begin
         TestNoSeries();
-        if NoSeriesMgt_LC.SelectSeries(GetNoSeriesCode(), xRec."No. Series", "No. Series") then begin
-            NoSeriesMgt_LC.SetSeries("No.");
+        if NoSeries.LookupRelatedNoSeries(GetNoSeriesCode(), xRec."No. Series", "No. Series") then begin
+            NoSeries.GetNextNo("No.");
             exit(true);
         end;
     end;

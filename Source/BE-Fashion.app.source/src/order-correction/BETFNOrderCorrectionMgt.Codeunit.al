@@ -412,7 +412,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         PostOrderCorrectionHeader_LT: Record "BET FN Posting Order Cor Hdr";
         PostOrderCorrectionLine_LT: Record "BET FN Posting Order Cor Ln";
         ConfirmManagement: Codeunit "Confirm Management";
-        NoSeriesMgmt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         EntriesExisting_L: Boolean;
         Window_L: Dialog;
@@ -455,7 +455,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         PostOrderCorrectionHeader_LT.Init();
         PostOrderCorrectionHeader_LT.TransferFields(OrderCorrectionHeader_PT);
         PostOrderCorrectionHeader_LT."No. Series" := FashionSetup_LT."Posted Sales Order Corrections";
-        PostOrderCorrectionHeader_LT."No." := NoSeriesMgmt_LC.GetNextNo(FashionSetup_LT."Posted Sales Order Corrections", WorkDate(), true);
+        PostOrderCorrectionHeader_LT."No." := NoSeries.GetNextNo(FashionSetup_LT."Posted Sales Order Corrections", WorkDate(), true);
         PostOrderCorrectionHeader_LT."Posting Date" := WorkDate();
         PostOrderCorrectionHeader_LT."Correction Document No." := OrderCorrectionHeader_PT."No.";
         PostOrderCorrectionHeader_LT.Insert(true);

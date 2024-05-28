@@ -300,7 +300,7 @@ codeunit 92009 "BET FN Intercompany"
         SalesLine: Record "Sales Line";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
     begin
         // beterna SKe 17.06.2019
         // [FEATURE] [Sales] [intercompany]
@@ -327,7 +327,7 @@ codeunit 92009 "BET FN Intercompany"
 
         // [GIVEN] Create and post Warehouse Shipment
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
-        NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), false);
+        NoSeries.PeekNextNo(SalesHeader."Shipping No. Series");
 
         // Set Quantity To Ship
         WarehouseShipmentLine.Reset();
@@ -390,7 +390,7 @@ codeunit 92009 "BET FN Intercompany"
         BETFNTypeofSendDocument: Record "BET FN Type Of Send Document";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         NoOfICInboxTransactions: Integer;
         NoOfICOutboxTransactions: Integer;
     begin
@@ -426,7 +426,7 @@ codeunit 92009 "BET FN Intercompany"
         Customer."BET FN Type Of Send Invoice" := BETFNTypeofSendDocument.Code;
         Customer.Modify();
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
-        NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), false);
+        NoSeries.PeekNextNo(SalesHeader."Shipping No. Series");
 
         // Set Quantity To Ship
         WarehouseShipmentLine.Reset();

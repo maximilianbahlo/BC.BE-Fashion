@@ -22,7 +22,7 @@ table 5138708 "BET FN Collection Header"
             begin
                 if "No." <> xRec."No." then begin
                     PDMSetup_GT.Get();
-                    NoSeriesMgmt_GC.TestManual(PDMSetup_GT.Collections);
+                    NoSeries.TestManual(PDMSetup_GT.Collections);
                     "No. Series" := '';
                 end;
             end;
@@ -137,7 +137,11 @@ table 5138708 "BET FN Collection Header"
         if "No." = '' then begin
             if PDMSetup_GT.Collections = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN PDM Setup", PDMSetup_GT.FieldNo(Collections));
-            NoSeriesMgmt_GC.InitSeries(PDMSetup_GT.Collections, xRec."No. Series", 0D, "No.", "No. Series");
+            if NoSeries.AreRelated(PDMSetup_GT.Collections, xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := PDMSetup_GT.Collections;
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
         "Creation Date" := WorkDate();
     end;
@@ -145,7 +149,7 @@ table 5138708 "BET FN Collection Header"
     var
         Collection_GT: Record "BET FN Collection Header";
         PDMSetup_GT: Record "BET FN PDM Setup";
-        NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
 
     procedure AssistEdit(OldColl_PT: Record "BET FN Collection Header"): Boolean
     var
@@ -155,13 +159,13 @@ table 5138708 "BET FN Collection Header"
         PDMSetup_GT.Get();
         if PDMSetup_GT.Collections = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN PDM Setup", PDMSetup_GT.FieldNo(Collections));
-        if NoSeriesMgmt_GC.SelectSeries(PDMSetup_GT.Collections, OldColl_PT."No. Series",
+        if NoSeries.LookupRelatedNoSeries(PDMSetup_GT.Collections, OldColl_PT."No. Series",
            OldColl_PT."No. Series")
         then begin
             PDMSetup_GT.Get();
             if PDMSetup_GT.Collections = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN PDM Setup", PDMSetup_GT.FieldNo(Collections));
-            NoSeriesMgmt_GC.SetSeries(OldColl_PT."No.");
+            NoSeries.GetNextNo(OldColl_PT."No.");
             Rec := Collection_GT;
             exit(true);
         end;

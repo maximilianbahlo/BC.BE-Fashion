@@ -22,7 +22,7 @@ table 5407667 "BET FN Sanction Template Hdr"
             begin
                 if "No." <> xRec."No." then begin
                     FashionSetup_GT.Get();
-                    NoSeriesMgt_GC.TestManual(FashionSetup_GT."Sanction Templ. Nos.");
+                    NoSeries.TestManual(FashionSetup_GT."Sanction Templ. Nos.");
                     "No. Series" := '';
                 end;
             end;
@@ -82,20 +82,24 @@ table 5407667 "BET FN Sanction Template Hdr"
         if "No." = '' then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField("Sanction Templ. Nos.");
-            NoSeriesMgt_GC.InitSeries(FashionSetup_GT."Sanction Templ. Nos.", xRec."No. Series", 0D, "No.", "No. Series");
+            if NoSeries.AreRelated(FashionSetup_GT."Sanction Templ. Nos.", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup_GT."Sanction Templ. Nos.";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
     end;
 
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
-        NoSeriesMgt_GC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
 
     procedure AssistEdit(): Boolean
     begin
         FashionSetup_GT.Get();
         FashionSetup_GT.TestField("Sanction Templ. Nos.");
-        if NoSeriesMgt_GC.SelectSeries(FashionSetup_GT."Sanction Templ. Nos.", xRec."No. Series", "No. Series") then begin
-            NoSeriesMgt_GC.SetSeries("No.");
+        if NoSeries.LookupRelatedNoSeries(FashionSetup_GT."Sanction Templ. Nos.", xRec."No. Series", "No. Series") then begin
+            NoSeries.GetNextNo("No.");
             exit(true);
         end;
     end;

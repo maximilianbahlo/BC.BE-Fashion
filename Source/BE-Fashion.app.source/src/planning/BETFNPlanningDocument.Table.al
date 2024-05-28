@@ -20,11 +20,11 @@ table 5138642 "BET FN Planning Document"
             trigger OnValidate()
             var
                 PlanSetup_LT: Record "BET FN Planning Setup";
-                NoSeriesMgmt_LC: Codeunit NoSeriesManagement;
+                NoSeries: Codeunit "No. Series";
             begin
                 if "No." <> xRec."No." then begin
                     PlanSetup_LT.Get();
-                    NoSeriesMgmt_LC.TestManual(PlanSetup_LT."No. Series");
+                    NoSeries.TestManual(PlanSetup_LT."No. Series");
                     "No." := '';
                 end;
             end;
@@ -1685,14 +1685,14 @@ table 5138642 "BET FN Planning Document"
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanSetup_LT: Record "BET FN Planning Setup";
         PlanStat_LT: Record "BET FN Planning Statistic";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         //### Nummer aus Nummernserie vergeben
         PlanSetup_LT.FindFirst();
         if PlanSetup_LT."No. Series" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Planning Setup", PlanSetup_LT.FieldNo("No. Series"));
-        "No." := NoSeriesMgt_LC.GetNextNo(PlanSetup_LT."No. Series", 0D, true);
+        "No." := NoSeries.GetNextNo(PlanSetup_LT."No. Series", 0D, true);
         "Use Global Layout" := true;
         "Layout Template" := PlanSetup_LT."Default Layout Template";
         "Owner ID" := BETFNHelpersGeneral.ReturnUserId();
@@ -1742,7 +1742,7 @@ table 5138642 "BET FN Planning Document"
         PlanDoc_LT: Record "BET FN Planning Document";
         PlanSetup_LT: Record "BET FN Planning Setup";
         NoSeries_LT: Record "No. Series";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         NoSeriesDoesNotExistErr: Label 'No. series %1 does not exist.', Comment = '%1';
     begin
@@ -1754,12 +1754,12 @@ table 5138642 "BET FN Planning Document"
         if not NoSeries_LT.Get(PlanSetup_LT."No. Series") then
             Error(NoSeriesDoesNotExistErr, PlanSetup_LT."No. Series");
 
-        if NoSeriesMgt_LC.SelectSeries(PlanSetup_LT."No. Series", OldDoc_PT."No.", PlanDoc_LT."No.")
+        if NoSeries.LookupRelatedNoSeries(PlanSetup_LT."No. Series", OldDoc_PT."No.", PlanDoc_LT."No.")
         then begin
             PlanSetup_LT.Get();
             if PlanSetup_LT."No. Series" = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN Planning Setup", PlanSetup_LT.FieldNo("No. Series"));
-            NoSeriesMgt_LC.SetSeries(PlanDoc_LT."No.");
+            NoSeries.GetNextNo(PlanDoc_LT."No.");
             Rec := PlanDoc_LT;
             exit(true);
         end;

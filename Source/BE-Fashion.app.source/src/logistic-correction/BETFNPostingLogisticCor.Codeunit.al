@@ -97,7 +97,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
     local procedure GetPostingNo(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; var PostingNo_P: Code[20]; var PostingNoSeries_P: Code[20])
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        NoSeriesManagement_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         Clear(PostingNo_P);
@@ -112,7 +112,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
             PostingNo_P := LogisticCorrectionHeader_PT."No.";
         end else begin
             PostingNoSeries_P := FashionSetup_LT."Posted Logistic Corr. Nos.";
-            PostingNo_P := NoSeriesManagement_LC.GetNextNo(PostingNoSeries_P, LogisticCorrectionHeader_PT."Posting Date", true);
+            PostingNo_P := NoSeries.GetNextNo(PostingNoSeries_P, LogisticCorrectionHeader_PT."Posting Date", true);
         end;
     end;
 

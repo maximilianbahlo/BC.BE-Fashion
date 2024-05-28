@@ -248,7 +248,7 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
         WarehouseEmployee: Record "Warehouse Employee";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         PostedDocumentNo: Code[20];
     begin
         // beterna SKe 06.06.2019
@@ -262,7 +262,7 @@ codeunit 92005 "BET FN Purchase Documents"
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, false); // Require Receive
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
         LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
-        PostedDocumentNo := NoSeriesManagement.GetNextNo(PurchaseHeader."Receiving No. Series", WorkDate(), false);
+        PostedDocumentNo := NoSeries.PeekNextNo(PurchaseHeader."Receiving No. Series");
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
         LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
 
@@ -358,7 +358,7 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseLine: Record "Purchase Line";
         WarehouseEmployee: Record "Warehouse Employee";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         PostedDocumentNo: Code[20];
     begin
         // beterna SKe 06.06.2019
@@ -372,7 +372,7 @@ codeunit 92005 "BET FN Purchase Documents"
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, false); // Require Receive
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
         LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
-        PostedDocumentNo := NoSeriesManagement.GetNextNo(PurchaseHeader."Receiving No. Series", WorkDate(), false);
+        PostedDocumentNo := NoSeries.PeekNextNo(PurchaseHeader."Receiving No. Series");
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
         LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
 
@@ -441,7 +441,7 @@ codeunit 92005 "BET FN Purchase Documents"
         WarehouseEntry: Record "Warehouse Entry";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         PostedDocumentNo: Code[20];
         ILECountBeforePosting: Integer;
         WhseEntryCountBeforePosting: Integer;
@@ -469,7 +469,7 @@ codeunit 92005 "BET FN Purchase Documents"
 
         // [GIVEN] Wareneingang erstellen
         LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
-        PostedDocumentNo := NoSeriesManagement.GetNextNo(PurchaseHeader."Receiving No. Series", WorkDate(), false);
+        PostedDocumentNo := NoSeries.PeekNextNo(PurchaseHeader."Receiving No. Series");
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
         LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
 
@@ -623,7 +623,7 @@ codeunit 92005 "BET FN Purchase Documents"
         WarehouseEntry: Record "Warehouse Entry";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         PostedDocumentNo: Code[20];
         WhseEntryCountBeforePosting: Integer;
     begin
@@ -649,7 +649,7 @@ codeunit 92005 "BET FN Purchase Documents"
 
         // [GIVEN] Wareneingang erstellen
         LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
-        PostedDocumentNo := NoSeriesManagement.GetNextNo(PurchaseHeader."Receiving No. Series", WorkDate(), false);
+        PostedDocumentNo := NoSeries.PeekNextNo(PurchaseHeader."Receiving No. Series");
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
         LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
 
@@ -1406,7 +1406,7 @@ codeunit 92005 "BET FN Purchase Documents"
         WarehouseEmployee: Record "Warehouse Employee";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
     begin
         // beterna SKe 22.04.2020
         // [FEATURE] [Purchase]
@@ -1423,7 +1423,7 @@ codeunit 92005 "BET FN Purchase Documents"
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, false); // Require Receive
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
         LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
-        NoSeriesManagement.GetNextNo(PurchaseHeader."Receiving No. Series", WorkDate(), false);
+        NoSeries.PeekNextNo(PurchaseHeader."Receiving No. Series");
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
         LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
 
@@ -1467,7 +1467,7 @@ codeunit 92005 "BET FN Purchase Documents"
         WarehouseEmployee: Record "Warehouse Employee";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
     begin
         // beterna SKe 22.04.2020
         // [FEATURE] [Purchase]
@@ -1484,7 +1484,7 @@ codeunit 92005 "BET FN Purchase Documents"
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, false); // Require Receive
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
         LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
-        NoSeriesManagement.GetNextNo(PurchaseHeader."Receiving No. Series", WorkDate(), false);
+        NoSeries.PeekNextNo(PurchaseHeader."Receiving No. Series");
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
         LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
 
@@ -1526,7 +1526,7 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
         WarehouseEmployee: Record "Warehouse Employee";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
     begin
         // beterna SKe 06.06.2019
         // [FEATURE] [Purchase]
@@ -1538,7 +1538,7 @@ codeunit 92005 "BET FN Purchase Documents"
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, false); // Require Receive
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
         LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
-        NoSeriesManagement.GetNextNo(PurchaseHeader."Receiving No. Series", WorkDate(), false);
+        NoSeries.PeekNextNo(PurchaseHeader."Receiving No. Series");
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
         LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
 
@@ -1576,7 +1576,7 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
         WarehouseEmployee: Record "Warehouse Employee";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
     begin
         // beterna SKe 06.06.2019
         // [FEATURE] [Purchase]
@@ -1588,7 +1588,7 @@ codeunit 92005 "BET FN Purchase Documents"
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, false); // Require Receive
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
         LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
-        NoSeriesManagement.GetNextNo(PurchaseHeader."Receiving No. Series", WorkDate(), false);
+        NoSeries.PeekNextNo(PurchaseHeader."Receiving No. Series");
 
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");

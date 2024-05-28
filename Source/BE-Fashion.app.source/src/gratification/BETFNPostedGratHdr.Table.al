@@ -120,13 +120,17 @@ table 5079242 "BET FN Posted Grat Hdr"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
     begin
         if "No." = '' then begin
             FashionSetup_LT.Get();
             if FashionSetup_LT."Posted Gratifications" = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Posted Gratifications"));
-            NoSeriesMgt_LC.InitSeries(FashionSetup_LT."Posted Gratifications", xRec."No. Series", 0D, "No.", "No. Series");
+            if NoSeries.AreRelated(FashionSetup_LT."Posted Gratifications", xRec."No. Series") then
+                "No. Series" := xRec."No. Series"
+            else
+                "No. Series" := FashionSetup_LT."Posted Gratifications";
+            "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
 
         "Posting Date" := WorkDate();

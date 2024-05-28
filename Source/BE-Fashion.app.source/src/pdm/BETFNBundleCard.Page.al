@@ -1873,14 +1873,14 @@ page 5079217 "BET FN Bundle Card"
     procedure BundleAssistEdit(): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        NoSeriesMgt: Codeunit NoSeriesManagement;
+        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
         if FashionSetup_LT."Bundle" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Bundle"));
-        if NoSeriesMgt.SelectSeries(FashionSetup_LT.Bundle, xRec."No. Series", Rec."No. Series") then begin
-            NoSeriesMgt.SetSeries(Rec."No.");
+        if NoSeries.LookupRelatedNoSeries(FashionSetup_LT.Bundle, xRec."No. Series", Rec."No. Series") then begin
+            NoSeries.GetNextNo(Rec."No.");
             exit(true);
         end;
     end;
