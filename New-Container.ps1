@@ -45,7 +45,7 @@ Write-Host "Create container $($ProjectName)" -ForegroundColor Magenta
 $credential = New-Object System.Management.Automation.PSCredential ("admin", $(ConvertTo-SecureString "Nlsystem!1" -AsPlainText -Force))
 $newBcContainerParams = @{
     containerName            = $ContainerName
-    artifactUrl              = (Get-BcArtifactUrl -type "sandbox" -country "de" -version "24.0")
+    artifactUrl              = (Get-BcArtifactUrl -type "sandbox" -country "de" -version "24.1")
     licenseFile              = $LicenseFile
     auth                     = "UserPassword"
     credential               = $credential
@@ -65,7 +65,7 @@ if ($CronusDB -eq $true) {
     $newBcContainerParams["includeTestToolkit"] = $true
     $newBcContainerParams["includeTestLibrariesOnly"] = $true
 } else {
-    $additionalParameters = "--env bakfile=`"https://bepowershellfilestorage0.blob.core.windows.net/devtoolkit-data-customer-be-terna/befashion/bc24-0-de-20240415_1612.bak?sp=r&st=2024-04-29T10:30:30Z&se=2025-04-29T18:30:30Z&spr=https&sv=2022-11-02&sr=b&sig=pArz6s9WyCddL4pxSZegA7u1bbUbq6WMZ4ue%2B4hrA7E%3D`""
+    $additionalParameters = "--env bakfile=`"https://bepowershellfilestorage0.blob.core.windows.net/devtoolkit-data-customer-be-terna/befashion/bc24-1-de-20240527_1458.bak?sp=r&st=2024-05-29T12:06:39Z&se=2025-05-29T20:06:39Z&spr=https&sv=2022-11-02&sr=b&sig=14ceR3YGsVVFL%2ByKO0osfzmgzNp9t3cT6L5P5F7h%2F94%3D`""
     $newBcContainerParams["additionalParameters"] = $additionalParameters
 }
 New-BcContainer @newBcContainerParams
