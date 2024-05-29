@@ -404,6 +404,11 @@ page 5079440 "BET FN EDI Setup"
                 field("OUT INVRPT Full Export-Nos."; Rec."OUT INVRPT Full Export-Nos.")
                 {
                     ToolTip = 'Specifies the OUT INVRPT Full Export number series.';
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#31911 Pending removal - field will be removed.';
+                    ObsoleteTag = '24.1';
                 }
             }
             group("Message Names")

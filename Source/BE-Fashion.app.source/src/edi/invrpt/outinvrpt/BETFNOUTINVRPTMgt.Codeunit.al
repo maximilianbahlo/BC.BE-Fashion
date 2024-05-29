@@ -799,6 +799,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         if EDIExportEntry_LT.Get(OUTINVRPTLine_LT."EDI Export Entry No.") then begin
             EDIExportEntry_LT."OUT Document Created" := true;
             EDIExportEntry_LT."OUT Document No." := OUTINVRPTHeader_PT."No.";
+            EDIExportEntry_LT."Document No." := OUTINVRPTHeader_PT."No.";
             EDIExportEntry_LT."OUT Document Creation Date" := WorkDate();
             EDIExportEntry_LT.Modify();
         end;
@@ -971,9 +972,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         BETFNEDIExportEntry: Record "BET FN EDI Export Entry";
         ItemVariant: Record "Item Variant";
         Location: Record Location;
-        BETFNEDISetup: Record "BET FN EDI Setup";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNOUTINVRPTCalcInv: Query "BET FN OUT INVRPT Calc. Inv.";
         IsHandled: Boolean;
@@ -992,8 +991,6 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
 
         if not BETFNEDIPartner."Create OUT INVRPT Inventory" or not BETFNEDIPartner."OUT INVRPT Full Export" then
             exit;
-
-        BETFNEDISetup.Get();
 
         Clear(BETFNOUTINVRPTCalcInv);
         BETFNOUTINVRPTCalcInv.SetRange(VendorNo, VendorNo);
@@ -1028,8 +1025,6 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
 
                 Clear(BETFNEDIExportEntry);
                 BETFNEDIExportEntry."Entry No." := EntryNo;
-                if BETFNEDISetup."OUT INVRPT Full Export-Nos." <> '' then
-                    BETFNEDIExportEntry."Document No." := NoSeries.GetNextNo(BETFNEDISetup."OUT INVRPT Full Export-Nos.", WorkDate(), true);
                 BETFNEDIExportEntry."EDI Export Entry Type" := BETFNEDIExportEntry."EDI Export Entry Type"::"OUT INVRPT";
                 BETFNEDIExportEntry."OUT INVRPT Type" := BETFNEDIExportEntry."OUT INVRPT Type"::Inventory;
                 BETFNEDIExportEntry."OUT INVRPT Document Type" := BETFNEDIPartner."OUT INVRPT Phy. Inv. Doc Type";

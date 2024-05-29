@@ -87,6 +87,9 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'OUT INVRPT Full Export-Nos.';
             TableRelation = "No. Series";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#31911 Pending removal - field will be removed.';
+            ObsoleteTag = '24.1';
         }
         #region ABS productive
         field(40; "ABS Shared Key"; Text[100])

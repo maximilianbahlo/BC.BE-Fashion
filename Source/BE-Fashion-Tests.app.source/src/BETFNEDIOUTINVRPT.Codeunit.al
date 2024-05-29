@@ -411,7 +411,6 @@ codeunit 92063 "BET FN EDI OUT INVRPT"
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeriesFullExport, 'INVRPTFE', 'EDI INVRPT Full Export', true, false, 'INVRPTFE00001', 'INVRPTFE99990');
 
         BETFNEDISetup."EDI Export Nos." := 'SLSRPTEX';
-        BETFNEDISetup."OUT INVRPT Full Export-Nos." := 'INVRPTFE';
         BETFNEDISetup.Modify();
 
         // [GIVEN] EDI Export Schedule full export
@@ -479,7 +478,6 @@ codeunit 92063 "BET FN EDI OUT INVRPT"
         BETFNEDIExportEntry.SetRange("EDI Export Entry Type", BETFNEDIExportEntry."EDI Export Entry Type"::"OUT INVRPT");
         BETFNEDIExportEntry.SetRange("Item No.", Item."No.");
         Assert.RecordIsNotEmpty(BETFNEDIExportEntry);
-        BETFNEDIExportEntry.FindFirst();
 
         BETFNExportScheduleMgt.ProcessExportSchedule(BETFNExportSchedule);
 
@@ -521,6 +519,8 @@ codeunit 92063 "BET FN EDI OUT INVRPT"
         BETFNOUTINVRPTLine.FindFirst();
         BETFNOUTINVRPTLine.TestField("Record Key", 'POSINR');
         BETFNEDIExportEntry.FindFirst();
+        BETFNEDIExportEntry.TestField("Document No.", BETFNOUTINVRPTHeader."No.");
+        BETFNEDIExportEntry.TestField("Document No.", BETFNEDIExportEntry."OUT Document No.");
         BETFNOUTINVRPTLine.TestField("EDI Export Entry No.", BETFNEDIExportEntry."Entry No.");
 
         BETFNEAN.Reset();
