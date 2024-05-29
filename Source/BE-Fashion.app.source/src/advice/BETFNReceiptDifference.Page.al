@@ -387,14 +387,16 @@ page 5407710 "BET FN Receipt Difference"
     end;
 
     var
-        RcptDiffBufferFilter_GT: Record "BET FN Receipt Difference Buf";
-        TempRcptDiffBuffer_GTT: Record "BET FN Receipt Difference Buf" temporary;
         Item_GT: Record Item;
         FilterTokens_GC: Codeunit "Filter Tokens";
         FontBold_G: Boolean;
         InvoicedHide_G: Boolean;
         ShowFinished_G: Boolean;
         InvoicedStyle_G: Text;
+
+    protected var
+        TempRcptDiffBuffer_GTT: Record "BET FN Receipt Difference Buf" temporary;
+        RcptDiffBufferFilter_GT: Record "BET FN Receipt Difference Buf";
 
     procedure ControlOnFormat()
     begin

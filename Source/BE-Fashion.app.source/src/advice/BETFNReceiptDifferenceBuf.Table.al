@@ -249,7 +249,11 @@ table 5407691 "BET FN Receipt Difference Buf"
         ProcessDifferencePostingsTxt: Label 'Process Difference Postings';
         BuyFromName_L: Text;
         PayToName_L: Text;
+        IsHandled: Boolean;
     begin
+        OnBeforeFillTempTable(RcptDiffBuffer_PT, IsHandled);
+        if IsHandled then
+            exit;
         FashionSetup_LT.Get();
 
         ShowFinished_L := ShowFinished_G;
@@ -267,6 +271,8 @@ table 5407691 "BET FN Receipt Difference Buf"
         RcptDifferences_LT.Reset();
         RcptDifferences_LT.SetCurrentKey("Order No.", "Item No.", "Variant Code", "Entry Type", "Purch. Credit Memo No.");
 
+        OnAfterSetCurrentkeyOnFillTempTable(RcptDifferences_LT, RcptDiffBuffer_PT);
+
         // Flowfilters
         RcptDifferences_LT.SetFilter("Buy-From Vendor No.", RcptDiffBuffer_PT.GetFilter("Buy-from Vendor No. Filter"));
         RcptDifferences_LT.SetFilter("Pay-To Vendor No.", RcptDiffBuffer_PT.GetFilter("Pay-to Vendor No. Filter"));
@@ -276,6 +282,8 @@ table 5407691 "BET FN Receipt Difference Buf"
 
         if not ShowFinished_G then
             RcptDifferences_LT.SetRange(Finished, false);
+        OnAfterSetFilterReceiptDifference(RcptDifferences_LT, RcptDiffBuffer_PT);
+
         if RcptDifferences_LT.FindSet() then begin
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(RcptDifferences_LT.Count(), ProcessDifferencePostingsTxt);
@@ -289,6 +297,8 @@ table 5407691 "BET FN Receipt Difference Buf"
                 // Letzte WE Datum merken , letzte?
                 PostedWhseReceiptLine_LT.Reset();
                 PostedWhseReceiptLine_LT.SetRange("BET FN Order No", RcptDifferences_LT."Order No.");
+                OnAfterSetFilterPostedWhseReceipt(PostedWhseReceiptLine_LT, RcptDifferences_LT, RcptDiffBuffer_PT);
+
                 if PostedWhseReceiptLine_LT.FindSet() then
                     repeat
                         if not TempPostedWhseReceiptHeader_LTT.Get(PostedWhseReceiptLine_LT."No.") then begin
@@ -301,6 +311,7 @@ table 5407691 "BET FN Receipt Difference Buf"
                                (WhseReceiptDate_L < PostedWhseReceiptHeader_LT."Posting Date")
                             then
                                 WhseReceiptDate_L := PostedWhseReceiptHeader_LT."Posting Date";
+                            OnAfterFillTempPostedWhseReceipt(TempPostedWhseReceiptHeader_LTT, PostedWhseReceiptLine_LT, PostedWhseReceiptHeader_LT, RcptDifferences_LT, WhseReceiptDate_L);
                         end;
                     until PostedWhseReceiptLine_LT.Next() = 0;
 
@@ -333,6 +344,8 @@ table 5407691 "BET FN Receipt Difference Buf"
 
                     if not ShowFinished_G then
                         RcptDifferences2_LT.SetRange(Finished, false);
+
+                    OnAferSetFilterSumRcptDifferences(RcptDifferences2_LT, RcptDifferences_LT, RcptDiffBuffer_PT);
                     if RcptDifferences2_LT.Find('-') then
                         repeat
                             RcptDiffBuffer_PT."Qty. Overshipment" += RcptDifferences2_LT."Correction Quantity";
@@ -344,6 +357,7 @@ table 5407691 "BET FN Receipt Difference Buf"
                             PurchInvLine_LT.SetRange("No.", RcptDifferences2_LT."Item No.");
                             PurchInvLine_LT.SetRange("Variant Code", RcptDifferences2_LT."Variant Code");
                             PurchInvLine_LT.SetRange(Type, PurchInvLine_LT.Type::Item);
+                            OnAfterSetFilterPurchInvLine(PurchInvLine_LT, RcptDifferences2_LT, RcptDifferences_LT, RcptDiffBuffer_PT);
                             if PurchInvLine_LT.FindFirst() then
                                 RcptDiffBuffer_PT."Total Amount" += PurchInvLine_LT."Direct Unit Cost" * RcptDifferences2_LT."Correction Quantity";
                         until RcptDifferences2_LT.Next() = 0;
@@ -367,6 +381,7 @@ table 5407691 "BET FN Receipt Difference Buf"
 
                     if not ShowFinished_G then
                         RcptDifferences2_LT.SetRange(Finished, false);
+                    OnAferSetFilterSumRcptDifferences(RcptDifferences2_LT, RcptDifferences_LT, RcptDiffBuffer_PT);
                     if RcptDifferences2_LT.Find('-') then
                         repeat
                             RcptDiffBuffer_PT."Qty. Undershipment" += RcptDifferences2_LT."Correction Quantity";
@@ -378,6 +393,7 @@ table 5407691 "BET FN Receipt Difference Buf"
                             PurchInvLine_LT.SetRange("No.", RcptDifferences2_LT."Item No.");
                             PurchInvLine_LT.SetRange("Variant Code", RcptDifferences2_LT."Variant Code");
                             PurchInvLine_LT.SetRange(Type, PurchInvLine_LT.Type::Item);
+                            OnAfterSetFilterPurchInvLine(PurchInvLine_LT, RcptDifferences2_LT, RcptDifferences_LT, RcptDiffBuffer_PT);
                             if PurchInvLine_LT.FindFirst() then
                                 RcptDiffBuffer_PT."Total Amount" += PurchInvLine_LT."Direct Unit Cost" * RcptDifferences2_LT."Correction Quantity";
                         until RcptDifferences2_LT.Next() = 0;
@@ -396,7 +412,7 @@ table 5407691 "BET FN Receipt Difference Buf"
                     RcptDiffBuffer_PT.Finished := not RcptDifferences2_LT.IsEmpty();
                     RcptDifferences2_LT.SetRange("Purch. Credit Memo Created", true);
                     RcptDiffBuffer_PT."Cr. Memo Created" := not RcptDifferences2_LT.IsEmpty();
-
+                    OnBeforeInserSumReceiptBuffer(RcptDiffBuffer_PT, RcptDifferences2_LT, RcptDifferences_LT);
                     RcptDiffBuffer_PT.Insert();
 
                     xOrderNo_L := RcptDifferences_LT."Order No.";
@@ -442,6 +458,7 @@ table 5407691 "BET FN Receipt Difference Buf"
                 PurchInvLine_LT.SetRange("No.", RcptDifferences2_LT."Item No.");
                 PurchInvLine_LT.SetRange("Variant Code", RcptDifferences2_LT."Variant Code");
                 PurchInvLine_LT.SetRange(Type, PurchInvLine_LT.Type::Item);
+                OnAfterSetFilterPurchInvLine(PurchInvLine_LT, RcptDifferences2_LT, RcptDifferences_LT, RcptDiffBuffer_PT);
                 if PurchInvLine_LT.FindFirst() then
                     RcptDiffBuffer_PT."Total Amount" += PurchInvLine_LT."Direct Unit Cost" * RcptDiffBuffer_PT."Total Difference";
 
@@ -453,6 +470,7 @@ table 5407691 "BET FN Receipt Difference Buf"
                 RcptDiffBuffer_PT."Cost Amount (Actual)" := RcptDifferences_LT.GetCostAmountActual();
                 RcptDiffBuffer_PT."Cr. Memo Created" := RcptDifferences_LT."Purch. Credit Memo Created";
                 RcptDiffBuffer_PT.Finished := RcptDifferences_LT.Finished;
+                OnBeforeInserReceiptBuffer(RcptDiffBuffer_PT, RcptDifferences2_LT, RcptDifferences_LT, PurchInvLine_LT);
                 RcptDiffBuffer_PT.Insert();
 
                 Counter_L += 1;
@@ -495,7 +513,12 @@ table 5407691 "BET FN Receipt Difference Buf"
         DiffItemTxt: Label 'Diff. Artikel %1, Farbe %2-%3 Größe %4', Comment = '%1, %2, %3, %4';
         DiffTxt: Label 'DIFF';
         AssignedDocString_L: Text[250];
+        IsHandled: Boolean;
     begin
+        OnBeforeCreateCreditMemos(RcptDiffBuffer_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         TempRcptDiffBuffer_LTT.Reset();
         TempRcptDiffBuffer_LTT.DeleteAll();
         TempRcptDiffBuffer_LTT.Copy(RcptDiffBuffer_PT, true);
@@ -504,6 +527,7 @@ table 5407691 "BET FN Receipt Difference Buf"
         TempRcptDiffBuffer_LTT.SetCurrentKey("Buy-From Vendor No.", "Pay-To Vendor No.");
         TempRcptDiffBuffer_LTT.SetRange("Create Cr. Memo", true);
         TempRcptDiffBuffer_LTT.SetFilter("Item No.", '<>%1', '');
+        OnBeforeSetFilterReceiptBufferCreditMemo(TempRcptDiffBuffer_LTT, RcptDiffBuffer_PT);
         if TempRcptDiffBuffer_LTT.FindSet() then
             repeat
                 PurchInvLine_LT.Reset();
@@ -512,6 +536,7 @@ table 5407691 "BET FN Receipt Difference Buf"
                 PurchInvLine_LT.SetRange(Type, PurchInvLine_LT.Type::Item);
                 PurchInvLine_LT.SetFilter("No.", TempRcptDiffBuffer_LTT."Item No.");
                 PurchInvLine_LT.SetFilter("Variant Code", TempRcptDiffBuffer_LTT."Variant Code");
+                OnAfterSetFilterPurchInvLineCreditMemo(PurchInvLine_LT, TempRcptDiffBuffer_LTT, RcptDiffBuffer_PT);
                 if PurchInvLine_LT.FindFirst() then begin
                     if not TempPurchInvHeader_LTT.Get(PurchInvLine_LT."Document No.") then begin
                         PurchInvHeader_LT.Get(PurchInvLine_LT."Document No.");
@@ -523,6 +548,7 @@ table 5407691 "BET FN Receipt Difference Buf"
                     RcptDiffBuffer_PT.Get(TempRcptDiffBuffer_LTT."Entry No.");
                     RcptDiffBuffer_PT."Currency Code" := TempPurchInvHeader_LTT."Currency Code";
                     RcptDiffBuffer_PT."Currency Factor" := TempPurchInvHeader_LTT."Currency Factor";
+                    OnBeforeModifyReceiptBufferCreditMemo(RcptDiffBuffer_PT, TempRcptDiffBuffer_LTT, PurchInvLine_LT, PurchInvHeader_LT);
                     RcptDiffBuffer_PT.Modify();
                 end;
             until TempRcptDiffBuffer_LTT.Next() = 0;
@@ -541,6 +567,7 @@ table 5407691 "BET FN Receipt Difference Buf"
         RcptDiffBuffer_PT.SetCurrentKey("Buy-From Vendor No.", "Pay-To Vendor No.", "Currency Code", "Currency Factor");
         RcptDiffBuffer_PT.SetRange("Create Cr. Memo", true);
         RcptDiffBuffer_PT.SetFilter("Item No.", '<>%1', '');
+        OnBeforeReceiptDiffBufferCreditMemo(RcptDiffBuffer_PT);
         if RcptDiffBuffer_PT.Find('-') then begin
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(RcptDiffBuffer_PT.Count(), CreateCreditMemosTxt);
@@ -563,7 +590,7 @@ table 5407691 "BET FN Receipt Difference Buf"
 
                         if CredMemoPostingDate_L <> 0D then
                             PurchaseHeader_LT.Validate("Posting Date", CredMemoPostingDate_L);
-
+                        OnBeforeInsertPurchHeader(PurchaseHeader_LT, RcptDiffBuffer_PT);
                         PurchaseHeader_LT.Insert(true);
 
                         PurchaseHeader_LT.Validate("Buy-from Vendor No.", RcptDiffBuffer_PT."Buy-From Vendor No.");
@@ -574,11 +601,13 @@ table 5407691 "BET FN Receipt Difference Buf"
                             PurchaseHeader_LT.Validate("Currency Factor", RcptDiffBuffer_PT."Currency Factor");
                         end;
                         PurchaseHeader_LT."Vendor Cr. Memo No." := DiffTxt + '_' + RcptDiffBuffer_PT."Buy-From Vendor No." + '_' + Format(WorkDate(), 8, '<Year4><Month,2><Day,2>');
+                        OnBeforeModifyPurchHeader(PurchaseHeader_LT, RcptDiffBuffer_PT);
                         PurchaseHeader_LT.Modify();
                     end;
 
                     Clear(TotalAmount_L);
 
+                    OnBeforeInsertCreditMemoLine(PurchaseHeader_LT, RcptDiffBuffer_PT, NextLineNo_L);
                     // Gutschriftzeilen
                     PurchaseLine_LT.Init();
                     PurchaseLine_LT."Document Type" := PurchaseHeader_LT."Document Type";
@@ -596,7 +625,6 @@ table 5407691 "BET FN Receipt Difference Buf"
                     GeneralPostingSetup_LT.Get(Vendor_LT."Gen. Bus. Posting Group", Item_LT."Gen. Prod. Posting Group");
                     GeneralPostingSetup_LT.TestField("Purch. Credit Memo Account");
                     PurchaseLine_LT.Validate("No.", GeneralPostingSetup_LT."Purch. Credit Memo Account");
-
                     if PurchaseHeader_LT."Language Code" in ['', 'DEU'] then
                         PurchaseLine_LT.Description := CopyStr(StrSubstNo(DiffItemTxt, RcptDiffBuffer_PT."Order No.", Item_LT."No. 2", RcptDiffBuffer_PT.Colour, RcptDiffBuffer_PT.Size), 1, 50)
                     else
@@ -642,7 +670,7 @@ table 5407691 "BET FN Receipt Difference Buf"
                     PurchaseLine_LT."BET FN Size" := RcptDiffBuffer_PT.Size;
                     PurchaseLine_LT."BET FN Colour" := RcptDiffBuffer_PT.Colour;
                     PurchaseLine_LT."BET FN Colour Description" := RcptDiffBuffer_PT."Colour Description";
-
+                    OnBeforeModifyPurchaseLine(PurchaseLine_LT, PurchaseHeader_LT, RcptDiffBuffer_PT, Item_LT);
                     PurchaseLine_LT.Modify();
 
                     xOrderNo_L := RcptDiffBuffer_PT."Order No.";
@@ -655,6 +683,7 @@ table 5407691 "BET FN Receipt Difference Buf"
                 DialogMgt_LC.UpdateDialog(0);
             until RcptDiffBuffer_PT.Next() = 0;
             DialogMgt_LC.CloseDialog();
+            OnAfterInsertPurchaseLines(RcptDiffBuffer_PT);
         end;
 
         //Zeilen abschließen
@@ -664,6 +693,7 @@ table 5407691 "BET FN Receipt Difference Buf"
         RcptDiffBuffer_PT.SetRange("Cr. Memo Created", false);
         RcptDiffBuffer_PT.SetRange("Create Cr. Memo", false);
         RcptDiffBuffer_PT.SetFilter("Item No.", '<>%1', '');
+        OnBeforeReceiptDiffBufferCreditMemo(RcptDiffBuffer_PT);
         if RcptDiffBuffer_PT.Find('-') then begin
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(RcptDiffBuffer_PT.Count(), CreateCreditMemosTxt);
@@ -682,9 +712,109 @@ table 5407691 "BET FN Receipt Difference Buf"
             until RcptDiffBuffer_PT.Next() = 0;
             DialogMgt_LC.CloseDialog();
         end;
-
+        OnAfterCreateCreditMemos(RcptDiffBuffer_PT);
         RcptDiffBuffer_PT.Reset();
         if RcptDiffBuffer_PT.Find('-') then;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetFilterReceiptDifference(var BETFNReceiptDifference: Record "BET FN Receipt Difference"; var TempBETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetCurrentkeyOnFillTempTable(var BETFNReceiptDifference: Record "BET FN Receipt Difference"; var TempBETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetFilterPostedWhseReceipt(var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var BETFNReceiptDifference: Record "BET FN Receipt Difference"; var TempBETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFillTempPostedWhseReceipt(var TempPostedWhseReceiptHeader: Record "Posted Whse. Receipt Header" temporary; var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; var BETFNReceiptDifference: Record "BET FN Receipt Difference"; WhseReceiptDate: Date)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAferSetFilterSumRcptDifferences(var BETFNReceiptDifference2: Record "BET FN Receipt Difference"; var BETFNReceiptDifference: Record "BET FN Receipt Difference"; var TempBETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetFilterPurchInvLine(var PurchInvLine: Record "Purch. Inv. Line"; var BETFNReceiptDifference2: Record "BET FN Receipt Difference"; var BETFNReceiptDifference: Record "BET FN Receipt Difference"; var TempBETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInserSumReceiptBuffer(var TempBETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf" temporary; var BETFNReceiptDifference2: Record "BET FN Receipt Difference"; var BETFNReceiptDifference: Record "BET FN Receipt Difference")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFillTempTable(var TempBETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf" temporary; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInserReceiptBuffer(var TempBETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf" temporary; var BETFNReceiptDifference2: Record "BET FN Receipt Difference"; var BETFNReceiptDifference: Record "BET FN Receipt Difference"; var PurchInvLine: Record "Purch. Inv. Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetFilterReceiptBufferCreditMemo(var TempBETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf" temporary; var BETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetFilterPurchInvLineCreditMemo(var PurchInvLine: Record "Purch. Inv. Line"; var TempBETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf" temporary; var BETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyReceiptBufferCreditMemo(var BETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf"; var TempBETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf" temporary; var PurchInvLine: Record "Purch. Inv. Line"; var PurchInvHeader: Record "Purch. Inv. Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeReceiptDiffBufferCreditMemo(var BETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPurchHeader(var PurchaseHeader: Record "Purchase Header"; var BETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPurchaseLine(var PurchaseLine: Record "Purchase Line"; var PurchaseHeader: Record "Purchase Header"; var BETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf"; Item: Record Item)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertPurchHeader(var PurchaseHeader: Record "Purchase Header"; var BETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertCreditMemoLine(var PurchaseHeader: Record "Purchase Header"; var BETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf" temporary; var NextLineNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateCreditMemos(var BETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateCreditMemos(var BETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertPurchaseLines(var BETFNReceiptDifferenceBuf: Record "BET FN Receipt Difference Buf")
+    begin
     end;
 
 

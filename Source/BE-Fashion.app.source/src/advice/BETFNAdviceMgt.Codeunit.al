@@ -906,6 +906,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         BETFNPostedAdviceHeader: Record "BET FN Posted Advice Header";
         BETFNPostedAdviceLine: Record "BET FN Posted Advice Line";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+        QtyToReduce_L: Decimal;
     begin
         BETFNFashionSetup.Get();
         BETFNFashionSetup.TestField("Posted Advice Nos.");
@@ -932,6 +933,13 @@ codeunit 5079203 "BET FN Advice Mgt"
                 //BEDAV DAN 22.11.16 Immer die Liefermenge schreiben, damit auch bei Buchen + Abschließen die Liefermengen im geb. Beleg vorhanden sind
                 BETFNPostedAdviceLine."Quantity Received" := BETFNAdviceLine."Qty. to Receive Total";
                 BETFNPostedAdviceLine."Quantity (Base)" := BETFNAdviceLine."Qty. to Receive (Base)";  // beterna CLI 25.10.2018 - Ticket #1191
+                IF Finish then begin
+                    QtyToReduce_L := BETFNAdviceLine.Quantity - BETFNAdviceLine."Quantity Received Total";
+                    //Abgang der Fehlmengen
+                    if (QtyToReduce_L > 0) then
+                        BETFNPostedAdviceLine."Missing Qty. in Adv.Finished" := QtyToReduce_L;
+                end;
+
                 BETFNPostedAdviceLine.Finished := Finish;
                 BETFNPostedAdviceLine.Insert();
             until BETFNAdviceLine.Next() = 0;
@@ -962,7 +970,9 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     end;
 
-    procedure FinishAdvice(var AdviceHeader_PT: Record "BET FN Advice Header"; SkipCheckQtyToReceive_P: Boolean)
+    procedure FinishAdvice(var
+                               AdviceHeader_PT: Record "BET FN Advice Header";
+                               SkipCheckQtyToReceive_P: Boolean)
     var
         AdviceLine_LT: Record "BET FN Advice Line";
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -973,6 +983,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         RecordRef_LRR: RecordRef;
         IsHandled: Boolean;
+        CreatedPostedDocumentBeforePost: Boolean;
     begin
         IsHandled := false;
         OnBeforeFinishAdvice(AdviceHeader_PT, SkipCheckQtyToReceive_P, IsHandled);
@@ -1007,8 +1018,14 @@ codeunit 5079203 "BET FN Advice Mgt"
             WhseRequest_LT.Modify();
         end;
 
+        OnBeforeCreatedPostedDocumentBeforePost(CreatedPostedDocumentBeforePost);
+        IF CreatedPostedDocumentBeforePost then
+            CreatePostedDocument(AdviceHeader_PT, true);
+
         PostNegAdj(AdviceHeader_PT, SkipCheckQtyToReceive_P);   //2. Parameter ergänzt
-        CreatePostedDocument(AdviceHeader_PT, true);
+
+        IF Not CreatedPostedDocumentBeforePost then
+            CreatePostedDocument(AdviceHeader_PT, true);
 
         //BEDAV DAN 22.11.16 Verschoben aus CreatePostedDocument + Ext. Dokumente löschen zugefügt
         AdviceLine_LT.Reset();
@@ -1431,6 +1448,11 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetUnitCostLCY(OrderNo: Code[20]; ItemNo: Code[20]; VariantCode: Code[10]; var UnitCostLCY: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreatedPostedDocumentBeforePost(var CreatedPostedDocumentBeforePost: Boolean)
     begin
     end;
 }
