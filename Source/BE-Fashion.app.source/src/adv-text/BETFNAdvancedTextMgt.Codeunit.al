@@ -54,7 +54,7 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
             AutoText_L := true;
 
         case DstRecordRefParam.Number() of
-            36:
+            Database::"Sales Header":
                 begin
                     DstRecordRefParam.SetTable(SalesHeader2);
                     case FieldNoParam of
@@ -66,11 +66,10 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
                                     AutoText_L := Customer."BET FN Automatic Ext Texts";
                             end;
                     end;
-                    SalesHeader.Get(SalesHeader2."Document Type", SalesHeader2."No.");
-                    Date_L := SalesHeader."Document Date";
-                    LanguageCode_L := SalesHeader."Language Code";
+                    Date_L := SalesHeader2."Document Date";
+                    LanguageCode_L := SalesHeader2."Language Code";
                 end;
-            37:
+            Database::"Sales Line":
                 begin
                     DstRecordRefParam.SetTable(SalesLine);
                     case FieldNoParam of
@@ -106,7 +105,7 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
                     Date_L := SalesHeader."Document Date";
                     LanguageCode_L := SalesHeader."Language Code";
                 end;
-            39:
+            Database::"Purchase Line":
                 begin
                     DstRecordRefParam.SetTable(PurchaseLine);
                     case FieldNoParam of
