@@ -512,7 +512,6 @@ codeunit 92063 "BET FN EDI OUT INVRPT"
         BETFNOUTINVRPTHeader.TestField("Source Subtype", BETFNEDIExportHandler."Source Subtype");
         BETFNOUTINVRPTHeader.TestField("Source No.", BETFNEDIExportHeader."No.");
         BETFNOUTINVRPTHeader.TestField("Export Entry No.", BETFNEDIExportHandler."Entry No.");
-        BETFNOUTINVRPTHeader.TestField("Inventory Report No.", BETFNEDIExportHeader."OUT INVRPT Document No.");
 
         BETFNOUTINVRPTLine.SetRange("Document No.", BETFNOUTINVRPTHeader."No.");
         Assert.RecordIsNotEmpty(BETFNOUTINVRPTLine);

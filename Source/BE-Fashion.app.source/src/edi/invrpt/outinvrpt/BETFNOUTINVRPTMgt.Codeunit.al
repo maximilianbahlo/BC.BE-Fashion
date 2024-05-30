@@ -763,6 +763,9 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         OUTINVRPTHeader_PT."Source No." := EDIExportHandler_PT."Source No.";
         OUTINVRPTHeader_PT."Export Entry No." := EDIExportHandler_PT."Entry No.";
 
+        if OUTINVRPTHeader_PT."Inventory Report No." = '' then
+            OUTINVRPTHeader_PT."Inventory Report No." := OUTINVRPTHeader_PT."No.";
+
         OnBeforeModifyOUTINVRPTHeader(EDIExportHandler_PT, EDIExportHeader_PT, OUTINVRPTHeader_PT);
 
         OUTINVRPTHeader_PT.Modify();
