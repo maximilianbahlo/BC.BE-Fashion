@@ -232,6 +232,7 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
                                             BETFNFashionSetup."Neg.Adj.Shadow Posting Group",
                                             BETFNFashionSetup."Neg.Adj.Shadow Inv.PostingGrp");
 
+                    OnPostNegAdjFromPostedReturnReceiptAfterCreateItemJnlLine(ItemJournalLine, ReturnReceiptLine, QtyToReduce, ReturnReceiptHeader);
 
                     Clear(ItemJnlPostLine);
                     ItemJnlPostLine.Run(ItemJournalLine);
@@ -311,4 +312,11 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
         TempValueEntry.Reset();
         Page.RunModal(0, TempValueEntry);
     end;
+
+    #region Events
+    [IntegrationEvent(false, false)]
+    local procedure OnPostNegAdjFromPostedReturnReceiptAfterCreateItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; var ReturnReceiptLine: Record "Return Receipt Line"; QtyToReduce: Decimal; ReturnReceiptHeader: Record "Return Receipt Header")
+    begin
+    end;
+    #endregion
 }
