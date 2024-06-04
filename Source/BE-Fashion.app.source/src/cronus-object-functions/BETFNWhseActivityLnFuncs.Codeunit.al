@@ -279,6 +279,7 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     var
         Location: Record Location;
         LocationCode: Code[10];
+        NotCheckPutawayPick: Boolean;
     begin
         //beterna SFI 14.04.20
         WarehouseActivityHeader_PT.FindSet();
@@ -286,8 +287,11 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
             LocationCode := WarehouseActivityHeader_PT."Location Code";
             if LocationCode <> Location.Code then
                 Location.Get(LocationCode);
-            if Location."Directed Put-away and Pick" then
+
+            OnBeforeCheckDirectedPutawayPick(Location, WarehouseActivityHeader_PT, NotCheckPutawayPick);
+            if Location."Directed Put-away and Pick" or NotCheckPutawayPick then
                 SetValuesFromLineOnHeader(WarehouseActivityHeader_PT);
+            OnAfterSetValuesPerWhseActivity(WarehouseActivityHeader_PT, Location);
         until WarehouseActivityHeader_PT.Next() = 0;
     end;
 
@@ -303,7 +307,7 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         WarehouseActivityLine_LT.Reset();
         WarehouseActivityLine_LT.SetRange("Activity Type", WarehouseActivityHeader_PT.Type);
         WarehouseActivityLine_LT.SetRange("No.", WarehouseActivityHeader_PT."No.");
-        WarehouseActivityLine_LT.SetRange("Action Type", WarehouseActivityLine_LT."Action Type"::Take);
+        WarehouseActivityLine_LT.SetFilter("Action Type", '%1|%2', WarehouseActivityLine_LT."Action Type"::Take, WarehouseActivityLine_LT."Action Type"::" ");
         WarehouseActivityLine_LT.SetCurrentKey("Whse. Document No.", "Whse. Document Type", "Activity Type", "Whse. Document Line No.", "Action Type", "Unit of Measure Code", "Original Breakbulk", "Breakbulk No.", "Lot No.", "Serial No.", "Assemble to Order");
         WarehouseActivityLine_LT.FindSet(false);
         repeat
@@ -346,6 +350,7 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
                 WarehouseActivityHeader_PT."BET FN Whse Document No" := WarehouseActivityLine_PT."Whse. Document No.";
                 WarehouseActivityHeader_PT."BET FN Picking Type" := WarehouseShipmentHeader_LT."BET FN Picking Type";
                 HeaderIsChanged_P := true;
+                OnAfterFirstLineSetWhsDocumentOnHeader(WarehouseActivityHeader_PT, WarehouseActivityLine_PT, WarehouseShipmentHeader_LT);
             end;
             FirstLine_P := false;
         end;
@@ -365,6 +370,7 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
             HeaderIsChanged_P := true;
 
         end;
+        OnAfterSetWhsDocumentOnHeader(WarehouseActivityHeader_PT, WarehouseActivityLine_PT, WarehouseShipmentHeader_LT, HeaderIsChanged_P);
     end;
 
     procedure FillPickWkshLine(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; WhseWorksheetLine_PT: Record "Whse. Worksheet Line")
@@ -423,5 +429,27 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     begin
         IsHandled_P := true;
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFirstLineSetWhsDocumentOnHeader(var WarehouseActivityHeader: Record "Warehouse Activity Header"; WarehouseActivityLine: Record "Warehouse Activity Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    begin
+    end;
+
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetWhsDocumentOnHeader(var WarehouseActivityHeader: Record "Warehouse Activity Header"; WarehouseActivityLine: Record "Warehouse Activity Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var HeaderIsChanged: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckDirectedPutawayPick(Location: Record Location; WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; Var NotCheckPutawayPick: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetValuesPerWhseActivity(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; Location: Record Location)
+    begin
+    end;
+
 }
 

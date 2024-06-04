@@ -18,7 +18,7 @@ query 5407666 "BET FN GetQtyFrmRegWhseActivLn"
             dataitem(Registered_Whse_Activity_Line; "Registered Whse. Activity Line")
             {
                 DataItemLink = "Activity Type" = Registered_Whse_Activity_Hdr.Type, "No." = Registered_Whse_Activity_Hdr."No.";
-                DataItemTableFilter = "Action Type" = const(Take);
+                DataItemTableFilter = "Action Type" = filter(Take | " ");
                 column(Sum_Quantity; Quantity)
                 {
                     Method = Sum;

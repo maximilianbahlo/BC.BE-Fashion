@@ -212,7 +212,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             BlankZero = true;
             CalcFormula = sum("Warehouse Activity Line".Quantity where("Activity Type" = field(Type),
                                                                         "No." = field("No."),
-                                                                        "Action Type" = const(Take)));
+                                                                        "Action Type" = filter(Take | " ")));
             Caption = 'Total Quantity Take';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -224,7 +224,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             BlankZero = true;
             CalcFormula = sum("Warehouse Activity Line".Quantity where("Activity Type" = field(Type),
                                                                         "No." = field("No."),
-                                                                        "Action Type" = const(Place)));
+                                                                        "Action Type" = filter(Place | " ")));
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -236,7 +236,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             BlankZero = true;
             CalcFormula = sum("Warehouse Activity Line"."Qty. Outstanding" where("Activity Type" = field(Type),
                                                                                   "No." = field("No."),
-                                                                                  "Action Type" = const(Take)));
+                                                                                  "Action Type" = filter(Take | " ")));
             Caption = 'Total Quantity Outstand. Take';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -248,7 +248,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             BlankZero = true;
             CalcFormula = sum("Warehouse Activity Line"."Qty. Outstanding" where("Activity Type" = field(Type),
                                                                                   "No." = field("No."),
-                                                                                  "Action Type" = const(Place)));
+                                                                                  "Action Type" = filter(Place | " ")));
             Caption = 'Total Quantity Outstand. Place';
             DecimalPlaces = 0 : 5;
             Editable = false;

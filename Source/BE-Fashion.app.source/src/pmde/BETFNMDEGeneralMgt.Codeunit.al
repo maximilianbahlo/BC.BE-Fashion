@@ -24,6 +24,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         WarehouseActivityLine: Record "Warehouse Activity Line";
         WarehouseEmployee: Record "Warehouse Employee";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        Item: Record Item;
         IsHandled: Boolean;
         DecimalBuffer: Decimal;
     begin
@@ -65,10 +66,23 @@ codeunit 5407666 "BET FN MDE General Mgt"
                 exit(Enum::"BET FN MDE Scanned Value"::Bin);
         end;
 
+        //Regalnr.
+        if (StrLen(Value) <= MaxStrLen(Item."Shelf No.")) then begin
+            Clear(Item);
+            Item.SetCurrentKey("Shelf No.");
+            Item.SetRange("Shelf No.", Value);
+            if not Item.IsEmpty() then
+                exit(Enum::"BET FN MDE Scanned Value"::Bin);
+        end;
+
         // EAN
         if (StrLen(Value) <= MaxStrLen(BETFNEAN.Code)) then
             if BETFNEAN.Get(Value) then
                 exit(Enum::"BET FN MDE Scanned Value"::EAN);
+
+        OnAfterCheckEANValue(Value, BETFNEAN, BETFNMDEScannedValue, IsHandled);
+        if IsHandled then
+            exit(BETFNMDEScannedValue);
 
         // Lagerort
         if StrLen(Value) <= MaxStrLen(WarehouseEmployee."Location Code") then
@@ -988,13 +1002,21 @@ codeunit 5407666 "BET FN MDE General Mgt"
         Location: Record Location;
         UserSetup: Record "User Setup";
         WarehouseEmployee: Record "Warehouse Employee";
+        IsHandled: Boolean;
     begin
+        OnBeforeGetUserLocation(UserId, Location, IsHandled);
+        if IsHandled then
+            exit(Location.Code);
+
         UserSetup.Get(UserId);
         WarehouseEmployee.SetRange("User ID", UserSetup."User ID");
         WarehouseEmployee.SetRange(Default, true);
         WarehouseEmployee.FindFirst();
         Location.Get(WarehouseEmployee."Location Code");
-        Location.TestField("Bin Mandatory", true);
+        clear(IsHandled);
+        OnBeforeMandatoryTestField(Location, UserSetup, IsHandled);
+        if not IsHandled then
+            Location.TestField("Bin Mandatory", true);
         exit(WarehouseEmployee."Location Code");
     end;
 
@@ -1185,7 +1207,8 @@ codeunit 5407666 "BET FN MDE General Mgt"
 
         ItemVariant.Get(TempBETFNMDEProcess."Item No.", TempBETFNMDEProcess."Variant Code");
         Location.Get(TempBETFNMDEProcess."Location Code");
-        Bin.Get(TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Bin Code");
+        if Location."Bin Mandatory" then
+            Bin.Get(TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Bin Code");
     end;
 
     procedure PlaySound(): Boolean;
@@ -1214,6 +1237,21 @@ codeunit 5407666 "BET FN MDE General Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnLookUpActivityHeaderBeforeCollectWhseActivHdr(var WarehouseActivityHeader: Record "Warehouse Activity Header"; BETFNPickingType: Enum "BET FN Picking Type");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetUserLocation(UserId: Text; var Location: Record Location; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeMandatoryTestField(Location: Record Location; UserSetup: Record "User Setup"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckEANValue(var Value: Code[50]; var BETFNEAN: Record "BET FN EAN"; var BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"; var IsHandled: Boolean)
     begin
     end;
 

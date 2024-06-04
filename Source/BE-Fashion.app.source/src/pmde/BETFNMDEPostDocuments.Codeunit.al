@@ -653,6 +653,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
     var
         Bin: Record Bin;
         ItemVariant: Record "Item Variant";
+        Item: Record Item;
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
         IsHandled: Boolean;
@@ -678,8 +679,14 @@ codeunit 5407671 "BET FN MDE Post Documents"
         case BETFNMDEScannedValue of
             BETFNMDEScannedValue::Bin:
                 begin
-
-                    Bin.Get(BETFNMDEProcess."Location Code", BETFNMDEProcess."Scan Input");
+                    if Not Bin.Get(BETFNMDEProcess."Location Code", BETFNMDEProcess."Scan Input") then begin
+                        //Regalnr.
+                        Clear(Item);
+                        Item.SetCurrentKey("Shelf No.");
+                        Item.SetRange("Shelf No.", BETFNMDEProcess."Scan Input");
+                        if not Item.IsEmpty() then
+                            Bin.Code := BETFNMDEProcess."Scan Input";
+                    end;
                     BETFNMDEProcess."Bin Code" := Bin.Code;
                     BETFNMDEProcess.Barcode := '';
                     BETFNMDEProcess.Quantity := GetInitQuantity();

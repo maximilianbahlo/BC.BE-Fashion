@@ -259,10 +259,13 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         end;
 
         //2.
-        if (WarehouseActivityHeader."No." <> PackageHeader."Warehouse Activity No.") and (WarehouseActivityHeader."No." <> '') then begin
-            ErrorText := StrSubstNo(PackageCannotBeUsedErr, PackageHeader."Warehouse Activity No.");
-            exit(false);
-        end;
+        Clear(IsHandled);
+        OnBeforeCheckWhsActivityNoOnPackage(WarehouseActivityHeader, PackageHeader, TempBETFNMDEProcess, Value, IsHandled);
+        if not IsHandled then
+            if (WarehouseActivityHeader."No." <> PackageHeader."Warehouse Activity No.") and (WarehouseActivityHeader."No." <> '') then begin
+                ErrorText := StrSubstNo(PackageCannotBeUsedErr, PackageHeader."Warehouse Activity No.");
+                exit(false);
+            end;
 
         //3.
         TempBETFNMDEProcess."Curr. Package to Pick in" := PackageHeader."No.";
@@ -339,7 +342,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         WarehouseActivityLine.Reset();
         WarehouseActivityLine.SetRange("Activity Type", WarehouseActivityHeader.Type);
         WarehouseActivityLine.SetRange("No.", WarehouseActivityHeader."No.");
-        WarehouseActivityLine.SetRange("Action Type", WarehouseActivityLine."Action Type"::Take);
+        WarehouseActivityLine.SetFilter("Action Type", '%1|%2', WarehouseActivityLine."Action Type"::Take, WarehouseActivityLine."Action Type"::" ");
         if not WarehouseActivityLine.FindFirst() then begin
             ErrorText := StrSubstNo(NoWhseActivityLineFoundErr, WarehouseActivityLine.TableCaption, WarehouseActivityLine.FieldCaption("Action Type"), WarehouseActivityHeader."No.");
             exit(false);
@@ -718,6 +721,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         TakeWarehouseActivityLine: Record "Warehouse Activity Line";
         WarehouseActivityLine: Record "Warehouse Activity Line";
         OpenQtyToHandle: Decimal;
+        SkipUpdateQtyToHandle: Boolean;
         InternalProgrammingErr: Label 'Internal programming error';
         MissingQtyOutstandingErr: Label 'Insuffient Oustanding Qty. in Warehouse Activity Document"%1" for Item No. "%2", Variantcode "%3"', Comment = '%1 %2 %3';
     begin
@@ -739,7 +743,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                     end;
 
                     WarehouseActivityLine.SetRange("Bin Code", TempBETFNMDEProcess."Bin Code");
-                    WarehouseActivityLine.SetRange("Action Type", WarehouseActivityLine."Action Type"::Take);
+                    WarehouseActivityLine.Setfilter("Action Type", '%1|%2', WarehouseActivityLine."Action Type"::Take, WarehouseActivityLine."Action Type"::" ");
                 end;
             WarehouseActionType::Place:
                 begin
@@ -752,24 +756,31 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                         WarehouseActivityLine.SetRange("Whse. Document Line No.", TakeWarehouseActivityLine."Whse. Document Line No.");
                     end;
 
-                    WarehouseActivityLine.SetRange("Action Type", WarehouseActivityLine."Action Type"::Place);
+                    WarehouseActivityLine.SetFilter("Action Type", '%1|%2', WarehouseActivityLine."Action Type"::Place, WarehouseActivityLine."Action Type"::" ");
                 end;
         end;
 
         WarehouseActivityLine.SetRange("Item No.", TempBETFNMDEProcess."Item No.");
         WarehouseActivityLine.SetRange("Variant Code", TempBETFNMDEProcess."Variant Code");
 
-        WarehouseActivityLine.FindSet(true); // !!muss
+        WarehouseActivityLine.FindSet(true); // !!muss        
         repeat
-            if WarehouseActivityLine."Qty. Outstanding" >= OpenQtyToHandle then begin
-                WarehouseActivityLine.Validate("Qty. to Handle", OpenQtyToHandle);
-                OpenQtyToHandle := 0;
-            end else begin
-                WarehouseActivityLine.Validate("Qty. to Handle", WarehouseActivityLine."Qty. Outstanding");
-                OpenQtyToHandle := OpenQtyToHandle - WarehouseActivityLine."Qty. Outstanding";
+
+            SkipUpdateQtyToHandle := (WarehouseActionType = WarehouseActionType::Place) and (WarehouseActivityLine."Action Type" = WarehouseActivityLine."Action Type"::" ");
+            if SkipUpdateQtyToHandle then
+                OpenQtyToHandle := 0
+            else begin
+                if WarehouseActivityLine."Qty. Outstanding" >= OpenQtyToHandle then begin
+                    WarehouseActivityLine.Validate("Qty. to Handle", OpenQtyToHandle);
+                    OpenQtyToHandle := 0;
+                end else begin
+                    WarehouseActivityLine.Validate("Qty. to Handle", WarehouseActivityLine."Qty. Outstanding");
+                    OpenQtyToHandle := OpenQtyToHandle - WarehouseActivityLine."Qty. Outstanding";
+                end;
+                CreatePackageLineForMDEPickScan(TempBETFNMDEProcess, WarehouseActivityLine, WarehouseActivityHeader);
+
+                WarehouseActivityLine.Modify();
             end;
-            CreatePackageLineForMDEPickScan(TempBETFNMDEProcess, WarehouseActivityLine, WarehouseActivityHeader);
-            WarehouseActivityLine.Modify();
         until (WarehouseActivityLine.Next() = 0) or (OpenQtyToHandle = 0);
 
         if OpenQtyToHandle <> 0 then
@@ -787,11 +798,14 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
             exit;
 
         case WarehouseActivityLine."Action Type" of
-            WarehouseActivityLine."Action Type"::Take:
+            WarehouseActivityLine."Action Type"::Take, WarehouseActivityLine."Action Type"::" ":
                 begin
                     // Paketzeile erstellen (genauer!!)...
                     BETFNPackageHeader.Get(TempBETFNMDEProcess."Curr. Package to Pick in");
-                    BETFNPackageHeader.TestField("Warehouse Activity No.", WarehouseActivityHeader."No.");
+                    Clear(IsHandled);
+                    OnBeforeTestWarehouseActivityNo(WarehouseActivityHeader, TempBETFNMDEProcess, BETFNPackageHeader, WarehouseActivityLine, IsHandled);
+                    if not IsHandled then
+                        BETFNPackageHeader.TestField("Warehouse Activity No.", WarehouseActivityHeader."No.");
                     case WarehouseActivityHeader."BET FN Picking Type" of
                         WarehouseActivityHeader."BET FN Picking Type"::"One Item Order":
                             // Da in ein Container (=Paket) gescannt wird, muss der Wechsel stattfinden
@@ -799,8 +813,12 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                                 BETFNPackageHeader."Shipment No." := WarehouseActivityLine."Whse. Document No.";
                                 BETFNPackageHeader.Modify();
                             end;
-                        else
-                            BETFNPackageHeader.TestField("Shipment No.", WarehouseActivityLine."Whse. Document No.");
+                        else begin
+                            clear(IsHandled);
+                            OnBeforeTestWarehouseShipmentNo(WarehouseActivityHeader, TempBETFNMDEProcess, BETFNPackageHeader, WarehouseActivityLine, IsHandled);
+                            if not IsHandled then
+                                BETFNPackageHeader.TestField("Shipment No.", WarehouseActivityLine."Whse. Document No.");
+                        end;
                     end;
 
                     //Paket erstellen
@@ -975,6 +993,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     var
         WarehouseActivityHeader: Record "Warehouse Activity Header";
         WarehouseActivityLine: Record "Warehouse Activity Line";
+        Location: Record Location;
         IsHandled: Boolean;
     begin
         OnBeforeGetNextWhseActivityLineForPicking(TempBETFNMDEProcess, TempWarehouseActivityLine, IsHandled);
@@ -988,18 +1007,20 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         if WarehouseActivityHeader.Type <> WarehouseActivityHeader.Type::Pick then
             exit(false);
 
+        IF not Location.get(WarehouseActivityHeader."Location Code") then
+            Clear(Location);
         // Bei EInzel Kommissionierung / und Ein Artikel die EANs je Stellplatz
         Clear(TempWarehouseActivityLine);
         TempWarehouseActivityLine.Reset();
         TempWarehouseActivityLine.DeleteAll();
-
         WarehouseActivityLine.Reset();
         WarehouseActivityLine.SetCurrentKey("Activity Type", "No.", "Sorting Sequence No."); // Wird im Kommbeleg bereits bestimtm!!
         WarehouseActivityLine.SetAscending("Sorting Sequence No.", false); // Laut Definition am Lagerplatz muss die mit der höchsten Prio angezeigt werden
         WarehouseActivityLine.SetRange("Activity Type", WarehouseActivityHeader.Type);
         WarehouseActivityLine.SetRange("No.", WarehouseActivityHeader."No.");
-        WarehouseActivityLine.SetRange("Action Type", WarehouseActivityLine."Action Type"::Take);
-        WarehouseActivityLine.SetFilter("Bin Code", '<>%1', '');
+        WarehouseActivityLine.SetFilter("Action Type", '%1|%2', WarehouseActivityLine."Action Type"::Take, WarehouseActivityLine."Action Type"::" ");
+        IF Location."Bin Mandatory" then
+            WarehouseActivityLine.SetFilter("Bin Code", '<>%1', '');
         if WarehouseActivityLine.FindFirst() then begin
 
             OnBeforeWhseActivLineFind_GetNextWhseActivityLine(WarehouseActivityLine, TempBETFNMDEProcess, IsHandled);
@@ -1044,8 +1065,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         WarehouseActivityLine.SetAscending("Sorting Sequence No.", false); // Laut Definition am Lagerplatz muss die mit der höchsten Prio angezeigt werden
         WarehouseActivityLine.SetRange("Activity Type", BETFNMDEProcess."Source Document Type");
         WarehouseActivityLine.SetRange("No.", BETFNMDEProcess."Source Document No.");
-        WarehouseActivityLine.SetRange("Action Type", WarehouseActivityLine."Action Type"::Take);
-
+        WarehouseActivityLine.SetFilter("Action Type", '%1|%2', WarehouseActivityLine."Action Type"::Take, WarehouseActivityLine."Action Type"::" ");
         WarehouseActivityLine.SetRange("Item No.", BETFNMDEProcess."Item No.");
         WarehouseActivityLine.SetRange("Variant Code", BETFNMDEProcess."Variant Code");
         if WarehouseActivityLine.IsEmpty() then begin
@@ -1155,7 +1175,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                     WarehouseActivityLine.SetAscending("Sorting Sequence No.", false); // Laut Definition am Lagerplatz muss die mit der höchsten Prio angezeigt werden
                     WarehouseActivityLine.SetRange("Activity Type", TempWarehouseActivityLine."Activity Type");
                     WarehouseActivityLine.SetRange("No.", TempWarehouseActivityLine."No.");
-                    WarehouseActivityLine.SetRange("Action Type", WarehouseActivityLine."Action Type"::Take);
+                    WarehouseActivityLine.SetFilter("Action Type", '%1|%2', WarehouseActivityLine."Action Type"::Take, WarehouseActivityLine."Action Type"::" ");
                     WarehouseActivityLine.SetRange("Item No.", TempWarehouseActivityLine."Item No.");
                     WarehouseActivityLine.SetRange("Variant Code", TempWarehouseActivityLine."Variant Code");
                     WarehouseActivityLine.SetRange("Bin Code", TempWarehouseActivityLine."Bin Code");
@@ -1371,7 +1391,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         WarehouseActivityLine.Reset();
         WarehouseActivityLine.SetRange("Activity Type", WarehouseActivityHeader.Type);
         WarehouseActivityLine.SetRange("No.", WarehouseActivityHeader."No.");
-        WarehouseActivityLine.SetRange("Action Type", WarehouseActivityLine."Action Type"::Take);
+        WarehouseActivityLine.SetFilter("Action Type", '%1|%2', WarehouseActivityLine."Action Type"::Take, WarehouseActivityLine."Action Type"::" ");
         WarehouseActivityLine.FindFirst();
         WarehouseActivityLine.SetFilter("Whse. Document No.", '<>%1', WarehouseActivityLine."Whse. Document No.");
         exit(WarehouseActivityLine.IsEmpty());
@@ -1711,6 +1731,20 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckWhsActivityNoOnPackage(var WarehouseActivityHeader: Record "Warehouse Activity Header"; var PackageHeader: Record "BET FN Package Header"; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; Value: Text; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeTestWarehouseActivityNo(var WarehouseActivityHeader: Record "Warehouse Activity Header"; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var BETFNPackageHeader: Record "BET FN Package Header"; var WarehouseActivityLine: Record "Warehouse Activity Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeTestWarehouseShipmentNo(var WarehouseActivityHeader: Record "Warehouse Activity Header"; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNPackageHeader: Record "BET FN Package Header"; var WarehouseActivityLine: Record "Warehouse Activity Line"; var IsHandled: Boolean)
+    begin
+    end;
     #endregion Eventpublisher
 }
 
