@@ -1027,37 +1027,46 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                 if BETFNEAN.FindFirst() then;
 
                 Clear(BETFNEDIExportEntry);
-                BETFNEDIExportEntry."Entry No." := EntryNo;
-                BETFNEDIExportEntry."EDI Export Entry Type" := BETFNEDIExportEntry."EDI Export Entry Type"::"OUT INVRPT";
-                BETFNEDIExportEntry."OUT INVRPT Type" := BETFNEDIExportEntry."OUT INVRPT Type"::Inventory;
-                BETFNEDIExportEntry."OUT INVRPT Document Type" := BETFNEDIPartner."OUT INVRPT Phy. Inv. Doc Type";
-                BETFNEDIExportEntry."Item Category Code" := BETFNOUTINVRPTCalcInv.ItemCategoryCode;
-                BETFNEDIExportEntry.Division := BETFNOUTINVRPTCalcInv.DivisionCode;
-                BETFNEDIExportEntry.EAN := BETFNEAN.Code;
-                BETFNEDIExportEntry."EDI Partner Code" := BETFNEDIPartner.Code;
-                BETFNEDIExportEntry."Item No." := BETFNOUTINVRPTCalcInv.ItemNo;
-                BETFNEDIExportEntry."Location Code" := BETFNOUTINVRPTCalcInv.LocationCode;
-                BETFNEDIExportEntry."Main Waregroup" := BETFNOUTINVRPTCalcInv.MainWaregroupCode;
-                BETFNEDIExportEntry."Phys. Inventory" := true;
-                BETFNEDIExportEntry."Posting Date" := WorkDate();
-                BETFNEDIExportEntry.Brand := BETFNOUTINVRPTCalcInv.BrandCode;
-                BETFNEDIExportEntry.Colour := ItemVariant."BET FN Colour";
-                BETFNEDIExportEntry.Quantity := BETFNOUTINVRPTCalcInv.ItemLedgerEntryQuantity;
-                BETFNEDIExportEntry."Retail Consigment Type" := BETFNOUTINVRPTCalcInv.RetailConsignmentType;
-                BETFNEDIExportEntry.Size := ItemVariant."BET FN Size";
-                BETFNEDIExportEntry."Size Run" := ItemVariant."BET FN Size Run";
-                BETFNEDIExportEntry."Variant Code" := BETFNOUTINVRPTCalcInv.VariantCode;
+                BETFNEDIExportEntry.Reset();
+                BETFNEDIExportEntry.SetRange("EDI Export Entry Type", BETFNEDIExportEntry."EDI Export Entry Type"::"OUT INVRPT");
+                BETFNEDIExportEntry.SetRange("OUT INVRPT Type", BETFNEDIExportEntry."OUT INVRPT Type"::Inventory);
+                BETFNEDIExportEntry.SetRange("OUT INVRPT Document Type", BETFNEDIPartner."OUT INVRPT Phy. Inv. Doc Type");
+                BETFNEDIExportEntry.SetRange("EDI Partner Code", BETFNEDIPartner.Code);
+                BETFNEDIExportEntry.SetRange(EAN, BETFNEAN.Code);
+                BETFNEDIExportEntry.SetRange("Posting Date", WorkDate());
+                if BETFNEDIExportEntry.IsEmpty() then begin
+                    BETFNEDIExportEntry."Entry No." := EntryNo;
+                    BETFNEDIExportEntry."EDI Export Entry Type" := BETFNEDIExportEntry."EDI Export Entry Type"::"OUT INVRPT";
+                    BETFNEDIExportEntry."OUT INVRPT Type" := BETFNEDIExportEntry."OUT INVRPT Type"::Inventory;
+                    BETFNEDIExportEntry."OUT INVRPT Document Type" := BETFNEDIPartner."OUT INVRPT Phy. Inv. Doc Type";
+                    BETFNEDIExportEntry."Item Category Code" := BETFNOUTINVRPTCalcInv.ItemCategoryCode;
+                    BETFNEDIExportEntry.Division := BETFNOUTINVRPTCalcInv.DivisionCode;
+                    BETFNEDIExportEntry.EAN := BETFNEAN.Code;
+                    BETFNEDIExportEntry."EDI Partner Code" := BETFNEDIPartner.Code;
+                    BETFNEDIExportEntry."Item No." := BETFNOUTINVRPTCalcInv.ItemNo;
+                    BETFNEDIExportEntry."Location Code" := BETFNOUTINVRPTCalcInv.LocationCode;
+                    BETFNEDIExportEntry."Main Waregroup" := BETFNOUTINVRPTCalcInv.MainWaregroupCode;
+                    BETFNEDIExportEntry."Phys. Inventory" := true;
+                    BETFNEDIExportEntry."Posting Date" := WorkDate();
+                    BETFNEDIExportEntry.Brand := BETFNOUTINVRPTCalcInv.BrandCode;
+                    BETFNEDIExportEntry.Colour := ItemVariant."BET FN Colour";
+                    BETFNEDIExportEntry.Quantity := BETFNOUTINVRPTCalcInv.ItemLedgerEntryQuantity;
+                    BETFNEDIExportEntry."Retail Consigment Type" := BETFNOUTINVRPTCalcInv.RetailConsignmentType;
+                    BETFNEDIExportEntry.Size := ItemVariant."BET FN Size";
+                    BETFNEDIExportEntry."Size Run" := ItemVariant."BET FN Size Run";
+                    BETFNEDIExportEntry."Variant Code" := BETFNOUTINVRPTCalcInv.VariantCode;
 #pragma warning disable AL0432
-                BETFNEDIExportEntry."Vendor Item No." := CopyStr(BETFNOUTINVRPTCalcInv.VendorItemNo, 1, 35);
+                    BETFNEDIExportEntry."Vendor Item No." := CopyStr(BETFNOUTINVRPTCalcInv.VendorItemNo, 1, 35);
 #pragma warning restore AL0432
-                BETFNEDIExportEntry."Vendor Item No. 50" := BETFNOUTINVRPTCalcInv.VendorItemNo;
-                BETFNEDIExportEntry."Vendor No." := VendorNo;
+                    BETFNEDIExportEntry."Vendor Item No. 50" := BETFNOUTINVRPTCalcInv.VendorItemNo;
+                    BETFNEDIExportEntry."Vendor No." := VendorNo;
 
-                OnBeforeInsertEDIExportEntry(BETFNEDIExportEntry);
+                    OnBeforeInsertEDIExportEntry(BETFNEDIExportEntry);
 
-                BETFNEDIExportEntry.Insert();
+                    BETFNEDIExportEntry.Insert();
 
-                EntryNo := EntryNo + 1;
+                    EntryNo := EntryNo + 1;
+                end;
             end;
         end;
     end;

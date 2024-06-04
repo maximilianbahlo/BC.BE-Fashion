@@ -404,7 +404,6 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
             EDIExportEntry_LT."EDI Export Document Created" := true;
             EDIExportEntry_LT."EDI Export Document No." := EDIExportHeader_PT."No.";
             EDIExportEntry_LT.Modify();
-
         end;
 
     end;

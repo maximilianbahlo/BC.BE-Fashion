@@ -397,7 +397,6 @@ codeunit 92063 "BET FN EDI OUT INVRPT"
 
         // [GIVEN] EDI Setup
         BETFNEDISetup.Get();
-        //BETFNEDISetup."Def. Order Type Purch. Diff" := 'PREORDER';
 
         // use test database to export 2* EAN entries
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
@@ -474,7 +473,7 @@ codeunit 92063 "BET FN EDI OUT INVRPT"
         // [WHEN] Process Export Schedule
         BETFNExportScheduleMgt.ProcessExportSchedule(BETFNExportScheduleFullExport);
 
-        // [THEN] EDI Export Entry, EDI Expoty Handler, EDI Export Header and OUT INVRPT Header have been created
+        // [THEN] EDI Export Entry, EDI Export Handler, EDI Export Header and OUT INVRPT Header have been created
         BETFNEDIExportEntry.SetRange("EDI Export Entry Type", BETFNEDIExportEntry."EDI Export Entry Type"::"OUT INVRPT");
         BETFNEDIExportEntry.SetRange("Item No.", Item."No.");
         Assert.RecordIsNotEmpty(BETFNEDIExportEntry);
