@@ -1212,13 +1212,16 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         ConfirmManagement: Codeunit "Confirm Management";
         NoPrintJobFoundErr: Label 'No label print job found for warehouse receipt %1.', Comment = '%1';
         PostWhseReceiptQst: Label 'No label print job found for warehouse receipt %1. Should the warehouse receipt be posted?', Comment = '%1';
+        IsHandled: Boolean;
     begin
         Location_LT.Reset();
         Location_LT.Get(WarehouseReceiptHeader_PT."Location Code");
         if not Location_LT."BET FN Chk PJ Exist Whse Rcpt" then
             exit;
 
-        OnBeforeCheckIfPrintJobExists(WarehouseReceiptHeader_PT, Location_LT);
+        OnBeforeCheckIfPrintJobExistsFN(WarehouseReceiptHeader_PT, Location_LT, IsHandled);
+        if IsHandled then
+            exit;
 
         if not LabelPrintJobMgt_LC.CheckIfPrintJobExists(Database::"Warehouse Receipt Header", 0, WarehouseReceiptHeader_PT."No.") then
             if not ConfirmManagement.GetResponse(StrSubstNo(PostWhseReceiptQst, WarehouseReceiptHeader_PT."No."), false) then
@@ -1972,7 +1975,13 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('#31789 parameter IsHandled is missing', '24.1')]
     local procedure OnBeforeCheckIfPrintJobExists(WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; Location_PT: Record Location)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckIfPrintJobExistsFN(WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; Location_PT: Record Location; var IsHandled: Boolean)
     begin
     end;
 }
