@@ -36,6 +36,8 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
 
         // [label-print-job] Prüfen, ob Etikettendruckauftrag erstellt wurde
         BETFNLabelPrintJobMgt.CheckPrintJobWhsShipment(WhseShptHeader_LT);
+
+        OnAfterCheckBeforePosting(WhseShptHeader_LT);
     end;
 
     /// <summary>
@@ -641,6 +643,11 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterPostWhseShipment_FN(var PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckBeforePosting(WarehouseShipmentHeader: Record "Warehouse Shipment Header")
     begin
     end;
 
