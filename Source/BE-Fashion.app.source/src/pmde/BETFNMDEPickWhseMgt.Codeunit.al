@@ -981,6 +981,8 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
             TempBETFNMDEProcess."Next Container No. For Pick" := TempWarehouseActivityLine."BET FN Picking Container No";
             GetContainerPicture(TempBETFNMDEProcess);
         end;
+
+        OnAfterFillNextForPickFieldsMDEProcessFromWhseActivityLine(TempBETFNMDEProcess, TempWarehouseActivityLine, Item, ItemVariant, Bin);
     end;
 
     /// <summary>
@@ -1743,6 +1745,11 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeTestWarehouseShipmentNo(var WarehouseActivityHeader: Record "Warehouse Activity Header"; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; BETFNPackageHeader: Record "BET FN Package Header"; var WarehouseActivityLine: Record "Warehouse Activity Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFillNextForPickFieldsMDEProcessFromWhseActivityLine(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary; Item: Record Item; ItemVariant: Record "Item Variant"; Bin: Record Bin)
     begin
     end;
     #endregion Eventpublisher

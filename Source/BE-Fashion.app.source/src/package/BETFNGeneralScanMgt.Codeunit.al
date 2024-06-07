@@ -243,7 +243,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
         PackageLine_LT."Source Document" := WhsShipLine_PT."Source Document";
         PackageLine_LT."Manual Packageline" := IsManualPackage_G;
         PackageLine_LT."Location Code" := WhsShipLine_PT."Location Code";
-
+        OnBeforeModifyPackageLine(PackageLine_LT, WhsShipHeader_LT, WhsShipLine_PT, EAN_PT, Quantity_P, NextLineNo_L);
         PackageLine_LT.Modify();
     end;
 
@@ -405,6 +405,11 @@ codeunit 5407507 "BET FN General Scan Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterFillAddionalFieldsPackageHeader(WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header"; var PackageHeader_PT: Record "BET FN Package Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPackageLine(var BETFNPackageLine: Record "BET FN Package Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; WarehouseShipmentLine: Record "Warehouse Shipment Line"; BETFNEAN: Record "BET FN EAN"; Quantity: Decimal; var NextLineNo: Integer)
     begin
     end;
 }
