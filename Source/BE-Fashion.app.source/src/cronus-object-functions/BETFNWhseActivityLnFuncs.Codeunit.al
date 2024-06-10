@@ -390,24 +390,41 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     var
         WkshPickLine_LT: Record "Whse. Worksheet Line";
         WhseCreatePick_LR: Report "Create Pick";
+        AssignedID2: Code[50];
+        MaxNoOfLines2: Integer;
+        MaxNoOfSourceDoc2: Integer;
+        SortPick2: Enum "Whse. Activity Sorting Method";
+        PerDestination2: Boolean;
+        PerItem2: Boolean;
+        PerZone2: Boolean;
+        PerBin2: Boolean;
+        PerWhseDoc2: Boolean;
+        PerDate2: Boolean;
+        PrintPick2: Boolean;
+        DoNotFillQtytoHandle2: Boolean;
+        BreakbulkFilter2: Boolean;
+        SortWhseActivity: Enum "Whse. Activity Sorting Method";
     begin
         WkshPickLine_LT.Copy(WhseWorksheetLine_PT);
         WhseCreatePick_LR.SetWkshPickLine(WkshPickLine_LT);
+        SortPick2 := SortWhseActivity::"Bin Ranking";
+
+        OnBeforeSetDefaultValues(AssignedID2, MaxNoOfLines2, MaxNoOfSourceDoc2, SortPick2, PerDestination2, PerItem2, PerZone2, PerBin2, PerWhseDoc2, PerDate2, PrintPick2, DoNotFillQtytoHandle2, BreakbulkFilter2);
 
         WhseCreatePick_LR.InitializeReport(
-          '',
-          0,
-          0,
-          Enum::"Whse. Activity Sorting Method"::"Bin Ranking",
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false);
+          AssignedID2,
+          MaxNoOfLines2,
+          MaxNoOfSourceDoc2,
+          SortPick2,
+          PerDestination2,
+          PerItem2,
+          PerZone2,
+          PerBin2,
+          PerWhseDoc2,
+          PerDate2,
+          PrintPick2,
+          DoNotFillQtytoHandle2,
+          BreakbulkFilter2);
 
         WhseCreatePick_LR.RunModal();
         if WhseCreatePick_LR.GetResultMessage() then
@@ -448,6 +465,11 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterSetValuesPerWhseActivity(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; Location: Record Location)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetDefaultValues(var AssignedID2: Code[50]; var MaxNoOfLines2: Integer; var MaxNoOfSourceDoc2: Integer; var SortPick2: Enum Microsoft.Warehouse.Activity."Whse. Activity Sorting Method"; var PerDestination2: Boolean; var PerItem2: Boolean; var PerZone2: Boolean; var PerBin2: Boolean; var PerWhseDoc2: Boolean; var PerDate2: Boolean; var PrintPick2: Boolean; var DoNotFillQtytoHandle2: Boolean; var BreakbulkFilter2: Boolean)
     begin
     end;
 
