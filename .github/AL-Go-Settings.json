@@ -15,12 +15,6 @@
       "release/*"
     ]
   },
-  "DeliverToTriggerPipelines": {
-    "Branches": [
-      "main",
-      "release/*"
-    ]
-  },
   "DeliverToGithubPackages": {
     "Branches": [
       "main",
