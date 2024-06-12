@@ -63,38 +63,40 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
                         WhseWkshLineFound := true;
                 end;
 
-                trigger OnPostDataItem()
-                var
-                    TempWhseItemTrkgLine: Record "Whse. Item Tracking Line" temporary;
-                    ItemTrackingMgt: Codeunit "Item Tracking Management";
-                begin
-                    CreatePick.ReturnTempItemTrkgLines(TempWhseItemTrkgLine);
-                    if TempWhseItemTrkgLine.Find('-') then
-                        repeat
-                            ItemTrackingMgt.CalcWhseItemTrkgLine(TempWhseItemTrkgLine);
-                        until TempWhseItemTrkgLine.Next() = 0;
-                end;
-
                 trigger OnPreDataItem()
-                var
-                    CreatePickParameters: Record "Create Pick Parameters";
                 begin
-                    //Error('Anzahl WAs: '+Format("Warehouse Shipment Header".Count()));
-                    CreatePickParameters."Assigned ID" := AssignedIDGlobal;
-                    CreatePickParameters."Whse. Document" := 1;
-                    CreatePickParameters."Sorting Method" := SortActivity;
-                    CreatePickParameters."Whse. Document Type" := 1;
-                    CreatePickParameters."Max No. of Source Doc." := 0;
-                    CreatePickParameters."Max No. of Lines" := 0;
-                    CreatePickParameters."Per Zone" := false;
-                    CreatePickParameters."Do Not Fill Qty. to Handle" := DoNotFillQtytoHandleGlobal;
-                    CreatePickParameters."Breakbulk Filter" := BreakbulkFilterGlobal;
-                    CreatePickParameters."Per Bin" := false;
-                    CreatePick.SetParameters(CreatePickParameters);
-
                     SetFilter("Qty. (Base)", '>0');
                 end;
             }
+            trigger OnPostDataItem()
+            var
+                TempWhseItemTrkgLine: Record "Whse. Item Tracking Line" temporary;
+                ItemTrackingMgt: Codeunit "Item Tracking Management";
+            begin
+                CreatePick.ReturnTempItemTrkgLines(TempWhseItemTrkgLine);
+                if TempWhseItemTrkgLine.Find('-') then
+                    repeat
+                        ItemTrackingMgt.CalcWhseItemTrkgLine(TempWhseItemTrkgLine);
+                    until TempWhseItemTrkgLine.Next() = 0;
+            end;
+
+            trigger OnPreDataItem()
+            var
+                CreatePickParameters: Record "Create Pick Parameters";
+            begin
+                //Error('Anzahl WAs: '+Format("Warehouse Shipment Header".Count()));
+                CreatePickParameters."Assigned ID" := AssignedIDGlobal;
+                CreatePickParameters."Whse. Document" := 1;
+                CreatePickParameters."Sorting Method" := SortActivity;
+                CreatePickParameters."Whse. Document Type" := 1;
+                CreatePickParameters."Max No. of Source Doc." := 0;
+                CreatePickParameters."Max No. of Lines" := 0;
+                CreatePickParameters."Per Zone" := false;
+                CreatePickParameters."Do Not Fill Qty. to Handle" := DoNotFillQtytoHandleGlobal;
+                CreatePickParameters."Breakbulk Filter" := BreakbulkFilterGlobal;
+                CreatePickParameters."Per Bin" := false;
+                CreatePick.SetParameters(CreatePickParameters);
+            end;
         }
     }
 
