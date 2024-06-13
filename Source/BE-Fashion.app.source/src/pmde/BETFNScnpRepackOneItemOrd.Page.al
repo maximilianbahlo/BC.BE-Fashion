@@ -390,6 +390,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                 CurrPage.PackageLines.Page.SetPackageNoFilter(PackageHeader_GT."No.");
                 ClearValues(9); // --> nur Input
                 Hint_G := StrSubstNo(ScannedContainerLbl, PickingCarriageLine_GT.Barcode);
+                OnAfterScanPickingCarriage(Hint_G, PickingCarriageHeader_LT, PickingCarriageLine_LT);
                 exit;
             end;
 
@@ -424,6 +425,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                     Hint_G := StrSubstNo(ScannedValueTwoPlaceHolderMsg, Multiplier_G, Item_GT."No.");
                     UpdateQuantities();
                     ClearValues(3);
+                    OnAfterScanEAN(Hint_G, EAN_LT, PackageHeader_GT, WarehouseShipmentHeader_GT);
                 end else
                     ClearValues(2);
                 exit;
@@ -437,6 +439,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                     ShippingUnit_GT := ShippingUnit_LT;
                     ClearValues(9); // alles
                     Hint_G := StrSubstNo(ScannedPackageTypeLbl, ShippingUnit_GT.Code);
+                    OnAfterScanShippingUnits(Hint_G, EAN_GT, PackageHeader_GT, WarehouseShipmentHeader_GT, PickingCarriageLine_GT);
                     exit;
                 end else
                     ClearValues(0);//alles;
@@ -469,7 +472,10 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                             begin
                                 PackageHeader_LT := NewPackageHeaderG_GT;
                                 PackageHeader_LT.SetRecFilter();
-                                Report.RunModal(Report::"BET FN Package Content Label", false, false, PackageHeader_LT);
+                                IsHandled := false;
+                                OnEvaluateInputPrintPackageContentLabel(PackageHeader_LT, IsHandled);
+                                if not IsHandled then
+                                    Report.RunModal(Report::"BET FN Package Content Label", false, false, PackageHeader_LT);
                             end;
 
                         Customer_GT."BET FN Package List"::Document:                         //Auf Papier
@@ -502,10 +508,12 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                     end;
 
                     //Versandaukfleber (UPS etc.)
-                    PackageHeader_LT.PrintShippingAgentLabel(NewPackageHeaderG_GT, true);
+                    IsHandled := false;
+                    OnBeforePrintShippingAgentLabel(NewPackageHeaderG_GT, IsHandled);
+                    if not IsHandled then
+                        PackageHeader_LT.PrintShippingAgentLabel(NewPackageHeaderG_GT, true);
 
                     Hint_G := StrSubstNo(SaveWeightMsg, Weight_L, NewPackageHeaderG_GT."No.");
-
                     //WA Direkt buchen
                     DirectShipmentPosting();
 
@@ -1016,7 +1024,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                 // FN Warehouse Shipment Posting
                 Clear(WhsePostShipmentFN_LC);
                 WhsePostShipmentFN_LC.BETFNSetCreateInvoice(true);
-                WhsePostShipmentFN_LC.SetPostingSettings(true);
+                //WhsePostShipmentFN_LC.SetPostingSettings(true); doppelte VK Rechnungsbuchung
                 WhsePostShipmentFN_LC.SetPrint(true);
                 OnDirectShipmentPostOnBeforeWhsePostShipmentRun(WhsePostShipmentFN_LC, Customer_GT, WarehouseShipmentHeader_GT);
                 WhsePostShipmentFN_LC.Run(WhseShptLine_LT);
@@ -1107,6 +1115,31 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
 
     [IntegrationEvent(false, false)]
     local procedure OnEvaluateInputPrintPackageContentListLabelAndDocument(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterScanEAN(var Hint: Text; BETFNEAN: Record "BET FN EAN"; var BETFNPackageHeader: Record "BET FN Package Header"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterScanShippingUnits(var Hint: Text; BETFNEAN: Record "BET FN EAN"; var BETFNPackageHeader: Record "BET FN Package Header"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var BETFNPickingCarriageLine: Record "BET FN Picking Carriage Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterScanPickingCarriage(var Hint: Text; BETFNPickingCarriageHeader: Record "BET FN Picking Carriage Header"; var BETFNPickingCarriageLine: Record "BET FN Picking Carriage Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnEvaluateInputPrintPackageContentLabel(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePrintShippingAgentLabel(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean)
     begin
     end;
     #endregion Event Publisher

@@ -1159,7 +1159,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                 // FN Warehouse Shipment Posting
                 Clear(WhsePostShipmentFN_LC);
                 WhsePostShipmentFN_LC.BETFNSetCreateInvoice(true);
-                WhsePostShipmentFN_LC.SetPostingSettings(true);
+                //WhsePostShipmentFN_LC.SetPostingSettings(true); doppelte VK Rechnungsbuchung
                 WhsePostShipmentFN_LC.SetPrint(false);
                 WhsePostShipmentFN_LC.Run(WhseShptLine_LT);
                 WhsePostShipmentFN_LC.GetResultMessage();
