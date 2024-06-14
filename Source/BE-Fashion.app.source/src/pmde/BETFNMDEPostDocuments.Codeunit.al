@@ -959,6 +959,8 @@ codeunit 5407671 "BET FN MDE Post Documents"
                 BETFNMDEProcess.Modify();
         end;
 
+        OnBeforeErrorsComes(BETFNMDEProcess);
+
         if BETFNMDEProcess."Container No." = '' then
             Error(MissingContNoErr);
         if BETFNMDEProcess."Bin Code" = '' then
@@ -1959,6 +1961,11 @@ codeunit 5407671 "BET FN MDE Post Documents"
 
     [IntegrationEvent(false, false)]
     local procedure OnRegisterBinMovementBeforeGetAvailBinContent(var BETFNMDEProcess: Record "BET FN MDE Process"; var Location: Record Location; var FromBin: Record Bin; var ToBin: Record Bin; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeErrorsComes(var BETFNMDEProcess: Record "BET FN MDE Process")
     begin
     end;
     #endregion Events
