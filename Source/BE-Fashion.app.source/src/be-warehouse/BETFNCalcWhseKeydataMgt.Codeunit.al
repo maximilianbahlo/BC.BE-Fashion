@@ -336,10 +336,10 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
 
     procedure CalcPackageLineQty(var PackageLine_PT: Record "BET FN Package Line"): Decimal
     begin
-        PackageLine_PT.CalcFields(Quantity);
         exit(PackageLine_PT.Quantity);
     end;
 
+    [Obsolete('Use CalcPackageLineItemFilterQty2 instead', '24.1')]
     procedure CalcPackageLineItemFilterQty(var PackageHeaderNo_P: Code[20]; ItemNo_P: Code[20]; ItemVariant_P: Code[10]): Decimal
     var
         PackageLine_LT: Record "BET FN Package Line";
@@ -351,6 +351,20 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         PackageLine_LT.SetRange("Variant Code", ItemVariant_P);
 
         PackageLine_LT.CalcFields(Quantity);
+        exit(PackageLine_LT.Quantity);
+    end;
+
+    procedure CalcPackageLineItemFilterQty2(PackageHeaderNo_P: Code[20]; ItemNo_P: Code[20]; ItemVariant_P: Code[10]): Decimal
+    var
+        PackageLine_LT: Record "BET FN Package Line";
+    begin
+        PackageLine_LT.Reset();
+        PackageLine_LT.SetCurrentKey("Document No.", "Item No.", "Variant Code");
+        PackageLine_LT.SetRange("Document No.", PackageHeaderNo_P);
+        PackageLine_LT.SetRange("Item No.", ItemNo_P);
+        PackageLine_LT.SetRange("Variant Code", ItemVariant_P);
+
+        PackageLine_LT.CalcSums(Quantity);
         exit(PackageLine_LT.Quantity);
     end;
 
@@ -441,7 +455,7 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         //!!  PostedWhseShipmentHeader_PT --> TEMP REC
 
         PackageHeader_LT.Reset();
-        PackageHeader_LT.SetFilter("Created Date", BEWarehouseSetup_GT.GetFilter("Date Filter"));
+        PackageHeader_LT.SetFilter(SystemCreatedAt, BEWarehouseSetup_GT.GetFilter("Date Filter"));
         //!!PackageHeader_LT.SetFilter("Location Code",BEWarehouseSetup_GT.GetFilter("Location Filter"));
         if PackageHeader_LT.FindSet(false) then begin
             DialogMgt_LC.OpenDialog(PackageHeader_LT.Count(), '');
@@ -458,7 +472,7 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         end;
 
         PackageHeaderArchive_LT.Reset();
-        PackageHeaderArchive_LT.SetFilter("Created Date", BEWarehouseSetup_GT.GetFilter("Date Filter"));
+        PackageHeaderArchive_LT.SetFilter(SystemCreatedAt, BEWarehouseSetup_GT.GetFilter("Date Filter"));
         //!!PackageHeaderArchive_LT.SetFilter("Location Code",BEWarehouseSetup_GT.GetFilter("Location Filter"));
         if PackageHeaderArchive_LT.FindSet(false) then begin
             DialogMgt_LC.OpenDialog(PackageHeaderArchive_LT.Count(), '');

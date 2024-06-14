@@ -15,7 +15,9 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
 
+#pragma warning disable AL0432
         if not BETFNFashionSetup."Advanced Consignment Handling" then
+#pragma warning restore AL0432
             exit;
 
         TempItemLedgerEntry.Reset();
@@ -40,7 +42,9 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
 
+#pragma warning disable AL0432
         if not BETFNFashionSetup."Advanced Consignment Handling" then
+#pragma warning restore AL0432
             exit;
 
         EventSubscription.Reset();
@@ -61,8 +65,9 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
     procedure AddItemLedgerEntryToBuffer(ItemLedgerEntry: Record "Item Ledger Entry")
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-
+#pragma warning disable AL0432
         if not BETFNFashionSetup."Advanced Consignment Handling" then
+#pragma warning restore AL0432
             exit;
 
         if (ItemLedgerEntry."BET FN Retail Consignment Type" = ItemLedgerEntry."BET FN Retail Consignment Type"::"Consignment (Inventory)")
@@ -81,7 +86,9 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
 
+#pragma warning disable AL0432
         if not BETFNFashionSetup."Advanced Consignment Handling" then
+#pragma warning restore AL0432
             exit;
 
         UnbindSubscription(BETFNC22ItemJnlPostLineManEH);
@@ -115,8 +122,9 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
     procedure PostShipmentAndReceiveWithC22Check()
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-
+#pragma warning disable AL0432
         if not BETFNFashionSetup."Advanced Consignment Handling" then
+#pragma warning restore AL0432n
             exit;
 
         if not FromC22 then

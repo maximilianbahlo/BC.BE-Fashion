@@ -237,7 +237,7 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         StorageContainer: Text;
     begin
         DeconstructURI(FullFileName, StorageAccount, StorageContainer, Blob);
-        exit(Blob);
+        exit(CopyStr(Blob, 1, 255));
     end;
 
     /// <summary>
@@ -348,7 +348,7 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         StorageContainer: Text;
         CRLF: Text[2];
     begin
-        GetExportStorageContainerForILN(IDReceiver, StorageAccount, StorageContainer);
+        GetExportStorageContainerForILN(CopyStr(IDReceiver, 1, 13), StorageAccount, StorageContainer);
 
         LineCount := FileContent.Count();
         if LineCount = 0 then begin
@@ -390,7 +390,7 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         ABSBlobClient.Initialize(StorageAccount, StorageContainer, StorageServiceAuthorization);
         ABSOperationResponse := ABSBlobClient.PutBlobBlockBlobStream(FileName, FileInStream);
         if ABSOperationResponse.IsSuccessful() then begin
-            FullFileName := CreateURI(StorageAccount, StorageContainer, FileName);
+            FullFileName := CopyStr(CreateURI(StorageAccount, StorageContainer, FileName), 1, 2048);
             exit(true)
         end else
             exit(false);
@@ -440,9 +440,10 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
         FileOutStream: OutStream;
         FileContent: Text;
         TempFileName: Text;
+        ConnectionTestLbl: Label 'connection_test_%1.txt', Comment = '%1: timestamp';
     begin
         Clear(TempBlob);
-        TempFileName := FileManagement.GetSafeFileName(StrSubstNo('connection_test_%1.txt', Format(CurrentDateTime)));
+        TempFileName := FileManagement.GetSafeFileName(StrSubstNo(ConnectionTestLbl, Format(CurrentDateTime)));
         FileContent := Format(CurrentDateTime);
         TempBlob.CreateOutStream(FileOutStream, TextEncoding::UTF8);
         FileOutStream.WriteText(FileContent);
@@ -727,7 +728,7 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
             repeat
                 NameValueBuffer.Init();
                 NameValueBuffer.ID := i;
-                NameValueBuffer.Name := TempContainerContent.Name;
+                NameValueBuffer.Name := CopyStr(TempContainerContent.Name, 1, 250);
                 NameValueBuffer."Value Long" := StorageBaseURL + '/' + TempContainerContent."Full Name";
                 NameValueBuffer.Insert();
                 i := i + 1;
@@ -743,16 +744,16 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     [Obsolete('Procedure will be replaced with CreateAccountSAS from codeunit "Storage Service Authorization"')]
     procedure CreateAccountSAS(URL: Text): Interface "Storage Service Authorization"
     var
-        StorageServiceAuth: Codeunit "BET FN Stor Serv Auth SAS URL";
-        List: List of [Text];
-        Query: Text;
+    // StorageServiceAuth: Codeunit "BET FN Stor Serv Auth SAS URL";
+    // List: List of [Text];
+    // Query: Text;
     begin
-        // Get Query
-        List := URL.Split('?');
-        Query := List.Get(2);
+        // // Get Query
+        // List := URL.Split('?');
+        // Query := List.Get(2);
 
-        StorageServiceAuth.SetQuery(Query);
-        exit(StorageServiceAuth);
+        // StorageServiceAuth.SetQuery(Query);
+        // exit(StorageServiceAuth);
     end;
 
     [IntegrationEvent(false, false)]

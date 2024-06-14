@@ -233,7 +233,7 @@ codeunit 92058 "BET FN Pr Calculation"
 
         // [WHEN] Execute GetGrossSalesPriceForLocation_FN()
         // use fn wrapper function GetGrossSalesPriceForLocation_FN() to find sales price
-        FoundSalesPrice := BETFNSalesPriceCalcFuncs.GetGrossSalesPriceForLocation_FN(Enum::"Sales Line Type"::Item, Item."No.", ItemVariant.Code, Location.Code, WorkDate());
+        FoundSalesPrice := BETFNSalesPriceCalcFuncs.GetGrossSalesPriceForLocation_FN(Enum::"Sales Line Type"::Item, Item."No.", ItemVariant.Code, Location.Code, Item."Base Unit of Measure", WorkDate());
 
         // [THEN] Sales price exists and has the same value
         Assert.AreEqual(CurrentSalesPrice, FoundSalesPrice, 'prices not equal');

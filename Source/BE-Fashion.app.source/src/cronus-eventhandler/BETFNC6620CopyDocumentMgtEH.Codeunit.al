@@ -41,7 +41,7 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
         CommissionMgt_LC.CopySalesDocCommToDocComm(FromSalesLine, ToSalesLine);
 
         // [cronus-object-functions] Copy Sales Comment Line.
-        CopyDocumentMgtFunctions_LC.CopySalesLineComment_FN(FromSalesLine."Document No.", FromSalesLine."Line No.", FromSalesDocType, ToSalesLine."Document No.", ToSalesLine."Line No.", ToSalesLine."Document Type");
+        CopyDocumentMgtFunctions_LC.CopySalesLineComment_FN(FromSalesLine."Document No.", FromSalesLine."Line No.", Enum::"Sales Comment Document Type".FromInteger(FromSalesDocType), ToSalesLine."Document No.", ToSalesLine."Line No.", ToSalesLine."Document Type");
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnCopySalesDocUpdateHeaderOnBeforeUpdateCustLedgerEntry, '', false, false)]

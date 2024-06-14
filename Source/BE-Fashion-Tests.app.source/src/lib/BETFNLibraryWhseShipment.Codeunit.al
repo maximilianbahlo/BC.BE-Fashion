@@ -1,4 +1,4 @@
-codeunit 92070 "BET FN Library - Whse Shipment"
+codeunit 92067 "BET FN Library - Whse Shipment"
 {
 
     EventSubscriberInstance = Manual;

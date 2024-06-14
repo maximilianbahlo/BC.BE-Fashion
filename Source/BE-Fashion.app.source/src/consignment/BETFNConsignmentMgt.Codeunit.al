@@ -1453,7 +1453,9 @@ codeunit 5407705 "BET FN Consignment Mgt"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         BETFNFashionSetup.Get();
+#pragma warning disable AL0432
         if not BETFNFashionSetup."Advanced Consignment Handling" then
+#pragma warning restore AL0432
             exit;
 
         if Quantity = 0 then

@@ -314,15 +314,15 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
     [Obsolete('Procedure will be replaced with CreateAccountSAS from codeunit "Storage Service Authorization"')]
     procedure CreateAccountSAS(URL: Text): Interface "Storage Service Authorization"
     var
-        BETFNStorServAuthSASURL: Codeunit "BET FN Stor Serv Auth SAS URL";
-        List: List of [Text];
-        Query: Text;
+    // BETFNStorServAuthSASURL: Codeunit "BET FN Stor Serv Auth SAS URL";
+    // List: List of [Text];
+    // Query: Text;
     begin
         // Get Query
-        List := URL.Split('?');
-        Query := List.Get(2);
+        // List := URL.Split('?');
+        // Query := List.Get(2);
 
-        BETFNStorServAuthSASURL.SetQuery(Query);
-        exit(BETFNStorServAuthSASURL);
+        // BETFNStorServAuthSASURL.SetQuery(Query);
+        // exit(BETFNStorServAuthSASURL);
     end;
 }

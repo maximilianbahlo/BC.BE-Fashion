@@ -802,6 +802,9 @@ page 5079200 "BET FN Fashion Setup"
                     field("Use Price Notif. Entry"; Rec."Use Price Notif. Entry")
                     {
                         ToolTip = 'Use new Price Notification Entry table and pages instead of Price Mgt. Location';
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#31289 - Will be removed in the future';
+                        ObsoleteTag = '24.0';
                         Enabled = UsePriceNotifEntryEnabled;
 
                         trigger OnValidate()
@@ -838,6 +841,9 @@ page 5079200 "BET FN Fashion Setup"
                     field("Advanced Consignment Handling "; Rec."Advanced Consignment Handling")
                     {
                         ToolTip = 'Specifies if advanced consignment handling should be used.';
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#31289 - Will be removed in the future.';
+                        ObsoleteTag = '24.0';
                     }
                     field("Consignment Invoicing"; Rec."Consignment Invoicing")
                     {

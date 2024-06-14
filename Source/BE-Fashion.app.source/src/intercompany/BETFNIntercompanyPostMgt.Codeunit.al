@@ -936,7 +936,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
         PurchGetReceipt: Codeunit "Purch.-Get Receipt";
         ICInboxOutboxMgt: Codeunit ICInboxOutboxMgt;
-        BETFNFunctions: Codeunit "BET FN Functions";
         AtLeastOneLineCreated: Boolean;
         NextLineNo: Integer;
     begin
@@ -1436,7 +1435,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         PurchGetReturnShipments: Codeunit "Purch.-Get Return Shipments";
         ICInboxOutboxMgt: Codeunit ICInboxOutboxMgt;
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
-        BETFNFunctions: Codeunit "BET FN Functions";
         AtLeastOneLineCreated: Boolean;
         NextLineNo: Integer;
     begin

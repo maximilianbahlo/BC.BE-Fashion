@@ -24,7 +24,9 @@ codeunit 5138676 "BET FN Complete IC Inbx Funcs"
             ICPostingMgt_LC.CheckIfInboxTransIsSalesOrder(ICInboxTransaction_PT):
                 ICPostingMgt_LC.UpdateICDocsFromSourceDoc(ICInboxTransaction_PT);
             ICPostingMgt_LC.CheckIfInboxTransIsPurchRcpt(ICInboxTransaction_PT):
+#pragma warning disable AL0432
                 ICPostingMgt_LC.CreateWhseRcptFromInboxTrans(ICInboxTransaction_PT);
+#pragma warning restore AL0432
             ICPostingMgt_LC.CheckIfInboxTransIsInvoice(ICInboxTransaction_PT):
                 ICPostingMgt_LC.CreatePurchInvFromInboxTrans(ICInboxTransaction_PT);
             ICPostingMgt_LC.CheckIfInboxTransIsRetRcpt(ICInboxTransaction_PT):

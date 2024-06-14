@@ -35,7 +35,7 @@ codeunit 5079286 "BET FN License Check Mgt"
     /// </summary>
     procedure CheckLicense()
     begin
-        if not ShouldShowTermsAndConditions(CompanyName) then
+        if not ShouldShowTermsAndConditions(CopyStr(CompanyName, 1, 30)) then
             exit;
 
         IsModuleEnabled(true, false, true);
@@ -304,7 +304,6 @@ codeunit 5079286 "BET FN License Check Mgt"
 
             SessionSettings.ProfileId := AllProfile."Profile ID";
             SessionSettings.ProfileAppId := AllProfile."App ID";
-            SessionSettings.ProfileSystemScope := (AllProfile.Scope = AllProfile.Scope::System);
         end;
     end;
 
@@ -323,15 +322,6 @@ codeunit 5079286 "BET FN License Check Mgt"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         exit(BETFNFashionSetup.Get());
-    end;
-
-    local procedure CreateFashionSetup(): Boolean
-    var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-    begin
-        BETFNFashionSetup.Init();
-        BETFNFashionSetup."Key" := '';
-        BETFNFashionSetup.Insert();
     end;
 
     #endregion notification

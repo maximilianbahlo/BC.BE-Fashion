@@ -54,7 +54,7 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         Customer_LT.SetCurrentKey("BET FN Head Establishment No", "BET FN Organization Unit No");
         ApplyFiltersOnCustomer(Customer_LT);
         if Customer_LT.FindSet() then begin
-            DialogMgt_LC.OpenDialog(Customer_LT.Count(), Customer_LT.TableCaption());
+            DialogMgt_LC.OpenDialog(Customer_LT.Count(), CopyStr(Customer_LT.TableCaption(), 1, 100));
             repeat
                 DialogMgt_LC.UpdateDialog(0);
                 if Customer_LT."BET FN Head Establishment No" <> '' then
@@ -179,11 +179,11 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         if FilterString_P <> '' then
             case SearchOption_G of
                 1:
-                    exit(ParaTallSmall_G + FilterString_P);
+                    exit(CopyStr((ParaTallSmall_G + FilterString_P), 1, 1024));
                 2:
-                    exit(ParaTallSmall_G + FilterString_P + '*');
+                    exit(CopyStr((ParaTallSmall_G + FilterString_P + '*'), 1, 1024));
                 0:
-                    exit(ParaTallSmall_G + '*' + FilterString_P + '*');
+                    exit(CopyStr((ParaTallSmall_G + '*' + FilterString_P + '*'), 1, 1024));
             end;
     end;
 
@@ -450,7 +450,7 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
             ShipToAddress_LT.Reset();
             ShipToAddress_LT.LockTable();
             ShipToAddress_LT.SetRange("Customer No.", ShiptoAddress_PT."Customer No.");
-            if not ShipToAddress_LT.Find('+') then
+            if not ShipToAddress_LT.FindLast() then
                 ShiptoAddress_PT.Code := '0001'
             else
                 ShiptoAddress_PT.Code := IncStr(ShipToAddress_LT.Code);

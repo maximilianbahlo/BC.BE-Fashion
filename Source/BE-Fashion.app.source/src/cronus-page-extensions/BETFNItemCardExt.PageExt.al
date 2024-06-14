@@ -467,7 +467,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 end;
             }
         }
-        addlast(ItemActionGroup)
+        addafter("Item Tracing")
         {
             action("BET FN Manual Restocking")
             {

@@ -21,7 +21,7 @@ report 5079327 "BET FN Commission Calcu Agt"
             column(No_CommissionCalculationHeader; "No.")
             {
             }
-            column(CreationDate_CommissionCalculationHeader; "Creation Date")
+            column(CreationDate_CommissionCalculationHeader; SystemCreatedAt)
             {
                 IncludeCaption = true;
             }

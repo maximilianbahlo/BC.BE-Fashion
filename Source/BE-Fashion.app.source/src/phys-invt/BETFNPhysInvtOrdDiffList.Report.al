@@ -534,8 +534,8 @@ report 5079203 "BET FN Phys Invt Ord Diff List"
                                     DimText := StrSubstNo('%1 - %2', DimSetEntry."Dimension Code", DimSetEntry."Dimension Value Code")
                                 else
                                     DimText :=
-                                      StrSubstNo(
-                                        '%1; %2 - %3', DimText, DimSetEntry."Dimension Code", DimSetEntry."Dimension Value Code");
+                                      CopyStr(StrSubstNo(
+                                        '%1; %2 - %3', DimText, DimSetEntry."Dimension Code", DimSetEntry."Dimension Value Code"), 1, 120);
                                 if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                     DimText := OldDimText;
                                     Continue := true;
@@ -686,7 +686,7 @@ report 5079203 "BET FN Phys Invt Ord Diff List"
 
     procedure CreateDiffListBuffer(PhysInvtOrderLine: Record "Phys. Invt. Order Line"; var NoOfBufferLines: Integer)
     var
-        ExpPhysInvtTracking: Record "Exp. Phys. Invt. Tracking";
+        ExpInvtOrderTracking: Record "Exp. Invt. Order Tracking";
         PhysInvtRecordLine: Record "Phys. Invt. Record Line";
         ReservEntry: Record "Reservation Entry";
         NextLineNo: Integer;
@@ -694,17 +694,17 @@ report 5079203 "BET FN Phys Invt Ord Diff List"
         NoOfBufferLines := 0;
 
         NextLineNo := 1;
-        ExpPhysInvtTracking.Reset();
-        ExpPhysInvtTracking.SetRange("Order No", PhysInvtOrderLine."Document No.");
-        ExpPhysInvtTracking.SetRange("Order Line No.", PhysInvtOrderLine."Line No.");
-        if ExpPhysInvtTracking.Find('-') then
+        ExpInvtOrderTracking.Reset();
+        ExpInvtOrderTracking.SetRange("Order No", PhysInvtOrderLine."Document No.");
+        ExpInvtOrderTracking.SetRange("Order Line No.", PhysInvtOrderLine."Line No.");
+        if ExpInvtOrderTracking.Find('-') then
             repeat
                 FindOrCreateDiffListBuffer(NoOfBufferLines, NextLineNo);
-                TempPhysInvtCountBuffer."Exp. Serial No." := ExpPhysInvtTracking."Serial No.";
-                TempPhysInvtCountBuffer."Exp. Lot No." := ExpPhysInvtTracking."Lot No.";
-                TempPhysInvtCountBuffer."Exp. Qty. (Base)" := ExpPhysInvtTracking."Quantity (Base)";
+                TempPhysInvtCountBuffer."Exp. Serial No." := ExpInvtOrderTracking."Serial No.";
+                TempPhysInvtCountBuffer."Exp. Lot No." := ExpInvtOrderTracking."Lot No.";
+                TempPhysInvtCountBuffer."Exp. Qty. (Base)" := ExpInvtOrderTracking."Quantity (Base)";
                 TempPhysInvtCountBuffer.Modify();
-            until ExpPhysInvtTracking.Next() = 0;
+            until ExpInvtOrderTracking.Next() = 0;
 
         NextLineNo := 1;
         PhysInvtRecordLine.Reset();

@@ -169,11 +169,11 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
     var
         FileManagement: Codeunit "File Management";
     begin
-        BETFNFashionDocument."File Name" := FullBlobName;
-        BETFNFashionDocument."Original File Name" := FileName;
+        BETFNFashionDocument."File Name" := CopyStr(FullBlobName, 1, 150);
+        BETFNFashionDocument."Original File Name" := CopyStr(FileName, 1, 150);
         if BETFNFashionDocument.Description = '' then
             BETFNFashionDocument.Description := CopyStr(FileManagement.GetFileNameWithoutExtension(FileName), 1, MaxStrLen(BETFNFashionDocument.Description));
-        BETFNFashionDocument."Storage Pointer" := CreateURI(BETFNFashionDocTypAssgd."Az Storage Account", BETFNFashionDocTypAssgd."Az Storage Container", FullBlobName);
+        BETFNFashionDocument."Storage Pointer" := CopyStr(CreateURI(BETFNFashionDocTypAssgd."Az Storage Account", BETFNFashionDocTypAssgd."Az Storage Container", FullBlobName), 1, 2048);
     end;
 
     local procedure GetFullPrimaryKeyFriendlyName(BETFNFashionDocument: Record "BET FN Fashion Document"): Text
@@ -272,9 +272,10 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
         FileOutStream: OutStream;
         FileContent: Text;
         TempFileName: Text;
+        ConnectionTestLbl: Label 'connection_test_%1.txt', Comment = '%1 = current date time';
     begin
         Clear(TempBlob);
-        TempFileName := FileManagement.GetSafeFileName(StrSubstNo('connection_test_%1.txt', Format(CurrentDateTime)));
+        TempFileName := FileManagement.GetSafeFileName(StrSubstNo(ConnectionTestLbl, Format(CurrentDateTime)));
         FileContent := Format(CurrentDateTime);
         TempBlob.CreateOutStream(FileOutStream, TextEncoding::UTF8);
         FileOutStream.WriteText(FileContent);

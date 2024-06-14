@@ -13,7 +13,6 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         SalesPostICPostingFunct_LC: Codeunit "BET FN Sales Post IC Post Func";
         SalesPostFunctions_LC: Codeunit "BET FN Sales Posting Functions";
     begin
-        OnBeforeOnBeforeReleaseSalesDoc(SalesHeader, PreviewMode, SkipCheckReleaseRestrictions);
         OnBeforeOnBeforeReleaseSalesDoc2(SalesHeader, PreviewMode, SkipCheckReleaseRestrictions);
 
         // [cronus-object-functions] Allgemeine FN Prüfungen.
@@ -189,6 +188,7 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
     local procedure OnAfterOnAfterReleaseSalesDoc(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var LinesWereModified: Boolean)
     begin
     end;

@@ -274,14 +274,14 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                         Clear(DimText);
                         Continue := false;
                         repeat
-                            OldDimText := DimText;
+                            OldDimText := CopyStr(DimText, 1, 75);
                             if DimText = '' then
                                 DimText := StrSubstNo('%1 %2', DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code")
                             else
                                 DimText :=
-                                  StrSubstNo(
+                                  CopyStr(StrSubstNo(
                                     '%1, %2 %3', DimText,
-                                    DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code");
+                                    DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code"), 1, 120);
                             if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                 DimText := OldDimText;
                                 Continue := true;
@@ -517,14 +517,14 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                             Clear(DimText);
                             Continue := false;
                             repeat
-                                OldDimText := DimText;
+                                OldDimText := CopyStr(DimText, 1, 75);
                                 if DimText = '' then
                                     DimText := StrSubstNo('%1 %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
                                 else
                                     DimText :=
-                                      StrSubstNo(
+                                      CopyStr(StrSubstNo(
                                         '%1, %2 %3', DimText,
-                                        DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                        DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code"), 1, 120);
                                 if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                     DimText := OldDimText;
                                     Continue := true;
@@ -618,7 +618,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                     trigger OnPreDataItem()
                     var
                         PurchCrMemoLine: Record "Purch. Cr. Memo Line";
-                        VATIdentifier: Code[10];
+                        VATIdentifier: Code[20];
                         VatAmountTxt: Label 'VAT Amount';
                         VatTxt: Label '%1% VAT', Comment = '%1';
                     begin
@@ -1200,14 +1200,14 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                                 Clear(DimText);
                                 Continue := false;
                                 repeat
-                                    OldDimText := DimText;
+                                    OldDimText := CopyStr(DimText, 1, 75);
                                     if DimText = '' then
                                         DimText := StrSubstNo('%1 %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
                                     else
                                         DimText :=
-                                          StrSubstNo(
+                                          CopyStr(StrSubstNo(
                                             '%1, %2 %3', DimText,
-                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code"), 1, 120);
                                     if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                         DimText := OldDimText;
                                         Continue := true;
@@ -1241,7 +1241,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                             begin
                                 // FN TB 11.07.14 ...
                                 if FirstComment_G then begin
-                                    SizeFromComment_G := StrSubstNo('%1 %2', SizeLbl, PurchCrMemoLine_GT."BET FN Size");
+                                    SizeFromComment_G := CopyStr(StrSubstNo('%1 %2', SizeLbl, PurchCrMemoLine_GT."BET FN Size"), 1, 10);
                                     FirstComment_G := false;
                                 end else
                                     Clear(SizeFromComment_G);
@@ -2026,7 +2026,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
         FashionLayoutMgt_GC.SetTotalLabels(PurchCrMemoHdr_PT."Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
         FashionLayoutMgt_GC.SetPurchaser(SalesPurchPerson, PurchCrMemoHdr_PT."Purchaser Code", CurrPurchPersText);
         PurchaserText := CopyStr(CurrPurchPersText, 1, maxstrlen(PurchaserText));
-        
+
         FashionLayoutMgt_GC.GetDocumentFooterAsArrayOrPicture(CurrReportNo, PurchCrMemoHdr_PT."Language Code", PurchCrMemoHdr_PT."Buy-from Country/Region Code", FooterArray_G, TempTenantMediaFooter_GTT);
 
         CurrCaption := Format(StrSubstNo(AppliesToLbl, Format(PurchCrMemoHdr_PT."Applies-to Doc. Type"), PurchCrMemoHdr_PT."Applies-to Doc. No."));
