@@ -174,7 +174,7 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
             Error(DoubleKeysErr);
 
         if BETFNFashionDocTypAssgd.GetAzSharedAccessSignature() = '' then
-            Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNFashionDocTypAssgd.GetAzSharedKey())
+            Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNFashionDocTypAssgd.GetAzSharedKeySecretText())
         else
             Authorization := StorageServiceAuthorization.CreateAccountSAS(BETFNFashionDocTypAssgd.GetAzSharedAccessSignature(), Enum::"Storage Service API Version"::"2022-11-02", ListOfServices, ListOfResources, ListOfPermissions, BETFNFashionDocTypAssgd."SAS Expiry Date");
 

@@ -102,13 +102,13 @@ codeunit 5079259 "BET FN EDI DragDrop Management" implements "BET ADD DragDrop"
         if BETFNFashionSetup."Test Database" then begin
             // Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup."ABS Shared Key Test");
             if BETFNEDISetup.GetABSSAStokenTest() = '' then
-                Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup.GetABSSharedKeyImportTest())
+                Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup.GetABSSharedKeyImportTestSecretText())
             else
                 Authorization := StorageServiceAuthorization.CreateAccountSAS(BETFNEDISetup.GetABSSAStokenTest(), Enum::"Storage Service API Version"::"2022-11-02", ListOfServices, ListOfResources, ListOfPermissions, BETFNEDISetup."ABS SAS Expiry Date Test");
         end else
             // Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup."ABS Shared Key");
             if BETFNEDISetup.GetABSSAStoken() = '' then
-                Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup.GetABSSharedKeyImport())
+                Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup.GetABSSharedKeyImportSecretText())
             else
                 Authorization := StorageServiceAuthorization.CreateAccountSAS(BETFNEDISetup.GetABSSAStoken(), Enum::"Storage Service API Version"::"2022-11-02", ListOfServices, ListOfResources, ListOfPermissions, BETFNEDISetup."ABS SAS Expiry Date");
         exit(Authorization);

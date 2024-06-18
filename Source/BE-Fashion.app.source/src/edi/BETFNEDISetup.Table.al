@@ -743,8 +743,12 @@ table 5079440 "BET FN EDI Setup"
     end;
 
     internal procedure SetABSSharedKeyImport(ABSSharedKeyImport: Text)
+    var
+        ABSSharedKeyImportSecretText: SecretText;
     begin
         IsolatedStorage.Set('EDI-ABSSharedKeyImport', ABSSharedKeyImport, DataScope::Module);
+        ABSSharedKeyImportSecretText := Format(ABSSharedKeyImport);
+        IsolatedStorage.Set('EDI-ABSSharedKeyImportSecretText', ABSSharedKeyImportSecretText, DataScope::Module);
     end;
 
     internal procedure SetABSSAStoken(ABSSAStoken: Text)
@@ -753,8 +757,12 @@ table 5079440 "BET FN EDI Setup"
     end;
 
     internal procedure SetABSSharedKeyImportTest(ABSSharedKeyImportTest: Text)
+    var
+        ABSSharedKeyImportTestSecretText: SecretText;
     begin
         IsolatedStorage.Set('EDI-ABSSharedKeyImportTest', ABSSharedKeyImportTest, DataScope::Module);
+        ABSSharedKeyImportTestSecretText := Format(ABSSharedKeyImportTest);
+        IsolatedStorage.Set('EDI-ABSSharedKeyImportTestSecretText', ABSSharedKeyImportTestSecretText, DataScope::Module);
     end;
 
     internal procedure SetABSSAStokenTest(ABSSAStokenTest: Text)
@@ -792,5 +800,21 @@ table 5079440 "BET FN EDI Setup"
     begin
         if IsolatedStorage.Get('EDI-ABSSAStokenTest', DataScope::Module, ABSSAStokenTest) then
             exit(ABSSAStokenTest);
+    end;
+
+    procedure GetABSSharedKeyImportSecretText(): SecretText
+    var
+        ABSSharedKeyImport: SecretText;
+    begin
+        if IsolatedStorage.Get('EDI-ABSSharedKeyImportSecretText', DataScope::Module, ABSSharedKeyImport) then
+            exit(ABSSharedKeyImport);
+    end;
+
+    procedure GetABSSharedKeyImportTestSecretText(): SecretText
+    var
+        ABSSharedKeyImportTest: SecretText;
+    begin
+        if IsolatedStorage.Get('EDI-ABSSharedKeyImportTestSecretText', DataScope::Module, ABSSharedKeyImportTest) then
+            exit(ABSSharedKeyImportTest);
     end;
 }

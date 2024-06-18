@@ -162,8 +162,12 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
     }
 
     internal procedure SetAzSharedKey(AzSharedKey: Text)
+    var
+        AzSharedKeySecretText: SecretText;
     begin
         IsolatedStorage.Set('FNDoc-AzSharedKey', AzSharedKey, DataScope::Module);
+        AzSharedKeySecretText := Format(AzSharedKey);
+        IsolatedStorage.Set('FNDoc-AzSharedKeySecretText', AzSharedKeySecretText, DataScope::Module);
     end;
 
     internal procedure SetAzSharedAccessSignature(AzSharedAccessSignature: Text)
@@ -185,5 +189,13 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
     begin
         if IsolatedStorage.Get('FNDoc-AzSharedAccessSignature', DataScope::Module, AzSharedAccessSignature) then
             exit(AzSharedAccessSignature);
+    end;
+
+    procedure GetAzSharedKeySecretText(): SecretText
+    var
+        AzSharedKey: SecretText;
+    begin
+        if IsolatedStorage.Get('FNDoc-AzSharedKey', DataScope::Module, AzSharedKey) then
+            exit(AzSharedKey);
     end;
 }

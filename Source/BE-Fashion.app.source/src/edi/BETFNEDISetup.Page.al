@@ -723,9 +723,10 @@ page 5079440 "BET FN EDI Setup"
         {
             action(INEDIMessageImpl)
             {
-                Caption = 'IN EDI Message Implematations';
+                Caption = 'IN EDI Message Implementations';
                 RunObject = page "BET FN IN EDI Message Setup";
                 Image = Import;
+                ToolTip = 'IN EDI Message Implementations';
             }
         }
         area(Processing)
