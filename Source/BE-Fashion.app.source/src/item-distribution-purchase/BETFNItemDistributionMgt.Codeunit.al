@@ -81,6 +81,8 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                 xColour_L := PurchLine_LT."BET FN Colour";
                 xSizeRun_L := PurchLine_LT."BET FN Size Run";
             until PurchLine_LT.Next() = 0;
+
+            OnAfterCreateDistribHeaderFromPurchOrder(PurchHead_PT)
     end;
 
     procedure CreateDistribHeaderFromPstdWhseReceipt(PstdWhseRcptHeader_PT: Record "Posted Whse. Receipt Header")
@@ -2214,6 +2216,12 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterInsertDestinationPurchaseLine(var DstPurchaseLine: Record "Purchase Line"; var SrcPurchaseLine: Record "Purchase Line"; var DstPurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    
+    [IntegrationEvent(false,false)]
+    local procedure OnAfterCreateDistribHeaderFromPurchOrder(var PurchHead_PT: Record "Purchase Header")
     begin
     end;
 
