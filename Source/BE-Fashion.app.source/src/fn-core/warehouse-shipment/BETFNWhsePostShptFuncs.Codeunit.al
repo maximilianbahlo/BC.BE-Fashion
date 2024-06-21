@@ -88,6 +88,9 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         WarehouseShipmentHeader.Modify();
 
         Location.Get(WarehouseShipmentHeader."Location Code");
+        OnBeforePreparePosting(WarehouseShipmentHeader, WhseShpmtLine_PT, IsHandled);
+        if IsHandled then
+            exit;
 
         PostWhseFromPackage_L := BETFNPackageLine.PackageLinesExistingForWhseDoc(WarehouseShipmentHeader."No.");
 
@@ -648,6 +651,11 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCheckBeforePosting(WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePreparePosting(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var IsHandled: Boolean)
     begin
     end;
 

@@ -9,8 +9,13 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
     procedure CheckPrepaymentNecessary(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
     var
         WhseShipmentCannotBeReleasedErr: Label 'Warehouse Shipment %1 can not be released.\Prepayment was not advanced.', Comment = '%1';
+        IsHandled: Boolean;
     begin
         // Prüfung Vorauskasse notwendig
+        OnBeforeCheckPrepaymentNecessary(WhseShptHeader_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         if WhseShptHeader_PT."BET FN Prepayment Necessary" then
             if not WhseShptHeader_PT."BET FN Advance Prepayments" then
                 Error(WhseShipmentCannotBeReleasedErr, WhseShptHeader_PT."No.");
@@ -435,6 +440,11 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         SalesHeader.CALCFIELDS("Invoice Discount Amount");
         IF (SalesHeader."Invoice Discount Amount" > 0) AND (SalesHeader."Prepayment %" < 100) THEN
             ERROR(InvoiceDiscAndPreErr);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckPrepaymentNecessary(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var IsHandled: Boolean)
+    begin
     end;
 
 }
