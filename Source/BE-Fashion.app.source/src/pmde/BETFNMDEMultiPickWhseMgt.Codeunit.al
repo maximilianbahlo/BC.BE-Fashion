@@ -244,12 +244,15 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         InternalErr: Label 'internal Error!';
         MultipleContAssignedErr: Label 'One Whse.Shipment was assigned more than one %1.', Comment = '%1';
         PickCarrNoErr: Label 'For Picking No. %1 was assigned a picking carriage %2.', Comment = '%1 %2';
+        IsHandled: Boolean;
+        IsHandledOutPut: Boolean;
     begin
         // prüfen das alle KommZeilen je WA einen Container zugewiesen haben
         //1. Wurde auf dem Kopf bereits ein Waagen gesetzt
         if WarehouseActivityHeader_PT."BET FN Picking Carriage No" <> '' then
             if WarehouseActivityHeader_PT."BET FN Picking Carriage No" <> PickingCarriageHeader_PT."No." then begin
-                Error(PickCarrNoErr, WarehouseActivityHeader_PT."No.", WarehouseActivityHeader_PT."BET FN Picking Carriage No");
+                if ShowError_P then
+                    Error(PickCarrNoErr, WarehouseActivityHeader_PT."No.", WarehouseActivityHeader_PT."BET FN Picking Carriage No");
                 exit(false);
             end;
 
@@ -270,6 +273,10 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         WarehouseActivityLine_LT.SetRange("BET FN Picking Container No", '');
         if WarehouseActivityLine_LT.IsEmpty() then
             exit(true);
+
+        OnBeforeOnlyChecks(WarehouseActivityHeader_PT, PickingCarriageHeader_PT, OnlyCheck_P, ShowError_P, IsHandled, IsHandledOutPut);
+        if IsHandled then
+            exit(IsHandledOutPut);
 
         //3.1 wenn nur Prüfung, dann mit false raus
         if OnlyCheck_P then
@@ -522,6 +529,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         end;
         WarehouseShipmentHeader_LT.SetFilter("Document Status", '<>%1&<>%2', WarehouseShipmentHeader_LT."Document Status"::"Completely Picked", WarehouseShipmentHeader_LT."Document Status"::"Completely Shipped");
         WarehouseShipmentHeader_LT.SetRange("BET FN No Printed", 0);
+        OnAfterFilterWhseShipment(WarehouseShipmentHeader_LT, PickingCarriageHeader_PT, LocationCode_P);
         if WarehouseShipmentHeader_LT.FindSet() then
             repeat
                 if not WhseShipmentAlreadyInMultiPicking(WarehouseShipmentHeader_LT) then begin
@@ -886,6 +894,16 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCollectWhseShipmentsForMultiPicking(PickingCarriageHeader: Record "BET FN Picking Carriage Header"; LocationCode: Code[10]; var ReturnValue: Code[20]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterWhseShipment(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var BETFNPickingCarriageHeader: Record "BET FN Picking Carriage Header"; LocationCode: Code[10])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOnlyChecks(var WarehouseActivityHeader: Record "Warehouse Activity Header"; BETFNPickingCarriageHeader: Record "BET FN Picking Carriage Header"; OnlyCheck: Boolean; ShowError: Boolean; var IsHandled: Boolean; var IsHandledOutPut: Boolean)
     begin
     end;
 }
