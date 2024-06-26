@@ -439,13 +439,13 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                             Cancel_G := false;
 
                         Rec.Modify(true);
-                        Barcode_L := Value;
+                        Barcode_L := CopyStr(Value, 1, MaxStrLen(Barcode_L));
 
                         BarcodeScanMgt_LC.SetOpenMatrix(OpenMatrix_G);
                         BarcodeScanMgt_LC.InsertSalesLineFromScanfield(Barcode_L, Rec, Cancel_G, '');
 
                         // InsertSalesLinesFromScanfield clears Barcode at the end -> Reassign Value for now
-                        Barcode_L := Value;
+                        Barcode_L := CopyStr(Value, 1, MaxStrLen(Barcode_L));
 
                         SalesHeaderFunctions_LC.GetLastScanInformation_FN(Rec, Barcode_L,
                                                   LastScanItemNo_G,

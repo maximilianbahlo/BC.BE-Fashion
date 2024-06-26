@@ -363,6 +363,10 @@ page 5594062 "BET FN Whse. Cockpit"
                 }
                 actionref(MDEActivities_Promoted; MDEActivities)
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#32150 - Pending removal - action will be removed in the future';
+                    ObsoleteTag = '24.2';
+                    Visible = false;
                 }
                 actionref(MDEControlLines_Promoted; MDEControlLines)
                 {

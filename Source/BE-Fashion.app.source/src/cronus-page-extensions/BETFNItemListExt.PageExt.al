@@ -419,6 +419,9 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
         {
             actionref("BET FN Card_Promoted"; "BET FN Card")
             {
+                ObsoleteState = Pending;
+                ObsoleteReason = '#32150 - Pending removal- This action will be removed in the future and moved to the Navigation->Item and Processing (root).';
+                ObsoleteTag = '24.2';
             }
             actionref("BET FN AdvancedTexts_Promoted"; "BET FN AdvancedTexts")
             {

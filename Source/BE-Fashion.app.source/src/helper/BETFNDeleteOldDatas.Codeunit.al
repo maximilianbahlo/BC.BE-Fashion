@@ -81,7 +81,7 @@ codeunit 5407528 "BET FN Delete Old Datas"
             exit;
 
         BETFNPickingProposalHeader.Reset();
-        BETFNPickingProposalHeader.SetRange("Creation Date", 0D, DeleteDate);
+        BETFNPickingProposalHeader.SetRange(SystemCreatedAt, 0DT, CreateDateTime(DeleteDate, 0T));
         if not BETFNPickingProposalHeader.IsEmpty() then
             BETFNPickingProposalHeader.DeleteAll(true);
     end;
