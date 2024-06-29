@@ -482,7 +482,10 @@ codeunit 92033 "BET FN Library - Item Request"
                 if PostAll then
                     TransferLine.Validate("Qty. to Ship", TransferLine."Outstanding Quantity")
                 else
-                    TransferLine.Validate("Qty. to Ship", LibraryRandom.RandIntInRange(1, TransferLine."Outstanding Quantity" - 1));
+                    if TransferLine."Outstanding Quantity" > 1 then
+                        TransferLine.Validate("Qty. to Ship", TransferLine."Outstanding Quantity" - 1)
+                    else
+                        TransferLine.Validate("Qty. to Ship", TransferLine."Outstanding Quantity");
                 TransferLine.Modify();
             until BETFNItemRequestLine.Next() = 0;
 
@@ -518,7 +521,10 @@ codeunit 92033 "BET FN Library - Item Request"
                 if PostAll then
                     TransferLine.Validate("Qty. to Receive", TransferLine."Quantity Shipped")
                 else
-                    TransferLine.Validate("Qty. to Receive", LibraryRandom.RandIntInRange(1, TransferLine."Quantity Shipped" - 1));
+                    if TransferLine."Quantity Shipped" > 1 then
+                        TransferLine.Validate("Qty. to Receive", TransferLine."Quantity Shipped" - 1)
+                    else
+                        TransferLine.Validate("Qty. to Receive", TransferLine."Quantity Shipped");
                 TransferLine.Modify();
             until BETFNItemRequestLine.Next() = 0;
 
@@ -548,7 +554,7 @@ codeunit 92033 "BET FN Library - Item Request"
             TransferLine.SetRange("Document No.", TransferHeader."No.");
             if TransferLine.FindSet() then
                 repeat
-                    TransferLine.Validate(Quantity, LibraryRandom.RandIntInRange(1, TransferLine."Outstanding Quantity" - 1));
+                    TransferLine.Validate(Quantity, TransferLine.Quantity - 1);
                     TransferLine.Modify();
                 until TransferLine.Next() = 0;
         until TransferHeader.Next() = 0;

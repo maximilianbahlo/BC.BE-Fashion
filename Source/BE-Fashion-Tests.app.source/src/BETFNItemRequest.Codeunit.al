@@ -496,14 +496,14 @@ codeunit 92032 "BET FN Item Request"
         StrMenuHandlerChoice := 1;
         BETFNLibraryItemRequest.PostShipTransferOrder(BETFNItemRequestHeader, false);
         StrMenuHandlerChoice := 2;
-        BETFNLibraryItemRequest.PostReceiveTransferOrder(BETFNItemRequestHeader, true);
+        BETFNLibraryItemRequest.PostReceiveTransferOrder(BETFNItemRequestHeader, false);
 
         // [THEN] Quantity fields updated in Item Request.
         BETFNLibraryItemRequest.VerifyItemRequestQtyAfterTransOrdRejection(BETFNItemRequestHeader, false);
     end;
 
     [Test]
-    [HandlerFunctions('StrMenuHandler,ConfirmHandler')]
+    [HandlerFunctions('StrMenuHandler,ConfirmHandler,MessageHandler')]
     procedure UpdateItemRequestOnTransferRejectionAndForwardWithReceiveQty()
     var
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
