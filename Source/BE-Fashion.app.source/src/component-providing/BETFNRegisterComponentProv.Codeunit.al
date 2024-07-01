@@ -25,7 +25,11 @@ codeunit 5407732 "BET FN Register Component Prov"
         ReleaseTransferDocument_LC: Codeunit "Release Transfer Document";
         NextLineNo_L: Integer;
         RegisterDocumentLbl: Label 'Register Document';
+        IsHandled: Boolean;
     begin
+        OnBeforeRegisterDocument(ComponentProvidingHeader_PT, IsHandled);
+        if IsHandled then
+            exit;
         ComponentProvidingHeader_PT.TestField("Providing Registered", false);
         ComponentProvidingHeader_PT.TestField("Vendor Component Location Code");
 
@@ -50,10 +54,12 @@ codeunit 5407732 "BET FN Register Component Prov"
                         if not GetTransferHeader(ComponentProvidingHeader_PT, ComponentProvidingLine_LT, TransferHeader_LT, NextLineNo_L) then begin
                             InsertTransferHeader(ComponentProvidingHeader_PT, ComponentProvidingLine_LT, TransferHeader_LT);
                             NextLineNo_L := 10000;
+                            OnAfterInsertTransferHeader(ComponentProvidingHeader_PT, ComponentProvidingLine_LT, TransferHeader_LT, NextLineNo_L);
                         end;
 
                     //UA Zeile anlegen
                     InsertTransferLine(ComponentProvidingHeader_PT, ComponentProvidingLine_LT, TransferHeader_LT, NextLineNo_L);
+                    OnAfterInsertTransferLine(ComponentProvidingHeader_PT, ComponentProvidingLine_LT, TransferHeader_LT, NextLineNo_L);
                 end;
 
                 //Bereitstellung reservieren
@@ -81,7 +87,9 @@ codeunit 5407732 "BET FN Register Component Prov"
 
             ComponentProvidingHeader_PT.Validate("Providing Registered", true);
             ComponentProvidingHeader_PT.Modify();
+            OnAfterModifyComponentProvidingHeader(ComponentProvidingHeader_PT);
         end;
+        OnAfterRegisterDocument(ComponentProvidingHeader_PT);
     end;
 
     procedure GetTransferHeader(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr"; ComponentProvidingLine_PT: Record "BET FN Component Providing Ln"; var TransferHeader_PT: Record "Transfer Header"; var NextLineNo_P: Integer): Boolean
@@ -217,7 +225,11 @@ codeunit 5407732 "BET FN Register Component Prov"
         WhseShipmentRelease_LC: Codeunit "Whse.-Shipment Release";
         CannotUndoRegistrationErr: Label 'Cannot undo registration.\Transfer already posted';
         UndoRegistrationQst: Label 'Undo Registration for %1.\Continue?', Comment = '%1';
+        IsHandled: Boolean;
     begin
+        OnBeforeUndoRegistration(ComponentProvidingHeader_PT, AskConfirm_P, IsHandled);
+        if IsHandled then
+            exit;
         ComponentProvidingHeader_PT.TestField("Providing Registered", true);
 
         if AskConfirm_P then
@@ -294,6 +306,7 @@ codeunit 5407732 "BET FN Register Component Prov"
         ComponentProvidingHeader_LT.Get(ComponentProvidingHeader_PT."No.");
         ComponentProvidingHeader_LT."Providing Registered" := false;
         ComponentProvidingHeader_LT.Modify();
+        OnAfterUndoRegistration(ComponentProvidingHeader_LT);
     end;
 
     [IntegrationEvent(false, false)]
@@ -320,5 +333,41 @@ codeunit 5407732 "BET FN Register Component Prov"
     local procedure OnBeforeCancelRegistrationSingleLine(var BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line")
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeRegisterDocument(var BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterRegisterDocument(var BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertTransferHeader(var BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr"; var BETFNComponentProvidingLn: Record "BET FN Component Providing Ln"; var TransferHeader: Record "Transfer Header"; var NextLineNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertTransferLine(var BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr"; var BETFNComponentProvidingLn: Record "BET FN Component Providing Ln"; varTransferHeader: Record "Transfer Header"; var NextLineNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterModifyComponentProvidingHeader(var BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUndoRegistration(var BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr"; var AskConfirm: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterUndoRegistration(var BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr")
+    begin
+    end;
+
 }
 
