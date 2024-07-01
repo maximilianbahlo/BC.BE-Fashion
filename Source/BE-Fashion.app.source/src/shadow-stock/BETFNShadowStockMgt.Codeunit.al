@@ -90,7 +90,7 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
         end;
     end;
 
-    procedure CreateItemJnlLinePosAdj(SalesShipmentLine: Record "Sales Shipment Line"; var ItemJournalLine: Record "Item Journal Line"; ReasonCode: Code[10]; Quantity: Decimal; Location: Code[10]; GenBusPostingGroup: Code[10]; InvPostingGroup: Code[10])
+    procedure CreateItemJnlLinePosAdj(SalesShipmentLine: Record "Sales Shipment Line"; var ItemJournalLine: Record "Item Journal Line"; ReasonCode: Code[10]; Quantity: Decimal; Location: Code[10]; GenBusPostingGroup: Code[20]; InvPostingGroup: Code[20])
     var
         ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = FieldCaption, %2 = RecordId';
     begin
@@ -243,7 +243,7 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
         end;
     end;
 
-    procedure CreateItemJnlLineNegAdj(ReturnReceiptLine: Record "Return Receipt Line"; var ItemJournalLine: Record "Item Journal Line"; ReasonCode: Code[10]; Quantity: Decimal; Location: Code[10]; GenBusPostingGroup: Code[10]; InvPostingGroup: Code[10])
+    procedure CreateItemJnlLineNegAdj(ReturnReceiptLine: Record "Return Receipt Line"; var ItemJournalLine: Record "Item Journal Line"; ReasonCode: Code[10]; Quantity: Decimal; Location: Code[10]; GenBusPostingGroup: Code[20]; InvPostingGroup: Code[20])
     var
         ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = FieldCaption, %2 = RecordId';
     begin

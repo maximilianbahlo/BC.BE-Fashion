@@ -1033,32 +1033,32 @@ table 5079200 "BET FN Fashion Setup"
         }
         #endregion [purch-order-split]
         #region [shadow-stock]
-        field(5594090; "Pos.Adj.Shadow Posting Group"; Code[10])
+        field(5594090; "Pos.Adj.Shadow Posting Group"; Code[20])
         {
             Caption = 'Pos.Adj.Shadow Posting Group';
             TableRelation = "Gen. Business Posting Group";
         }
-        field(5594091; "Pos.Adj.Shadow Inv.PostingGrp"; Code[10])
+        field(5594091; "Pos.Adj.Shadow Inv.PostingGrp"; Code[20])
         {
             Caption = 'Pos.Adj.Shadow Inv.PostingGrp';
             TableRelation = "Inventory Posting Group";
         }
-        field(5594092; "Neg.Adj.Shadow Posting Group"; Code[10])
+        field(5594092; "Neg.Adj.Shadow Posting Group"; Code[20])
         {
             Caption = 'Neg.Adj.Shadow Posting Group';
             TableRelation = "Gen. Business Posting Group";
         }
-        field(5594093; "Neg.Adj.Shadow Inv.PostingGrp"; Code[10])
+        field(5594093; "Neg.Adj.Shadow Inv.PostingGrp"; Code[20])
         {
             Caption = 'Neg.Adj.Shadow Inv.PostingGrp';
             TableRelation = "Inventory Posting Group";
         }
-        field(5594094; "Transfer Shadow Inv.PostingGrp"; Code[10])
+        field(5594094; "Transfer Shadow Inv.PostingGrp"; Code[20])
         {
             Caption = 'Transfer Shadow Inv.PostingGrp';
             TableRelation = "Inventory Posting Group";
         }
-        field(5594095; "Transfer Shadow Posting Group"; Code[10])
+        field(5594095; "Transfer Shadow Posting Group"; Code[20])
         {
             Caption = 'Transfer Shadow Posting Group';
             TableRelation = "Gen. Business Posting Group";
