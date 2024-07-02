@@ -251,11 +251,12 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
                             repeat
                                 DstPurchaseLine_LT.Init();
                                 DstPurchaseLine_LT := SrcPurchaseLine_LT;
-
+                                OnAfterInitDstPurchaseLine(DstPurchaseLine_LT, SrcPurchaseLine_LT, DstPurchaseHeader_LT, SrcPurchaseHeader_LT);
                                 DstPurchaseLine_LT."Document No." := DstPurchaseHeader_LT."No.";
                                 DstPurchaseLine_LT."Line No." := NextLineNo_L;
                                 NextLineNo_L := NextLineNo_L + 10000;
-
+                                DstPurchaseLine_LT."Buy-from Vendor No." := DstPurchaseHeader_LT."Buy-from Vendor No.";
+                                DstPurchaseLine_LT."Pay-to Vendor No." := DstPurchaseHeader_LT."Pay-to Vendor No.";
                                 DstPurchaseLine_LT."Quantity Received" := 0;
                                 DstPurchaseLine_LT."Qty. Received (Base)" := 0;
                                 DstPurchaseLine_LT."Quantity Invoiced" := 0;
@@ -866,6 +867,11 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSetSplitOrderDocumentNo(var DstPurchaseHeader: Record "Purchase Header"; SrcPurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInitDstPurchaseLine(var DstPurchaseLine: Record "Purchase Line"; var SrcPurchaseLine: Record "Purchase Line"; var DstPurchaseHeader: Record "Purchase Header"; var SrcPurchaseHeader: Record "Purchase Header")
     begin
     end;
 }
