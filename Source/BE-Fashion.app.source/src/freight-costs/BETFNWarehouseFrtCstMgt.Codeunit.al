@@ -210,7 +210,13 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         FreightCostInSalesOrder_L: Boolean;
         FreightCostInWhseFreightCost_L: Boolean;
         TypeIsNotDefinedErr: Label 'Type %1 is not defined.', Comment = '%1';
+        Result, IsHandled : Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCheckFreightCostExists(Type_P, WhseDocument_P, Result, IsHandled);
+        if IsHandled then
+            exit(Result);
+
         //Existieren Frachtkosten
         //Abfrage vom WA oder geb. WA
         case Type_P of
@@ -390,7 +396,6 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         if IsHandled then
             exit(CalculateFreightCosts);
 
-
         case Type_P of
             Database::"Posted Whse. Shipment Header":
                 begin
@@ -441,6 +446,11 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         NoOfPackages_L: Integer;
         Description_L: Text[50];
     begin
+        IsHandled := false;
+        OnBeforeStartCalculateFreightCosts(Type_P, WhseDocument_P, IsHandled);
+        if IsHandled then
+            exit;
+
         //Aktuell wird beim Warenausgang die Frachttabelle zusätzlich von den Paketen gefüllt. Im Projekt kann das auch geb. WA umgestellt werden
         case Type_P of
             Database::"Warehouse Shipment Header":
@@ -477,7 +487,6 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
                                                         TotalFreightCost_L,
                                                         FindShippingCosts_L
                                                         );
-
 
                                         //Fracht auch mit 0 eintragen, falls kein Wert in der Einrichtung gefunden
                                         NextLineNo_L += 10000;
@@ -552,8 +561,14 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         GetPackagesperShipment_LQ: Query "BET FN Get Packages Per Shpt";
         GetShipmentperShippingUnits_LQ: Query "BET FN Get Shipment Shpg Ut";
         FindShippingCosts_L: Boolean;
+        IsHandled: Boolean;
         CombinationIsNotInUseErr: Label 'Diese Kombination wird nicht verwendet.';
     begin
+        IsHandled := false;
+        OnBeforeGetFreightCosts(GetShipmentperCalcTypes_PQ, ShippingAgentCode_P, ShippingAgentServiceCode_P, CurrencyCode_P, ShippingUnit_P, NoOfPackages_P, TotalWeight_P, TotalVolume_P, TotalFreightCost_P, FindShippingCosts_P, IsHandled);
+        if IsHandled then
+            exit;
+
         Clear(TotalFreightCost_P);
         case GetShipmentperCalcTypes_PQ.Basis_of_Calculation of
             //Pro Paket
@@ -683,7 +698,10 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         WhseAdditionalCosts_LT.Insert();
     end;
 
-    local procedure GetDescriptions(LanguageCode_P: Code[10]; TextParameter1_P: Text; TextParameter2_P: Text; GetShipmentperCalcTypes_PQ: Query "BET FN Get Shipment Calc Types"; var Description_P: Text[50])
+    local procedure GetDescriptions(LanguageCode_P: Code[10]; TextParameter1_P: Text; TextParameter2_P: Text; GetShipmentperCalcTypes_PQ: Query "BET FN Get Shipment Calc Types";
+
+    var
+        Description_P: Text[50])
     var
         Language_LC: Codeunit Language;
         CostForPackageWeightLbl: Label 'Kosten f. %1 Paket(e) m. Ges.gew. v. %2 kg.', Comment = '%1 %2';
@@ -780,6 +798,21 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreatePostedWhseAdditionalCosts(WhseShipmentNo: Code[20]; PostedWhseShipmentNo: Code[20]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckFreightCostExists(Type: Integer; WhseDocumentNo: Code[20]; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeStartCalculateFreightCosts(Type: Integer; WhseDocumentNo: Code[20]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetFreightCosts(GetShipmentperCalcTypes: Query "BET FN Get Shipment Calc Types"; ShippingAgentCode: Code[10]; ShippingAgentServiceCode: Code[10]; CurrencyCode: Code[10]; ShippingUnit: Code[10]; var NoOfPackages: Integer; var TotalWeight: Decimal; var TotalVolume: Decimal; var TotalFreightCost: Decimal; var FindShippingCosts: Boolean; var IsHandled: Boolean)
     begin
     end;
 
