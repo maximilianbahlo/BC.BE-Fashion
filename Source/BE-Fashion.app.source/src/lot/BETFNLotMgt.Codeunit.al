@@ -309,6 +309,7 @@ codeunit 5079210 "BET FN Lot Mgt"
             LotHeader_PT."Lot Type" := LotHeader_PT."Lot Type"::"Multi Colour";
 
         LotHeader_PT.Modify();
+        OnAfterUpdateLotHeader(LotHeader_PT);
     end;
 
     local procedure GetTotalsLotColourLine(ItemNo_P: Code[20]; LotCode_P: Code[10]; Colour_P: Code[35]; SizeRun_P: Code[10]): Decimal
@@ -394,5 +395,11 @@ codeunit 5079210 "BET FN Lot Mgt"
                 PurchaseLine2_LT.Delete(true);
             until PurchaseLine_LT.Next() = 0;
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterUpdateLotHeader(BETFNLotHeader: Record "BET FN Lot Header")
+    begin
+    end;
+
 }
 
