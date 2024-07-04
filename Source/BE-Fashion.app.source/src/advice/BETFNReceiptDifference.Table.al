@@ -106,7 +106,7 @@ table 5407690 "BET FN Receipt Difference"
     begin
         if "Entry No." = 0 then begin
             ReceiptDifferences_LT.LockTable();
-            if ReceiptDifferences_LT.Find('+') then
+            if ReceiptDifferences_LT.FindLast() then
                 "Entry No." := ReceiptDifferences_LT."Entry No." + 1
             else
                 "Entry No." := 1;

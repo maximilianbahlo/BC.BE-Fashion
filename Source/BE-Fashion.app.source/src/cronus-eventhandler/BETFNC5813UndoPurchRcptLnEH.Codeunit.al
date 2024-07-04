@@ -28,7 +28,7 @@ codeunit 5407880 "BET FN C5813UndoPurchRcptLnEH"
         AdviceMgt_LC: Codeunit "BET FN Advice Mgt";
     begin
         // [advice] Prüfen, ob nicht storniertes Avis existiert.
-        AdviceMgt_LC.CheckIfUncanceledAdviceExists(PurchRcptLine, PostedWhseReceiptLine, PostedWhseRcptLineFound, DocLineNo);
+        AdviceMgt_LC.CheckForUncanceledAdvice(PurchRcptLine, PostedWhseReceiptLine, PostedWhseRcptLineFound, DocLineNo);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Purchase Receipt Line", OnAfterCode, '', false, false)]

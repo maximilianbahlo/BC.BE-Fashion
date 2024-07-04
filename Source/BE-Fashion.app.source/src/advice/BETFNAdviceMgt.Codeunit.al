@@ -338,11 +338,9 @@ codeunit 5079203 "BET FN Advice Mgt"
             repeat
                 QtyPosAdj_L := 0;
                 if not CheckAdviceLineOverShip_LT."Not orderd" then begin
-                    if (CheckAdviceLineOverShip_LT."Qty. to Receive Total" <=
+                    if not (CheckAdviceLineOverShip_LT."Qty. to Receive Total" <=
                       (CheckAdviceLineOverShip_LT.Quantity - CheckAdviceLineOverShip_LT."Quantity Received Total"))
-                    then begin
-                        // Keine Überlieferung
-                    end else
+                    then
                         if CheckAdviceLineOverShip_LT."Quantity Received Total" >= CheckAdviceLineOverShip_LT.Quantity then
                             QtyPosAdj_L := CheckAdviceLineOverShip_LT."Qty. to Receive Total"
                         else
@@ -1172,8 +1170,8 @@ codeunit 5079203 "BET FN Advice Mgt"
                           <= MaxStrLen(AdvHeader_PT."Order Type (variable)")
                         then
                             // ..beterna USC 06.04.2017 (#895)
-                            AdvHeader_PT."Order Type (variable)" := AdvHeader_PT."Order Type (variable)" +
-                                                        ' ; ' + AdvLine_LT."Order Type (variable)";
+                            AdvHeader_PT."Order Type (variable)" := CopyStr(AdvHeader_PT."Order Type (variable)" +
+                                                        ' ; ' + AdvLine_LT."Order Type (variable)", 1, MaxStrLen(AdvHeader_PT."Order Type (variable)"));
 
                 end;
             until AdvLine_LT.Next() = 0;
@@ -1237,7 +1235,18 @@ codeunit 5079203 "BET FN Advice Mgt"
         end;
     end;
 
+    [Obsolete('#32237 Pending removal - var parameter not needed', '24.2')]
     procedure CheckIfUncanceledAdviceExists(var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line"; var PostedWhseRcptLineFound_P: Boolean; DocLineNo_P: Integer)
+    var
+        ReceiptBelongsToAdviceErr: Label 'For Receipt %1 belongs to an Advice. Please use the Cancel function at Advice.', Comment = '%1';
+    begin
+        // Prüfen, ob nicht stornierte Avise existieren
+        if PostedWhseRcptLineFound_P then
+            if CheckUncanceledAdviceExists(PostedWhseReceiptLine_PT) then
+                Error(ReceiptBelongsToAdviceErr, PurchRcptLine_PT."Document No.");
+    end;
+
+    procedure CheckForUncanceledAdvice(var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line"; PostedWhseRcptLineFound_P: Boolean; DocLineNo_P: Integer)
     var
         ReceiptBelongsToAdviceErr: Label 'For Receipt %1 belongs to an Advice. Please use the Cancel function at Advice.', Comment = '%1';
     begin

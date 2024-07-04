@@ -247,8 +247,8 @@ table 5407691 "BET FN Receipt Difference Buf"
         Counter_L: Integer;
         NextEntryNo_L: Integer;
         ProcessDifferencePostingsTxt: Label 'Process Difference Postings';
-        BuyFromName_L: Text;
-        PayToName_L: Text;
+        BuyFromName_L: Text[50];
+        PayToName_L: Text[50];
         IsHandled: Boolean;
     begin
         OnBeforeFillTempTable(RcptDiffBuffer_PT, IsHandled);
@@ -267,6 +267,8 @@ table 5407691 "BET FN Receipt Difference Buf"
         ShowFinished_G := ShowFinished_L;
 
         NextEntryNo_L := 1;
+        WhseReceiptDate_L := 0D;
+        xOrderNo_L := '';
 
         RcptDifferences_LT.Reset();
         RcptDifferences_LT.SetCurrentKey("Order No.", "Item No.", "Variant Code", "Entry Type", "Purch. Credit Memo No.");
@@ -291,9 +293,9 @@ table 5407691 "BET FN Receipt Difference Buf"
 
             repeat
                 Vendor_LT.Get(RcptDifferences_LT."Buy-From Vendor No.");
-                BuyFromName_L := Vendor_LT.Name;
+                BuyFromName_L := CopyStr(Vendor_LT.Name, 1, MaxStrLen(BuyFromName_L));
                 Vendor_LT.Get(RcptDifferences_LT."Pay-To Vendor No.");
-                PayToName_L := Vendor_LT.Name;
+                PayToName_L := CopyStr(Vendor_LT.Name, 1, MaxStrLen(BuyFromName_L));
                 // Letzte WE Datum merken , letzte?
                 PostedWhseReceiptLine_LT.Reset();
                 PostedWhseReceiptLine_LT.SetRange("BET FN Order No", RcptDifferences_LT."Order No.");
@@ -498,7 +500,6 @@ table 5407691 "BET FN Receipt Difference Buf"
         PurchaseLine_LT: Record "Purchase Line";
         Vendor_LT: Record Vendor;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        FilterTokens_LC: Codeunit "Filter Tokens";
         xCurrency_L: Code[10];
         xBuyFrom_L: Code[20];
         xOrderNo_L: Code[20];
@@ -506,13 +507,11 @@ table 5407691 "BET FN Receipt Difference Buf"
         CredMemoPostingDate_L: Date;
         TotalAmount_L: Decimal;
         xCurrFactor_L: Decimal;
-        Counter_L: Integer;
         NextLineNo_L: Integer;
         CreateCreditMemosTxt: Label 'Create Credit Memos';
         DiffItem2Txt: Label 'Diff. Item %1, Colour %2-%3 Size %4', Comment = '%1, %2, %3, %4';
         DiffItemTxt: Label 'Diff. Artikel %1, Farbe %2-%3 Größe %4', Comment = '%1, %2, %3, %4';
         DiffTxt: Label 'DIFF';
-        AssignedDocString_L: Text[250];
         IsHandled: Boolean;
     begin
         OnBeforeCreateCreditMemos(RcptDiffBuffer_PT, IsHandled);
@@ -558,10 +557,12 @@ table 5407691 "BET FN Receipt Difference Buf"
         else
             CredMemoPostingDate_L := PostingDate_P;
 
-        // beterna CLI 07.12.18...
-        Clear(FilterTokens_LC);
-        FilterTokens_LC.MakeDateFilter(AssignedDocString_L);
-        // ...beterna CLI 07.12.18
+
+        xPayTo_L := '';
+        xBuyFrom_L := '';
+        xCurrency_L := '';
+        xCurrFactor_L := 0.0;
+        xOrderNo_L := '';
 
         RcptDiffBuffer_PT.Reset();
         RcptDiffBuffer_PT.SetCurrentKey("Buy-From Vendor No.", "Pay-To Vendor No.", "Currency Code", "Currency Factor");
@@ -571,7 +572,6 @@ table 5407691 "BET FN Receipt Difference Buf"
         if RcptDiffBuffer_PT.Find('-') then begin
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(RcptDiffBuffer_PT.Count(), CreateCreditMemosTxt);
-            Counter_L := 0;
 
             repeat
                 RcptDiffBuffer_PT.CalcFields(Invoiced);
@@ -634,11 +634,11 @@ table 5407691 "BET FN Receipt Difference Buf"
 
                     if PurchaseHeader_LT."Language Code" in ['', 'DE'] then begin
                         PurchaseLine_LT.Description := CopyStr(StrSubstNo(DiffItemTxt, Item_LT."No. 2", RcptDiffBuffer_PT.Colour, RcptDiffBuffer_PT."Colour Description", RcptDiffBuffer_PT.Size), 1, 50);
-                        PurchaseLine_LT."Description 2" := CopyStr(StrSubstNo(DiffItemTxt, Item_LT."No. 2", RcptDiffBuffer_PT.Colour, RcptDiffBuffer_PT."Colour Description", RcptDiffBuffer_PT.Size), 51, 100);
+                        PurchaseLine_LT."Description 2" := CopyStr(StrSubstNo(DiffItemTxt, Item_LT."No. 2", RcptDiffBuffer_PT.Colour, RcptDiffBuffer_PT."Colour Description", RcptDiffBuffer_PT.Size), 51, 50);
 
                     end else begin
                         PurchaseLine_LT.Description := CopyStr(StrSubstNo(DiffItem2Txt, Item_LT."No. 2", RcptDiffBuffer_PT.Colour, RcptDiffBuffer_PT."Colour Description", RcptDiffBuffer_PT.Size), 1, 50);
-                        PurchaseLine_LT."Description 2" := CopyStr(StrSubstNo(DiffItem2Txt, Item_LT."No. 2", RcptDiffBuffer_PT.Colour, RcptDiffBuffer_PT."Colour Description", RcptDiffBuffer_PT.Size), 51, 100);
+                        PurchaseLine_LT."Description 2" := CopyStr(StrSubstNo(DiffItem2Txt, Item_LT."No. 2", RcptDiffBuffer_PT.Colour, RcptDiffBuffer_PT."Colour Description", RcptDiffBuffer_PT.Size), 51, 50);
                     end;
 
                     if xOrderNo_L <> RcptDiffBuffer_PT."Order No." then begin
@@ -665,7 +665,7 @@ table 5407691 "BET FN Receipt Difference Buf"
 
                     // Artikelfelder füllen....
                     PurchaseLine_LT."BET FN No 2" := Item_LT."No. 2";
-                    PurchaseLine_LT."Description 2" := Item_LT.Description;
+                    PurchaseLine_LT."Description 2" := CopyStr(Item_LT.Description, 1, MaxStrLen(PurchaseLine_LT."Description 2"));
                     PurchaseLine_LT."BET FN Size Run" := RcptDiffBuffer_PT."Size Run";
                     PurchaseLine_LT."BET FN Size" := RcptDiffBuffer_PT.Size;
                     PurchaseLine_LT."BET FN Colour" := RcptDiffBuffer_PT.Colour;
@@ -679,7 +679,6 @@ table 5407691 "BET FN Receipt Difference Buf"
                     xCurrency_L := RcptDiffBuffer_PT."Currency Code";
                     xCurrFactor_L := RcptDiffBuffer_PT."Currency Factor";
                 end;
-                Counter_L += 1;
                 DialogMgt_LC.UpdateDialog(0);
             until RcptDiffBuffer_PT.Next() = 0;
             DialogMgt_LC.CloseDialog();
@@ -697,7 +696,6 @@ table 5407691 "BET FN Receipt Difference Buf"
         if RcptDiffBuffer_PT.Find('-') then begin
             Clear(DialogMgt_LC);
             DialogMgt_LC.OpenDialog(RcptDiffBuffer_PT.Count(), CreateCreditMemosTxt);
-            Counter_L := 0;
 
             repeat
                 RcptDifferences_LT.LockTable();
@@ -707,7 +705,6 @@ table 5407691 "BET FN Receipt Difference Buf"
                     RcptDifferences_LT.Modify();
                 end;
 
-                Counter_L += 1;
                 DialogMgt_LC.UpdateDialog(0);
             until RcptDiffBuffer_PT.Next() = 0;
             DialogMgt_LC.CloseDialog();

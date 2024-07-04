@@ -388,10 +388,6 @@ page 5232557 "BET FN Advice"
         }
     }
 
-    trigger OnAfterGetCurrRecord()
-    begin
-        CommentsExists_G := SetCommentExists(Rec);
-    end;
 
     trigger OnAfterGetRecord()
     begin
@@ -411,7 +407,6 @@ page 5232557 "BET FN Advice"
     var
         BuyFromVendorNameEditable: Boolean;
         BuyFromVendorNoEditable: Boolean;
-        CommentsExists_G: Boolean;
         CurrencyCodeEditable: Boolean;
         LocationCodeEditable: Boolean;
         VendorInvoiceNoEditable: Boolean;

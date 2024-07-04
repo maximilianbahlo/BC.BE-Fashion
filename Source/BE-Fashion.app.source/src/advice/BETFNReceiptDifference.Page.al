@@ -79,9 +79,12 @@ page 5407710 "BET FN Receipt Difference"
                     Caption = 'Date Filter';
 
                     trigger OnValidate()
+                    var
+                        dateFilter: Text;
                     begin
-                        FilterTokens_GC.MakeDateFilter(RcptDiffBufferFilter_GT."Date Filter");
-                        SetFlowFilters(Rec.FieldNo("Date Filter"), RcptDiffBufferFilter_GT."Date Filter");
+                        dateFilter := RcptDiffBufferFilter_GT."Date Filter";
+                        FilterTokens_GC.MakeDateFilter(dateFilter);
+                        SetFlowFilters(Rec.FieldNo("Date Filter"), dateFilter);
                     end;
                 }
                 field(ShowFinished; ShowFinished_G)

@@ -154,7 +154,6 @@ report 5079201 "BET FN Get Source Advices"
                 RequestType::Receive:
                     ShowReceiptDialog();
             end;
-        Completed := true;
     end;
 
     trigger OnPreReport()
@@ -167,13 +166,11 @@ report 5079201 "BET FN Get Source Advices"
         Location: Record Location;
         WhseReceiptHeader: Record "Warehouse Receipt Header";
         WhseReceiptLine: Record "Warehouse Receipt Line";
-        Completed: Boolean;
         DoNotFillQtytoHandle: Boolean;
         ErrorOccured: Boolean;
         HideDialog: Boolean;
         LineCreated: Boolean;
         OneHeaderCreated: Boolean;
-        SuppressCommit: Boolean;
         WhseHeaderCreated: Boolean;
         ActivitiesCreated: Integer;
         RequestType: Option Receive,Ship;
@@ -224,23 +221,15 @@ report 5079201 "BET FN Get Source Advices"
             Message(StrSubstNo(WhseRecCreatedMsg, ActivitiesCreated) + SpecialHandlingMessage);
     end;
 
-    local procedure CheckFillQtyToHandle()
-    begin
-        if DoNotFillQtytoHandle and (RequestType = RequestType::Receive) then begin
-            WhseReceiptLine.Reset();
-            WhseReceiptLine.SetRange("No.", WhseReceiptHeader."No.");
-            WhseReceiptLine.DeleteQtyToReceive(WhseReceiptLine);
-        end;
-    end;
-
-    procedure SetSuppressCommit(NewSuppressCommit: Boolean)
-    begin
-        SuppressCommit := NewSuppressCommit;
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckWhsRcpLnExists(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; AdviceLine: Record "BET FN Advice Line"; WarehouseRequest: Record "Warehouse Request")
     begin
+    end;
+
+    [Obsolete('#32237 Pending removal - will be removed in future', '24.2')]
+    procedure SetSuppressCommit(NewSuppressCommit: Boolean)
+    begin
+
     end;
 }
 
