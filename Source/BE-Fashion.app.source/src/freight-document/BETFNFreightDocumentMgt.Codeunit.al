@@ -18,6 +18,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         SourceDocumentsAddedTxt: Label 'Source Documents were added.';
         SourceDocumentsTxt: Label 'Package,Posted Package,Warhouse Shipment,Posted Whse. Shipment';
         UndefinedOptionErr: Label 'Undefined option.';
+        IsHandled: Boolean;
     begin
         //Alle Dokumente
         FreightDocumentHeader_PT.TestField("Printed by user", '');
@@ -33,10 +34,12 @@ codeunit 5407716 "BET FN Freight Document Mgt"
             if not FreightDocumentLine_LT.IsEmpty() then
                 FreightDocumentLine_LT.DeleteAll(true);
         end;
-
-        Selection_L := StrMenu(SourceDocumentsTxt, 1, ChooseOptionTxt);
+        OnBeforeSelection(FreightDocumentHeader_PT, Selection_L, IsHandled);
+        if not IsHandled then
+            Selection_L := StrMenu(SourceDocumentsTxt, 1, ChooseOptionTxt);
         if Selection_L = 0 then
             Error(NoOptionChosenErr);
+
 
         //Auswahl Herkunftsbelege
         case Selection_L of
@@ -795,6 +798,11 @@ codeunit 5407716 "BET FN Freight Document Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnGetPostedWhseShipmentDocumentsOnAfterPackageHeaderSetFilter(var BETFNFreightDocumentHeader: Record "BET FN Freight Document Header"; var PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSelection(var BETFNFreightDocumentHeader: Record "BET FN Freight Document Header"; var Selection: Integer; var IsHandled: Boolean)
     begin
     end;
 }
