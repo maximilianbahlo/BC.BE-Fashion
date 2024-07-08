@@ -82,7 +82,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                 xSizeRun_L := PurchLine_LT."BET FN Size Run";
             until PurchLine_LT.Next() = 0;
 
-            OnAfterCreateDistribHeaderFromPurchOrder(PurchHead_PT)
+        OnAfterCreateDistribHeaderFromPurchOrder(PurchHead_PT)
     end;
 
     procedure CreateDistribHeaderFromPstdWhseReceipt(PstdWhseRcptHeader_PT: Record "Posted Whse. Receipt Header")
@@ -162,9 +162,14 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         BelongsTo_L: Integer;
         LineNo_L: Integer;
         LocationsInRankingAreNotActiveErr: Label '%2 Location(s) in Ranking %1 are not active.', Comment = '%1 %2';
+        IsHandled: Boolean;
     begin
         // BEDAV MTH 01.07.15 Neu erstellt - Zusammenführung der einzelnen Alt-Funktionen
         // Altfunktionen: CreateOrderLines_OLD | CreateInventoryLine_OLD
+        IsHandled := false;
+        OnBeforeCreateDistrLines(DistributionHeader_PT, IsHandled);
+        if IsHandled then
+            exit;
 
         DistributionHeader_PT.TestField(Stored, false);
         DistributionHeader_PT.TestField("Item No.");
@@ -2219,9 +2224,14 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
     begin
     end;
 
-    
-    [IntegrationEvent(false,false)]
-    local procedure OnAfterCreateDistribHeaderFromPurchOrder(var PurchHead_PT: Record "Purchase Header")
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateDistribHeaderFromPurchOrder(var PurchaseHeader: Record "Purchase Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateDistrLines(var DistributionHeader: Record "BET FN Distribution Hdr Purch"; var IsHandled: Boolean)
     begin
     end;
 
