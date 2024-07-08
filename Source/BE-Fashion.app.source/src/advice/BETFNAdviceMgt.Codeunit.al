@@ -502,6 +502,12 @@ codeunit 5079203 "BET FN Advice Mgt"
             ItemJnlIne_PT."Dimension Set ID" := AdviceLine_PT."Dimension Set ID";
             ItemJnlIne_PT."Shortcut Dimension 1 Code" := AdviceLine_PT."Shortcut Dimension 1 Code";
             ItemJnlIne_PT."Shortcut Dimension 2 Code" := AdviceLine_PT."Shortcut Dimension 2 Code";
+            //analog bc standard
+            if ItemJnlIne_PT."Entry Type" = ItemJnlIne_PT."Entry Type"::Transfer then begin
+                ItemJnlIne_PT."New Dimension Set ID" := ItemJnlIne_PT."Dimension Set ID";
+                ItemJnlIne_PT."New Shortcut Dimension 1 Code" := ItemJnlIne_PT."Shortcut Dimension 1 Code";
+                ItemJnlIne_PT."New Shortcut Dimension 2 Code" := ItemJnlIne_PT."Shortcut Dimension 2 Code";
+            end;
         end;
 
         OnAfterCreateItemJnlLineTransfer(ItemJnlIne_PT, AdviceLine_PT);
@@ -561,6 +567,12 @@ codeunit 5079203 "BET FN Advice Mgt"
             ItemJnlIne_PT."Dimension Set ID" := AdviceLine_PT."Dimension Set ID";
             ItemJnlIne_PT."Shortcut Dimension 1 Code" := AdviceLine_PT."Shortcut Dimension 1 Code";
             ItemJnlIne_PT."Shortcut Dimension 2 Code" := AdviceLine_PT."Shortcut Dimension 2 Code";
+            //analog bc standard
+            if ItemJnlIne_PT."Entry Type" = ItemJnlIne_PT."Entry Type"::Transfer then begin
+                ItemJnlIne_PT."New Dimension Set ID" := ItemJnlIne_PT."Dimension Set ID";
+                ItemJnlIne_PT."New Shortcut Dimension 1 Code" := ItemJnlIne_PT."Shortcut Dimension 1 Code";
+                ItemJnlIne_PT."New Shortcut Dimension 2 Code" := ItemJnlIne_PT."Shortcut Dimension 2 Code";
+            end;
         end;
 
         OnAfterCreateItemJnlLineTransferQM(ItemJnlIne_PT, AdviceLine_PT);
