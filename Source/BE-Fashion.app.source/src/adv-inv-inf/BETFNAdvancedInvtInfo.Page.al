@@ -533,14 +533,19 @@ page 5407625 "BET FN Advanced Invt Info"
     end;
 
     trigger OnOpenPage()
+    var
+        IsHandled: Boolean;
     begin
         BETFNFashionSetup.Get();
         LotNosVisible := BETFNFashionSetup."Advanced Invt Inf with Lots";
         if FilterSetGlobal then
             CallCreation()
-        else
-            if LocationFilterGlobal = '' then
-                BETFNAdvancedInvtInfoMgtGlobal.SetLocationFilter(LocationFilterGlobal);
+        else begin
+            OnBeforeSetLocationFilter(LocationFilterGlobal, Ishandled);
+            if not IsHandled then
+                if LocationFilterGlobal = '' then
+                    BETFNAdvancedInvtInfoMgtGlobal.SetLocationFilter(LocationFilterGlobal);
+        end;
     end;
 
     var
@@ -727,5 +732,10 @@ page 5407625 "BET FN Advanced Invt Info"
         //SCH AxS 04.11.15
         ColourFilterGlobal := FilterValue;
         FilterSetGlobal := true;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetLocationFilter(var LocationFilter: Text[1024]; var IsHandled: Boolean)
+    begin
     end;
 }
