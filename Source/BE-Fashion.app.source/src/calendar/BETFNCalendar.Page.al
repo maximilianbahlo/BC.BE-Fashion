@@ -4,8 +4,6 @@
 /// </summary>
 page 5079447 "BET FN Calendar"
 {
-    // BEDAV HW 08.09.16 Aktion Monatskalender auskommentiert, da Funktion SetCalendarCode nicht mehr vorhanden
-
     ApplicationArea = All;
     Caption = 'Calender';
     DeleteAllowed = false;
@@ -41,14 +39,16 @@ page 5079447 "BET FN Calendar"
                         SalesmanPurchaser_GT.Reset();
                         if Page.RunModal(0, SalesmanPurchaser_GT) = Action::LookupOK then
                             SalesmanPurchaserFilter_G := SalesmanPurchaser_GT.Code;
-                        CurrPage.KalenderSubform.Page.FashionSetCalendarCodeFilter(Rec."Primary Key", SalesmanPurchaserFilter_G);
+                        CurrPage.KalenderSubform.Page.SetCalendarPersonFilter(SalesmanPurchaserFilter_G, false);
+                        CurrPage.KalenderSubform.Page.SetCalendarCode(Rec."Primary Key");
                     end;
 
                     trigger OnValidate()
                     begin
                         if SalesmanPurchaserFilter_G <> '' then
                             SalesmanPurchaser_GT.Get(SalesmanPurchaserFilter_G);
-                        CurrPage.KalenderSubform.Page.FashionSetCalendarCodeFilter(Rec."Primary Key", SalesmanPurchaserFilter_G);
+                        CurrPage.KalenderSubform.Page.SetCalendarPersonFilter(SalesmanPurchaserFilter_G, false);
+                        CurrPage.KalenderSubform.Page.SetCalendarCode(Rec."Primary Key");
                     end;
                 }
             }
@@ -77,20 +77,6 @@ page 5079447 "BET FN Calendar"
             group("&Base Calendar")
             {
                 Caption = 'Base Calendar';
-                // action("&Monthly Calendar")
-                // {
-                //    ApplicationArea = All;
-                //     Caption = 'Monthly Calendar';
-                //     ToolTip = 'Monthly Calendar';
-
-                //     trigger OnAction()
-                //     var
-                //         GraphicCalendar: Page "Monthly Calendar";
-                //     begin
-                //         //BEDAV HW 08.09.16 GraphicCalendar.SetCalendarCode(1,0,'','',"Primary Key",CurrPage.KalenderSubform.Page.GetCurrentDate);
-                //         //BEDAV HW 08.09.16 GraphicCalendar.Run();
-                //     end;
-                // }
                 action("&Where-Used List")
                 {
                     Caption = 'Where-Used List';
@@ -128,12 +114,12 @@ page 5079447 "BET FN Calendar"
 
     trigger OnAfterGetRecord()
     begin
+        CurrPage.KalenderSubform.Page.SetCalendarPersonFilter(SalesmanPurchaserFilter_G, false);
         CurrPage.KalenderSubform.Page.SetCalendarCode(Rec."Primary Key");
-        CurrPage.KalenderSubform.Page.FashionSetCalendarCodeFilter(Rec."Primary Key", SalesmanPurchaserFilter_G);
     end;
 
     var
         SalesmanPurchaser_GT: Record "Salesperson/Purchaser";
-        SalesmanPurchaserFilter_G: Code[10];
+        SalesmanPurchaserFilter_G: Code[20];
 }
 

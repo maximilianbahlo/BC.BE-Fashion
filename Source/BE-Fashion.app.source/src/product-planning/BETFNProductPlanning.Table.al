@@ -160,6 +160,7 @@ table 5079305 "BET FN Product Planning"
         NoSeries: Codeunit "No. Series";
         CompanyName_G: Text[30];
 
+    [Obsolete('#32253 Pending removal - PlanningCode_P length 10-> 20. ', '24.2')]
     procedure FindPlan(ItemNo_P: Code[20]; ColourCode_P: Code[35]; VendorNo_P: Code[20]; DivisCode_P: Code[10]; ItemCatCode_P: Code[20]; SeasCode_P: Code[10]; FirstDeliveryDate_P: Date; var PlanningCode_P: Code[10]) FullAvailabDate: Date
     var
         Divis_LT: Record "BET FN Division";
@@ -274,11 +275,113 @@ table 5079305 "BET FN Product Planning"
             FullAvailabDate := 0D;
             PlanningCode_P := '';
         end else begin
+#pragma warning disable AA0139
             PlanningCode_P := Plan_LT.Code;
+#pragma warning restore AA0139
             if Plan_LT."Delivery Type" = Plan_LT."Delivery Type"::Date then
                 FullAvailabDate := Plan_LT."1. Delivery Date"
             else
                 FullAvailabDate := CalcDate(Plan_LT."Delivery Rhythm", FirstDeliveryDate_P);
+        end;
+    end;
+
+    procedure FindProductPlan(ItemNo: Code[20]; ColourCode: Code[35]; VendorNo: Code[20]; DivisCode: Code[10]; ItemCatCode: Code[20]; SeasCode: Code[10]; FirstDeliveryDate: Date; var PlanningCode: Code[20]) FullAvailabDate: Date
+    var
+        Divis: Record "BET FN Division";
+        Plan: Record "BET FN Product Planning";
+        Season: Record "BET FN Season";
+        Item: Record Item;
+        ItemCat: Record "Item Category";
+        Vendor: Record Vendor;
+        Found: Boolean;
+    begin
+        Found := false;
+        if not Season.Get(SeasCode) then begin
+            FullAvailabDate := 0D;
+            PlanningCode := '';
+            exit;
+        end;
+        Plan.Reset();
+
+        if CompanyName_G <> '' then
+            Plan.ChangeCompany(CompanyName_G);
+
+        Plan.SetRange(Season, SeasCode);
+        Plan.SetRange("Not activ", false);
+        Plan.SetFilter("End Date", '>%1', WorkDate());
+
+        // Farbe
+        if (ColourCode <> '') and (ItemNo <> '') then begin
+            Item.Get(ItemNo);
+            Plan.SetRange("Plan Type", Plan."Plan Type"::Colour);
+            Plan.SetRange("Item No.", ItemNo);
+            Plan.SetRange(Colour, ColourCode);
+            if not Plan.IsEmpty() then begin
+                Found := true;
+                Plan.Find('-');
+            end else
+                Plan.SetRange(Colour);
+        end;
+
+        // Artikel
+        if not Found then
+            if ItemNo <> '' then begin
+                Plan.SetRange("Plan Type", Plan."Plan Type"::Item);
+                if not Plan.IsEmpty() then begin
+                    Found := true;
+                    Plan.Find('-');
+                end else
+                    Plan.SetRange(Plan."Item No.");
+            end;
+
+        // Lieferant
+        if not Found then
+            if VendorNo <> '' then begin
+                Vendor.Get(VendorNo);
+                Plan.SetRange("Plan Type", Plan."Plan Type"::Vendor);
+                Plan.SetRange("Vendor No.", VendorNo);
+                if not Plan.IsEmpty() then begin
+                    Found := true;
+                    Plan.Find('-');
+                end else
+                    Plan.SetRange(Plan."Vendor No.");
+            end;
+
+        // Warengruppe
+        if not Found then
+            if ItemCatCode <> '' then begin
+                ItemCat.Get(ItemCatCode);
+                Plan.SetRange("Plan Type", Plan."Plan Type"::"Item Category");
+                Plan.SetRange("Item Category Code", ItemCatCode);
+                if not Plan.IsEmpty() then begin
+                    Found := true;
+                    Plan.Find('-');
+                end else
+                    Plan.SetRange("Item Category Code");
+            end;
+
+        // Abteilung
+        if not Found then
+            if DivisCode <> '' then begin
+                Divis.Get(DivisCode);
+                Plan.SetRange("Plan Type", Plan."Plan Type"::Division);
+                Plan.SetRange(Division, DivisCode);
+                if not Plan.IsEmpty() then begin
+                    Found := true;
+                    Plan.Find('-');
+                end else
+                    Plan.SetRange(Division, DivisCode);
+            end;
+
+        if not Found then begin
+            FullAvailabDate := 0D;
+            PlanningCode := '';
+        end else begin
+            PlanningCode := Plan.Code;
+            if Plan."Delivery Type" = Plan."Delivery Type"::Date then
+                FullAvailabDate := Plan."1. Delivery Date"
+            else
+                FullAvailabDate := CalcDate(Plan."Delivery Rhythm", FirstDeliveryDate);
         end;
     end;
 

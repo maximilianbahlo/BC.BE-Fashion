@@ -329,6 +329,7 @@ page 5138673 "BET FN Calculation"
                             ApplicationArea = All;
                             ToolTip = 'Specifies the Placeholder.';
                             Visible = false;
+                            ShowCaption = false;
                         }
                     }
                     group("Create Sales Price")
@@ -371,6 +372,7 @@ page 5138673 "BET FN Calculation"
                             ApplicationArea = All;
                             ToolTip = 'Specifies the Placeholder.';
                             Visible = false;
+                            ShowCaption = false;
                         }
                         field(Control5079213; PlaceholderLbl)
                         {
@@ -384,6 +386,7 @@ page 5138673 "BET FN Calculation"
                             ApplicationArea = All;
                             ToolTip = 'Specifies the Placeholder.';
                             Visible = false;
+                            ShowCaption = false;
                         }
                     }
                 }

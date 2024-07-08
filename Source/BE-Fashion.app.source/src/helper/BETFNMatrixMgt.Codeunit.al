@@ -609,6 +609,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
             SizeCaptions_P[I_L] := '11,' + ConvertStr(MatrixBuffer_PT."Size Run", ',', '.') + ',' + Format(I_L) + ',' + Format(RecRef_L.Field(1000 + I_L));
     end;
 
+    [Obsolete('#32249 Pending removal - Parameter Value_P length 30>10 ', '24.2')]
     procedure FormatValue(var Value_P: Code[30]; IsQuantity_P: Boolean)
     var
         DecimalBuffer_L: Decimal;
@@ -623,6 +624,23 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
             if Value_P = '0' then
                 Value_P := '';
+        end;
+    end;
+
+    procedure FormatValue2(var Value: Code[10]; IsQuantity: Boolean)
+    var
+        DecimalBuffer: Decimal;
+    begin
+        if not Evaluate(DecimalBuffer, Value) or (DecimalBuffer <= 0) then
+            Value := ''
+        else begin
+            if IsQuantity then
+                Value := Format(DecimalBuffer)
+            else
+                Value := Format(DecimalBuffer, 10, '<precision,2:2><Sign><Integer><Decimals>');
+
+            if Value = '0' then
+                Value := '';
         end;
     end;
 

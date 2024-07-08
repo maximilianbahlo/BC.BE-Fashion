@@ -1368,7 +1368,7 @@ codeunit 5079252 "BET FN Price Mgt"
                     else
                         if MatrixBuffer_PTT."Source Subtype" = 1 then
                             Value_L := Format(PriceMgtDetailLine_PT."New Gross Sales Price (LCY)");
-                    MatrixMgt_LC.FormatValue(Value_L, false);
+                    MatrixMgt_LC.FormatValue2(Value_L, false);
                     FieldRef_L.Value(Value_L);
                     RecRef_LTR.SetTable(MatrixBuffer_PTT);
                 end;
@@ -1486,7 +1486,7 @@ codeunit 5079252 "BET FN Price Mgt"
         SizesAssigned_LT.SetRange("Size Run", MatrixBuffer_PTT."Size Run");
         if SizesAssigned_LT.FindSet() then begin
             Value_L := Format(MatrixBuffer_PTT.Price);
-            MatrixMgt_LC.FormatValue(Value_L, false);
+            MatrixMgt_LC.FormatValue2(Value_L, false);
 
             RecRef_LTR.GetTable(MatrixBuffer_PTT);
             Clear(FieldNo_L);

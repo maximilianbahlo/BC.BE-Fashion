@@ -178,7 +178,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 1", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 1", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 1"));
@@ -196,7 +196,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 2", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 2", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 2"));
@@ -214,7 +214,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 3", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 3", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 3"));
@@ -232,7 +232,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 4", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 4", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 4"));
@@ -250,7 +250,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 5", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 5", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 5"));
@@ -268,7 +268,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 6", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 6", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 6"));
@@ -286,7 +286,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 7", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 7", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 7"));
@@ -304,7 +304,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 8", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 8", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 8"));
@@ -322,7 +322,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 9", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 9", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 9"));
@@ -340,7 +340,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 10", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 10", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 10"));
@@ -358,7 +358,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 11", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 11", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 11"));
@@ -376,7 +376,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 12", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 12", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 12"));
@@ -394,7 +394,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 13", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 13", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 13"));
@@ -412,7 +412,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 14", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 14", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 14"));
@@ -430,7 +430,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 15", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 15", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 15"));
@@ -448,7 +448,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 16", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 16", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 16"));
@@ -466,7 +466,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 17", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 17", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 17"));
@@ -484,7 +484,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 18", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 18", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 18"));
@@ -502,7 +502,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 19", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 19", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 19"));
@@ -520,7 +520,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 20", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 20", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 20"));
@@ -538,7 +538,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 21", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 21", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 21"));
@@ -556,7 +556,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 22", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 22", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 22"));
@@ -574,7 +574,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 23", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 23", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 23"));
@@ -592,7 +592,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 24", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 24", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 24"));
@@ -610,7 +610,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 25", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 25", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 25"));
@@ -628,7 +628,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 26", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 26", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 26"));
@@ -646,7 +646,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 27", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 27", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 27"));
@@ -664,7 +664,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 28", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 28", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 28"));
@@ -682,7 +682,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 29", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 29", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 29"));
@@ -700,7 +700,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 30", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 30", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 30"));
@@ -718,7 +718,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 31", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 31", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 31"));
@@ -736,7 +736,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 32", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 32", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 32"));
@@ -754,7 +754,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 33", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 33", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 33"));
@@ -772,7 +772,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 34", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 34", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 34"));
@@ -790,7 +790,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 35", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 35", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 35"));
@@ -808,7 +808,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 36", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 36", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 36"));
@@ -826,7 +826,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 37", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 37", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 37"));
@@ -844,7 +844,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 38", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 38", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 38"));
@@ -862,7 +862,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 39", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 39", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 39"));
@@ -880,7 +880,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 40", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
+                        MatrixMgt_GC.FormatValue2(Rec."Field 40", (Rec."Line Type" = Rec."Line Type"::Quantity) or (Rec."Line Type" = Rec."Line Type"::"Quantity Lot Base"));
                         ModifyTempRecord();
 
                         UpdateTotalsField(Rec.FieldNo("Field 40"));

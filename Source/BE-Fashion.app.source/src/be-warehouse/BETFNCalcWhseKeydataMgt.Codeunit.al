@@ -349,8 +349,9 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         PackageLine_LT.SetRange("Document No.", PackageHeaderNo_P);
         PackageLine_LT.SetRange("Item No.", ItemNo_P);
         PackageLine_LT.SetRange("Variant Code", ItemVariant_P);
-
+#pragma warning disable AA0211
         PackageLine_LT.CalcFields(Quantity);
+#pragma warning restore AA0211
         exit(PackageLine_LT.Quantity);
     end;
 

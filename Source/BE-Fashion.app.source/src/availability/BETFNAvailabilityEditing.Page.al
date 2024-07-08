@@ -148,7 +148,7 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 1", true);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 1", true);
 
                         if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
                             Rec."Field 1" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 1"));
@@ -170,7 +170,7 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 2", true);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 2", true);
 
                         if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
                             Rec."Field 2" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 2"));
@@ -192,7 +192,7 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 3", true);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 3", true);
 
                         if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
                             Rec."Field 3" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 3"));
@@ -214,7 +214,7 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 4", true);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 4", true);
 
                         if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
                             Rec."Field 4" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 4"));
@@ -236,7 +236,7 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 5", true);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 5", true);
 
                         if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
                             Rec."Field 5" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 5"));
@@ -258,7 +258,7 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 6", true);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 6", true);
 
                         if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
                             Rec."Field 6" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 6"));
@@ -280,7 +280,7 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 7", true);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 7", true);
 
                         if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
                             Rec."Field 7" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 7"));
@@ -302,7 +302,7 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 8", true);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 8", true);
 
                         if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
                             Rec."Field 8" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 8"));
@@ -324,7 +324,7 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 9", true);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 9", true);
 
                         if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
                             Rec."Field 9" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 9"));
@@ -346,7 +346,7 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 10", true);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 10", true);
 
                         if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
                             Rec."Field 10" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 10"));
@@ -368,7 +368,7 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 11", true);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 11", true);
 
                         if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
                             Rec."Field 11" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 11"));
@@ -390,7 +390,7 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 12", true);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 12", true);
 
                         if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
                             Rec."Field 12" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 12"));
@@ -412,7 +412,7 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 13", true);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 13", true);
 
                         if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
                             Rec."Field 13" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 13"));
@@ -434,7 +434,7 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 14", true);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 14", true);
 
                         if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
                             Rec."Field 14" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 14"));
@@ -456,7 +456,7 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 15", true);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 15", true);
 
                         if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
                             Rec."Field 15" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 15"));
@@ -478,7 +478,7 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 16", true);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 16", true);
 
                         if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
                             Rec."Field 16" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 16"));
@@ -500,7 +500,7 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 17", true);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 17", true);
 
                         if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
                             Rec."Field 17" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 17"));
@@ -522,7 +522,7 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 18", true);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 18", true);
 
                         if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
                             Rec."Field 18" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 18"));
@@ -544,7 +544,7 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 19", true);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 19", true);
 
                         if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
                             Rec."Field 19" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 19"));
@@ -566,7 +566,7 @@ page 5079457 "BET FN Availability Editing"
 
                     trigger OnValidate()
                     begin
-                        MatrixMgt_GC.FormatValue(Rec."Field 20", true);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 20", true);
 
                         if Rec."Line Type" = Rec."Line Type"::"To ship" then begin
                             Rec."Field 20" := CheckAvailability(Rec, TempAvailabilityMatrixLine_GTT, Rec.FieldNo("Field 20"));
@@ -1237,7 +1237,7 @@ page 5079457 "BET FN Availability Editing"
                     AvailabilityMatrixLine_PT."Size Run" := MatrixBuffer_PT."Size Run";
                     AvailabilityMatrixLine_PT.Colour := MatrixBuffer_PT.Colour;
                     AvailabilityMatrixLine_PT.Description := MatrixBuffer_PT.Description;
-                    AvailabilityMatrixLine_PT."Description 2" := MatrixBuffer_PT."Description 2";
+                    AvailabilityMatrixLine_PT."Description 2" := CopyStr(MatrixBuffer_PT."Description 2", 1, MaxStrLen(AvailabilityMatrixLine_PT."Description 2"));
                     AvailabilityMatrixLine_PT."Description 3" := MatrixBuffer_PT."Description 3";
                     AvailabilityMatrixLine_PT."Line No." := NextLineNo_L;
                     NextLineNo_L := NextLineNo_L + 1;

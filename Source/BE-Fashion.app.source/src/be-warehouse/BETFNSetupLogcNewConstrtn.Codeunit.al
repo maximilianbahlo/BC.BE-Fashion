@@ -159,7 +159,7 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         ZentrallagerHolen(Location_LT);
         //FashionSetup_LT.Validate("Central Warehouse Whole Sale",Location_LT.Code);
 
-        FashionSetup_LT.Modify();
+        //FashionSetup_LT.Modify();
 
         Message('Einrichtung FashionSetup fertig.');
     end;
@@ -567,9 +567,9 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
                     Zeile2_L := Format(Zeile_L);
                     Ebene2_L := Format(Ebene_L);
 
-                    while StrLen(Gasse2_L) < BEWarehouseSetup_LT."Field Length Bin Level 2" do Gasse2_L := '0' + Gasse2_L;
-                    while StrLen(Zeile2_L) < BEWarehouseSetup_LT."Field Length Bin Level 3" do Zeile2_L := '0' + Zeile2_L;
-                    while StrLen(Ebene2_L) < BEWarehouseSetup_LT."Field Length Bin Level 4" do Ebene2_L := '0' + Ebene2_L;
+                    while StrLen(Gasse2_L) < BEWarehouseSetup_LT."Field Length Bin Level 2" do Gasse2_L := CopyStr('0' + Gasse2_L, 1, MaxStrLen(Gasse2_L));
+                    while StrLen(Zeile2_L) < BEWarehouseSetup_LT."Field Length Bin Level 3" do Zeile2_L := CopyStr('0' + Zeile2_L, 1, MaxStrLen(Zeile2_L));
+                    while StrLen(Ebene2_L) < BEWarehouseSetup_LT."Field Length Bin Level 4" do Ebene2_L := CopyStr('0' + Ebene2_L, 1, MaxStrLen(Ebene2_L));
 
                     Randomize(65);
                     Value_l := Random(3);
@@ -582,7 +582,7 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
                             Value2_l := 'C';
                     end;
 
-                    StellplatzAnlegen(Location_LT.Code, StrSubstNo('%1%2%3%4', 'RS', Gasse2_L, Zeile2_L, Ebene2_L), 'RS', true, Value2_l, Value_l);
+                    StellplatzAnlegen(Location_LT.Code, CopyStr(StrSubstNo('%1%2%3%4', 'RS', Gasse2_L, Zeile2_L, Ebene2_L), 1, 10), 'RS', true, Value2_l, Value_l);
                 end;
 
         //1 - Stellplatz Übergabezone Nachschub----------------------------
@@ -612,11 +612,11 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
                     end;
 
 
-                    while StrLen(Gasse2_L) < BEWarehouseSetup_LT."Field Length Bin Level 2" do Gasse2_L := '0' + Gasse2_L;
-                    while StrLen(Zeile2_L) < BEWarehouseSetup_LT."Field Length Bin Level 3" do Zeile2_L := '0' + Zeile2_L;
-                    while StrLen(Ebene2_L) < BEWarehouseSetup_LT."Field Length Bin Level 4" do Ebene2_L := '0' + Ebene2_L;
+                    while StrLen(Gasse2_L) < BEWarehouseSetup_LT."Field Length Bin Level 2" do Gasse2_L := CopyStr('0' + Gasse2_L, 1, MaxStrLen(Gasse2_L));
+                    while StrLen(Zeile2_L) < BEWarehouseSetup_LT."Field Length Bin Level 3" do Zeile2_L := CopyStr('0' + Zeile2_L, 1, MaxStrLen(Zeile2_L));
+                    while StrLen(Ebene2_L) < BEWarehouseSetup_LT."Field Length Bin Level 4" do Ebene2_L := CopyStr('0' + Ebene2_L, 1, MaxStrLen(Ebene2_L));
 
-                    StellplatzAnlegen(Location_LT.Code, StrSubstNo('%1%2%3%4', 'KM', Gasse2_L, Zeile2_L, Ebene2_L), 'KM', true, Value2_l, Value_l);
+                    StellplatzAnlegen(Location_LT.Code, CopyStr(StrSubstNo('%1%2%3%4', 'KM', Gasse2_L, Zeile2_L, Ebene2_L), 1, 10), 'KM', true, Value2_l, Value_l);
                 end;
 
 
@@ -644,11 +644,11 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
                     end;
 
 
-                    while StrLen(Gasse2_L) < BEWarehouseSetup_LT."Field Length Bin Level 2" do Gasse2_L := '0' + Gasse2_L;
-                    while StrLen(Zeile2_L) < BEWarehouseSetup_LT."Field Length Bin Level 3" do Zeile2_L := '0' + Zeile2_L;
-                    while StrLen(Ebene2_L) < BEWarehouseSetup_LT."Field Length Bin Level 4" do Ebene2_L := '0' + Ebene2_L;
+                    while StrLen(Gasse2_L) < BEWarehouseSetup_LT."Field Length Bin Level 2" do Gasse2_L := CopyStr('0' + Gasse2_L, 1, MaxStrLen(Gasse2_L));
+                    while StrLen(Zeile2_L) < BEWarehouseSetup_LT."Field Length Bin Level 3" do Zeile2_L := CopyStr('0' + Zeile2_L, 1, MaxStrLen(Zeile2_L));
+                    while StrLen(Ebene2_L) < BEWarehouseSetup_LT."Field Length Bin Level 4" do Ebene2_L := CopyStr('0' + Ebene2_L, 1, MaxStrLen(Ebene2_L));
 
-                    StellplatzAnlegen(Location_LT.Code, StrSubstNo('%1%2%3%4', 'KS', Gasse2_L, Zeile2_L, Ebene2_L), 'KS', true, Value2_l, Value_l);
+                    StellplatzAnlegen(Location_LT.Code, CopyStr(StrSubstNo('%1%2%3%4', 'KS', Gasse2_L, Zeile2_L, Ebene2_L), 1, 10), 'KS', true, Value2_l, Value_l);
                 end;
 
 
@@ -709,11 +709,11 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
                     end;
 
 
-                    while StrLen(Gasse2_L) < BEWarehouseSetup_LT."Field Length Bin Level 2" do Gasse2_L := '0' + Gasse2_L;
-                    while StrLen(Zeile2_L) < BEWarehouseSetup_LT."Field Length Bin Level 3" do Zeile2_L := '0' + Zeile2_L;
-                    while StrLen(Ebene2_L) < BEWarehouseSetup_LT."Field Length Bin Level 4" do Ebene2_L := '0' + Ebene2_L;
+                    while StrLen(Gasse2_L) < BEWarehouseSetup_LT."Field Length Bin Level 2" do Gasse2_L := CopyStr('0' + Gasse2_L, 1, MaxStrLen(Gasse2_L));
+                    while StrLen(Zeile2_L) < BEWarehouseSetup_LT."Field Length Bin Level 3" do Zeile2_L := CopyStr('0' + Zeile2_L, 1, MaxStrLen(Zeile2_L));
+                    while StrLen(Ebene2_L) < BEWarehouseSetup_LT."Field Length Bin Level 4" do Ebene2_L := CopyStr('0' + Ebene2_L, 1, MaxStrLen(Ebene2_L));
 
-                    StellplatzAnlegen(Location_LT.Code, StrSubstNo('%1%2%3%4', 'MK', Gasse2_L, Zeile2_L, Ebene2_L), 'MK', true, Value2_l, Value_l);
+                    StellplatzAnlegen(Location_LT.Code, CopyStr(StrSubstNo('%1%2%3%4', 'MK', Gasse2_L, Zeile2_L, Ebene2_L), 1, 10), 'MK', true, Value2_l, Value_l);
                 end;
 
 

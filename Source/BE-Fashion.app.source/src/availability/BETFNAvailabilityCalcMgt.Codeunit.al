@@ -219,7 +219,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
         ProductPlanning_LT.SetCompanyName(CompanyName_P);
 
-        FullAvailDate_P := ProductPlanning_LT.FindPlan(
+        FullAvailDate_P := ProductPlanning_LT.FindProductPlan(
                            ItemNo_P,                           // Artikel
                            ColourCode_P,                       // Farbe
                            VendorNo_P,                         // Lieferant
@@ -248,7 +248,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         ProdOrderLine_LT: Record "Prod. Order Line";
         PurchLine_LT: Record "Purchase Line";
         TransferLine_LT: Record "Transfer Line";
-        PurchaseLocationFilter_L: Text[1024];
+        PurchaseLocationFilter_L: Text;
     begin
         // Fashion USC 08.01.2014 - PurchaseLocationFilter_L auf 1024 erhöht
         // BEDAV USC 02.11.15 ColourCode_P Code 10=>Code35
@@ -311,7 +311,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         PurchLine_LT.SetFilter("Expected Receipt Date", '<=%1', CalcDate('<CW>', WorkDate()));
         PurchLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
         PurchLine_LT.SetFilter("Location Code", PurchaseLocationFilter_L);
-        if PurchLine_LT.Find('-') then
+        if PurchLine_LT.FindFirst() then
             if not AvailDateBuffer_PT.Get(CalcDate('<CW>', WorkDate()) + 1) then begin
                 AvailDateBuffer_PT.Init();
                 AvailDateBuffer_PT.Date := CalcDate('<CW>', WorkDate()) + 1;
@@ -393,7 +393,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         AdviceLine_LT.SetFilter("Expected Receipt Date", '<=%1', CalcDate('<CW>', WorkDate()));
         AdviceLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
         AdviceLine_LT.SetFilter("Location Code", PurchaseLocationFilter_L);
-        if AdviceLine_LT.Find('-') then
+        if AdviceLine_LT.FindFirst() then
             if not AvailDateBuffer_PT.Get(CalcDate('<CW>', WorkDate()) + 1) then begin
                 AvailDateBuffer_PT.Init();
                 AvailDateBuffer_PT.Date := CalcDate('<CW>', WorkDate()) + 1;
@@ -459,7 +459,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             AssemblyHeader_LT.SetFilter("Due Date", '<=%1', CalcDate('<CW>', WorkDate()));
             AssemblyHeader_LT.SetFilter("Remaining Quantity (Base)", '<>%1', 0);
             AssemblyHeader_LT.SetFilter("Location Code", PurchaseLocationFilter_L);
-            if AssemblyHeader_LT.Find('-') then
+            if AssemblyHeader_LT.FindFirst() then
                 if not AvailDateBuffer_PT.Get(CalcDate('<CW>', WorkDate()) + 1) then begin
                     AvailDateBuffer_PT.Init();
                     AvailDateBuffer_PT.Date := CalcDate('<CW>', WorkDate()) + 1;
@@ -526,7 +526,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             ProdOrderLine_LT.SetFilter("Due Date", '<=%1', CalcDate('<CW>', WorkDate()));
             ProdOrderLine_LT.SetFilter("Remaining Quantity", '<>%1', 0);
             ProdOrderLine_LT.SetFilter("Location Code", PurchaseLocationFilter_L);
-            if ProdOrderLine_LT.Find('-') then
+            if ProdOrderLine_LT.FindFirst() then
                 if not AvailDateBuffer_PT.Get(CalcDate('<CW>', WorkDate()) + 1) then begin
                     AvailDateBuffer_PT.Init();
                     AvailDateBuffer_PT.Date := CalcDate('<CW>', WorkDate()) + 1;
@@ -594,7 +594,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             TransferLine_LT.SetFilter("Receipt Date", '<=%1', CalcDate('<CW>', WorkDate()));
             TransferLine_LT.SetFilter("Outstanding Quantity", '<>%1', 0);
             TransferLine_LT.SetFilter("Transfer-to Code", PurchaseLocationFilter_L);
-            if TransferLine_LT.Find('-') then
+            if TransferLine_LT.FindFirst() then
                 if not AvailDateBuffer_PT.Get(CalcDate('<CW>', WorkDate()) + 1) then begin
                     AvailDateBuffer_PT.Init();
                     AvailDateBuffer_PT.Date := CalcDate('<CW>', WorkDate()) + 1;
@@ -650,18 +650,18 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         OrderDec_L: array[40] of Decimal;
         SalesOrderDec_L: array[40] of Decimal;
         Index_L: Integer;
-        ZoneFilter_L: Text[100];
-        AssemblyIngredientLocationFilter_L: Text[250];
-        AssemblyModelLocationFilter_L: Text[250];
-        InventoryLocationFilter_L: Text[250];
-        NegAdjTransferLocationFilter_L: Text[250];
-        PosAdjTransferLocationFilter_L: Text[250];
-        ProductionIngredientLocationFilter_L: Text[250];
-        ProductionModelLocationFilter_L: Text[250];
-        PurchaseLocationFilter_L: Text[1024];
-        SalesLocationFilter_L: Text[1024];
+        ZoneFilter_L: Text;
+        AssemblyIngredientLocationFilter_L: Text;
+        AssemblyModelLocationFilter_L: Text;
+        InventoryLocationFilter_L: Text;
+        NegAdjTransferLocationFilter_L: Text;
+        PosAdjTransferLocationFilter_L: Text;
+        ProductionIngredientLocationFilter_L: Text;
+        ProductionModelLocationFilter_L: Text;
+        PurchaseLocationFilter_L: Text;
+        SalesLocationFilter_L: Text;
     begin
-        // Fashion USC 08.01.2014 - PurchaseLocationFilter_L auf 1024 erhöht
+
         Clear(AvailDec_L);
         Clear(OrderDec_L);
         Clear(ExpiredOrdersDec_L);
@@ -669,18 +669,15 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         Clear(InventoryCode_L);
         FromDate2_L := 0D;
 
-        FashionSetup_LT.Get();  // BEDAV SF 09.05.16
+        FashionSetup_LT.Get();
 
-        // BEDAV SF 19.05.16...
         Clear(AssemblyModelLocationFilter_L);
         Clear(AssemblyIngredientLocationFilter_L);
         Clear(ProductionModelLocationFilter_L);
         Clear(ProductionIngredientLocationFilter_L);
         Clear(PosAdjTransferLocationFilter_L);
         Clear(NegAdjTransferLocationFilter_L);
-        // ...BEDAV SF 19.05.16
 
-        // Fashion WHS...
         Location_LT.ChangeCompany(CompanyName_P);
         Location_LT.Get(SalesLine_PT."Location Code");
         if Location_LT."BET FN Available Loc Gr Purch" <> '' then
@@ -697,9 +694,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             InventoryLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."BET FN Available Loc Gr Invt", CompanyName_P)
         else
             InventoryLocationFilter_L := SalesLine_PT."Location Code";
-        // ...Fashion WHS
 
-        // BEDAV SF 09.05.16...
         if Location_LT."BET FN Available Loc Gr Mdl" <> '' then
             AssemblyModelLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."BET FN Available Loc Gr Mdl", CompanyName_P)
         else
@@ -709,9 +704,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             AssemblyIngredientLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."BET FN Avail Loc Gr Ingred", CompanyName_P)
         else
             AssemblyIngredientLocationFilter_L := SalesLine_PT."Location Code";
-        // ...BEDAV SF 09.05.16
 
-        // BEDAV SF 19.05.16...
         if Location_LT."BET FN Avail Loc Gr Prod Model" <> '' then
             ProductionModelLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."BET FN Avail Loc Gr Prod Model", CompanyName_P)
         else
@@ -721,9 +714,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             ProductionIngredientLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."BET FN Avail LocGr Prod Ingred", CompanyName_P)
         else
             ProductionIngredientLocationFilter_L := SalesLine_PT."Location Code";
-        // ...BEDAV SF 19.05.16
 
-        //BEDAV bf SF 14.06.16...
         if Location_LT."BET FN Avail Loc Gr Pos Trans" <> '' then
             PosAdjTransferLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."BET FN Avail Loc Gr Pos Trans", CompanyName_P)
         else
@@ -733,7 +724,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             NegAdjTransferLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."BET FN Avail Loc Gr Neg Trans", CompanyName_P)
         else
             NegAdjTransferLocationFilter_L := SalesLine_PT."Location Code";
-        //...BEDAV bf SF 14.06.16
+
 
         InitFilters(ValueEntry_LT, PurchLine_LT, SalesLine_LT, CompanyName_P, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
         SetItemFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLine_PT."No.", AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
@@ -752,14 +743,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
                     // 1. Bestand (kein Datumsfilter)
                     SetDateFilter(PurchLine_LT, SalesLine_LT, '', AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
-                    SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, InventoryLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
-                    // Fashion WHS...
-                    //statt
-                    // ...Fashion WHS
-
-                    //ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
-                    // Fashion WHS...
-
+                    SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, InventoryLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
 
                     InventoryQty_L := 0;
                     LocationInventory_LT.Reset();
@@ -789,65 +773,43 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                     until LocationInventory_LT.Next() = 0;
 
 
-                    //statt:
-                    // ...Fashion WHS
 
-                    //InventoryDec_L[Index_L] := ValueEntry_LT."Item Ledger Entry Quantity" -
-
-                    // Fashion WHS...
-
-                    InventoryDec_L[Index_L] := InventoryQty_L -
-                      // ...Fashion WHS
-
-                      GetAllocatedQuantity(SalesLine_PT."No.", SalesLine_PT."BET FN Colour", SalesLine_PT."BET FN Size Run", SizeBuffer_PT.Size,
-                        '', SalesLocationFilter_L, CompanyName_P) +
-                      GetQuantityInJournalLines(SalesLine_PT."No.", VariantCode_L, SalesLocationFilter_L,
-                        CompanyName_P);
+                    InventoryDec_L[Index_L] :=
+                        InventoryQty_L -
+                        GetAllocatedQuantity2(SalesLine_PT."No.", SalesLine_PT."BET FN Colour", SalesLine_PT."BET FN Size Run", SizeBuffer_PT.Size, '', SalesLocationFilter_L, CompanyName_P);
                     OnCalculateValuesOnAfterInventoryCalc(SalesLine_PT."No.", VariantCode_L, InventoryQty_L);
                     if InventoryDec_L[Index_L] <> 0 then
                         InventoryCode_L[Index_L] := Format(InventoryDec_L[Index_L]);
 
                     // 2. Verfallenen Orders in nächste Woche einordnen
                     SetDateFilter(PurchLine_LT, SalesLine_LT, StrSubstNo('<=%1', ToDate_P), AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
-                    SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                    SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                     PurchLine_LT.CalcSums("Outstanding Qty. (Base)");
 
-                    // BEDAV CLI 05.04.16 ...
-                    //statt:  AdviceLine_LT.CalcSums("Outstanding Quantity");
+
                     AdviceLine_LT.CalcSums("Outstanding Quantity (Base)");
-                    // ... BEDAV CLI 05.04.16
 
-                    // BEDAV SF 09.05.16...
                     if FashionSetup_LT."Availability with Assembly Ord" then begin
-                        SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, AssemblyModelLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                        SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, AssemblyModelLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         AssemblyHeader_LT.CalcSums("Remaining Quantity (Base)");
-                        SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                        SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                     end;
-                    // ...BEDAV SF 09.05.16
-
-                    // BEDAV SF 19.05.16...
                     if FashionSetup_LT."Availability with Prod.Orders" then begin
-                        SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, ProductionModelLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                        SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, ProductionModelLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         ProdOrderLine_LT.CalcSums("Remaining Qty. (Base)");
-                        SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                        SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                     end;
-                    // ...BEDAV SF 19.05.16
 
-                    //BEDAV SF 14.06.16...
                     if FashionSetup_LT."Availability with Trans.Order" then begin
-                        SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PosAdjTransferLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                        SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PosAdjTransferLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         PosAdjTransferLine_LT.CalcSums("Outstanding Qty. (Base)");
-                        SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                        SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                     end;
-                    //...BEDAV SF 14.06.16
-
-                    // BEDAV SF 09.05.16 / 19.05.16 / 14.06.16...
                     ExpiredOrdersDec_L[Index_L] := PurchLine_LT."Outstanding Qty. (Base)"
                                                    + AdviceLine_LT."Outstanding Quantity (Base)"
                                                    + AssemblyHeader_LT."Remaining Quantity (Base)"
                                                    + ProdOrderLine_LT."Remaining Qty. (Base)"
                                                    + PosAdjTransferLine_LT."Outstanding Qty. (Base)";
-                    //...BEDAV SF 09.05.16 / 19.05.16 / 14.06.16
                     OnCalculateValuesOnAfterSetExpiredOrdersArray(ExpiredOrdersDec_L, Index_L);
                 end;
             until SizeBuffer_PT.Next() = 0;
@@ -868,39 +830,31 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
                         SetVariantFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, VariantCode_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         SetDateFilter(PurchLine_LT, SalesLine_LT, '', AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
-                        SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                        SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         SalesLine_LT.CalcSums("Outstanding Qty. (Base)");
 
-                        // BEDAV SF 09.05.16...
                         if FashionSetup_LT."Availability with Assembly Ord" then begin
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, AssemblyIngredientLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, AssemblyIngredientLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                             AssemblyLine_LT.CalcSums("Remaining Quantity (Base)");
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         end;
-                        // ...BEDAV SF 09.05.16
 
-                        // BEDAV SF 19.05.16...
                         if FashionSetup_LT."Availability with Prod.Orders" then begin
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, ProductionIngredientLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, ProductionIngredientLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                             ProdOrderComponent_LT.CalcSums("Remaining Qty. (Base)");
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         end;
-                        // ...BEDAV SF 19.05.16
 
-                        //BEDAV SF 14.06.16...
                         if FashionSetup_LT."Availability with Trans.Order" then begin
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, NegAdjTransferLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, NegAdjTransferLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                             OnBeforeNegAdjTransferLineCalcSums(NegAdjTransferLine_LT);
                             NegAdjTransferLine_LT.CalcSums("Outstanding Qty. (Base)");
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         end;
-                        //...BEDAV SF 14.06.16
 
-                        // BEDAV SF 09.05.16 / 19.05.16 / 14.06.16...
                         SalesOrderDec_L[Index_L] := SalesLine_LT."Outstanding Qty. (Base)" +
-                          GetQtyFromSalesLineMatrix(SalesLine_PT."No.", SalesLine_PT."BET FN Colour", SalesLine_PT."BET FN Size Run", SizeBuffer_PT.Size,
+                          GetQtyFromSalesLineMatrix2(SalesLine_PT."No.", SalesLine_PT."BET FN Colour", SalesLine_PT."BET FN Size Run", SizeBuffer_PT.Size,
                             '', SalesLine_PT."Document No.", SalesLocationFilter_L, CompanyName_P) + AssemblyLine_LT."Remaining Quantity (Base)" + ProdOrderComponent_LT."Remaining Qty. (Base)" + NegAdjTransferLine_LT."Outstanding Qty. (Base)";
-                        //...BEDAV SF 09.05.16 / 19.05.16
 
                         // Verfügbarkeit ohne WE bzw. Planung
                         AvailDec_L[Index_L] := InventoryDec_L[Index_L] - SalesOrderDec_L[Index_L];
@@ -931,40 +885,32 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
                         SetVariantFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, VariantCode_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         SetDateFilter(PurchLine_LT, SalesLine_LT, StrSubstNo('%1..%2', 0D, AvailDateBuffer_PT.Date - 1), AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
-                        SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                        SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         SalesLine_LT.CalcSums("Outstanding Qty. (Base)");
 
-                        // BEDAV SF 09.05.16...
                         if FashionSetup_LT."Availability with Assembly Ord" then begin
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, AssemblyIngredientLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, AssemblyIngredientLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                             AssemblyLine_LT.CalcSums("Remaining Quantity (Base)");
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         end;
-                        // ...BEDAV SF 09.05.16
 
-                        // BEDAV SF 19.05.16...
                         if FashionSetup_LT."Availability with Prod.Orders" then begin
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, ProductionIngredientLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, ProductionIngredientLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                             ProdOrderComponent_LT.CalcSums("Remaining Qty. (Base)");
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         end;
-                        // ...BEDAV SF 19.05.16
 
-                        //BEDAV SF 14.06.16...
                         if FashionSetup_LT."Availability with Trans.Order" then begin
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, NegAdjTransferLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, NegAdjTransferLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                             OnBeforeNegAdjTransferLineCalcSums(NegAdjTransferLine_LT);
                             NegAdjTransferLine_LT.CalcSums("Outstanding Qty. (Base)");
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         end;
-                        //...BEDAV SF 14.06.16
 
-                        // BEDAV SF 09.05.16 / 19.05.16 / 14.06.16...
                         SalesOrderDec_L[Index_L] := SalesLine_LT."Outstanding Qty. (Base)" +
-                          GetQtyFromSalesLineMatrix(SalesLine_PT."No.", SalesLine_PT."BET FN Colour", SalesLine_PT."BET FN Size Run", SizeBuffer_PT.Size,
+                          GetQtyFromSalesLineMatrix2(SalesLine_PT."No.", SalesLine_PT."BET FN Colour", SalesLine_PT."BET FN Size Run", SizeBuffer_PT.Size,
                             StrSubstNo('%1..%2', 0D, AvailDateBuffer_PT.Date - 1), SalesLine_PT."Document No.", SalesLocationFilter_L,
                             CompanyName_P) + AssemblyLine_LT."Remaining Quantity (Base)" + ProdOrderComponent_LT."Remaining Qty. (Base)" + NegAdjTransferLine_LT."Outstanding Qty. (Base)";
-                        //...BEDAV SF 09.05.16 / 19.05.16
 
                         // 4. Verfügbarkeit aus Bestand
                         AvailDec_L[Index_L] := InventoryDec_L[Index_L] - SalesOrderDec_L[Index_L];
@@ -1022,78 +968,61 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                 if (VariantCode_L <> '') or (DefaultItemHasNoItemVariant(SalesLine_PT."No.") and (Index_L = 1)) then begin
                                     SetVariantFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, VariantCode_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                                     SetDateFilter(PurchLine_LT, SalesLine_LT, StrSubstNo('%1..%2', FromDate1_L, ToDate_P), AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
-                                    SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                                    SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                                     SalesLine_LT.CalcSums("Outstanding Qty. (Base)");
 
-                                    // BEDAV SF 09.05.16...
                                     if FashionSetup_LT."Availability with Assembly Ord" then begin
-                                        SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, AssemblyIngredientLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                                        SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, AssemblyIngredientLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                                         AssemblyLine_LT.CalcSums("Remaining Quantity (Base)");
-                                        SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                                        SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                                     end;
-                                    // ...BEDAV SF 09.05.16
 
-                                    // BEDAV SF 19.05.16...
                                     if FashionSetup_LT."Availability with Prod.Orders" then begin
-                                        SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, ProductionIngredientLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                                        SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, ProductionIngredientLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                                         ProdOrderComponent_LT.CalcSums("Remaining Qty. (Base)");
-                                        SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                                        SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                                     end;
-                                    // ...BEDAV SF 19.05.16
 
-                                    //BEDAV SF 14.06.16...
                                     if FashionSetup_LT."Availability with Trans.Order" then begin
-                                        SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, NegAdjTransferLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                                        SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, NegAdjTransferLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                                         OnBeforeNegAdjTransferLineCalcSums(NegAdjTransferLine_LT);
                                         NegAdjTransferLine_LT.CalcSums("Outstanding Qty. (Base)");
-                                        SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                                        SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                                     end;
-                                    //...BEDAV SF 14.06.16
 
-                                    SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                                    SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                                     PurchLine_LT.CalcSums("Outstanding Qty. (Base)");
-                                    // BEDAV CLI 05.04.16 ...
+
                                     AdviceLine_LT.CalcSums("Outstanding Quantity (Base)");
-                                    // ... BEDAV CLI 05.04.16
 
-                                    // BEDAV SF 09.05.16...
                                     if FashionSetup_LT."Availability with Assembly Ord" then begin
-                                        SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, AssemblyModelLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                                        SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, AssemblyModelLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                                         AssemblyHeader_LT.CalcSums("Remaining Quantity (Base)");
-                                        SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                                        SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                                     end;
-                                    // ...BEDAV SF 09.05.16
 
-                                    // BEDAV SF 19.05.16...
                                     if FashionSetup_LT."Availability with Prod.Orders" then begin
-                                        SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, ProductionModelLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                                        SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, ProductionModelLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                                         ProdOrderLine_LT.CalcSums("Remaining Qty. (Base)");
-                                        SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                                        SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                                     end;
-                                    // ...BEDAV SF 19.05.16
 
-                                    //BEDAV SF 14.06.16...
                                     if FashionSetup_LT."Availability with Trans.Order" then begin
-                                        SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PosAdjTransferLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                                        SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PosAdjTransferLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                                         PosAdjTransferLine_LT.CalcSums("Outstanding Qty. (Base)");
-                                        SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                                        SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                                     end;
-                                    //...BEDAV SF 14.06.16
 
-                                    // BEDAV SF 09.05.16 / 19.05.16 / 14.06.16...
                                     SalesOrderDec_L[Index_L] := SalesLine_LT."Outstanding Qty. (Base)" +
-                                      GetQtyFromSalesLineMatrix(SalesLine_PT."No.", SalesLine_PT."BET FN Colour", SalesLine_PT."BET FN Size Run", SizeBuffer_PT.Size,
+                                      GetQtyFromSalesLineMatrix2(SalesLine_PT."No.", SalesLine_PT."BET FN Colour", SalesLine_PT."BET FN Size Run", SizeBuffer_PT.Size,
                                         StrSubstNo('%1..%2', FromDate1_L, ToDate_P), SalesLine_PT."Document No.", SalesLocationFilter_L,
                                         CompanyName_P) + AssemblyLine_LT."Remaining Quantity (Base)" + ProdOrderComponent_LT."Remaining Qty. (Base)" + NegAdjTransferLine_LT."Outstanding Qty. (Base)";
-                                    //...BEDAV SF 09.05.16 / 19.05.16
 
-                                    //BEDAV SF 09.05.16 / 19.05.16 / 14.06.16...
                                     OrderDec_L[Index_L] := PurchLine_LT."Outstanding Qty. (Base)"
                                                            + AdviceLine_LT."Outstanding Quantity (Base)"
                                                            + AssemblyHeader_LT."Remaining Quantity (Base)"
                                                            + ProdOrderLine_LT."Remaining Qty. (Base)"
                                                            + PosAdjTransferLine_LT."Outstanding Qty. (Base)";
-                                    //...BEDAV SF 09.05.16 / 19.05.16
 
                                     // 4. Verfügbarkeit
                                     if FromDate1_L = NextWeek_P then begin
@@ -1143,79 +1072,59 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
                     if (VariantCode_L <> '') or (DefaultItemHasNoItemVariant(SalesLine_PT."No.") and (Index_L = 1)) then begin
                         SetVariantFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, VariantCode_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
-                        SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                        SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         SalesLine_LT.CalcSums("Outstanding Qty. (Base)");
 
-                        // BEDAV SF 09.05.16...
                         if FashionSetup_LT."Availability with Assembly Ord" then begin
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, AssemblyIngredientLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, AssemblyIngredientLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                             AssemblyLine_LT.CalcSums("Remaining Quantity (Base)");
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         end;
-                        // ...BEDAV SF 09.05.16
-
-                        // BEDAV SF 19.05.16...
                         if FashionSetup_LT."Availability with Prod.Orders" then begin
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, ProductionIngredientLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, ProductionIngredientLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                             ProdOrderComponent_LT.CalcSums("Remaining Qty. (Base)");
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         end;
-                        // ...BEDAV SF 19.05.16
-
-                        //BEDAV SF 14.06.16...
                         if FashionSetup_LT."Availability with Trans.Order" then begin
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, NegAdjTransferLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, NegAdjTransferLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                             OnBeforeNegAdjTransferLineCalcSums(NegAdjTransferLine_LT);
                             NegAdjTransferLine_LT.CalcSums("Outstanding Qty. (Base)");
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         end;
-                        //...BEDAV SF 14.06.16
 
-                        SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                        SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         PurchLine_LT.CalcSums("Outstanding Qty. (Base)");
 
-                        // BEDAV CLI 05.04.16 ...
                         AdviceLine_LT.CalcSums("Outstanding Quantity (Base)");
-                        // ... BEDAV CLI 05.04.16
 
-                        // BEDAV SF 09.05.16...
                         if FashionSetup_LT."Availability with Assembly Ord" then begin
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, AssemblyModelLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, AssemblyModelLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                             AssemblyHeader_LT.CalcSums("Remaining Quantity (Base)");
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         end;
-                        // ...BEDAV SF 09.05.16
 
-                        // BEDAV SF 19.05.16...
                         if FashionSetup_LT."Availability with Prod.Orders" then begin
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, ProductionModelLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, ProductionModelLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                             ProdOrderLine_LT.CalcSums("Remaining Qty. (Base)");
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         end;
-                        // ...BEDAV SF 19.05.16
 
-                        //BEDAV SF 14.06.16...
                         if FashionSetup_LT."Availability with Trans.Order" then begin
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PosAdjTransferLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PosAdjTransferLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                             PosAdjTransferLine_LT.CalcSums("Outstanding Qty. (Base)");
-                            SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            SetLocationFilter2(ValueEntry_LT, PurchLine_LT, SalesLine_LT, PurchaseLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         end;
-                        //...BEDAV SF 14.06.16
 
-                        // BEDAV SF 09.05.16 / 19.05.16 / 14.06.16...
                         SalesOrderDec_L[Index_L] := SalesLine_LT."Outstanding Qty. (Base)" +
-                          GetQtyFromSalesLineMatrix(SalesLine_PT."No.", SalesLine_PT."BET FN Colour", SalesLine_PT."BET FN Size Run", SizeBuffer_PT.Size,
+                          GetQtyFromSalesLineMatrix2(SalesLine_PT."No.", SalesLine_PT."BET FN Colour", SalesLine_PT."BET FN Size Run", SizeBuffer_PT.Size,
                             StrSubstNo('>=%1', FromDate1_L), SalesLine_PT."Document No.", SalesLocationFilter_L,
                             CompanyName_P) + AssemblyLine_LT."Remaining Quantity (Base)" + ProdOrderComponent_LT."Remaining Qty. (Base)" + NegAdjTransferLine_LT."Outstanding Qty. (Base)";
-                        //...BEDAV SF 09.05.16 / 19.05.16
 
-                        // BEDAV SF 09.05.16 / 19.05.16 / 14.06.16 ...
                         OrderDec_L[Index_L] := PurchLine_LT."Outstanding Qty. (Base)"
                                                + AdviceLine_LT."Outstanding Quantity (Base)"
                                                + AssemblyHeader_LT."Remaining Quantity (Base)"
                                                + ProdOrderLine_LT."Remaining Qty. (Base)"
                                                + PosAdjTransferLine_LT."Outstanding Qty. (Base)";
-                        // ...BEDAV SF 09.05.16 / 19.05.16
 
                         // 4. Verfügbarkeit
                         if AvailDateBuffer_PT.Date = NextWeek_P then
@@ -1377,10 +1286,8 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         if SizeCode_P <> '' then
             LastIndex_L := TempAMLineAvail_LTT.FieldNo("Field 1")
         else
-            //FN ROP 12.06.18...
             LastIndex_L := TempAMLineAvail_LTT.FieldNo("Field 40");
-        //statt:LastIndex_L := TempAMLineAvail_LTT.FieldNo("Field 20");
-        // ...FN ROP 12.06.18
+
 
         TempAMLineOrder_LTT.Reset();
         TempAMLineOrder_LTT.SetRange("Line Type", TempAMLineOrder_LTT."Line Type"::Order);
@@ -1663,7 +1570,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                     TempAMLineShip_LTT.SetRange("Line Type", TempAMLineShip_LTT."Line Type"::"To ship");
                     TempAMLineShip_LTT.SetRange("Start Date", TempAMLineAvail_LTT."Start Date");
                     TempAMLineShip_LTT.SetRange("End Date", TempAMLineAvail_LTT."End Date");
-                    if TempAMLineShip_LTT.Find('-') then begin
+                    if TempAMLineShip_LTT.FindFirst() then begin
                         AvailabilityMatrixLine_PT.Get(TempAMLineAvail_LTT."Source Type", TempAMLineAvail_LTT."Source Document Type",
                           TempAMLineAvail_LTT."Source Document No.", TempAMLineAvail_LTT."Item No.", TempAMLineAvail_LTT."Size Run",
                           TempAMLineAvail_LTT.Colour, TempAMLineAvail_LTT."Line No.");
@@ -1686,6 +1593,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         end;
     end;
 
+    [Obsolete('#32253 Pending removal - Parameter set to var', '24.2')]
     procedure GetQtyFromSalesLineMatrix(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; DateFilter_P: Text[250]; ActiveSalesOrderNo_P: Code[20]; LocationFilter_P: Text[250]; CompanyName_P: Text[30]): Decimal
     var
         Item_LT: Record Item;
@@ -1694,8 +1602,10 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         VariantCode_L: Code[10];
         DecimalSumBuffer_L: Decimal;
     begin
-        // BEDAV USC 02.11.15 ColourCode_P Code 10=>Code35
+        #pragma warning disable AL0432
         OnBeforeGetQtyFromSalesLineMatrix(ItemNo_P, ColourCode_P, SizeRunCode_P, SizeCode_P, DateFilter_P, ActiveSalesOrderNo_P, LocationFilter_P, CompanyName_P, IsAvailPerLatestShipDate_G, DecimalSumBuffer_L, IsHandled);
+        #pragma warning restore AL0432
+        OnBeforeGetQtyFromSalesLineMatrix2(ItemNo_P, ColourCode_P, SizeRunCode_P, SizeCode_P, DateFilter_P, ActiveSalesOrderNo_P, LocationFilter_P, CompanyName_P, IsAvailPerLatestShipDate_G, DecimalSumBuffer_L, IsHandled);
         if IsHandled then
             exit(DecimalSumBuffer_L);
 
@@ -1718,23 +1628,59 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                 SalesLine_LT.SetFilter("BET FN Latest Shipment Date", DateFilter_P)
             else
                 SalesLine_LT.SetFilter("Shipment Date", DateFilter_P);
-
             SalesLine_LT.SetFilter("Location Code", LocationFilter_P);
-
-            //BEDAV CLI 06.04.16 ...
-            //statt:  SalesLine_LT.CalcSums("Outstanding Quantity");
             SalesLine_LT.CalcSums("Outstanding Qty. (Base)");
-            //... BEDAV CLI 06.04.16
-
-            //BEDAV CLI 06.04.16 ...
-            //statt:  DecimalSumBuffer_L := DecimalSumBuffer_L - SalesLine_LT."Outstanding Quantity";
             DecimalSumBuffer_L := DecimalSumBuffer_L - SalesLine_LT."Outstanding Qty. (Base)";
-            //... BEDAV CLI 06.04.16
 
         end;
 
-        DecimalSumBuffer_L := DecimalSumBuffer_L - GetAllocatedQuantity(ItemNo_P, ColourCode_P, SizeRunCode_P,
+        DecimalSumBuffer_L := DecimalSumBuffer_L - GetAllocatedQuantity2(ItemNo_P, ColourCode_P, SizeRunCode_P,
           SizeCode_P, DateFilter_P, LocationFilter_P, CompanyName_P);
+
+        exit(DecimalSumBuffer_L);
+    end;
+
+    procedure GetQtyFromSalesLineMatrix2(ItemNo: Code[20]; ColourCode: Code[35]; SizeRunCode: Code[10]; SizeCode: Code[10]; DateFilter: Text; ActiveSalesOrderNo: Code[20]; LocationFilter: Text; CompanyName: Text[30]): Decimal
+    var
+        Item_LT: Record Item;
+        SalesLine_LT: Record "Sales Line";
+        IsHandled: Boolean;
+        VariantCode_L: Code[10];
+        DecimalSumBuffer_L: Decimal;
+    begin
+        OnBeforeGetQtyFromSalesLineMatrix2(ItemNo, ColourCode, SizeRunCode, SizeCode, DateFilter, ActiveSalesOrderNo, LocationFilter, CompanyName, IsAvailPerLatestShipDate_G, DecimalSumBuffer_L, IsHandled);
+        if IsHandled then
+            exit(DecimalSumBuffer_L);
+
+        Item_LT.Get(ItemNo);
+        if (SizeCode = '') and (not DefaultItemHasNoItemVariant(ItemNo)) then
+            exit(0);
+
+        if ActiveSalesOrderNo <> '' then begin
+            SalesLine_LT.Reset();
+            SalesLine_LT.SetCurrentKey("No.", "Variant Code", "Location Code", "Shipment Date");
+            SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
+            SalesLine_LT.SetRange("Document No.", ActiveSalesOrderNo);
+            SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
+            SalesLine_LT.SetRange("No.", ItemNo);
+
+            VariantCode_L := GetVariantCode(ItemNo, ColourCode, SizeRunCode, SizeCode);
+            SalesLine_LT.SetRange("Variant Code", VariantCode_L);
+
+            if IsAvailPerLatestShipDate_G then
+                SalesLine_LT.SetFilter("BET FN Latest Shipment Date", DateFilter)
+            else
+                SalesLine_LT.SetFilter("Shipment Date", DateFilter);
+
+            SalesLine_LT.SetFilter("Location Code", LocationFilter);
+            SalesLine_LT.CalcSums("Outstanding Qty. (Base)");
+            DecimalSumBuffer_L := DecimalSumBuffer_L - SalesLine_LT."Outstanding Qty. (Base)";
+
+
+        end;
+
+        DecimalSumBuffer_L := DecimalSumBuffer_L - GetAllocatedQuantity2(ItemNo, ColourCode, SizeRunCode,
+          SizeCode, DateFilter, LocationFilter, CompanyName);
 
         exit(DecimalSumBuffer_L);
     end;
@@ -1838,8 +1784,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                 AvailabilityMatrixLine_PT."Field 19" := Format(FieldRef_PFR.Value());
             AvailabilityMatrixLine_PT.FieldNo("Field 20"):
                 AvailabilityMatrixLine_PT."Field 20" := Format(FieldRef_PFR.Value());
-
-            //FN ROP 12.06.18...
             AvailabilityMatrixLine_PT.FieldNo("Field 21"):
                 AvailabilityMatrixLine_PT."Field 21" := Format(FieldRef_PFR.Value());
             AvailabilityMatrixLine_PT.FieldNo("Field 22"):
@@ -1880,7 +1824,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                 AvailabilityMatrixLine_PT."Field 39" := Format(FieldRef_PFR.Value());
             AvailabilityMatrixLine_PT.FieldNo("Field 40"):
                 AvailabilityMatrixLine_PT."Field 40" := Format(FieldRef_PFR.Value());
-        // ...FN ROP 12.06.18
         end;
 
         AvailabilityMatrixLine_PT.Modify();
@@ -2113,7 +2056,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         exit(QtyAvailable_L);
     end;
 
-
+    [Obsolete('#32253 Pending removal - Parameter length 250->Inf. ', '24.2')]
     procedure GetAllocatedQuantity(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; DateFilter_P: Text[250]; LocationFilter_P: Text[250]; CompanyName_P: Text[30]): Decimal
     var
         Item_LT: Record Item;
@@ -2149,6 +2092,42 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
         WhseShpmtLine_LT.CalcSums("Qty. Outstanding");
         exit(WhseShpmtLine_LT."Qty. Outstanding");
+    end;
+
+    procedure GetAllocatedQuantity2(ItemNo: Code[20]; ColourCode: Code[35]; SizeRunCode: Code[10]; SizeCode: Code[10]; DateFilter: Text; LocationFilter: Text; CompanyName: Text[30]): Decimal
+    var
+        Item: Record Item;
+        WhseShpmtLine: Record "Warehouse Shipment Line";
+    begin
+        Item.Get(ItemNo);
+        if (SizeCode = '') and (not DefaultItemHasNoItemVariant(ItemNo)) then
+            exit(0);
+
+        WhseShpmtLine.Reset();
+
+        if CompanyName <> '' then
+            WhseShpmtLine.ChangeCompany(CompanyName);
+
+        WhseShpmtLine.SetCurrentKey("Item No.", "Location Code", "BET FN Size Run", "BET FN Size", "BET FN Colour", "BET FN Header Status", "Shipment Date");
+        WhseShpmtLine.SetRange("Item No.", ItemNo);
+        WhseShpmtLine.SetRange("BET FN Colour", ColourCode);
+        WhseShpmtLine.SetRange("BET FN Size Run", SizeRunCode);
+        WhseShpmtLine.SetFilter("Location Code", LocationFilter);
+
+        if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::Default then begin
+            WhseShpmtLine.SetCurrentKey("Item No.", "Location Code", "Variant Code", "BET FN Header Status", "Shipment Date");
+            WhseShpmtLine.SetFilter("Variant Code", SizeCode);
+        end else
+            WhseShpmtLine.SetFilter("BET FN Size", SizeCode);
+
+        if DateFilter <> '' then
+            if IsAvailPerLatestShipDate_G then
+                WhseShpmtLine.SetFilter("BET FN Latest Shipment Date", DateFilter)
+            else
+                WhseShpmtLine.SetFilter("Shipment Date", DateFilter);
+
+        WhseShpmtLine.CalcSums("Qty. Outstanding");
+        exit(WhseShpmtLine."Qty. Outstanding");
     end;
 
     procedure CheckIfVariantExists(var AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"; CurrentAvailMatrixLine_PT: Record "BET FN Availability Matrix Ln"; FieldNo_P: Integer): Boolean
@@ -2253,21 +2232,12 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         PurchLine_PT.SetRange("No.", ItemNo_P);
         SalesLine_PT.SetRange("No.", ItemNo_P);
         AdviceLine_PT.SetRange("Item No.", ItemNo_P);
-
-        // BEDAV SF 09.05.16...
         AssemblyHeader_PT.SetRange("Item No.", ItemNo_P);
         AssemblyLine_PT.SetRange("No.", ItemNo_P);
-        // ...BEDAV SF 09.05.16
-
-        // BEDAV SF 19.05.16...
         ProdOrderLine_PT.SetRange("Item No.", ItemNo_P);
         ProdOrderComponent_PT.SetRange("Item No.", ItemNo_P);
-        // ...BEDAV SF 19.05.16
-
-        //BEDAV SF 14.06.16...
         NegAdjTransferLine_LT.SetRange("Item No.", ItemNo_P);
         PosAdjTransferLine_LT.SetRange("Item No.", ItemNo_P);
-        //...BEDAV SF 14.06.16
     end;
 
     procedure SetVariantFilter(var ValueEntry_PT: Record "Value Entry"; var PurchLine_PT: Record "Purchase Line"; var SalesLine_PT: Record "Sales Line"; VariantCode_P: Code[10]; var AdviceLine_PT: Record "BET FN Advice Line"; var AssemblyHeader_PT: Record "Assembly Header"; var AssemblyLine_PT: Record "Assembly Line"; var ProdOrderLine_PT: Record "Prod. Order Line"; var ProdOrderComponent_PT: Record "Prod. Order Component"; var NegAdjTransferLine_LT: Record "Transfer Line"; var PosAdjTransferLine_LT: Record "Transfer Line")
@@ -2276,46 +2246,43 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         PurchLine_PT.SetRange("Variant Code", VariantCode_P);
         SalesLine_PT.SetRange("Variant Code", VariantCode_P);
         AdviceLine_PT.SetRange("Variant Code", VariantCode_P);
-
-        // BEDAV SF 09.05.16...
         AssemblyHeader_PT.SetRange("Variant Code", VariantCode_P);
         AssemblyLine_PT.SetRange("Variant Code", VariantCode_P);
-        // ...BEDAV SF 09.05.16
-
-        // BEDAV SF 19.05.16...
         ProdOrderLine_PT.SetRange("Variant Code", VariantCode_P);
         ProdOrderComponent_PT.SetRange("Variant Code", VariantCode_P);
-        // ...BEDAV SF 19.05.16
-
-        //BEDAV SF 14.06.16...
         NegAdjTransferLine_LT.SetRange("Variant Code", VariantCode_P);
         PosAdjTransferLine_LT.SetRange("Variant Code", VariantCode_P);
-        //...BEDAV SF 14.06.16
 
         OnAfterSetVariantFilter(ValueEntry_PT, PurchLine_PT, SalesLine_PT, VariantCode_P, AdviceLine_PT, AssemblyHeader_PT, AssemblyLine_PT, ProdOrderLine_PT, ProdOrderComponent_PT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
     end;
 
+    [Obsolete('#32253 Pending removal - Parameter length LocationFilter_P 250->Inf. ', '24.2')]
     procedure SetLocationFilter(var ValueEntry_PT: Record "Value Entry"; var PurchLine_PT: Record "Purchase Line"; var SalesLine_PT: Record "Sales Line"; LocationFilter_P: Text[250]; var AdviceLine_PT: Record "BET FN Advice Line"; var AssemblyHeader_PT: Record "Assembly Header"; var AssemblyLine_PT: Record "Assembly Line"; var ProdOrderLine_PT: Record "Prod. Order Line"; var ProdOrderComponent_PT: Record "Prod. Order Component"; var NegAdjTransferLine_LT: Record "Transfer Line"; var PosAdjTransferLine_LT: Record "Transfer Line")
     begin
         ValueEntry_PT.SetFilter("Location Code", LocationFilter_P);
         PurchLine_PT.SetFilter("Location Code", LocationFilter_P);
         SalesLine_PT.SetFilter("Location Code", LocationFilter_P);
         AdviceLine_PT.SetFilter("Location Code", LocationFilter_P);
-
-        // BEDAV SF 09.05.16...
         AssemblyHeader_PT.SetFilter("Location Code", LocationFilter_P);
         AssemblyLine_PT.SetFilter("Location Code", LocationFilter_P);
-        // ...BEDAV SF 09.05.16
-
-        // BEDAV SF 19.05.16...
         ProdOrderLine_PT.SetFilter("Location Code", LocationFilter_P);
         ProdOrderComponent_PT.SetFilter("Location Code", LocationFilter_P);
-        // ...BEDAV SF 19.05.16
-
-        //BEDAV SF 14.06.16...
         NegAdjTransferLine_LT.SetFilter("Transfer-from Code", LocationFilter_P);
         PosAdjTransferLine_LT.SetFilter("Transfer-to Code", LocationFilter_P);
-        //...BEDAV SF 14.06.16
+    end;
+
+    local procedure SetLocationFilter2(var ValueEntry: Record "Value Entry"; var PurchLine: Record "Purchase Line"; var SalesLine: Record "Sales Line"; LocationFilter: Text; var AdviceLine: Record "BET FN Advice Line"; var AssemblyHeader: Record "Assembly Header"; var AssemblyLine: Record "Assembly Line"; var ProdOrderLine: Record "Prod. Order Line"; var ProdOrderComponent: Record "Prod. Order Component"; var NegAdjTransferLine: Record "Transfer Line"; var PosAdjTransferLine: Record "Transfer Line")
+    begin
+        ValueEntry.SetFilter("Location Code", LocationFilter);
+        PurchLine.SetFilter("Location Code", LocationFilter);
+        SalesLine.SetFilter("Location Code", LocationFilter);
+        AdviceLine.SetFilter("Location Code", LocationFilter);
+        AssemblyHeader.SetFilter("Location Code", LocationFilter);
+        AssemblyLine.SetFilter("Location Code", LocationFilter);
+        ProdOrderLine.SetFilter("Location Code", LocationFilter);
+        ProdOrderComponent.SetFilter("Location Code", LocationFilter);
+        NegAdjTransferLine.SetFilter("Transfer-from Code", LocationFilter);
+        PosAdjTransferLine.SetFilter("Transfer-to Code", LocationFilter);
     end;
 
     procedure SetDateFilter(var PurchLine_PT: Record "Purchase Line"; var SalesLine_PT: Record "Sales Line"; DateFilter_P: Text[250]; var AdviceLine_PT: Record "BET FN Advice Line"; var AssemblyHeader_PT: Record "Assembly Header"; var AssemblyLine_PT: Record "Assembly Line"; var ProdOrderLine_PT: Record "Prod. Order Line"; var ProdOrderComponent_PT: Record "Prod. Order Component"; var NegAdjTransferLine_LT: Record "Transfer Line"; var PosAdjTransferLine_LT: Record "Transfer Line")
@@ -2329,41 +2296,23 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                 SalesLine_PT.SetFilter("Shipment Date", DateFilter_P);
 
             AdviceLine_PT.SetFilter("Expected Receipt Date", DateFilter_P);
-
-            // BEDAV SF 09.05.16...
             AssemblyHeader_PT.SetFilter("Due Date", DateFilter_P);
             AssemblyLine_PT.SetFilter("Due Date", DateFilter_P);
-            // ...BEDAV SF 09.05.16
-
-            // BEDAV SF 19.05.16...
             ProdOrderLine_PT.SetFilter("Due Date", DateFilter_P);
             ProdOrderComponent_PT.SetFilter("Due Date", DateFilter_P);
-            // ...BEDAV SF 19.05.16
-
-            //BEDAV SF 14.06.16...
             NegAdjTransferLine_LT.SetFilter("Shipment Date", DateFilter_P);
             PosAdjTransferLine_LT.SetFilter("Receipt Date", DateFilter_P);
-            //...BEDAV SF 14.06.16
         end else begin
             PurchLine_PT.SetRange("Expected Receipt Date");
             SalesLine_PT.SetRange("Shipment Date");
             SalesLine_PT.SetRange("BET FN Latest Shipment Date");
             AdviceLine_PT.SetRange("Expected Receipt Date");
-
-            // BEDAV SF 09.05.16...
             AssemblyHeader_PT.SetRange("Due Date");
             AssemblyLine_PT.SetRange("Due Date");
-            // ...BEDAV SF 09.05.16
-
-            // BEDAV SF 19.05.16...
             ProdOrderLine_PT.SetRange("Due Date");
             ProdOrderComponent_PT.SetRange("Due Date");
-            // ...BEDAV SF 19.05.16
-
-            //BEDAV SF 14.06.16...
             NegAdjTransferLine_LT.SetRange("Shipment Date");
             PosAdjTransferLine_LT.SetRange("Receipt Date");
-            //...BEDAV SF 14.06.16
         end;
     end;
 
@@ -2372,7 +2321,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
     begin
-        // BEDAV USC 02.11.15 ColourCode_P Code 10=>Code35
         Item_LT.Get(ItemNo_P);
         if Item_LT."BET FN Identification Nos Type" = Item_LT."BET FN Identification Nos Type"::Default then begin
             ItemVariant_LT.Reset();
@@ -2676,8 +2624,8 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
         Location_LT: Record Location;
         SalesLine_LT: Record "Sales Line";
-        InventoryLocationFilter_L: Text[250];
-        SalesLocationFilter_L: Text[250];
+        InventoryLocationFilter_L: Text;
+        SalesLocationFilter_L: Text;
     begin
         FashionSetup_LT.ChangeCompany(CompanyName_P);
 
@@ -2692,7 +2640,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             SalesLocationFilter_L := SalesLine_PT."Location Code";
         end;
 
-        // Fashion WHS...
         Location_LT.ChangeCompany(CompanyName_P);
         Location_LT.Get(SalesLine_PT."Location Code");
 
@@ -2700,7 +2647,6 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
             InventoryLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."BET FN Available Loc Gr Invt", CompanyName_P);
         if Location_LT."BET FN Available Loc Gr Sales" <> '' then
             SalesLocationFilter_L := LocationGroup_LT.GetLocationFilter(Location_LT."BET FN Available Loc Gr Sales", CompanyName_P);
-        // ...Fashion WHS
 
         ItemLedgerEntry_LT.Reset();
 
@@ -2749,6 +2695,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                         exit(true);
     end;
 
+    [Obsolete('#32253 Pending removal - Parameter length 250 + useless ', '24.2')]
     procedure GetQuantityInJournalLines(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationFilter_P: Text[250]; CompanyName_P: Text[30]): Decimal
     // var
     //     ItemJnlLinePosTrans_LT: Record "Item Journal Line";
@@ -2855,8 +2802,14 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
     begin
     end;
 
+    [Obsolete('#32253 Pending removal - Parameter set to var', '24.2')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetQtyFromSalesLineMatrix(ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; DateFilter_P: Text[250]; ActiveSalesOrderNo_P: Code[20]; LocationFilter_P: Text[250]; CompanyName_P: Text[30]; IsAvailPerLatestShipDate_P: Boolean; DecimalBuffer: Decimal; IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetQtyFromSalesLineMatrix2(ItemNo: Code[20]; ColourCode: Code[35]; SizeRunCode: Code[10]; SizeCode: Code[10]; DateFilter: Text; ActiveSalesOrderNo: Code[20]; LocationFilter: Text; CompanyName: Text[30]; IsAvailPerLatestShipDate: Boolean; var DecimalBuffer: Decimal; var IsHandled: Boolean)
     begin
     end;
 

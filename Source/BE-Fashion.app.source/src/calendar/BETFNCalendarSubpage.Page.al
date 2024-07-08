@@ -69,8 +69,8 @@ page 5079448 "BET FN Calendar Subpage"
                         ModProcLine_LT.SetRange("Due Date", Rec."Period Start");
 
 
-                        if CalendarPersonFilter_G <> '' then
-                            ModProcLine_LT.SetFilter(Responsibility, '=%1', CalendarPersonFilter_G);
+                        if CalendarPersonFilter <> '' then
+                            ModProcLine_LT.SetFilter(Responsibility, '=%1', CalendarPersonFilter);
 
                         NosTasks_G := 0;
                         if ModProcLine_LT.FindFirst() then
@@ -101,7 +101,6 @@ page 5079448 "BET FN Calendar Subpage"
     var
         ManyTasksLbl: Label 'Many tasks';
     begin
-        // Nonworking := CalendarMgmt.CheckDateStatus(CurrentCalendarCode, "Period Start", Description); temp fix for AL
         WeekNo := Date2DWY(Rec."Period Start", 2);
 
         ModProcLine_GT.Reset();
@@ -109,16 +108,16 @@ page 5079448 "BET FN Calendar Subpage"
         ModProcLine_GT.SetRange(Status, ModProcLine_GT.Status::Open);
         ModProcLine_GT.SetRange("Due Date", Rec."Period Start");
 
-        if CalendarPersonFilter_G <> '' then
-            ModProcLine_GT.SetFilter(Responsibility, '=%1', CalendarPersonFilter_G);
+        if CalendarPersonFilter <> '' then
+            ModProcLine_GT.SetFilter(Responsibility, '=%1', CalendarPersonFilter);
 
-        NosTasks_G := 0;
-        if ModProcLine_GT.Find('-') then
-            NosTasks_G := ModProcLine_GT.Count();
-        if NosTasks_G = 1 then
-            DescriptionText := ModProcLine_GT."Item No." + ' ' + ModProcLine_GT.Description;
-        if NosTasks_G > 1 then
-            DescriptionText := ManyTasksLbl;
+        NosTasks_G := ModProcLine_GT.Count();
+        if NosTasks_G > 0 then
+            if NosTasks_G = 1 then begin
+                ModProcLine_GT.FindFirst();
+                DescriptionText := CopyStr(ModProcLine_GT."Item No." + ' ' + ModProcLine_GT.Description, 1, MaxStrLen(DescriptionText));
+            end else
+                DescriptionText := ManyTasksLbl;
         CurrentCalendarCodeOnFormat();
         PeriodStartOnFormat();
         PeriodNameOnFormat();
@@ -127,7 +126,7 @@ page 5079448 "BET FN Calendar Subpage"
 
     trigger OnFindRecord(Which: Text): Boolean
     begin
-        exit(PeriodPageManagement.FindDate(Which, Rec, AnalysisPeriodType));
+        exit(PeriodPageManagement.FindDate(CopyStr(Which, 1, 3), Rec, AnalysisPeriodType));
     end;
 
     trigger OnNextRecord(Steps: Integer): Integer
@@ -138,7 +137,6 @@ page 5079448 "BET FN Calendar Subpage"
     trigger OnOpenPage()
     begin
         Rec.Reset();
-        // USC SetFilter("Period Start",'>%1',31120000D);
     end;
 
     var
@@ -155,7 +153,7 @@ page 5079448 "BET FN Calendar Subpage"
         NosTasks_G: Integer;
         WeekNo: Integer;
         DescriptionText: Text[50];
-        CalendarPersonFilter_G: Text[80];
+        CalendarPersonFilter: Text;
 
     procedure SetCalendarCode(CalendarCode: Code[10])
     begin
@@ -168,12 +166,12 @@ page 5079448 "BET FN Calendar Subpage"
         BaseCalendarChange.Reset();
         BaseCalendarChange.SetRange("Base Calendar Code", CurrCalendarCode);
         BaseCalendarChange.SetRange(Date, Rec."Period Start");
-        if BaseCalendarChange.Find('-') then
+        if BaseCalendarChange.FindFirst() then
             BaseCalendarChange.Delete();
         BaseCalendarChange.Init();
         BaseCalendarChange."Base Calendar Code" := CurrCalendarCode;
         BaseCalendarChange.Date := Rec."Period Start";
-        BaseCalendarChange.Description := DescriptionText;
+        BaseCalendarChange.Description := CopyStr(DescriptionText, 1, MaxStrLen(BaseCalendarChange.Description));
         BaseCalendarChange.Nonworking := Nonworking;
         BaseCalendarChange.Day := Rec."Period No.";
         BaseCalendarChange.Insert();
@@ -184,11 +182,19 @@ page 5079448 "BET FN Calendar Subpage"
         exit(Rec."Period Start");
     end;
 
+    [Obsolete('#32249 Pending removal - Parameter length 250->Inf. ', '24.2')]
     procedure FashionSetCalendarCodeFilter(CalendarCode_P: Code[10]; CalendarPersonFilter_P: Text[250])
     begin
         CurrCalendarCode := CalendarCode_P;
-        CalendarPersonFilter_G := CalendarPersonFilter_P;
+        CalendarPersonFilter := CalendarPersonFilter_P;
         CurrPage.Update();
+    end;
+
+    procedure SetCalendarPersonFilter(CalendarPersonFilter2: Text; withUpdate: Boolean)
+    begin
+        CalendarPersonFilter := CalendarPersonFilter2;
+        If withUpdate then
+            CurrPage.Update();
     end;
 
     local procedure CurrentCalendarCodeOnFormat()

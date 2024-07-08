@@ -223,7 +223,6 @@ page 5138677 "BET FN Calculation Template Ln"
         "Template Amount 4Editable": Boolean;
         "Template Amount 5Attention": Boolean;
         "Template Amount 5Editable": Boolean;
-        TotalingAttention: Boolean;
         TotalingEmphasize: Boolean;
         CompareOptionLbl: Label 'Compare Option';
         CalculationCaption: array[5] of Text[50];
@@ -236,27 +235,27 @@ page 5138677 "BET FN Calculation Template Ln"
             if CalcTemplateHeader_LT."Description Calculation 1" = '' then
                 CalculationCaption[1] := '12,1. ' + CompareOptionLbl
             else
-                CalculationCaption[1] := '12,' + CalcTemplateHeader_LT."Description Calculation 1" + ',1';
+                CalculationCaption[1] := CopyStr('12,' + CalcTemplateHeader_LT."Description Calculation 1" + ',1', 1, MaxStrLen(CalculationCaption[1]));
 
             if CalcTemplateHeader_LT."Description Calculation 2" = '' then
                 CalculationCaption[2] := '12,2. ' + CompareOptionLbl
             else
-                CalculationCaption[2] := '12,' + CalcTemplateHeader_LT."Description Calculation 2" + ',1';
+                CalculationCaption[2] := CopyStr('12,' + CalcTemplateHeader_LT."Description Calculation 2" + ',1', 1, MaxStrLen(CalculationCaption[2]));
 
             if CalcTemplateHeader_LT."Description Calculation 3" = '' then
                 CalculationCaption[3] := '12,3. ' + CompareOptionLbl
             else
-                CalculationCaption[3] := '12,' + CalcTemplateHeader_LT."Description Calculation 3" + ',1';
+                CalculationCaption[3] := CopyStr('12,' + CalcTemplateHeader_LT."Description Calculation 3" + ',1', 1, MaxStrLen(CalculationCaption[3]));
 
             if CalcTemplateHeader_LT."Description Calculation 4" = '' then
                 CalculationCaption[4] := '12,4. ' + CompareOptionLbl
             else
-                CalculationCaption[4] := '12,' + CalcTemplateHeader_LT."Description Calculation 4" + ',1';
+                CalculationCaption[4] := CopyStr('12,' + CalcTemplateHeader_LT."Description Calculation 4" + ',1', 1, MaxStrLen(CalculationCaption[4]));
 
             if CalcTemplateHeader_LT."Description Calculation 5" = '' then
                 CalculationCaption[5] := '12,5. ' + CompareOptionLbl
             else
-                CalculationCaption[5] := '12,' + CalcTemplateHeader_LT."Description Calculation 5" + ',1';
+                CalculationCaption[5] := CopyStr('12,' + CalcTemplateHeader_LT."Description Calculation 5" + ',1', 1, MaxStrLen(CalculationCaption[5]));
         end;
     end;
 
@@ -304,12 +303,6 @@ page 5138677 "BET FN Calculation Template Ln"
             TotalingEmphasize := true
         else
             TotalingEmphasize := false;
-
-        if Rec."Line Type" in [Rec."Line Type"::"Manual Amount",
-          Rec."Line Type"::"Manual %"] then
-            TotalingAttention := true
-        else
-            TotalingAttention := false;
     end;
 
     local procedure TemplateAmount1OnFormat()

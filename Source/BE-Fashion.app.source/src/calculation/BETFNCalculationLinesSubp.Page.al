@@ -269,7 +269,6 @@ page 5138674 "BET FN Calculation Lines Subp"
         "Row No.Emphasize": Boolean;
         "Target Value CommentAttention": Boolean;
         "Target Value CommentEmphasize": Boolean;
-        TotalingAttention: Boolean;
         TotalingEmphasize: Boolean;
         CalculationCaption: array[5] of Text[30];
 
@@ -278,11 +277,11 @@ page 5138674 "BET FN Calculation Lines Subp"
         CalcHeader_LT: Record "BET FN Calculation Header";
     begin
         if CalcHeader_LT.Get(Rec."No.") then begin
-            CalculationCaption[1] := '12,' + CalcHeader_LT."Description Calculation 1" + ',1';
-            CalculationCaption[2] := '12,' + CalcHeader_LT."Description Calculation 2" + ',1';
-            CalculationCaption[3] := '12,' + CalcHeader_LT."Description Calculation 3" + ',1';
-            CalculationCaption[4] := '12,' + CalcHeader_LT."Description Calculation 4" + ',1';
-            CalculationCaption[5] := '12,' + CalcHeader_LT."Description Calculation 5" + ',1';
+            CalculationCaption[1] := CopyStr('12,' + CalcHeader_LT."Description Calculation 1" + ',1', 1, MaxStrLen(CalculationCaption[1]));
+            CalculationCaption[2] := CopyStr('12,' + CalcHeader_LT."Description Calculation 2" + ',1', 1, MaxStrLen(CalculationCaption[2]));
+            CalculationCaption[3] := CopyStr('12,' + CalcHeader_LT."Description Calculation 3" + ',1', 1, MaxStrLen(CalculationCaption[3]));
+            CalculationCaption[4] := CopyStr('12,' + CalcHeader_LT."Description Calculation 4" + ',1', 1, MaxStrLen(CalculationCaption[4]));
+            CalculationCaption[5] := CopyStr('12,' + CalcHeader_LT."Description Calculation 5" + ',1', 1, MaxStrLen(CalculationCaption[5]));
         end;
     end;
 
@@ -386,10 +385,6 @@ page 5138674 "BET FN Calculation Lines Subp"
         else
             TotalingEmphasize := false;
 
-        if Rec."Line Type" in [Rec."Line Type"::"Manueller Betrag", Rec."Line Type"::"Manuelle %"] then
-            TotalingAttention := true
-        else
-            TotalingAttention := false;
     end;
 
     local procedure Calculation1OnFormat()

@@ -73,7 +73,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 1", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 1", false);
                         if xRec."Field 1" <> Rec."Field 1" then
                             Rec."Line Modified" := true;
                     end;
@@ -88,7 +88,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 2", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 2", false);
                         if xRec."Field 2" <> Rec."Field 2" then
                             Rec."Line Modified" := true;
                     end;
@@ -103,7 +103,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 3", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 3", false);
                         if xRec."Field 3" <> Rec."Field 3" then
                             Rec."Line Modified" := true;
                     end;
@@ -118,7 +118,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 4", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 4", false);
                         if xRec."Field 4" <> Rec."Field 4" then
                             Rec."Line Modified" := true;
                     end;
@@ -133,7 +133,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 5", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 5", false);
                         if xRec."Field 5" <> Rec."Field 5" then
                             Rec."Line Modified" := true;
                     end;
@@ -148,7 +148,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 6", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 6", false);
                         if xRec."Field 6" <> Rec."Field 6" then
                             Rec."Line Modified" := true;
                     end;
@@ -163,7 +163,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 7", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 7", false);
                         if xRec."Field 7" <> Rec."Field 7" then
                             Rec."Line Modified" := true;
                     end;
@@ -178,7 +178,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 8", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 8", false);
                         if xRec."Field 8" <> Rec."Field 8" then
                             Rec."Line Modified" := true;
                     end;
@@ -193,7 +193,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 9", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 9", false);
                         if xRec."Field 9" <> Rec."Field 9" then
                             Rec."Line Modified" := true;
                     end;
@@ -208,7 +208,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 10", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 10", false);
                         if xRec."Field 10" <> Rec."Field 10" then
                             Rec."Line Modified" := true;
                     end;
@@ -223,7 +223,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 11", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 11", false);
                         if xRec."Field 11" <> Rec."Field 11" then
                             Rec."Line Modified" := true;
                     end;
@@ -238,7 +238,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 12", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 12", false);
                         if xRec."Field 12" <> Rec."Field 12" then
                             Rec."Line Modified" := true;
                     end;
@@ -253,7 +253,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 13", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 13", false);
                         if xRec."Field 13" <> Rec."Field 13" then
                             Rec."Line Modified" := true;
                     end;
@@ -268,7 +268,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 14", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 14", false);
                         if xRec."Field 14" <> Rec."Field 14" then
                             Rec."Line Modified" := true;
                     end;
@@ -283,7 +283,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 15", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 15", false);
                         if xRec."Field 15" <> Rec."Field 15" then
                             Rec."Line Modified" := true;
                     end;
@@ -298,7 +298,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 16", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 16", false);
                         if xRec."Field 16" <> Rec."Field 16" then
                             Rec."Line Modified" := true;
                     end;
@@ -313,7 +313,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 17", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 17", false);
                         if xRec."Field 17" <> Rec."Field 17" then
                             Rec."Line Modified" := true;
                     end;
@@ -328,7 +328,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 18", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 18", false);
                         if xRec."Field 18" <> Rec."Field 18" then
                             Rec."Line Modified" := true;
                     end;
@@ -343,7 +343,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 19", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 19", false);
                         if xRec."Field 19" <> Rec."Field 19" then
                             Rec."Line Modified" := true;
                     end;
@@ -358,7 +358,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 20", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 20", false);
                         if xRec."Field 20" <> Rec."Field 20" then
                             Rec."Line Modified" := true;
                     end;
@@ -373,7 +373,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 21", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 21", false);
                         if xRec."Field 21" <> Rec."Field 21" then
                             Rec."Line Modified" := true;
                     end;
@@ -388,7 +388,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 22", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 22", false);
                         if xRec."Field 22" <> Rec."Field 22" then
                             Rec."Line Modified" := true;
                     end;
@@ -403,7 +403,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 23", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 23", false);
                         if xRec."Field 23" <> Rec."Field 23" then
                             Rec."Line Modified" := true;
                     end;
@@ -418,7 +418,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 24", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 24", false);
                         if xRec."Field 24" <> Rec."Field 24" then
                             Rec."Line Modified" := true;
                     end;
@@ -433,7 +433,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 25", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 25", false);
                         if xRec."Field 25" <> Rec."Field 25" then
                             Rec."Line Modified" := true;
                     end;
@@ -448,7 +448,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 26", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 26", false);
                         if xRec."Field 26" <> Rec."Field 26" then
                             Rec."Line Modified" := true;
                     end;
@@ -463,7 +463,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 27", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 27", false);
                         if xRec."Field 27" <> Rec."Field 27" then
                             Rec."Line Modified" := true;
                     end;
@@ -478,7 +478,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 28", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 28", false);
                         if xRec."Field 28" <> Rec."Field 28" then
                             Rec."Line Modified" := true;
                     end;
@@ -493,7 +493,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 29", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 29", false);
                         if xRec."Field 29" <> Rec."Field 29" then
                             Rec."Line Modified" := true;
                     end;
@@ -508,7 +508,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 30", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 30", false);
                         if xRec."Field 30" <> Rec."Field 30" then
                             Rec."Line Modified" := true;
                     end;
@@ -523,7 +523,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 31", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 31", false);
                         if xRec."Field 31" <> Rec."Field 31" then
                             Rec."Line Modified" := true;
                     end;
@@ -538,7 +538,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 32", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 32", false);
                         if xRec."Field 32" <> Rec."Field 32" then
                             Rec."Line Modified" := true;
                     end;
@@ -553,7 +553,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 33", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 33", false);
                         if xRec."Field 33" <> Rec."Field 33" then
                             Rec."Line Modified" := true;
                     end;
@@ -568,7 +568,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 34", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 34", false);
                         if xRec."Field 34" <> Rec."Field 34" then
                             Rec."Line Modified" := true;
                     end;
@@ -583,7 +583,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 35", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 35", false);
                         if xRec."Field 35" <> Rec."Field 35" then
                             Rec."Line Modified" := true;
                     end;
@@ -598,7 +598,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 36", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 36", false);
                         if xRec."Field 36" <> Rec."Field 36" then
                             Rec."Line Modified" := true;
                     end;
@@ -613,7 +613,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 37", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 37", false);
                         if xRec."Field 37" <> Rec."Field 37" then
                             Rec."Line Modified" := true;
                     end;
@@ -628,7 +628,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 38", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 38", false);
                         if xRec."Field 38" <> Rec."Field 38" then
                             Rec."Line Modified" := true;
                     end;
@@ -643,7 +643,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 39", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 39", false);
                         if xRec."Field 39" <> Rec."Field 39" then
                             Rec."Line Modified" := true;
                     end;
@@ -658,7 +658,7 @@ page 5232625 "BET FN Price Mgt Matrix"
                     trigger OnValidate()
                     begin
                         Clear(MatrixMgt_GC);
-                        MatrixMgt_GC.FormatValue(Rec."Field 40", false);
+                        MatrixMgt_GC.FormatValue2(Rec."Field 40", false);
                         if xRec."Field 40" <> Rec."Field 40" then
                             Rec."Line Modified" := true;
                     end;

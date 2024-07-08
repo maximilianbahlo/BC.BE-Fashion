@@ -228,7 +228,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
             Message(NoLinesFoundErr);
     end;
 
-    local procedure EvaluateExpression(Expression: Text[80]; CalcLine_PT: Record "BET FN Calculation Line"; CalculationRow: Integer): Decimal
+    local procedure EvaluateExpression(Expression: Text; CalcLine_PT: Record "BET FN Calculation Line"; CalculationRow: Integer): Decimal
     var
         CalcLine_LT: Record "BET FN Calculation Line";
         IsExpression: Boolean;
@@ -241,8 +241,8 @@ codeunit 5138651 "BET FN Calculation Mgt"
         OperatorNo: Integer;
         Parantheses: Integer;
         Operators: Text[8];
-        LeftOperand: Text[80];
-        RightOperand: Text[80];
+        LeftOperand: Text;
+        RightOperand: Text;
     begin
         Result := 0;
 
@@ -405,7 +405,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
             CalcHeaderCopyFromBOM_LT.SetCurrentKey("Item No.", Season);
             CalcHeaderCopyFromBOM_LT.SetRange("Item No.", ItemNo);
             CalcHeaderCopyFromBOM_LT.SetRange(Season, SeasonFromCalcBOM);
-            if CalcHeaderCopyFromBOM_LT.Find('-') then begin
+            if CalcHeaderCopyFromBOM_LT.FindFirst() then begin
                 CalcBOM_LT.Reset();
                 CalcBOM_LT.SetRange("No.", CalcHeaderCopyFromBOM_LT."No.");
                 if CalcBOM_LT.Find('-') then
@@ -517,7 +517,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
                         if CalcLine_LT."Target Value Comment" = '' then
                             CalcLine_LT."Target Value Comment" := TargetValueInFollowingRowsNotReceivedErr + ' ' + '1'
                         else
-                            CalcLine_LT."Target Value Comment" := CalcLine_LT."Target Value Comment" + ' / ' + '1';
+                            CalcLine_LT."Target Value Comment" := CopyStr(CalcLine_LT."Target Value Comment" + ' / ' + '1', 1, MaxStrLen(CalcLine_LT."Target Value Comment"));
 
                         CalcLine_LT.Modify();
                     end;
@@ -529,8 +529,8 @@ codeunit 5138651 "BET FN Calculation Mgt"
         CalculationBOM_LT: Record "BET FN Calcu BOM";
         ProductionBOMHeader_LT: Record "Production BOM Header";
         ProductionBOMLine_LT: Record "Production BOM Line";
-        ConfirmManagement: Codeunit "Confirm Management";
         BOMSelector_LR: Report "BET FN BOM Selctor";
+        ConfirmManagement: Codeunit "Confirm Management";
         Canceled_L: Boolean;
         Window_L: Dialog;
         a: Integer;
