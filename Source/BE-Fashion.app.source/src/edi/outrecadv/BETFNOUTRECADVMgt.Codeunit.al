@@ -77,7 +77,7 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
         OUTRECADVHeader_PT."No." := '';
         OUTRECADVHeader_PT.Insert(true);
 
-        OUTRECADVHeader_PT.Description := Description_P;
+        OUTRECADVHeader_PT.Description := CopyStr(Description_P, 1, MaxStrLen(OUTRECADVHeader_PT.Description));
         OUTRECADVHeader_PT."Creation Date" := WorkDate();
         OUTRECADVHeader_PT."Creation Time" := Time();
 
@@ -136,7 +136,7 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
 
         OUTRECADVLine_LT."Record Key" := ConstKeyLine_L;
         OUTRECADVLine_LT."Position No." := Format(NextLineNo_P);
-        OUTRECADVLine_LT.EAN := PostedWhseReceiptLine_PT."BET FN EAN Code";
+        OUTRECADVLine_LT.EAN := CopyStr(PostedWhseReceiptLine_PT."BET FN EAN Code", 1, MaxStrLen(OUTRECADVLine_LT.EAN));
 
 #pragma warning disable AL0432
         if PostedWhseReceiptLine_PT."BET FN Vendor Item No 50" <> '' then
@@ -147,11 +147,11 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
         OUTRECADVLine_LT."Customer Item No." := PostedWhseReceiptLine_PT."Item No.";
         OUTRECADVLine_LT.Size := EDIMgt_LC.CreateSizeString(PostedWhseReceiptLine_PT."BET FN Size Run", PostedWhseReceiptLine_PT."BET FN Size");
         OUTRECADVLine_LT.Colour := PostedWhseReceiptLine_PT."BET FN Colour";
-        OUTRECADVLine_LT."Colour Description" := ColoursAssigned_LT."Colour Description";
-        OUTRECADVLine_LT."Item Description" := Item_LT.Description;
-        OUTRECADVLine_LT."Order Quantity" := EDIMgt_LC.ConvertInternalQuantity(PurchaseLine_LT.Quantity);
+        OUTRECADVLine_LT."Colour Description" := CopyStr(ColoursAssigned_LT."Colour Description", 1, MaxStrLen(OUTRECADVLine_LT."Colour Description"));
+        OUTRECADVLine_LT."Item Description" := CopyStr(Item_LT.Description, 1, MaxStrLen(OUTRECADVLine_LT."Item Description"));
+        OUTRECADVLine_LT."Order Quantity" := CopyStr(EDIMgt_LC.ConvertInternalQuantity(PurchaseLine_LT.Quantity), 1, MaxStrLen(OUTRECADVLine_LT."Order Quantity"));
         //!!OUTRECADVLine_LT."Shipment Quantity" := EDIMgt_LC.ConvertInternalQuantity(PostedWhseReceiptLine_PT."IN DESADV Quantity");
-        OUTRECADVLine_LT."Accepted Quantity" := EDIMgt_LC.ConvertInternalQuantity(PostedWhseReceiptLine_PT.Quantity);
+        OUTRECADVLine_LT."Accepted Quantity" := CopyStr(EDIMgt_LC.ConvertInternalQuantity(PostedWhseReceiptLine_PT.Quantity), 1, MaxStrLen(OUTRECADVLine_LT."Accepted Quantity"));
         OUTRECADVLine_LT."Unit of Measure" := EDIMgt_LC.GetEDIUnitOfMeasure(PostedWhseReceiptLine_PT."Unit of Measure Code");
 
         //!!OUTRECADVLine_LT."Difference in Quantity" := EDIMgt_LC.ConvertInternalQuantity(PostedWhseReceiptLine_PT.Quantity - PostedWhseReceiptLine_PT."IN DESADV Quantity");
@@ -159,11 +159,11 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
         if (OUTRECADVLine_LT."Difference in Quantity" <> '0') then
             //!!  RECADVDiffinQtyCause_LT.Get(PostedWhseReceiptLine_PT."Difference in Quantity Reason");
             //!!  OUTRECADVLine_LT."Difference in Quantity Reason" := RECADVDiffinQtyCause_LT.Reason;
-            OUTRECADVLine_LT."Difference in Quantity Type" := RECADVDiffinQtyCause_LT.Type;
+            OUTRECADVLine_LT."Difference in Quantity Type" := CopyStr(RECADVDiffinQtyCause_LT.Type, 1, MaxStrLen(OUTRECADVLine_LT."Difference in Quantity Type"));
 
         OUTRECADVLine_LT."Change Reason" := '';
-        OUTRECADVLine_LT."Reversal Date" := EDIMgt_LC.ConvertInternalDate(0D);
-        OUTRECADVLine_LT."Delivered Quantity" := EDIMgt_LC.ConvertInternalQuantity(0);
+        OUTRECADVLine_LT."Reversal Date" := CopyStr(EDIMgt_LC.ConvertInternalDate(0D), 1, MaxStrLen(OUTRECADVLine_LT."Reversal Date"));
+        OUTRECADVLine_LT."Delivered Quantity" := CopyStr(EDIMgt_LC.ConvertInternalQuantity(0), 1, MaxStrLen(OUTRECADVLine_LT."Delivered Quantity"));
         OUTRECADVLine_LT.Modify();
     end;
 

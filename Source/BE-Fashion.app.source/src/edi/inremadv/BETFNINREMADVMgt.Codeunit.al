@@ -38,7 +38,7 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
         ConstKeySum_L: Text[6];
         PreviousRecordKey_L: Text[6];
         RecordKey_L: Text[6];
-        Line_L: Text[1024];
+        Line_L: Text;
     begin
         EDISetup_LT.Get();
         if EDISetup_LT.Separator = '' then
@@ -62,7 +62,7 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
                 LineIndex_L := LineIndex_L + 1;
                 Line_L := ImportFileList.Get(LineIndex_L);
 
-                RecordKey_L := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(RecordKey_L));
+                RecordKey_L := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(RecordKey_L));
 
                 if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then
                     if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyHeader_L)) or
@@ -87,9 +87,9 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
                             INREMADVHeaderBuffer_LT."Event No." := EDIEventJournal_LT."Event No.";
 
                             INREMADVHeaderBuffer_LT."Record Key" := RecordKey_L;
-                            INREMADVHeaderBuffer_LT."Message Name" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeaderBuffer_LT."Message Name"));
-                            INREMADVHeaderBuffer_LT."ID Receiver" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeaderBuffer_LT."ID Receiver"));
-                            INREMADVHeaderBuffer_LT."ID Sender" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeaderBuffer_LT."ID Sender"));
+                            INREMADVHeaderBuffer_LT."Message Name" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeaderBuffer_LT."Message Name"));
+                            INREMADVHeaderBuffer_LT."ID Receiver" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeaderBuffer_LT."ID Receiver"));
+                            INREMADVHeaderBuffer_LT."ID Sender" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeaderBuffer_LT."ID Sender"));
                         end;
                     ConstKeyHeader_L:
                         begin
@@ -104,13 +104,13 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
                             NextLineNo_L := 10000;
 
                             INREMADVHeader_LT."Record Key 2" := RecordKey_L;
-                            INREMADVHeader_LT."Payment Advice No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeader_LT."Payment Advice No."));
-                            INREMADVHeader_LT."Payment Advice Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeader_LT."Payment Advice Date"));
-                            INREMADVHeader_LT."Payment Period" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeader_LT."Payment Period"));
-                            INREMADVHeader_LT."ILN Payee" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeader_LT."ILN Payee"));
-                            INREMADVHeader_LT."ILN Payer" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeader_LT."ILN Payer"));
-                            INREMADVHeader_LT."Vendor No. Association" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeader_LT."Vendor No. Association"));
-                            INREMADVHeader_LT."Currency Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeader_LT."Currency Code"));
+                            INREMADVHeader_LT."Payment Advice No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeader_LT."Payment Advice No."));
+                            INREMADVHeader_LT."Payment Advice Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeader_LT."Payment Advice Date"));
+                            INREMADVHeader_LT."Payment Period" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeader_LT."Payment Period"));
+                            INREMADVHeader_LT."ILN Payee" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeader_LT."ILN Payee"));
+                            INREMADVHeader_LT."ILN Payer" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeader_LT."ILN Payer"));
+                            INREMADVHeader_LT."Vendor No. Association" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeader_LT."Vendor No. Association"));
+                            INREMADVHeader_LT."Currency Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeader_LT."Currency Code"));
                             INREMADVHeader_LT.Modify();
                         end;
                     ConstKeyLine_L:
@@ -121,27 +121,27 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
                             NextLineNo_L := NextLineNo_L + 10000;
 
                             INREMADVLine_LT."Record Key" := RecordKey_L;
-                            INREMADVLine_LT."REMADV Document Type" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT."REMADV Document Type"));
-                            INREMADVLine_LT."REMADV Document No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT."REMADV Document No."));
-                            INREMADVLine_LT."Amount Due/Amount payable" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT."Amount Due/Amount payable"));
-                            INREMADVLine_LT."Position Amount" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT."Position Amount"));
-                            INREMADVLine_LT.Discount := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT.Discount));
-                            INREMADVLine_LT.Commission := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT.Commission));
-                            INREMADVLine_LT."REMADV Document Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT."REMADV Document Date"));
-                            INREMADVLine_LT."REMADV Valuta Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT."REMADV Valuta Date"));
-                            INREMADVLine_LT."Payment Reference" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT."Payment Reference"));
-                            INREMADVLine_LT."ILN Customer" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT."ILN Customer"));
-                            INREMADVLine_LT."ILN Invoice Recipient" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT."ILN Invoice Recipient"));
-                            INREMADVLine_LT."Customer No. Vendor" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT."Customer No. Vendor"));
-                            INREMADVLine_LT."Customer No. Association" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT."Customer No. Association"));
+                            INREMADVLine_LT."REMADV Document Type" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT."REMADV Document Type"));
+                            INREMADVLine_LT."REMADV Document No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT."REMADV Document No."));
+                            INREMADVLine_LT."Amount Due/Amount payable" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT."Amount Due/Amount payable"));
+                            INREMADVLine_LT."Position Amount" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT."Position Amount"));
+                            INREMADVLine_LT.Discount := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT.Discount));
+                            INREMADVLine_LT.Commission := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT.Commission));
+                            INREMADVLine_LT."REMADV Document Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT."REMADV Document Date"));
+                            INREMADVLine_LT."REMADV Valuta Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT."REMADV Valuta Date"));
+                            INREMADVLine_LT."Payment Reference" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT."Payment Reference"));
+                            INREMADVLine_LT."ILN Customer" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT."ILN Customer"));
+                            INREMADVLine_LT."ILN Invoice Recipient" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT."ILN Invoice Recipient"));
+                            INREMADVLine_LT."Customer No. Vendor" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT."Customer No. Vendor"));
+                            INREMADVLine_LT."Customer No. Association" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVLine_LT."Customer No. Association"));
                             INREMADVLine_LT.Insert();
                         end;
                     ConstKeySum_L:
                         begin
                             INREMADVHeader_LT."Record Key 3" := RecordKey_L;
-                            INREMADVHeader_LT."Amount Remitted" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeader_LT."Amount Remitted"));
-                            INREMADVHeader_LT."Total Discount Amount" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeader_LT."Total Discount Amount"));
-                            INREMADVHeader_LT."Total Commission Amount" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeader_LT."Total Commission Amount"));
+                            INREMADVHeader_LT."Amount Remitted" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeader_LT."Amount Remitted"));
+                            INREMADVHeader_LT."Total Discount Amount" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeader_LT."Total Discount Amount"));
+                            INREMADVHeader_LT."Total Commission Amount" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INREMADVHeader_LT."Total Commission Amount"));
                             INREMADVHeader_LT.Modify();
                         end;
                     else begin
@@ -195,21 +195,21 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
             INREMADVHeader_PT."Payment Advice Date (internal)" := DateBuffer_L
         else begin
             INREMADVHeader_PT."Has Error" := true;
-            INREMADVHeader_PT."Error Text" := INREMADVHeader_PT.FieldCaption("Payment Advice Date");
+            INREMADVHeader_PT."Error Text" := CopyStr(INREMADVHeader_PT.FieldCaption("Payment Advice Date"), 1, MaxStrLen(INREMADVHeader_PT."Error Text"));
             INREMADVHeader_PT.Modify();
             exit(false);
         end;
 
         if not (EDIParticipant_LT.Get(INREMADVHeader_PT."ILN Payee")) then begin
             INREMADVHeader_PT."Has Error" := true;
-            INREMADVHeader_PT."Error Text" := INREMADVHeader_PT.FieldCaption("ILN Payee");
+            INREMADVHeader_PT."Error Text" := CopyStr(INREMADVHeader_PT.FieldCaption("ILN Payee"), 1, MaxStrLen(INREMADVHeader_PT."Error Text"));
             INREMADVHeader_PT.Modify();
             exit(false);
         end;
 
         if not (EDIParticipant_LT.Get(INREMADVHeader_PT."ILN Payer")) then begin
             INREMADVHeader_PT."Has Error" := true;
-            INREMADVHeader_PT."Error Text" := INREMADVHeader_PT.FieldCaption("ILN Payer");
+            INREMADVHeader_PT."Error Text" := CopyStr(INREMADVHeader_PT.FieldCaption("ILN Payer"), 1, MaxStrLen(INREMADVHeader_PT."Error Text"));
             INREMADVHeader_PT.Modify();
             exit(false);
         end;
@@ -223,34 +223,34 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
                 INREMADVHeader_PT."Currency Code (internal)" := '';
         end else begin
             INREMADVHeader_PT."Has Error" := true;
-            INREMADVHeader_PT."Error Text" := INREMADVHeader_PT.FieldCaption("Currency Code");
+            INREMADVHeader_PT."Error Text" := CopyStr(INREMADVHeader_PT.FieldCaption("Currency Code"), 1, MaxStrLen(INREMADVHeader_PT."Error Text"));
             INREMADVHeader_PT.Modify();
             exit(false);
         end;
 
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INREMADVHeader_PT."Amount Remitted")) and (DecimalBuffer_L >= 0) then
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INREMADVHeader_PT."Amount Remitted", 0)) and (DecimalBuffer_L >= 0) then
             INREMADVHeader_PT."Amount Remitted (internal)" := DecimalBuffer_L
         else begin
             INREMADVHeader_PT."Has Error" := true;
-            INREMADVHeader_PT."Error Text" := INREMADVHeader_PT.FieldCaption("Amount Remitted");
+            INREMADVHeader_PT."Error Text" := CopyStr(INREMADVHeader_PT.FieldCaption("Amount Remitted"), 1, MaxStrLen(INREMADVHeader_PT."Error Text"));
             INREMADVHeader_PT.Modify();
             exit(false);
         end;
 
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INREMADVHeader_PT."Total Discount Amount")) and (DecimalBuffer_L >= 0) then
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INREMADVHeader_PT."Total Discount Amount", 0)) and (DecimalBuffer_L >= 0) then
             INREMADVHeader_PT."Total Disc. Amount (internal)" := DecimalBuffer_L
         else begin
             INREMADVHeader_PT."Has Error" := true;
-            INREMADVHeader_PT."Error Text" := INREMADVHeader_PT.FieldCaption("Total Discount Amount");
+            INREMADVHeader_PT."Error Text" := CopyStr(INREMADVHeader_PT.FieldCaption("Total Discount Amount"), 1, MaxStrLen(INREMADVHeader_PT."Error Text"));
             INREMADVHeader_PT.Modify();
             exit(false);
         end;
 
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INREMADVHeader_PT."Total Commission Amount")) and (DecimalBuffer_L >= 0) then
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INREMADVHeader_PT."Total Commission Amount", 0)) and (DecimalBuffer_L >= 0) then
             INREMADVHeader_PT."Total Com. Amount (internal)" := DecimalBuffer_L
         else begin
             INREMADVHeader_PT."Has Error" := true;
-            INREMADVHeader_PT."Error Text" := INREMADVHeader_PT.FieldCaption("Total Commission Amount");
+            INREMADVHeader_PT."Error Text" := CopyStr(INREMADVHeader_PT.FieldCaption("Total Commission Amount"), 1, MaxStrLen(INREMADVHeader_PT."Error Text"));
             INREMADVHeader_PT.Modify();
             exit(false);
         end;
@@ -266,7 +266,7 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
                         INREMADVLine_LT."REMADV Valuta Date (internal)" := DateBuffer_L
                     else begin
                         INREMADVLine_LT."Has Error" := true;
-                        INREMADVLine_LT."Error Text" := INREMADVLine_LT.FieldCaption("REMADV Valuta Date");
+                        INREMADVLine_LT."Error Text" := CopyStr(INREMADVLine_LT.FieldCaption("REMADV Valuta Date"), 1, MaxStrLen(INREMADVLine_LT."Error Text"));
                         INREMADVLine_LT.Modify();
                         exit(false);
                     end;
@@ -274,7 +274,7 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
 
                 if not EDIParticipant_LT.Get(INREMADVLine_LT."ILN Invoice Recipient") then begin
                     INREMADVLine_LT."Has Error" := true;
-                    INREMADVLine_LT."Error Text" := INREMADVLine_LT.FieldCaption("ILN Invoice Recipient");
+                    INREMADVLine_LT."Error Text" := CopyStr(INREMADVLine_LT.FieldCaption("ILN Invoice Recipient"), 1, MaxStrLen(INREMADVLine_LT."Error Text"));
                     INREMADVLine_LT.Modify();
                     exit(false);
                 end;
@@ -340,46 +340,46 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
                     end;
                 end;
 
-                if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INREMADVLine_LT."Amount Due/Amount payable")) and
+                if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INREMADVLine_LT."Amount Due/Amount payable", 0)) and
                    (DecimalBuffer_L >= 0)
                 then
                     INREMADVLine_LT."Amount Due/Am. pay. (internal)" := DecimalBuffer_L
                 else begin
                     INREMADVHeader_PT."Has Error" := true;
-                    INREMADVHeader_PT."Error Text" := INREMADVLine_LT.FieldCaption("Amount Due/Amount payable");
+                    INREMADVHeader_PT."Error Text" := CopyStr(INREMADVLine_LT.FieldCaption("Amount Due/Amount payable"), 1, MaxStrLen(INREMADVHeader_PT."Error Text"));
                     INREMADVHeader_PT.Modify();
                     exit(false);
                 end;
 
-                if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INREMADVLine_LT."Position Amount")) and
+                if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INREMADVLine_LT."Position Amount", 0)) and
                    (DecimalBuffer_L >= 0)
                 then
                     INREMADVLine_LT."Position Amount (internal)" := DecimalBuffer_L
                 else begin
                     INREMADVHeader_PT."Has Error" := true;
-                    INREMADVHeader_PT."Error Text" := INREMADVLine_LT.FieldCaption("Position Amount");
+                    INREMADVHeader_PT."Error Text" := CopyStr(INREMADVLine_LT.FieldCaption("Position Amount"), 1, MaxStrLen(INREMADVHeader_PT."Error Text"));
                     INREMADVHeader_PT.Modify();
                     exit(false);
                 end;
 
-                if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INREMADVLine_LT.Discount)) and
+                if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INREMADVLine_LT.Discount, 0)) and
                    (DecimalBuffer_L >= 0)
                 then
                     INREMADVLine_LT."Discount (internal)" := DecimalBuffer_L
                 else begin
                     INREMADVHeader_PT."Has Error" := true;
-                    INREMADVHeader_PT."Error Text" := INREMADVLine_LT.FieldCaption(Discount);
+                    INREMADVHeader_PT."Error Text" := CopyStr(INREMADVLine_LT.FieldCaption(Discount), 1, MaxStrLen(INREMADVHeader_PT."Error Text"));
                     INREMADVHeader_PT.Modify();
                     exit(false);
                 end;
 
-                if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INREMADVLine_LT.Commission)) and
+                if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INREMADVLine_LT.Commission, 0)) and
                    (DecimalBuffer_L >= 0)
                 then
                     INREMADVLine_LT."Commission (internal)" := DecimalBuffer_L
                 else begin
                     INREMADVHeader_PT."Has Error" := true;
-                    INREMADVHeader_PT."Error Text" := INREMADVLine_LT.FieldCaption(Commission);
+                    INREMADVHeader_PT."Error Text" := CopyStr(INREMADVLine_LT.FieldCaption(Commission), 1, MaxStrLen(INREMADVHeader_PT."Error Text"));
                     INREMADVHeader_PT.Modify();
                     exit(false);
                 end;

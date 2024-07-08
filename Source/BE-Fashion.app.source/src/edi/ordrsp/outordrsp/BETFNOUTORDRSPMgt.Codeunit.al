@@ -44,9 +44,9 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         BETFNEDIStorage: Interface "BET FN EDI Storage";
         ExportingToFileTxt: Label 'Exporting to file';
         ExportFileList: List of [Text];
-        ConstSeparator_L: Text;
-        FileName_L: Text;
-        FullFileName: Text;
+        ConstSeparator_L: Text[10];
+        FileName_L: Text[2048];
+        FullFileName: Text[2048];
         LastReceiverID: Text;
         Line_L: Text;
         ErrorResponse: Text[250];
@@ -79,7 +79,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
                                 OUTORDRSPHeader_LT."File created" := true;
                                 OUTORDRSPHeader_LT."File Creation Date" := Today();
                                 OUTORDRSPHeader_LT."File Creation Time" := System.Time();
-                                OUTORDRSPHeader_LT."File Name" := FullFileName;
+                                OUTORDRSPHeader_LT."File Name" := CopyStr(FullFileName, 1, MaxStrLen(OUTORDRSPHeader_LT."File Name"));
                                 OUTORDRSPHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
                                 OUTORDRSPHeader_LT.Modify();
 
@@ -464,20 +464,20 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         OUTORDRSPLine_LT."Position No." := Format(NextLineNo_P);
         OUTORDRSPLine_LT."Flag Main-/Sub Item" := '';
         OUTORDRSPLine_LT."Activity Type" := '';
-        OUTORDRSPLine_LT.EAN := SalesLine_PT."BET FN EAN Code";
+        OUTORDRSPLine_LT.EAN := CopyStr(SalesLine_PT."BET FN EAN Code", 1, MaxStrLen(OUTORDRSPLine_LT.EAN));
         OUTORDRSPLine_LT."Vendor Item No." := SalesLine_PT."No.";
         OUTORDRSPLine_LT."Customer Item No." := CopyStr(EDIMgt_LC.GetItemReferenceNo(SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Unit of Measure Code", SalesLine_PT."Sell-to Customer No."), 1, MaxStrLen(OUTORDRSPLine_LT."Customer Item No."));
         OUTORDRSPLine_LT.Size := EDIMgt_LC.CreateSizeString(SalesLine_PT."BET FN Size Run", SalesLine_PT."BET FN Size");
         OUTORDRSPLine_LT.Colour := SalesLine_PT."BET FN Colour";
         OUTORDRSPLine_LT."Colour Descr." := SalesLine_PT."BET FN Colour Description";
         OUTORDRSPLine_LT."Item Descr." := Item_LT.Description;
-        OUTORDRSPLine_LT."Order Quantity" := EDIMgt_LC.ConvertInternalQuantity(SalesLine_PT.Quantity);
+        OUTORDRSPLine_LT."Order Quantity" := CopyStr(EDIMgt_LC.ConvertInternalQuantity(SalesLine_PT.Quantity), 1, MaxStrLen(OUTORDRSPLine_LT."Order Quantity"));
         OUTORDRSPLine_LT."Unit of Measure" := EDIMgt_LC.GetEDIUnitOfMeasure(SalesLine_PT."Unit of Measure Code");
-        OUTORDRSPLine_LT."Quantity Difference" := EDIMgt_LC.ConvertInternalQuantity(SalesLine_PT."BET FN Canceled Quantity");
-        OUTORDRSPLine_LT."Qty. Difference Reason Code" := SalesLine_PT."BET FN Cancel Reason Code";
+        OUTORDRSPLine_LT."Quantity Difference" := CopyStr(EDIMgt_LC.ConvertInternalQuantity(SalesLine_PT."BET FN Canceled Quantity"), 1, MaxStrLen(OUTORDRSPLine_LT."Quantity Difference"));
+        OUTORDRSPLine_LT."Qty. Difference Reason Code" := CopyStr(SalesLine_PT."BET FN Cancel Reason Code", 1, MaxStrLen(OUTORDRSPLine_LT."Qty. Difference Reason Code"));
         OUTORDRSPLine_LT."Changing Reason Code" := '';
-        OUTORDRSPLine_LT."Net Price" := EDIMgt_LC.ConvertInternalPrice(SalesLine_PT."Unit Price");
-        OUTORDRSPLine_LT."Suggested Retail Price" := EDIMgt_LC.ConvertInternalPrice(SalesLine_PT."BET FN Suggested Retail Price");
+        OUTORDRSPLine_LT."Net Price" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesLine_PT."Unit Price"), 1, MaxStrLen(OUTORDRSPLine_LT."Net Price"));
+        OUTORDRSPLine_LT."Suggested Retail Price" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesLine_PT."BET FN Suggested Retail Price"), 1, MaxStrLen(OUTORDRSPLine_LT."Suggested Retail Price"));
         OUTORDRSPLine_LT."Cancelling Reason Code" := '';
         OUTORDRSPLine_LT."GLN Branch" := '';
         OUTORDRSPLine_LT."Miscellaneous Text" := '';

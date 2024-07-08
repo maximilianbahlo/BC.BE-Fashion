@@ -1,5 +1,6 @@
 codeunit 5079415 "BET FN Adv Inv Info Lot Nos"
 {
+    [Obsolete('#32289 Pending removal - Parameter length 100->Inf. ', '24.2')]
     procedure ShowLotNos(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; SizeFilterGlobal: Text[100])
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -47,10 +48,70 @@ codeunit 5079415 "BET FN Adv Inv Info Lot Nos"
             BETFNAdvancedInventoryInfo."Line Type"::"Transfer Receipt Detail":
                 CreateLotInformation(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal, 1, Database::"Transfer Line");
         end;
+#pragma warning disable AL0432
+#pragma warning disable AA0139
         OnAfterShowLotNos(BETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal, Item);
+        OnAfterShowLotNos2(BETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal, Item);
+#pragma warning restore AA0139
+#pragma warning restore AL0432
     end;
 
-    local procedure CreateLotInformationLocation(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; BETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; SizeFilterGlobal: Text[100])
+    procedure ShowLotNos2(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; SizeFilterString: Text)
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        Item: Record Item;
+    begin
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Advanced Invt Inf with Lots" then
+            exit;
+
+        if not Item.Get(BETFNAdvancedInventoryInfo."Item No.") then
+            exit;
+
+        if Item."Lot Nos." = '' then
+            exit;
+
+        case BETFNAdvancedInventoryInfo."Line Type" of
+
+            BETFNAdvancedInventoryInfo."Line Type"::Location:
+                CreateLotInformationLocation(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterString);
+
+            BETFNAdvancedInventoryInfo."Line Type"::"Sales Order Detail":
+                CreateLotInformation(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterString, 1, Database::"Sales Line");
+
+            BETFNAdvancedInventoryInfo."Line Type"::"Purchase Order Detail":
+                CreateLotInformation(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterString, 1, Database::"Purchase Line");
+
+            BETFNAdvancedInventoryInfo."Line Type"::"Advice Order Detail":
+                CreateLotInformation(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterString, 1, Database::"BET FN Advice Line");
+
+            BETFNAdvancedInventoryInfo."Line Type"::"Production Output Detail":
+                CreateLotInformation(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterString, 1, Database::"Production Order");
+
+            BETFNAdvancedInventoryInfo."Line Type"::"Production Consumption Detail":
+                CreateLotInformation(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterString, 1, Database::"Prod. Order Line");
+
+            BETFNAdvancedInventoryInfo."Line Type"::"Assembly Cons. Detail":
+                CreateLotInformation(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterString, 1, Database::"Assembly Line");
+
+            BETFNAdvancedInventoryInfo."Line Type"::"Assembly Output Detail":
+                CreateLotInformation(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterString, 1, Database::"Assembly Header");
+
+            BETFNAdvancedInventoryInfo."Line Type"::"Transfer Shipment Detail":
+                CreateLotInformation(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterString, 0, Database::"Transfer Line");
+
+            BETFNAdvancedInventoryInfo."Line Type"::"Transfer Receipt Detail":
+                CreateLotInformation(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterString, 1, Database::"Transfer Line");
+        end;
+        OnAfterShowLotNos2(BETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterString, Item);
+#pragma warning disable AL0432
+#pragma warning disable AA0139
+        OnAfterShowLotNos(BETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterString, Item);
+#pragma warning restore AA0139
+#pragma warning restore AL0432
+    end;
+
+    local procedure CreateLotInformationLocation(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; BETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; SizeFilterString: Text)
     var
         BETFNAdvancedInvtInfoMgt: Codeunit "BET FN Advanced Invt Info Mgt";
         BETFNAdvancedInvInfoLotNo: Query "BET FN AdvancedInvInfo LotNo";
@@ -70,14 +131,18 @@ codeunit 5079415 "BET FN Adv Inv Info Lot Nos"
         BETFNAdvancedInvInfoLotNo.SetRange(BET_FN_Colour, BETFNAdvancedInventoryInfo2.Colour);
         BETFNAdvancedInvInfoLotNo.SetRange(BET_FN_Size_Run, BETFNAdvancedInventoryInfo2."Size Run");
         BETFNAdvancedInvInfoLotNo.SetRange(Location_Code, BETFNAdvancedInventoryInfo2."Location Code");
-        BETFNAdvancedInvInfoLotNo.SetFilter(BET_FN_Size, SizeFilterGlobal);
+        BETFNAdvancedInvInfoLotNo.SetFilter(BET_FN_Size, SizeFilterString);
         BETFNAdvancedInvInfoLotNo.Open();
         while BETFNAdvancedInvInfoLotNo.Read() do
             CreateNewLine(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo2, NextEntryNo, BETFNAdvancedInventoryInfo2.Indentation + 2, BETFNAdvancedInvInfoLotNo.Lot_No_,
                         Format(BETFNAdvancedInvInfoLotNo.Sum_Quantity), BETFNAdvancedInvInfoLotNo.Variant_Code);
         BETFNAdvancedInvInfoLotNo.Close();
-
-        OnAfterCreateLotInformationLocation(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo2, NextEntryNo, SizeFilterGlobal);
+#pragma warning disable AL0432
+#pragma warning disable AA0139
+        OnAfterCreateLotInformationLocation(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo2, NextEntryNo, SizeFilterString);
+#pragma warning restore AA0139
+#pragma warning restore AL0432
+        OnAfterCreateLotInformationLocation2(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo2, NextEntryNo, SizeFilterString);
     end;
 
     procedure CreateNewLine(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; BETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; Indentation: Integer; LotNo: Code[50]; Quantity: Code[20]; VariantCode: Code[10])
@@ -115,7 +180,7 @@ codeunit 5079415 "BET FN Adv Inv Info Lot Nos"
         OnAfterCreateNewLine(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo2, NextEntryNo, Indentation, LotNo, Quantity, VariantCode)
     end;
 
-    local procedure CreateLotInformation(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; BETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; SizeFilterGlobal: Text[100]; SourceSubtype: Integer; SourceType: Integer)
+    local procedure CreateLotInformation(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; BETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; SizeFilterString: Text; SourceSubtype: Integer; SourceType: Integer)
     var
         BETFNAdvInvInfoResEntry: Query "BET FN AdvInvInfo Res Entry";
     begin
@@ -127,17 +192,28 @@ codeunit 5079415 "BET FN Adv Inv Info Lot Nos"
         BETFNAdvInvInfoResEntry.SetRange(Source_ID, BETFNAdvancedInventoryInfo2."Document No.");
         BETFNAdvInvInfoResEntry.SetRange(Source_Subtype, SourceSubtype);
         BETFNAdvInvInfoResEntry.SetRange(Source_Type, SourceType);
-        BETFNAdvInvInfoResEntry.SetFilter(BET_FN_Size, SizeFilterGlobal);
+        BETFNAdvInvInfoResEntry.SetFilter(BET_FN_Size, SizeFilterString);
         BETFNAdvInvInfoResEntry.Open();
         while BETFNAdvInvInfoResEntry.Read() do
             CreateNewLine(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo2, NextEntryNo, BETFNAdvancedInventoryInfo2.Indentation + 2, BETFNAdvInvInfoResEntry.Lot_No_,
                         Format(BETFNAdvInvInfoResEntry.Sum_Quantity), BETFNAdvInvInfoResEntry.Variant_Code);
         BETFNAdvInvInfoResEntry.Close();
-        OnAfterCreateLotInformation(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo2, NextEntryNo, SizeFilterGlobal, SourceSubtype, SourceType);
+        OnAfterCreateLotInformation2(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo2, NextEntryNo, SizeFilterString, SourceSubtype, SourceType);
+#pragma warning disable AL0432
+#pragma warning disable AA0139
+        OnAfterCreateLotInformation(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo2, NextEntryNo, SizeFilterString, SourceSubtype, SourceType);
+#pragma warning restore AA0139
+#pragma warning restore AL0432
+    end;
+
+    [Obsolete('#32289 Pending removal - Parameter length 100->Inf. ', '24.2')]
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateLotInformation(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; var BETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; SizeFilterGlobal: Text[100]; SourceSubtype: Integer; SourceType: Integer)
+    begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCreateLotInformation(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; var BETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; SizeFilterGlobal: Text[100]; SourceSubtype: Integer; SourceType: Integer)
+    local procedure OnAfterCreateLotInformation2(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; var BETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; SizeFilterString: Text; SourceSubtype: Integer; SourceType: Integer)
     begin
     end;
 
@@ -146,13 +222,25 @@ codeunit 5079415 "BET FN Adv Inv Info Lot Nos"
     begin
     end;
 
+    [Obsolete('#32289 Pending removal - Parameter length 100->Inf. ', '24.2')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterCreateLotInformationLocation(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; var BETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; SizeFilterGlobal: Text[100])
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateLotInformationLocation2(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; var BETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; SizeFilterString: Text)
+    begin
+    end;
+
+    [Obsolete('#32289 Pending removal - Parameter length 100->Inf. ', '24.2')]
+    [IntegrationEvent(false, false)]
     local procedure OnAfterShowLotNos(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; var SizeFilterGlobal: Text[100]; Item: Record Item)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterShowLotNos2(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; var SizeFilterString: Text; Item: Record Item)
     begin
     end;
 }

@@ -7,7 +7,7 @@ codeunit 5079365 "BET FN IN SLSRPT EDI Msg. Mgt." implements "BET FN IN EDI Mess
         BETFNINSLSRPTMgt: Codeunit "BET FN IN SLSRPT Mgt";
     begin
         BETFNINSLSRPTMgt.SetHideDialog(HideDialog);
-        BETFNINSLSRPTMgt.ImportFromFile2(FileName);
+        BETFNINSLSRPTMgt.ImportFromFile2(CopyStr(FileName, 1, 2048));
     end;
 
     procedure Check(var RecordVariant: Variant; HideDialog: Boolean)

@@ -215,7 +215,6 @@ page 5079474 "BET FN IN INVRPT List"
                     BETFNEDISetup: Record "BET FN EDI Setup";
                     ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                    ININVRPTMgt_LC: Codeunit "BET FN IN INVRPT Mgt";
                     ConfirmManagement: Codeunit "Confirm Management";
                     CheckInInvrptDocQst: Label 'Check %1 IN INVRPT Documents?', Comment = '%1';
                     RecordVariant: Variant;
@@ -223,7 +222,7 @@ page 5079474 "BET FN IN INVRPT List"
                     ININVRPTHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(ININVRPTHeader_LT);
 
-                    if ConfirmManagement.GetResponse(StrSubstNo(CheckInInvrptDocQst, ININVRPTHeader_LT.Count(), Rec."No."), false) then begin
+                    if ConfirmManagement.GetResponse(StrSubstNo(CheckInInvrptDocQst, Rec."No."), false) then begin
                         //ININVRPTMgt_LC.BatchCheckInInvrpt(ININVRPTHeader_LT);
                         BETFNEDISetup.Get();
                         BETFNEDISetup.TestField("INVRPT Message name");
@@ -247,7 +246,6 @@ page 5079474 "BET FN IN INVRPT List"
                     BETFNEDISetup: Record "BET FN EDI Setup";
                     ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                    ININVRPTMgt_LC: Codeunit "BET FN IN INVRPT Mgt";
                     ConfirmManagement: Codeunit "Confirm Management";
                     ProcessInInvrptDocQst: Label 'Do you want to process %1 IN INVRPT Documents?', Comment = '%1';
                     RecordVariant: Variant;
@@ -255,7 +253,7 @@ page 5079474 "BET FN IN INVRPT List"
                     ININVRPTHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(ININVRPTHeader_LT);
 
-                    if ConfirmManagement.GetResponse(StrSubstNo(ProcessInInvrptDocQst, ININVRPTHeader_LT.Count(), Rec."No."), false) then begin
+                    if ConfirmManagement.GetResponse(StrSubstNo(ProcessInInvrptDocQst, Rec."No."), false) then begin
                         //ININVRPTMgt_LC.BatchProcessInInvrpt(ININVRPTHeader_LT, false);
                         BETFNEDISetup.Get();
                         BETFNEDISetup.TestField("INVRPT Message name");

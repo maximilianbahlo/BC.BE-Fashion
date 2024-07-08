@@ -209,7 +209,7 @@ page 5079475 "BET FN OUT INVRPT"
                 var
                     BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
                 begin
-                    BETFNEDIMgt.DownloadExportFile(Rec."File Name", Rec."ID Receiver");
+                    BETFNEDIMgt.DownloadExportFile(Rec."File Name");
                 end;
             }
             action("Reexport to file")

@@ -114,7 +114,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
         ImportFileList: List of [Text];
         ErrorText: Text;
         StringBuffer: Text[250];
-        Line: Text[1024];
+        Line: Text;
     begin
         BETFNEDISetup.Get();
         BETFNEDISetup.TestField(Separator);
@@ -126,21 +126,21 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
             Line := ImportFileList.Get(1);
             BETFNEDIMgt.RemoveBOM(Line);
 
-            BETFNEDIFileBrowser."File Name" := BETFNEDIStorage.GetFileName(FullFileName);
+            BETFNEDIFileBrowser."File Name" := CopyStr(BETFNEDIStorage.GetFileName(FullFileName), 1, MaxStrLen(BETFNEDIFileBrowser."File Name"));
             BETFNEDIFileBrowser."Full File Name" := FullFileName;
-            BETFNEDIFileBrowser."Record Key" := CopyStr(BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."Record Key"));
+            BETFNEDIFileBrowser."Record Key" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."Record Key"));
             if CopyStr(BETFNEDIFileBrowser."Record Key", 1, 3) = 'BTE' then begin
-                BETFNEDIFileBrowser."Message Name" := CopyStr(BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."Message Name"));
+                BETFNEDIFileBrowser."Message Name" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."Message Name"));
 
                 if BETFNEDIFileBrowser."Message Name" in
                   [BETFNEDISetup."ORDERS Message name", BETFNEDISetup."SLSRPT Message name", BETFNEDISetup."INVRPT Message name"]
                 then begin
-                    StringBuffer := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
-                    StringBuffer := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
+                    StringBuffer := BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator);
+                    StringBuffer := BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator);
                 end;
 
-                BETFNEDIFileBrowser."ID Receiver" := CopyStr(BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."ID Receiver"));
-                BETFNEDIFileBrowser."ID Sender" := CopyStr(BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."ID Sender"));
+                BETFNEDIFileBrowser."ID Receiver" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."ID Receiver"));
+                BETFNEDIFileBrowser."ID Sender" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."ID Sender"));
 
                 BETFNEDIFileBrowser."For Current Company" := (BETFNEDIFileBrowser."ID Receiver" = BETFNEDIMgt.GetGLN(5, '', '', '', ErrorText));    // Fashion CZ 23.05.16
 
@@ -178,7 +178,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
         ImportFileList: List of [Text];
         ErrorText: Text;
         StringBuffer: Text[250];
-        Line: Text[1024];
+        Line: Text;
     begin
         BETFNEDISetup.Get();
         BETFNEDISetup.TestField(Separator);
@@ -190,21 +190,21 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
             Line := ImportFileList.Get(1);
             BETFNEDIMgt.RemoveBOM(Line);
 
-            BETFNEDIFileBrowser."File Name" := BETFNEDIStorage.GetFileName(FullFileName);
+            BETFNEDIFileBrowser."File Name" := CopyStr(BETFNEDIStorage.GetFileName(FullFileName), 1, MaxStrLen(BETFNEDIFileBrowser."File Name"));
             BETFNEDIFileBrowser."Full File Name" := FullFileName;
-            BETFNEDIFileBrowser."Record Key" := CopyStr(BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."Record Key"));
+            BETFNEDIFileBrowser."Record Key" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."Record Key"));
             if CopyStr(BETFNEDIFileBrowser."Record Key", 1, 3) = 'BTE' then begin
-                BETFNEDIFileBrowser."Message Name" := CopyStr(BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."Message Name"));
+                BETFNEDIFileBrowser."Message Name" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."Message Name"));
 
                 if BETFNEDIFileBrowser."Message Name" in
                   [BETFNEDISetup."ORDERS Message name", BETFNEDISetup."SLSRPT Message name", BETFNEDISetup."INVRPT Message name"]
                 then begin
-                    StringBuffer := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
-                    StringBuffer := BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator);
+                    StringBuffer := BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator);
+                    StringBuffer := BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator);
                 end;
 
-                BETFNEDIFileBrowser."ID Receiver" := CopyStr(BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."ID Receiver"));
-                BETFNEDIFileBrowser."ID Sender" := CopyStr(BETFNEDIMgt.GetNextToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."ID Sender"));
+                BETFNEDIFileBrowser."ID Receiver" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."ID Receiver"));
+                BETFNEDIFileBrowser."ID Sender" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, BETFNEDISetup.Separator), 1, MaxStrLen(BETFNEDIFileBrowser."ID Sender"));
 
                 BETFNEDIFileBrowser."For Current Company" := (BETFNEDIFileBrowser."ID Receiver" = BETFNEDIMgt.GetGLN(5, '', '', '', ErrorText));    // Fashion CZ 23.05.16
 
@@ -286,7 +286,7 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
             if BETFNEDIEventJournal2.IsEmpty() then begin
                 Clear(BETFNEDIMgt);
                 BETFNEDIMgt.CreateEventJournalEntry(BETFNEDIEventJournal, true);
-                BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, FullFileName, true, ErrorText, BETFNEDIMgt.GetEdiMessageType2(MessageType));
+                BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, CopyStr(FullFileName,1,2048), true, ErrorText, BETFNEDIMgt.GetEdiMessageType2(MessageType));
             end;
         end;
     end;

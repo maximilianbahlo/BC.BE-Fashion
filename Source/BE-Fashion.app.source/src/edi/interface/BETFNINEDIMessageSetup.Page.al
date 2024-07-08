@@ -35,7 +35,7 @@ page 5407566 "BET FN IN EDI Message Setup"
                 PromotedCategory = Process;
                 PromotedIsBig = true;
                 PromotedOnly = true;
-
+                ToolTip = 'Initialize IN EDI Message Implentations';
                 trigger OnAction()
                 var
                     ConfirmManagement: Codeunit "Confirm Management";

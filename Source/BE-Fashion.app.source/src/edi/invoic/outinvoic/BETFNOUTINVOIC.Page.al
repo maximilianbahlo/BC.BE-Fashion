@@ -408,7 +408,7 @@ page 5079421 "BET FN OUT INVOIC"
                 var
                     BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
                 begin
-                    BETFNEDIMgt.DownloadExportFile(Rec."File Name", Rec."ID Receiver");
+                    BETFNEDIMgt.DownloadExportFile(Rec."File Name");
                 end;
             }
             action("Reexport to file")

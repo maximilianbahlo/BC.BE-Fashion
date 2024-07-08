@@ -49,11 +49,7 @@ codeunit 5407704 "BET FN EDI Import Message"
                     INORDERSMgt_LC.ImportFromFile2(FileName_G);
                 end;
             EDISetup_LT."INVOIC Message name":
-                begin
-                    //ININVOICMgt_LC.SetHideDialog(HideDialog_G);
-                    //ININVOICMgt_LC.ImportFromFile(FileName_G);
-                    BETFNINEDIMessageMgt.Import(EDISetup_LT."INVOIC Message name", FileName_G, HideDialog_G);
-                end;
+                BETFNINEDIMessageMgt.Import(EDISetup_LT."INVOIC Message name", FileName_G, HideDialog_G);
             EDISetup_LT."REMADV Message Name":
                 Error('Verboten');
             // INREMADVMgt_LC.ImportFromFile(FileName_G);
@@ -65,7 +61,7 @@ codeunit 5407704 "BET FN EDI Import Message"
 
     var
         HideDialog_G: Boolean;
-        FileName_G: Text;
+        FileName_G: Text[2048];
         SourceType_G: Text;
 
     procedure SetInEdiSourceType(SourceType_P: Text)
@@ -75,7 +71,7 @@ codeunit 5407704 "BET FN EDI Import Message"
 
     procedure SetFileName(FileName_P: Text)
     begin
-        FileName_G := FileName_P;
+        FileName_G := CopyStr(FileName_P, 1, MaxStrLen(FileName_G));
     end;
 
     procedure SetHideDialog(HideDialog_P: Boolean)

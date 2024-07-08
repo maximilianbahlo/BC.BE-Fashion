@@ -44,8 +44,9 @@ codeunit 5079265 "BET FN EDI Unknown Storage" implements "BET FN EDI Storage"
         ShowMessage();
         exit(List);
     end;
-
+#pragma warning disable AA0150
     procedure WriteFile(FileContent: List of [Text]; FileName: Text[2048]; IDReceiver: Text[35]; var ErrorResponse: Text[250]; var FullFileName: Text[2048]): Boolean;
+#pragma warning restore AA0150
     begin
         ShowMessage();
         exit(false);
@@ -84,8 +85,9 @@ codeunit 5079265 "BET FN EDI Unknown Storage" implements "BET FN EDI Storage"
     begin
         ShowMessage();
     end;
-
+#pragma warning disable AA0150
     procedure ArchiveFile(var FullFileName: Text[2048])
+#pragma warning restore AA0150
     begin
         ShowMessage();
     end;

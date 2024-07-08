@@ -99,7 +99,7 @@ table 5138691 "BET FN Admeasurement Scale Txt"
             if TempCommentLine.Find('-') then
                 repeat
                     BETFNAdmeasurementScaleTxt.Init();
-                    BETFNAdmeasurementScaleTxt."Document No." := GetFilter("Document No.");
+                    BETFNAdmeasurementScaleTxt."Document No." := CopyStr(GetFilter("Document No."), 1, MaxStrLen(BETFNAdmeasurementScaleTxt."Document No."));
                     BETFNAdmeasurementScaleTxt."Line No." := BETFNAdmeasurementScaleTxt."Line No." + LineDistance;
                     BETFNAdmeasurementScaleTxt.Description := TempCommentLine.Comment;
                     BETFNAdmeasurementScaleTxt.Insert(true);

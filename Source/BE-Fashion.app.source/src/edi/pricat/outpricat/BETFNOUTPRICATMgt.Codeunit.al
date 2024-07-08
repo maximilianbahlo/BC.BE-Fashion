@@ -44,9 +44,9 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         BETFNEDIStorage: Interface "BET FN EDI Storage";
         ExportingToFileTxt: Label 'Exporting to file';
         ExportFileList: List of [Text];
-        ConstSeparator_L: Text;
-        FileName_L: Text;
-        FullFileName: Text;
+        ConstSeparator_L: Text[10];
+        FileName_L: Text[2048];
+        FullFileName: Text[2048];
         LastReceiverID: Text;
         Line_L: Text;
         ErrorResponse: Text[250];
@@ -733,7 +733,6 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         Item_LT: Record Item;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        Parameter_L: Code[10];
         ErrorText_L: Text;
         ConstMessageName_L: Text[6];
     begin
@@ -759,13 +758,13 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         OUTPRICATLine_LT."Catalog Document No." := SalesLine_PT."Document No.";
         OUTPRICATLine_LT."Message Function Code" := '09';
         OUTPRICATLine_LT."Document Date" := EDIMgt_LC.ConvertInternalDate(WorkDate());
-        OUTPRICATLine_LT."GLN Vendor" := EDIMgt_LC.GetSenderFromEdiPartnerCode(EDIPartner_LT.Code, Parameter_L, ErrorText_L);
+        OUTPRICATLine_LT."GLN Vendor" := EDIMgt_LC.GetSenderFromEdiPartnerCode(EDIPartner_LT.Code, '', ErrorText_L);
         OUTPRICATLine_LT."Additional Partner ID Vendor" := '';
 
         if EDIPartner_LT."OUT PRICAT Customer No." <> '' then
-            OUTPRICATLine_LT."GLN Customer" := EDIMgt_LC.GetGLN(1, EDIPartner_LT."OUT PRICAT Customer No.", '', Parameter_L, ErrorText_L)
+            OUTPRICATLine_LT."GLN Customer" := EDIMgt_LC.GetGLN(1, EDIPartner_LT."OUT PRICAT Customer No.", '', '', ErrorText_L)
         else
-            OUTPRICATLine_LT."GLN Customer" := EDIMgt_LC.GetGLN(1, SalesLine_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+            OUTPRICATLine_LT."GLN Customer" := EDIMgt_LC.GetGLN(1, SalesLine_PT."Sell-to Customer No.", '', '', ErrorText_L);
 
         OUTPRICATLine_LT."Additional Partner ID Customer" := EDIPartner_LT."Additional Partner ID Customer";
         OUTPRICATLine_LT."Product Group Type Code" := '';
@@ -779,7 +778,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         OUTPRICATLine_LT."Position No." := Format(NextLineNo_P);
         OUTPRICATLine_LT."Action Request Code" := '001';
         OUTPRICATLine_LT."Availability Advice Code" := '';
-        OUTPRICATLine_LT.EAN := EAN_LT.Code;
+        OUTPRICATLine_LT.EAN := CopyStr(EAN_LT.Code, 1, MaxStrLen(OUTPRICATLine_LT.EAN));
         OUTPRICATLine_LT."Vendor Item No." := SalesLine_PT."No.";
 
         OUTPRICATLine_LT."Customer Item No." := StrSubstNo(EDIMgt_LC.GetItemReferenceNo(SalesLine_PT."No.", SalesLine_PT."Variant Code",
@@ -788,15 +787,15 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         OUTPRICATLine_LT."Size 2" := SalesLine_PT."BET FN Size";
         OUTPRICATLine_LT."Colour Description" := CopyStr(ColoursAssigned_LT."Colour Description", 1, MaxStrLen(OUTPRICATLine_LT."Colour Description")); //BEDAV BL 02.01.2017 statt: ColoursAssigned_LT."Colour Description";
         OUTPRICATLine_LT."Form-/Model Code" := '';
-        OUTPRICATLine_LT."Tariff No." := Item_LT."Tariff No.";
+        OUTPRICATLine_LT."Tariff No." := CopyStr(Item_LT."Tariff No.", 1, MaxStrLen(OUTPRICATLine_LT."Tariff No."));
         OUTPRICATLine_LT."Serial No." := '';
         OUTPRICATLine_LT."Vendor Item Description" := CopyStr(Item_LT.Description, 1, MaxStrLen(OUTPRICATLine_LT."Vendor Item Description"));
         OUTPRICATLine_LT."Origin Country Code" := EDIMgt_LC.GetEDICountry(Item_LT."Country/Region of Origin Code");
         OUTPRICATLine_LT."Starting Date Availability" := EDIMgt_LC.ConvertInternalDate(EAN_LT."First Possible Order Date");
         OUTPRICATLine_LT."Finish Date Availability" := EDIMgt_LC.ConvertInternalDate(EAN_LT."Last Possible Order Date");
-        OUTPRICATLine_LT."Catalog Price Purchase" := EDIMgt_LC.ConvertInternalPrice(SalesLine_PT."Unit Price");
+        OUTPRICATLine_LT."Catalog Price Purchase" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesLine_PT."Unit Price"), 1, MaxStrLen(OUTPRICATLine_LT."Catalog Price Purchase"));
         OUTPRICATLine_LT."Currency Code (Purch.)" := EDIMgt_LC.GetEDICurrency(SalesLine_PT."Currency Code");
-        OUTPRICATLine_LT."Suggested Retail Price" := EDIMgt_LC.ConvertInternalPrice(SalesLine_PT."BET FN Suggested Retail Price");
+        OUTPRICATLine_LT."Suggested Retail Price" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesLine_PT."BET FN Suggested Retail Price"), 1, MaxStrLen(OUTPRICATLine_LT."Suggested Retail Price"));
         OUTPRICATLine_LT."Currency Code (Sales)" := EDIMgt_LC.GetEDICurrency(SalesLine_PT."Currency Code");
         OUTPRICATLine_LT."Label Price (LCY)" := '';
         OUTPRICATLine_LT."Currency Code (Label)" := EDIMgt_LC.GetEDICurrency(SalesLine_PT."Currency Code");

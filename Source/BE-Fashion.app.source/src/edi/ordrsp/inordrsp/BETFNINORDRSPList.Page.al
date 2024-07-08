@@ -191,7 +191,7 @@ page 5079480 "BET FN IN ORDRSP List"
                 begin
                     INORDRSPHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INORDRSPHeader_LT);
-                    if ConfirmManagement.GetResponse(StrSubstNo(CheckInOrdrspDocQst, INORDRSPHeader_LT.Count(), Rec."No."), false) then begin
+                    if ConfirmManagement.GetResponse(StrSubstNo(CheckInOrdrspDocQst, INORDRSPHeader_LT.Count()), false) then begin
                         //INORDRSPMgt_LC.BatchCheckINORDRSP(INORDRSPHeader_LT);
                         BETFNEDISetup.Get();
                         BETFNEDISetup.TestField("ORDRSP Message name");
@@ -222,7 +222,7 @@ page 5079480 "BET FN IN ORDRSP List"
                     INORDRSPHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INORDRSPHeader_LT);
 
-                    if ConfirmManagement.GetResponse(StrSubstNo(ProcessInOrdrspDocQst, INORDRSPHeader_LT.Count(), Rec."No."), false) then begin
+                    if ConfirmManagement.GetResponse(StrSubstNo(ProcessInOrdrspDocQst, INORDRSPHeader_LT.Count()), false) then begin
                         //INORDRSPMgt_LC.BatchProcessInORDRSP(INORDRSPHeader_LT, false);
                         BETFNEDISetup.Get();
                         BETFNEDISetup.TestField("ORDRSP Message name");

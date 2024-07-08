@@ -39,9 +39,9 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         BETFNEDIStorage: Interface "BET FN EDI Storage";
         ExportingToFileLbl: Label 'Exporting to file';
         ExportFileList: List of [Text];
-        ConstSeparator_L: Text;
-        FileName_L: Text;
-        FullFileName: Text;
+        ConstSeparator_L: Code[10];
+        FileName_L: Text[2048];
+        FullFileName: Text[2048];
         LastReceiverID: Text;
         Line_L: Text;
         ErrorResponse: Text[250];
@@ -224,11 +224,9 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
     var
         ValueEntry_LT: Record "Value Entry";
         Vendor_LT: Record Vendor;
-        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         OUTSLSRPTMgt_LC: Codeunit "BET FN OUT SLSRPT Mgt";
         ValueEntryPerVend_LQ: Query "BET FN ValueEntryPerVend";
         VendorFilter_LFP: FilterPageBuilder;
-        InitializeVendorTxt: Label 'Initialize Vendor %1 - %2: ', Comment = '%1 %2';
         VendorTxt: Label 'Vendor';
     begin
         Clear(VendorFilter_LFP);
@@ -513,7 +511,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
             repeat
                 NextLineNo_L := NextLineNo_L + 10000;
                 NextPosNo_L := NextPosNo_L + 1;
-                CreateSLSRPTLineFromEdiSlsrptExportLine(OUTSLSRPTHeader_LT, EDIExportLine_LT, NextLineNo_L, NextPosNo_L, EDIExportHeader_PT);
+                CreateSLSRPTLineFromEdiSlsrptExportLine2(OUTSLSRPTHeader_LT, EDIExportLine_LT, NextLineNo_L, NextPosNo_L, EDIExportHeader_PT);
             until EDIExportLine_LT.Next() = 0;
         end;
     end;
@@ -594,53 +592,59 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         OUTSLSRPTHeader_PT.Modify();
     end;
 
+    [Obsolete('#32318 Pending removal - Parameter NextLineNo and NextPosNo var property removed -> replaced by procedure CreateSLSRPTLineFromEdiSlsrptExportLine2(..)', '24.2')]
     procedure CreateSLSRPTLineFromEdiSlsrptExportLine(var OUTSLSRPTHeader_PT: Record "BET FN OUT SLSRPT Header"; EDIExportLine_PT: Record "BET FN EDI Export Line"; var NextLineNo_P: Integer; var NextPosNo_P: Integer; var EDIExportHeader_PT: Record "BET FN EDI Export Header")
+    begin
+        CreateSLSRPTLineFromEdiSlsrptExportLine2(OUTSLSRPTHeader_PT, EDIExportLine_PT, NextLineNo_P, NextPosNo_P, EDIExportHeader_PT);
+    end;
+
+    procedure CreateSLSRPTLineFromEdiSlsrptExportLine2(var OUTSLSRPTHeader: Record "BET FN OUT SLSRPT Header"; EDIExportLine: Record "BET FN EDI Export Line"; NextLineNo: Integer; NextPosNo: Integer; var EDIExportHeader: Record "BET FN EDI Export Header")
     var
-        EDIExportEntry_LT: Record "BET FN EDI Export Entry";
-        OUTSLSRPTLine_LT: Record "BET FN OUT SLSRPT Line";
-        Item_LT: Record Item;
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        Parameter_L: Code[10];
-        ErrorText_L: Text;
-        ConstKeyLine_L: Text[6];
+        EDIExportEntry: Record "BET FN EDI Export Entry";
+        OUTSLSRPTLine: Record "BET FN OUT SLSRPT Line";
+        Item: Record Item;
+        EDIMgt: Codeunit "BET FN EDI Mgt";
+        Parameter: Code[10];
+        ErrorText: Text;
+        ConstKeyLine: Text[6];
     begin
         // Neue Funktion zu Erstellung von OUT SLSRPT
 
-        Parameter_L := EDIExportHeader_PT.Brand;
+        Parameter := EDIExportHeader.Brand;
 
-        ConstKeyLine_L := 'ORTSLS';
+        ConstKeyLine := 'ORTSLS';
 
-        OUTSLSRPTLine_LT.Init();
-        OUTSLSRPTLine_LT."Document No." := OUTSLSRPTHeader_PT."No.";
-        OUTSLSRPTLine_LT."Line No." := NextLineNo_P;
-        OUTSLSRPTLine_LT.Insert();
+        OUTSLSRPTLine.Init();
+        OUTSLSRPTLine."Document No." := OUTSLSRPTHeader."No.";
+        OUTSLSRPTLine."Line No." := NextLineNo;
+        OUTSLSRPTLine.Insert();
 
-        OUTSLSRPTLine_LT."GLN Point of Sale" := EDIMgt_LC.GetGLN(2, EDIExportLine_PT."Location Code", '', Parameter_L, ErrorText_L);
-        OUTSLSRPTLine_LT."Sales Period Beginning" := EDIMgt_LC.ConvertInternalDate(EDIExportLine_PT."Posting Date");
-        OUTSLSRPTLine_LT."Sales Period End" := EDIMgt_LC.ConvertInternalDate(EDIExportLine_PT."Posting Date");
+        OUTSLSRPTLine."GLN Point of Sale" := EDIMgt.GetGLN(2, EDIExportLine."Location Code", '', Parameter, ErrorText);
+        OUTSLSRPTLine."Sales Period Beginning" := EDIMgt.ConvertInternalDate(EDIExportLine."Posting Date");
+        OUTSLSRPTLine."Sales Period End" := EDIMgt.ConvertInternalDate(EDIExportLine."Posting Date");
 
-        OUTSLSRPTLine_LT."Record Key" := ConstKeyLine_L;
-        OUTSLSRPTLine_LT."Position No." := Format(NextPosNo_P);
-        OUTSLSRPTLine_LT.EAN := EDIExportLine_PT.EAN;
+        OUTSLSRPTLine."Record Key" := ConstKeyLine;
+        OUTSLSRPTLine."Position No." := Format(NextPosNo);
+        OUTSLSRPTLine.EAN := CopyStr(EDIExportLine.EAN, 1, MaxStrLen(OUTSLSRPTLine.EAN));
 
-        OUTSLSRPTLine_LT."Sales Quantity" := EDIMgt_LC.ConvertInternalQuantity(-EDIExportLine_PT.Quantity);
-        OUTSLSRPTLine_LT."Realized Sales Price" := EDIMgt_LC.ConvertInternalPrice(EDIExportLine_PT."Realized Gross Sales Price");
+        OUTSLSRPTLine."Sales Quantity" := CopyStr(EDIMgt.ConvertInternalQuantity(-EDIExportLine.Quantity), 1, MaxStrLen(OUTSLSRPTLine."Sales Quantity"));
+        OUTSLSRPTLine."Realized Sales Price" := CopyStr(EDIMgt.ConvertInternalPrice(EDIExportLine."Realized Gross Sales Price"), 1, MaxStrLen(OUTSLSRPTLine."Realized Sales Price"));
 
-        if Item_LT.Get(EDIExportLine_PT."Item No.") then;
-        OUTSLSRPTLine_LT."Unit of Measure" := EDIMgt_LC.GetEDIUnitOfMeasure(Item_LT."Base Unit of Measure");
+        if Item.Get(EDIExportLine."Item No.") then;
+        OUTSLSRPTLine."Unit of Measure" := EDIMgt.GetEDIUnitOfMeasure(Item."Base Unit of Measure");
 
-        OUTSLSRPTLine_LT."EDI Export Entry No." := EDIExportLine_PT."Source Entry No.";
+        OUTSLSRPTLine."EDI Export Entry No." := EDIExportLine."Source Entry No.";
 
-        if EDIExportEntry_LT.Get(OUTSLSRPTLine_LT."EDI Export Entry No.") then begin
-            EDIExportEntry_LT."OUT Document Created" := true;
-            EDIExportEntry_LT."OUT Document No." := OUTSLSRPTHeader_PT."No.";
-            EDIExportEntry_LT."OUT Document Creation Date" := WorkDate();
-            EDIExportEntry_LT.Modify();
+        if EDIExportEntry.Get(OUTSLSRPTLine."EDI Export Entry No.") then begin
+            EDIExportEntry."OUT Document Created" := true;
+            EDIExportEntry."OUT Document No." := OUTSLSRPTHeader."No.";
+            EDIExportEntry."OUT Document Creation Date" := WorkDate();
+            EDIExportEntry.Modify();
         end;
 
-        OnBeforeModifyOUTSLSRPTLine(EDIExportLine_PT, OUTSLSRPTLine_LT);
+        OnBeforeModifyOUTSLSRPTLine(EDIExportLine, OUTSLSRPTLine);
 
-        OUTSLSRPTLine_LT.Modify();
+        OUTSLSRPTLine.Modify();
     end;
 
     procedure CheckEDIInformation(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; EDIExportHeader_PT: Record "BET FN EDI Export Header"): Boolean

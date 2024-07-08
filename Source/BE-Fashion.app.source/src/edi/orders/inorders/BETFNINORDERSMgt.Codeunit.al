@@ -66,7 +66,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         ConstKeySum_L: Text[6];
         PreviousRecordKey_L: Text[6];
         RecordKey_L: Text[6];
-        Line_L: Text[1024];
+        Line_L: Text;
     begin
         EDISetup_LT.Get();
         if EDISetup_LT.Separator = '' then
@@ -99,7 +99,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
                     EDIMgt_LC.RemoveBOM(Line_L);
                 // ...BEDAV CZ 14.03.16
 
-                RecordKey_L := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(RecordKey_L));
+                RecordKey_L := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(RecordKey_L));
 
                 if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then
                     if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyHeader_L)) or
@@ -123,11 +123,11 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
                             INORDERSHeaderBuffer_LT."Event No." := EDIEventJournal_LT."Event No.";
 
                             INORDERSHeaderBuffer_LT."Record Key" := RecordKey_L;
-                            INORDERSHeaderBuffer_LT."Message Name" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeaderBuffer_LT."Message Name"));
-                            INORDERSHeaderBuffer_LT."Message Version" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeaderBuffer_LT."Message Version"));
-                            INORDERSHeaderBuffer_LT."Message Release" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeaderBuffer_LT."Message Release"));
-                            INORDERSHeaderBuffer_LT."ID Receiver" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeaderBuffer_LT."ID Receiver"));
-                            INORDERSHeaderBuffer_LT."ID Sender" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeaderBuffer_LT."ID Sender"));
+                            INORDERSHeaderBuffer_LT."Message Name" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeaderBuffer_LT."Message Name"));
+                            INORDERSHeaderBuffer_LT."Message Version" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeaderBuffer_LT."Message Version"));
+                            INORDERSHeaderBuffer_LT."Message Release" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeaderBuffer_LT."Message Release"));
+                            INORDERSHeaderBuffer_LT."ID Receiver" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeaderBuffer_LT."ID Receiver"));
+                            INORDERSHeaderBuffer_LT."ID Sender" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeaderBuffer_LT."ID Sender"));
                         end;
                     ConstKeyHeader_L:
                         begin
@@ -143,33 +143,33 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
                             NextLineNo_L := 10000;
 
                             INORDERSHeader_LT."Record Key 2" := RecordKey_L;
-                            INORDERSHeader_LT."Order Type Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Order Type Code"));
-                            INORDERSHeader_LT."Order No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Order No."));
-                            INORDERSHeader_LT."Blanket Order No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Blanket Order No."));
-                            INORDERSHeader_LT."Message Function Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Message Function Code"));
-                            INORDERSHeader_LT."Order Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Order Date"));
-                            INORDERSHeader_LT."First Delivery Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."First Delivery Date"));
-                            INORDERSHeader_LT."Last Delivery Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Last Delivery Date"));
-                            INORDERSHeader_LT."GLN Vendor" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."GLN Vendor"));
-                            INORDERSHeader_LT."GLN Invoicing Party" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."GLN Invoicing Party"));
-                            INORDERSHeader_LT."GLN Customer" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."GLN Customer"));
-                            INORDERSHeader_LT."GLN Invoice Recipient" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."GLN Invoice Recipient"));
-                            INORDERSHeader_LT."GLN Consignee" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."GLN Consignee"));
-                            INORDERSHeader_LT."Sales Campaign Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Sales Campaign Code"));
-                            INORDERSHeader_LT."Price Catalog Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Price Catalog Code"));
-                            INORDERSHeader_LT."Currency Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Currency Code"));
-                            INORDERSHeader_LT."GLN Distributive Channel" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."GLN Distributive Channel"));
-                            INORDERSHeader_LT."Purchasing Dept. Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Purchasing Dept. Code"));
-                            INORDERSHeader_LT."Contact Customer" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Contact Customer"));
-                            INORDERSHeader_LT."Vendor Account No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Vendor Account No."));
-                            INORDERSHeader_LT."Valuta Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Valuta Date"));
-                            INORDERSHeader_LT."Type Of Shipping" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Type Of Shipping"));
-                            INORDERSHeader_LT."Carrier Name" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Carrier Name"));
-                            INORDERSHeader_LT."Consignee Name" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Consignee Name"));
-                            INORDERSHeader_LT."Consignee Address" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Consignee Address"));
-                            INORDERSHeader_LT."Consignee City" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Consignee City"));
-                            INORDERSHeader_LT."Consignee Post Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Consignee Post Code"));
-                            INORDERSHeader_LT."Remain Correction Indicator" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Remain Correction Indicator"));
+                            INORDERSHeader_LT."Order Type Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Order Type Code"));
+                            INORDERSHeader_LT."Order No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Order No."));
+                            INORDERSHeader_LT."Blanket Order No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Blanket Order No."));
+                            INORDERSHeader_LT."Message Function Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Message Function Code"));
+                            INORDERSHeader_LT."Order Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Order Date"));
+                            INORDERSHeader_LT."First Delivery Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."First Delivery Date"));
+                            INORDERSHeader_LT."Last Delivery Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Last Delivery Date"));
+                            INORDERSHeader_LT."GLN Vendor" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."GLN Vendor"));
+                            INORDERSHeader_LT."GLN Invoicing Party" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."GLN Invoicing Party"));
+                            INORDERSHeader_LT."GLN Customer" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."GLN Customer"));
+                            INORDERSHeader_LT."GLN Invoice Recipient" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."GLN Invoice Recipient"));
+                            INORDERSHeader_LT."GLN Consignee" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."GLN Consignee"));
+                            INORDERSHeader_LT."Sales Campaign Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Sales Campaign Code"));
+                            INORDERSHeader_LT."Price Catalog Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Price Catalog Code"));
+                            INORDERSHeader_LT."Currency Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Currency Code"));
+                            INORDERSHeader_LT."GLN Distributive Channel" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."GLN Distributive Channel"));
+                            INORDERSHeader_LT."Purchasing Dept. Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Purchasing Dept. Code"));
+                            INORDERSHeader_LT."Contact Customer" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Contact Customer"));
+                            INORDERSHeader_LT."Vendor Account No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Vendor Account No."));
+                            INORDERSHeader_LT."Valuta Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Valuta Date"));
+                            INORDERSHeader_LT."Type Of Shipping" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Type Of Shipping"));
+                            INORDERSHeader_LT."Carrier Name" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Carrier Name"));
+                            INORDERSHeader_LT."Consignee Name" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Consignee Name"));
+                            INORDERSHeader_LT."Consignee Address" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Consignee Address"));
+                            INORDERSHeader_LT."Consignee City" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Consignee City"));
+                            INORDERSHeader_LT."Consignee Post Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Consignee Post Code"));
+                            INORDERSHeader_LT."Remain Correction Indicator" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Remain Correction Indicator"));
                             INORDERSHeader_LT.Modify();
                         end;
                     ConstKeyLine_L:
@@ -180,33 +180,33 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
                             NextLineNo_L := NextLineNo_L + 10000;
 
                             INORDERSLine_LT."Record Key" := RecordKey_L;
-                            INORDERSLine_LT."Position No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Position No."));
-                            INORDERSLine_LT."Flag Main-/Sub Item" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Flag Main-/Sub Item"));
-                            INORDERSLine_LT.EAN := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT.EAN));
-                            INORDERSLine_LT."Vendor Item No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Vendor Item No."));
-                            INORDERSLine_LT."Customer Item No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Customer Item No."));
-                            INORDERSLine_LT.Size := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT.Size));
-                            INORDERSLine_LT.Colour := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT.Colour));
-                            INORDERSLine_LT."Colour Description" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Colour Description"));
-                            INORDERSLine_LT."Item Description" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Item Description"));
-                            INORDERSLine_LT."Order Quantity" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Order Quantity"));
-                            INORDERSLine_LT."Unit of Measure" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Unit of Measure"));
-                            INORDERSLine_LT."Net Price" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Net Price"));
-                            INORDERSLine_LT."Suggested Retail Price" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Suggested Retail Price"));
-                            INORDERSLine_LT."Form-/Model Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Form-/Model Code"));
-                            INORDERSLine_LT."Form-/Model Description" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Form-/Model Description"));
-                            INORDERSLine_LT."Number of Packages" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Number of Packages"));
-                            INORDERSLine_LT."Packing Type" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Packing Type"));
-                            INORDERSLine_LT."Stock No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Stock No."));
-                            INORDERSLine_LT."GLN Branch" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."GLN Branch"));
+                            INORDERSLine_LT."Position No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Position No."));
+                            INORDERSLine_LT."Flag Main-/Sub Item" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Flag Main-/Sub Item"));
+                            INORDERSLine_LT.EAN := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT.EAN));
+                            INORDERSLine_LT."Vendor Item No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Vendor Item No."));
+                            INORDERSLine_LT."Customer Item No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Customer Item No."));
+                            INORDERSLine_LT.Size := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT.Size));
+                            INORDERSLine_LT.Colour := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT.Colour));
+                            INORDERSLine_LT."Colour Description" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Colour Description"));
+                            INORDERSLine_LT."Item Description" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Item Description"));
+                            INORDERSLine_LT."Order Quantity" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Order Quantity"));
+                            INORDERSLine_LT."Unit of Measure" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Unit of Measure"));
+                            INORDERSLine_LT."Net Price" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Net Price"));
+                            INORDERSLine_LT."Suggested Retail Price" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Suggested Retail Price"));
+                            INORDERSLine_LT."Form-/Model Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Form-/Model Code"));
+                            INORDERSLine_LT."Form-/Model Description" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Form-/Model Description"));
+                            INORDERSLine_LT."Number of Packages" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Number of Packages"));
+                            INORDERSLine_LT."Packing Type" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Packing Type"));
+                            INORDERSLine_LT."Stock No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."Stock No."));
+                            INORDERSLine_LT."GLN Branch" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSLine_LT."GLN Branch"));
                             INORDERSLine_LT."Origin EAN" := INORDERSLine_LT.EAN; //BEDAV BL 06.05.2016
                             INORDERSLine_LT.Insert();
                         end;
                     ConstKeySum_L:
                         begin
                             INORDERSHeader_LT."Record Key 3" := RecordKey_L;
-                            INORDERSHeader_LT."Number of Lines" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Number of Lines"));
-                            INORDERSHeader_LT."Total Order Quantity" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Total Order Quantity"));
+                            INORDERSHeader_LT."Number of Lines" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Number of Lines"));
+                            INORDERSHeader_LT."Total Order Quantity" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INORDERSHeader_LT."Total Order Quantity"));
                             INORDERSHeader_LT.Modify();
                         end;
                     else begin
@@ -366,7 +366,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
         //### KOPF (Übertragung) ###
         //Empfänger ID
-        if INORDERSHeader_PT."ID Receiver" <> EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L) then begin
+        if INORDERSHeader_PT."ID Receiver" <> EDIMgt_LC.GetGLN(5, '', '', '', ErrorText_L) then begin
             INORDERSHeader_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup_LT."IN ORDERS ID Receiver NotValid", ErrorText_L, INORDERSHeader_PT.FieldCaption("ID Receiver"));
         end;
@@ -513,7 +513,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         end;
 
         //Nettopreis prüfen
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INORDERSLine_PT."Net Price")) and (DecimalBuffer_L >= 0) then begin
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INORDERSLine_PT."Net Price", 0)) and (DecimalBuffer_L >= 0) then begin
             if EDIPartner_LT.Get(INORDERSHeader_PT."EDI Partner Code") and EDIPartner_LT."Use IN ORDERS Prices" then
                 INORDERSLine_PT."Net Price (internal)" := DecimalBuffer_L
             else
@@ -1016,7 +1016,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         InOrdersLine_PT.TestField("Ignore Line", false);
 
         if Page.RunModal(0, EAN_LT) = Action::LookupOK then begin
-            InOrdersLine_PT.EAN := EAN_LT.Code;
+            InOrdersLine_PT.EAN := CopyStr(EAN_LT.Code, 1, MaxStrLen(InOrdersLine_PT.EAN));
             InOrdersLine_PT.Modify();
         end;
     end;

@@ -38,11 +38,11 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         ConstKeyLine_L: Text[6];
         PreviousRecordKey_L: Text[6];
         RecordKey_L: Text[6];
-        Line_L: Text[1024];
+        Line_L: Text;
     begin
         EDISetup_LT.Get();
-                   if EDISetup_LT.Separator = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
+        if EDISetup_LT.Separator = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
         ConstSeparator_L := EDISetup_LT.Separator;
         ConstKeyInformation_L := 'BTEEDI';
         ConstKeyHeader_L := 'KOPINR';
@@ -70,7 +70,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                     EDIMgt_LC.RemoveBOM(Line_L);
                 // ... BEDAV CZ 14.03.16
 
-                RecordKey_L := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(RecordKey_L));
+                RecordKey_L := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(RecordKey_L));
 
                 if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then
                     if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyHeader_L)) or
@@ -92,11 +92,11 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                             ININVRPTHeaderBuffer_LT."Event No." := EDIEventJournal_LT."Event No.";
 
                             ININVRPTHeaderBuffer_LT."Record Key" := RecordKey_L;
-                            ININVRPTHeaderBuffer_LT."Message Name" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeaderBuffer_LT."Message Name"));
-                            ININVRPTHeaderBuffer_LT."Message Version" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeaderBuffer_LT."Message Version"));
-                            ININVRPTHeaderBuffer_LT."Message Release" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeaderBuffer_LT."Message Release"));
-                            ININVRPTHeaderBuffer_LT."ID Receiver" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeaderBuffer_LT."ID Receiver"));
-                            ININVRPTHeaderBuffer_LT."ID Sender" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeaderBuffer_LT."ID Sender"));
+                            ININVRPTHeaderBuffer_LT."Message Name" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeaderBuffer_LT."Message Name"));
+                            ININVRPTHeaderBuffer_LT."Message Version" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeaderBuffer_LT."Message Version"));
+                            ININVRPTHeaderBuffer_LT."Message Release" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeaderBuffer_LT."Message Release"));
+                            ININVRPTHeaderBuffer_LT."ID Receiver" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeaderBuffer_LT."ID Receiver"));
+                            ININVRPTHeaderBuffer_LT."ID Sender" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeaderBuffer_LT."ID Sender"));
                         end;
                     ConstKeyHeader_L:
                         begin
@@ -111,22 +111,22 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                             NextLineNo_L := 10000;
 
                             ININVRPTHeader_LT."Record Key 2" := RecordKey_L;
-                            ININVRPTHeader_LT."Inventory Report No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."Inventory Report No."));
-                            ININVRPTHeader_LT."Document Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."Document Date"));
-                            ININVRPTHeader_LT."Inventory Report Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."Inventory Report Date"));
-                            ININVRPTHeader_LT."Start Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."Start Date"));
-                            ININVRPTHeader_LT."End Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."End Date"));
-                            ININVRPTHeader_LT."GLN Seller" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."GLN Seller"));
-                            ININVRPTHeader_LT."GLN Supplier" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."GLN Supplier"));
-                            ININVRPTHeader_LT."GLN Reporter" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."GLN Reporter"));
-                            ININVRPTHeader_LT."Purchasing Department" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."Purchasing Department"));
-                            ININVRPTHeader_LT."GLN Location" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."GLN Location"));
-                            ININVRPTHeader_LT."Report Document Type" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."Report Document Type"));
-                            ININVRPTHeader_LT."GLN Sender Location" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."GLN Sender Location"));
-                            ININVRPTHeader_LT."GLN Receiver Location" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."GLN Receiver Location"));
-                            ININVRPTHeader_LT."Transfer Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."Transfer Date"));
-                            ININVRPTHeader_LT."Department of Branch Inv. Rep." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."Department of Branch Inv. Rep."));
-                            ININVRPTHeader_LT."Department of Receiving Branch" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."Department of Receiving Branch"));
+                            ININVRPTHeader_LT."Inventory Report No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."Inventory Report No."));
+                            ININVRPTHeader_LT."Document Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."Document Date"));
+                            ININVRPTHeader_LT."Inventory Report Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."Inventory Report Date"));
+                            ININVRPTHeader_LT."Start Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."Start Date"));
+                            ININVRPTHeader_LT."End Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."End Date"));
+                            ININVRPTHeader_LT."GLN Seller" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."GLN Seller"));
+                            ININVRPTHeader_LT."GLN Supplier" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."GLN Supplier"));
+                            ININVRPTHeader_LT."GLN Reporter" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."GLN Reporter"));
+                            ININVRPTHeader_LT."Purchasing Department" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."Purchasing Department"));
+                            ININVRPTHeader_LT."GLN Location" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."GLN Location"));
+                            ININVRPTHeader_LT."Report Document Type" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."Report Document Type"));
+                            ININVRPTHeader_LT."GLN Sender Location" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."GLN Sender Location"));
+                            ININVRPTHeader_LT."GLN Receiver Location" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."GLN Receiver Location"));
+                            ININVRPTHeader_LT."Transfer Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."Transfer Date"));
+                            ININVRPTHeader_LT."Department of Branch Inv. Rep." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."Department of Branch Inv. Rep."));
+                            ININVRPTHeader_LT."Department of Receiving Branch" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTHeader_LT."Department of Receiving Branch"));
                             ININVRPTHeader_LT.Modify();
                         end;
                     ConstKeyLine_L:
@@ -137,26 +137,26 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                             NextLineNo_L := NextLineNo_L + 10000;
 
                             ININVRPTLine_LT."Record Key" := RecordKey_L;
-                            ININVRPTLine_LT.EAN := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT.EAN));
-                            ININVRPTLine_LT."Vendor Item No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Vendor Item No."));
-                            ININVRPTLine_LT."Customer Item No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Customer Item No."));
-                            ININVRPTLine_LT.Size := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT.Size));
-                            ININVRPTLine_LT.Colour := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT.Colour));
-                            ININVRPTLine_LT."Colour Description" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Colour Description"));
-                            ININVRPTLine_LT."Current Inventory" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Current Inventory"));
-                            ININVRPTLine_LT."Inventory Withdraw Quantity" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Inventory Withdraw Quantity"));
-                            ININVRPTLine_LT."Outstanding Quantity" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Outstanding Quantity"));
-                            ININVRPTLine_LT."Shortfall Quantity" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Shortfall Quantity"));
-                            ININVRPTLine_LT.Receipts := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT.Receipts));
-                            ININVRPTLine_LT."Inventory Movement Quantity" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Inventory Movement Quantity"));
-                            ININVRPTLine_LT."Returned Quantity" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Returned Quantity"));
-                            ININVRPTLine_LT."Inventory Correction Quantity" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Inventory Correction Quantity"));
-                            ININVRPTLine_LT."Reserved Quantity" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Reserved Quantity"));
-                            ININVRPTLine_LT."Available Quantity" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Available Quantity"));
-                            ININVRPTLine_LT."Return Customer" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Return Customer"));
-                            ININVRPTLine_LT."Return Central Whse. to Vendor" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Return Central Whse. to Vendor"));
-                            ININVRPTLine_LT."Exchange Quantity Branch" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Exchange Quantity Branch"));
-                            ININVRPTLine_LT."Realized Gross Sales Price" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Realized Gross Sales Price"));
+                            ININVRPTLine_LT.EAN := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT.EAN));
+                            ININVRPTLine_LT."Vendor Item No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Vendor Item No."));
+                            ININVRPTLine_LT."Customer Item No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Customer Item No."));
+                            ININVRPTLine_LT.Size := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT.Size));
+                            ININVRPTLine_LT.Colour := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT.Colour));
+                            ININVRPTLine_LT."Colour Description" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Colour Description"));
+                            ININVRPTLine_LT."Current Inventory" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Current Inventory"));
+                            ININVRPTLine_LT."Inventory Withdraw Quantity" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Inventory Withdraw Quantity"));
+                            ININVRPTLine_LT."Outstanding Quantity" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Outstanding Quantity"));
+                            ININVRPTLine_LT."Shortfall Quantity" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Shortfall Quantity"));
+                            ININVRPTLine_LT.Receipts := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT.Receipts));
+                            ININVRPTLine_LT."Inventory Movement Quantity" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Inventory Movement Quantity"));
+                            ININVRPTLine_LT."Returned Quantity" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Returned Quantity"));
+                            ININVRPTLine_LT."Inventory Correction Quantity" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Inventory Correction Quantity"));
+                            ININVRPTLine_LT."Reserved Quantity" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Reserved Quantity"));
+                            ININVRPTLine_LT."Available Quantity" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Available Quantity"));
+                            ININVRPTLine_LT."Return Customer" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Return Customer"));
+                            ININVRPTLine_LT."Return Central Whse. to Vendor" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Return Central Whse. to Vendor"));
+                            ININVRPTLine_LT."Exchange Quantity Branch" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Exchange Quantity Branch"));
+                            ININVRPTLine_LT."Realized Gross Sales Price" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVRPTLine_LT."Realized Gross Sales Price"));
                             ININVRPTLine_LT."Origin EAN" := ININVRPTLine_LT.EAN;
                             ININVRPTLine_LT.Insert();
                         end;
@@ -440,7 +440,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                                                 EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
                 end;
         if ININVRPTHeader_PT."Process Inventory" then
-            if not CheckExistingPhysInventoryOrder(ININVRPTHeader_PT, ErrorText_L) then begin
+            if not CheckExistingPhysInventoryOrder2(ININVRPTHeader_PT, ErrorText_L) then begin
                 ININVRPTHeader_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Header", ININVRPTHeader_PT."No.", 0,
                                                   EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
@@ -613,7 +613,6 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         EDIPartner_LT: Record "BET FN EDI Partner";
         EDIPartnerINVRPTDocType_LT: Record "BET FN EDI Ptnr INVRPT Doc Typ";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        LocationMandatory_L: Boolean;
         EDIPartner_L: Code[10];
         LocationCode_L: Code[10];
         CustomerNo_L: Code[20];
@@ -689,13 +688,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
           ININVRPTHeader_PT."Process Returned Quantity" or
           ININVRPTHeader_PT."Process Inventory Withdraw"
         then begin
-            LocationMandatory_L := ININVRPTHeader_PT."Process Inventory" or
-                                   ININVRPTHeader_PT."Process Transit Transfer" or
-                                   ININVRPTHeader_PT."Process Inventory Correction" or
-                                   ININVRPTHeader_PT."Process Returned Quantity" or
-                                   ININVRPTHeader_PT."Process Inventory Withdraw";
-
-            if not GetCustomerLocationFromGLN(ININVRPTHeader_PT."GLN Location", CustomerNo_L, LocationCode_L, EDIPartner_L, ErrorText_L) then begin
+            if not GetCustomerLocationFromGLN2(ININVRPTHeader_PT."GLN Location", CustomerNo_L, LocationCode_L, EDIPartner_L, ErrorText_L) then begin
                 ININVRPTHeader_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Header", ININVRPTHeader_PT."No.", 0,
                                                   EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, ININVRPTHeader_PT.FieldCaption("GLN Location"));
@@ -706,13 +699,13 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
         //3. Umlagerung
         if ININVRPTHeader_PT."Process Transfer" then begin
-            if not GetCustomerLocationFromGLN(ININVRPTHeader_PT."GLN Sender Location", CustomerNo_L, LocationCode_L, EDIPartner_L, ErrorText_L) then begin
+            if not GetCustomerLocationFromGLN2(ININVRPTHeader_PT."GLN Sender Location", CustomerNo_L, LocationCode_L, EDIPartner_L, ErrorText_L) then begin
                 ININVRPTHeader_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Header", ININVRPTHeader_PT."No.", 0,
                                                   EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, ININVRPTHeader_PT.FieldCaption("GLN Sender Location"));
             end;
             ININVRPTHeader_PT."Transfer-From Loc. Code (int.)" := LocationCode_L;
-            if not GetCustomerLocationFromGLN(ININVRPTHeader_PT."GLN Receiver Location", CustomerNo_L, LocationCode_L, EDIPartner_L, ErrorText_L) then begin
+            if not GetCustomerLocationFromGLN2(ININVRPTHeader_PT."GLN Receiver Location", CustomerNo_L, LocationCode_L, EDIPartner_L, ErrorText_L) then begin
                 ININVRPTHeader_PT."Has Error" := true;
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Header", ININVRPTHeader_PT."No.", 0,
                                                   EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, ININVRPTHeader_PT.FieldCaption("GLN Receiver Location"));
@@ -738,7 +731,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         ErrorText_L: Text;
     begin
         Clear(EDIMgt_LC);
-        Parameter_L := Parameter_P;
+        Parameter_L := CopyStr(Parameter_P, 1, MaxStrLen(Parameter_L));
         EDIMgt_LC.GetInternalParticipantNo4(GLN_P, 1, Parameter_L, InternalParticipantNo_L, ErrorText_L);
         if ErrorText_L <> '' then begin
             EDIPartner_P := '';
@@ -749,6 +742,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         exit(true);
     end;
 
+    [Obsolete('#32318 Pending removal - Parameter EDIPartner_P -> var removed  ', '24.2')]
     procedure GetCustomerLocationFromGLN(GLN_P: Text[13]; var CustomerNo_P: Code[20]; var LocationCode_P: Code[10]; var EDIPartner_P: Code[10]; var ErrorText_P: Text): Boolean
     var
         Customer_LT: Record Customer;
@@ -785,6 +779,41 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         exit(false);
     end;
 
+    procedure GetCustomerLocationFromGLN2(GLN: Text[13]; var CustomerNo: Code[20]; var LocationCode: Code[10]; EDIPartner: Code[10]; var ErrorText: Text): Boolean
+    var
+        Customer: Record Customer;
+        EDIMgt: Codeunit "BET FN EDI Mgt";
+        Parameter: Code[10];
+        InternalParticipantNo: Code[20];
+        CouldNotFindErr: Label 'Could not find %1 or %2 in %3 %4', Comment = 'DEU=%1 oder %2 für %3 %4 konnte nicht ermittelt werden;ENU=Could not find %1 or %2 in %3 %4';
+    begin
+
+        LocationCode := '';
+        CustomerNo := '';
+
+        EDIMgt.GetInternalParticipantNo4(GLN, 1, Parameter, InternalParticipantNo, ErrorText);
+        if ErrorText <> '' then begin
+            LocationCode := '';
+            exit(false);
+        end else
+            if not Customer.Get(InternalParticipantNo) then
+                exit(false);
+
+        if (Customer."BET FN Transfer Cust Loc Code" <> '') or (Customer."BET FN Shadow Location Code" <> '') then begin
+            LocationCode := Customer."BET FN Transfer Cust Loc Code";
+            if LocationCode = '' then
+                LocationCode := Customer."BET FN Shadow Location Code";
+            CustomerNo := Customer."No.";
+            exit(true);
+        end else begin
+            ErrorText := StrSubstNo(CouldNotFindErr, Customer.FieldCaption("BET FN Transfer Cust Loc Code"), Customer.FieldCaption("BET FN Shadow Location Code"), Customer.TableCaption(), Customer."No.");
+            exit(false);
+        end;
+
+        exit(false);
+    end;
+
+    [Obsolete('#32318 Pending removal - Parameter ErrorText_P length 80 -> Inf.', '24.2')]
     procedure CheckExistingPhysInventoryOrder(ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; var ErrorText_P: Text[80]): Boolean
     var
         PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
@@ -814,6 +843,37 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
             end;
         exit(true);
     end;
+
+    procedure CheckExistingPhysInventoryOrder2(ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; var ErrorText_P: Text): Boolean
+    var
+        PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
+        IsDifferentToINVRPTErr: Label '%1 from existing Phys. Inventory Order is different to INVRPT.', Comment = '%1';
+    begin
+        PhysInventoryOrderHeader_LT.Reset();
+        PhysInventoryOrderHeader_LT.SetRange("Location Code", ININVRPTHeader_PT."Location Code (internal)");
+        if PhysInventoryOrderHeader_LT.FindFirst() then
+            if ININVRPTHeader_PT."New Posting Date" <> 0D then begin
+                if PhysInventoryOrderHeader_LT."Order Date" <> ININVRPTHeader_PT."New Posting Date" then begin
+                    ErrorText_P := StrSubstNo(IsDifferentToINVRPTErr, PhysInventoryOrderHeader_LT.FieldCaption("Order Date"));
+                    exit(false);
+                end;
+                if PhysInventoryOrderHeader_LT."Posting Date" <> ININVRPTHeader_PT."New Posting Date" then begin
+                    ErrorText_P := StrSubstNo(IsDifferentToINVRPTErr, PhysInventoryOrderHeader_LT.FieldCaption("Posting Date"));
+                    exit(false);
+                end;
+            end else begin
+                if PhysInventoryOrderHeader_LT."Order Date" <> ININVRPTHeader_PT."Inventory Report Date (int.)" then begin
+                    ErrorText_P := StrSubstNo(IsDifferentToINVRPTErr, PhysInventoryOrderHeader_LT.FieldCaption("Order Date"));
+                    exit(false);
+                end;
+                if PhysInventoryOrderHeader_LT."Posting Date" <> ININVRPTHeader_PT."Inventory Report Date (int.)" then begin
+                    ErrorText_P := StrSubstNo(IsDifferentToINVRPTErr, PhysInventoryOrderHeader_LT.FieldCaption("Posting Date"));
+                    exit(false);
+                end;
+            end;
+        exit(true);
+    end;
+
 
     procedure BatchProcessInInvrpt(var ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; FileImport_P: Boolean)
     var
@@ -1789,7 +1849,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         ININVRPTHeader_LT.TestField("Document created", false);
 
         if Page.RunModal(0, EAN_LT) = Action::LookupOK then begin
-            ININVRPTLine_LT.EAN := EAN_LT.Code;
+            ININVRPTLine_LT.EAN := CopyStr(EAN_LT.Code, 1, MaxStrLen(ININVRPTLine_LT.EAN));
             ININVRPTLine_LT.Modify();
         end;
     end;

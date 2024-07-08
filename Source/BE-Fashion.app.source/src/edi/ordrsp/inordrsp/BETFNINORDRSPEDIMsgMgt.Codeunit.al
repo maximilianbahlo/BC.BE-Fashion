@@ -7,7 +7,7 @@ codeunit 5079341 "BET FN IN ORDRSP EDI Msg. Mgt." implements "BET FN IN EDI Mess
         BETFNINORDRSPMgt: Codeunit "BET FN IN ORDRSP Mgt";
     begin
         BETFNINORDRSPMgt.SetHideDialog(HideDialog);
-        BETFNINORDRSPMgt.ImportFromFile2(FileName);
+        BETFNINORDRSPMgt.ImportFromFile2(CopyStr(FileName, 1, 2048));
     end;
 
     procedure Check(var RecordVariant: Variant; HideDialog: Boolean)

@@ -451,7 +451,13 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         PrintMatrixContainer_PTT.CompanyPhone_Caption := TelTxt;
         PrintMatrixContainer_PTT."CompanyE-Mail" := CompanyInformation_LT."E-Mail";
         PrintMatrixContainer_PTT."CompanyE-Mail_Caption" := EmailTxt;
+#if not CLEAN24
+#pragma warning disable AL0432
+#endif
         PrintMatrixContainer_PTT.CompanyHomePage := CompanyInformation_LT."Home Page";
+#if not CLEAN24
+#pragma warning restore AL0432
+#endif
         PrintMatrixContainer_PTT.CompanyHomePage_Caption := WebTxt;
         PrintMatrixContainer_PTT.CompanyFax := CompanyInformation_LT."Fax No.";
         PrintMatrixContainer_PTT.CompanyFax_Caption := FaxNoTxt;
@@ -519,11 +525,11 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         VATNoTxt: Label 'VAT No.';
     begin
         PrintMatrixContainer_PTT.BuyFromSellToNo := PurchaseHeader_PT."Buy-from Vendor No.";
-        PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := PurchaseHeader_PT.FieldCaption("Buy-from Vendor No.");
+        PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := CopyStr(PurchaseHeader_PT.FieldCaption("Buy-from Vendor No."), 1, MaxStrLen(PrintMatrixContainer_PTT.BuyFromSellToNo_Caption));
         PrintMatrixContainer_PTT.PayToBillToNo := PurchaseHeader_PT."Pay-to Vendor No.";
-        PrintMatrixContainer_PTT.PayToBillToNo_Caption := PurchaseHeader_PT.FieldCaption("Pay-to Vendor No.");
+        PrintMatrixContainer_PTT.PayToBillToNo_Caption := CopyStr(PurchaseHeader_PT.FieldCaption("Pay-to Vendor No."), 1, MaxStrLen(PrintMatrixContainer_PTT.PayToBillToNo_Caption));
         PrintMatrixContainer_PTT.DocInfoDocumentDate := Format(PurchaseHeader_PT."Order Date", 0, 4);
-        PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption := PurchaseHeader_PT.FieldCaption("Order Date");
+        PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption := CopyStr(PurchaseHeader_PT.FieldCaption("Order Date"), 1, MaxStrLen(PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption));
 
         PrintMatrixContainer_PTT.DocInfoVAT_Caption := VATNoTxt;
         PrintMatrixContainer_PTT.DocInfoVAT := PurchaseHeader_PT."VAT Registration No.";
@@ -537,11 +543,11 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         VatNoTxt: Label 'VAT No.';
     begin
         PrintMatrixContainer_PTT.BuyFromSellToNo := PurchInvHeader_PT."Buy-from Vendor No.";
-        PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := PurchInvHeader_PT.FieldCaption("Buy-from Vendor No.");
+        PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := CopyStr(PurchInvHeader_PT.FieldCaption("Buy-from Vendor No."), 1, MaxStrLen(PrintMatrixContainer_PTT.BuyFromSellToNo_Caption));
         PrintMatrixContainer_PTT.PayToBillToNo := PurchInvHeader_PT."Pay-to Vendor No.";
-        PrintMatrixContainer_PTT.PayToBillToNo_Caption := PurchInvHeader_PT.FieldCaption("Pay-to Vendor No.");
+        PrintMatrixContainer_PTT.PayToBillToNo_Caption := CopyStr(PurchInvHeader_PT.FieldCaption("Pay-to Vendor No."), 1, MaxStrLen(PrintMatrixContainer_PTT.PayToBillToNo_Caption));
         PrintMatrixContainer_PTT.DocInfoDocumentDate := Format(PurchInvHeader_PT."Posting Date", 0, 4);
-        PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption := PurchInvHeader_PT.FieldCaption("Posting Date");
+        PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption := CopyStr(PurchInvHeader_PT.FieldCaption("Posting Date"), 1, MaxStrLen(PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption));
 
         PrintMatrixContainer_PTT.DocInfoVAT_Caption := VatNoTxt;
         PrintMatrixContainer_PTT.DocInfoVAT := PurchInvHeader_PT."VAT Registration No.";
@@ -552,11 +558,11 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         VATNoTxt: Label 'VAT No.';
     begin
         PrintMatrixContainer_PTT.BuyFromSellToNo := PurchCrMemoHdr_PT."Buy-from Vendor No.";
-        PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := PurchCrMemoHdr_PT.FieldCaption("Buy-from Vendor No.");
+        PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := CopyStr(PurchCrMemoHdr_PT.FieldCaption("Buy-from Vendor No."), 1, MaxStrLen(PrintMatrixContainer_PTT.BuyFromSellToNo_Caption));
         PrintMatrixContainer_PTT.PayToBillToNo := PurchCrMemoHdr_PT."Pay-to Vendor No.";
-        PrintMatrixContainer_PTT.PayToBillToNo_Caption := PurchCrMemoHdr_PT.FieldCaption("Pay-to Vendor No.");
+        PrintMatrixContainer_PTT.PayToBillToNo_Caption := CopyStr(PurchCrMemoHdr_PT.FieldCaption("Pay-to Vendor No."), 1, MaxStrLen(PrintMatrixContainer_PTT.PayToBillToNo_Caption));
         PrintMatrixContainer_PTT.DocInfoDocumentDate := Format(PurchCrMemoHdr_PT."Posting Date", 0, 4);
-        PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption := PurchCrMemoHdr_PT.FieldCaption("Posting Date");
+        PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption := CopyStr(PurchCrMemoHdr_PT.FieldCaption("Posting Date"), 1, MaxStrLen(PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption));
 
         PrintMatrixContainer_PTT.DocInfoVAT_Caption := VATNoTxt;
         PrintMatrixContainer_PTT.DocInfoVAT := PurchCrMemoHdr_PT."VAT Registration No.";
@@ -572,11 +578,11 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         VATNoTxt: Label 'VAT No.';
     begin
         PrintMatrixContainer_PTT.BuyFromSellToNo := SalesHeader_PT."Sell-to Customer No.";
-        PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := SalesHeader_PT.FieldCaption("Sell-to Customer No.");
+        PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := CopyStr(SalesHeader_PT.FieldCaption("Sell-to Customer No."), 1, MaxStrLen(PrintMatrixContainer_PTT.BuyFromSellToNo_Caption));
         PrintMatrixContainer_PTT.PayToBillToNo := SalesHeader_PT."Bill-to Customer No.";
-        PrintMatrixContainer_PTT.PayToBillToNo_Caption := SalesHeader_PT.FieldCaption("Bill-to Customer No.");
+        PrintMatrixContainer_PTT.PayToBillToNo_Caption := CopyStr(SalesHeader_PT.FieldCaption("Bill-to Customer No."), 1, MaxStrLen(PrintMatrixContainer_PTT.PayToBillToNo_Caption));
         PrintMatrixContainer_PTT.DocInfoDocumentDate := Format(SalesHeader_PT."Order Date", 0, 4);
-        PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption := SalesHeader_PT.FieldCaption("Order Date");
+        PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption := CopyStr(SalesHeader_PT.FieldCaption("Order Date"), 1, MaxStrLen(PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption));
 
         PrintMatrixContainer_PTT.DocInfoVAT_Caption := VATNoTxt;
         PrintMatrixContainer_PTT.DocInfoVAT := SalesHeader_PT."VAT Registration No.";
@@ -610,11 +616,11 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         VATNoTxt: Label 'VAT No.';
     begin
         PrintMatrixContainer_PTT.BuyFromSellToNo := SalesInvoiceHeader_PT."Sell-to Customer No.";
-        PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := SalesInvoiceHeader_PT.FieldCaption("Sell-to Customer No.");
+        PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := CopyStr(SalesInvoiceHeader_PT.FieldCaption("Sell-to Customer No."), 1, MaxStrLen(PrintMatrixContainer_PTT.BuyFromSellToNo_Caption));
         PrintMatrixContainer_PTT.PayToBillToNo := SalesInvoiceHeader_PT."Bill-to Customer No.";
-        PrintMatrixContainer_PTT.PayToBillToNo_Caption := SalesInvoiceHeader_PT.FieldCaption("Bill-to Customer No.");
+        PrintMatrixContainer_PTT.PayToBillToNo_Caption := CopyStr(SalesInvoiceHeader_PT.FieldCaption("Bill-to Customer No."), 1, MaxStrLen(PrintMatrixContainer_PTT.PayToBillToNo_Caption));
         PrintMatrixContainer_PTT.DocInfoDocumentDate := Format(SalesInvoiceHeader_PT."Posting Date", 0, 4);
-        PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption := SalesInvoiceHeader_PT.FieldCaption("Posting Date");
+        PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption := CopyStr(SalesInvoiceHeader_PT.FieldCaption("Posting Date"), 1, MaxStrLen(PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption));
 
         PrintMatrixContainer_PTT.DocInfoVAT_Caption := VATNoTxt;
         PrintMatrixContainer_PTT.DocInfoVAT := SalesInvoiceHeader_PT."VAT Registration No.";
@@ -646,11 +652,11 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         VATNoTxt: Label 'VAT No.';
     begin
         PrintMatrixContainer_PTT.BuyFromSellToNo := SalesCrMemoHeader_PT."Sell-to Customer No.";
-        PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := SalesCrMemoHeader_PT.FieldCaption("Sell-to Customer No.");
+        PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := CopyStr(SalesCrMemoHeader_PT.FieldCaption("Sell-to Customer No."), 1, MaxStrLen(PrintMatrixContainer_PTT.BuyFromSellToNo_Caption));
         PrintMatrixContainer_PTT.PayToBillToNo := SalesCrMemoHeader_PT."Bill-to Customer No.";
-        PrintMatrixContainer_PTT.PayToBillToNo_Caption := SalesCrMemoHeader_PT.FieldCaption("Bill-to Customer No.");
+        PrintMatrixContainer_PTT.PayToBillToNo_Caption := CopyStr(SalesCrMemoHeader_PT.FieldCaption("Bill-to Customer No."), 1, MaxStrLen(PrintMatrixContainer_PTT.PayToBillToNo_Caption));
         PrintMatrixContainer_PTT.DocInfoDocumentDate := Format(SalesCrMemoHeader_PT."Posting Date", 0, 4);
-        PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption := SalesCrMemoHeader_PT.FieldCaption("Posting Date");
+        PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption := CopyStr(SalesCrMemoHeader_PT.FieldCaption("Posting Date"), 1, MaxStrLen(PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption));
 
         PrintMatrixContainer_PTT.DocInfoVAT_Caption := VATNoTxt;
         PrintMatrixContainer_PTT.DocInfoVAT := SalesCrMemoHeader_PT."VAT Registration No.";
@@ -681,11 +687,11 @@ table 5079412 "BET FN Print Matrix Cntr Hdr"
         VATNoTxt: Label 'VAT No.';
     begin
         PrintMatrixContainer_PTT.BuyFromSellToNo := SalesShipmentHeader_PT."Sell-to Customer No.";
-        PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := SalesShipmentHeader_PT.FieldCaption("Sell-to Customer No.");
+        PrintMatrixContainer_PTT.BuyFromSellToNo_Caption := CopyStr(SalesShipmentHeader_PT.FieldCaption("Sell-to Customer No."), 1, MaxStrLen(PrintMatrixContainer_PTT.BuyFromSellToNo_Caption));
         PrintMatrixContainer_PTT.PayToBillToNo := SalesShipmentHeader_PT."Bill-to Customer No.";
-        PrintMatrixContainer_PTT.PayToBillToNo_Caption := SalesShipmentHeader_PT.FieldCaption("Bill-to Customer No.");
+        PrintMatrixContainer_PTT.PayToBillToNo_Caption := CopyStr(SalesShipmentHeader_PT.FieldCaption("Bill-to Customer No."), 1, MaxStrLen(PrintMatrixContainer_PTT.PayToBillToNo_Caption));
         PrintMatrixContainer_PTT.DocInfoDocumentDate := Format(SalesShipmentHeader_PT."Posting Date", 0, 4);
-        PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption := SalesShipmentHeader_PT.FieldCaption("Posting Date");
+        PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption := CopyStr(SalesShipmentHeader_PT.FieldCaption("Posting Date"), 1, MaxStrLen(PrintMatrixContainer_PTT.DocInfoDocumentDate_Caption));
 
         PrintMatrixContainer_PTT.DocInfoVAT_Caption := VATNoTxt;
         PrintMatrixContainer_PTT.DocInfoVAT := SalesShipmentHeader_PT."VAT Registration No.";

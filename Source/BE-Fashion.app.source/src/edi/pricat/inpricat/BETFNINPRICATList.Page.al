@@ -117,7 +117,7 @@ page 5079452 "BET FN IN PRICAT List"
                 begin
                     INPRICATHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INPRICATHeader_LT);
-                    if ConfirmManagement.GetResponse(StrSubstNo(CreateConversionsQst, INPRICATHeader_LT.Count(), Rec."No."), false) then begin
+                    if ConfirmManagement.GetResponse(StrSubstNo(CreateConversionsQst, Rec."No."), false) then begin
                         //INPRICATMgt_LC.BatchCheckInPricat(INPRICATHeader_LT);
                         BETFNEDISetup.Get();
                         BETFNEDISetup.TestField("PRICAT Message Name");
@@ -146,7 +146,7 @@ page 5079452 "BET FN IN PRICAT List"
                 begin
                     INPRICATHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INPRICATHeader_LT);
-                    if ConfirmManagement.GetResponse(StrSubstNo(ProcessInPricatDocQst, INPRICATHeader_LT.Count(), Rec."No."), false) then begin
+                    if ConfirmManagement.GetResponse(StrSubstNo(ProcessInPricatDocQst, Rec."No."), false) then begin
                         //INPRICATMgt_LC.ProcessBatchInPricat(INPRICATHeader_LT, false, false);
                         BETFNEDISetup.Get();
                         BETFNEDISetup.TestField("PRICAT Message Name");

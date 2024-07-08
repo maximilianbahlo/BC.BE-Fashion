@@ -961,7 +961,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         NextLineNo_L: Integer;
         ImportFileTxt: Label 'Import File.';
         StringRead_L: Text;
-        StringReadSmall: Text[1024];
+        StringReadSmall: Text;
     begin
         if not CheckIfAlreadyImported(FileName_P) then
             exit;
@@ -1006,13 +1006,13 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
             if StringRead_L <> '' then begin
                 StringReadSmall := CopyStr(StringRead_L, 1, 1024);
-                LocationCode_L := CopyStr(EDIMgt_LC.GetNextToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordingHeader_LT."Location Code"));
-                EAN_L := CopyStr(EDIMgt_LC.GetNextToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordLine."BET FN EAN Code"));
-                QtyCount_L := CopyStr(EDIMgt_LC.GetNextToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordLine."BET FN Quantity Phys Invt File"));
-                PhysInventoryDate_L := CopyStr(EDIMgt_LC.GetNextToken(StringReadSmall, ConstSeparator_L), 1, 10);
-                PhysInventoryTime_L := CopyStr(EDIMgt_LC.GetNextToken(StringReadSmall, ConstSeparator_L), 1, 10);
-                RespEmployee_L := CopyStr(EDIMgt_LC.GetNextToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordLine."Person Recorded"));
-                ShelfBinCode_L := CopyStr(EDIMgt_LC.GetNextToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordLine."BET FN Inventory Zone"));
+                LocationCode_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordingHeader_LT."Location Code"));
+                EAN_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordLine."BET FN EAN Code"));
+                QtyCount_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordLine."BET FN Quantity Phys Invt File"));
+                PhysInventoryDate_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, 10);
+                PhysInventoryTime_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, 10);
+                RespEmployee_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordLine."Person Recorded"));
+                ShelfBinCode_L := CopyStr(EDIMgt_LC.GetNextEDIToken(StringReadSmall, ConstSeparator_L), 1, MaxStrLen(PhysInvtRecordLine."BET FN Inventory Zone"));
 
                 if not HeaderCreated_L then begin
                     Date_L := 0D;

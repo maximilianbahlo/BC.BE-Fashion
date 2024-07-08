@@ -9,7 +9,7 @@ page 5232638 "BET FN Advanced Text Mgt"
     UsageCategory = Lists;
     Caption = 'Text Management';
     DataCaptionExpression = Caption();
-    PageType = ListPlus;
+    PageType = List;
     SourceTable = "BET FN Advanced Text Mgt Hdr";
     SourceTableView = sorting("Source Table", "Source Field 1", "Source Field 2", "Source Field 3", "Source Field 4", "Language Code", "All Language Codes", "Starting Date", "Ending Date");
 
@@ -241,7 +241,6 @@ page 5232638 "BET FN Advanced Text Mgt"
         DocumentColumnsVisible_G: Boolean;
         Purchase_G: Boolean;
         Sale_G: Boolean;
-        Service_G: Boolean;
         Source1Visible_G: Boolean;
         Source2Visible_G: Boolean;
         Source3Visible_G: Boolean;
@@ -357,7 +356,6 @@ page 5232638 "BET FN Advanced Text Mgt"
 
         Sale_G := AdvancedTextMgtTable_LT.Sale and DocumentColumnsVisible_G;
         Purchase_G := AdvancedTextMgtTable_LT.Purchase and DocumentColumnsVisible_G;
-        Service_G := AdvancedTextMgtTable_LT.Service and DocumentColumnsVisible_G;
     end;
 }
 

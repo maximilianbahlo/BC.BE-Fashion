@@ -51,6 +51,7 @@ page 5232592 "BET FN BigText Dialog"
         CR_L: Char;
         LF_L: Char;
         NextLineStartPos_L: Integer;
+        Comment: Text;
     begin
         CommentLine_PTT.Reset();
         CommentLine_PTT.DeleteAll();
@@ -74,10 +75,12 @@ page 5232592 "BET FN BigText Dialog"
             //  if NextLineStartPos_L > (MaxLineLength_G+1) then
             //    NextLineStartPos_L := MaxLineLength_G + 1 ;
 
+            Comment := CommentLine_PTT.Comment;
             if NextLineStartPos_L = 0 then
-                BigText_L.GetSubText(CommentLine_PTT.Comment, 1)
+                BigText_L.GetSubText(Comment, 1)
             else
-                BigText_L.GetSubText(CommentLine_PTT.Comment, 1, NextLineStartPos_L - 1);
+                BigText_L.GetSubText(Comment, 1, NextLineStartPos_L - 1);
+            CommentLine_PTT.Comment := CopyStr(Comment, 1, MaxStrLen(CommentLine_PTT.Comment));
             CommentLine_PTT.Insert();
 
             if NextLineStartPos_L > 0 then begin

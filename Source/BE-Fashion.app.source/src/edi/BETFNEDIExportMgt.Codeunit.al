@@ -1649,28 +1649,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         end;
     end;
 
-    local procedure CreateLine(var RecRef_PTR: RecordRef; var Line_P: Text; StartFieldNo_P: Integer; EndFieldNo_P: Integer; ConstSeparator_P: Code[10]): Boolean
-    var
-        FieldRef_LFR: FieldRef;
-        ColIndex_L: Integer;
-    begin
-        Line_P := '';
-
-        if StartFieldNo_P = 0 then
-            exit(false);
-
-        for ColIndex_L := StartFieldNo_P to EndFieldNo_P do
-            if RecRef_PTR.FieldExist(ColIndex_L) then begin
-                FieldRef_LFR := RecRef_PTR.Field(ColIndex_L);
-                if ColIndex_L < EndFieldNo_P then
-                    Line_P := Line_P + Format(FieldRef_LFR.Value()) + ConstSeparator_P
-                else
-                    Line_P := Line_P + Format(FieldRef_LFR.Value());
-            end;
-
-        exit(true);
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSendSalesHeaderAsEDI(SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     begin

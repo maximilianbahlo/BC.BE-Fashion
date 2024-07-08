@@ -98,7 +98,7 @@ table 5138694 "BET FN Admeas Prod Dvlpmt Txt"
             if TempCommentLine.Find('-') then
                 repeat
                     BETFNAdmeasProdDvlpmtTxt.Init();
-                    BETFNAdmeasProdDvlpmtTxt."Document No." := GetFilter("Document No.");
+                    BETFNAdmeasProdDvlpmtTxt."Document No." := CopyStr(GetFilter("Document No."), 1, MaxStrLen(BETFNAdmeasProdDvlpmtTxt."Document No."));
                     BETFNAdmeasProdDvlpmtTxt."Line No." := BETFNAdmeasProdDvlpmtTxt."Line No." + LineDistance;
                     BETFNAdmeasProdDvlpmtTxt.Description := TempCommentLine.Comment;
                     BETFNAdmeasProdDvlpmtTxt.Insert(true);

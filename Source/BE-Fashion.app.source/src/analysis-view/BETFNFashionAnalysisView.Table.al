@@ -41,7 +41,7 @@ table 5079342 "BET FN Fashion Analysis View"
             trigger OnValidate()
             begin
                 if (Blocked = false) and ("Refresh When Unblocked" = true) then begin
-                    ValidateDelete(FieldCaption(Blocked));
+                    ValidateDelete2(CopyStr(FieldCaption(Blocked), 1, 100));
                     AnalysisViewReset();
                     "Refresh When Unblocked" := false;
                 end;
@@ -55,7 +55,7 @@ table 5079342 "BET FN Fashion Analysis View"
             begin
                 TestField(Blocked, false);
                 if ("Last Entry No." <> 0) and ("Starting Date" <> xRec."Starting Date") then begin
-                    ValidateDelete(FieldCaption("Starting Date"));
+                    ValidateDelete2(FieldCaption("Starting Date"));
                     AnalysisViewReset();
                 end;
             end;
@@ -70,7 +70,7 @@ table 5079342 "BET FN Fashion Analysis View"
             begin
                 TestField(Blocked, false);
                 if ("Last Entry No." <> 0) and ("Date Compression" <> xRec."Date Compression") then begin
-                    ValidateDelete(FieldCaption("Date Compression"));
+                    ValidateDelete2(FieldCaption("Date Compression"));
                     AnalysisViewReset();
                 end;
             end;
@@ -85,7 +85,7 @@ table 5079342 "BET FN Fashion Analysis View"
                 TestField(Blocked, false);
                 if Dim_GT.CheckIfDimUsed("Dimension 1 Code", 13, '', Code, 0) then
                     Error(DimensionCanOnlyBeUsedOnceErr, Dim_GT.GetCheckDimErr());
-                ModifyDim(FieldCaption("Dimension 1 Code"), "Dimension 1 Code", xRec."Dimension 1 Code");
+                ModifyDim2(FieldCaption("Dimension 1 Code"), "Dimension 1 Code", xRec."Dimension 1 Code");
                 Modify();
             end;
         }
@@ -99,7 +99,7 @@ table 5079342 "BET FN Fashion Analysis View"
                 TestField(Blocked, false);
                 if Dim_GT.CheckIfDimUsed("Dimension 2 Code", 14, '', Code, 0) then
                     Error(DimensionCanOnlyBeUsedOnceErr, Dim_GT.GetCheckDimErr());
-                ModifyDim(FieldCaption("Dimension 2 Code"), "Dimension 2 Code", xRec."Dimension 2 Code");
+                ModifyDim2(FieldCaption("Dimension 2 Code"), "Dimension 2 Code", xRec."Dimension 2 Code");
                 Modify();
             end;
         }
@@ -113,7 +113,7 @@ table 5079342 "BET FN Fashion Analysis View"
                 TestField(Blocked, false);
                 if Dim_GT.CheckIfDimUsed("Dimension 3 Code", 15, '', Code, 0) then
                     Error(DimensionCanOnlyBeUsedOnceErr, Dim_GT.GetCheckDimErr());
-                ModifyDim(FieldCaption("Dimension 3 Code"), "Dimension 3 Code", xRec."Dimension 3 Code");
+                ModifyDim2(FieldCaption("Dimension 3 Code"), "Dimension 3 Code", xRec."Dimension 3 Code");
                 Modify();
             end;
         }
@@ -127,7 +127,7 @@ table 5079342 "BET FN Fashion Analysis View"
                 TestField(Blocked, false);
                 if Dim_GT.CheckIfDimUsed("Dimension 4 Code", 16, '', Code, 0) then
                     Error(DimensionCanOnlyBeUsedOnceErr, Dim_GT.GetCheckDimErr());
-                ModifyDim(FieldCaption("Dimension 4 Code"), "Dimension 4 Code", xRec."Dimension 4 Code");
+                ModifyDim2(FieldCaption("Dimension 4 Code"), "Dimension 4 Code", xRec."Dimension 4 Code");
                 Modify();
             end;
         }
@@ -210,15 +210,16 @@ table 5079342 "BET FN Fashion Analysis View"
         end;
     end;
 
+    [Obsolete('#32291 Pending removal - Parameter length 1024/100->Inf. ', '24.2')]
     procedure ModifyDim(DimFieldName_P: Text[100]; DimValue_P: Code[20]; xDimValue_P: Code[20])
     begin
         if ("Last Entry No." <> 0) and (DimValue_P <> xDimValue_P) then begin
             if DimValue_P <> '' then begin
-                ValidateDelete(DimFieldName_P);
+                ValidateDelete2(DimFieldName_P);
                 AnalysisViewReset();
             end;
             if DimValue_P = '' then begin
-                ValidateModify(DimFieldName_P);
+                ValidateModify2(DimFieldName_P);
                 case DimFieldName_P of
                     FieldCaption("Dimension 1 Code"):
 
@@ -254,11 +255,55 @@ table 5079342 "BET FN Fashion Analysis View"
         end;
     end;
 
+    procedure ModifyDim2(DimFieldCaption: Text; DimValue_P: Code[20]; xDimValue_P: Code[20])
+    begin
+        if ("Last Entry No." <> 0) and (DimValue_P <> xDimValue_P) then begin
+            if DimValue_P <> '' then begin
+                ValidateDelete2(DimFieldCaption);
+                AnalysisViewReset();
+            end;
+            if DimValue_P = '' then begin
+                ValidateModify2(DimFieldCaption);
+                case DimFieldCaption of
+                    FieldCaption("Dimension 1 Code"):
+
+                        AnalysisViewEntry_GT.SetFilter("Dimension 1 Value Code", '<>%1', '');
+                    FieldCaption("Dimension 2 Code"):
+
+                        AnalysisViewEntry_GT.SetFilter("Dimension 2 Value Code", '<>%1', '');
+                    FieldCaption("Dimension 3 Code"):
+
+                        AnalysisViewEntry_GT.SetFilter("Dimension 3 Value Code", '<>%1', '');
+                    FieldCaption("Dimension 4 Code"):
+
+                        AnalysisViewEntry_GT.SetFilter("Dimension 4 Value Code", '<>%1', '');
+                end;
+                AnalysisViewEntry_GT.SetRange("Analysis View Code", Code);
+                if AnalysisViewEntry_GT.Find('-') then
+                    repeat
+                        AnalysisViewEntry_GT.Delete();
+                        NewAnalysisViewEntry_GT := AnalysisViewEntry_GT;
+                        case DimFieldCaption of
+                            FieldCaption("Dimension 1 Code"):
+                                NewAnalysisViewEntry_GT."Dimension 1 Value Code" := '';
+                            FieldCaption("Dimension 2 Code"):
+                                NewAnalysisViewEntry_GT."Dimension 2 Value Code" := '';
+                            FieldCaption("Dimension 3 Code"):
+                                NewAnalysisViewEntry_GT."Dimension 3 Value Code" := '';
+                            FieldCaption("Dimension 4 Code"):
+                                NewAnalysisViewEntry_GT."Dimension 4 Value Code" := '';
+                        end;
+                        InsertAnalysisViewEntry();
+                    until AnalysisViewEntry_GT.Next() = 0;
+            end;
+        end;
+    end;
+
     procedure UpdateLastEntryNo()
     var
         GLEntry_LT: Record "G/L Entry";
     begin
-        if GLEntry_LT.Find('+') then begin
+        if GLEntry_LT.FindLast() then begin
             SetRange(Blocked, false);
             if Find('-') then
                 repeat
@@ -269,6 +314,7 @@ table 5079342 "BET FN Fashion Analysis View"
         end;
     end;
 
+    [Obsolete('#32291 Pending removal - Parameter length 1024/100->Inf. ', '24.2')]
     procedure ValidateDelete(FieldName_P: Text[100])
     var
         ConfirmManagement: Codeunit "Confirm Management";
@@ -283,6 +329,21 @@ table 5079342 "BET FN Fashion Analysis View"
             Error(UpdateHasBeenInterruptedErr);
     end;
 
+    procedure ValidateDelete2(FieldCaption: Text)
+    var
+        ConfirmManagement: Codeunit "Confirm Management";
+        ChangeContentQst: Label 'If you change the contents of the %1 field, the analysis view entries will be deleted.', Comment = '%1';
+        EnterNewValueQst: Label '\You will have to update again.\\Do you want to enter a new value in the %1 field?', Comment = '%1';
+        Question_L: Text[250];
+    begin
+        Question_L := StrSubstNo(
+          ChangeContentQst +
+          EnterNewValueQst, FieldCaption);
+        if not ConfirmManagement.GetResponse(Question_L, true) then
+            Error(UpdateHasBeenInterruptedErr);
+    end;
+
+    [Obsolete('#32291 Pending removal - Parameter length 1024/100->Inf. ', '24.2')]
     procedure ValidateModify(FieldName_P: Text[100])
     var
         ConfirmManagement: Codeunit "Confirm Management";
@@ -293,6 +354,20 @@ table 5079342 "BET FN Fashion Analysis View"
         Question_L := StrSubstNo(
           ChangeContentsQst +
           EnterNewValueQst, FieldName_P);
+        if not ConfirmManagement.GetResponse(Question_L, true) then
+            Error(UpdateHasBeenInterruptedErr);
+    end;
+
+    procedure ValidateModify2(FieldCaption: Text)
+    var
+        ConfirmManagement: Codeunit "Confirm Management";
+        ChangeContentsQst: Label 'If you change the contents of the %1 field, the analysis view entries will be changed as well.\\', Comment = '%1';
+        EnterNewValueQst: Label 'Do you want to enter a new value in the %1 field?', Comment = '%1';
+        Question_L: Text[250];
+    begin
+        Question_L := StrSubstNo(
+          ChangeContentsQst +
+          EnterNewValueQst, FieldCaption);
         if not ConfirmManagement.GetResponse(Question_L, true) then
             Error(UpdateHasBeenInterruptedErr);
     end;

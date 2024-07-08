@@ -47,9 +47,9 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         BETFNEDIStorage: Interface "BET FN EDI Storage";
         ExportingToFileTxt: Label 'Exporting to file';
         ExportFileList: List of [Text];
-        ConstSeparator_L: Text;
-        FileName_L: Text;
-        FullFileName: Text;
+        ConstSeparator_L: Code[10];
+        FileName_L: Text[2048];
+        FullFileName: Text[2048];
         LastReceiverID: Text;
         Line_L: Text;
         ErrorResponse: Text[250];
@@ -82,7 +82,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                                 OUTINVOICHeader_LT."File created" := true;
                                 OUTINVOICHeader_LT."File Creation Date" := Today();
                                 OUTINVOICHeader_LT."File Creation Time" := System.Time();
-                                OUTINVOICHeader_LT."File Name" := FullFileName;
+                                OUTINVOICHeader_LT."File Name" := CopyStr(FullFileName, 1, MaxStrLen(OUTINVOICHeader_LT."File Name"));
                                 OUTINVOICHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
                                 OUTINVOICHeader_LT.Modify();
 
@@ -935,7 +935,6 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         EDISetup_LT: Record "BET FN EDI Setup";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        Parameter_L: Code[10];
         ValutaDate_L: Date;
         ErrorText_L: Text;
     begin
@@ -960,13 +959,13 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICHeader_PT."Record Key" := 'BTEINV';
         OUTINVOICHeader_PT."Message Name" := EDISetup_LT."INVOIC Message name";
 
-        OUTINVOICHeader_PT."ID Receiver" := GetINVOICReceiverFromEdiPartnerCode(OUTINVOICHeader_PT."EDI Partner Code", Parameter_L, ErrorText_L);
+        OUTINVOICHeader_PT."ID Receiver" := GetINVOICReceiverFromEdiPartnerCode(OUTINVOICHeader_PT."EDI Partner Code", '', ErrorText_L);
         if OUTINVOICHeader_PT."ID Receiver" = '' then
-            OUTINVOICHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(1, SalesInvoiceHeader_PT."Bill-to Customer No.", '', Parameter_L, ErrorText_L);
+            OUTINVOICHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(1, SalesInvoiceHeader_PT."Bill-to Customer No.", '', '', ErrorText_L);
 
-        OUTINVOICHeader_PT."ID Sender" := EDIMgt_LC.GetSenderFromEdiPartnerCode(OUTINVOICHeader_PT."EDI Partner Code", Parameter_L, ErrorText_L);
+        OUTINVOICHeader_PT."ID Sender" := EDIMgt_LC.GetSenderFromEdiPartnerCode(OUTINVOICHeader_PT."EDI Partner Code", '', ErrorText_L);
         if OUTINVOICHeader_PT."ID Sender" = '' then
-            OUTINVOICHeader_PT."ID Sender" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+            OUTINVOICHeader_PT."ID Sender" := EDIMgt_LC.GetGLN(5, '', '', '', ErrorText_L);
 
         //Kopfsatz 1
         OUTINVOICHeader_PT."Record Key 2" := 'INVKOP';
@@ -984,19 +983,19 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICHeader_PT."Delivery Receipt No." := '';
         OUTINVOICHeader_PT."Customer Order No." := '';
         OUTINVOICHeader_PT."Invoice No. Ref. Credit Memo" := '';
-        OUTINVOICHeader_PT."GLN Customer" := EDIMgt_LC.GetGLN(1, SalesInvoiceHeader_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+        OUTINVOICHeader_PT."GLN Customer" := EDIMgt_LC.GetGLN(1, SalesInvoiceHeader_PT."Sell-to Customer No.", '', '', ErrorText_L);
         OUTINVOICHeader_PT."VAT ID Customer" := EDIMgt_LC.GetVATID(1, SalesInvoiceHeader_PT."Sell-to Customer No.", false);
-        OUTINVOICHeader_PT."GLN Vendor" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+        OUTINVOICHeader_PT."GLN Vendor" := EDIMgt_LC.GetGLN(5, '', '', '', ErrorText_L);
         OUTINVOICHeader_PT."VAT ID Vendor" := EDIMgt_LC.GetVATID(0, '', true);
 
         if SalesInvoiceHeader_PT."Ship-to Code" <> '' then
-            OUTINVOICHeader_PT."GLN Consignee" := EDIMgt_LC.GetGLN(3, SalesInvoiceHeader_PT."Sell-to Customer No.", SalesInvoiceHeader_PT."Ship-to Code", Parameter_L, ErrorText_L)
+            OUTINVOICHeader_PT."GLN Consignee" := EDIMgt_LC.GetGLN(3, SalesInvoiceHeader_PT."Sell-to Customer No.", SalesInvoiceHeader_PT."Ship-to Code", '', ErrorText_L)
         else
             OUTINVOICHeader_PT."GLN Consignee" := OUTINVOICHeader_PT."GLN Customer";
 
-        OUTINVOICHeader_PT."GLN Invoice Recipient" := EDIMgt_LC.GetGLN(1, SalesInvoiceHeader_PT."Bill-to Customer No.", '', Parameter_L, ErrorText_L);
+        OUTINVOICHeader_PT."GLN Invoice Recipient" := EDIMgt_LC.GetGLN(1, SalesInvoiceHeader_PT."Bill-to Customer No.", '', '', ErrorText_L);
         OUTINVOICHeader_PT."VAT ID Invoice Recipient" := EDIMgt_LC.GetVATID(1, SalesInvoiceHeader_PT."Bill-to Customer No.", false);
-        OUTINVOICHeader_PT."GLN Invoicing Party" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+        OUTINVOICHeader_PT."GLN Invoicing Party" := EDIMgt_LC.GetGLN(5, '', '', '', ErrorText_L);
         OUTINVOICHeader_PT."VAT ID Invoicing Party" := EDIMgt_LC.GetVATID(0, '', true);
         OUTINVOICHeader_PT."VAT %" := '';
         OUTINVOICHeader_PT."Currency Code" := EDIMgt_LC.GetEDICurrency(SalesInvoiceHeader_PT."Currency Code");
@@ -1012,7 +1011,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         //Discount 1 - Felder nur füllen wenn Discount <> 0
         if SalesInvoiceHeader_PT."Payment Discount %" <> 0 then begin
             OUTINVOICHeader_PT."No. of Days for Discount 1" := Format(CalcDateDifference(SalesInvoiceHeader_PT."Pmt. Discount Date", ValutaDate_L));
-            OUTINVOICHeader_PT."Discount % 1" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceHeader_PT."Payment Discount %");
+            OUTINVOICHeader_PT."Discount % 1" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesInvoiceHeader_PT."Payment Discount %"), 1, MaxStrLen(OUTINVOICHeader_PT."Discount % 1"));
             OUTINVOICHeader_PT."Discount Date 1" := EDIMgt_LC.ConvertInternalDate(SalesInvoiceHeader_PT."Pmt. Discount Date");
             OUTINVOICHeader_PT."Discount Amount 1" := '';
         end;
@@ -1030,16 +1029,18 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         //Summensatz
         SalesInvoiceHeader_PT.CalcFields(Amount, "Amount Including VAT");
         OUTINVOICHeader_PT."Record Key 3" := 'INVSUM';
-        OUTINVOICHeader_PT."Line Amount Sum" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceHeader_PT.Amount -
+        OUTINVOICHeader_PT."Line Amount Sum" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesInvoiceHeader_PT.Amount -
                                                                                OUTINVOICHeader_PT."Charge Amount 1 (internal)" -
                                                                                OUTINVOICHeader_PT."Charge Amount 2 (internal)" -
-                                                                               OUTINVOICHeader_PT."Charge Amount 3 (internal)");
-        OUTINVOICHeader_PT."Charge Amount Sum" := EDIMgt_LC.ConvertInternalPrice(OUTINVOICHeader_PT."Charge Amount 1 (internal)" +
+                                                                               OUTINVOICHeader_PT."Charge Amount 3 (internal)")
+                                                        , 1, MaxStrLen(OUTINVOICHeader_PT."Line Amount Sum"));
+        OUTINVOICHeader_PT."Charge Amount Sum" := CopyStr(EDIMgt_LC.ConvertInternalPrice(OUTINVOICHeader_PT."Charge Amount 1 (internal)" +
                                                                                  OUTINVOICHeader_PT."Charge Amount 2 (internal)" +
-                                                                                 OUTINVOICHeader_PT."Charge Amount 3 (internal)");
-        OUTINVOICHeader_PT."VAT Base Amount" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceHeader_PT.Amount);
-        OUTINVOICHeader_PT."VAT Amount Sum" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceHeader_PT."Amount Including VAT" - SalesInvoiceHeader_PT.Amount);
-        OUTINVOICHeader_PT."Payable Amount" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceHeader_PT."Amount Including VAT");
+                                                                                 OUTINVOICHeader_PT."Charge Amount 3 (internal)")
+                                                        , 1, MaxStrLen(OUTINVOICHeader_PT."Charge Amount Sum"));
+        OUTINVOICHeader_PT."VAT Base Amount" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesInvoiceHeader_PT.Amount), 1, MaxStrLen(OUTINVOICHeader_PT."VAT Base Amount"));
+        OUTINVOICHeader_PT."VAT Amount Sum" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesInvoiceHeader_PT."Amount Including VAT" - SalesInvoiceHeader_PT.Amount), 1, MaxStrLen(OUTINVOICHeader_PT."VAT Amount Sum"));
+        OUTINVOICHeader_PT."Payable Amount" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesInvoiceHeader_PT."Amount Including VAT"), 1, MaxStrLen(OUTINVOICHeader_PT."Payable Amount"));
         OUTINVOICHeader_PT."Discount Base Amount" := '';
         OUTINVOICHeader_PT."VAT % 1" := '';
         OUTINVOICHeader_PT."Line Amount Sum VAT % 1" := '';
@@ -1082,27 +1083,27 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICLine_LT."Record Key" := 'INVPOS';
         OUTINVOICLine_LT."Position No." := Format(NextLineNo_P); // beterna BL 30.07.2018 statt: Format(SalesInvoiceLine_PT."Line No.");
         OUTINVOICLine_LT."Flag Main-/Sub Item" := '';
-        OUTINVOICLine_LT.EAN := SalesInvoiceLine_PT."BET FN EAN Code";
+        OUTINVOICLine_LT.EAN := CopyStr(SalesInvoiceLine_PT."BET FN EAN Code", 1, MaxStrLen(OUTINVOICLine_LT.EAN));
         OUTINVOICLine_LT."Vendor Item No." := SalesInvoiceLine_PT."No.";
         OUTINVOICLine_LT."Customer Item No." := CopyStr(SalesInvoiceLine_PT."Item Reference No.", 1, MaxStrLen(OUTINVOICLine_LT."Customer Item No."));
         OUTINVOICLine_LT.Size := EDIMgt_LC.CreateSizeString(SalesInvoiceLine_PT."BET FN Size Run", SalesInvoiceLine_PT."BET FN Size");
         OUTINVOICLine_LT.Colour := SalesInvoiceLine_PT."BET FN Colour";
         OUTINVOICLine_LT."Colour Description" := CopyStr(ColoursAssigned_LT."Colour Description", 1, MaxStrLen(OUTINVOICLine_LT."Colour Description")); //BEDAV BL 02.01.2017
         //statt: OUTINVOICLine_LT."Colour Description" := ColoursAssigned_LT."Colour Description" //BEDAV BL 02.01.2017
-        OUTINVOICLine_LT."Item Description" := Item_LT.Description;
+        OUTINVOICLine_LT."Item Description" := CopyStr(Item_LT.Description, 1, MaxStrLen(OUTINVOICLine_LT."Item Description"));
         OUTINVOICLine_LT."Tariff No." := '';
         OUTINVOICLine_LT."Product Group Code" := SalesInvoiceLine_PT."Item Category Code";
-        OUTINVOICLine_LT."Invoiced Quantity" := EDIMgt_LC.ConvertInternalQuantity(SalesInvoiceLine_PT.Quantity);
+        OUTINVOICLine_LT."Invoiced Quantity" := CopyStr(EDIMgt_LC.ConvertInternalQuantity(SalesInvoiceLine_PT.Quantity), 1, MaxStrLen(OUTINVOICLine_LT."Invoiced Quantity"));
         OUTINVOICLine_LT."Unit of Measure" := EDIMgt_LC.GetEDIUnitOfMeasure(SalesInvoiceLine_PT."Unit of Measure Code");
         OUTINVOICLine_LT."Not Invoiced Quantity" := '';
         OUTINVOICLine_LT."Net Weight" := EDIMgt_LC.ConvertInternalWeight(SalesInvoiceLine_PT."Net Weight");
         OUTINVOICLine_LT."Origin Country Code" := EDIMgt_LC.GetEDICountry(Item_LT."Country/Region of Origin Code");
         OUTINVOICLine_LT."Tariff Regulation Type" := '';
         OUTINVOICLine_LT."Discount Code" := '';
-        OUTINVOICLine_LT."Net Price" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceLine_PT."Unit Price");
+        OUTINVOICLine_LT."Net Price" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesInvoiceLine_PT."Unit Price"), 1, MaxStrLen(OUTINVOICLine_LT."Net Price"));
         OUTINVOICLine_LT."Gross Price" := '';
-        OUTINVOICLine_LT."Line Amount excl. Charge" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceLine_PT.Quantity * SalesInvoiceLine_PT."Unit Price");
-        OUTINVOICLine_LT."Line Amount incl. Charge" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceLine_PT."Line Amount");
+        OUTINVOICLine_LT."Line Amount excl. Charge" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesInvoiceLine_PT.Quantity * SalesInvoiceLine_PT."Unit Price"), 1, MaxStrLen(OUTINVOICLine_LT."Line Amount excl. Charge"));
+        OUTINVOICLine_LT."Line Amount incl. Charge" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesInvoiceLine_PT."Line Amount"), 1, MaxStrLen(OUTINVOICLine_LT."Line Amount incl. Charge"));
 
         RecRef_L.GetTable(SalesInvoiceLine_PT);
         GetShipmentInformation(RecRef_L, OUTINVOICLine_LT."Delivery Receipt No.", OUTINVOICLine_LT."Shipment Date");
@@ -1114,7 +1115,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
             OUTINVOICLine_LT."Charge Sign 1" := EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign");
             OUTINVOICLine_LT."Calculation Sequence Index 1" := '';
             OUTINVOICLine_LT."Charge % 1" := '';
-            OUTINVOICLine_LT."Charge Amount 1" := EDIMgt_LC.ConvertInternalPrice(-SalesInvoiceLine_PT."Line Discount Amount");
+            OUTINVOICLine_LT."Charge Amount 1" := CopyStr(EDIMgt_LC.ConvertInternalPrice(-SalesInvoiceLine_PT."Line Discount Amount"), 1, MaxStrLen(OUTINVOICLine_LT."Charge Amount 1"));
             ;
         end else begin
             OUTINVOICLine_LT."Charge Sign 1" := '';
@@ -1133,7 +1134,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICLine_LT."Charge Amount 3" := '';
         OUTINVOICLine_LT."Order Response No." := '';
         OUTINVOICLine_LT."Vendor Order No." := SalesInvoiceLine_PT."Order No.";
-        OUTINVOICLine_LT."VAT %" := EDIMgt_LC.ConvertInternalPrice(SalesInvoiceLine_PT."VAT %");
+        OUTINVOICLine_LT."VAT %" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesInvoiceLine_PT."VAT %"), 1, MaxStrLen(OUTINVOICLine_LT."VAT %"));
         OUTINVOICLine_LT."Performance Date" := '';
         OUTINVOICLine_LT."Salesreport No." := '';
         OUTINVOICLine_LT."Posting Date" := EDIMgt_LC.ConvertInternalDate(SalesInvoiceLine_PT."BET FN Order Date");
@@ -1168,7 +1169,6 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         BillToCustomer_LT: Record Customer;
         SellToCustomer_LT: Record Customer;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        Parameter_L: Code[10];
         ErrorText_L: Text;
     begin
         BillToCustomer_LT.Get(SalesInvoiceHeader_PT."Bill-to Customer No.");
@@ -1189,18 +1189,18 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICHeaderExtension_LT."Invoicing Party Name 2" := CopyStr(CompanyInformation_LT."Name 2", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Name 2"));
         OUTINVOICHeaderExtension_LT."Invoicing Party Name 3" := '';
         OUTINVOICHeaderExtension_LT."Invoicing Party Address" := CopyStr(CompanyInformation_LT.Address, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Address"));
-        OUTINVOICHeaderExtension_LT."Invoicing Party Post Code" := CompanyInformation_LT."Post Code";
+        OUTINVOICHeaderExtension_LT."Invoicing Party Post Code" := CopyStr(CompanyInformation_LT."Post Code", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoicing Party Post Code"));
         OUTINVOICHeaderExtension_LT."Invoicing Party City" := CopyStr(CompanyInformation_LT.City, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient City"));
-        OUTINVOICHeaderExtension_LT."Invoicing Party Country Code" := CompanyInformation_LT."Country/Region Code";
+        OUTINVOICHeaderExtension_LT."Invoicing Party Country Code" := CopyStr(CompanyInformation_LT."Country/Region Code", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoicing Party Country Code"));
         OUTINVOICHeaderExtension_LT."Invoice Recipient Name 1" := CopyStr(SalesInvoiceHeader_PT."Bill-to Name", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Name 1"));
         OUTINVOICHeaderExtension_LT."Invoice Recipient Name 2" := CopyStr(SalesInvoiceHeader_PT."Bill-to Name 2", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Name 2"));
 
         //11 - 20
         OUTINVOICHeaderExtension_LT."Invoice Recipient Name 3" := '';
         OUTINVOICHeaderExtension_LT."Invoice Recipient Address" := CopyStr(SalesInvoiceHeader_PT."Bill-to Address", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Address"));
-        OUTINVOICHeaderExtension_LT."Invoice Recipient Post Code" := SalesInvoiceHeader_PT."Bill-to Post Code";
+        OUTINVOICHeaderExtension_LT."Invoice Recipient Post Code" := CopyStr(SalesInvoiceHeader_PT."Bill-to Post Code", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Post Code"));
         OUTINVOICHeaderExtension_LT."Invoice Recipient City" := CopyStr(SalesInvoiceHeader_PT."Bill-to City", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient City"));
-        OUTINVOICHeaderExtension_LT."Invoice Recipient Country Code" := SalesInvoiceHeader_PT."Bill-to Country/Region Code";
+        OUTINVOICHeaderExtension_LT."Invoice Recipient Country Code" := CopyStr(SalesInvoiceHeader_PT."Bill-to Country/Region Code", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Country Code"));
         OUTINVOICHeaderExtension_LT."Accounting Period" := '';
         OUTINVOICHeaderExtension_LT."Regulation Method" := '';
         OUTINVOICHeaderExtension_LT."Performing Party Code" := '';
@@ -1236,9 +1236,9 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICHeaderExtension_LT."Consignee Name 2" := CopyStr(SalesInvoiceHeader_PT."Ship-to Name 2", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Consignee Name 2"));
         OUTINVOICHeaderExtension_LT."Consignee Name 3" := '';
         OUTINVOICHeaderExtension_LT."Consignee Address" := CopyStr(SalesInvoiceHeader_PT."Ship-to Address", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Consignee Address"));
-        OUTINVOICHeaderExtension_LT."Consignee Post Code" := SalesInvoiceHeader_PT."Ship-to Post Code";
+        OUTINVOICHeaderExtension_LT."Consignee Post Code" := CopyStr(SalesInvoiceHeader_PT."Ship-to Post Code", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Consignee Post Code"));
         OUTINVOICHeaderExtension_LT."Consignee City" := CopyStr(SalesInvoiceHeader_PT."Ship-to City", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Consignee City"));
-        OUTINVOICHeaderExtension_LT."Consignee Country Code" := SalesInvoiceHeader_PT."Ship-to Country/Region Code";
+        OUTINVOICHeaderExtension_LT."Consignee Country Code" := CopyStr(SalesInvoiceHeader_PT."Ship-to Country/Region Code", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Consignee Country Code"));
         OUTINVOICHeaderExtension_LT."Ship-to Aux. ID" := '';
         OUTINVOICHeaderExtension_LT."Vendor System Customer No." := '';
         OUTINVOICHeaderExtension_LT."Purchase Department" := '';
@@ -1252,20 +1252,20 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICHeaderExtension_LT."End Recipient Address" := CopyStr(SalesInvoiceHeader_PT."Sell-to Address", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."End Recipient Address"));
         OUTINVOICHeaderExtension_LT."End Recipient Post Code" := SalesInvoiceHeader_PT."Sell-to Post Code";
         OUTINVOICHeaderExtension_LT."End Recipient City" := CopyStr(SalesInvoiceHeader_PT."Sell-to City", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."End Recipient City"));
-        OUTINVOICHeaderExtension_LT."End Recipient Country Code" := SalesInvoiceHeader_PT."Sell-to Country/Region Code";
+        OUTINVOICHeaderExtension_LT."End Recipient Country Code" := CopyStr(SalesInvoiceHeader_PT."Sell-to Country/Region Code", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."End Recipient Country Code"));
         OUTINVOICHeaderExtension_LT."End Recipient Aux. ID" := '';
 
         //61 - 70
         OUTINVOICHeaderExtension_LT."Business Letter Details" := '';
         OUTINVOICHeaderExtension_LT."Customer Vendor No." := BillToCustomer_LT."Our Account No.";
-        OUTINVOICHeaderExtension_LT."GLN Payment Recipient" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+        OUTINVOICHeaderExtension_LT."GLN Payment Recipient" := EDIMgt_LC.GetGLN(5, '', '', '', ErrorText_L);
         OUTINVOICHeaderExtension_LT."Payment Recipient Name 1" := CopyStr(CompanyInformation_LT.Name, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient Name 1"));
         OUTINVOICHeaderExtension_LT."Payment Recipient Name 2" := CopyStr(CompanyInformation_LT."Name 2", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient Name 2"));
         OUTINVOICHeaderExtension_LT."Payment Recipient Name 3" := '';
         OUTINVOICHeaderExtension_LT."Payment Recipient Address" := CopyStr(CompanyInformation_LT.Address, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient Address"));
-        OUTINVOICHeaderExtension_LT."Payment Recipient Post Code" := CompanyInformation_LT."Post Code";
+        OUTINVOICHeaderExtension_LT."Payment Recipient Post Code" := CopyStr(CompanyInformation_LT."Post Code", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient Post Code"));
         OUTINVOICHeaderExtension_LT."Payment Recipient City" := CopyStr(CompanyInformation_LT.City, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient City"));
-        OUTINVOICHeaderExtension_LT."Payment Recipient Country Code" := CompanyInformation_LT."Country/Region Code";
+        OUTINVOICHeaderExtension_LT."Payment Recipient Country Code" := CopyStr(CompanyInformation_LT."Country/Region Code", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient Country Code"));
 
         //71 - 77
         OUTINVOICHeaderExtension_LT."Payment Recipient Aux. ID" := '';
@@ -1335,7 +1335,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                             OUTINVOICHeader_PT."Charge Sign 1" := TempEDIChargeSign_LTT."Charge Sign";
                             OUTINVOICHeader_PT."Calculation Sequence Index 1" := '';
                             OUTINVOICHeader_PT."Charge % 1" := '';
-                            OUTINVOICHeader_PT."Charge Amount 1" := EDIMgt_LC.ConvertInternalPrice(TempEDIChargeSign_LTT."Decimal Buffer");
+                            OUTINVOICHeader_PT."Charge Amount 1" := CopyStr(EDIMgt_LC.ConvertInternalPrice(TempEDIChargeSign_LTT."Decimal Buffer"), 1, MaxStrLen(OUTINVOICHeader_PT."Charge Amount 1"));
                             OUTINVOICHeader_PT."Charge Amount 1 (internal)" := TempEDIChargeSign_LTT."Decimal Buffer";
                         end;
                     2:
@@ -1343,7 +1343,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                             OUTINVOICHeader_PT."Charge Sign 2" := TempEDIChargeSign_LTT."Charge Sign";
                             OUTINVOICHeader_PT."Calculation Sequence Index 2" := '';
                             OUTINVOICHeader_PT."Charge % 2" := '';
-                            OUTINVOICHeader_PT."Charge Amount 2" := EDIMgt_LC.ConvertInternalPrice(TempEDIChargeSign_LTT."Decimal Buffer");
+                            OUTINVOICHeader_PT."Charge Amount 2" := CopyStr(EDIMgt_LC.ConvertInternalPrice(TempEDIChargeSign_LTT."Decimal Buffer"), 1, MaxStrLen(OUTINVOICHeader_PT."Charge Amount 2"));
                             ;
                             OUTINVOICHeader_PT."Charge Amount 2 (internal)" := TempEDIChargeSign_LTT."Decimal Buffer";
                         end;
@@ -1352,7 +1352,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                             OUTINVOICHeader_PT."Charge Sign 3" := TempEDIChargeSign_LTT."Charge Sign";
                             OUTINVOICHeader_PT."Calculation Sequence Index 3" := '';
                             OUTINVOICHeader_PT."Charge % 3" := '';
-                            OUTINVOICHeader_PT."Charge Amount 3" := EDIMgt_LC.ConvertInternalPrice(TempEDIChargeSign_LTT."Decimal Buffer");
+                            OUTINVOICHeader_PT."Charge Amount 3" := CopyStr(EDIMgt_LC.ConvertInternalPrice(TempEDIChargeSign_LTT."Decimal Buffer"), 1, MaxStrLen(OUTINVOICHeader_PT."Charge Amount 3"));
                             OUTINVOICHeader_PT."Charge Amount 3 (internal)" := TempEDIChargeSign_LTT."Decimal Buffer";
                         end;
                     else begin
@@ -1391,7 +1391,6 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         EDISetup_LT: Record "BET FN EDI Setup";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        Parameter_L: Code[10];
         ValutaDate_L: Date;
         ErrorText_L: Text;
     begin
@@ -1416,13 +1415,13 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICHeader_PT."Record Key" := 'BTEINV';
         OUTINVOICHeader_PT."Message Name" := EDISetup_LT."INVOIC Message name";
 
-        OUTINVOICHeader_PT."ID Receiver" := GetINVOICReceiverFromEdiPartnerCode(OUTINVOICHeader_PT."EDI Partner Code", Parameter_L, ErrorText_L);
+        OUTINVOICHeader_PT."ID Receiver" := GetINVOICReceiverFromEdiPartnerCode(OUTINVOICHeader_PT."EDI Partner Code", '', ErrorText_L);
         if OUTINVOICHeader_PT."ID Receiver" = '' then
-            OUTINVOICHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(1, SalesCrMemoHeader_PT."Bill-to Customer No.", '', Parameter_L, ErrorText_L);
+            OUTINVOICHeader_PT."ID Receiver" := EDIMgt_LC.GetGLN(1, SalesCrMemoHeader_PT."Bill-to Customer No.", '', '', ErrorText_L);
 
-        OUTINVOICHeader_PT."ID Sender" := EDIMgt_LC.GetSenderFromEdiPartnerCode(OUTINVOICHeader_PT."EDI Partner Code", Parameter_L, ErrorText_L);
+        OUTINVOICHeader_PT."ID Sender" := EDIMgt_LC.GetSenderFromEdiPartnerCode(OUTINVOICHeader_PT."EDI Partner Code", '', ErrorText_L);
         if OUTINVOICHeader_PT."ID Sender" = '' then
-            OUTINVOICHeader_PT."ID Sender" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+            OUTINVOICHeader_PT."ID Sender" := EDIMgt_LC.GetGLN(5, '', '', '', ErrorText_L);
 
         //Kopfsatz 1
         OUTINVOICHeader_PT."Record Key 2" := 'INVKOP';
@@ -1440,24 +1439,24 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICHeader_PT."Delivery Receipt No." := '';
         OUTINVOICHeader_PT."Customer Order No." := '';
         OUTINVOICHeader_PT."Invoice No. Ref. Credit Memo" := '';
-        OUTINVOICHeader_PT."GLN Customer" := EDIMgt_LC.GetGLN(1, SalesCrMemoHeader_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+        OUTINVOICHeader_PT."GLN Customer" := EDIMgt_LC.GetGLN(1, SalesCrMemoHeader_PT."Sell-to Customer No.", '', '', ErrorText_L);
         OUTINVOICHeader_PT."VAT ID Customer" := EDIMgt_LC.GetVATID(1, SalesCrMemoHeader_PT."Sell-to Customer No.", false);
-        OUTINVOICHeader_PT."GLN Vendor" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+        OUTINVOICHeader_PT."GLN Vendor" := EDIMgt_LC.GetGLN(5, '', '', '', ErrorText_L);
         OUTINVOICHeader_PT."VAT ID Vendor" := EDIMgt_LC.GetVATID(0, '', true);
 
         if SalesCrMemoHeader_PT."Ship-to Code" <> '' then
-            OUTINVOICHeader_PT."GLN Consignee" := EDIMgt_LC.GetGLN(3, SalesCrMemoHeader_PT."Sell-to Customer No.", SalesCrMemoHeader_PT."Ship-to Code", Parameter_L, ErrorText_L)
+            OUTINVOICHeader_PT."GLN Consignee" := EDIMgt_LC.GetGLN(3, SalesCrMemoHeader_PT."Sell-to Customer No.", SalesCrMemoHeader_PT."Ship-to Code", '', ErrorText_L)
         else
             OUTINVOICHeader_PT."GLN Consignee" := OUTINVOICHeader_PT."GLN Customer";
 
-        OUTINVOICHeader_PT."GLN Invoice Recipient" := EDIMgt_LC.GetGLN(1, SalesCrMemoHeader_PT."Bill-to Customer No.", '', Parameter_L, ErrorText_L);
+        OUTINVOICHeader_PT."GLN Invoice Recipient" := EDIMgt_LC.GetGLN(1, SalesCrMemoHeader_PT."Bill-to Customer No.", '', '', ErrorText_L);
         OUTINVOICHeader_PT."VAT ID Invoice Recipient" := EDIMgt_LC.GetVATID(1, SalesCrMemoHeader_PT."Bill-to Customer No.", false);
-        OUTINVOICHeader_PT."GLN Invoicing Party" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+        OUTINVOICHeader_PT."GLN Invoicing Party" := EDIMgt_LC.GetGLN(5, '', '', '', ErrorText_L);
         OUTINVOICHeader_PT."VAT ID Invoicing Party" := EDIMgt_LC.GetVATID(0, '', true);
         OUTINVOICHeader_PT."VAT %" := '';
         OUTINVOICHeader_PT."Currency Code" := EDIMgt_LC.GetEDICurrency(SalesCrMemoHeader_PT."Currency Code");
         OUTINVOICHeader_PT."No. of Days for Discount 1" := Format(CalcDateDifference(SalesCrMemoHeader_PT."Pmt. Discount Date", ValutaDate_L));
-        OUTINVOICHeader_PT."Discount % 1" := EDIMgt_LC.ConvertInternalPrice(SalesCrMemoHeader_PT."Payment Discount %");
+        OUTINVOICHeader_PT."Discount % 1" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesCrMemoHeader_PT."Payment Discount %"), 1, MaxStrLen(OUTINVOICHeader_PT."Discount % 1"));
         OUTINVOICHeader_PT."Transport Type Code" := '';
         OUTINVOICHeader_PT."Means of Transport Type Code" := '';
         OUTINVOICHeader_PT."Carrier Name" := '';
@@ -1480,16 +1479,18 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         //Summensatz
         SalesCrMemoHeader_PT.CalcFields(Amount, "Amount Including VAT");
         OUTINVOICHeader_PT."Record Key 3" := 'INVSUM';
-        OUTINVOICHeader_PT."Line Amount Sum" := EDIMgt_LC.ConvertInternalPrice(SalesCrMemoHeader_PT.Amount -
+        OUTINVOICHeader_PT."Line Amount Sum" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesCrMemoHeader_PT.Amount -
                                                                                OUTINVOICHeader_PT."Charge Amount 1 (internal)" -
                                                                                OUTINVOICHeader_PT."Charge Amount 2 (internal)" -
-                                                                               OUTINVOICHeader_PT."Charge Amount 3 (internal)");
-        OUTINVOICHeader_PT."Charge Amount Sum" := EDIMgt_LC.ConvertInternalPrice(OUTINVOICHeader_PT."Charge Amount 1 (internal)" +
+                                                                               OUTINVOICHeader_PT."Charge Amount 3 (internal)")
+                                                            , 1, MaxStrLen(OUTINVOICHeader_PT."Line Amount Sum"));
+        OUTINVOICHeader_PT."Charge Amount Sum" := CopyStr(EDIMgt_LC.ConvertInternalPrice(OUTINVOICHeader_PT."Charge Amount 1 (internal)" +
                                                                                  OUTINVOICHeader_PT."Charge Amount 2 (internal)" +
-                                                                                 OUTINVOICHeader_PT."Charge Amount 3 (internal)");
-        OUTINVOICHeader_PT."VAT Base Amount" := EDIMgt_LC.ConvertInternalPrice(SalesCrMemoHeader_PT.Amount);
-        OUTINVOICHeader_PT."VAT Amount Sum" := EDIMgt_LC.ConvertInternalPrice(SalesCrMemoHeader_PT."Amount Including VAT" - SalesCrMemoHeader_PT.Amount);
-        OUTINVOICHeader_PT."Payable Amount" := EDIMgt_LC.ConvertInternalPrice(SalesCrMemoHeader_PT."Amount Including VAT");
+                                                                                 OUTINVOICHeader_PT."Charge Amount 3 (internal)")
+                                                            , 1, MaxStrLen(OUTINVOICHeader_PT."Charge Amount Sum"));
+        OUTINVOICHeader_PT."VAT Base Amount" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesCrMemoHeader_PT.Amount), 1, MaxStrLen(OUTINVOICHeader_PT."VAT Base Amount"));
+        OUTINVOICHeader_PT."VAT Amount Sum" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesCrMemoHeader_PT."Amount Including VAT" - SalesCrMemoHeader_PT.Amount), 1, MaxStrLen(OUTINVOICHeader_PT."VAT Amount Sum"));
+        OUTINVOICHeader_PT."Payable Amount" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesCrMemoHeader_PT."Amount Including VAT"), 1, MaxStrLen(OUTINVOICHeader_PT."Payable Amount"));
         OUTINVOICHeader_PT."Discount Base Amount" := '';
         OUTINVOICHeader_PT."VAT % 1" := '';
         OUTINVOICHeader_PT."Line Amount Sum VAT % 1" := '';
@@ -1532,26 +1533,26 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICLine_LT."Record Key" := 'INVPOS';
         OUTINVOICLine_LT."Position No." := Format(NextLineNo_P); // beterna BL 30.07.2018 statt: Format(SalesCreditMemoLine_PT."Line No.");
         OUTINVOICLine_LT."Flag Main-/Sub Item" := '';
-        OUTINVOICLine_LT.EAN := SalesCreditMemoLine_PT."BET FN EAN Code";
+        OUTINVOICLine_LT.EAN := CopyStr(SalesCreditMemoLine_PT."BET FN EAN Code", 1, MaxStrLen(OUTINVOICLine_LT.EAN));
         OUTINVOICLine_LT."Vendor Item No." := SalesCreditMemoLine_PT."No.";
         OUTINVOICLine_LT."Customer Item No." := CopyStr(SalesCreditMemoLine_PT."Item Reference No.", 1, MaxStrLen(OUTINVOICLine_LT."Customer Item No."));
         OUTINVOICLine_LT.Size := EDIMgt_LC.CreateSizeString(SalesCreditMemoLine_PT."BET FN Size Run", SalesCreditMemoLine_PT."BET FN Size");
         OUTINVOICLine_LT.Colour := SalesCreditMemoLine_PT."BET FN Colour";
-        OUTINVOICLine_LT."Colour Description" := ColoursAssigned_LT."Colour Description";
-        OUTINVOICLine_LT."Item Description" := Item_LT.Description;
+        OUTINVOICLine_LT."Colour Description" := CopyStr(ColoursAssigned_LT."Colour Description", 1, MaxStrLen(OUTINVOICLine_LT."Colour Description"));
+        OUTINVOICLine_LT."Item Description" := CopyStr(Item_LT.Description, 1, MaxStrLen(OUTINVOICLine_LT."Item Description"));
         OUTINVOICLine_LT."Tariff No." := '';
         OUTINVOICLine_LT."Product Group Code" := SalesCreditMemoLine_PT."Item Category Code";
-        OUTINVOICLine_LT."Invoiced Quantity" := EDIMgt_LC.ConvertInternalQuantity(SalesCreditMemoLine_PT.Quantity);
-        OUTINVOICLine_LT."Unit of Measure" := EDIMgt_LC.GetEDIUnitOfMeasure(SalesCreditMemoLine_PT."Unit of Measure Code");
+        OUTINVOICLine_LT."Invoiced Quantity" := CopyStr(EDIMgt_LC.ConvertInternalQuantity(SalesCreditMemoLine_PT.Quantity), 1, MaxStrLen(OUTINVOICLine_LT."Invoiced Quantity"));
+        OUTINVOICLine_LT."Unit of Measure" := CopyStr(EDIMgt_LC.GetEDIUnitOfMeasure(SalesCreditMemoLine_PT."Unit of Measure Code"), 1, MaxStrLen(OUTINVOICLine_LT."Unit of Measure"));
         OUTINVOICLine_LT."Not Invoiced Quantity" := '';
         OUTINVOICLine_LT."Net Weight" := EDIMgt_LC.ConvertInternalWeight(SalesCreditMemoLine_PT."Net Weight");
         OUTINVOICLine_LT."Origin Country Code" := EDIMgt_LC.GetEDICountry(Item_LT."Country/Region of Origin Code");
         OUTINVOICLine_LT."Tariff Regulation Type" := '';
         OUTINVOICLine_LT."Discount Code" := '';
-        OUTINVOICLine_LT."Net Price" := EDIMgt_LC.ConvertInternalPrice(SalesCreditMemoLine_PT."Unit Price");
+        OUTINVOICLine_LT."Net Price" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesCreditMemoLine_PT."Unit Price"), 1, MaxStrLen(OUTINVOICLine_LT."Net Price"));
         OUTINVOICLine_LT."Gross Price" := '';
-        OUTINVOICLine_LT."Line Amount excl. Charge" := EDIMgt_LC.ConvertInternalPrice(SalesCreditMemoLine_PT.Quantity * SalesCreditMemoLine_PT."Unit Price");
-        OUTINVOICLine_LT."Line Amount incl. Charge" := EDIMgt_LC.ConvertInternalPrice(SalesCreditMemoLine_PT."Line Amount");
+        OUTINVOICLine_LT."Line Amount excl. Charge" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesCreditMemoLine_PT.Quantity * SalesCreditMemoLine_PT."Unit Price"), 1, MaxStrLen(OUTINVOICLine_LT."Line Amount excl. Charge"));
+        OUTINVOICLine_LT."Line Amount incl. Charge" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesCreditMemoLine_PT."Line Amount"), 1, MaxStrLen(OUTINVOICLine_LT."Line Amount incl. Charge"));
 
         RecRef_L.GetTable(SalesCreditMemoLine_PT);
         GetShipmentInformation(RecRef_L, OUTINVOICLine_LT."Delivery Receipt No.", OUTINVOICLine_LT."Shipment Date");
@@ -1563,7 +1564,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
             OUTINVOICLine_LT."Charge Sign 1" := EDIChargeSign_LT.GetEDIChargeSign(EDISetup_LT."Discount Charge Sign");
             OUTINVOICLine_LT."Calculation Sequence Index 1" := '';
             OUTINVOICLine_LT."Charge % 1" := '';
-            OUTINVOICLine_LT."Charge Amount 1" := EDIMgt_LC.ConvertInternalPrice(-SalesCreditMemoLine_PT."Line Discount Amount");
+            OUTINVOICLine_LT."Charge Amount 1" := CopyStr(EDIMgt_LC.ConvertInternalPrice(-SalesCreditMemoLine_PT."Line Discount Amount"), 1, MaxStrLen(OUTINVOICLine_LT."Charge Amount 1"));
             ;
         end else begin
             OUTINVOICLine_LT."Charge Sign 1" := '';
@@ -1582,7 +1583,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICLine_LT."Charge Amount 3" := '';
         OUTINVOICLine_LT."Order Response No." := '';
         OUTINVOICLine_LT."Vendor Order No." := SalesCreditMemoLine_PT."Order No.";
-        OUTINVOICLine_LT."VAT %" := EDIMgt_LC.ConvertInternalPrice(SalesCreditMemoLine_PT."VAT %");
+        OUTINVOICLine_LT."VAT %" := CopyStr(EDIMgt_LC.ConvertInternalPrice(SalesCreditMemoLine_PT."VAT %"), 1, MaxStrLen(OUTINVOICLine_LT."VAT %"));
         OUTINVOICLine_LT."Performance Date" := '';
         OUTINVOICLine_LT."Salesreport No." := '';
         OUTINVOICLine_LT."Posting Date" := EDIMgt_LC.ConvertInternalDate(SalesCreditMemoLine_PT."BET FN Order Date");
@@ -1617,7 +1618,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         BillToCustomer_LT: Record Customer;
         SellToCustomer_LT: Record Customer;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        Parameter_L: Code[10];
+
         ErrorText_L: Text;
     begin
         BillToCustomer_LT.Get(SalesCrMemoHeader_PT."Bill-to Customer No.");
@@ -1638,18 +1639,18 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICHeaderExtension_LT."Invoicing Party Name 2" := CopyStr(CompanyInformation_LT."Name 2", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Name 2"));
         OUTINVOICHeaderExtension_LT."Invoicing Party Name 3" := '';
         OUTINVOICHeaderExtension_LT."Invoicing Party Address" := CopyStr(CompanyInformation_LT.Address, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Address"));
-        OUTINVOICHeaderExtension_LT."Invoicing Party Post Code" := CompanyInformation_LT."Post Code";
+        OUTINVOICHeaderExtension_LT."Invoicing Party Post Code" := CopyStr(CompanyInformation_LT."Post Code", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoicing Party Post Code"));
         OUTINVOICHeaderExtension_LT."Invoicing Party City" := CopyStr(CompanyInformation_LT.City, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient City"));
-        OUTINVOICHeaderExtension_LT."Invoicing Party Country Code" := CompanyInformation_LT."Country/Region Code";
+        OUTINVOICHeaderExtension_LT."Invoicing Party Country Code" := CopyStr(CompanyInformation_LT."Country/Region Code", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoicing Party Country Code"));
         OUTINVOICHeaderExtension_LT."Invoice Recipient Name 1" := CopyStr(SalesCrMemoHeader_PT."Bill-to Name", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Name 1"));
         OUTINVOICHeaderExtension_LT."Invoice Recipient Name 2" := CopyStr(SalesCrMemoHeader_PT."Bill-to Name 2", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Name 2"));
 
         //11 - 20
         OUTINVOICHeaderExtension_LT."Invoice Recipient Name 3" := '';
         OUTINVOICHeaderExtension_LT."Invoice Recipient Address" := CopyStr(SalesCrMemoHeader_PT."Bill-to Address", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Address"));
-        OUTINVOICHeaderExtension_LT."Invoice Recipient Post Code" := SalesCrMemoHeader_PT."Bill-to Post Code";
+        OUTINVOICHeaderExtension_LT."Invoice Recipient Post Code" := CopyStr(SalesCrMemoHeader_PT."Bill-to Post Code", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Post Code"));
         OUTINVOICHeaderExtension_LT."Invoice Recipient City" := CopyStr(SalesCrMemoHeader_PT."Bill-to City", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient City"));
-        OUTINVOICHeaderExtension_LT."Invoice Recipient Country Code" := SalesCrMemoHeader_PT."Bill-to Country/Region Code";
+        OUTINVOICHeaderExtension_LT."Invoice Recipient Country Code" := CopyStr(SalesCrMemoHeader_PT."Bill-to Country/Region Code", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Invoice Recipient Country Code"));
         OUTINVOICHeaderExtension_LT."Accounting Period" := '';
         OUTINVOICHeaderExtension_LT."Regulation Method" := '';
         OUTINVOICHeaderExtension_LT."Performing Party Code" := '';
@@ -1701,20 +1702,20 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICHeaderExtension_LT."End Recipient Address" := CopyStr(SalesCrMemoHeader_PT."Sell-to Address", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."End Recipient Address"));
         OUTINVOICHeaderExtension_LT."End Recipient Post Code" := SalesCrMemoHeader_PT."Sell-to Post Code";
         OUTINVOICHeaderExtension_LT."End Recipient City" := CopyStr(SalesCrMemoHeader_PT."Sell-to City", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."End Recipient City"));
-        OUTINVOICHeaderExtension_LT."End Recipient Country Code" := SalesCrMemoHeader_PT."Sell-to Country/Region Code";
+        OUTINVOICHeaderExtension_LT."End Recipient Country Code" := CopyStr(SalesCrMemoHeader_PT."Sell-to Country/Region Code", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."End Recipient Country Code"));
         OUTINVOICHeaderExtension_LT."End Recipient Aux. ID" := '';
 
         //61 - 70
         OUTINVOICHeaderExtension_LT."Business Letter Details" := '';
         OUTINVOICHeaderExtension_LT."Customer Vendor No." := BillToCustomer_LT."Our Account No.";
-        OUTINVOICHeaderExtension_LT."GLN Payment Recipient" := EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
+        OUTINVOICHeaderExtension_LT."GLN Payment Recipient" := EDIMgt_LC.GetGLN(5, '', '', '', ErrorText_L);
         OUTINVOICHeaderExtension_LT."Payment Recipient Name 1" := CopyStr(CompanyInformation_LT.Name, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient Name 1"));
         OUTINVOICHeaderExtension_LT."Payment Recipient Name 2" := CopyStr(CompanyInformation_LT."Name 2", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient Name 2"));
         OUTINVOICHeaderExtension_LT."Payment Recipient Name 3" := '';
         OUTINVOICHeaderExtension_LT."Payment Recipient Address" := CopyStr(CompanyInformation_LT.Address, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient Address"));
-        OUTINVOICHeaderExtension_LT."Payment Recipient Post Code" := CompanyInformation_LT."Post Code";
+        OUTINVOICHeaderExtension_LT."Payment Recipient Post Code" := CopyStr(CompanyInformation_LT."Post Code", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient Post Code"));
         OUTINVOICHeaderExtension_LT."Payment Recipient City" := CopyStr(CompanyInformation_LT.City, 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient City"));
-        OUTINVOICHeaderExtension_LT."Payment Recipient Country Code" := CompanyInformation_LT."Country/Region Code";
+        OUTINVOICHeaderExtension_LT."Payment Recipient Country Code" := CopyStr(CompanyInformation_LT."Country/Region Code", 1, MaxStrLen(OUTINVOICHeaderExtension_LT."Payment Recipient Country Code"));
 
         //71 - 77
         OUTINVOICHeaderExtension_LT."Payment Recipient Aux. ID" := '';
@@ -1784,7 +1785,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                             OUTINVOICHeader_PT."Charge Sign 1" := TempEDIChargeSign_LTT."Charge Sign";
                             OUTINVOICHeader_PT."Calculation Sequence Index 1" := '';
                             OUTINVOICHeader_PT."Charge % 1" := '';
-                            OUTINVOICHeader_PT."Charge Amount 1" := EDIMgt_LC.ConvertInternalPrice(TempEDIChargeSign_LTT."Decimal Buffer");
+                            OUTINVOICHeader_PT."Charge Amount 1" := CopyStr(EDIMgt_LC.ConvertInternalPrice(TempEDIChargeSign_LTT."Decimal Buffer"), 1, MaxStrLen(OUTINVOICHeader_PT."Charge Amount 1"));
                             OUTINVOICHeader_PT."Charge Amount 1 (internal)" := TempEDIChargeSign_LTT."Decimal Buffer";
                         end;
                     2:
@@ -1792,7 +1793,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                             OUTINVOICHeader_PT."Charge Sign 2" := TempEDIChargeSign_LTT."Charge Sign";
                             OUTINVOICHeader_PT."Calculation Sequence Index 2" := '';
                             OUTINVOICHeader_PT."Charge % 2" := '';
-                            OUTINVOICHeader_PT."Charge Amount 2" := EDIMgt_LC.ConvertInternalPrice(TempEDIChargeSign_LTT."Decimal Buffer");
+                            OUTINVOICHeader_PT."Charge Amount 2" := CopyStr(EDIMgt_LC.ConvertInternalPrice(TempEDIChargeSign_LTT."Decimal Buffer"), 1, MaxStrLen(OUTINVOICHeader_PT."Charge Amount 2"));
                             ;
                             OUTINVOICHeader_PT."Charge Amount 2 (internal)" := TempEDIChargeSign_LTT."Decimal Buffer";
                         end;
@@ -1801,7 +1802,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                             OUTINVOICHeader_PT."Charge Sign 3" := TempEDIChargeSign_LTT."Charge Sign";
                             OUTINVOICHeader_PT."Calculation Sequence Index 3" := '';
                             OUTINVOICHeader_PT."Charge % 3" := '';
-                            OUTINVOICHeader_PT."Charge Amount 3" := EDIMgt_LC.ConvertInternalPrice(TempEDIChargeSign_LTT."Decimal Buffer");
+                            OUTINVOICHeader_PT."Charge Amount 3" := CopyStr(EDIMgt_LC.ConvertInternalPrice(TempEDIChargeSign_LTT."Decimal Buffer"), 1, MaxStrLen(OUTINVOICHeader_PT."Charge Amount 3"));
                             OUTINVOICHeader_PT."Charge Amount 3 (internal)" := TempEDIChargeSign_LTT."Decimal Buffer";
                         end;
                     else

@@ -115,7 +115,7 @@ table 5079219 "BET FN Event Subscription Buf"
 
         EventSubscription_LT.Reset();
         if EventSubscription_LT.FindSet() then begin
-            DialogMgt_LC.OpenDialog(EventSubscription_LT.Count(), EventSubscription_LT.TableCaption());
+            DialogMgt_LC.OpenDialog(EventSubscription_LT.Count(), CopyStr(EventSubscription_LT.TableCaption(), 1, 100));
             NextEntryNo_L := 1;
             repeat
                 DialogMgt_LC.UpdateDialog(0);

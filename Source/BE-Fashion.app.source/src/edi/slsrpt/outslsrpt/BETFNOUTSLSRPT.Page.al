@@ -178,7 +178,7 @@ page 5079424 "BET FN OUT SLSRPT"
                 var
                     BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
                 begin
-                    BETFNEDIMgt.DownloadExportFile(Rec."File Name", Rec."ID Receiver");
+                    BETFNEDIMgt.DownloadExportFile(Rec."File Name");
                 end;
             }
             action("Reexport to file")

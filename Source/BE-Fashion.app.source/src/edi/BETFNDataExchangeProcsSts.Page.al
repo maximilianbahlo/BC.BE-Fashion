@@ -113,11 +113,13 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                         {
                             ToolTip = 'Specifies.';
                             Visible = false;
+                            Caption = 'Placeholder';
                         }
                         field(Control1119402091; PlaceholderLbl)
                         {
                             ToolTip = 'Specifies.';
                             Visible = false;
+                            Caption = 'Placeholder';
                         }
                         field("EDI IN DESADV Processed Arch."; Rec."EDI IN DESADV Processed Arch.")
                         {
@@ -131,11 +133,13 @@ page 5232555 "BET FN Data Exchange Procs Sts"
                         {
                             ToolTip = 'Specifies.';
                             Visible = false;
+                            Caption = 'Placeholder';
                         }
                         field(Control1119402093; PlaceholderLbl)
                         {
                             ToolTip = 'Specifies.';
                             Visible = false;
+                            Caption = 'Placeholder';
                         }
                     }
                     group("Thereof to Process")

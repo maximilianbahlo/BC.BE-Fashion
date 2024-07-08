@@ -38,9 +38,9 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         BETFNEDIStorage: Interface "BET FN EDI Storage";
         ExportingToFileTxt: Label 'Exporting to file';
         ExportFileList: List of [Text];
-        ConstSeparator_L: Text;
-        FileName_L: Text;
-        FullFileName: Text;
+        ConstSeparator_L: Code[10];
+        FileName_L: Text[2048];
+        FullFileName: Text[2048];
         LastReceiverID: Text;
         Line_L: Text;
         ErrorResponse: Text[250];
@@ -69,15 +69,15 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                             if TempOUTORDERSHeaderTemp_LTT.FindSet() then begin
                                 FileName_L := EDIMgt_LC.GetFileName(TempOUTORDERSHeaderTemp_LTT."Message Name", TempOUTORDERSHeaderTemp_LTT."No.");
                                 BETFNEDIStorage := EDISetup_LT."Storage Provider";
-                                WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, FileName_L, TempOUTORDERSHeaderTemp_LTT."ID Receiver", ErrorResponse, FullFileName);
-                                EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, FullFileName, WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT ORDERS".AsInteger(), StartTime);
+                                WriteStatus := BETFNEDIStorage.WriteFile(ExportFileList, CopyStr(FileName_L, 1, 2048), TempOUTORDERSHeaderTemp_LTT."ID Receiver", ErrorResponse, FullFileName);
+                                EDIMgt_LC.CreateEventJournalEntry2(EDIEventJournal_LT, CopyStr(FullFileName, 1, 2048), WriteStatus, ErrorResponse, EDIEventJournal_LT."Document Type"::"OUT ORDERS".AsInteger(), StartTime);
                                 repeat
                                     OUTORDERSHeader_LT.LockTable();
                                     OUTORDERSHeader_LT.Get(TempOUTORDERSHeaderTemp_LTT."No.");
                                     OUTORDERSHeader_LT."File created" := true;
                                     OUTORDERSHeader_LT."File Creation Date" := Today();
                                     OUTORDERSHeader_LT."File Creation Time" := System.Time();
-                                    OUTORDERSHeader_LT."File Name" := FullFileName;
+                                    OUTORDERSHeader_LT."File Name" := CopyStr(FullFileName, 1, MaxStrLen(OUTORDERSHeader_LT."File Name"));
                                     OUTORDERSHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
                                     OUTORDERSHeader_LT.Modify();
 
@@ -241,6 +241,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         PurchaseLine_LT.SetRange("Quantity Received", 0);
         PurchaseLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
         PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
+        xLocationCode_L := '';
         if PurchaseLine_LT.FindSet(true) then
             repeat
                 //Erstellung eines OUT ORDERS Kopfes....
@@ -261,7 +262,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                     end;
                 end;
 
-                CreateORDERSLineFromPurchLine(OUTORDERSHeader_LT, NextLineNo_L, PurchaseLine_LT, PurchaseHeader_PT);
+                CreateORDERSLineFromPurchLine2(OUTORDERSHeader_LT, NextLineNo_L, PurchaseLine_LT, PurchaseHeader_PT);
                 NextLineNo_L := NextLineNo_L + 1;
             until PurchaseLine_LT.Next() = 0;
     end;
@@ -362,41 +363,46 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         OnAfterCreateOUTORDERSHeader(OUTORDERSHeader_PT, PurchaseHeader_PT);
     end;
 
+    [Obsolete('#32318 Pending removal - Parameter NextLineNo_P : var removed - never changed in procedure', '24.2')]
     procedure CreateORDERSLineFromPurchLine(OUTORDERSHeader_PT: Record "BET FN OUT ORDERS Header"; var NextLineNo_P: Integer; PurchaseLine_PT: Record "Purchase Line"; PurchaseHeader_PT: Record "Purchase Header")
+    begin
+        CreateORDERSLineFromPurchLine2(OUTORDERSHeader_PT, NextLineNo_P, PurchaseLine_PT, PurchaseHeader_PT);
+    end;
+
+    procedure CreateORDERSLineFromPurchLine2(OUTORDERSHeader: Record "BET FN OUT ORDERS Header"; NextLineNo: Integer; PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header")
     var
-        OUTORDERSLine_LT: Record "BET FN OUT ORDERS Line";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        Parameter_L: Code[10];
-        ErrorText_L: Text;
-        ConstKeyLine_L: Text[6];
+        OUTORDERSLine: Record "BET FN OUT ORDERS Line";
+        EDIMgt: Codeunit "BET FN EDI Mgt";
+        ErrorText: Text;
+        ConstKeyLine: Text[6];
     begin
         //Neue Funktion zu Erstellung von OUT ORDERS
-        ConstKeyLine_L := 'POSORD';
+        ConstKeyLine := 'POSORD';
 
-        OUTORDERSLine_LT.Init();
-        OUTORDERSLine_LT."Document No." := OUTORDERSHeader_PT."No.";
-        OUTORDERSLine_LT."Line No." := NextLineNo_P * 10000;
-        OUTORDERSLine_LT.Insert();
+        OUTORDERSLine.Init();
+        OUTORDERSLine."Document No." := OUTORDERSHeader."No.";
+        OUTORDERSLine."Line No." := NextLineNo * 10000;
+        OUTORDERSLine.Insert();
 
         //Schreiben der Information auf die OUT ORDERS Zeile...
-        OUTORDERSLine_LT."Record Key" := ConstKeyLine_L;
-        OUTORDERSLine_LT."Position No." := Format(NextLineNo_P);
-        OUTORDERSLine_LT.EAN := PurchaseLine_PT."BET FN EAN Code";
-        OUTORDERSLine_LT."Order Quantity" := EDIMgt_LC.ConvertInternalQuantity(PurchaseLine_PT."Outstanding Quantity");
-        OUTORDERSLine_LT."Unit of Measure" := EDIMgt_LC.GetEDIUnitOfMeasure(PurchaseLine_PT."Unit of Measure Code");
-        OUTORDERSLine_LT."Net Price" := EDIMgt_LC.ConvertInternalPrice(PurchaseLine_PT."Direct Unit Cost");
-        OUTORDERSLine_LT."Suggested Retail Price" := EDIMgt_LC.ConvertInternalPrice(PurchaseLine_PT."BET FN Gross Sales Price LCY");
-        OUTORDERSLine_LT."GLN Branch" := EDIMgt_LC.GetGLN(2, PurchaseLine_PT."Location Code", '', Parameter_L, ErrorText_L);
+        OUTORDERSLine."Record Key" := ConstKeyLine;
+        OUTORDERSLine."Position No." := Format(NextLineNo);
+        OUTORDERSLine.EAN := CopyStr(PurchaseLine."BET FN EAN Code", 1, MaxStrLen(OUTORDERSLine.EAN));
+        OUTORDERSLine."Order Quantity" := CopyStr(EDIMgt.ConvertInternalQuantity(PurchaseLine."Outstanding Quantity"), 1, MaxStrLen(OUTORDERSLine."Order Quantity"));
+        OUTORDERSLine."Unit of Measure" := EDIMgt.GetEDIUnitOfMeasure(PurchaseLine."Unit of Measure Code");
+        OUTORDERSLine."Net Price" := CopyStr(EDIMgt.ConvertInternalPrice(PurchaseLine."Direct Unit Cost"), 1, MaxStrLen(OUTORDERSLine."Net Price"));
+        OUTORDERSLine."Suggested Retail Price" := CopyStr(EDIMgt.ConvertInternalPrice(PurchaseLine."BET FN Gross Sales Price LCY"), 1, MaxStrLen(OUTORDERSLine."Suggested Retail Price"));
+        OUTORDERSLine."GLN Branch" := EDIMgt.GetGLN(2, PurchaseLine."Location Code", '', '', ErrorText);
 
         //Referenz speichern...
-        OUTORDERSLine_LT."Source Type" := Database::"Purchase Line";
-        OUTORDERSLine_LT."Source Subtype" := PurchaseLine_PT."Document Type";
-        OUTORDERSLine_LT."Source No." := PurchaseLine_PT."Document No.";
-        OUTORDERSLine_LT."Source Line No." := PurchaseLine_PT."Line No.";
+        OUTORDERSLine."Source Type" := Database::"Purchase Line";
+        OUTORDERSLine."Source Subtype" := PurchaseLine."Document Type";
+        OUTORDERSLine."Source No." := PurchaseLine."Document No.";
+        OUTORDERSLine."Source Line No." := PurchaseLine."Line No.";
 
-        OnBeforeModifyOUTORDERSLine(OUTORDERSLine_LT, PurchaseLine_PT);
+        OnBeforeModifyOUTORDERSLine(OUTORDERSLine, PurchaseLine);
 
-        OUTORDERSLine_LT.Modify();
+        OUTORDERSLine.Modify();
     end;
 
     procedure CheckEDIInformation(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; PurchaseHeader_PT: Record "Purchase Header"): Boolean
@@ -454,7 +460,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                                                     EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTORDERSHeader_LT.FieldCaption("GLN Vendor"));
             end;
 
-
+            xLocationCode_L := '';
             repeat
                 if (xLocationCode_L = '') or
                    (xLocationCode_L <> PurchaseLine_LT."Location Code")

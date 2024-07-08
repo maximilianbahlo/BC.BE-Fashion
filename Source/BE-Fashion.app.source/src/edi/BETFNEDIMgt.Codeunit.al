@@ -329,18 +329,30 @@ codeunit 5079459 "BET FN EDI Mgt"
             exit(DMY2Date(Day, Month, Year));
     end;
 
+    [Obsolete('#32318 Pending removal - Parameter and return value length 17/18 -> inf and cut in Code ==> replaced by procedure ConvertEDIPrice', '24.2')]
     procedure ConvertEDIPrice(EDIPriceString_P: Text[17]): Text[18]
     var
         IntBuffer: Integer;
     begin
-        EDIPriceString_P := DelChr(EDIPriceString_P, '<', '0');
-        if StrLen(EDIPriceString_P) = 0 then
+#pragma warning disable AA0139
+        exit(ConvertEDIPrice(EDIPriceString_P, 0));
+#pragma warning restore AA0139
+    end;
+
+    procedure ConvertEDIPrice(EDIPriceString: Text; CutToLength: Integer): Text
+    var
+        IntBuffer: Integer;
+    begin
+        if CutToLength > 0 then
+            EDIPriceString := CopyStr(EDIPriceString, 1, CutToLength);
+        EDIPriceString := DelChr(EDIPriceString, '<', '0');
+        if StrLen(EDIPriceString) = 0 then
             exit('0');
 
-        if Evaluate(IntBuffer, EDIPriceString_P) then
+        if Evaluate(IntBuffer, EDIPriceString) then
             exit(Format(IntBuffer / 100))
         else
-            exit(EDIPriceString_P);
+            exit(EDIPriceString);
     end;
 
     procedure ConvertEDIQuantity(EDISignedQuantityString_P: Text[15]): Text[15]
@@ -348,8 +360,10 @@ codeunit 5079459 "BET FN EDI Mgt"
         case CopyStr(EDISignedQuantityString_P, StrLen(EDISignedQuantityString_P)) of
             '-':
                 exit('-' + CopyStr(EDISignedQuantityString_P, 1, StrLen(EDISignedQuantityString_P) - 1));
+
             '+':
-                exit(CopyStr(EDISignedQuantityString_P, 1, StrLen(EDISignedQuantityString_P) - 1));
+                exit(CopyStr(CopyStr(EDISignedQuantityString_P, 1, StrLen(EDISignedQuantityString_P) - 1), 1, 15));
+
             else
                 exit(EDISignedQuantityString_P);
         end;
@@ -627,6 +641,7 @@ codeunit 5079459 "BET FN EDI Mgt"
     /// Downloads the specified export file.
     /// </summary>
     /// <param name="FilePath">The path to the export file.</param>
+    [Obsolete('#32318 Pending removal - Parameter never used', '24.2')]
     procedure DownloadExportFile(FullFileName: Text[2048]; ILNReceiver: Code[13])
     var
         BETFNEDIStorage: Interface "BET FN EDI Storage";
@@ -634,7 +649,17 @@ codeunit 5079459 "BET FN EDI Mgt"
         GetHandler(BETFNEDIStorage);
         BETFNEDIStorage.DownloadExportFile(FullFileName);
     end;
-
+    /// <summary>
+    /// Downloads the specified export file.
+    /// </summary>
+    /// <param name="FilePath">The path to the export file.</param>
+    procedure DownloadExportFile(FullFileName: Text[2048])
+    var
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
+    begin
+        GetHandler(BETFNEDIStorage);
+        BETFNEDIStorage.DownloadExportFile(FullFileName);
+    end;
     /// <summary>
     /// Downloads the specified import file.
     /// </summary>
@@ -1081,21 +1106,24 @@ codeunit 5079459 "BET FN EDI Mgt"
         if Parameter_L <> '' then
             GLNParticipants_LT.SetFilter("Parameter 1", '%1|%2', '', Parameter_L);
 
-        if GLNParticipants_LT.FindFirst() and
-           (GLNParticipants_LT.Next() = 0)
-        then begin
-            InternalParticipantNo_P := GLNParticipants_LT."Source No.";
-            Parameter_P := GLNParticipants_LT."Parameter 1";
-        end else
-            if not GLNParticipants_LT.IsEmpty() then begin
-                InternalParticipantNo_P := '';
-                ErrorText_P := StrSubstNo(CouldNotFindInternalParticipantNoErr, GLN_P, SourceType_P);
-                exit(false); //BEDAV BL 03.05.2016 true -> FALSE
-            end else
+        case GLNParticipants_LT.Count of
+            0://kein Treffer;
                 if (SourceType_P = SourceType_P::"Own ILN") then begin
                     ErrorText_P := StrSubstNo(NoInternalParticipantForGlnErr, GLN_P, SourceType_P);
                     exit(false);
                 end;
+            1://genau ein Treffer
+                begin
+                    GLNParticipants_LT.FindFirst();
+                    InternalParticipantNo_P := GLNParticipants_LT."Source No.";
+                    Parameter_P := GLNParticipants_LT."Parameter 1";
+                end;
+            else begin //mehrere Treffer
+                InternalParticipantNo_P := '';
+                ErrorText_P := StrSubstNo(CouldNotFindInternalParticipantNoErr, GLN_P, SourceType_P);
+                exit(false);
+            end;
+        end;
 
         if (InternalParticipantNo_P = '') then
             if (SourceType_P <> SourceType_P::"Own ILN") then begin
@@ -1130,17 +1158,22 @@ codeunit 5079459 "BET FN EDI Mgt"
         if Parameter_L <> '' then
             GLNParticipants_LT.SetFilter("Parameter 1", '%1|%2', '', Parameter_L);
 
-        if GLNParticipants_LT.FindFirst() and
-           (GLNParticipants_LT.Next() = 0)
-        then begin
-            InternalParticipantNo2_P := GLNParticipants_LT."Source No. 2"; //Lief. an Adresse füllen
-            Parameter_P := GLNParticipants_LT."Parameter 1";
-        end else
-            if not GLNParticipants_LT.IsEmpty() then begin
+        case GLNParticipants_LT.Count of
+            0://kein Treffer;
+                ;
+            1://genau ein Treffer
+                begin
+
+                    GLNParticipants_LT.FindFirst();
+                    InternalParticipantNo2_P := GLNParticipants_LT."Source No. 2"; //Lief. an Adresse füllen
+                    Parameter_P := GLNParticipants_LT."Parameter 1";
+                end;
+            else begin //mehrere Treffer
                 InternalParticipantNo_P := '';
                 ErrorText_P := StrSubstNo(CouldNotFindInternalParticipantNoErr, GLN_P, SourceType_P);
                 exit(false);
             end;
+        end;
 
         if (InternalParticipantNo2_P = '') then begin
             ErrorText_P := StrSubstNo(NoInternalParticipantNoForGlnErr, GLN_P, SourceType_P);
@@ -1233,7 +1266,24 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(0);
     end;
 
+    [Obsolete('#32318 Pending removal - Parameter length 1024/100->Inf. - replaced by GetNextEDIToken(...)', '24.2')]
     procedure GetNextToken(var Line_P: Text[1024]; Separator_P: Text[1]): Text[250]
+    var
+        Token_L: Text[250];
+    begin
+        if StrPos(Line_P, Separator_P) <> 0 then begin
+            Token_L := CopyStr(CopyStr(Line_P, 1, StrPos(Line_P, Separator_P) - StrLen(Separator_P)), 1, MaxStrLen(Token_L));
+            Line_P := CopyStr(CopyStr(Line_P, StrPos(Line_P, Separator_P) + StrLen(Separator_P)), 1, MaxStrLen(Line_P));
+        end else
+            if StrLen(Line_P) > 0 then begin
+                Token_L := CopyStr(Line_P, 1, MaxStrLen(Token_L));
+                Line_P := '';
+            end else
+                Token_L := ''; // for missing content
+        exit(Token_L);
+    end;
+
+    procedure GetNextEDIToken(var Line_P: Text; Separator_P: Text[1]): Text[250]
     var
         Token_L: Text[250];
     begin
@@ -2077,9 +2127,12 @@ codeunit 5079459 "BET FN EDI Mgt"
         SkipError_G := SetSkipError_P;
     end;
 
+    [Obsolete('#32318 Pending removal - Procedure SetSkipGetStamp(..) is useless - set paremeter newer used', '24.2')]
     procedure SetSkipGetStamp(NewSkipGetStamp_P: Boolean)
     begin
+#pragma warning disable AA0206
         SkipGetStamp_G := NewSkipGetStamp_P; // ... BEDAV BSF 31.03.16 ...
+#pragma warning restore AA0206
     end;
 
     procedure StartEdiBatchProcessMgt(SourceType_P: Text[6]; FromImport_P: Boolean; HideDialog_P: Boolean): Boolean

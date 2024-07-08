@@ -64,7 +64,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         ConstKeyVerpac_L: Text[6];
         PreviousRecordKey_L: Text[6];
         RecordKey_L: Text[6];
-        Line_L: Text[1024];
+        Line_L: Text;
+        LineUnlimited: Text;
     begin
         EDISetup_LT.Get();
         if EDISetup_LT.Separator = '' then
@@ -90,12 +91,15 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
             repeat
                 LineIndex_L := LineIndex_L + 1;
-                Line_L := ImportFileList.Get(LineIndex_L);
+                Line_L := CopyStr(ImportFileList.Get(LineIndex_L), 1, MaxStrLen(Line_L));
 
-                if LineIndex_L = 1 then
-                    EDIMgt_LC.RemoveBOM(Line_L);
+                if LineIndex_L = 1 then begin
+                    LineUnlimited := Line_L;
+                    EDIMgt_LC.RemoveBOM(LineUnlimited);
+                    Line_L := CopyStr(LineUnlimited, 1, MaxStrLen(Line_L));
+                end;
 
-                RecordKey_L := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(RecordKey_L));
+                RecordKey_L := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(RecordKey_L));
 
                 if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then
                     if not
@@ -121,28 +125,28 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                             INDESADVHeaderBuffer_LT."Event No." := EDIEventJournal_LT."Event No.";
 
                             INDESADVHeaderBuffer_LT."Record Key" := RecordKey_L;
-                            INDESADVHeaderBuffer_LT."Message Name" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVHeaderBuffer_LT."Message Name"));
-                            INDESADVHeaderBuffer_LT."ID Receiver" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVHeaderBuffer_LT."ID Receiver"));
-                            INDESADVHeaderBuffer_LT."ID Sender" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVHeaderBuffer_LT."ID Sender"));
+                            INDESADVHeaderBuffer_LT."Message Name" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVHeaderBuffer_LT."Message Name"));
+                            INDESADVHeaderBuffer_LT."ID Receiver" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVHeaderBuffer_LT."ID Receiver"));
+                            INDESADVHeaderBuffer_LT."ID Sender" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVHeaderBuffer_LT."ID Sender"));
                         end;
                     ConstKeyVerpac_L:
                         begin
                             TempVERPACLine_LTT.Init();
                             TempVERPACLine_LTT."Record Key" := 'VERPAC';
                             TempVERPACLine_LTT."Document No." := TempINDESADVHeader_LTT."No.";
-                            TempVERPACLine_LTT."Hierarchical ID No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT."Hierarchical ID No."));
-                            TempVERPACLine_LTT."No. of packages per hierarchy" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT."No. of packages per hierarchy"));
-                            TempVERPACLine_LTT."Packing Type" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT."Packing Type"));
-                            TempVERPACLine_LTT."Total Net Weight" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT."Total Net Weight"));
-                            TempVERPACLine_LTT."Total Gross Weight" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT."Total Gross Weight"));
-                            TempVERPACLine_LTT."Measuring Unit Weight" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT."Measuring Unit Weight"));
-                            TempVERPACLine_LTT.Length := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT.Length));
-                            TempVERPACLine_LTT.Width := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT.Width));
-                            TempVERPACLine_LTT.Height := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT.Height));
-                            TempVERPACLine_LTT."Measuring Unit of Dimensions" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT."Measuring Unit of Dimensions"));
-                            TempVERPACLine_LTT."Label Indicator Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT."Label Indicator Code"));
-                            TempVERPACLine_LTT."First ID NVE" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT."First ID NVE"));
-                            TempVERPACLine_LTT."Last ID NVE" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT."Last ID NVE"));
+                            TempVERPACLine_LTT."Hierarchical ID No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT."Hierarchical ID No."));
+                            TempVERPACLine_LTT."No. of packages per hierarchy" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT."No. of packages per hierarchy"));
+                            TempVERPACLine_LTT."Packing Type" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT."Packing Type"));
+                            TempVERPACLine_LTT."Total Net Weight" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT."Total Net Weight"));
+                            TempVERPACLine_LTT."Total Gross Weight" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT."Total Gross Weight"));
+                            TempVERPACLine_LTT."Measuring Unit Weight" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT."Measuring Unit Weight"));
+                            TempVERPACLine_LTT.Length := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT.Length));
+                            TempVERPACLine_LTT.Width := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT.Width));
+                            TempVERPACLine_LTT.Height := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT.Height));
+                            TempVERPACLine_LTT."Measuring Unit of Dimensions" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT."Measuring Unit of Dimensions"));
+                            TempVERPACLine_LTT."Label Indicator Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT."Label Indicator Code"));
+                            TempVERPACLine_LTT."First ID NVE" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT."First ID NVE"));
+                            TempVERPACLine_LTT."Last ID NVE" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(TempVERPACLine_LTT."Last ID NVE"));
 
                             VerpacLineNo_L := VerpacLineNo_L + 10000;
                             TempVERPACLine_LTT."Line No." := VerpacLineNo_L;
@@ -156,34 +160,34 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                         begin
                             INDESADVLine_LT.Init();
                             INDESADVLine_LT."Record Key" := RecordKey_L;
-                            INDESADVLine_LT."Position No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Position No."));
-                            INDESADVLine_LT."Vendor Order No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Vendor Order No."));
-                            INDESADVLine_LT."Delivery Receipt No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Delivery Receipt No."));
-                            INDESADVLine_LT."Delivery Receipt Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Delivery Receipt Date"));
-                            INDESADVLine_LT."Shipping Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Shipping Date"));
-                            INDESADVLine_LT."Customer Order No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Customer Order No."));
-                            INDESADVLine_LT."Order Position No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Order Position No."));
-                            INDESADVLine_LT."Order Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Order Date"));
-                            INDESADVLine_LT."GLN Customer" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."GLN Customer"));
-                            INDESADVLine_LT."GLN Vendor" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."GLN Vendor"));
-                            INDESADVLine_LT."GLN Consignee" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."GLN Consignee"));
-                            INDESADVLine_LT.EAN := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT.EAN));
-                            INDESADVLine_LT."Vendor Item No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Vendor Item No."));
-                            INDESADVLine_LT.Size := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT.Size));
-                            INDESADVLine_LT.Colour := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT.Colour));
-                            INDESADVLine_LT."Colour Description" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Colour Description"));
-                            INDESADVLine_LT."Item Description" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Item Description"));
-                            INDESADVLine_LT."Delivery Qty" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Delivery Qty"));
-                            INDESADVLine_LT."Measuring Unit" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Measuring Unit"));
-                            INDESADVLine_LT."Order Response No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Order Response No."));
-                            INDESADVLine_LT."Customer Item No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Customer Item No."));
-                            INDESADVLine_LT."GLN Distributive Channel" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."GLN Distributive Channel"));
-                            INDESADVLine_LT."Additional Partner ID Vendor" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Additional Partner ID Vendor"));
-                            INDESADVLine_LT."GLN Branch" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."GLN Branch"));
-                            INDESADVLine_LT."GLN Carrier" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."GLN Carrier"));
-                            INDESADVLine_LT."Purchasing Dept. Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Purchasing Dept. Code"));
-                            INDESADVLine_LT.EPC := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT.EPC));
-                            INDESADVLine_LT.EK := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT.EK));
+                            INDESADVLine_LT."Position No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Position No."));
+                            INDESADVLine_LT."Vendor Order No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Vendor Order No."));
+                            INDESADVLine_LT."Delivery Receipt No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Delivery Receipt No."));
+                            INDESADVLine_LT."Delivery Receipt Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Delivery Receipt Date"));
+                            INDESADVLine_LT."Shipping Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Shipping Date"));
+                            INDESADVLine_LT."Customer Order No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Customer Order No."));
+                            INDESADVLine_LT."Order Position No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Order Position No."));
+                            INDESADVLine_LT."Order Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Order Date"));
+                            INDESADVLine_LT."GLN Customer" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."GLN Customer"));
+                            INDESADVLine_LT."GLN Vendor" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."GLN Vendor"));
+                            INDESADVLine_LT."GLN Consignee" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."GLN Consignee"));
+                            INDESADVLine_LT.EAN := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT.EAN));
+                            INDESADVLine_LT."Vendor Item No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Vendor Item No."));
+                            INDESADVLine_LT.Size := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT.Size));
+                            INDESADVLine_LT.Colour := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT.Colour));
+                            INDESADVLine_LT."Colour Description" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Colour Description"));
+                            INDESADVLine_LT."Item Description" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Item Description"));
+                            INDESADVLine_LT."Delivery Qty" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Delivery Qty"));
+                            INDESADVLine_LT."Measuring Unit" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Measuring Unit"));
+                            INDESADVLine_LT."Order Response No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Order Response No."));
+                            INDESADVLine_LT."Customer Item No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Customer Item No."));
+                            INDESADVLine_LT."GLN Distributive Channel" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."GLN Distributive Channel"));
+                            INDESADVLine_LT."Additional Partner ID Vendor" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Additional Partner ID Vendor"));
+                            INDESADVLine_LT."GLN Branch" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."GLN Branch"));
+                            INDESADVLine_LT."GLN Carrier" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."GLN Carrier"));
+                            INDESADVLine_LT."Purchasing Dept. Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT."Purchasing Dept. Code"));
+                            INDESADVLine_LT.EPC := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT.EPC));
+                            INDESADVLine_LT.EK := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INDESADVLine_LT.EK));
 
                             TempINDESADVHeader_LTT.Reset();
                             TempINDESADVHeader_LTT.SetCurrentKey("GLN Vendor (internal)", "Delivery Receipt No. (int.)");
@@ -480,7 +484,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                                                 EDIErrorCodesSetup_LT."No Internal Participant", ErrorText_L, INDESADVLine_PT.FieldCaption("GLN Consignee"));
         end;
 
-        INDESADVLine_PT."Location Code (internal)" := InternalParticipantNo_L;
+        INDESADVLine_PT."Location Code (internal)" := CopyStr(InternalParticipantNo_L, 1, MaxStrLen(INDESADVLine_PT."Location Code (internal)"));
 
         //Liefermenge DESADV...
         if (Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIQuantity(INDESADVLine_PT."Delivery Qty")) and (DecimalBuffer_L > 0)) then
@@ -1313,7 +1317,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         INDESADVLine_PT.TestField("Ignore Line", false);
 
         if Page.RunModal(0, EAN_LT) = Action::LookupOK then begin
-            INDESADVLine_PT.EAN := EAN_LT.Code;
+            INDESADVLine_PT.EAN := CopyStr(EAN_LT.Code, 1, MaxStrLen(INDESADVLine_PT.EAN));
             INDESADVLine_PT.Modify();
         end;
     end;

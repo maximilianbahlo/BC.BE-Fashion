@@ -40,22 +40,21 @@ table 5407710 "BET FN EDI Export Handler"
         field(6; "Source No."; Code[20])
         {
             Caption = 'Source No.';
-            TableRelation = if ("Source Type" = const(38)) "Purchase Header"."No." where("Document Type" = field("Source Subtype"),
-                                                                                        "No." = field("Source No."))
+            TableRelation = if ("Source Type" = const(Database::"Purchase Header")) "Purchase Header"."No."
             else
-            if ("Source Type" = const(36)) "Sales Header"."No." where("Document Type" = field("EDI Source Subtype"));
+            if ("Source Type" = const(36)) "Sales Header"."No.";
         }
-        field(7; "EDI Source Type"; Integer)
+        field(7; "EDI Source Type"; Integer)//TODO GVO - kann das Feld nicht gelöscht werden, es wird eh nicht genutzt !!!!
         {
             Caption = 'EDI Source Type';
         }
-        field(8; "EDI Source Subtype"; Option)
+        field(8; "EDI Source Subtype"; Option)//TODO GVO - kann das Feld nicht gelöscht werden, es wird eh nicht genutzt !!!!
         {
             Caption = 'EDI Source Subtype';
             OptionCaption = '0,1,2,3,4,5,6,7,8,9,10';
             OptionMembers = "0","1","2","3","4","5","6","7","8","9","10";
         }
-        field(9; "EDI Source No."; Code[20])
+        field(9; "EDI Source No."; Code[20])//TODO GVO - kann das Feld nicht gelöscht werden, es wird eh nicht genutzt !!!!
         {
             Caption = 'EDI Source No.';
         }

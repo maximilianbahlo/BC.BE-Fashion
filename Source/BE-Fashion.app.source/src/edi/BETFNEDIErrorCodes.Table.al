@@ -251,7 +251,7 @@ table 5407703 "BET FN EDI Error Codes"
         EDIErrorCodes_LT.Init();
         EDIErrorCodes_LT."Error Code" := ErrorCode_P;
         EDIErrorCodes_LT."Message Type" := MessageType_P;
-        EDIErrorCodes_LT."Error Description" := Description_P;
+        EDIErrorCodes_LT."Error Description" := CopyStr(Description_P, 1, MaxStrLen(EDIErrorCodes_LT."Error Description"));
         EDIErrorCodes_LT.Insert();
     end;
 }

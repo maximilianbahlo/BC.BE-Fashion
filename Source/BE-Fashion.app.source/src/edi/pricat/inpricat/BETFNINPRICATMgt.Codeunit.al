@@ -58,7 +58,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         ConstKeyLine_L: Text[6];
         PreviousRecordKey_L: Text[6];
         RecordKey_L: Text[6];
-        Line_L: Text[1024];
+        Line_L: Text;
     begin
         EDISetup_LT.Get();
         if EDISetup_LT.Separator = '' then
@@ -87,7 +87,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 if LineIndex_L = 1 then
                     EDIMgt_LC.RemoveBOM(Line_L);
 
-                RecordKey_L := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(RecordKey_L));
+                RecordKey_L := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(RecordKey_L));
 
                 if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then
                     if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyLine_L)) or
@@ -109,9 +109,9 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                             INPRICATHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
 
                             INPRICATHeader_LT."Record Key" := RecordKey_L;
-                            INPRICATHeader_LT."Message Name" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATHeader_LT."Message Name"));
-                            INPRICATHeader_LT."ID Receiver" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATHeader_LT."ID Receiver"));
-                            INPRICATHeader_LT."ID Sender" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATHeader_LT."ID Sender"));
+                            INPRICATHeader_LT."Message Name" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATHeader_LT."Message Name"));
+                            INPRICATHeader_LT."ID Receiver" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATHeader_LT."ID Receiver"));
+                            INPRICATHeader_LT."ID Sender" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATHeader_LT."ID Sender"));
                             INPRICATHeader_LT.Insert(true);
 
                             INPRICATLine_LT.Reset();
@@ -131,103 +131,108 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                             NextLineNo_L := NextLineNo_L + 10000;
 
                             INPRICATLine_LT."Record Key" := RecordKey_L;
-                            INPRICATLine_LT."Catalog Document No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Catalog Document No."));
-                            INPRICATLine_LT."Message Function Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Message Function Code"));
-                            INPRICATLine_LT."Document Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Document Date"));
-                            INPRICATLine_LT."GLN Vendor" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."GLN Vendor"));
-                            INPRICATLine_LT."Additional Partner ID Vendor" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Additional Partner ID Vendor"));
-                            INPRICATLine_LT."GLN Customer" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."GLN Customer"));
-                            INPRICATLine_LT."Additional Partner ID Customer" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Additional Partner ID Customer"));
-                            INPRICATLine_LT."Product Group Type Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Product Group Type Code"));
-                            INPRICATLine_LT."Product Group Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Product Group Code"));
-                            INPRICATLine_LT."Product Group Text" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Product Group Text"));
-                            INPRICATLine_LT."Position No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Position No."));
-                            INPRICATLine_LT."Action Request Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Action Request Code"));
-                            INPRICATLine_LT."Availability Advice Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Availability Advice Code"));
-                            INPRICATLine_LT.EAN := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.EAN));
-                            INPRICATLine_LT."Vendor Item No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Vendor Item No."));
-                            INPRICATLine_LT."Customer Item No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Customer Item No."));
-                            INPRICATLine_LT."Size 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Size 1"));
-                            INPRICATLine_LT."Size 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Size 2"));
-                            INPRICATLine_LT."Colour Description" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Colour Description"));
-                            INPRICATLine_LT."Form-/Model Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Form-/Model Code"));
-                            INPRICATLine_LT."Tariff No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Tariff No."));
-                            INPRICATLine_LT."Serial No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Serial No."));
-                            INPRICATLine_LT."Vendor Item Description" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Vendor Item Description"));
-                            INPRICATLine_LT."Origin Country Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Origin Country Code"));
-                            INPRICATLine_LT."Starting Date Availability" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Starting Date Availability"));
-                            INPRICATLine_LT."Finish Date Availability" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Finish Date Availability"));
-                            INPRICATLine_LT."Catalog Price Purchase" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Catalog Price Purchase"));
-                            INPRICATLine_LT."Currency Code (Purch.)" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Currency Code (Purch.)"));
-                            INPRICATLine_LT."Suggested Retail Price" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Suggested Retail Price"));
-                            INPRICATLine_LT."Currency Code (Sales)" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Currency Code (Sales)"));
-                            INPRICATLine_LT."Label Price (LCY)" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Label Price (LCY)"));
-                            INPRICATLine_LT."Currency Code (Label)" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Currency Code (Label)"));
-                            INPRICATLine_LT."Minimum Order Quantity" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Minimum Order Quantity"));
-                            INPRICATLine_LT."Maximum Order Quantity" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Maximum Order Quantity"));
-                            INPRICATLine_LT."Measuring Unit of Order Qty." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Measuring Unit of Order Qty."));
-                            INPRICATLine_LT."No. of Consumer Units" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."No. of Consumer Units"));
-                            INPRICATLine_LT."Packing Type" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Packing Type"));
-                            INPRICATLine_LT."EAN of Substitutes" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."EAN of Substitutes"));
-                            INPRICATLine_LT.Colour := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Colour));
-                            INPRICATLine_LT."Form-/Model Description" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Form-/Model Description"));
-                            INPRICATLine_LT."Product Group Code Vendor" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Product Group Code Vendor"));
-                            INPRICATLine_LT."Product Group Code Customer" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Product Group Code Customer"));
-                            INPRICATLine_LT."Product Group Code DTB" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Product Group Code DTB"));
-                            INPRICATLine_LT."Purchasing Dept. Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Purchasing Dept. Code"));
-                            INPRICATLine_LT."PLU Text" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."PLU Text"));
-                            INPRICATLine_LT."First Possible Order Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."First Possible Order Date"));
-                            INPRICATLine_LT."Last Possible Order Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Last Possible Order Date"));
-                            INPRICATLine_LT."Earliest Delivery Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Earliest Delivery Date"));
-                            INPRICATLine_LT."Latest Delivery Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Latest Delivery Date"));
-                            INPRICATLine_LT."Sales Campaign Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Sales Campaign Code"));
-                            INPRICATLine_LT."Sales Campaign Price" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Sales Campaign Price"));
-                            INPRICATLine_LT."First Validity Date (Cmp. Pr.)" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."First Validity Date (Cmp. Pr.)"));
-                            INPRICATLine_LT."Last Validity Date (Cmp. Pr.)" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Last Validity Date (Cmp. Pr.)"));
-                            INPRICATLine_LT.Season := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Season));
-                            INPRICATLine_LT."Collection Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Collection Code"));
-                            INPRICATLine_LT."Brand/Division" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Brand/Division"));
-                            INPRICATLine_LT.Gender := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Gender));
-                            INPRICATLine_LT."Special Item" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Special Item"));
-                            INPRICATLine_LT."Area Item" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Area Item"));
-                            INPRICATLine_LT.NOS := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.NOS));
-                            INPRICATLine_LT.Consignment := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Consignment));
-                            INPRICATLine_LT."Private Brand" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Private Brand"));
-                            INPRICATLine_LT.Present := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Present));
-                            INPRICATLine_LT.Length := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Length));
-                            INPRICATLine_LT.Width := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Width));
-                            INPRICATLine_LT.Height := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Height));
-                            INPRICATLine_LT."Measuring Unit of Dimensions" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Measuring Unit of Dimensions"));
-                            INPRICATLine_LT."Gross Weight" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Gross Weight"));
-                            INPRICATLine_LT."Net Weight" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Net Weight"));
-                            INPRICATLine_LT."Measuring Unit of Weights" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Measuring Unit of Weights"));
-                            INPRICATLine_LT."Handling Instruction Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Handling Instruction Code"));
-                            INPRICATLine_LT."Handling Instruction Descr." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Handling Instruction Descr."));
-                            INPRICATLine_LT."Image No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Image No."));
-                            INPRICATLine_LT.Material := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Material));
-                            INPRICATLine_LT."Function" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Function"));
-                            INPRICATLine_LT."Care Instruction Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Care Instruction Code"));
-                            INPRICATLine_LT.Design := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Design));
-                            INPRICATLine_LT."Product Group Code BTE" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Product Group Code BTE"));
-                            INPRICATLine_LT."GLN Manufacturer" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."GLN Manufacturer"));
-                            INPRICATLine_LT."Manufacturer Item No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Manufacturer Item No."));
-                            INPRICATLine_LT."Manufacturer Colour" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Manufacturer Colour"));
-                            INPRICATLine_LT."Manufacturer Size" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Manufacturer Size"));
-                            INPRICATLine_LT."Manufacturer Purch. Price" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Manufacturer Purch. Price"));
-                            INPRICATLine_LT."Base Price Group" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Base Price Group"));
-                            INPRICATLine_LT."Base Price Group, Descr." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Base Price Group, Descr."));
-                            INPRICATLine_LT."Rounding rule" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Rounding rule"));
-                            INPRICATLine_LT.Area := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Area));
-                            INPRICATLine_LT.Responsibility := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Responsibility));
-                            INPRICATLine_LT.VAT := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.VAT));
-                            INPRICATLine_LT.Fedas := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Fedas));
-                            INPRICATLine_LT."Picture No. 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Picture No. 2"));
-                            INPRICATLine_LT."Picture No. 3" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Picture No. 3"));
-                            INPRICATLine_LT."Picture No. 4" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Picture No. 4"));
-                            INPRICATLine_LT."BTE Season Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."BTE Season Code"));
+                            INPRICATLine_LT."Catalog Document No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Catalog Document No."));
+                            INPRICATLine_LT."Message Function Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Message Function Code"));
+                            INPRICATLine_LT."Document Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Document Date"));
+                            INPRICATLine_LT."GLN Vendor" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."GLN Vendor"));
+                            INPRICATLine_LT."Additional Partner ID Vendor" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Additional Partner ID Vendor"));
+                            INPRICATLine_LT."GLN Customer" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."GLN Customer"));
+                            INPRICATLine_LT."Additional Partner ID Customer" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Additional Partner ID Customer"));
+                            INPRICATLine_LT."Product Group Type Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Product Group Type Code"));
+                            INPRICATLine_LT."Product Group Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Product Group Code"));
+                            INPRICATLine_LT."Product Group Text" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Product Group Text"));
+                            INPRICATLine_LT."Position No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Position No."));
+                            INPRICATLine_LT."Action Request Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Action Request Code"));
+                            INPRICATLine_LT."Availability Advice Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Availability Advice Code"));
+                            INPRICATLine_LT.EAN := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.EAN));
+                            INPRICATLine_LT."Vendor Item No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Vendor Item No."));
+                            INPRICATLine_LT."Customer Item No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Customer Item No."));
+                            INPRICATLine_LT."Size 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Size 1"));
+                            INPRICATLine_LT."Size 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Size 2"));
+                            INPRICATLine_LT."Colour Description" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Colour Description"));
+                            INPRICATLine_LT."Form-/Model Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Form-/Model Code"));
+                            INPRICATLine_LT."Tariff No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Tariff No."));
+                            INPRICATLine_LT."Serial No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Serial No."));
+                            INPRICATLine_LT."Vendor Item Description" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Vendor Item Description"));
+                            INPRICATLine_LT."Origin Country Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Origin Country Code"));
+                            INPRICATLine_LT."Starting Date Availability" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Starting Date Availability"));
+                            INPRICATLine_LT."Finish Date Availability" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Finish Date Availability"));
+                            INPRICATLine_LT."Catalog Price Purchase" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Catalog Price Purchase"));
+                            INPRICATLine_LT."Currency Code (Purch.)" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Currency Code (Purch.)"));
+                            INPRICATLine_LT."Suggested Retail Price" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Suggested Retail Price"));
+                            INPRICATLine_LT."Currency Code (Sales)" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Currency Code (Sales)"));
+                            INPRICATLine_LT."Label Price (LCY)" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Label Price (LCY)"));
+                            INPRICATLine_LT."Currency Code (Label)" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Currency Code (Label)"));
+                            INPRICATLine_LT."Minimum Order Quantity" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Minimum Order Quantity"));
+                            INPRICATLine_LT."Maximum Order Quantity" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Maximum Order Quantity"));
+                            INPRICATLine_LT."Measuring Unit of Order Qty." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Measuring Unit of Order Qty."));
+                            INPRICATLine_LT."No. of Consumer Units" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."No. of Consumer Units"));
+                            INPRICATLine_LT."Packing Type" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Packing Type"));
+                            INPRICATLine_LT."EAN of Substitutes" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."EAN of Substitutes"));
+                            INPRICATLine_LT.Colour := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Colour));
+                            INPRICATLine_LT."Form-/Model Description" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Form-/Model Description"));
+                            INPRICATLine_LT."Product Group Code Vendor" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Product Group Code Vendor"));
+                            INPRICATLine_LT."Product Group Code Customer" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Product Group Code Customer"));
+                            INPRICATLine_LT."Product Group Code DTB" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Product Group Code DTB"));
+                            INPRICATLine_LT."Purchasing Dept. Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Purchasing Dept. Code"));
+                            INPRICATLine_LT."PLU Text" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."PLU Text"));
+                            INPRICATLine_LT."First Possible Order Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."First Possible Order Date"));
+                            INPRICATLine_LT."Last Possible Order Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Last Possible Order Date"));
+                            INPRICATLine_LT."Earliest Delivery Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Earliest Delivery Date"));
+                            INPRICATLine_LT."Latest Delivery Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Latest Delivery Date"));
+                            INPRICATLine_LT."Sales Campaign Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Sales Campaign Code"));
+                            INPRICATLine_LT."Sales Campaign Price" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Sales Campaign Price"));
+                            INPRICATLine_LT."First Validity Date (Cmp. Pr.)" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."First Validity Date (Cmp. Pr.)"));
+                            INPRICATLine_LT."Last Validity Date (Cmp. Pr.)" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Last Validity Date (Cmp. Pr.)"));
+                            INPRICATLine_LT.Season := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Season));
+                            INPRICATLine_LT."Collection Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Collection Code"));
+                            INPRICATLine_LT."Brand/Division" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Brand/Division"));
+                            INPRICATLine_LT.Gender := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Gender));
+                            INPRICATLine_LT."Special Item" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Special Item"));
+                            INPRICATLine_LT."Area Item" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Area Item"));
+                            INPRICATLine_LT.NOS := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.NOS));
+                            INPRICATLine_LT.Consignment := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Consignment));
+                            INPRICATLine_LT."Private Brand" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Private Brand"));
+                            INPRICATLine_LT.Present := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Present));
+                            INPRICATLine_LT.Length := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Length));
+                            INPRICATLine_LT.Width := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Width));
+                            INPRICATLine_LT.Height := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Height));
+                            INPRICATLine_LT."Measuring Unit of Dimensions" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Measuring Unit of Dimensions"));
+                            INPRICATLine_LT."Gross Weight" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Gross Weight"));
+                            INPRICATLine_LT."Net Weight" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Net Weight"));
+                            INPRICATLine_LT."Measuring Unit of Weights" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Measuring Unit of Weights"));
+                            INPRICATLine_LT."Handling Instruction Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Handling Instruction Code"));
+                            INPRICATLine_LT."Handling Instruction Descr." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Handling Instruction Descr."));
+                            INPRICATLine_LT."Image No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Image No."));
+                            INPRICATLine_LT.Material := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Material));
+                            INPRICATLine_LT."Function" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Function"));
+                            INPRICATLine_LT."Care Instruction Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Care Instruction Code"));
+                            INPRICATLine_LT.Design := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Design));
+                            INPRICATLine_LT."Product Group Code BTE" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Product Group Code BTE"));
+                            INPRICATLine_LT."GLN Manufacturer" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."GLN Manufacturer"));
+                            INPRICATLine_LT."Manufacturer Item No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Manufacturer Item No."));
+                            INPRICATLine_LT."Manufacturer Colour" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Manufacturer Colour"));
+                            INPRICATLine_LT."Manufacturer Size" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Manufacturer Size"));
+                            INPRICATLine_LT."Manufacturer Purch. Price" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Manufacturer Purch. Price"));
+                            INPRICATLine_LT."Base Price Group" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Base Price Group"));
+                            INPRICATLine_LT."Base Price Group, Descr." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Base Price Group, Descr."));
+                            INPRICATLine_LT."Rounding rule" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Rounding rule"));
+                            INPRICATLine_LT.Area := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Area));
+                            INPRICATLine_LT.Responsibility := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Responsibility));
+                            INPRICATLine_LT.VAT := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.VAT));
+                            INPRICATLine_LT.Fedas := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Fedas));
+                            INPRICATLine_LT."Picture No. 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Picture No. 2"));
+                            INPRICATLine_LT."Picture No. 3" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Picture No. 3"));
+                            INPRICATLine_LT."Picture No. 4" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Picture No. 4"));
+                            INPRICATLine_LT."BTE Season Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."BTE Season Code"));
 
                             INPRICATLine_LT."Event No." := INPRICATHeader_LT."Event No.";
+#pragma warning disable AL0432
+#pragma warning disable AA0139
                             OnImportFromFileOnBeforeINPRICATLineInsert(INPRICATLine_LT, Line_L, ConstSeparator_L);
+#pragma warning restore AL0432
+#pragma warning restore AA0139
+                            OnImportFromFileOnBeforeINPRICATLineInsert2(INPRICATLine_LT, Line_L, ConstSeparator_L);
                             INPRICATLine_LT.Insert();
                         end;
                     else begin
@@ -404,7 +409,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             INPRICATLine_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
                                                 EDIErrorCodesSetup_LT."No Internal Participant", ErrorText_L, INPRICATLine_PT.FieldCaption("GLN Vendor"));
-            
+
             INPRICATLine_PT.Modify();
             exit(not INPRICATLine_PT."Has Error");
         end;
@@ -485,7 +490,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             INPRICATLine_PT."Starting Date Price (int.)" := DateBuffer_L;
 
         //Überprüfen des EK-Preises
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INPRICATLine_PT."Catalog Price Purchase")) and (DecimalBuffer_L >= 0) then
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INPRICATLine_PT."Catalog Price Purchase", 0)) and (DecimalBuffer_L >= 0) then
             INPRICATLine_PT."Catalog Price Purchase (int.)" := DecimalBuffer_L
         else begin
             INPRICATLine_PT."Has Error" := true;
@@ -494,7 +499,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
 
         //Überprüfen des VK-Preises
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INPRICATLine_PT."Suggested Retail Price"))
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INPRICATLine_PT."Suggested Retail Price", 0))
             and ((DecimalBuffer_L > 0) or (INPRICATLine_PT."EAN existing" and (DecimalBuffer_L > 0)))
         then
             INPRICATLine_PT."Suggested Retail Price (int.)" := DecimalBuffer_L
@@ -506,7 +511,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         //Überprüfen des Etikettenpreises
         if INPRICATLine_PT."Label Price (LCY)" <> '' then
-            if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INPRICATLine_PT."Label Price (LCY)")) and (DecimalBuffer_L >= 0) then
+            if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INPRICATLine_PT."Label Price (LCY)", 0)) and (DecimalBuffer_L >= 0) then
                 INPRICATLine_PT."Label Price (LCY) (internal)" := DecimalBuffer_L
             else begin
                 INPRICATLine_PT."Has Error" := true;
@@ -903,7 +908,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 VendorColour_LT.Init();
                 VendorColour_LT."Vendor No." := EDIColourConversion_LT."Vendor No. internal";
                 VendorColour_LT."Vendor Colour Code" := EDIColourConversion_LT."Vendor Colour";
-                VendorColour_LT."PRICAT Colour and Description" := EDIColourConversion_LT."Vendor Colour" + ' ' + EDIColourConversion_LT."Vendor Colour Text";
+                VendorColour_LT."PRICAT Colour and Description" := CopyStr(EDIColourConversion_LT."Vendor Colour" + ' ' + EDIColourConversion_LT."Vendor Colour Text", 1, MaxStrLen(VendorColour_LT."PRICAT Colour and Description"));
                 VendorColour_LT."Vendor Colour Description 2" := CopyStr(VendorColour_LT."PRICAT Colour and Description", 1, MaxStrLen(VendorColour_LT."Vendor Colour Description 2"));
                 if EDIPartner_LT."IN PRICAT V.-Col. is int. Col." then
                     VendorColour_LT.Validate("Colour Code", EDIColourConversion_LT."Vendor Colour");
@@ -961,8 +966,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             EDIItemCatConversion_LT.Init();
             EDIItemCatConversion_LT."Vendor No. internal" := Vendor_LT."No.";
             EDIItemCatConversion_LT."Vendor Item Category Code" := INPRICATLine_PT."Product Group Code Vendor";
-            EDIItemCatConversion_LT."BTE Item Category Code" := INPRICATLine_PT."Product Group Code BTE";
-            EDIItemCatConversion_LT."MODA Item Category Code" := INPRICATLine_PT."Product Group Code DTB";
+            EDIItemCatConversion_LT."BTE Item Category Code" := CopyStr(INPRICATLine_PT."Product Group Code BTE", 1, MaxStrLen(EDIItemCatConversion_LT."BTE Item Category Code"));
+            EDIItemCatConversion_LT."MODA Item Category Code" := CopyStr(INPRICATLine_PT."Product Group Code DTB", 1, MaxStrLen(EDIItemCatConversion_LT."MODA Item Category Code"));
             EDIItemCatConversion_LT."Creation Date" := WorkDate();
             EDIItemCatConversion_LT."EDI Partner Code" := Vendor_LT."BET FN EDI Partner Code";
             EDIItemCatConversion_LT.Insert();
@@ -1077,7 +1082,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         DecimalBuffer_L: Decimal;
-        TextInFieldIsNotValidErr: Label 'Text in Field %1 is not valid', Comment = '%1';
     begin
         // Berechnet das interne Gewicht für den Artikel
         EDIErrorCodesSetup_LT.Get();
@@ -1335,7 +1339,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             Item_LT.SetFilter("Vendor Item No.", '%1', '@' + INPRICATLine_PT."Vendor Item No. (internal)"); // #30470
             Item_LT.SetRange("Vendor No.", INPRICATLine_PT."Vendor No.");
 
-            if Item_LT.FindFirst() then begin
+            if Item_LT.FindSet() then begin //TODO GVO - das ist echt nicht schön - muss das so?
                 if Item_LT.Next() <> 0 then
                     Error(MultipleItemsErr, INPRICATLine_PT.FieldCaption("Vendor No."), INPRICATLine_PT."Vendor No.",
                       INPRICATLine_PT.FieldCaption("Vendor Item No. (internal)"), INPRICATLine_PT."Vendor Item No. (internal)")
@@ -1610,7 +1614,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                      INPRICATLine_PT."Variant Code (internal)",
                      '',
                      INPRICATLine_PT."Currency Code (Purchase)",
-                     INPRICATLine_PT."Vendor No.",
+                     CopyStr(INPRICATLine_PT."Vendor No.", 1, 10),
                      INPRICATLine_PT."Starting Date Price (int.)",
                      INPRICATLine_PT."Catalog Price Purchase (int.)",
                      Enum::"BET FN Price List Source Type"::"IN PRICAT", // BET FN Source Type
@@ -2003,6 +2007,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
     end;
 
+    [Obsolete('#32318 Pending removal - procedur is useless ', '24.2')]
     procedure ArchiveInPRICAT(INPRICATHeader_PT: Record "BET FN IN PRICAT Header")
     var
         INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
@@ -2010,6 +2015,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         ConfirmManagement: Codeunit "Confirm Management";
         ArchivePricatDocumentQst: Label 'Do you want to archive PRICAT Document %1?', Comment = '%1';
     begin
+#pragma warning disable AA0181 
+#pragma warning disable AA0175
         //Funktion zum archivieren eines IN PRICAT Belegs...
         INPRICATHeader_LT.Reset();
         INPRICATHeader_LT.SetRange("No.", INPRICATHeader_PT."No.");
@@ -2020,8 +2027,10 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 INPRICATLine_LT.SetRange("Document No.", INPRICATHeader_LT."No.");
                 if not INPRICATLine_LT.IsEmpty() then
                     //2. Archivieren des kompletten Beleges...
-                    INPRICATHeader_LT.FindSet(true);
+                    INPRICATHeader_LT.FindSet(true);//TODO GVO - das kann nicht richtig sein!!! - da fehlt doch der Teil zum Archivieren?
             end;
+#pragma warning restore AA0181
+#pragma warning restore AA0175
     end;
 
     procedure SetHideDialog(HideDialog_P: Boolean)
@@ -2050,7 +2059,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         INPRICATLine_PT.TestField("No Process", false);
 
         if Page.RunModal(0, EAN_LT) = Action::LookupOK then begin
-            INPRICATLine_PT.EAN := EAN_LT.Code;
+            INPRICATLine_PT.EAN := CopyStr(EAN_LT.Code, 1, MaxStrLen(INPRICATLine_PT.EAN));
             INPRICATLine_PT.Modify();
         end;
     end;
@@ -2151,7 +2160,13 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('#32318 Pending removal - Length of Parameter Line 1024->inf. ==> replaced by event OnImportFromFileOnBeforeINPRICATLineInsert2', '24.2')]
     local procedure OnImportFromFileOnBeforeINPRICATLineInsert(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; Line: Text[1024]; ConstSeparator: Text[1])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnImportFromFileOnBeforeINPRICATLineInsert2(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; Line: Text; ConstSeparator: Text[1])
     begin
     end;
 

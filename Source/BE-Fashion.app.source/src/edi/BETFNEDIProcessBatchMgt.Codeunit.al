@@ -14,7 +14,6 @@ codeunit 5407701 "BET FN EDI Process Batch Mgt"
         INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
         INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-        ININVOICMgt_LC: Codeunit "BET FN IN INVOIC Mgt";
         INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
         MessageTypeNotAllowedErr: Label 'Message Type not allowed.';
         RecordVariant: Variant;

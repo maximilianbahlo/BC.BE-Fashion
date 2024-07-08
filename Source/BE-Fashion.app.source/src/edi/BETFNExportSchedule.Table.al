@@ -110,6 +110,7 @@ table 5407708 "BET FN Export Schedule"
         CurrWeekDay_L: Integer;
         i: Integer;
         NoOfDays_L: Integer;
+        EarliestExportDateFormularTxt: Label '<+%1D>', Comment = ' %1 = number of days';
     begin
         EDIExportSchedule_LT.Reset();
         EDIExportSchedule_LT.SetRange(Code, EDIExportSchedule_PT.Code);
@@ -142,7 +143,7 @@ table 5407708 "BET FN Export Schedule"
                     if not BoolBuffer_L then
                         EDIExportSchedule_LT."Earliest Export Date" := CalcDate('<+1W>', WorkDate()) //Falls keine Steuerung auf Tagesebene
                     else
-                        EDIExportSchedule_LT."Earliest Export Date" := CalcDate(StrSubstNo('<+%1D>', NoOfDays_L), WorkDate())
+                        EDIExportSchedule_LT."Earliest Export Date" := CalcDate(StrSubstNo(EarliestExportDateFormularTxt, NoOfDays_L), WorkDate())
                 end;
             EDIExportSchedule_LT.Recurrence::"Monthly First":
                 EDIExportSchedule_LT."Earliest Export Date" := CalcDate('<CM+1D>', WorkDate());

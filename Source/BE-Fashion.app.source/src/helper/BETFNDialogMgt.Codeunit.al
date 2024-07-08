@@ -69,13 +69,14 @@ codeunit 5232540 "BET FN Dialog Mgt"
         Index_L: Integer;
         MaxTextLength_L: Integer;
         PlaceHolderText_L: Text[100];
-        DialogText_L: Text[1024];
+        DialogText_L: Text;
     begin
         //BEDAV AxS 07.11.11
         if not GuiAllowed() then
             exit;
 
         MultiLineDialog_G := true;
+        MaxTextLength_L := 0;
 
         Clear(DialogText_L);
 

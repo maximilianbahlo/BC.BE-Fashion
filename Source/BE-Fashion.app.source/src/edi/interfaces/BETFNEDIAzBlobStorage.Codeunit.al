@@ -12,7 +12,9 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     /// Moves a processed file to the archive storage container.
     /// </summary>
     /// <param name="FullFileName">Full uri of the file to be archived.</param>
+#pragma warning disable AA0150
     procedure ArchiveFile(var FullFileName: Text[2048])
+#pragma warning restore AA0150
     var
         ABSBlobClient: Codeunit "ABS Blob Client";
         ABSBlobClient2: Codeunit "ABS Blob Client";

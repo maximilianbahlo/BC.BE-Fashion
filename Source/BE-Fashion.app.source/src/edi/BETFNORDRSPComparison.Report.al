@@ -132,7 +132,6 @@ report 5079453 "BET FN ORDRSP Comparison"
                             Clear(tempdec);
                             Evaluate(tempdec, BTEORDRSP."Order Quantity");
                             gesMenge += tempdec;
-                            BTEORDRSPEK := BTEORDRSP."Net Price (internal)";
                         until BTEORDRSP.Next() = 0;
                 end;
 
@@ -271,7 +270,6 @@ report 5079453 "BET FN ORDRSP Comparison"
         BTEORDRSP: Record "BET FN IN ORDRSP Line";
         OrderzeileGlob: Record "Purchase Line";
         anzeigen: Boolean;
-        BTEORDRSPEK: Decimal;
         tempdec: Decimal;
         gesMenge: Integer;
         Curr_encyCaption_Control1000000064Lbl: Label 'Curr ency';

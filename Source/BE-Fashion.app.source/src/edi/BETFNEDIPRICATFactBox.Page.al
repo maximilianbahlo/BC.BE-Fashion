@@ -53,7 +53,7 @@ page 5407761 "BET FN EDI PRICAT FactBox"
 
     var
         Brand_G: Code[10];
-        ItemCategoryCode_G: Code[10];
+        ItemCategoryCode_G: Code[20];
         Season_G: Code[10];
         Size_G: Code[10];
         SizeRun_G: Code[10];

@@ -544,7 +544,7 @@ page 5232691 "BET FN Advanced Inventory Info"
         if FilterSetGlobal then
             CallCreation()
         else begin
-            OnBeforeSetLocationFilter(LocationFilterGlobal, Ishandled);
+            OnBeforeSetLocationFilter2(LocationFilterGlobal, Ishandled);
             if not IsHandled then
                 if LocationFilterGlobal = '' then
                     BETFNAdvancedInvtInfoMgtGlobal.SetLocationFilter(LocationFilterGlobal);
@@ -564,11 +564,11 @@ page 5232691 "BET FN Advanced Inventory Info"
         CurrDateTimeGlobal: DateTime;
         AdvancedInventoryInformationLbl: Label 'Advanced Inventory Information';
         StyleGlobal: Text;
-        ColourFilterGlobal: Text[100];
-        ItemNo2FilterGlobal: Text[100];
-        ItemNoFilterGlobal: Text[100];
-        LocationFilterGlobal: Text[100];
-        SizeFilterGlobal: Text[100];
+        ColourFilterGlobal: Text;
+        ItemNo2FilterGlobal: Text;
+        ItemNoFilterGlobal: Text;
+        LocationFilterGlobal: Text;
+        SizeFilterGlobal: Text;
 
     /// <summary>
     /// Call Creation.
@@ -576,7 +576,7 @@ page 5232691 "BET FN Advanced Inventory Info"
     procedure CallCreation()
     begin
         Clear(BETFNAdvancedInvtInfoMgtGlobal);
-        BETFNAdvancedInvtInfoMgtGlobal.SetGlobalFilters(ItemNoFilterGlobal,
+        BETFNAdvancedInvtInfoMgtGlobal.SetFilters(ItemNoFilterGlobal,
                                                       ColourFilterGlobal,
                                                       LocationFilterGlobal,
                                                       SizeFilterGlobal,
@@ -739,7 +739,13 @@ page 5232691 "BET FN Advanced Inventory Info"
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('#32289 Pending removal - Parameter LocationFilter length 1024->Inf. ', '24.2')]
     local procedure OnBeforeSetLocationFilter(var LocationFilter: Text[1024]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetLocationFilter2(var LocationFilter: Text; var IsHandled: Boolean)
     begin
     end;
 }

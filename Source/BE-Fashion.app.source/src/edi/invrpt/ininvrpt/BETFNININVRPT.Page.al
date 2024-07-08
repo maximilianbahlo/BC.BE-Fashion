@@ -420,7 +420,6 @@ page 5079472 "BET FN IN INVRPT"
                         BETFNEDISetup: Record "BET FN EDI Setup";
                         BETFNININVRPTHeader: Record "BET FN IN INVRPT Header";
                         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                        ININVRPTMgt_LC: Codeunit "BET FN IN INVRPT Mgt";
                         ConfirmManagement: Codeunit "Confirm Management";
                         CreateConversionsQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
                         RecordVariant: Variant;
@@ -452,7 +451,6 @@ page 5079472 "BET FN IN INVRPT"
                         BETFNEDISetup: Record "BET FN EDI Setup";
                         BETFNININVRPTHeader: Record "BET FN IN INVRPT Header";
                         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                        ININVRPTMgt_LC: Codeunit "BET FN IN INVRPT Mgt";
                         RecordVariant: Variant;
                     begin
                         //ININVRPTMgt_LC.StartProcessInInvrpt(Rec, false);

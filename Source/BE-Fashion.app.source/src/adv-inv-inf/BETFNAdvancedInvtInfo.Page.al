@@ -558,7 +558,7 @@ page 5407625 "BET FN Advanced Invt Info"
         ColourFilterGlobal: Text[100];
         ItemNo2FilterGlobal: Text[100];
         ItemNoFilterGlobal: Text[100];
-        LocationFilterGlobal: Text[100];
+        LocationFilterGlobal: Text;
         SizeFilterGlobal: Text[100];
 
     /// <summary>
@@ -567,7 +567,7 @@ page 5407625 "BET FN Advanced Invt Info"
     procedure CallCreation()
     begin
         Clear(BETFNAdvancedInvtInfoMgtGlobal);
-        BETFNAdvancedInvtInfoMgtGlobal.SetGlobalFilters(ItemNoFilterGlobal,
+        BETFNAdvancedInvtInfoMgtGlobal.SetFilters(ItemNoFilterGlobal,
                                                       ColourFilterGlobal,
                                                       LocationFilterGlobal,
                                                       SizeFilterGlobal,

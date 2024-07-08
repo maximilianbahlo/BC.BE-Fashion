@@ -15,19 +15,19 @@ codeunit 5407700 "BET FN EDI Process Mgt"
     begin
         case SourceType_G of
             Database::"BET FN IN PRICAT Line":
-                ProcessInPricat(SourceType_G, SourceNo_G, FromImport_G, SourceLineEntryNo_G);
+                ProcessInPricat(SourceNo_G, SourceLineEntryNo_G);
             Database::"BET FN IN ORDRSP Header":
-                ProcessInOrdrsp(SourceType_G, SourceNo_G, FromImport_G);
+                ProcessInOrdrsp(SourceNo_G, FromImport_G);
             Database::"BET FN IN DESADV Header":
-                ProcessInDesadv(SourceType_G, SourceNo_G, FromImport_G);
+                ProcessInDesadv(SourceNo_G, FromImport_G);
             Database::"BET FN IN SLSRPT Header":
-                ProcessInSlsrpt(SourceType_G, SourceNo_G, FromImport_G);
+                ProcessInSlsrpt(SourceNo_G, FromImport_G);
             Database::"BET FN IN INVRPT Header":
-                ProcessInInvrpt(SourceType_G, SourceNo_G, FromImport_G);
+                ProcessInInvrpt(SourceNo_G, FromImport_G);
             Database::"BET FN IN INVOIC Header":
-                ProcessInInvoic(SourceType_G, SourceNo_G, FromImport_G);
+                ProcessInInvoic(SourceNo_G, FromImport_G);
             Database::"BET FN IN ORDERS Header":
-                ProcessInOrders(SourceType_G, SourceNo_G, FromImport_G);
+                ProcessInOrders(SourceNo_G, FromImport_G);
             Database::"BET FN OUT ORDERS Header":
                 ProcessOutOrders();
             Database::"BET FN OUT SLSRPT Header":
@@ -43,9 +43,9 @@ codeunit 5407700 "BET FN EDI Process Mgt"
             Database::"BET FN OUT INVOIC Header":
                 ProcessOutInvoic();
             Database::"BET FN EDI Export Handler":
-                ProcessEdiExportHandler(SourceType_G, SourceLineEntryNo_G);
+                ProcessEdiExportHandler(SourceLineEntryNo_G);
             Database::"BET FN EDI File Browser":
-                ProcessImportMessageType(SourceNo_G, SourceLineEntryNo_G);
+                ProcessImportMessageType(CopyStr(SourceNo_G, 1, 6), SourceLineEntryNo_G);
             else
                 Error(InputParameterSourceTypeNotDefinedErr, SourceType_G);
         end;
@@ -58,7 +58,7 @@ codeunit 5407700 "BET FN EDI Process Mgt"
         SourceLineEntryNo_G: Integer;
         SourceType_G: Integer;
 
-    local procedure ProcessInPricat(SourceType_P: Integer; SourceNo_P: Code[20]; FromImport_P: Boolean; SourceLineNo_P: Integer)
+    local procedure ProcessInPricat(SourceNo_P: Code[20]; SourceLineNo_P: Integer)
     var
         INPRICATLine_LT: Record "BET FN IN PRICAT Line";
         INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
@@ -68,7 +68,7 @@ codeunit 5407700 "BET FN EDI Process Mgt"
         INPRICATMgt_LC.ProcessINPricatLineForItem(INPRICATLine_LT);
     end;
 
-    local procedure ProcessInOrdrsp(SourceType_P: Integer; SourceNo_P: Code[20]; FromImport_P: Boolean)
+    local procedure ProcessInOrdrsp(SourceNo_P: Code[20]; FromImport_P: Boolean)
     var
         INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
         INORDRSPMgt_LC: Codeunit "BET FN IN ORDRSP Mgt";
@@ -79,7 +79,7 @@ codeunit 5407700 "BET FN EDI Process Mgt"
             INORDRSPHeader_LT.Delete(true);
     end;
 
-    local procedure ProcessInDesadv(SourceType_P: Integer; SourceNo_P: Code[20]; FromImport_P: Boolean)
+    local procedure ProcessInDesadv(SourceNo_P: Code[20]; FromImport_P: Boolean)
     var
         INDESADVHeader_LT: Record "BET FN IN DESADV Header";
         INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
@@ -89,7 +89,7 @@ codeunit 5407700 "BET FN EDI Process Mgt"
         INDESADVMgt_LC.ProcessInDESADV(INDESADVHeader_LT, FromImport_P);
     end;
 
-    local procedure ProcessInSlsrpt(SourceType_P: Integer; SourceNo_P: Code[20]; FromImport_P: Boolean)
+    local procedure ProcessInSlsrpt(SourceNo_P: Code[20]; FromImport_P: Boolean)
     var
         INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
         INSLSRPTMgt_LC: Codeunit "BET FN IN SLSRPT Mgt";
@@ -103,7 +103,7 @@ codeunit 5407700 "BET FN EDI Process Mgt"
         // ... BEDAV SCH BL 23.12.2016
     end;
 
-    local procedure ProcessInInvrpt(SourceType_P: Integer; SourceNo_P: Code[20]; FromImport_P: Boolean)
+    local procedure ProcessInInvrpt(SourceNo_P: Code[20]; FromImport_P: Boolean)
     var
         ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
         ININVRPTMgt_LC: Codeunit "BET FN IN INVRPT Mgt";
@@ -117,7 +117,7 @@ codeunit 5407700 "BET FN EDI Process Mgt"
         // ... BEDAV BL 23.12.2016
     end;
 
-    local procedure ProcessInInvoic(SourceType_P: Integer; SourceNo_P: Code[20]; FromImport_P: Boolean)
+    local procedure ProcessInInvoic(SourceNo_P: Code[20]; FromImport_P: Boolean)
     var
         ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
         ININVOICMgt_LC: Codeunit "BET FN IN INVOIC Mgt";
@@ -127,7 +127,7 @@ codeunit 5407700 "BET FN EDI Process Mgt"
         ININVOICMgt_LC.ProcessInINVOIC(ININVOICHeader_LT, FromImport_P);
     end;
 
-    local procedure ProcessInOrders(SourceType_P: Integer; SourceNo_P: Code[20]; FromImport_P: Boolean)
+    local procedure ProcessInOrders(SourceNo_P: Code[20]; FromImport_P: Boolean)
     var
         INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
         INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
@@ -216,7 +216,7 @@ codeunit 5407700 "BET FN EDI Process Mgt"
         EDIExportMgt_LC.ExportOutInvoic(EDIExportHandler_LT);
     end;
 
-    local procedure ProcessEdiExportHandler(SourceType_P: Integer; SourceEntryNo_P: Integer)
+    local procedure ProcessEdiExportHandler(SourceEntryNo_P: Integer)
     var
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";

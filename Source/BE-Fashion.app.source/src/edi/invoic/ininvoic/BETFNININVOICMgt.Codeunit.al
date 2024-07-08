@@ -61,11 +61,11 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         ConstKeySum_L: Text[6];
         PreviousRecordKey_L: Text[6];
         RecordKey_L: Text[6];
-        Line_L: Text[1024];
+        Line_L: Text;
     begin
         EDISetup_LT.Get();
-                    if EDISetup_LT.Separator = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
+        if EDISetup_LT.Separator = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
         ConstSeparator_L := EDISetup_LT.Separator;
         ConstKeyInformation_L := 'BTEINV';
         ConstKeyHeader_L := 'INVKOP';
@@ -93,7 +93,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                 if LineIndex_L = 1 then
                     EDIMgt_LC.RemoveBOM(Line_L);
 
-                RecordKey_L := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(RecordKey_L));
+                RecordKey_L := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(RecordKey_L));
 
                 if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then
                     if not (
@@ -129,9 +129,9 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                             ININVOICHeaderBuffer_LT."Event No." := EDIEventJournal_LT."Event No.";
 
                             ININVOICHeaderBuffer_LT."Record Key" := RecordKey_L;
-                            ININVOICHeaderBuffer_LT."Message Name" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderBuffer_LT."Message Name"));
-                            ININVOICHeaderBuffer_LT."ID Receiver" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderBuffer_LT."ID Receiver"));
-                            ININVOICHeaderBuffer_LT."ID Sender" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderBuffer_LT."ID Sender"));
+                            ININVOICHeaderBuffer_LT."Message Name" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderBuffer_LT."Message Name"));
+                            ININVOICHeaderBuffer_LT."ID Receiver" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderBuffer_LT."ID Receiver"));
+                            ININVOICHeaderBuffer_LT."ID Sender" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderBuffer_LT."ID Sender"));
                         end;
                     ConstKeyHeader_L:
                         begin
@@ -147,52 +147,52 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                             NextLineNo_L := 10000;
 
                             ININVOICHeader_LT."Record Key 2" := RecordKey_L;
-                            ININVOICHeader_LT."INVOIC Document Type" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."INVOIC Document Type"));
-                            ININVOICHeader_LT."Invoice No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Invoice No."));
-                            ININVOICHeader_LT."Invoice Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Invoice Date"));
-                            ININVOICHeader_LT."Valuta Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Valuta Date"));
-                            ININVOICHeader_LT."Delivery Receipt No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Delivery Receipt No."));
-                            ININVOICHeader_LT."Customer Order No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Customer Order No."));
-                            ININVOICHeader_LT."Invoice No. Ref. Credit Memo" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Invoice No. Ref. Credit Memo"));
-                            ININVOICHeader_LT."GLN Customer" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."GLN Customer"));
-                            ININVOICHeader_LT."VAT ID Customer" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT ID Customer"));
-                            ININVOICHeader_LT."GLN Vendor" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."GLN Vendor"));
-                            ININVOICHeader_LT."VAT ID Vendor" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT ID Vendor"));
-                            ININVOICHeader_LT."GLN Consignee" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."GLN Consignee"));
-                            ININVOICHeader_LT."GLN Invoice Recipient" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."GLN Invoice Recipient"));
-                            ININVOICHeader_LT."VAT ID Invoice Recipient" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT ID Invoice Recipient"));
-                            ININVOICHeader_LT."GLN Invoicing Party" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."GLN Invoicing Party"));
-                            ININVOICHeader_LT."VAT ID Invoicing Party" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT ID Invoicing Party"));
-                            ININVOICHeader_LT."VAT %" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT %"));
-                            ININVOICHeader_LT."Currency Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Currency Code"));
-                            ININVOICHeader_LT."No. of Days for Discount 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."No. of Days for Discount 1"));
-                            ININVOICHeader_LT."Discount % 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Discount % 1"));
-                            ININVOICHeader_LT."Transport Type Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Transport Type Code"));
-                            ININVOICHeader_LT."Means of Transport Type Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Means of Transport Type Code"));
-                            ININVOICHeader_LT."Carrier Name" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Carrier Name"));
-                            ININVOICHeader_LT."Shipment Methods INCOTERMS" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Shipment Methods INCOTERMS"));
-                            ININVOICHeader_LT."Charge Sign 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge Sign 1"));
-                            ININVOICHeader_LT."Calculation Sequence Index 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Calculation Sequence Index 1"));
-                            ININVOICHeader_LT."Charge % 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge % 1"));
-                            ININVOICHeader_LT."Charge Amount 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge Amount 1"));
-                            ININVOICHeader_LT."Charge Sign 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge Sign 2"));
-                            ININVOICHeader_LT."Calculation Sequence Index 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Calculation Sequence Index 2"));
-                            ININVOICHeader_LT."Charge % 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge % 2"));
-                            ININVOICHeader_LT."Charge Amount 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge Amount 2"));
-                            ININVOICHeader_LT."Charge Sign 3" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge Sign 3"));
-                            ININVOICHeader_LT."Calculation Sequence Index 3" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Calculation Sequence Index 3"));
-                            ININVOICHeader_LT."Charge % 3" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge % 3"));
-                            ININVOICHeader_LT."Charge Amount 3" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge Amount 3"));
-                            ININVOICHeader_LT."Discount Date 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Discount Date 1"));
-                            ININVOICHeader_LT."Discount Amount 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Discount Amount 1"));
-                            ININVOICHeader_LT."No. of Days for Discount 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."No. of Days for Discount 2"));
-                            ININVOICHeader_LT."Discount % 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Discount % 2"));
-                            ININVOICHeader_LT."Discount Date 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Discount Date 2"));
-                            ININVOICHeader_LT."Discount Amount 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Discount Amount 2"));
-                            ININVOICHeader_LT."Payment Target Days" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Payment Target Days"));
-                            ININVOICHeader_LT."Payment Target Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Payment Target Date"));
-                            ININVOICHeader_LT."Valuta Days" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Valuta Days"));
-                            ININVOICHeader_LT."Statement No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Statement No."));
+                            ININVOICHeader_LT."INVOIC Document Type" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."INVOIC Document Type"));
+                            ININVOICHeader_LT."Invoice No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Invoice No."));
+                            ININVOICHeader_LT."Invoice Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Invoice Date"));
+                            ININVOICHeader_LT."Valuta Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Valuta Date"));
+                            ININVOICHeader_LT."Delivery Receipt No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Delivery Receipt No."));
+                            ININVOICHeader_LT."Customer Order No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Customer Order No."));
+                            ININVOICHeader_LT."Invoice No. Ref. Credit Memo" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Invoice No. Ref. Credit Memo"));
+                            ININVOICHeader_LT."GLN Customer" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."GLN Customer"));
+                            ININVOICHeader_LT."VAT ID Customer" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT ID Customer"));
+                            ININVOICHeader_LT."GLN Vendor" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."GLN Vendor"));
+                            ININVOICHeader_LT."VAT ID Vendor" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT ID Vendor"));
+                            ININVOICHeader_LT."GLN Consignee" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."GLN Consignee"));
+                            ININVOICHeader_LT."GLN Invoice Recipient" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."GLN Invoice Recipient"));
+                            ININVOICHeader_LT."VAT ID Invoice Recipient" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT ID Invoice Recipient"));
+                            ININVOICHeader_LT."GLN Invoicing Party" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."GLN Invoicing Party"));
+                            ININVOICHeader_LT."VAT ID Invoicing Party" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT ID Invoicing Party"));
+                            ININVOICHeader_LT."VAT %" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT %"));
+                            ININVOICHeader_LT."Currency Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Currency Code"));
+                            ININVOICHeader_LT."No. of Days for Discount 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."No. of Days for Discount 1"));
+                            ININVOICHeader_LT."Discount % 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Discount % 1"));
+                            ININVOICHeader_LT."Transport Type Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Transport Type Code"));
+                            ININVOICHeader_LT."Means of Transport Type Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Means of Transport Type Code"));
+                            ININVOICHeader_LT."Carrier Name" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Carrier Name"));
+                            ININVOICHeader_LT."Shipment Methods INCOTERMS" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Shipment Methods INCOTERMS"));
+                            ININVOICHeader_LT."Charge Sign 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge Sign 1"));
+                            ININVOICHeader_LT."Calculation Sequence Index 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Calculation Sequence Index 1"));
+                            ININVOICHeader_LT."Charge % 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge % 1"));
+                            ININVOICHeader_LT."Charge Amount 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge Amount 1"));
+                            ININVOICHeader_LT."Charge Sign 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge Sign 2"));
+                            ININVOICHeader_LT."Calculation Sequence Index 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Calculation Sequence Index 2"));
+                            ININVOICHeader_LT."Charge % 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge % 2"));
+                            ININVOICHeader_LT."Charge Amount 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge Amount 2"));
+                            ININVOICHeader_LT."Charge Sign 3" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge Sign 3"));
+                            ININVOICHeader_LT."Calculation Sequence Index 3" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Calculation Sequence Index 3"));
+                            ININVOICHeader_LT."Charge % 3" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge % 3"));
+                            ININVOICHeader_LT."Charge Amount 3" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge Amount 3"));
+                            ININVOICHeader_LT."Discount Date 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Discount Date 1"));
+                            ININVOICHeader_LT."Discount Amount 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Discount Amount 1"));
+                            ININVOICHeader_LT."No. of Days for Discount 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."No. of Days for Discount 2"));
+                            ININVOICHeader_LT."Discount % 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Discount % 2"));
+                            ININVOICHeader_LT."Discount Date 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Discount Date 2"));
+                            ININVOICHeader_LT."Discount Amount 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Discount Amount 2"));
+                            ININVOICHeader_LT."Payment Target Days" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Payment Target Days"));
+                            ININVOICHeader_LT."Payment Target Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Payment Target Date"));
+                            ININVOICHeader_LT."Valuta Days" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Valuta Days"));
+                            ININVOICHeader_LT."Statement No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Statement No."));
                             ININVOICHeader_LT.Modify();
                         end;
                     ConstKeyHeaderExtension_L:
@@ -200,82 +200,82 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                             ININVOICHeaderExtension_LT.Init();
                             ININVOICHeaderExtension_LT."No." := ININVOICHeader_LT."No.";
                             ININVOICHeaderExtension_LT."Record Key 2_2" := RecordKey_L;
-                            ININVOICHeaderExtension_LT."Invoicing Party Name 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoicing Party Name 1"));
-                            ININVOICHeaderExtension_LT."Invoicing Party Name 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoicing Party Name 2"));
-                            ININVOICHeaderExtension_LT."Invoicing Party Name 3" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoicing Party Name 3"));
-                            ININVOICHeaderExtension_LT."Invoicing Party Address" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoicing Party Address"));
-                            ININVOICHeaderExtension_LT."Invoicing Party Post Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoicing Party Post Code"));
-                            ININVOICHeaderExtension_LT."Invoicing Party City" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoicing Party City"));
-                            ININVOICHeaderExtension_LT."Invoicing Party Country Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoicing Party Country Code"));
-                            ININVOICHeaderExtension_LT."Invoice Recipient Name 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoice Recipient Name 1"));
-                            ININVOICHeaderExtension_LT."Invoice Recipient Name 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoice Recipient Name 2"));
-                            ININVOICHeaderExtension_LT."Invoice Recipient Name 3" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoice Recipient Name 3"));
-                            ININVOICHeaderExtension_LT."Invoice Recipient Address" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoice Recipient Address"));
-                            ININVOICHeaderExtension_LT."Invoice Recipient Post Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoice Recipient Post Code"));
-                            ININVOICHeaderExtension_LT."Invoice Recipient City" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoice Recipient City"));
-                            ININVOICHeaderExtension_LT."Invoice Recipient Country Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoice Recipient Country Code"));
-                            ININVOICHeaderExtension_LT."Accounting Period" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Accounting Period"));
-                            ININVOICHeaderExtension_LT."Regulation Method" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Regulation Method"));
-                            ININVOICHeaderExtension_LT."Performing Party Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Performing Party Code"));
-                            ININVOICHeaderExtension_LT."Charge Reduction Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Charge Reduction Code"));
-                            ININVOICHeaderExtension_LT."Charge Reduction Free Text" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Charge Reduction Free Text"));
-                            ININVOICHeaderExtension_LT."Sign Intra-Community Shipment" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Sign Intra-Community Shipment"));
-                            ININVOICHeaderExtension_LT."Sign Inventory Correction" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Sign Inventory Correction"));
-                            ININVOICHeaderExtension_LT."Delivery Receipt Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Delivery Receipt Date"));
-                            ININVOICHeaderExtension_LT."Delivery Report No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Delivery Report No."));
-                            ININVOICHeaderExtension_LT."Delivery Report Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Delivery Report Date"));
-                            ININVOICHeaderExtension_LT."Invoice List No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoice List No."));
-                            ININVOICHeaderExtension_LT."Invoice List Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoice List Date"));
-                            ININVOICHeaderExtension_LT."Contract No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Contract No."));
-                            ININVOICHeaderExtension_LT."Contract Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Contract Date"));
-                            ININVOICHeaderExtension_LT."Credit Memo Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Credit Memo Date"));
-                            ININVOICHeaderExtension_LT."Return Order No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Return Order No."));
-                            ININVOICHeaderExtension_LT."Return Order Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Return Order Date"));
-                            ININVOICHeaderExtension_LT."Referring Document No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Referring Document No."));
-                            ININVOICHeaderExtension_LT."Referring Document Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Referring Document Date"));
-                            ININVOICHeaderExtension_LT."Return Shipment No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Return Shipment No."));
-                            ININVOICHeaderExtension_LT."Return Shipment Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Return Shipment Date"));
-                            ININVOICHeaderExtension_LT."Vendor Customer No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Vendor Customer No."));
-                            ININVOICHeaderExtension_LT."Internal Customer No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Internal Customer No."));
-                            ININVOICHeaderExtension_LT."Vendor Invoice Recipient No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Vendor Invoice Recipient No."));
-                            ININVOICHeaderExtension_LT."Internal Invoice Recipient No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Internal Invoice Recipient No."));
-                            ININVOICHeaderExtension_LT."Consignee Name 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Consignee Name 1"));
-                            ININVOICHeaderExtension_LT."Consignee Name 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Consignee Name 2"));
-                            ININVOICHeaderExtension_LT."Consignee Name 3" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Consignee Name 3"));
-                            ININVOICHeaderExtension_LT."Consignee Address" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Consignee Address"));
-                            ININVOICHeaderExtension_LT."Consignee Post Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Consignee Post Code"));
-                            ININVOICHeaderExtension_LT."Consignee City" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Consignee City"));
-                            ININVOICHeaderExtension_LT."Consignee Country Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Consignee Country Code"));
-                            ININVOICHeaderExtension_LT."Ship-to Aux. ID" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Ship-to Aux. ID"));
-                            ININVOICHeaderExtension_LT."Vendor System Customer No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Vendor System Customer No."));
-                            ININVOICHeaderExtension_LT."Purchase Department" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Purchase Department"));
-                            ININVOICHeaderExtension_LT."Ship-to Contact" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Ship-to Contact"));
-                            ININVOICHeaderExtension_LT."GLN End Recipient" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."GLN End Recipient"));
-                            ININVOICHeaderExtension_LT."End Recipient Name 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."End Recipient Name 1"));
-                            ININVOICHeaderExtension_LT."End Recipient Name 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."End Recipient Name 2"));
-                            ININVOICHeaderExtension_LT."End Recipient Name 3" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."End Recipient Name 3"));
-                            ININVOICHeaderExtension_LT."End Recipient Address" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."End Recipient Address"));
-                            ININVOICHeaderExtension_LT."End Recipient Post Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."End Recipient Post Code"));
-                            ININVOICHeaderExtension_LT."End Recipient City" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."End Recipient City"));
-                            ININVOICHeaderExtension_LT."End Recipient Country Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."End Recipient Country Code"));
-                            ININVOICHeaderExtension_LT."End Recipient Aux. ID" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."End Recipient Aux. ID"));
-                            ININVOICHeaderExtension_LT."Business Letter Details" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Business Letter Details"));
-                            ININVOICHeaderExtension_LT."Customer Vendor No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Customer Vendor No."));
-                            ININVOICHeaderExtension_LT."GLN Payment Recipient" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."GLN Payment Recipient"));
-                            ININVOICHeaderExtension_LT."Payment Recipient Name 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Payment Recipient Name 1"));
-                            ININVOICHeaderExtension_LT."Payment Recipient Name 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Payment Recipient Name 2"));
-                            ININVOICHeaderExtension_LT."Payment Recipient Name 3" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Payment Recipient Name 3"));
-                            ININVOICHeaderExtension_LT."Payment Recipient Address" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Payment Recipient Address"));
-                            ININVOICHeaderExtension_LT."Payment Recipient Post Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Payment Recipient Post Code"));
-                            ININVOICHeaderExtension_LT."Payment Recipient City" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Payment Recipient City"));
-                            ININVOICHeaderExtension_LT."Payment Recipient Country Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Payment Recipient Country Code"));
-                            ININVOICHeaderExtension_LT."Payment Recipient Aux. ID" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Payment Recipient Aux. ID"));
-                            ININVOICHeaderExtension_LT."VAT ID Payment Recipient" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."VAT ID Payment Recipient"));
-                            ININVOICHeaderExtension_LT."GLN Shipment Point" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."GLN Shipment Point"));
-                            ININVOICHeaderExtension_LT."Base Amount Document Cond. 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Base Amount Document Cond. 1"));
-                            ININVOICHeaderExtension_LT."Base Amount Document Cond. 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Base Amount Document Cond. 2"));
-                            ININVOICHeaderExtension_LT."Base Amount Document Cond. 3" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Base Amount Document Cond. 3"));
-                            ININVOICHeaderExtension_LT."Free Text" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, 250);
+                            ININVOICHeaderExtension_LT."Invoicing Party Name 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoicing Party Name 1"));
+                            ININVOICHeaderExtension_LT."Invoicing Party Name 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoicing Party Name 2"));
+                            ININVOICHeaderExtension_LT."Invoicing Party Name 3" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoicing Party Name 3"));
+                            ININVOICHeaderExtension_LT."Invoicing Party Address" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoicing Party Address"));
+                            ININVOICHeaderExtension_LT."Invoicing Party Post Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoicing Party Post Code"));
+                            ININVOICHeaderExtension_LT."Invoicing Party City" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoicing Party City"));
+                            ININVOICHeaderExtension_LT."Invoicing Party Country Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoicing Party Country Code"));
+                            ININVOICHeaderExtension_LT."Invoice Recipient Name 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoice Recipient Name 1"));
+                            ININVOICHeaderExtension_LT."Invoice Recipient Name 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoice Recipient Name 2"));
+                            ININVOICHeaderExtension_LT."Invoice Recipient Name 3" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoice Recipient Name 3"));
+                            ININVOICHeaderExtension_LT."Invoice Recipient Address" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoice Recipient Address"));
+                            ININVOICHeaderExtension_LT."Invoice Recipient Post Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoice Recipient Post Code"));
+                            ININVOICHeaderExtension_LT."Invoice Recipient City" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoice Recipient City"));
+                            ININVOICHeaderExtension_LT."Invoice Recipient Country Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoice Recipient Country Code"));
+                            ININVOICHeaderExtension_LT."Accounting Period" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Accounting Period"));
+                            ININVOICHeaderExtension_LT."Regulation Method" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Regulation Method"));
+                            ININVOICHeaderExtension_LT."Performing Party Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Performing Party Code"));
+                            ININVOICHeaderExtension_LT."Charge Reduction Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Charge Reduction Code"));
+                            ININVOICHeaderExtension_LT."Charge Reduction Free Text" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Charge Reduction Free Text"));
+                            ININVOICHeaderExtension_LT."Sign Intra-Community Shipment" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Sign Intra-Community Shipment"));
+                            ININVOICHeaderExtension_LT."Sign Inventory Correction" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Sign Inventory Correction"));
+                            ININVOICHeaderExtension_LT."Delivery Receipt Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Delivery Receipt Date"));
+                            ININVOICHeaderExtension_LT."Delivery Report No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Delivery Report No."));
+                            ININVOICHeaderExtension_LT."Delivery Report Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Delivery Report Date"));
+                            ININVOICHeaderExtension_LT."Invoice List No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoice List No."));
+                            ININVOICHeaderExtension_LT."Invoice List Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Invoice List Date"));
+                            ININVOICHeaderExtension_LT."Contract No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Contract No."));
+                            ININVOICHeaderExtension_LT."Contract Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Contract Date"));
+                            ININVOICHeaderExtension_LT."Credit Memo Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Credit Memo Date"));
+                            ININVOICHeaderExtension_LT."Return Order No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Return Order No."));
+                            ININVOICHeaderExtension_LT."Return Order Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Return Order Date"));
+                            ININVOICHeaderExtension_LT."Referring Document No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Referring Document No."));
+                            ININVOICHeaderExtension_LT."Referring Document Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Referring Document Date"));
+                            ININVOICHeaderExtension_LT."Return Shipment No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Return Shipment No."));
+                            ININVOICHeaderExtension_LT."Return Shipment Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Return Shipment Date"));
+                            ININVOICHeaderExtension_LT."Vendor Customer No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Vendor Customer No."));
+                            ININVOICHeaderExtension_LT."Internal Customer No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Internal Customer No."));
+                            ININVOICHeaderExtension_LT."Vendor Invoice Recipient No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Vendor Invoice Recipient No."));
+                            ININVOICHeaderExtension_LT."Internal Invoice Recipient No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Internal Invoice Recipient No."));
+                            ININVOICHeaderExtension_LT."Consignee Name 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Consignee Name 1"));
+                            ININVOICHeaderExtension_LT."Consignee Name 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Consignee Name 2"));
+                            ININVOICHeaderExtension_LT."Consignee Name 3" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Consignee Name 3"));
+                            ININVOICHeaderExtension_LT."Consignee Address" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Consignee Address"));
+                            ININVOICHeaderExtension_LT."Consignee Post Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Consignee Post Code"));
+                            ININVOICHeaderExtension_LT."Consignee City" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Consignee City"));
+                            ININVOICHeaderExtension_LT."Consignee Country Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Consignee Country Code"));
+                            ININVOICHeaderExtension_LT."Ship-to Aux. ID" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Ship-to Aux. ID"));
+                            ININVOICHeaderExtension_LT."Vendor System Customer No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Vendor System Customer No."));
+                            ININVOICHeaderExtension_LT."Purchase Department" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Purchase Department"));
+                            ININVOICHeaderExtension_LT."Ship-to Contact" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Ship-to Contact"));
+                            ININVOICHeaderExtension_LT."GLN End Recipient" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."GLN End Recipient"));
+                            ININVOICHeaderExtension_LT."End Recipient Name 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."End Recipient Name 1"));
+                            ININVOICHeaderExtension_LT."End Recipient Name 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."End Recipient Name 2"));
+                            ININVOICHeaderExtension_LT."End Recipient Name 3" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."End Recipient Name 3"));
+                            ININVOICHeaderExtension_LT."End Recipient Address" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."End Recipient Address"));
+                            ININVOICHeaderExtension_LT."End Recipient Post Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."End Recipient Post Code"));
+                            ININVOICHeaderExtension_LT."End Recipient City" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."End Recipient City"));
+                            ININVOICHeaderExtension_LT."End Recipient Country Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."End Recipient Country Code"));
+                            ININVOICHeaderExtension_LT."End Recipient Aux. ID" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."End Recipient Aux. ID"));
+                            ININVOICHeaderExtension_LT."Business Letter Details" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Business Letter Details"));
+                            ININVOICHeaderExtension_LT."Customer Vendor No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Customer Vendor No."));
+                            ININVOICHeaderExtension_LT."GLN Payment Recipient" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."GLN Payment Recipient"));
+                            ININVOICHeaderExtension_LT."Payment Recipient Name 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Payment Recipient Name 1"));
+                            ININVOICHeaderExtension_LT."Payment Recipient Name 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Payment Recipient Name 2"));
+                            ININVOICHeaderExtension_LT."Payment Recipient Name 3" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Payment Recipient Name 3"));
+                            ININVOICHeaderExtension_LT."Payment Recipient Address" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Payment Recipient Address"));
+                            ININVOICHeaderExtension_LT."Payment Recipient Post Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Payment Recipient Post Code"));
+                            ININVOICHeaderExtension_LT."Payment Recipient City" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Payment Recipient City"));
+                            ININVOICHeaderExtension_LT."Payment Recipient Country Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Payment Recipient Country Code"));
+                            ININVOICHeaderExtension_LT."Payment Recipient Aux. ID" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Payment Recipient Aux. ID"));
+                            ININVOICHeaderExtension_LT."VAT ID Payment Recipient" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."VAT ID Payment Recipient"));
+                            ININVOICHeaderExtension_LT."GLN Shipment Point" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."GLN Shipment Point"));
+                            ININVOICHeaderExtension_LT."Base Amount Document Cond. 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Base Amount Document Cond. 1"));
+                            ININVOICHeaderExtension_LT."Base Amount Document Cond. 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Base Amount Document Cond. 2"));
+                            ININVOICHeaderExtension_LT."Base Amount Document Cond. 3" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeaderExtension_LT."Base Amount Document Cond. 3"));
+                            ININVOICHeaderExtension_LT."Free Text" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, 250);
                             ININVOICHeaderExtension_LT.Insert();
                         end;
                     ConstKeyLine_L:
@@ -286,67 +286,67 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                             NextLineNo_L := NextLineNo_L + 10000;
 
                             ININVOICLine_LT."Record Key" := RecordKey_L;
-                            ININVOICLine_LT."Position No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Position No."));
-                            ININVOICLine_LT."Flag Main-/Sub Item" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Flag Main-/Sub Item"));
-                            ININVOICLine_LT.EAN := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT.EAN));
-                            ININVOICLine_LT."Vendor Item No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Vendor Item No."));
-                            ININVOICLine_LT."Customer Item No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Customer Item No."));
-                            ININVOICLine_LT.Size := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT.Size));
-                            ININVOICLine_LT.Colour := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT.Colour));
-                            ININVOICLine_LT."Colour Description" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Colour Description"));
-                            ININVOICLine_LT."Item Description" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Item Description"));
-                            ININVOICLine_LT."Tariff No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Tariff No."));
-                            ININVOICLine_LT."Product Group Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Product Group Code"));
-                            ININVOICLine_LT."Invoiced Quantity" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Invoiced Quantity"));
-                            ININVOICLine_LT."Unit of Measure" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Unit of Measure"));
-                            ININVOICLine_LT."Not Invoiced Quantity" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Not Invoiced Quantity"));
-                            ININVOICLine_LT."Net Weight" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Net Weight"));
-                            ININVOICLine_LT."Origin Country Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Origin Country Code"));
-                            ININVOICLine_LT."Tariff Regulation Type" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Tariff Regulation Type"));
-                            ININVOICLine_LT."Discount Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Discount Code"));
-                            ININVOICLine_LT."Net Price" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Net Price"));
-                            ININVOICLine_LT."Gross Price" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Gross Price"));
-                            ININVOICLine_LT."Line Amount excl. Charge" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Line Amount excl. Charge"));
-                            ININVOICLine_LT."Line Amount incl. Charge" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Line Amount incl. Charge"));
-                            ININVOICLine_LT."Delivery Receipt No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Delivery Receipt No."));
-                            ININVOICLine_LT."Customer Order No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Customer Order No."));
-                            ININVOICLine_LT."Charge Sign 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Charge Sign 1"));
-                            ININVOICLine_LT."Calculation Sequence Index 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Calculation Sequence Index 1"));
-                            ININVOICLine_LT."Charge % 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Charge % 1"));
-                            ININVOICLine_LT."Charge Amount 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Charge Amount 1"));
-                            ININVOICLine_LT."Charge Sign 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Charge Sign 2"));
-                            ININVOICLine_LT."Calculation Sequence Index 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Calculation Sequence Index 2"));
-                            ININVOICLine_LT."Charge % 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Charge % 2"));
-                            ININVOICLine_LT."Charge Amount 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Charge Amount 2"));
-                            ININVOICLine_LT."Charge Sign 3" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Charge Sign 3"));
-                            ININVOICLine_LT."Calculation Sequence Index 3" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Calculation Sequence Index 3"));
-                            ININVOICLine_LT."Charge % 3" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Charge % 3"));
-                            ININVOICLine_LT."Charge Amount 3" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Charge Amount 3"));
-                            ININVOICLine_LT."Order Response No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Order Response No."));
-                            ININVOICLine_LT."Vendor Order No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Vendor Order No."));
-                            ININVOICLine_LT."VAT %" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."VAT %"));
-                            ININVOICLine_LT."Performance Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Performance Date"));
-                            ININVOICLine_LT."Salesreport No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Salesreport No."));
-                            ININVOICLine_LT."Order Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Order Date"));
-                            ININVOICLine_LT."Purchase Order Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Purchase Order Date"));
-                            ININVOICLine_LT."Order Response Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Order Response Date"));
-                            ININVOICLine_LT."Delivery Receipt Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Delivery Receipt Date"));
-                            ININVOICLine_LT."Warehouse Receipt Report No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Warehouse Receipt Report No."));
-                            ININVOICLine_LT."Warehouse Receipt Report Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Warehouse Receipt Report Date"));
-                            ININVOICLine_LT."Inventory Report No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Inventory Report No."));
-                            ININVOICLine_LT."Inventory Report Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Inventory Report Date"));
-                            ININVOICLine_LT."Delivery Report No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Delivery Report No."));
-                            ININVOICLine_LT."Delivery Report Date" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Delivery Report Date"));
-                            ININVOICLine_LT."Serial No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Serial No."));
-                            ININVOICLine_LT."Assortment Classification" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Assortment Classification"));
-                            ININVOICLine_LT."Lot No." := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Lot No."));
-                            ININVOICLine_LT."Promotion Item" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Promotion Item"));
-                            ININVOICLine_LT."Sign Invoicing Unit" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Sign Invoicing Unit"));
-                            ININVOICLine_LT."Sign Invoiced Consumer Unit" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Sign Invoiced Consumer Unit"));
-                            ININVOICLine_LT."Size Description" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Size Description"));
-                            ININVOICLine_LT."Delivered Amount" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Delivered Amount"));
-                            ININVOICLine_LT."Recommended Retail Price" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Recommended Retail Price"));
-                            ININVOICLine_LT."Free Text" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Free Text"));
+                            ININVOICLine_LT."Position No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Position No."));
+                            ININVOICLine_LT."Flag Main-/Sub Item" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Flag Main-/Sub Item"));
+                            ININVOICLine_LT.EAN := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT.EAN));
+                            ININVOICLine_LT."Vendor Item No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Vendor Item No."));
+                            ININVOICLine_LT."Customer Item No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Customer Item No."));
+                            ININVOICLine_LT.Size := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT.Size));
+                            ININVOICLine_LT.Colour := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT.Colour));
+                            ININVOICLine_LT."Colour Description" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Colour Description"));
+                            ININVOICLine_LT."Item Description" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Item Description"));
+                            ININVOICLine_LT."Tariff No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Tariff No."));
+                            ININVOICLine_LT."Product Group Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Product Group Code"));
+                            ININVOICLine_LT."Invoiced Quantity" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Invoiced Quantity"));
+                            ININVOICLine_LT."Unit of Measure" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Unit of Measure"));
+                            ININVOICLine_LT."Not Invoiced Quantity" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Not Invoiced Quantity"));
+                            ININVOICLine_LT."Net Weight" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Net Weight"));
+                            ININVOICLine_LT."Origin Country Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Origin Country Code"));
+                            ININVOICLine_LT."Tariff Regulation Type" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Tariff Regulation Type"));
+                            ININVOICLine_LT."Discount Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Discount Code"));
+                            ININVOICLine_LT."Net Price" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Net Price"));
+                            ININVOICLine_LT."Gross Price" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Gross Price"));
+                            ININVOICLine_LT."Line Amount excl. Charge" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Line Amount excl. Charge"));
+                            ININVOICLine_LT."Line Amount incl. Charge" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Line Amount incl. Charge"));
+                            ININVOICLine_LT."Delivery Receipt No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Delivery Receipt No."));
+                            ININVOICLine_LT."Customer Order No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Customer Order No."));
+                            ININVOICLine_LT."Charge Sign 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Charge Sign 1"));
+                            ININVOICLine_LT."Calculation Sequence Index 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Calculation Sequence Index 1"));
+                            ININVOICLine_LT."Charge % 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Charge % 1"));
+                            ININVOICLine_LT."Charge Amount 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Charge Amount 1"));
+                            ININVOICLine_LT."Charge Sign 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Charge Sign 2"));
+                            ININVOICLine_LT."Calculation Sequence Index 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Calculation Sequence Index 2"));
+                            ININVOICLine_LT."Charge % 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Charge % 2"));
+                            ININVOICLine_LT."Charge Amount 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Charge Amount 2"));
+                            ININVOICLine_LT."Charge Sign 3" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Charge Sign 3"));
+                            ININVOICLine_LT."Calculation Sequence Index 3" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Calculation Sequence Index 3"));
+                            ININVOICLine_LT."Charge % 3" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Charge % 3"));
+                            ININVOICLine_LT."Charge Amount 3" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Charge Amount 3"));
+                            ININVOICLine_LT."Order Response No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Order Response No."));
+                            ININVOICLine_LT."Vendor Order No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Vendor Order No."));
+                            ININVOICLine_LT."VAT %" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."VAT %"));
+                            ININVOICLine_LT."Performance Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Performance Date"));
+                            ININVOICLine_LT."Salesreport No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Salesreport No."));
+                            ININVOICLine_LT."Order Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Order Date"));
+                            ININVOICLine_LT."Purchase Order Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Purchase Order Date"));
+                            ININVOICLine_LT."Order Response Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Order Response Date"));
+                            ININVOICLine_LT."Delivery Receipt Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Delivery Receipt Date"));
+                            ININVOICLine_LT."Warehouse Receipt Report No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Warehouse Receipt Report No."));
+                            ININVOICLine_LT."Warehouse Receipt Report Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Warehouse Receipt Report Date"));
+                            ININVOICLine_LT."Inventory Report No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Inventory Report No."));
+                            ININVOICLine_LT."Inventory Report Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Inventory Report Date"));
+                            ININVOICLine_LT."Delivery Report No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Delivery Report No."));
+                            ININVOICLine_LT."Delivery Report Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Delivery Report Date"));
+                            ININVOICLine_LT."Serial No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Serial No."));
+                            ININVOICLine_LT."Assortment Classification" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Assortment Classification"));
+                            ININVOICLine_LT."Lot No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Lot No."));
+                            ININVOICLine_LT."Promotion Item" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Promotion Item"));
+                            ININVOICLine_LT."Sign Invoicing Unit" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Sign Invoicing Unit"));
+                            ININVOICLine_LT."Sign Invoiced Consumer Unit" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Sign Invoiced Consumer Unit"));
+                            ININVOICLine_LT."Size Description" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Size Description"));
+                            ININVOICLine_LT."Delivered Amount" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Delivered Amount"));
+                            ININVOICLine_LT."Recommended Retail Price" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Recommended Retail Price"));
+                            ININVOICLine_LT."Free Text" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICLine_LT."Free Text"));
 
                             ININVOICLine_LT."Origin EAN" := ININVOICLine_LT.EAN;
 
@@ -355,23 +355,23 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                     ConstKeySum_L:
                         begin
                             ININVOICHeader_LT."Record Key 3" := RecordKey_L;
-                            ININVOICHeader_LT."Line Amount Sum" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Line Amount Sum"));
-                            ININVOICHeader_LT."Charge Amount Sum" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge Amount Sum"));
-                            ININVOICHeader_LT."VAT Base Amount" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT Base Amount"));
-                            ININVOICHeader_LT."VAT Amount Sum" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT Amount Sum"));
-                            ININVOICHeader_LT."Payable Amount" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Payable Amount"));
-                            ININVOICHeader_LT."Discount Base Amount" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Discount Base Amount"));
-                            ININVOICHeader_LT."VAT % 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT % 1"));
-                            ININVOICHeader_LT."Line Amount Sum VAT % 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Line Amount Sum VAT % 1"));
-                            ININVOICHeader_LT."VAT Amount Sum VAT % 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT Amount Sum VAT % 1"));
-                            ININVOICHeader_LT."Charge Amount Sum VAT % 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge Amount Sum VAT % 1"));
-                            ININVOICHeader_LT."VAT % 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT % 2"));
-                            ININVOICHeader_LT."Line Amount Sum VAT % 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Line Amount Sum VAT % 2"));
-                            ININVOICHeader_LT."VAT Amount Sum VAT % 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT Amount Sum VAT % 2"));
-                            ININVOICHeader_LT."Charge Amount Sum VAT % 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge Amount Sum VAT % 2"));
-                            ININVOICHeader_LT."Electronic Signature" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Electronic Signature"));
-                            ININVOICHeader_LT."VAT Base Amount VAT % 1" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT Base Amount VAT % 1"));
-                            ININVOICHeader_LT."VAT Base Amount VAT % 2" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT Base Amount VAT % 2"));
+                            ININVOICHeader_LT."Line Amount Sum" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Line Amount Sum"));
+                            ININVOICHeader_LT."Charge Amount Sum" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge Amount Sum"));
+                            ININVOICHeader_LT."VAT Base Amount" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT Base Amount"));
+                            ININVOICHeader_LT."VAT Amount Sum" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT Amount Sum"));
+                            ININVOICHeader_LT."Payable Amount" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Payable Amount"));
+                            ININVOICHeader_LT."Discount Base Amount" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Discount Base Amount"));
+                            ININVOICHeader_LT."VAT % 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT % 1"));
+                            ININVOICHeader_LT."Line Amount Sum VAT % 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Line Amount Sum VAT % 1"));
+                            ININVOICHeader_LT."VAT Amount Sum VAT % 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT Amount Sum VAT % 1"));
+                            ININVOICHeader_LT."Charge Amount Sum VAT % 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge Amount Sum VAT % 1"));
+                            ININVOICHeader_LT."VAT % 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT % 2"));
+                            ININVOICHeader_LT."Line Amount Sum VAT % 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Line Amount Sum VAT % 2"));
+                            ININVOICHeader_LT."VAT Amount Sum VAT % 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT Amount Sum VAT % 2"));
+                            ININVOICHeader_LT."Charge Amount Sum VAT % 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Charge Amount Sum VAT % 2"));
+                            ININVOICHeader_LT."Electronic Signature" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."Electronic Signature"));
+                            ININVOICHeader_LT."VAT Base Amount VAT % 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT Base Amount VAT % 1"));
+                            ININVOICHeader_LT."VAT Base Amount VAT % 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(ININVOICHeader_LT."VAT Base Amount VAT % 2"));
                             ININVOICHeader_LT.Modify();
                         end;
                     else begin
@@ -638,7 +638,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
                                                 EDIErrorCodesSetup_LT."No Internal Participant", ErrorText_L, ININVOICHeader_PT.FieldCaption("GLN Consignee"));
         end;
 
-        ININVOICHeader_PT."Location Code" := InternalParticipantNo_L;
+        ININVOICHeader_PT."Location Code" := CopyStr(InternalParticipantNo_L, 1, MaxStrLen(ININVOICHeader_PT."Location Code"));
 
         // Prüfen, ob Pay-To Vendor No. gefüllt werden kann
         if ININVOICHeader_PT."GLN Invoicing Party" <> '' then begin
@@ -714,7 +714,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
             end;
 
         // Prüfen der Zu-/Abschlagskennzeichen ...
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICHeader_PT."Charge % 1")) and (DecimalBuffer_L >= 0) then
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICHeader_PT."Charge % 1", 0)) and (DecimalBuffer_L >= 0) then
             ININVOICHeader_PT."Charge % 1 (internal)" := DecimalBuffer_L
         else begin
             ININVOICHeader_PT."Has Error" := true;
@@ -723,7 +723,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
 
         // Prüfen der Zu-/Abschlagskennzeichen ...
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICHeader_PT."Charge Amount 1")) and (DecimalBuffer_L >= 0) then
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICHeader_PT."Charge Amount 1", 0)) and (DecimalBuffer_L >= 0) then
             ININVOICHeader_PT."Charge Amount 1 (internal)" := DecimalBuffer_L
         else begin
             ININVOICHeader_PT."Has Error" := true;
@@ -732,7 +732,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
 
         // Prüfen der Zu-/Abschlagskennzeichen ...
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICHeader_PT."Charge % 2")) and (DecimalBuffer_L >= 0) then
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICHeader_PT."Charge % 2", 0)) and (DecimalBuffer_L >= 0) then
             ININVOICHeader_PT."Charge % 2 (internal)" := DecimalBuffer_L
         else begin
             ININVOICHeader_PT."Has Error" := true;
@@ -741,7 +741,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
 
         // Prüfen der Zu-/Abschlagskennzeichen ...
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICHeader_PT."Charge Amount 2")) and (DecimalBuffer_L >= 0) then
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(CopyStr(ININVOICHeader_PT."Charge Amount 2", 1, 17), 0)) and (DecimalBuffer_L >= 0) then
             ININVOICHeader_PT."Charge Amount 2 (internal)" := DecimalBuffer_L
         else begin
             ININVOICHeader_PT."Has Error" := true;
@@ -750,7 +750,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
 
         // Prüfen der Zu-/Abschlagskennzeichen ...
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICHeader_PT."Charge % 3")) and (DecimalBuffer_L >= 0) then
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICHeader_PT."Charge % 3", 0)) and (DecimalBuffer_L >= 0) then
             ININVOICHeader_PT."Charge % 3 (internal)" := DecimalBuffer_L
         else begin
             ININVOICHeader_PT."Has Error" := true;
@@ -759,7 +759,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
 
         // Prüfen der Zu-/Abschlagskennzeichen ...
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICHeader_PT."Charge Amount 3")) and (DecimalBuffer_L >= 0) then
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICHeader_PT."Charge Amount 3", 0)) and (DecimalBuffer_L >= 0) then
             ININVOICHeader_PT."Charge Amount 3 (internal)" := DecimalBuffer_L
         else begin
             ININVOICHeader_PT."Has Error" := true;
@@ -768,7 +768,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
 
         // Prüfen, ob Gesamtrechnungsbetrag gefüllt ist
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICHeader_PT."Payable Amount")) and (DecimalBuffer_L >= 0) then
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICHeader_PT."Payable Amount", 0)) and (DecimalBuffer_L >= 0) then
             ININVOICHeader_PT."Payable Amount (int.)" := DecimalBuffer_L
         else begin
             ININVOICHeader_PT."Has Error" := true;
@@ -949,7 +949,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
         // Prüfen, ob ein richtiger Netto EK-Preis enthalten ist
         if Vendor_LT.Get(ININVOICHeader_PT."Buy-from Vendor No. (int.)") then
-            if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Net Price")) and
+            if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Net Price", 0)) and
                ((DecimalBuffer_L > 0) or Vendor_LT."Prices Including VAT")
             then
                 ININVOICLine_PT."Net Price (internal)" := DecimalBuffer_L
@@ -1034,7 +1034,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
             end;
 
         // Prüfen der Zu-/Abschlagskennzeichen
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Charge % 1")) and (DecimalBuffer_L >= 0) then
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Charge % 1", 0)) and (DecimalBuffer_L >= 0) then
             ININVOICLine_PT."Charge % 1 (internal)" := DecimalBuffer_L
         else begin
             ININVOICLine_PT."Has Error" := true;
@@ -1043,7 +1043,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
 
         // Prüfen der Zu-/Abschlagskennzeichen
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Charge Amount 1")) and (DecimalBuffer_L >= 0) then
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Charge Amount 1", 0)) and (DecimalBuffer_L >= 0) then
             ININVOICLine_PT."Charge Amount 1 (internal)" := DecimalBuffer_L
         else begin
             ININVOICLine_PT."Has Error" := true;
@@ -1052,7 +1052,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
 
         // Prüfen der Zu-/Abschlagskennzeichen
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Charge % 2")) and (DecimalBuffer_L >= 0) then
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Charge % 2", 0)) and (DecimalBuffer_L >= 0) then
             ININVOICLine_PT."Charge % 2 (internal)" := DecimalBuffer_L
         else begin
             ININVOICLine_PT."Has Error" := true;
@@ -1061,7 +1061,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
 
         // Prüfen der Zu-/Abschlagskennzeichen
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Charge Amount 2")) and (DecimalBuffer_L >= 0) then
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Charge Amount 2", 0)) and (DecimalBuffer_L >= 0) then
             ININVOICLine_PT."Charge Amount 2 (internal)" := DecimalBuffer_L
         else begin
             ININVOICLine_PT."Has Error" := true;
@@ -1070,7 +1070,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
 
         // Prüfen der Zu-/Abschlagskennzeichen
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Charge % 3")) and (DecimalBuffer_L >= 0) then
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Charge % 3", 0)) and (DecimalBuffer_L >= 0) then
             ININVOICLine_PT."Charge % 3 (internal)" := DecimalBuffer_L
         else begin
             ININVOICLine_PT."Has Error" := true;
@@ -1079,7 +1079,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         end;
 
         // Prüfen der Zu-/Abschlagskennzeichen
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Charge Amount 3")) and (DecimalBuffer_L >= 0) then
+        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Charge Amount 3", 0)) and (DecimalBuffer_L >= 0) then
             ININVOICLine_PT."Charge Amount 3 (internal)" := DecimalBuffer_L
         else begin
             ININVOICLine_PT."Has Error" := true;
@@ -1091,8 +1091,8 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         if ININVOICLine_PT."Line Amount excl. Charge" <> '' then begin
 
             // Prüfen der Zeilenbetrags
-            if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Line Amount excl. Charge")) // !AND
-                                                                                                                // !(DecimalBuffer_L >= 0)
+            if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(ININVOICLine_PT."Line Amount excl. Charge", 0)) // !AND
+                                                                                                                   // !(DecimalBuffer_L >= 0)
             then
                 ININVOICLine_PT."Purchase Amount (int.)" := DecimalBuffer_L
             else begin
@@ -1799,7 +1799,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
             repeat
                 QtyBuffer_L := ININVOICLine_PT."Invoiced Quantity (internal)";
 
-                if SetFilterForPurchLine(PurchaseHeader_PT, PurchaseLine_LT, ININVOICLine_PT, QtyBuffer_L) then
+                if SetFilterForPurchLine2(PurchaseHeader_PT, PurchaseLine_LT, ININVOICLine_PT, QtyBuffer_L) then
                     if PurchaseLine_LT.FindSet() then
                         repeat
 
@@ -1859,81 +1859,84 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         PurchaseHeader_LT.Modify();
     end;
 
+    [Obsolete('#32318 Pending removal - Parameter QtyBuffer_P: var removed ==> replaced by prcedure SetFilterForPurchLine2(...)', '24.2')]
     procedure SetFilterForPurchLine(var PurchaseHeader_PT: Record "Purchase Header"; var PurchaseLine_PT: Record "Purchase Line"; var ININVOICLine_PT: Record "BET FN IN INVOIC Line"; var QtyBuffer_P: Decimal): Boolean
+    begin
+        EXIT(SetFilterForPurchLine2(PurchaseHeader_PT, PurchaseLine_PT, ININVOICLine_PT, QtyBuffer_P));
+    end;
+
+    procedure SetFilterForPurchLine2(var PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; var ININVOICLine: Record "BET FN IN INVOIC Line"; QtyBuffer_P: Decimal): Boolean
     var
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
     begin
-        // [consignment] BEDAV MR CZ 28.09.15
-
-
         // 1. Mit Artikelnr., Variante + gar. EK-Preis suchen
-        PurchaseLine_PT.Reset();
-        PurchaseLine_PT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
-        PurchaseLine_PT.SetRange("Document No.", PurchaseHeader_PT."No.");
-        PurchaseLine_PT.SetRange(Type, PurchaseLine_PT.Type::Item);
-        PurchaseLine_PT.SetRange("No.", ININVOICLine_PT."Item No. (internal)");
-        PurchaseLine_PT.SetRange("Variant Code", ININVOICLine_PT."Variant Code (internal)");
-        PurchaseLine_PT.SetRange("Direct Unit Cost", ININVOICLine_PT."Net Price (internal)");
-        if ININVOICLine_PT."Invoiced Quantity (internal)" > 0 then
-            PurchaseLine_PT.SetFilter(Quantity, '>%1', 0)
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);
+        PurchaseLine.SetRange("No.", ININVOICLine."Item No. (internal)");
+        PurchaseLine.SetRange("Variant Code", ININVOICLine."Variant Code (internal)");
+        PurchaseLine.SetRange("Direct Unit Cost", ININVOICLine."Net Price (internal)");
+        if ININVOICLine."Invoiced Quantity (internal)" > 0 then
+            PurchaseLine.SetFilter(Quantity, '>%1', 0)
         else
-            PurchaseLine_PT.SetFilter(Quantity, '<%1', 0);
+            PurchaseLine.SetFilter(Quantity, '<%1', 0);
 
-        if not PurchaseLine_PT.IsEmpty() then
+        if not PurchaseLine.IsEmpty() then
             exit(true);
 
         // 2. Mit Artikelnr., Variante suchen
-        PurchaseLine_PT.Reset();
-        PurchaseLine_PT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
-        PurchaseLine_PT.SetRange("Document No.", PurchaseHeader_PT."No.");
-        PurchaseLine_PT.SetRange(Type, PurchaseLine_PT.Type::Item);
-        PurchaseLine_PT.SetRange("No.", ININVOICLine_PT."Item No. (internal)");
-        PurchaseLine_PT.SetRange("Variant Code", ININVOICLine_PT."Variant Code (internal)");
-        if ININVOICLine_PT."Invoiced Quantity (internal)" > 0 then
-            PurchaseLine_PT.SetFilter(Quantity, '>%1', 0)
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);
+        PurchaseLine.SetRange("No.", ININVOICLine."Item No. (internal)");
+        PurchaseLine.SetRange("Variant Code", ININVOICLine."Variant Code (internal)");
+        if ININVOICLine."Invoiced Quantity (internal)" > 0 then
+            PurchaseLine.SetFilter(Quantity, '>%1', 0)
         else
-            PurchaseLine_PT.SetFilter(Quantity, '<%1', 0);
+            PurchaseLine.SetFilter(Quantity, '<%1', 0);
 
-        if not PurchaseLine_PT.IsEmpty() then
+        if not PurchaseLine.IsEmpty() then
             exit(true);
 
         // 3. Mit Sachkonto, Kred. Artikelnr., GG, Größe, Farbe + gar. EK-Preis suchen
-        Item_LT.Get(ININVOICLine_PT."Item No. (internal)");
-        ItemVariant_LT.Get(ININVOICLine_PT."Item No. (internal)", ININVOICLine_PT."Variant Code (internal)");
+        Item_LT.Get(ININVOICLine."Item No. (internal)");
+        ItemVariant_LT.Get(ININVOICLine."Item No. (internal)", ININVOICLine."Variant Code (internal)");
 
-        PurchaseLine_PT.Reset();
-        PurchaseLine_PT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
-        PurchaseLine_PT.SetRange("Document No.", PurchaseHeader_PT."No.");
-        PurchaseLine_PT.SetRange(Type, PurchaseLine_PT.Type::"G/L Account");
-        PurchaseLine_PT.SetRange("Vendor Item No.", Item_LT."Vendor Item No.");
-        PurchaseLine_PT.SetRange("BET FN Size Run", ItemVariant_LT."BET FN Size Run");
-        PurchaseLine_PT.SetRange("BET FN Size", ItemVariant_LT."BET FN Size");
-        PurchaseLine_PT.SetRange("BET FN Colour", ItemVariant_LT."BET FN Colour");
-        PurchaseLine_PT.SetRange("Direct Unit Cost", ININVOICLine_PT."Net Price (internal)");
-        if ININVOICLine_PT."Invoiced Quantity (internal)" > 0 then
-            PurchaseLine_PT.SetFilter(Quantity, '>%1', 0)
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange(Type, PurchaseLine.Type::"G/L Account");
+        PurchaseLine.SetRange("Vendor Item No.", Item_LT."Vendor Item No.");
+        PurchaseLine.SetRange("BET FN Size Run", ItemVariant_LT."BET FN Size Run");
+        PurchaseLine.SetRange("BET FN Size", ItemVariant_LT."BET FN Size");
+        PurchaseLine.SetRange("BET FN Colour", ItemVariant_LT."BET FN Colour");
+        PurchaseLine.SetRange("Direct Unit Cost", ININVOICLine."Net Price (internal)");
+        if ININVOICLine."Invoiced Quantity (internal)" > 0 then
+            PurchaseLine.SetFilter(Quantity, '>%1', 0)
         else
-            PurchaseLine_PT.SetFilter(Quantity, '<%1', 0);
+            PurchaseLine.SetFilter(Quantity, '<%1', 0);
 
-        if not PurchaseLine_PT.IsEmpty() then
+        if not PurchaseLine.IsEmpty() then
             exit(true);
 
         // 4. Mit Sachkonto, Kred. Artikelnr., GG, Größe, Farbe suchen
-        PurchaseLine_PT.Reset();
-        PurchaseLine_PT.SetRange("Document Type", PurchaseHeader_PT."Document Type");
-        PurchaseLine_PT.SetRange("Document No.", PurchaseHeader_PT."No.");
-        PurchaseLine_PT.SetRange(Type, PurchaseLine_PT.Type::"G/L Account");
-        PurchaseLine_PT.SetRange("Vendor Item No.", Item_LT."Vendor Item No.");
-        PurchaseLine_PT.SetRange("BET FN Size Run", ItemVariant_LT."BET FN Size Run");
-        PurchaseLine_PT.SetRange("BET FN Size", ItemVariant_LT."BET FN Size");
-        PurchaseLine_PT.SetRange("BET FN Colour", ItemVariant_LT."BET FN Colour");
-        if ININVOICLine_PT."Invoiced Quantity (internal)" > 0 then
-            PurchaseLine_PT.SetFilter(Quantity, '>%1', 0)
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange(Type, PurchaseLine.Type::"G/L Account");
+        PurchaseLine.SetRange("Vendor Item No.", Item_LT."Vendor Item No.");
+        PurchaseLine.SetRange("BET FN Size Run", ItemVariant_LT."BET FN Size Run");
+        PurchaseLine.SetRange("BET FN Size", ItemVariant_LT."BET FN Size");
+        PurchaseLine.SetRange("BET FN Colour", ItemVariant_LT."BET FN Colour");
+        if ININVOICLine."Invoiced Quantity (internal)" > 0 then
+            PurchaseLine.SetFilter(Quantity, '>%1', 0)
         else
-            PurchaseLine_PT.SetFilter(Quantity, '<%1', 0);
+            PurchaseLine.SetFilter(Quantity, '<%1', 0);
 
-        if not PurchaseLine_PT.IsEmpty() then
+        if not PurchaseLine.IsEmpty() then
             exit(true);
 
         exit(false);
@@ -1980,7 +1983,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         EDIPartner_LT: Record "BET FN EDI Partner";
         PurchaseHeader_LT: Record "Purchase Header";
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
-        PurchPost_LC: Codeunit "Purch.-Post";
     begin
         // MR CZ 21.07.15
         EDIPartner_LT.Get(ININVOICHeader_PT."EDI Partner Code");
@@ -2075,7 +2077,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         ININVOICLine_PT.TestField("Ignore Line", false);
 
         if Page.RunModal(0, EAN_LT) = Action::LookupOK then begin
-            ININVOICLine_PT.EAN := EAN_LT.Code;
+            ININVOICLine_PT.EAN := CopyStr(EAN_LT.Code, 1, MaxStrLen(ININVOICLine_PT.EAN));
             ININVOICLine_PT.Modify();
         end;
     end;
@@ -2114,7 +2116,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         PurchaseHeader_LT: Record "Purchase Header";
         ININVOICELineDiscountAmount_L: Decimal;
         InvoiceLineAmount_L: Decimal;
-        ToInvoiceDiscountAmount_L: Decimal;
     begin
         // MR CZ 06.07.15 aus OL
         if not (Purchaseline_PT."Document Type" in [Purchaseline_PT."Document Type"::Invoice, Purchaseline_PT."Document Type"::"Credit Memo"]) or (Purchaseline_PT.Type <> Purchaseline_PT.Type::Item) then
@@ -2133,7 +2134,6 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         ININVOICELineDiscountAmount_L := Round(Round(Purchaseline_PT."BET FN IN INVOICE Quantity" * Purchaseline_PT."BET FN IN INVOICE Dir Ut Cst", Currency_LT."Amount Rounding Precision") * Purchaseline_PT."BET FN IN INVOIC Line DiscPctg" / 100, Currency_LT."Amount Rounding Precision");
         Purchaseline_PT."BET FN IN INVOICE Amount" := Round(Purchaseline_PT."BET FN IN INVOICE Quantity" * Purchaseline_PT."BET FN IN INVOICE Dir Ut Cst", Currency_LT."Amount Rounding Precision") - ININVOICELineDiscountAmount_L;
         // Zu berechnen Beträge ausrechnen...
-        ToInvoiceDiscountAmount_L := Purchaseline_PT."Line Discount Amount";
         InvoiceLineAmount_L := Purchaseline_PT."Line Amount";
         // Differenz ausrechnen...
         Purchaseline_PT."BET FN Diff Amt IN INVOIC" := InvoiceLineAmount_L - Purchaseline_PT."BET FN IN INVOICE Amount";

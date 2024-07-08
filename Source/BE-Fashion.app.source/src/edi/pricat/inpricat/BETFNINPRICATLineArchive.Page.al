@@ -594,11 +594,4 @@ page 5079466 "BET FN IN PRICAT Line Archive"
             }
         }
     }
-
-    trigger OnOpenPage()
-    var
-        Found_L: Boolean;
-    begin
-        Found_L := Rec.FindFirst();
-    end;
 }

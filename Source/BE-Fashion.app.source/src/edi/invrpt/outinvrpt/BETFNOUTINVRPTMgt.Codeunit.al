@@ -40,9 +40,9 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         BETFNEDIStorage: Interface "BET FN EDI Storage";
         ExportingToFileTxt: Label 'Exporting to file';
         ExportFileList: List of [Text];
-        ConstSeparator_L: Text;
-        FileName_L: Text;
-        FullFileName: Text;
+        ConstSeparator_L: Code[10];
+        FileName_L: Text[2048];
+        FullFileName: Text[2048];
         LastReceiverID: Text;
         Line_L: Text;
         ErrorResponse: Text[250];
@@ -79,7 +79,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                                     OUTINVRPTHeader_LT."File created" := true;
                                     OUTINVRPTHeader_LT."File Creation Date" := Today();
                                     OUTINVRPTHeader_LT."File Creation Time" := System.Time();
-                                    OUTINVRPTHeader_LT."File Name" := FullFileName;
+                                    OUTINVRPTHeader_LT."File Name" := CopyStr(FullFileName, 1, MaxStrLen(OUTINVRPTHeader_LT."File Name"));
                                     OUTINVRPTHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
                                     OUTINVRPTHeader_LT.Modify();
 
@@ -690,7 +690,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
             repeat
                 NextLineNo_L := NextLineNo_L + 10000;
                 NextPosNo_L := NextPosNo_L + 1;
-                CreateOutInvrptLineFromEdiExportLine(OUTINVRPTHeader_LT, EDIExportHeader_PT, EDIExportLine_LT, NextLineNo_L, NextPosNo_L);
+                CreateOutInvrptLineFromEdiExportLine(OUTINVRPTHeader_LT, EDIExportHeader_PT, EDIExportLine_LT, NextLineNo_L);
             until EDIExportLine_LT.Next() = 0;
         end;
     end;
@@ -771,7 +771,14 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         OUTINVRPTHeader_PT.Modify();
     end;
 
+    [Obsolete('#32318 Pending removal - Parameter NextPosNo_P removed - never used', '24.2')]
     procedure CreateOutInvrptLineFromEdiExportLine(var OUTINVRPTHeader_PT: Record "BET FN OUT INVRPT Header"; var EDIExportHeader_PT: Record "BET FN EDI Export Header"; EDIExportLine_PT: Record "BET FN EDI Export Line"; var NextLineNo_P: Integer; var NextPosNo_P: Integer)
+
+    begin
+        CreateOutInvrptLineFromEdiExportLine(OUTINVRPTHeader_PT, EDIExportHeader_PT, EDIExportLine_PT, NextLineNo_P);
+    end;
+
+    procedure CreateOutInvrptLineFromEdiExportLine(var OUTINVRPTHeader_PT: Record "BET FN OUT INVRPT Header"; var EDIExportHeader_PT: Record "BET FN EDI Export Header"; EDIExportLine_PT: Record "BET FN EDI Export Line"; var NextLineNo_P: Integer)
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
         OUTINVRPTLine_LT: Record "BET FN OUT INVRPT Line";
@@ -784,16 +791,16 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         OUTINVRPTLine_LT."Line No." := NextLineNo_P;
         NextLineNo_P := NextLineNo_P + 10000;
         OUTINVRPTLine_LT."Record Key" := 'POSINR';
-        OUTINVRPTLine_LT.EAN := EDIExportLine_PT.EAN;
+        OUTINVRPTLine_LT.EAN := CopyStr(EDIExportLine_PT.EAN, 1, MaxStrLen(OUTINVRPTLine_LT.EAN));
 
         case EDIExportHeader_PT."OUT INVRPT Type" of
             EDIExportHeader_PT."OUT INVRPT Type"::Transfer:
-                OUTINVRPTLine_LT."Inventory Movement Quantity" := EDIMgt_LC.ConvertInternalQuantity(EDIExportLine_PT.Quantity);
+                OUTINVRPTLine_LT."Inventory Movement Quantity" := CopyStr(EDIMgt_LC.ConvertInternalQuantity(EDIExportLine_PT.Quantity), 1, MaxStrLen(OUTINVRPTLine_LT."Inventory Movement Quantity"));
             EDIExportHeader_PT."OUT INVRPT Type"::Inventory:
-                OUTINVRPTLine_LT."Current Inventory" := EDIMgt_LC.ConvertInternalQuantity(EDIExportLine_PT.Quantity);
+                OUTINVRPTLine_LT."Current Inventory" := CopyStr(EDIMgt_LC.ConvertInternalQuantity(EDIExportLine_PT.Quantity), 1, MaxStrLen(OUTINVRPTLine_LT."Current Inventory"));
             //beterna TSC 22.08.2017...
             EDIExportHeader_PT."OUT INVRPT Type"::Adjustment:
-                OUTINVRPTLine_LT."Inventory Correction Quantity" := EDIMgt_LC.ConvertInternalQuantity(EDIExportLine_PT.Quantity);
+                OUTINVRPTLine_LT."Inventory Correction Quantity" := CopyStr(EDIMgt_LC.ConvertInternalQuantity(EDIExportLine_PT.Quantity), 1, MaxStrLen(OUTINVRPTLine_LT."Inventory Correction Quantity"));
         //...beterna TSC 22.08.2017
         end;
 

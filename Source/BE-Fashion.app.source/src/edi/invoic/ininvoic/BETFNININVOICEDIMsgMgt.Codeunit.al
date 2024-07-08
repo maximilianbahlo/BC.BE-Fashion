@@ -7,7 +7,7 @@ codeunit 5079363 "BET FN IN INVOIC EDI Msg. Mgt." implements "BET FN IN EDI Mess
         BETFNININVOICMgt: Codeunit "BET FN IN INVOIC Mgt";
     begin
         BETFNININVOICMgt.SetHideDialog(HideDialog);
-        BETFNININVOICMgt.ImportFromFile2(FileName);
+        BETFNININVOICMgt.ImportFromFile2(CopyStr(FileName, 1, 2048));
     end;
 
     procedure Check(var RecordVariant: Variant; HideDialog: Boolean)

@@ -305,7 +305,6 @@ page 5079467 "BET FN IN SLSRPT"
                         BETFNEDISetup: Record "BET FN EDI Setup";
                         BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header";
                         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                        INSLSRPTMgt_LC: Codeunit "BET FN IN SLSRPT Mgt";
                         ConfirmManagement: Codeunit "Confirm Management";
                         CreateConversionsQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
                         RecordVariant: Variant;
@@ -337,7 +336,6 @@ page 5079467 "BET FN IN SLSRPT"
                         BETFNEDISetup: Record "BET FN EDI Setup";
                         BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header";
                         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                        INSLSRPTMgt_LC: Codeunit "BET FN IN SLSRPT Mgt";
                         RecordVariant: Variant;
                     begin
                         //INSLSRPTMgt_LC.StartProcessInSLSRPT(Rec, false);
