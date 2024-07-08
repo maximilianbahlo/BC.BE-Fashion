@@ -117,6 +117,7 @@ codeunit 5079415 "BET FN Adv Inv Info Lot Nos"
         BETFNAdvancedInvInfoLotNo: Query "BET FN AdvancedInvInfo LotNo";
         LotTxt: Label 'Inventory per Lot';
     begin
+
         BETFNAdvancedInventoryInfo.Init();
         BETFNAdvancedInventoryInfo := BETFNAdvancedInventoryInfo2;
         BETFNAdvancedInventoryInfo."Entry No." := NextEntryNo;
@@ -150,19 +151,42 @@ codeunit 5079415 "BET FN Adv Inv Info Lot Nos"
         BETFNAdvancedInvtInfoMgt: Codeunit "BET FN Advanced Invt Info Mgt";
         RecordRef: RecordRef;
         FieldRef: FieldRef;
+        QtyTotal_Dec: Decimal;
+        Qty_Dec: Decimal;
         FieldIndex: Integer;
         LotCaptionTxt: Label 'Lot';
     begin
-        BETFNAdvancedInventoryInfo.Init();
-        BETFNAdvancedInventoryInfo := BETFNAdvancedInventoryInfo2;
-        BETFNAdvancedInventoryInfo."Entry No." := NextEntryNo;
-        NextEntryNo += 1;
-        BETFNAdvancedInventoryInfo."Lot Line" := true;
-        BETFNAdvancedInventoryInfo.Indentation := Indentation;
-        BETFNAdvancedInventoryInfo.Text := BETFNAdvancedInvtInfoMgt.SetTextIndentation(BETFNAdvancedInventoryInfo.Indentation) + LotCaptionTxt + ' ' + LotNo;
-        BETFNAdvancedInventoryInfo."Lot No." := LotNo;
-        BETFNAdvancedInventoryInfo."Total Quantity" := Quantity;
-        BETFNAdvancedInventoryInfo.Insert();
+
+        //Es könnte eine Standardcharge geben, somit bei Bedarf zusammenfassen, Datenmodell lässt es zu
+        BETFNAdvancedInventoryInfo.Reset();
+        BETFNAdvancedInventoryInfo.SetRange(Indentation, Indentation);
+        BETFNAdvancedInventoryInfo.SetRange("Item No.", BETFNAdvancedInventoryInfo2."Item No.");
+        BETFNAdvancedInventoryInfo.SetRange(Colour, BETFNAdvancedInventoryInfo2.Colour);
+        BETFNAdvancedInventoryInfo.SetRange("Size Run", BETFNAdvancedInventoryInfo2."Size Run");
+        BETFNAdvancedInventoryInfo.SetRange("Lot No.", LotNo);
+        BETFNAdvancedInventoryInfo.SetRange("Location Code", BETFNAdvancedInventoryInfo2."Location Code");
+        BETFNAdvancedInventoryInfo.SetRange("Calendar Week", BETFNAdvancedInventoryInfo2."Calendar Week");
+        BETFNAdvancedInventoryInfo.SetRange("Document No.", BETFNAdvancedInventoryInfo2."Document No.");
+        BETFNAdvancedInventoryInfo.SetRange("Lot Line", true);
+        if not BETFNAdvancedInventoryInfo.FindFirst() then begin
+            BETFNAdvancedInventoryInfo.Init();
+            BETFNAdvancedInventoryInfo := BETFNAdvancedInventoryInfo2;
+            BETFNAdvancedInventoryInfo."Entry No." := NextEntryNo;
+            NextEntryNo += 1;
+            BETFNAdvancedInventoryInfo."Lot Line" := true;
+            BETFNAdvancedInventoryInfo.Indentation := Indentation;
+            BETFNAdvancedInventoryInfo.Text := BETFNAdvancedInvtInfoMgt.SetTextIndentation(BETFNAdvancedInventoryInfo.Indentation) + LotCaptionTxt + ' ' + LotNo;
+            BETFNAdvancedInventoryInfo."Lot No." := LotNo;
+            BETFNAdvancedInventoryInfo."Total Quantity" := '0';
+            BETFNAdvancedInventoryInfo.Insert();
+            RecordRef.GetTable(BETFNAdvancedInventoryInfo);
+            for FieldIndex := BETFNAdvancedInventoryInfo.FieldNo("Variant 1") to BETFNAdvancedInventoryInfo.FieldNo("Variant 40") do begin
+                FieldRef := RecordRef.Field(FieldIndex + 100);
+                FieldRef.Value('');
+            end;
+
+            RecordRef.SetTable(BETFNAdvancedInventoryInfo);
+        end;
 
         RecordRef.GetTable(BETFNAdvancedInventoryInfo);
         for FieldIndex := BETFNAdvancedInventoryInfo.FieldNo("Variant 1") to BETFNAdvancedInventoryInfo.FieldNo("Variant 40") do begin
@@ -170,12 +194,19 @@ codeunit 5079415 "BET FN Adv Inv Info Lot Nos"
             if VariantCode = Format(FieldRef.Value) then begin
                 FieldRef := RecordRef.Field(FieldIndex + 100);
                 FieldRef.Value(Quantity);
-            end else begin
-                FieldRef := RecordRef.Field(FieldIndex + 100);
-                FieldRef.Value('');
             end;
         end;
         RecordRef.SetTable(BETFNAdvancedInventoryInfo);
+
+        if Quantity <> '' then
+            Evaluate(Qty_Dec, Quantity);
+
+        if Qty_Dec <> 0 then begin
+            Evaluate(QtyTotal_Dec, BETFNAdvancedInventoryInfo."Total Quantity");
+            QtyTotal_Dec += Qty_Dec;
+            BETFNAdvancedInventoryInfo."Total Quantity" := Format(QtyTotal_Dec);
+        end;
+
         BETFNAdvancedInventoryInfo.Modify();
         OnAfterCreateNewLine(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo2, NextEntryNo, Indentation, LotNo, Quantity, VariantCode)
     end;
