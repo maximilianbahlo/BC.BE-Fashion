@@ -301,7 +301,9 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     var
         Item: Record Item;
         ItemVariant: Record "Item Variant";
+        DataTransferCopyFields: DataTransfer;
     begin
+        /*
         ItemVariant.Reset();
         ItemVariant.SetCurrentKey("Item No.", "Code");
         if ItemVariant.FindSet(true) then
@@ -313,6 +315,13 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 ItemVariant."Description 2" := Item."Description 2";
                 ItemVariant.Modify();
             until ItemVariant.Next() = 0;
+        */
+
+        DataTransferCopyFields.SetTables(Database::Item, Database::"Item Variant");
+        DataTransferCopyFields.AddJoin(Item.FieldNo("No."), ItemVariant.FieldNo("Item No."));
+        DataTransferCopyFields.AddFieldValue(Item.FieldNo(Description), ItemVariant.FieldNo(Description));
+        DataTransferCopyFields.AddFieldValue(Item.FieldNo("Description 2"), ItemVariant.FieldNo("Description 2"));
+        DataTransferCopyFields.CopyFields();
     end;
 
     local procedure GetSyncItemVariantDescriptionTag(): Code[250]
@@ -333,7 +342,9 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     var
         BETFNSizesAssigned: Record "BET FN Sizes Assigned";
         ItemVariant: Record "Item Variant";
+        DataTransferCopyFields: DataTransfer;
     begin
+        /*
         ItemVariant.Reset();
         ItemVariant.SetCurrentKey("BET FN Size Run", "BET FN Size");
         if ItemVariant.FindSet(true) then
@@ -344,6 +355,13 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 ItemVariant."BET FN Sequence Size" := BETFNSizesAssigned.Sequence;
                 ItemVariant.Modify();
             until ItemVariant.Next() = 0;
+        */
+
+        DataTransferCopyFields.SetTables(Database::"BET FN Sizes Assigned", Database::"Item Variant");
+        DataTransferCopyFields.AddJoin(BETFNSizesAssigned.FieldNo("Size Run"), ItemVariant.FieldNo("BET FN Size Run"));
+        DataTransferCopyFields.AddJoin(BETFNSizesAssigned.FieldNo(Size), ItemVariant.FieldNo("BET FN Size"));
+        DataTransferCopyFields.AddFieldValue(BETFNSizesAssigned.FieldNo(Sequence), ItemVariant.FieldNo("BET FN Sequence Size"));
+        DataTransferCopyFields.CopyFields();
     end;
 
     // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
@@ -376,16 +394,32 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     procedure UpdateSalesBonusTypes()
     var
         BETFNSalesBonus: Record "BET FN Sales Bonus";
+        DataTransferModifyAll: DataTransfer;
+        DataTransferModifyAll2: DataTransfer;
     begin
+        /*
         BETFNSalesBonus.Reset();
         BETFNSalesBonus.SetRange(Type, BETFNSalesBonus.Type::Amount);
         if not BETFNSalesBonus.IsEmpty() then
             BETFNSalesBonus.ModifyAll("Sales Bonus Type", BETFNSalesBonus."Sales Bonus Type"::Amount);
+        */
 
+        DataTransferModifyAll.SetTables(Database::"BET FN Sales Bonus", Database::"BET FN Sales Bonus");
+        DataTransferModifyAll.AddSourceFilter(BETFNSalesBonus.FieldNo(Type), '=%1', BETFNSalesBonus.Type::Amount);
+        DataTransferModifyAll.AddConstantValue(BETFNSalesBonus."Sales Bonus Type"::Amount, BETFNSalesBonus.FieldNo("Sales Bonus Type"));
+        DataTransferModifyAll.CopyFields();
+
+        /*
         BETFNSalesBonus.Reset();
         BETFNSalesBonus.SetRange(Type, BETFNSalesBonus.Type::Percent);
         if not BETFNSalesBonus.IsEmpty() then
             BETFNSalesBonus.ModifyAll("Sales Bonus Type", BETFNSalesBonus."Sales Bonus Type"::Percent);
+        */
+
+        DataTransferModifyAll2.SetTables(Database::"BET FN Sales Bonus", Database::"BET FN Sales Bonus");
+        DataTransferModifyAll2.AddSourceFilter(BETFNSalesBonus.FieldNo(Type), '=%1', BETFNSalesBonus.Type::Percent);
+        DataTransferModifyAll2.AddConstantValue(BETFNSalesBonus."Sales Bonus Type"::Percent, BETFNSalesBonus.FieldNo("Sales Bonus Type"));
+        DataTransferModifyAll2.CopyFields();
     end;
 
     local procedure GetUpdateSalesBonusTypesTag(): Code[250]
@@ -400,26 +434,58 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     procedure UpdatePriceClassRangeSigns()
     var
         BETFNPriceClassRngs: Record "BET FN Price Class Rngs";
+        DataTransferModifyAll: DataTransfer;
+        DataTransferModifyAll2: DataTransfer;
+        DataTransferModifyAll3: DataTransfer;
+        DataTransferModifyAll4: DataTransfer;
     begin
+        /*
         BETFNPriceClassRngs.Reset();
         BETFNPriceClassRngs.SetRange("Price Class Sign", BETFNPriceClassRngs."Price Class Sign"::low);
         if not BETFNPriceClassRngs.IsEmpty() then
             BETFNPriceClassRngs.ModifyAll("Price Class Range Sign", BETFNPriceClassRngs."Price Class Range Sign"::low);
+        */
 
+        DataTransferModifyAll.SetTables(Database::"BET FN Price Class Rngs", Database::"BET FN Price Class Rngs");
+        DataTransferModifyAll.AddSourceFilter(BETFNPriceClassRngs.FieldNo("Price Class Sign"), '=%1', BETFNPriceClassRngs."Price Class Sign"::low);
+        DataTransferModifyAll.AddConstantValue(BETFNPriceClassRngs."Price Class Range Sign"::low, BETFNPriceClassRngs.FieldNo("Price Class Range Sign"));
+        DataTransferModifyAll.CopyFields();
+
+        /*
         BETFNPriceClassRngs.Reset();
         BETFNPriceClassRngs.SetRange("Price Class Sign", BETFNPriceClassRngs."Price Class Sign"::middle);
         if not BETFNPriceClassRngs.IsEmpty() then
             BETFNPriceClassRngs.ModifyAll("Price Class Range Sign", BETFNPriceClassRngs."Price Class Range Sign"::middle);
+        */
 
+        DataTransferModifyAll2.SetTables(Database::"BET FN Price Class Rngs", Database::"BET FN Price Class Rngs");
+        DataTransferModifyAll2.AddSourceFilter(BETFNPriceClassRngs.FieldNo("Price Class Sign"), '=%1', BETFNPriceClassRngs."Price Class Sign"::middle);
+        DataTransferModifyAll2.AddConstantValue(BETFNPriceClassRngs."Price Class Range Sign"::middle, BETFNPriceClassRngs.FieldNo("Price Class Range Sign"));
+        DataTransferModifyAll2.CopyFields();
+
+        /*
         BETFNPriceClassRngs.Reset();
         BETFNPriceClassRngs.SetRange("Price Class Sign", BETFNPriceClassRngs."Price Class Sign"::high);
         if not BETFNPriceClassRngs.IsEmpty() then
             BETFNPriceClassRngs.ModifyAll("Price Class Range Sign", BETFNPriceClassRngs."Price Class Range Sign"::high);
+        */
 
+        DataTransferModifyAll3.SetTables(Database::"BET FN Price Class Rngs", Database::"BET FN Price Class Rngs");
+        DataTransferModifyAll3.AddSourceFilter(BETFNPriceClassRngs.FieldNo("Price Class Sign"), '=%1', BETFNPriceClassRngs."Price Class Sign"::high);
+        DataTransferModifyAll3.AddConstantValue(BETFNPriceClassRngs."Price Class Range Sign"::high, BETFNPriceClassRngs.FieldNo("Price Class Range Sign"));
+        DataTransferModifyAll3.CopyFields();
+
+        /*
         BETFNPriceClassRngs.Reset();
         BETFNPriceClassRngs.SetRange("Price Class Sign", BETFNPriceClassRngs."Price Class Sign"::exclusive);
         if not BETFNPriceClassRngs.IsEmpty() then
             BETFNPriceClassRngs.ModifyAll("Price Class Range Sign", BETFNPriceClassRngs."Price Class Range Sign"::exclusive);
+        */
+
+        DataTransferModifyAll4.SetTables(Database::"BET FN Price Class Rngs", Database::"BET FN Price Class Rngs");
+        DataTransferModifyAll4.AddSourceFilter(BETFNPriceClassRngs.FieldNo("Price Class Sign"), '=%1', BETFNPriceClassRngs."Price Class Sign"::exclusive);
+        DataTransferModifyAll4.AddConstantValue(BETFNPriceClassRngs."Price Class Range Sign"::exclusive, BETFNPriceClassRngs.FieldNo("Price Class Range Sign"));
+        DataTransferModifyAll4.CopyFields();
     end;
 
     local procedure GetUpdatePriceClassRangeSignsTag(): Code[250]
@@ -434,16 +500,32 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     procedure UpdateLabelTypeProcess()
     var
         BETFNLabelType: Record "BET FN Label Type";
+        DataTransferModifyAll: DataTransfer;
+        DataTransferModifyAll2: DataTransfer;
     begin
+        /*
         BETFNLabelType.Reset();
         BETFNLabelType.SetRange(Process, BETFNLabelType.Process::"Self printing");
         if not BETFNLabelType.IsEmpty() then
             BETFNLabelType.ModifyAll("Label Type Process", BETFNLabelType."Label Type Process"::"Self printing");
+        */
 
+        DataTransferModifyAll.SetTables(Database::"BET FN Label Type", Database::"BET FN Label Type");
+        DataTransferModifyAll.AddSourceFilter(BETFNLabelType.FieldNo(Process), '=%1', BETFNLabelType.Process::"Self printing");
+        DataTransferModifyAll.AddConstantValue(BETFNLabelType."Label Type Process"::"Self printing", BETFNLabelType.FieldNo("Label Type Process"));
+        DataTransferModifyAll.CopyFields();
+
+        /*
         BETFNLabelType.Reset();
         BETFNLabelType.SetRange(Process, BETFNLabelType.Process::"Text output");
         if not BETFNLabelType.IsEmpty() then
             BETFNLabelType.ModifyAll("Label Type Process", BETFNLabelType."Label Type Process"::"Text output");
+        */
+
+        DataTransferModifyAll2.SetTables(Database::"BET FN Label Type", Database::"BET FN Label Type");
+        DataTransferModifyAll2.AddSourceFilter(BETFNLabelType.FieldNo(Process), '=%1', BETFNLabelType.Process::"Text output");
+        DataTransferModifyAll2.AddConstantValue(BETFNLabelType."Label Type Process"::"Text output", BETFNLabelType.FieldNo("Label Type Process"));
+        DataTransferModifyAll2.CopyFields();
     end;
 
     local procedure GetUpdateLabelTypeProcessTag(): Code[250]
@@ -456,11 +538,19 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     local procedure SetDefaultLabelReportID()
     var
         BETFNLabelType: Record "BET FN Label Type";
+        DataTransferModifyAll: DataTransfer;
     begin
+        /*
         BETFNLabelType.Reset();
         BETFNLabelType.SetFilter("Report ID", '');
         if not BETFNLabelType.IsEmpty() then
             BETFNLabelType.ModifyAll("Report ID", Report::"BET FN Item Label");
+        */
+
+        DataTransferModifyAll.SetTables(Database::"BET FN Label Type", Database::"BET FN Label Type");
+        DataTransferModifyAll.AddSourceFilter(BETFNLabelType."Report ID", '=%1', 0);
+        DataTransferModifyAll.AddConstantValue(Report::"BET FN Item Label", BETFNLabelType.FieldNo("Report ID"));
+        DataTransferModifyAll.CopyFields();
     end;
 
     local procedure GetDefaultLabelReportIDTag(): Code[250]
@@ -663,6 +753,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNEDIColourConversion: Record "BET FN EDI Colour Conversion";
         BETFNVendorColour: Record "BET FN Vendor Colour";
     begin
+        /*
         BETFNVendorColour.Reset();
         if BETFNVendorColour.FindSet(true) then
             repeat
@@ -670,7 +761,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNVendorColour."Vendor Colour Description" := '';
                 BETFNVendorColour.Modify();
             until BETFNVendorColour.Next() = 0;
+        */
 
+        CopyFields(Database::"BET FN Vendor Colour", BETFNVendorColour.FieldNo("Vendor Colour Description"), BETFNVendorColour.FieldNo("Vendor Colour Description 2"));
+
+        /*
         BETFNEDIColourConversion.Reset();
         if BETFNEDIColourConversion.FindSet(true) then
             repeat
@@ -678,6 +773,9 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNEDIColourConversion."Vendor Colour Descr. (int.)" := '';
                 BETFNEDIColourConversion.Modify();
             until BETFNEDIColourConversion.Next() = 0;
+        */
+
+        CopyFields(Database::"BET FN EDI Colour Conversion", BETFNEDIColourConversion.FieldNo("Vendor Colour Descr. (int.)"), BETFNEDIColourConversion.FieldNo("Vendor Colour Descr. (int.) 2"));
     end;
 
     local procedure GetUpdateVendorColourDescriptionTag(): Code[250]
@@ -689,6 +787,15 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion
 
     #region VendorItemNo50
+    local procedure CopyFields(TableNo: Integer; SourceFieldNo: Integer; DestinationFieldNo: Integer)
+    var
+        DataTransferCopyFields: DataTransfer;
+    begin
+        DataTransferCopyFields.SetTables(TableNo, TableNo);
+        DataTransferCopyFields.AddFieldValue(SourceFieldNo, DestinationFieldNo);
+        DataTransferCopyFields.CopyFields();
+    end;
+
     local procedure UpdateFieldVendorItemNo()
     var
         BETFNBundleLine: Record "BET FN Bundle Line";
@@ -711,6 +818,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         WarehouseJournalLine: Record "Warehouse Journal Line";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
     begin
+        /*
         ItemJournalLine.Reset();
         ItemJournalLine.SetFilter("BET FN Vendor Item No", '<>%1', '');
         if ItemJournalLine.FindSet(true) then
@@ -719,7 +827,10 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 // ItemJournalLine."BET FN Vendor Item No" := '';
                 ItemJournalLine.Modify();
             until ItemJournalLine.Next() = 0;
+        */
+        CopyFields(Database::"Item Journal Line", ItemJournalLine.FieldNo("BET FN Vendor Item No"), ItemJournalLine.FieldNo("BET FN Vendor Item No 50"));
 
+        /*
         PhysInventoryLedgerEntry.Reset();
         PhysInventoryLedgerEntry.SetFilter("BET FN Vendor Item No", '<>%1', '');
         if PhysInventoryLedgerEntry.FindSet(true) then
@@ -728,7 +839,10 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 // PhysInventoryLedgerEntry."BET FN Vendor Item No" := '';
                 PhysInventoryLedgerEntry.Modify();
             until PhysInventoryLedgerEntry.Next() = 0;
+        */
+        CopyFields(Database::"Phys. Inventory Ledger Entry", PhysInventoryLedgerEntry.FieldNo("BET FN Vendor Item No"), PhysInventoryLedgerEntry.FieldNo("BET FN Vendor Item No 50"));
 
+        /*
         PostedWhseReceiptLine.Reset();
         PostedWhseReceiptLine.SetFilter("BET FN Vendor Item No", '<>%1', '');
         if PostedWhseReceiptLine.FindSet(true) then
@@ -737,7 +851,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 // PostedWhseReceiptLine."BET FN Vendor Item No" := '';
                 PostedWhseReceiptLine.Modify();
             until PostedWhseReceiptLine.Next() = 0;
+        */
 
+        CopyFields(Database::"Posted Whse. Receipt Line", PostedWhseReceiptLine.FieldNo("BET FN Vendor Item No"), PostedWhseReceiptLine.FieldNo("BET FN Vendor Item No 50"));
+
+        /*
         WarehouseEntry.Reset();
         WarehouseEntry.SetFilter("BET FN Vendor Item No", '<>%1', '');
         if WarehouseEntry.FindSet(true) then
@@ -746,7 +864,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 // WarehouseEntry."BET FN Vendor Item No" := '';
                 WarehouseEntry.Modify();
             until WarehouseEntry.Next() = 0;
+        */
 
+        CopyFields(Database::"Warehouse Entry", WarehouseEntry.FieldNo("BET FN Vendor Item No"), WarehouseEntry.FieldNo("BET FN Vendor Item No 50"));
+
+        /*
         WarehouseJournalLine.Reset();
         WarehouseJournalLine.SetFilter("BET FN Vendor Item No", '<>%1', '');
         if WarehouseJournalLine.FindSet(true) then
@@ -755,7 +877,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 // WarehouseJournalLine."BET FN Vendor Item No" := '';
                 WarehouseJournalLine.Modify();
             until WarehouseJournalLine.Next() = 0;
+        */
 
+        CopyFields(Database::"Warehouse Journal Line", WarehouseJournalLine.FieldNo("BET FN Vendor Item No"), WarehouseJournalLine.FieldNo("BET FN Vendor Item No 50"));
+
+        /*
         WarehouseReceiptLine.Reset();
         WarehouseReceiptLine.SetFilter("BET FN Vendor Item No", '<>%1', '');
         if WarehouseReceiptLine.FindSet(true) then
@@ -764,7 +890,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 // WarehouseReceiptLine."BET FN Vendor Item No" := '';
                 WarehouseReceiptLine.Modify();
             until WarehouseReceiptLine.Next() = 0;
+        */
 
+        CopyFields(Database::"Warehouse Receipt Line", WarehouseReceiptLine.FieldNo("BET FN Vendor Item No"), WarehouseReceiptLine.FieldNo("BET FN Vendor Item No 50"));
+
+        /*
         BETFNRelatedItemsBuffer.Reset();
         BETFNRelatedItemsBuffer.SetFilter("Vendor Item No.", '<>%1', '');
         if BETFNRelatedItemsBuffer.FindSet(true) then
@@ -773,7 +903,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 // BETFNRelatedItemsBuffer."Vendor Item No." := '';
                 BETFNRelatedItemsBuffer.Modify();
             until BETFNRelatedItemsBuffer.Next() = 0;
+        */
 
+        CopyFields(Database::"BET FN Related Items Buffer", BETFNRelatedItemsBuffer.FieldNo("Vendor Item No."), BETFNRelatedItemsBuffer.FieldNo("Vendor Item No. 50"));
+
+        /*
         BETFNEDIExportEntry.Reset();
         BETFNEDIExportEntry.SetFilter("Vendor Item No.", '<>%1', '');
         if BETFNEDIExportEntry.FindSet(true) then
@@ -782,7 +916,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 // BETFNEDIExportEntry."Vendor Item No." := '';
                 BETFNEDIExportEntry.Modify();
             until BETFNEDIExportEntry.Next() = 0;
+        */
 
+        CopyFields(Database::"BET FN EDI Export Entry", BETFNEDIExportEntry.FieldNo("Vendor Item No."), BETFNEDIExportEntry.FieldNo("Vendor Item No. 50"));
+
+        /*
         BETFNEDIExportLine.Reset();
         BETFNEDIExportLine.SetFilter("Vendor Item No.", '<>%1', '');
         if BETFNEDIExportLine.FindSet(true) then
@@ -791,7 +929,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 // BETFNEDIExportLine."Vendor Item No." := '';
                 BETFNEDIExportLine.Modify();
             until BETFNEDIExportLine.Next() = 0;
+        */
 
+        CopyFields(Database::"BET FN EDI Export Line", BETFNEDIExportLine.FieldNo("Vendor Item No."), BETFNEDIExportLine.FieldNo("Vendor Item No. 50"));
+
+        /*
         BETFNEAN.Reset();
         BETFNEAN.SetFilter("Vendor Item No.", '<>%1', '');
         if BETFNEAN.FindSet(true) then
@@ -800,7 +942,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 // BETFNEAN."Vendor Item No." := '';
                 BETFNEAN.Modify();
             until BETFNEAN.Next() = 0;
+        */
 
+        CopyFields(Database::"BET FN EAN", BETFNEAN.FieldNo("Vendor Item No."), BETFNEAN.FieldNo("Vendor Item No. 50"));
+
+        /*
         BETFNSalesLineMatrix.Reset();
         BETFNSalesLineMatrix.SetFilter("Vendor Item No.", '<>%1', '');
         if BETFNSalesLineMatrix.FindSet(true) then
@@ -809,7 +955,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 // BETFNSalesLineMatrix."Vendor Item No." := '';
                 BETFNSalesLineMatrix.Modify();
             until BETFNSalesLineMatrix.Next() = 0;
+        */
 
+        CopyFields(Database::"BET FN Sales Line Matrix", BETFNSalesLineMatrix.FieldNo("Vendor Item No."), BETFNSalesLineMatrix.FieldNo("Vendor Item No. 50"));
+
+        /*
         BETFNIdentificationCard.Reset();
         BETFNIdentificationCard.SetFilter("Vendor Item No.", '<>%1', '');
         if BETFNIdentificationCard.FindSet(true) then
@@ -818,7 +968,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 // BETFNIdentificationCard."Vendor Item No." := '';
                 BETFNIdentificationCard.Modify();
             until BETFNIdentificationCard.Next() = 0;
+        */
 
+        CopyFields(Database::"BET FN Identification Card", BETFNIdentificationCard.FieldNo("Vendor Item No."), BETFNIdentificationCard.FieldNo("Vendor Item No. 50"));
+
+        /*
         BETFNLotLine.Reset();
         BETFNLotLine.SetFilter("Vendor Item No.", '<>%1', '');
         if BETFNLotLine.FindSet(true) then
@@ -827,7 +981,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 // BETFNLotLine."Vendor Item No." := '';
                 BETFNLotLine.Modify();
             until BETFNLotLine.Next() = 0;
+        */
 
+        CopyFields(Database::"BET FN Lot Line", BETFNLotLine.FieldNo("Vendor Item No."), BETFNLotLine.FieldNo("Vendor Item No. 50"));
+
+        /*
         BETFNBundleLine.Reset();
         BETFNBundleLine.SetFilter("Vendor Item No.", '<>%1', '');
         if BETFNBundleLine.FindSet(true) then
@@ -836,7 +994,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 // BETFNBundleLine."Vendor Item No." := '';
                 BETFNBundleLine.Modify();
             until BETFNBundleLine.Next() = 0;
+        */
 
+        CopyFields(Database::"BET FN Bundle Line", BETFNBundleLine.FieldNo("Vendor Item No."), BETFNBundleLine.FieldNo("Vendor Item No. 50"));
+
+        /*
         BETFNPostedPriceMgtDtlLn.Reset();
         BETFNPostedPriceMgtDtlLn.SetFilter("Vendor Item No.", '<>%1', '');
         if BETFNPostedPriceMgtDtlLn.FindSet(true) then
@@ -845,7 +1007,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 // BETFNPostedPriceMgtDtlLn."Vendor Item No." := '';
                 BETFNPostedPriceMgtDtlLn.Modify();
             until BETFNPostedPriceMgtDtlLn.Next() = 0;
+        */
 
+        CopyFields(Database::"BET FN Posted Price Mgt Dtl Ln", BETFNPostedPriceMgtDtlLn.FieldNo("Vendor Item No."), BETFNPostedPriceMgtDtlLn.FieldNo("Vendor Item No. 50"));
+
+        /*
         BETFNPriceMgtDetailLine.Reset();
         BETFNPriceMgtDetailLine.SetFilter("Vendor Item No.", '<>%1', '');
         if BETFNPriceMgtDetailLine.FindSet(true) then
@@ -854,7 +1020,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 // BETFNPriceMgtDetailLine."Vendor Item No." := '';
                 BETFNPriceMgtDetailLine.Modify();
             until BETFNPriceMgtDetailLine.Next() = 0;
+        */
 
+        CopyFields(Database::"BET FN Price Mgt Detail Line", BETFNPriceMgtDetailLine.FieldNo("Vendor Item No."), BETFNPriceMgtDetailLine.FieldNo("Vendor Item No. 50"));
+
+        /*
         BETFNPurchaseLineMatrix.Reset();
         BETFNPurchaseLineMatrix.SetFilter("Vendor Item No.", '<>%1', '');
         if BETFNPurchaseLineMatrix.FindSet(true) then
@@ -863,7 +1033,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 // BETFNPurchaseLineMatrix."Vendor Item No." := '';
                 BETFNPurchaseLineMatrix.Modify();
             until BETFNPurchaseLineMatrix.Next() = 0;
+        */
 
+        CopyFields(Database::"BET FN Purchase Line Matrix", BETFNPurchaseLineMatrix.FieldNo("Vendor Item No."), BETFNPurchaseLineMatrix.FieldNo("Vendor Item No. 50"));
+
+        /*
         BETFNRequiredComponents.Reset();
         BETFNRequiredComponents.SetFilter("Vendor Item No.", '<>%1', '');
         if BETFNRequiredComponents.FindSet(true) then
@@ -872,7 +1046,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 // BETFNRequiredComponents."Vendor Item No." := '';
                 BETFNRequiredComponents.Modify();
             until BETFNRequiredComponents.Next() = 0;
+        */
 
+        CopyFields(Database::"BET FN Required Components", BETFNRequiredComponents.FieldNo("Vendor Item No."), BETFNRequiredComponents.FieldNo("Vendor Item No. 50"));
+
+        /*
         BETFNRetailActionAssigned.Reset();
         BETFNRetailActionAssigned.SetFilter("Vendor Item No.", '<>%1', '');
         if BETFNRetailActionAssigned.FindSet(true) then
@@ -881,6 +1059,9 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 // BETFNRetailActionAssigned."Vendor Item No." := '';
                 BETFNRetailActionAssigned.Modify();
             until BETFNRetailActionAssigned.Next() = 0;
+        */
+
+        CopyFields(Database::"BET FN Retail Action Assigned", BETFNRetailActionAssigned.FieldNo("Vendor Item No."), BETFNRetailActionAssigned.FieldNo("Vendor Item No. 50"));
     end;
 
     local procedure GetUpdateFieldVendorItemNoTag(): Code[250]
@@ -893,10 +1074,17 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     local procedure RemoveBETFNVendorItemNoFromPurchLine()
     var
         PurchaseLine: Record "Purchase Line";
+        DataTransferModifyAll: DataTransfer;
     begin
+        /*
         PurchaseLine.LockTable();
         if not PurchaseLine.IsEmpty() then
             PurchaseLine.ModifyAll("BET FN Vendor Item No.", '');
+        */
+
+        DataTransferModifyAll.SetTables(Database::"Purchase Line", Database::"Purchase Line");
+        DataTransferModifyAll.AddConstantValue('', PurchaseLine.FieldNo("BET FN Vendor Item No."));
+        DataTransferModifyAll.CopyFields();
     end;
 
     local procedure GetRemoveBETFNVendorItemNoFromPurchLineTag(): Code[250]
@@ -910,6 +1098,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     var
         BETFNInSeasonCtrlgMtx: Record "BET FN In Season Ctrlg Mtx";
     begin
+        /*
         BETFNInSeasonCtrlgMtx.Reset();
         BETFNInSeasonCtrlgMtx.SetFilter("Vendor Item No.", '<>%1', '');
         if BETFNInSeasonCtrlgMtx.FindSet(true) then
@@ -918,6 +1107,9 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNInSeasonCtrlgMtx."Vendor Item No." := '';
                 BETFNInSeasonCtrlgMtx.Modify();
             until BETFNInSeasonCtrlgMtx.Next() = 0;
+        */
+
+        CopyFields(Database::"BET FN In Season Ctrlg Mtx", BETFNInSeasonCtrlgMtx.FieldNo("Vendor Item No."), BETFNInSeasonCtrlgMtx.FieldNo("Vendor Item No. 50"));
     end;
 
     local procedure GetReplaceVendorItemNoOnInSeasControllingMtxTag(): Code[250]
@@ -934,6 +1126,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNPropertyTextHeader: Record "BET FN Property Text Header";
         BETFNPropertyTextLine: Record "BET FN Property Text Line";
     begin
+        /*
         BETFNPropertyTextHeader.Reset();
         if BETFNPropertyTextHeader.FindSet(true) then
             repeat
@@ -941,7 +1134,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNPropertyTextHeader.Description := '';
                 BETFNPropertyTextHeader.Modify();
             until BETFNPropertyTextHeader.Next() = 0;
+        */
 
+        CopyFields(Database::"BET FN Property Text Header", BETFNPropertyTextHeader.FieldNo(Description), BETFNPropertyTextHeader.FieldNo(Description2));
+
+        /*
         BETFNPropertyTextLine.Reset();
         if BETFNPropertyTextLine.FindSet(true) then
             repeat
@@ -949,6 +1146,9 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNPropertyTextLine.Text := '';
                 BETFNPropertyTextLine.Modify();
             until BETFNPropertyTextLine.Next() = 0;
+        */
+
+        CopyFields(Database::"BET FN Property Text Line", BETFNPropertyTextLine.FieldNo(Text), BETFNPropertyTextLine.FieldNo(Text2));
     end;
 
     local procedure GetUpdatePropertyTextDescriptionTag(): Code[250]
@@ -979,10 +1179,19 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     local procedure RemoveValueEntryNoFromOutSlsrpt()
     var
         EDIExportEntry: Record "BET FN EDI Export Entry";
+        DataTransferModifyAll: DataTransfer;
     begin
+        /*
         EDIExportEntry.SetRange("EDI Export Entry Type", EDIExportEntry."EDI Export Entry Type"::"OUT SLSRPT");
         EDIExportEntry.SetRange("Source Type", Database::"Item Ledger Entry");
         EDIExportEntry.ModifyAll("Value Entry No.", 0);
+        */
+
+        DataTransferModifyAll.SetTables(Database::"BET FN EDI Export Entry", Database::"BET FN EDI Export Entry");
+        DataTransferModifyAll.AddSourceFilter(EDIExportEntry.FieldNo("EDI Export Entry Type"), '=%1', EDIExportEntry."EDI Export Entry Type"::"OUT SLSRPT");
+        DataTransferModifyAll.AddSourceFilter(EDIExportEntry.FieldNo("Source Type"), '=%1', Database::"Item Ledger Entry");
+        DataTransferModifyAll.AddConstantValue(0, EDIExportEntry.FieldNo("Value Entry No."));
+        DataTransferModifyAll.CopyFields();
     end;
 
     local procedure GetRemoveValueEntryNoFromOutSlsrptTag(): Code[250]
@@ -995,10 +1204,17 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     local procedure RemoveCreationDate()
     var
         Item: Record Item;
+        DataTransferModifyAll: DataTransfer;
     begin
+        /*
         Item.LockTable();
         if not Item.IsEmpty() then
             Item.ModifyAll("BET FN Creation Date", 0D);
+        */
+
+        DataTransferModifyAll.SetTables(Database::Item, Database::Item);
+        DataTransferModifyAll.AddConstantValue(0D, Item.FieldNo("BET FN Creation Date"));
+        DataTransferModifyAll.CopyFields();
     end;
 
     local procedure GetRemoveCreationDateTag(): Code[250]
@@ -1011,7 +1227,9 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     procedure UpdateItemAndColourDescription()
     var
         BETFNOUTDESADVLine: Record "BET FN OUT DESADV Line";
+        DataTransferCopyfields: DataTransfer;
     begin
+        /*
         BETFNOUTDESADVLine.Reset();
         if BETFNOUTDESADVLine.FindSet(true) then
             repeat
@@ -1019,6 +1237,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNOUTDESADVLine."Colour Descr." := BETFNOUTDESADVLine."Colour Description";
                 BETFNOUTDESADVLine.Modify();
             until BETFNOUTDESADVLine.Next() = 0;
+        */
+
+        DataTransferCopyfields.SetTables(Database::"BET FN OUT DESADV Line", Database::"BET FN OUT DESADV Line");
+        DataTransferCopyfields.AddFieldValue(BETFNOUTDESADVLine.FieldNo("Item Description"), BETFNOUTDESADVLine.FieldNo("Item Descr."));
+        DataTransferCopyfields.AddFieldValue(BETFNOUTDESADVLine.FieldNo("Colour Description"), BETFNOUTDESADVLine.FieldNo("Colour Descr."));
+        DataTransferCopyfields.CopyFields();
     end;
 
     local procedure GetUpdateItemAndColourDescriptionTag(): Code[250]
@@ -1031,7 +1255,9 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     procedure UpdateColourAndItemDescription()
     var
         BETFNOUTORDRSPLine: Record "BET FN OUT ORDRSP Line";
+        DataTransferCopyfields: DataTransfer;
     begin
+        /*
         BETFNOUTORDRSPLine.Reset();
         if BETFNOUTORDRSPLine.FindSet(true) then
             repeat
@@ -1039,6 +1265,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNOUTORDRSPLine."Colour Descr." := BETFNOUTORDRSPLine."Colour Description";
                 BETFNOUTORDRSPLine.Modify();
             until BETFNOUTORDRSPLine.Next() = 0;
+        */
+
+        DataTransferCopyfields.SetTables(Database::"BET FN OUT ORDRSP Line", Database::"BET FN OUT ORDRSP Line");
+        DataTransferCopyfields.AddFieldValue(BETFNOUTORDRSPLine.FieldNo("Item Description"), BETFNOUTORDRSPLine.FieldNo("Item Descr."));
+        DataTransferCopyfields.AddFieldValue(BETFNOUTORDRSPLine.FieldNo("Colour Description"), BETFNOUTORDRSPLine.FieldNo("Colour Descr."));
+        DataTransferCopyfields.CopyFields();
     end;
 
     local procedure GetUpdateColourAndItemDescriptionTag(): Code[250]
@@ -1079,7 +1311,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     var
         BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
         BETFNPackageLineArchive: Record "BET FN Package Line Archive";
+        DataTransferModifyAll: DataTransfer;
+        DataTransferModifyAll2: DataTransfer;
+        CodeValue: Code[50];
     begin
+        /*
         BETFNPackageHeaderArchive.Reset();
         if BETFNPackageHeaderArchive.FindSet(true) then
             repeat
@@ -1087,8 +1323,18 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNPackageHeaderArchive."Archived at Date" := 0D;
                 BETFNPackageHeaderArchive."Archived at Time" := 0T;
                 BETFNPackageHeaderArchive.Modify();
-            until BETFNPackageHeaderArchive.Next() = 0;
+            until BETFNPackageHeaderArchive.Next() = 0; 
+        */
 
+        CodeValue := '';
+
+        DataTransferModifyAll.SetTables(Database::"BET FN Package Header Archive", Database::"BET FN Package Header Archive");
+        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNPackageHeaderArchive.FieldNo("Archived from user"));
+        DataTransferModifyAll.AddConstantValue(0D, BETFNPackageHeaderArchive.FieldNo("Archived at Date"));
+        DataTransferModifyAll.AddConstantValue(0T, BETFNPackageHeaderArchive.FieldNo("Archived at Time"));
+        DataTransferModifyAll.CopyFields();
+
+        /*
         BETFNPackageLineArchive.Reset();
         if BETFNPackageLineArchive.FindSet(true) then
             repeat
@@ -1097,6 +1343,13 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNPackageLineArchive."Archived at Time" := 0T;
                 BETFNPackageLineArchive.Modify();
             until BETFNPackageLineArchive.Next() = 0;
+        */
+
+        DataTransferModifyAll2.SetTables(Database::"BET FN Package Line Archive", Database::"BET FN Package Line Archive");
+        DataTransferModifyAll2.AddConstantValue(CodeValue, BETFNPackageLineArchive.FieldNo("Archived from user"));
+        DataTransferModifyAll2.AddConstantValue(0D, BETFNPackageLineArchive.FieldNo("Archived at Date"));
+        DataTransferModifyAll2.AddConstantValue(0T, BETFNPackageLineArchive.FieldNo("Archived at Time"));
+        DataTransferModifyAll2.CopyFields();
     end;
 
     local procedure GetRemoveArchiveFieldsFromPackageArchiveTag(): Code[250]
@@ -1113,7 +1366,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt";
         BETFNAdmeasProdRcdgHdr: Record "BET FN Admeas Prod Rcdg Hdr";
         BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
+        DataTransferModifyAll: DataTransfer;
+        DataTransferModifyAll2: DataTransfer;
+        DataTransferModifyAll3: DataTransfer;
+        CodeValue: Code[50];
     begin
+        /*
         BETFNAdmeasProdDvlpmt.Reset();
         if BETFNAdmeasProdDvlpmt.FindSet(true) then
             repeat
@@ -1123,7 +1381,18 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNAdmeasProdDvlpmt."Last Date/Time Modified" := 0DT;
                 BETFNAdmeasProdDvlpmt.Modify();
             until BETFNAdmeasProdDvlpmt.Next() = 0;
+        */
 
+        CodeValue := '';
+
+        DataTransferModifyAll.SetTables(Database::"BET FN Admeas Prod Dvlpmt", Database::"BET FN Admeas Prod Dvlpmt");
+        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNAdmeasProdDvlpmt.FieldNo("Created by User"));
+        DataTransferModifyAll.AddConstantValue(0DT, BETFNAdmeasProdDvlpmt.FieldNo("Creation Date/Time"));
+        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNAdmeasProdDvlpmt.FieldNo("Last Modified by User"));
+        DataTransferModifyAll.AddConstantValue(0DT, BETFNAdmeasProdDvlpmt.FieldNo("Last Date/Time Modified"));
+        DataTransferModifyAll.CopyFields();
+
+        /*
         BETFNAdmeasProdRcdgHdr.Reset();
         if BETFNAdmeasProdRcdgHdr.FindSet(true) then
             repeat
@@ -1133,7 +1402,16 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNAdmeasProdRcdgHdr."Last Date/Time Modified" := 0DT;
                 BETFNAdmeasProdRcdgHdr.Modify();
             until BETFNAdmeasProdRcdgHdr.Next() = 0;
+        */
 
+        DataTransferModifyAll2.SetTables(Database::"BET FN Admeas Prod Rcdg Hdr", Database::"BET FN Admeas Prod Rcdg Hdr");
+        DataTransferModifyAll2.AddConstantValue(CodeValue, BETFNAdmeasProdRcdgHdr.FieldNo("Created by User"));
+        DataTransferModifyAll2.AddConstantValue(0DT, BETFNAdmeasProdRcdgHdr.FieldNo("Creation Date/Time"));
+        DataTransferModifyAll2.AddConstantValue(CodeValue, BETFNAdmeasProdRcdgHdr.FieldNo("Last Modified by User"));
+        DataTransferModifyAll2.AddConstantValue(0DT, BETFNAdmeasProdRcdgHdr.FieldNo("Last Date/Time Modified"));
+        DataTransferModifyAll2.CopyFields();
+
+        /*
         BETFNAdmeasurementScale.Reset();
         if BETFNAdmeasurementScale.FindSet(true) then
             repeat
@@ -1143,6 +1421,14 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNAdmeasurementScale."Last Date/Time Modified" := 0DT;
                 BETFNAdmeasurementScale.Modify();
             until BETFNAdmeasurementScale.Next() = 0;
+        */
+
+        DataTransferModifyAll3.SetTables(Database::"BET FN Admeasurement Scale", Database::"BET FN Admeasurement Scale");
+        DataTransferModifyAll3.AddConstantValue(CodeValue, BETFNAdmeasurementScale.FieldNo("Created by User"));
+        DataTransferModifyAll3.AddConstantValue(0DT, BETFNAdmeasurementScale.FieldNo("Creation Date/Time"));
+        DataTransferModifyAll3.AddConstantValue(CodeValue, BETFNAdmeasurementScale.FieldNo("Last Modified by User"));
+        DataTransferModifyAll3.AddConstantValue(0DT, BETFNAdmeasurementScale.FieldNo("Last Date/Time Modified"));
+        DataTransferModifyAll3.CopyFields();
     end;
 
     local procedure GetRemoveCreationAndModifiedFieldsFromAdmeasTag(): Code[250]
@@ -1158,7 +1444,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     var
         BETFNAdviceHeader: Record "BET FN Advice Header";
         BETFNPostedAdviceHeader: Record "BET FN Posted Advice Header";
+        DataTransferModifyAll: DataTransfer;
+        DataTransferModifyAll2: DataTransfer;
+        CodeValue: Code[50];
     begin
+        /*
         BETFNAdviceHeader.Reset();
         if BETFNAdviceHeader.FindSet(true) then
             repeat
@@ -1166,7 +1456,16 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNAdviceHeader."Creation Date" := 0D;
                 BETFNAdviceHeader.Modify();
             until BETFNAdviceHeader.Next() = 0;
+        */
 
+        CodeValue := '';
+
+        DataTransferModifyAll.SetTables(Database::"BET FN Advice Header", Database::"BET FN Advice Header");
+        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNAdviceHeader.FieldNo("Created by User"));
+        DataTransferModifyAll.AddConstantValue(0D, BETFNAdviceHeader.FieldNo("Creation Date"));
+        DataTransferModifyAll.CopyFields();
+
+        /*
         BETFNPostedAdviceHeader.Reset();
         if BETFNPostedAdviceHeader.FindSet(true) then
             repeat
@@ -1174,6 +1473,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNPostedAdviceHeader."Creation Date" := 0D;
                 BETFNPostedAdviceHeader.Modify();
             until BETFNPostedAdviceHeader.Next() = 0;
+        */
+
+        DataTransferModifyAll2.SetTables(Database::"BET FN Posted Advice Header", Database::"BET FN Posted Advice Header");
+        DataTransferModifyAll2.AddConstantValue(CodeValue, BETFNPostedAdviceHeader.FieldNo("Created by User"));
+        DataTransferModifyAll2.AddConstantValue(0D, BETFNPostedAdviceHeader.FieldNo("Creation Date"));
+        DataTransferModifyAll2.CopyFields();
     end;
 
     local procedure GetRemoveCreationFieldsFromAdviceTag(): Code[250]
@@ -1188,7 +1493,10 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     local procedure RemoveCreationFieldsFromCommission()
     var
         BETFNCommissionCalcuHdr: Record "BET FN Commission Calcu Hdr";
+        DataTransferModifyAll: DataTransfer;
+        CodeValue: Code[50];
     begin
+        /*
         BETFNCommissionCalcuHdr.Reset();
         if BETFNCommissionCalcuHdr.FindSet(true) then
             repeat
@@ -1196,6 +1504,14 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNCommissionCalcuHdr."Creation Date" := 0D;
                 BETFNCommissionCalcuHdr.Modify();
             until BETFNCommissionCalcuHdr.Next() = 0;
+        */
+
+        CodeValue := '';
+
+        DataTransferModifyAll.SetTables(Database::"BET FN Commission Calcu Hdr", Database::"BET FN Commission Calcu Hdr");
+        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNCommissionCalcuHdr.FieldNo("Created by User"));
+        DataTransferModifyAll.AddConstantValue(0D, BETFNCommissionCalcuHdr.FieldNo("Creation Date"));
+        DataTransferModifyAll.CopyFields();
     end;
 
     local procedure GetRemoveCreationFieldsFromCommissionTag(): Code[250]
@@ -1211,7 +1527,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     var
         BETFNFreightDocHdrArch: Record "BET FN Freight Doc Hdr Arch";
         BETFNFreightDocumentHeader: Record "BET FN Freight Document Header";
+        DataTransferModifyAll: DataTransfer;
+        DataTransferModifyAll2: DataTransfer;
+        CodeValue: Code[50];
     begin
+        /*
         BETFNFreightDocHdrArch.Reset();
         if BETFNFreightDocHdrArch.FindSet(true) then
             repeat
@@ -1219,7 +1539,16 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNFreightDocHdrArch."Created Time" := 0T;
                 BETFNFreightDocHdrArch.Modify();
             until BETFNFreightDocHdrArch.Next() = 0;
+        */
 
+        CodeValue := '';
+
+        DataTransferModifyAll.SetTables(Database::"BET FN Freight Doc Hdr Arch", Database::"BET FN Freight Doc Hdr Arch");
+        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNFreightDocHdrArch.FieldNo("Created by User"));
+        DataTransferModifyAll.AddConstantValue(0T, BETFNFreightDocHdrArch.FieldNo("Created Time"));
+        DataTransferModifyAll.CopyFields();
+
+        /*
         BETFNFreightDocumentHeader.Reset();
         if BETFNFreightDocumentHeader.FindSet(true) then
             repeat
@@ -1228,6 +1557,13 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNFreightDocumentHeader."Created Time" := 0T;
                 BETFNFreightDocumentHeader.Modify();
             until BETFNFreightDocumentHeader.Next() = 0;
+        */
+
+        DataTransferModifyAll2.SetTables(Database::"BET FN Freight Document Header", Database::"BET FN Freight Document Header");
+        DataTransferModifyAll2.AddConstantValue(CodeValue, BETFNFreightDocumentHeader.FieldNo("Created by User"));
+        DataTransferModifyAll2.AddConstantValue(0D, BETFNFreightDocumentHeader.FieldNo("Created Date"));
+        DataTransferModifyAll2.AddConstantValue(0T, BETFNFreightDocumentHeader.FieldNo("Created Time"));
+        DataTransferModifyAll2.CopyFields();
     end;
 
     local procedure GetRemoveCreationFieldsFromFreightTag(): Code[250]
@@ -1243,8 +1579,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     var
         BETFNLogisticCorrectionHdr: Record "BET FN Logistic Correction Hdr";
         BETFNPostedLogisticCorHdr: Record "BET FN Posted Logistic Cor Hdr";
-
+        DataTransferModifyAll: DataTransfer;
+        DataTransferModifyAll2: DataTransfer;
+        CodeValue: Code[50];
     begin
+        /*
         BETFNLogisticCorrectionHdr.Reset();
         if BETFNLogisticCorrectionHdr.FindSet(true) then
             repeat
@@ -1253,7 +1592,17 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNLogisticCorrectionHdr."Creation Time" := 0T;
                 BETFNLogisticCorrectionHdr.Modify();
             until BETFNLogisticCorrectionHdr.Next() = 0;
+        */
 
+        CodeValue := '';
+
+        DataTransferModifyAll.SetTables(Database::"BET FN Logistic Correction Hdr", Database::"BET FN Logistic Correction Hdr");
+        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNLogisticCorrectionHdr.FieldNo("Created by User"));
+        DataTransferModifyAll.AddConstantValue(0D, BETFNLogisticCorrectionHdr.FieldNo("Creation Date"));
+        DataTransferModifyAll.AddConstantValue(0T, BETFNLogisticCorrectionHdr.FieldNo("Creation Time"));
+        DataTransferModifyAll.CopyFields();
+
+        /*
         BETFNPostedLogisticCorHdr.Reset();
         if BETFNPostedLogisticCorHdr.FindSet(true) then
             repeat
@@ -1262,6 +1611,13 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNPostedLogisticCorHdr."Creation Time" := 0T;
                 BETFNPostedLogisticCorHdr.Modify();
             until BETFNPostedLogisticCorHdr.Next() = 0;
+        */
+
+        DataTransferModifyAll2.SetTables(Database::"BET FN Posted Logistic Cor Hdr", Database::"BET FN Posted Logistic Cor Hdr");
+        DataTransferModifyAll2.AddConstantValue(CodeValue, BETFNPostedLogisticCorHdr.FieldNo("Created by User"));
+        DataTransferModifyAll2.AddConstantValue(0D, BETFNPostedLogisticCorHdr.FieldNo("Creation Date"));
+        DataTransferModifyAll2.AddConstantValue(0T, BETFNPostedLogisticCorHdr.FieldNo("Creation Time"));
+        DataTransferModifyAll2.CopyFields();
     end;
 
     local procedure GetRemoveCreationFieldsFromLogisticCorrectionTag(): Code[250]
@@ -1276,8 +1632,10 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     local procedure RemoveCreationFieldsFromProcessChain()
     var
         BETFNProcessChainHeader: Record "BET FN Process Chain Header";
-
+        DataTransferModifyAll: DataTransfer;
+        CodeValue: Code[50];
     begin
+        /*
         BETFNProcessChainHeader.Reset();
         if BETFNProcessChainHeader.FindSet(true) then
             repeat
@@ -1285,6 +1643,14 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNProcessChainHeader."Creation Date" := 0D;
                 BETFNProcessChainHeader.Modify();
             until BETFNProcessChainHeader.Next() = 0;
+        */
+
+        CodeValue := '';
+
+        DataTransferModifyAll.SetTables(Database::"BET FN Process Chain Header", Database::"BET FN Process Chain Header");
+        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNProcessChainHeader.FieldNo("Created by User"));
+        DataTransferModifyAll.AddConstantValue(0D, BETFNProcessChainHeader.FieldNo("Creation Date"));
+        DataTransferModifyAll.CopyFields();
     end;
 
     local procedure GetRemoveCreationFieldsFromProcessChainTag(): Code[250]
@@ -1300,9 +1666,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     var
         BETFNPackageHeader: Record "BET FN Package Header";
         BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
-
-
+        DataTransferModifyAll: DataTransfer;
+        DataTransferModifyAll2: DataTransfer;
+        CodeValue: Code[50];
     begin
+        /*
         BETFNPackageHeader.Reset();
         if BETFNPackageHeader.FindSet(true) then
             repeat
@@ -1312,7 +1680,17 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNPackageHeader.Modify();
             until BETFNPackageHeader.Next() = 0;
         BETFNPackageHeader.Reset();
+        */
 
+        CodeValue := '';
+
+        DataTransferModifyAll.SetTables(Database::"BET FN Package Header", Database::"BET FN Package Header");
+        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNPackageHeader.FieldNo("Created by User"));
+        DataTransferModifyAll.AddConstantValue(0D, BETFNPackageHeader.FieldNo("Created Date"));
+        DataTransferModifyAll.AddConstantValue(0T, BETFNPackageHeader.FieldNo("Created Time"));
+        DataTransferModifyAll.CopyFields();
+
+        /*
         if BETFNPackageHeaderArchive.FindSet(true) then
             repeat
                 BETFNPackageHeaderArchive."Created by User" := '';
@@ -1320,6 +1698,13 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNPackageHeaderArchive."Created Time" := 0T;
                 BETFNPackageHeaderArchive.Modify();
             until BETFNPackageHeaderArchive.Next() = 0;
+        */
+
+        DataTransferModifyAll2.SetTables(Database::"BET FN Package Header Archive", Database::"BET FN Package Header Archive");
+        DataTransferModifyAll2.AddConstantValue(CodeValue, BETFNPackageHeaderArchive.FieldNo("Created by User"));
+        DataTransferModifyAll2.AddConstantValue(0D, BETFNPackageHeaderArchive.FieldNo("Created Date"));
+        DataTransferModifyAll2.AddConstantValue(0T, BETFNPackageHeaderArchive.FieldNo("Created Time"));
+        DataTransferModifyAll2.CopyFields();
     end;
 
     local procedure GetRemoveCreationFieldsFromPackageTag(): Code[250]
@@ -1337,9 +1722,13 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNPackageScanHdrArch: Record "BET FN Package Scan Hdr Arch";
         BETFNPackageScanLine: Record "BET FN Package Scan Line";
         BETFNPackageScanLineArch: Record "BET FN Package Scan Line Arch";
-
-
+        DataTransferModifyAll: DataTransfer;
+        DataTransferModifyAll2: DataTransfer;
+        DataTransferModifyAll3: DataTransfer;
+        DataTransferModifyAll4: DataTransfer;
+        CodeValue: Code[50];
     begin
+        /*
         BETFNPackageScanHeader.Reset();
         if BETFNPackageScanHeader.FindSet(true) then
             repeat
@@ -1349,7 +1738,17 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNPackageScanHeader.Modify();
             until BETFNPackageScanHeader.Next() = 0;
         BETFNPackageScanHeader.Reset();
+        */
 
+        CodeValue := '';
+
+        DataTransferModifyAll.SetTables(Database::"BET FN Package Scan Header", Database::"BET FN Package Scan Header");
+        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNPackageScanHeader.FieldNo("Created by User"));
+        DataTransferModifyAll.AddConstantValue(0D, BETFNPackageScanHeader.FieldNo("Created Date"));
+        DataTransferModifyAll.AddConstantValue(0T, BETFNPackageScanHeader.FieldNo("Created Time"));
+        DataTransferModifyAll.CopyFields();
+
+        /*
         if BETFNPackageScanHdrArch.FindSet(true) then
             repeat
                 BETFNPackageScanHdrArch."Created by User" := '';
@@ -1357,7 +1756,15 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNPackageScanHdrArch."Created Time" := 0T;
                 BETFNPackageScanHdrArch.Modify();
             until BETFNPackageScanHdrArch.Next() = 0;
+        */
 
+        DataTransferModifyAll2.SetTables(Database::"BET FN Package Scan Hdr Arch", Database::"BET FN Package Scan Hdr Arch");
+        DataTransferModifyAll2.AddConstantValue(CodeValue, BETFNPackageScanHdrArch.FieldNo("Created by User"));
+        DataTransferModifyAll2.AddConstantValue(0D, BETFNPackageScanHdrArch.FieldNo("Created Date"));
+        DataTransferModifyAll2.AddConstantValue(0T, BETFNPackageScanHdrArch.FieldNo("Created Time"));
+        DataTransferModifyAll2.CopyFields();
+
+        /*
         if BETFNPackageScanLine.FindSet(true) then
             repeat
                 BETFNPackageScanLine."Created by User" := '';
@@ -1365,7 +1772,15 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNPackageScanLine."Created Time" := 0T;
                 BETFNPackageScanLine.Modify();
             until BETFNPackageScanLine.Next() = 0;
+        */
 
+        DataTransferModifyAll3.SetTables(Database::"BET FN Package Scan Line", Database::"BET FN Package Scan Line");
+        DataTransferModifyAll3.AddConstantValue(CodeValue, BETFNPackageScanLine.FieldNo("Created by User"));
+        DataTransferModifyAll3.AddConstantValue(0D, BETFNPackageScanLine.FieldNo("Created Date"));
+        DataTransferModifyAll3.AddConstantValue(0T, BETFNPackageScanLine.FieldNo("Created Time"));
+        DataTransferModifyAll3.CopyFields();
+
+        /*
         if BETFNPackageScanLineArch.FindSet(true) then
             repeat
                 BETFNPackageScanLineArch."Created by User" := '';
@@ -1373,6 +1788,13 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNPackageScanLineArch."Created Time" := 0T;
                 BETFNPackageScanLineArch.Modify();
             until BETFNPackageScanLineArch.Next() = 0;
+        */
+
+        DataTransferModifyAll4.SetTables(Database::"BET FN Package Scan Line Arch", Database::"BET FN Package Scan Line Arch");
+        DataTransferModifyAll4.AddConstantValue(CodeValue, BETFNPackageScanLineArch.FieldNo("Created by User"));
+        DataTransferModifyAll4.AddConstantValue(0D, BETFNPackageScanLineArch.FieldNo("Created Date"));
+        DataTransferModifyAll4.AddConstantValue(0T, BETFNPackageScanLineArch.FieldNo("Created Time"));
+        DataTransferModifyAll4.CopyFields();
     end;
 
     local procedure GetRemoveCreationFieldsFromPackageScanTag(): Code[250]
@@ -1387,7 +1809,10 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     local procedure RemoveCreationFieldsFromPickingProposal()
     var
         BETFNPickingProposalHeader: Record "BET FN Picking Proposal Header";
+        DataTransferModifyAll: DataTransfer;
+        CodeValue: Code[50];
     begin
+        /*
         BETFNPickingProposalHeader.Reset();
         if BETFNPickingProposalHeader.FindSet(true) then
             repeat
@@ -1395,6 +1820,14 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNPickingProposalHeader."Creation Date" := 0D;
                 BETFNPickingProposalHeader.Modify();
             until BETFNPickingProposalHeader.Next() = 0;
+        */
+
+        CodeValue := '';
+
+        DataTransferModifyAll.SetTables(Database::"BET FN Picking Proposal Header", Database::"BET FN Picking Proposal Header");
+        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNPickingProposalHeader.FieldNo("Created by User"));
+        DataTransferModifyAll.AddConstantValue(0D, BETFNPickingProposalHeader.FieldNo("Creation Date"));
+        DataTransferModifyAll.CopyFields();
     end;
 
     local procedure GetRemoveCreationFieldsFromPickingProposalTag(): Code[250]
@@ -1409,7 +1842,10 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     local procedure RemoveCreationFieldsFromPriceManagement()
     var
         BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+        DataTransferModifyAll: DataTransfer;
+        CodeValue: Code[50];
     begin
+        /*
         BETFNPriceMgtHeader.Reset();
         if BETFNPriceMgtHeader.FindSet(true) then
             repeat
@@ -1417,6 +1853,14 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNPriceMgtHeader."Creation Date" := 0D;
                 BETFNPriceMgtHeader.Modify();
             until BETFNPriceMgtHeader.Next() = 0;
+        */
+
+        CodeValue := '';
+
+        DataTransferModifyAll.SetTables(Database::"BET FN Price Mgt Header", Database::"BET FN Price Mgt Header");
+        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNPriceMgtHeader.FieldNo("Created by User"));
+        DataTransferModifyAll.AddConstantValue(0D, BETFNPriceMgtHeader.FieldNo("Creation Date"));
+        DataTransferModifyAll.CopyFields();
     end;
 
     local procedure GetRemoveCreationFieldsFromPriceManagementTag(): Code[250]
@@ -1431,7 +1875,10 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     local procedure RemoveCreationFieldsFromPullback()
     var
         BETFNPullBackHeader: Record "BET FN Pull Back Header";
+        DataTransferModifyAll: DataTransfer;
+        CodeValue: Code[50];
     begin
+        /*
         BETFNPullBackHeader.Reset();
         if BETFNPullBackHeader.FindSet(true) then
             repeat
@@ -1440,6 +1887,15 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNPullBackHeader."Created Time" := 0T;
                 BETFNPullBackHeader.Modify();
             until BETFNPullBackHeader.Next() = 0;
+        */
+
+        CodeValue := '';
+
+        DataTransferModifyAll.SetTables(Database::"BET FN Pull Back Header", Database::"BET FN Pull Back Header");
+        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNPullBackHeader.FieldNo("Created by User"));
+        DataTransferModifyAll.AddConstantValue(0D, BETFNPullBackHeader.FieldNo("Created Date"));
+        DataTransferModifyAll.AddConstantValue(0T, BETFNPullBackHeader.FieldNo("Created Time"));
+        DataTransferModifyAll.CopyFields();
     end;
 
     local procedure GetRemoveCreationFieldsFromPullbackTag(): Code[250]
@@ -1454,8 +1910,10 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     local procedure RemoveCreationFieldsFromQualityCheck()
     var
         BETFNQualityCheckHeader: Record "BET FN Quality Check Header";
-
+        DataTransferModifyAll: DataTransfer;
+        CodeValue: Code[50];
     begin
+        /*
         BETFNQualityCheckHeader.Reset();
         if BETFNQualityCheckHeader.FindSet(true) then
             repeat
@@ -1464,6 +1922,15 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNQualityCheckHeader."Creation Time" := 0T;
                 BETFNQualityCheckHeader.Modify();
             until BETFNQualityCheckHeader.Next() = 0;
+        */
+
+        CodeValue := '';
+
+        DataTransferModifyAll.SetTables(Database::"BET FN Quality Check Header", Database::"BET FN Quality Check Header");
+        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNQualityCheckHeader.FieldNo("Created by User"));
+        DataTransferModifyAll.AddConstantValue(0D, BETFNQualityCheckHeader.FieldNo("Creation Date"));
+        DataTransferModifyAll.AddConstantValue(0T, BETFNQualityCheckHeader.FieldNo("Creation Time"));
+        DataTransferModifyAll.CopyFields();
     end;
 
     local procedure GetRemoveCreationFieldsFromQualityCheckTag(): Code[250]
@@ -1478,8 +1945,10 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     local procedure RemoveCreationFieldsFromRestacking()
     var
         BETFNRestackingHeader: Record "BET FN Restacking Header";
-
+        DataTransferModifyAll: DataTransfer;
+        CodeValue: Code[50];
     begin
+        /*
         BETFNRestackingHeader.Reset();
         if BETFNRestackingHeader.FindSet(true) then
             repeat
@@ -1488,6 +1957,15 @@ codeunit 5079240 "BET FN Upgrade Mgt"
                 BETFNRestackingHeader."Created Time" := 0T;
                 BETFNRestackingHeader.Modify();
             until BETFNRestackingHeader.Next() = 0;
+        */
+
+        CodeValue := '';
+
+        DataTransferModifyAll.SetTables(Database::"BET FN Restacking Header", Database::"BET FN Restacking Header");
+        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNRestackingHeader.FieldNo("Created by User"));
+        DataTransferModifyAll.AddConstantValue(0D, BETFNRestackingHeader.FieldNo("Created Date"));
+        DataTransferModifyAll.AddConstantValue(0T, BETFNRestackingHeader.FieldNo("Created Time"));
+        DataTransferModifyAll.CopyFields();
     end;
 
     local procedure GetRemoveCreationFieldsFromRestackingTag(): Code[250]
@@ -1521,13 +1999,25 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     local procedure RemoveRestackingCreatedFields()
     var
         BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request";
+        DataTransferModifyAll: DataTransfer;
+        CodeValue: Code[50];
     begin
+        /*
         BETFNRestackingScanRequest.LockTable();
         if not BETFNRestackingScanRequest.IsEmpty() then begin
             BETFNRestackingScanRequest.ModifyAll("Request Created User", '');
             BETFNRestackingScanRequest.ModifyAll("Request Created Date", 0D);
             BETFNRestackingScanRequest.ModifyAll("Request Created Time", 0T);
         end;
+        */
+
+        CodeValue := '';
+
+        DataTransferModifyAll.SetTables(Database::"BET FN Restacking Scan Request", Database::"BET FN Restacking Scan Request");
+        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNRestackingScanRequest.FieldNo("Request Created User"));
+        DataTransferModifyAll.AddConstantValue(0D, BETFNRestackingScanRequest.FieldNo("Request Created Date"));
+        DataTransferModifyAll.AddConstantValue(0T, BETFNRestackingScanRequest.FieldNo("Request Created Time"));
+        DataTransferModifyAll.CopyFields();
     end;
 
     local procedure GetRemoveRestackingCreatedFieldsTag(): Code[250]
