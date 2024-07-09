@@ -31,11 +31,11 @@ codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type H
         BETSALShLabelBufHeader."Entry No." := 1;
 
         WarehouseShipmentHeader.Get(PackageHeader."Shipment No.");  // must exist
-
+        OnBeforeUpdateBETSALShLabelBufHeader(WarehouseShipmentHeader, PackageHeader, BETSALShLabelBufHeader);
         BETSALShippingLabelMgt.FillAddressFieldsFromLocationOrCompanyInformation(WarehouseShipmentHeader."Location Code", BETSALShLabelBufHeader);
 
         GetAddressDateFromWhseShpmtHeader(WarehouseShipmentHeader, BETSALShLabelBufHeader);
-
+        OnBeforeInsertBETSALShLabelBufHeader(WarehouseShipmentHeader, PackageHeader, BETSALShLabelBufHeader);
         BETSALShLabelBufHeader.Insert();
 
         BETSALShippingLabelMgt.SetBufferLineFields(BETSALShipLabelBufLine, BETSALShLabelBufHeader, PackageHeader."No.", PackageHeader.Weight, '', '', '', '', 0, 0);
@@ -222,6 +222,16 @@ codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type H
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterPackageTracking(var PackageHeader: Record "BET FN Package Header"; var RecordVariant: Variant; var BETSALRequestLog: Record "BET SAL Request Log"; BETSALRequestShippingLabel: Record "BET SAL Request Shipping Label")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateBETSALShLabelBufHeader(WarehouseShipmentHeader: Record "Warehouse Shipment Header"; PackageHeader: Record "BET FN Package Header"; var BETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertBETSALShLabelBufHeader(WarehouseShipmentHeader: Record "Warehouse Shipment Header"; PackageHeader: Record "BET FN Package Header"; var BETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header" temporary)
     begin
     end;
 }
