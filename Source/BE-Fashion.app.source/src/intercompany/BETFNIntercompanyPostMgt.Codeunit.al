@@ -80,8 +80,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     end;
 
     procedure GetICPartner(ICPartnerCode: Code[20]; var ICPartner: Record "IC Partner")
+    var
+        IsHandled: boolean;
     begin
         ICPartner.Get(ICPartnerCode);
+        clear(isHandled);
+        OnBeforeTestInboxFieldsAfterGetICPartner(ICPartner, isHandled);
+        if IsHandled then
+            exit;
         ICPartner.TestField("Inbox Type", ICPartner."Inbox Type"::Database);
         ICPartner.TestField("Inbox Details");
     end;
@@ -3149,5 +3155,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     local procedure OnBeforeCreateSalesInvoiceTransSetICTransactionPark(SalesInvoiceHeader: Record "Sales Invoice Header"; var ICOutboxTransaction: Record "IC Outbox Transaction"; var IsHandled: Boolean)
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeTestInboxFieldsAfterGetICPartner(var ICPartner: Record "IC Partner"; var IsHandled: Boolean)
+    begin
+    end;
+
     #endregion
 }
