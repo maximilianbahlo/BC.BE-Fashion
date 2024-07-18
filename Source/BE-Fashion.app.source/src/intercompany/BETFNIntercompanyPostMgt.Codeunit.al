@@ -293,6 +293,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     var
         ICOutboxTransaction: Record "IC Outbox Transaction";
         ICOutboxExportFunctions: Codeunit "BET FN IC Outbx Expt Funcs";
+        IsHandled: boolean;
     begin
         if (PurchHeader."Document Type" <> PurchHeader."Document Type"::Order) or
            (PurchHeader."Buy-from IC Partner Code" = '')
@@ -309,6 +310,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         if IsDelete then
             ICOutboxTransaction."BET FN Delete Sales Order No" := PurchHeader."BET FN Intercompany Dest No";
 
+        clear(IsHandled);
+        OnSendICPurchOrderBeforeModifyICOutboxTransaction(PurchHeader, IsDelete, ICOutboxTransaction, IsHandled);
+        if IsHandled then
+            exit;
+
         ICOutboxTransaction.Modify();
 
         ICOutboxTransaction.SetRecFilter();
@@ -319,11 +325,18 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     var
         ICPartner: Record "IC Partner";
         YouCannotSendICDocumentErr: Label 'You cannot send IC document because %1 %2 has %3 %4.', Comment = '%1 %2 %3 %4';
+        IsHandled: boolean;
     begin
         // beterna SKe 02.07.2019
         // Ersetzt die Verwendung von COD427 ICInboxOutboxMgt SendPurchDoc(), da FN-Funktionalität "IsDelete" dort nicht beachtet werden kann.
         PurchHeader.TestField("Send IC Document");
         ICPartner.Get(PurchHeader."Buy-from IC Partner Code");
+
+        clear(IsHandled);
+        OnSendPurchDocBeforeCheckICPartner(PurchHeader, Post, isHandled);
+        If IsHandled then
+            exit;
+
         if ICPartner."Inbox Type" = ICPartner."Inbox Type"::"No IC Transfer" then
             if Post then
                 exit
@@ -3160,6 +3173,17 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     local procedure OnBeforeTestInboxFieldsAfterGetICPartner(var ICPartner: Record "IC Partner"; var IsHandled: Boolean)
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSendPurchDocBeforeCheckICPartner(var PurchaseHeader: Record "Purchase Header"; Post: boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSendICPurchOrderBeforeModifyICOutboxTransaction(PurchaseHeader: Record "Purchase Header"; IsDelete: boolean; var ICOutboxTransaction: Record "IC Outbox Transaction"; var IsHandled: Boolean)
+    begin
+    end;
+
 
     #endregion
 }
