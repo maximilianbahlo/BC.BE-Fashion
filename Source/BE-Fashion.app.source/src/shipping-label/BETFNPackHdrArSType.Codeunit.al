@@ -89,7 +89,7 @@ codeunit 5079304 "BET FN Pack Hdr Ar S Type" implements "BET SAL Source Type Han
         CheckPackageHeaderArchive(RecordVariant, PackageHeaderArchive);
 
         if not BETSALRequestLog."Return Label" and (BETSALRequestShippingLabel."Tracking ID" <> '') then begin
-            PackageHeaderArchive."Tracking ID" := BETSALRequestShippingLabel."Tracking ID";
+            PackageHeaderArchive."Tracking ID No." := BETSALRequestShippingLabel."Tracking ID";
             PackageHeaderArchive.Modify();
 
             RecordVariant := PackageHeaderArchive;   // Datensatz wurde geändert und muss aktuell an die aufrufende Funktion zurückkommen

@@ -63,6 +63,9 @@ table 5079299 "BET FN Package Scan Line"
         }
         field(13; "Tracking ID"; Code[20])
         {
+            ObsoleteTag = '23.3';
+            ObsoleteReason = '#32217 Pending - field too short for most tracking numbers';
+            ObsoleteState = Pending;
             Caption = 'Tracking ID';
         }
         field(14; "Location Code"; Code[10])
@@ -121,6 +124,10 @@ table 5079299 "BET FN Package Scan Line"
         field(26; "External Document No."; Code[35])
         {
             Caption = 'External Document No.';
+        }
+        field(27; "Tracking ID No."; Text[50])
+        {
+            Caption = 'Tracking ID No.';
         }
     }
     keys

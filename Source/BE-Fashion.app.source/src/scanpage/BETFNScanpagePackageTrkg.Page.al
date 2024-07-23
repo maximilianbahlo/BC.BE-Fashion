@@ -68,10 +68,10 @@ page 5407517 "BET FN Scanpage Package Trkg"
                         Style = Strong;
                         StyleExpr = true;
                     }
-                    field("Tracking ID"; PackageHeader_GT."Tracking ID")
+                    field("Tracking ID No."; PackageHeader_GT."Tracking ID No.")
                     {
-                        ToolTip = 'Specifies the Tracking ID.';
-                        Caption = 'Tracking-ID';
+                        ToolTip = 'Specifies the Tracking ID number.';
+                        Caption = 'Tracking-ID No.';
                         Editable = false;
                     }
                     field("Cust. No."; CustNo_G)
@@ -144,7 +144,7 @@ page 5407517 "BET FN Scanpage Package Trkg"
                 begin
                     Clear(WarehouseShipmentHeader_GT);
                     if not TestPackageHeader_LT.Get(Input_G) then begin
-                        PackageHeader_GT.Validate("Tracking ID", Input_G);
+                        PackageHeader_GT.Validate("Tracking ID No.", Input_G);
                         PackageHeader_GT.Modify();
 
                         PackageLine_LT.Reset();

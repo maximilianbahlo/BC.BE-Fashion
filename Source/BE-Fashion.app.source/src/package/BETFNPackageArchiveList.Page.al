@@ -43,9 +43,9 @@ page 5232569 "BET FN Package Archive List"
                 {
                     ToolTip = 'Specifies the Weight.';
                 }
-                field("Tracking ID"; Rec."Tracking ID")
+                field("Tracking ID No."; Rec."Tracking ID No.")
                 {
-                    ToolTip = 'Specifies the Tracking ID.';
+                    ToolTip = 'Specifies the Tracking ID No.';
                 }
                 field("Manual Package"; Rec."Manual Package")
                 {

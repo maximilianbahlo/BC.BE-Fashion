@@ -73,11 +73,11 @@ page 5407694 "BET FN MDE Package Statistic"
                     Editable = false;
                     ToolTip = 'Specifies the total quantity no. of Package in Whs. Shipment.';
                 }
-                field(TrackingID; PackageHeader_GT."Tracking ID")
+                field(TrackingIDNo; PackageHeader_GT."Tracking ID No.")
                 {
-                    Caption = 'Tracking ID';
+                    Caption = 'Tracking ID No.';
                     Editable = false;
-                    ToolTip = 'Specifies the current Tracking ID from Shipping Agent.';
+                    ToolTip = 'Specifies the current Tracking ID number from Shipping Agent.';
                 }
             }
         }

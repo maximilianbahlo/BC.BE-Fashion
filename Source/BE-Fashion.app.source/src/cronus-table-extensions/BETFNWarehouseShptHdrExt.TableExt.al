@@ -388,8 +388,16 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         #region [shipping-agent-label]
         field(5232720; "BET FN Last Tracking ID"; Code[20])
         {
+            ObsoleteTag = '23.3';
+            ObsoleteReason = '#32217 Pending - field too short for most tracking numbers';
+            ObsoleteState = Pending;
             DataClassification = CustomerContent;
             Caption = 'Last Tracking ID';
+        }
+        field(5232721; "BET FN Last Tracking ID No."; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Last Tracking ID No.';
         }
         #endregion [shipping-agent-label]
         field(5407507; "BET FN Quantity In Package"; Decimal)

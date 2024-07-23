@@ -114,6 +114,26 @@ page 5232650 "BET FN BE Warehouse Setup"
                     Caption = 'Scan Code Weight';
                     ToolTip = 'Specifies the Scan Code Weight.';
                 }
+                field("Main ScanPage enable Ident No."; Rec."Main ScanPage enable Ident No.")
+                {
+                    ToolTip = 'Specifies if Ident Nos. can be scanned.';
+                }
+                field("Main ScanPage enable Ref. No."; Rec."Main ScanPage enable Ref. No.")
+                {
+                    ToolTip = 'Specifies if Reference Nos. can be scanned.';
+                }
+                field("Main ScanPage Default ShipUnit"; Rec."Main ScanPage Default ShipUnit")
+                {
+                    ToolTip = 'Specifies if Shipping Unit has to be scanned (if empty) or is preset if the process does not require to distinguish between different shipping units.';
+                }
+                field("ShipScanPage Print Pack.DefLbl"; Rec."ShipScanPage Print Pack.DefLbl")
+                {
+                    ToolTip = 'Specifies if Default Label for Packages is automatically printed when a new package is created by the scanning process in the Whse. Shipment Scanpage (Main Scanpage).';
+                }
+                field("ShipScanPage select open Pack."; Rec."ShipScanPage select open Pack.")
+                {
+                    ToolTip = 'Shipment ScanPage automatically reselect the last open package if a Whse. Shipment is scanned. This is especially helpful if you reopen the scanpage to continue the work on a Whse. Shipment or you want to prevent the unintended creation of new packages if you do not have a bacode on your packages to reopen the latest open package for this Whse. Shipment.';
+                }
             }
             group("Phone MDE Setups")
             {

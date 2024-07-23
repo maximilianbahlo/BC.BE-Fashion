@@ -827,7 +827,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                     if IsHandled then
                         exit;
 
-                    BETFNGeneralScanMgt.ScannEANToPackage(BETFNPackageHeader, TempBETFNMDEProcess.Barcode, WarehouseActivityLine."Qty. to Handle");
+                    BETFNGeneralScanMgt.ScanEANToPackage(BETFNPackageHeader, TempBETFNMDEProcess.Barcode, WarehouseActivityLine."Qty. to Handle");
                     //...
                 end;
         end;

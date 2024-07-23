@@ -130,7 +130,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
             BETFNPackageScanLine."Shipment No." := BETFNPackageHeaderArchive."Shipment No.";
             BETFNPackageScanLine."Package No." := BETFNPackageHeaderArchive."No.";
             BETFNPackageScanLine.Weight := BETFNPackageHeaderArchive.Weight;
-            BETFNPackageScanLine."Tracking ID" := BETFNPackageHeaderArchive."Tracking ID";
+            BETFNPackageScanLine."Tracking ID No." := BETFNPackageHeaderArchive."Tracking ID No.";
             BETFNPackageScanLine."Location Code" := BETFNPackageScanHeader."Location Code";
             BETFNPackageScanLine."Ship-to Name" := BETFNPackageHeaderArchive."Ship-to Name";
             BETFNPackageScanLine."Ship-to Name 2" := BETFNPackageHeaderArchive."Ship-to Name 2";

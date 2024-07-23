@@ -7,7 +7,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
 
 
     var
-        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         IsManualPackage_G: Boolean;
         ShippingUnit_G: Code[20];
         WarehouseActivityNo_G: Code[20];
@@ -73,7 +72,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
         OnAfterFillAddionalFieldsPackageHeader(WarehouseShipmentHeader_LT, PackageHeader_PT);
     end;
 
-    procedure ScannEANToPackage(PackageHeader_PT: Record "BET FN Package Header"; EAN_P: Code[20]; Quantity_P: Decimal)
+    procedure ScanEANToPackage(PackageHeader_PT: Record "BET FN Package Header"; EAN_P: Code[20]; Quantity_P: Decimal)
     var
         EAN_LT: Record "BET FN EAN";
         WhsShipHeader_LT: Record "Warehouse Shipment Header";
@@ -137,6 +136,120 @@ codeunit 5407507 "BET FN General Scan Mgt"
 
         end else
             Error(EanDoesNotExistInWhsShipmentErr, EAN_P, PackageHeader_PT."Shipment No.");
+    end;
+
+    internal procedure ScanIdentNoToPackage(PackageHeader_PT: Record "BET FN Package Header"; IdentificationCard: Record "BET FN Identification Card"; Quantity_P: Decimal)
+    var
+        WhsShipHeader_LT: Record "Warehouse Shipment Header";
+        WhsShipLine_LT: Record "Warehouse Shipment Line";
+        DecimalBuffer_L: Decimal;
+        MaxQtyForWhsShipLine_L: Decimal;
+        IdentDoesNotExistInWhsShipmentErr: Label 'Ident No. %1 does not exist in whs. shipment %2.', Comment = '%1 %2';
+        QuantityLessThanOneErr: Label 'Quantity is less than 1.', Comment = '%1';
+        ScanValueTooHighErr: Label 'Scan qty. is by %1 units too high.', Comment = '%1';
+        WhsShipmentDoesNotExistErr: Label 'Whs.Shipment %1 does not exist.', Comment = '%1';
+    begin
+        PackageHeader_PT.TestField("No.");
+        PackageHeader_PT.TestField("Shipment No.");
+
+        if Quantity_P <= 0 then
+            Error(QuantityLessThanOneErr);
+
+        IdentificationCard.TestField("Item No.");
+        IdentificationCard.TestField("Variant Code");
+        IdentificationCard.TestField("Size Run");
+        IdentificationCard.TestField(Size);
+        IdentificationCard.TestField(Colour);
+
+        WhsShipHeader_LT.Reset();
+        if not WhsShipHeader_LT.Get(PackageHeader_PT."Shipment No.") then
+            Error(WhsShipmentDoesNotExistErr, PackageHeader_PT."Shipment No.");
+
+        DecimalBuffer_L := Quantity_P;
+
+        WhsShipLine_LT.Reset();
+        WhsShipLine_LT.SetRange("No.", WhsShipHeader_LT."No.");
+        WhsShipLine_LT.SetRange("Item No.", IdentificationCard."Item No.");
+        WhsShipLine_LT.SetRange("Variant Code", IdentificationCard."Variant Code");
+        WhsShipLine_LT.LockTable();
+        if WhsShipLine_LT.Find('-') then begin
+            repeat
+                // doppelte Varianten in Beleg prüfen
+                WhsShipLine_LT.CalcFields("BET FN Quantity In Package");
+                MaxQtyForWhsShipLine_L := WhsShipLine_LT."Qty. Outstanding (Base)" - WhsShipLine_LT."BET FN Quantity In Package";
+
+                if MaxQtyForWhsShipLine_L > 0 then
+                    if MaxQtyForWhsShipLine_L >= DecimalBuffer_L then begin
+                        CreatePackageLine(PackageHeader_PT, WhsShipLine_LT, IdentificationCard, DecimalBuffer_L);
+                        DecimalBuffer_L := 0;
+                    end else begin
+                        //Scannmenge aufteilen
+                        CreatePackageLine(PackageHeader_PT, WhsShipLine_LT, IdentificationCard, MaxQtyForWhsShipLine_L);
+                        DecimalBuffer_L := DecimalBuffer_L - MaxQtyForWhsShipLine_L;
+                    end;
+            until (WhsShipLine_LT.Next() = 0) or (DecimalBuffer_L = 0);
+
+            if DecimalBuffer_L > 0 then
+                Error(ScanValueTooHighErr, DecimalBuffer_L);
+
+        end else
+            Error(IdentDoesNotExistInWhsShipmentErr, IdentificationCard."No.", PackageHeader_PT."Shipment No.");
+
+    end;
+
+    procedure ScanRefNoToPackage(PackageHeader_PT: Record "BET FN Package Header"; ItemReference: Record "Item Reference"; Quantity_P: Decimal)
+    var
+        WhsShipHeader_LT: Record "Warehouse Shipment Header";
+        WhsShipLine_LT: Record "Warehouse Shipment Line";
+        DecimalBuffer_L: Decimal;
+        MaxQtyForWhsShipLine_L: Decimal;
+        RefDoesNotExistInWhsShipmentErr: Label 'Reference No. %1 does not exist in whs. shipment %2.', Comment = '%1 %2';
+        QuantityLessThanOneErr: Label 'Quantity is less than 1.', Comment = '%1';
+        ScanValueTooHighErr: Label 'Scan qty. is by %1 units to high.', Comment = '%1';
+        WhsShipmentDoesNotExistErr: Label 'Whs.Shipment %1 does not exist.', Comment = '%1';
+    begin
+        PackageHeader_PT.TestField("No.");
+        PackageHeader_PT.TestField("Shipment No.");
+
+        if Quantity_P <= 0 then
+            Error(QuantityLessThanOneErr);
+
+        ItemReference.TestField("Item No.");
+        ItemReference.TestField("Variant Code");// BEDAV USC 04.11.15
+
+        WhsShipHeader_LT.Reset();
+        if not WhsShipHeader_LT.Get(PackageHeader_PT."Shipment No.") then
+            Error(WhsShipmentDoesNotExistErr, PackageHeader_PT."Shipment No.");
+
+        DecimalBuffer_L := Quantity_P;
+
+        WhsShipLine_LT.Reset();
+        WhsShipLine_LT.SetRange("No.", WhsShipHeader_LT."No.");
+        WhsShipLine_LT.SetRange("Item No.", ItemReference."Item No.");
+        WhsShipLine_LT.SetRange("Variant Code", ItemReference."Variant Code");
+        WhsShipLine_LT.LockTable();
+        if WhsShipLine_LT.Find('-') then begin
+            repeat
+                //ACHTUNG: doppelte Varianten in Beleg prüfen!!!
+                WhsShipLine_LT.CalcFields("BET FN Quantity In Package");
+                MaxQtyForWhsShipLine_L := WhsShipLine_LT."Qty. Outstanding (Base)" - WhsShipLine_LT."BET FN Quantity In Package";
+
+                if MaxQtyForWhsShipLine_L > 0 then
+                    if MaxQtyForWhsShipLine_L >= DecimalBuffer_L then begin
+                        CreatePackageLine(PackageHeader_PT, WhsShipLine_LT, ItemReference, DecimalBuffer_L);
+                        DecimalBuffer_L := 0;
+                    end else begin
+                        //Scannmenge aufteilen
+                        CreatePackageLine(PackageHeader_PT, WhsShipLine_LT, ItemReference, MaxQtyForWhsShipLine_L);
+                        DecimalBuffer_L := DecimalBuffer_L - MaxQtyForWhsShipLine_L;
+                    end;
+            until (WhsShipLine_LT.Next() = 0) or (DecimalBuffer_L = 0);
+
+            if DecimalBuffer_L > 0 then
+                Error(ScanValueTooHighErr, DecimalBuffer_L);
+
+        end else
+            Error(RefDoesNotExistInWhsShipmentErr, ItemReference."Reference No.", PackageHeader_PT."Shipment No.");
     end;
 
     procedure ScannEANRetourePackage(PackageHeader_PT: Record "BET FN Package Header"; EAN_P: Code[20]; Quantity_P: Decimal)
@@ -207,6 +320,125 @@ codeunit 5407507 "BET FN General Scan Mgt"
             Error(EANDoesNotExistInWHSShipmentErr, EAN_P, PackageHeader_PT."No.");
     end;
 
+    procedure ScanReferenceRetourePackage(PackageHeader_PT: Record "BET FN Package Header"; ItemReference_PT: Record "Item Reference"; Quantity_P: Decimal)
+    var
+        PackageLine_LT: Record "BET FN Package Line";
+        WhsShipHeader_LT: Record "Warehouse Shipment Header";
+        DecimalBuffer_L: Decimal;
+        MaxQtyForWhsShipLine_L: Decimal;
+        EANDoesNotExistErr: Label 'EAN %1 does not exits.', Comment = '%1';
+        EANDoesNotExistInWHSShipmentErr: Label 'EAN %1 does not exits in whs. shipment %2.', Comment = '%1 %2';
+        QuantityZeroErr: Label 'Quantity is less than 1.';
+        ScanQtyTooHighErr: Label 'Scannmenge um %1 Einheiten zu hoch.', Comment = '%1';
+        WHSShipmentDoesNotExistErr: Label 'Whs.Shipment %1 does not exits.', Comment = '%1';
+    begin
+        PackageHeader_PT.TestField("No.");
+        PackageHeader_PT.TestField("Shipment No.");
+
+        if Quantity_P <= 0 then
+            Error(QuantityZeroErr);
+
+        ItemReference_PT.TestField("Item No.");
+        ItemReference_PT.TestField("Variant Code");
+        ItemReference_PT.TestField("Reference No.");
+
+        WhsShipHeader_LT.Reset();
+        if not WhsShipHeader_LT.Get(PackageHeader_PT."Shipment No.") then
+            Error(WHSShipmentDoesNotExistErr, PackageHeader_PT."Shipment No.");
+
+        DecimalBuffer_L := Quantity_P;
+
+        PackageLine_LT.Reset();
+        PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
+        PackageLine_LT.SetRange("Item No.", ItemReference_PT."Item No.");
+        PackageLine_LT.SetRange("Variant Code", ItemReference_PT."Variant Code");
+        if PackageLine_LT.FindSet(true) then begin
+            repeat
+                MaxQtyForWhsShipLine_L := PackageLine_LT.Quantity;
+
+                if MaxQtyForWhsShipLine_L > 0 then
+                    if MaxQtyForWhsShipLine_L > DecimalBuffer_L then begin
+                        PackageLine_LT.Quantity := PackageLine_LT.Quantity - DecimalBuffer_L;
+                        PackageLine_LT.Modify();
+                        DecimalBuffer_L := 0;
+                    end else begin
+                        //Scannmenge aufteilen
+                        DecimalBuffer_L := DecimalBuffer_L - MaxQtyForWhsShipLine_L;
+                        PackageLine_LT.Delete(true);
+                    end;
+            until (PackageLine_LT.Next() = 0) or (DecimalBuffer_L = 0);
+
+            if DecimalBuffer_L > 0 then
+                Error(ScanQtyTooHighErr, DecimalBuffer_L);
+
+        end else
+            Error(EANDoesNotExistInWHSShipmentErr, ItemReference_PT."Reference No.", PackageHeader_PT."No.");
+    end;
+
+    procedure ScannIdentRetourePackage(PackageHeader_PT: Record "BET FN Package Header"; IdentificationCard_PT: Record "BET FN Identification Card"; Quantity_P: Decimal)
+    var
+        PackageLine_LT: Record "BET FN Package Line";
+        WhsShipHeader_LT: Record "Warehouse Shipment Header";
+        DecimalBuffer_L: Decimal;
+        MaxQtyForWhsShipLine_L: Decimal;
+        EANDoesNotExistInWHSShipmentErr: Label 'Identno. %1 does not exits in whs. shipment %2.', Comment = '%1 %2';
+        QuantityZeroErr: Label 'Quantity is less than 1.';
+        ScanQtyTooHighErr: Label 'Scannmenge um %1 Einheiten zu hoch.', Comment = '%1';
+        WHSShipmentDoesNotExistErr: Label 'Whs.Shipment %1 does not exits.', Comment = '%1';
+    begin
+        PackageHeader_PT.TestField("No.");
+        PackageHeader_PT.TestField("Shipment No.");
+
+        if Quantity_P <= 0 then
+            Error(QuantityZeroErr);
+
+        IdentificationCard_PT.TestField("Item No.");
+        IdentificationCard_PT.TestField("Variant Code");
+        IdentificationCard_PT.TestField("Size Run");
+        IdentificationCard_PT.TestField(Size);
+        IdentificationCard_PT.TestField(Colour);
+
+        WhsShipHeader_LT.Reset();
+        if not WhsShipHeader_LT.Get(PackageHeader_PT."Shipment No.") then
+            Error(WHSShipmentDoesNotExistErr, PackageHeader_PT."Shipment No.");
+
+        DecimalBuffer_L := Quantity_P;
+
+        PackageLine_LT.Reset();
+        PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
+        PackageLine_LT.SetRange("Item No.", IdentificationCard_PT."Item No.");
+        PackageLine_LT.SetRange("Variant Code", IdentificationCard_PT."Variant Code");
+        PackageLine_LT.SetRange("Size Run", IdentificationCard_PT."Size Run");
+        PackageLine_LT.SetRange(Size, IdentificationCard_PT.Size);
+        PackageLine_LT.SetRange(Colour, IdentificationCard_PT.Colour);
+        case IdentificationCard_PT."Ident Numbers Type" of
+            IdentificationCard_PT."Ident Numbers Type"::"Single Ident":
+                PackageLine_LT.SetRange("Serial No.", IdentificationCard_PT."No.");
+            IdentificationCard_PT."Ident Numbers Type"::"Group Ident":
+                PackageLine_LT.SetRange("Lot No.", IdentificationCard_PT."No.");
+        end;
+        PackageLine_LT.LockTable();
+        if PackageLine_LT.FindFirst() then begin
+            MaxQtyForWhsShipLine_L := PackageLine_LT.Quantity;
+
+            if MaxQtyForWhsShipLine_L > 0 then
+                if MaxQtyForWhsShipLine_L > DecimalBuffer_L then begin
+                    PackageLine_LT.Quantity := PackageLine_LT.Quantity - DecimalBuffer_L;
+                    PackageLine_LT.Modify();
+                    DecimalBuffer_L := 0;
+                end else begin
+                    //Scannmenge aufteilen
+                    DecimalBuffer_L := DecimalBuffer_L - MaxQtyForWhsShipLine_L;
+                    PackageLine_LT.Delete(true);
+                end;
+
+            if DecimalBuffer_L > 0 then
+                Error(ScanQtyTooHighErr, DecimalBuffer_L);
+
+        end else
+            Error(EANDoesNotExistInWHSShipmentErr, IdentificationCard_PT."No.", PackageHeader_PT."No.");
+    end;
+
     procedure CreatePackageLine(PackageHeader_PT: Record "BET FN Package Header"; WhsShipLine_PT: Record "Warehouse Shipment Line"; EAN_PT: Record "BET FN EAN"; Quantity_P: Decimal)
     var
         PackageLine_LT: Record "BET FN Package Line";
@@ -228,6 +460,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
         PackageLine_LT."Shipment No." := WhsShipLine_PT."No.";
         PackageLine_LT."Shipment Line No." := WhsShipLine_PT."Line No.";
         PackageLine_LT."EAN-Code" := EAN_PT.Code;
+        PackageLine_LT."Identification Nos Type" := PackageLine_LT."Identification Nos Type"::EAN;
         PackageLine_LT."Item No." := WhsShipLine_PT."Item No.";
         PackageLine_LT."Item No. 2" := WhsShipLine_PT."BET FN Item No 2";
         PackageLine_LT."Size Run" := WhsShipLine_PT."BET FN Size Run";
@@ -244,6 +477,97 @@ codeunit 5407507 "BET FN General Scan Mgt"
         PackageLine_LT."Manual Packageline" := IsManualPackage_G;
         PackageLine_LT."Location Code" := WhsShipLine_PT."Location Code";
         OnBeforeModifyPackageLine(PackageLine_LT, WhsShipHeader_LT, WhsShipLine_PT, EAN_PT, Quantity_P, NextLineNo_L);
+        PackageLine_LT.Modify();
+    end;
+
+    procedure CreatePackageLine(PackageHeader_PT: Record "BET FN Package Header"; WhsShipLine_PT: Record "Warehouse Shipment Line"; IdentificationCard: Record "BET FN Identification Card"; Quantity_P: Decimal)
+    var
+        PackageLine_LT: Record "BET FN Package Line";
+        WhsShipHeader_LT: Record "Warehouse Shipment Header";
+        NextLineNo_L: Integer;
+    begin
+        WhsShipHeader_LT.Get(PackageHeader_PT."Shipment No.");
+        PackageLine_LT.Reset();
+        PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
+        PackageLine_LT.LockTable();
+        if PackageLine_LT.FindLast() then
+            NextLineNo_L := PackageLine_LT."Line No.";
+
+        PackageLine_LT.Init();
+        PackageLine_LT."Document No." := PackageHeader_PT."No.";
+        PackageLine_LT."Line No." := NextLineNo_L + 10000;
+        PackageLine_LT.Insert(true);
+
+        PackageLine_LT."Shipment No." := WhsShipLine_PT."No.";
+        PackageLine_LT."Shipment Line No." := WhsShipLine_PT."Line No.";
+        //PackageLine_LT."EAN-Code" := EAN_PT.Code;
+        PackageLine_LT."Identification Nos Type" := IdentificationCard."Ident Numbers Type";
+        case IdentificationCard."Ident Numbers Type" of
+            IdentificationCard."Ident Numbers Type"::"Single Ident":
+                PackageLine_LT."Serial No." := IdentificationCard."No.";
+            IdentificationCard."Ident Numbers Type"::"Group Ident":
+                PackageLine_LT."Lot No." := IdentificationCard."No.";
+        end;
+        PackageLine_LT."Item No." := WhsShipLine_PT."Item No.";
+        PackageLine_LT."Item No. 2" := WhsShipLine_PT."BET FN Item No 2";
+        PackageLine_LT."Size Run" := WhsShipLine_PT."BET FN Size Run";
+        PackageLine_LT.Colour := WhsShipLine_PT."BET FN Colour";
+        PackageLine_LT.Size := WhsShipLine_PT."BET FN Size";
+        PackageLine_LT."Variant Code" := WhsShipLine_PT."Variant Code";
+        PackageLine_LT."Sequence Size" := WhsShipLine_PT."BET FN Size Sequence";
+        PackageLine_LT.Quantity := Quantity_P;
+        PackageLine_LT."Source Type" := WhsShipLine_PT."Source Type";
+        PackageLine_LT."Source Subtype" := WhsShipLine_PT."Source Subtype";
+        PackageLine_LT."Source No." := WhsShipLine_PT."Source No.";
+        PackageLine_LT."Source Line No." := WhsShipLine_PT."Source Line No.";
+        PackageLine_LT."Source Document" := WhsShipLine_PT."Source Document";
+        PackageLine_LT."Manual Packageline" := IsManualPackage_G;
+        PackageLine_LT."Location Code" := WhsShipLine_PT."Location Code";
+        OnBeforeModifyPackageLineIdenNo(PackageLine_LT, WhsShipHeader_LT, WhsShipLine_PT, IdentificationCard, Quantity_P, NextLineNo_L);
+        PackageLine_LT.Modify();
+    end;
+
+    procedure CreatePackageLine(PackageHeader_PT: Record "BET FN Package Header"; WhsShipLine_PT: Record "Warehouse Shipment Line"; ItemReference: Record "Item Reference"; Quantity_P: Decimal)
+    var
+        PackageLine_LT: Record "BET FN Package Line";
+        WhsShipHeader_LT: Record "Warehouse Shipment Header";
+        Item: Record Item;
+        NextLineNo_L: Integer;
+    begin
+        WhsShipHeader_LT.Get(PackageHeader_PT."Shipment No.");
+        Item.get(ItemReference."Item No.");
+        PackageLine_LT.Reset();
+        PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
+        PackageLine_LT.LockTable();
+        if PackageLine_LT.FindLast() then
+            NextLineNo_L := PackageLine_LT."Line No.";
+
+        PackageLine_LT.Init();
+        PackageLine_LT."Document No." := PackageHeader_PT."No.";
+        PackageLine_LT."Line No." := NextLineNo_L + 10000;
+        PackageLine_LT.Insert(true);
+
+        PackageLine_LT."Shipment No." := WhsShipLine_PT."No.";
+        PackageLine_LT."Shipment Line No." := WhsShipLine_PT."Line No.";
+        //PackageLine_LT."EAN-Code" := EAN_PT.Code;
+        PackageLine_LT."Identification Nos Type" := item."BET FN Identification Nos Type";
+        PackageLine_LT."Reference No." := ItemReference."Reference No.";
+        PackageLine_LT."Item No." := WhsShipLine_PT."Item No.";
+        PackageLine_LT."Item No. 2" := WhsShipLine_PT."BET FN Item No 2";
+        PackageLine_LT."Size Run" := WhsShipLine_PT."BET FN Size Run";
+        PackageLine_LT.Colour := WhsShipLine_PT."BET FN Colour";
+        PackageLine_LT.Size := WhsShipLine_PT."BET FN Size";
+        PackageLine_LT."Variant Code" := WhsShipLine_PT."Variant Code";
+        PackageLine_LT."Sequence Size" := WhsShipLine_PT."BET FN Size Sequence";
+        PackageLine_LT.Quantity := Quantity_P;
+        PackageLine_LT."Source Type" := WhsShipLine_PT."Source Type";
+        PackageLine_LT."Source Subtype" := WhsShipLine_PT."Source Subtype";
+        PackageLine_LT."Source No." := WhsShipLine_PT."Source No.";
+        PackageLine_LT."Source Line No." := WhsShipLine_PT."Source Line No.";
+        PackageLine_LT."Source Document" := WhsShipLine_PT."Source Document";
+        PackageLine_LT."Manual Packageline" := IsManualPackage_G;
+        PackageLine_LT."Location Code" := WhsShipLine_PT."Location Code";
+        OnBeforeModifyPackageLineRefNo(PackageLine_LT, WhsShipHeader_LT, WhsShipLine_PT, ItemReference, Quantity_P, NextLineNo_L);
         PackageLine_LT.Modify();
     end;
 
@@ -333,10 +657,14 @@ codeunit 5407507 "BET FN General Scan Mgt"
     procedure CreateManualPackage(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; AskConfirm_P: Boolean; PrintPackageLabel_P: Boolean)
     var
         EAN_LT: Record "BET FN EAN";
+        Item: Record Item;
+        IdentificationCard: Record "BET FN Identification Card";
         PackageHeader_LT: Record "BET FN Package Header";
+        ReservationEntry_LT: Record "Reservation Entry";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
         ConfirmManagement: Codeunit "Confirm Management";
         PackageNo_L: Code[20];
+        IdentNoLoop_L: Integer;
         CreateManualPackageQst: Label 'Wouly you like to create a manual package for whs. shipment %1?', Comment = '%1';
         NoQuantitiesExistErr: Label 'No quantitites for manuel packages exists.';
         PackageCreatedMsg: Label 'Package %1 created.', Comment = '%1';
@@ -356,9 +684,34 @@ codeunit 5407507 "BET FN General Scan Mgt"
 
             repeat
                 WarehouseShipmentLine_LT.TestField("BET FN EAN Code");
-                EAN_LT.Get(WarehouseShipmentLine_LT."BET FN EAN Code");
+                Item.get(WarehouseShipmentLine_LT."Item No.");
+                case item."BET FN Identification Nos Type" of
+                    Item."BET FN Identification Nos Type"::EAN:
+                        begin
+                            EAN_LT.Get(WarehouseShipmentLine_LT."BET FN EAN Code");
+                            CreatePackageLine(PackageHeader_LT, WarehouseShipmentLine_LT, EAN_LT, WarehouseShipmentLine_LT."BET FN Quantity For Manual Pkg");
+                        end;
+                    Item."BET FN Identification Nos Type"::"Group Ident", Item."BET FN Identification Nos Type"::"Single Ident":
+                        begin
+                            ReservationEntry_LT.Reset();
+                            ReservationEntry_LT.SetRange("Source Type", WarehouseShipmentLine_LT."Source Type");  //39
+                            ReservationEntry_LT.SetRange("Source ID", WarehouseShipmentLine_LT."Source No.");
+                            ReservationEntry_LT.SetRange("Source Ref. No.", WarehouseShipmentLine_LT."Source Line No.");
+                            ReservationEntry_LT.SetRange("Reservation Status", ReservationEntry_LT."Reservation Status"::Surplus);
+                            for IdentNoLoop_L := 1 to WarehouseShipmentLine_LT."BET FN Quantity For Manual Pkg" do begin
+                                if IdentNoLoop_L = 1 then
+                                    ReservationEntry_LT.FindSet(false)
+                                else
+                                    ReservationEntry_LT.Next();
+                                if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::"Single Ident" then
+                                    IdentificationCard.get(ReservationEntry_LT."Serial No.")
+                                else
+                                    IdentificationCard.get(ReservationEntry_LT."Lot No.");
+                                CreatePackageLine(PackageHeader_LT, WarehouseShipmentLine_LT, IdentificationCard, 1);
+                            end;
+                        end;
+                end;
 
-                CreatePackageLine(PackageHeader_LT, WarehouseShipmentLine_LT, EAN_LT, WarehouseShipmentLine_LT."BET FN Quantity For Manual Pkg");
                 WarehouseShipmentLine_LT.Validate("BET FN Quantity For Manual Pkg", 0);
                 WarehouseShipmentLine_LT.Modify();
             until WarehouseShipmentLine_LT.Next() = 0;
@@ -410,6 +763,16 @@ codeunit 5407507 "BET FN General Scan Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyPackageLine(var BETFNPackageLine: Record "BET FN Package Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; WarehouseShipmentLine: Record "Warehouse Shipment Line"; BETFNEAN: Record "BET FN EAN"; Quantity: Decimal; var NextLineNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPackageLineIdenNo(PackageLine_LT: Record "BET FN Package Line"; WhsShipHeader_LT: Record "Warehouse Shipment Header"; WhsShipLine_PT: Record "Warehouse Shipment Line"; IdentificationCard: Record "BET FN Identification Card"; Quantity_P: Decimal; NextLineNo_L: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPackageLineRefNo(PackageLine_LT: Record "BET FN Package Line"; WhsShipHeader_LT: Record "Warehouse Shipment Header"; WhsShipLine_PT: Record "Warehouse Shipment Line"; ItemReference: Record "Item Reference"; Quantity_P: Decimal; NextLineNo_L: Integer)
     begin
     end;
 }

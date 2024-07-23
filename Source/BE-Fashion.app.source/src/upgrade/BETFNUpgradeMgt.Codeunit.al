@@ -254,6 +254,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             ReplaceVendorItemNoOnInSeasControllingMtx();
             UpgradeTagMgt.SetUpgradeTag(GetReplaceVendorItemNoOnInSeasControllingMtxTag());
         end;
+
+        // Replace field Tracking ID Code[20] with Tracking ID No. Text[50] in several tables
+        if not UpgradeTagMgt.HasUpgradeTag(GetReplaceTrackingIdTag()) then begin
+            ReplaceTrackingId();
+            UpgradeTagMgt.SetUpgradeTag(GetReplaceTrackingIdTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -783,6 +789,39 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         // #26370
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('Be-Fashion-26370-UpdateVendorColourDescription-20230710');
+    end;
+    #endregion
+
+    #region TrackingId
+    local procedure FieldCopy(TableNo: Integer; SourceFieldNo: Integer; DestinationFieldNo: Integer)
+    var
+        DataTransferCopyFields: DataTransfer;
+    begin
+        DataTransferCopyFields.SetTables(TableNo, TableNo);
+        DataTransferCopyFields.AddFieldValue(SourceFieldNo, DestinationFieldNo);
+        DataTransferCopyFields.CopyFields();
+    end;
+
+    local procedure ReplaceTrackingId()
+    var
+        PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        BETFNPackageHeader: Record "BET FN Package Header";
+        BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
+        BETFNPackageScanLine: record "BET FN Package Scan Line";
+    begin
+        FieldCopy(Database::"Posted Whse. Shipment Header", PostedWhseShipmentHeader.FieldNo("BET FN Last Tracking ID"), PostedWhseShipmentHeader.FieldNo("BET FN Last Tracking ID No."));
+        FieldCopy(Database::"Warehouse Shipment Header", WarehouseShipmentHeader.FieldNo("BET FN Last Tracking ID"), WarehouseShipmentHeader.FieldNo("BET FN Last Tracking ID No."));
+        FieldCopy(Database::"BET FN Package Header", BETFNPackageHeader.FieldNo("Tracking ID"), BETFNPackageHeader.FieldNo("Tracking ID No."));
+        FieldCopy(Database::"BET FN Package Header Archive", BETFNPackageHeaderArchive.FieldNo("Tracking ID"), BETFNPackageHeaderArchive.FieldNo("Tracking ID No."));
+        FieldCopy(Database::"BET FN Package Scan Line", BETFNPackageScanLine.FieldNo("Tracking ID"), BETFNPackageScanLine.FieldNo("Tracking ID No."));
+    end;
+
+    local procedure GetReplaceTrackingIdTag(): Code[250]
+    begin
+        // #32217
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-32217-ReplaceTrackingId-20240617');
     end;
     #endregion
 
@@ -2109,6 +2148,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetTransferINORDERSLineArchiveTag());
         PerCompanyUpgradeTags.Add(GetRemoveBETFNVendorItemNoFromPurchLineTag());
         PerCompanyUpgradeTags.Add(GetReplaceVendorItemNoOnInSeasControllingMtxTag());
+        PerCompanyUpgradeTags.Add(GetReplaceTrackingIdTag());
     end;
 
 }

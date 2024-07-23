@@ -101,6 +101,26 @@ page 5232553 "BET FN Package Line List"
                     ToolTip = 'Specifies the Creation Time.';
                     Visible = false;
                 }
+                field("Identification Nos Type"; Rec."Identification Nos Type")
+                {
+                    ToolTip = 'Specifies the Identification Nos Type.';
+                    Visible = false;
+                }
+                field("Serial No."; Rec."Serial No.")
+                {
+                    ToolTip = 'Specifies the Serial No.';
+                    Visible = false;
+                }
+                field("Lot No."; Rec."Lot No.")
+                {
+                    ToolTip = 'Specifies the Lot No.';
+                    Visible = false;
+                }
+                field("Reference No."; Rec."Reference No.")
+                {
+                    ToolTip = 'Specifies the Reference No.';
+                    Visible = false;
+                }
             }
         }
         area(FactBoxes)

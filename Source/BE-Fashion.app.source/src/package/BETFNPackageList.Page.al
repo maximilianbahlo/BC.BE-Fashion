@@ -50,9 +50,9 @@ page 5232552 "BET FN Package List"
                     ToolTip = 'Specifies if the package was manually created.';
                     Editable = false;
                 }
-                field("Tracking ID"; Rec."Tracking ID")
+                field("Tracking ID No."; Rec."Tracking ID No.")
                 {
-                    ToolTip = 'Specifies the Tracking ID.';
+                    ToolTip = 'Specifies the Tracking ID No.';
                 }
                 field("Package was weighted"; Rec."Package was weighted")
                 {

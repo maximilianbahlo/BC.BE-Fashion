@@ -50,9 +50,9 @@ page 5232550 "BET FN Package"
                 {
                     ToolTip = 'Specifies the Shipping Unit.';
                 }
-                field("Tracking ID"; Rec."Tracking ID")
+                field("Tracking ID No."; Rec."Tracking ID No.")
                 {
-                    ToolTip = 'Specifies the Tracking ID.';
+                    ToolTip = 'Specifies the Tracking ID number.';
                 }
                 field("Created Date"; Rec."Created Date")
                 {

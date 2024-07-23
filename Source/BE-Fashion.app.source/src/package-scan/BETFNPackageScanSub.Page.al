@@ -30,9 +30,9 @@ page 5232683 "BET FN Package Scan Sub"
                 {
                     ToolTip = 'Specifies the Warehouse Shipment No.';
                 }
-                field("Tracking ID"; Rec."Tracking ID")
+                field("Tracking ID No."; Rec."Tracking ID No.")
                 {
-                    ToolTip = 'Specifies the Tracking ID.';
+                    ToolTip = 'Specifies the Tracking ID No.';
                     Visible = ShowPackageInfo;
                 }
                 field(Weight; Rec.Weight)

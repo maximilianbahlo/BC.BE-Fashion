@@ -141,6 +141,26 @@ table 5079416 "BET FN Package Line"
         {
             Caption = 'Manual Packageline';
         }
+        field(5407510; "Identification Nos Type"; Option)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Ident Numbers Type';
+            InitValue = EAN;
+            OptionCaption = 'Default,Single Ident,Group Ident,EAN';
+            OptionMembers = Default,"Single Ident","Group Ident",EAN;
+        }
+        field(5407511; "Serial No."; Code[50])
+        {
+            Caption = 'Serial No.';
+        }
+        field(5407512; "Lot No."; Code[50])
+        {
+            Caption = 'Lot No.';
+        }
+        field(5407513; "Reference No."; Code[50])
+        {
+            Caption = 'Reference No.';
+        }
     }
 
     keys

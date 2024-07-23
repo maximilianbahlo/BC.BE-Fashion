@@ -82,10 +82,10 @@ page 5407514 "BET FN Scanpage Package Stats"
                         //DecimalPlaces = 0:2;
                         Editable = false;
                     }
-                    field("Tracking ID"; PackageHeader_GT."Tracking ID")
+                    field("Tracking ID No."; PackageHeader_GT."Tracking ID No.")
                     {
-                        ToolTip = 'Specifies the Tracking ID.';
-                        Caption = 'Tracking ID';
+                        ToolTip = 'Specifies the Tracking ID number.';
+                        Caption = 'Tracking ID No.';
                         Editable = false;
                     }
                 }

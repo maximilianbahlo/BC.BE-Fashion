@@ -181,7 +181,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         // ...BEDAV SF 15.03.16
 
         // [shipping-label]
-        PostedWhseShipmentHeader_PT."BET FN Last Tracking ID" := WhseShptHeader_PT."BET FN Last Tracking ID";
+        PostedWhseShipmentHeader_PT."BET FN Last Tracking ID No." := WhseShptHeader_PT."BET FN Last Tracking ID No.";
 
         // [pmde]
         PostedWhseShipmentHeader_PT."BET FN Picking Type" := WhseShptHeader_PT."BET FN Picking Type"; //beterna SFI 09.04.20

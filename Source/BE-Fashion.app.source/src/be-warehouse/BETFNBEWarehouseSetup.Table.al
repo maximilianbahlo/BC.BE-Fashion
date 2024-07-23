@@ -239,6 +239,27 @@ table 5232650 "BET FN BE Warehouse Setup"
             Description = 'beterna THK 06.05.20 PMDE';
             TableRelation = "Warehouse Journal Batch".Name where("Journal Template Name" = field("Whse. Cor. J. Template"));
         }
+        field(38; "Main ScanPage enable Ident No."; Boolean)
+        {
+            Caption = 'Main ScanPage enable Ident No.';
+        }
+        field(39; "Main ScanPage enable Ref. No."; Boolean)
+        {
+            Caption = 'Main ScanPage enable Reference No.';
+        }
+        field(40; "Main ScanPage Default ShipUnit"; Code[10])
+        {
+            Caption = 'Main ScanPage Default Shipping Unit';
+            TableRelation = "BET FN Shipping Unit";
+        }
+        field(41; "ShipScanPage Print Pack.DefLbl"; Boolean)
+        {
+            Caption = 'Shipment ScanPage print Package Default Label';
+        }
+        field(42; "ShipScanPage select open Pack."; Boolean)
+        {
+            Caption = 'Shipment ScanPage automatically reselect the last open package if a Whse. Shipment is scanned';
+        }
         field(600; "Mulit Order Max.No.Of.Pos.Whse"; Integer)
         {
             Caption = 'Mulit Order Max. No. Of. Positiones in Whse. Shipments';

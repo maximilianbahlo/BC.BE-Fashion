@@ -69,7 +69,14 @@ table 5079423 "BET FN Package Header Archive"
         }
         field(30; "Tracking ID"; Code[20])
         {
+            ObsoleteTag = '23.3';
+            ObsoleteReason = '#32217 Pending - field too short for most tracking numbers';
+            ObsoleteState = Pending;
             Caption = 'Tracking ID';
+        }
+        field(31; "Tracking ID No."; Text[50])
+        {
+            Caption = 'Tracking ID No.';
         }
         field(40; "Shipping Unit"; Code[10])
         {
