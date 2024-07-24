@@ -47,6 +47,16 @@ page 5232567 "BET FN Package Archive"
                         ToolTip = 'Specifies the Weight.';
                         Editable = false;
                     }
+                    field("Tracking ID"; Rec."Tracking ID")
+                    {
+                        ObsoleteTag = '23.3';
+                        ObsoleteReason = '#32217 Pending - field too short for most tracking numbers';
+                        ObsoleteState = Pending;
+                        ToolTip = 'Specifies the Tracking ID No.';
+                        Editable = false;
+                        Visible = false;
+                        Importance = Promoted;
+                    }
                     field("Tracking ID No."; Rec."Tracking ID No.")
                     {
                         ToolTip = 'Specifies the Tracking ID No.';

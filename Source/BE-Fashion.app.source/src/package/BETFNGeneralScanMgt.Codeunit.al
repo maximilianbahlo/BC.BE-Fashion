@@ -72,7 +72,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
         OnAfterFillAddionalFieldsPackageHeader(WarehouseShipmentHeader_LT, PackageHeader_PT);
     end;
 
-    procedure ScanEANToPackage(PackageHeader_PT: Record "BET FN Package Header"; EAN_P: Code[20]; Quantity_P: Decimal)
+    procedure ScannEANToPackage(PackageHeader_PT: Record "BET FN Package Header"; EAN_P: Code[20]; Quantity_P: Decimal)
     var
         EAN_LT: Record "BET FN EAN";
         WhsShipHeader_LT: Record "Warehouse Shipment Header";

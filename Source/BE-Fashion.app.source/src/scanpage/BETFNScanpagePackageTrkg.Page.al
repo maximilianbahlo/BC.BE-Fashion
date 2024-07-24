@@ -68,6 +68,16 @@ page 5407517 "BET FN Scanpage Package Trkg"
                         Style = Strong;
                         StyleExpr = true;
                     }
+                    field("Tracking ID"; PackageHeader_GT."Tracking ID")
+                    {
+                        ObsoleteTag = '23.3';
+                        ObsoleteReason = '#32217 Pending - field too short for most tracking numbers';
+                        ObsoleteState = Pending;
+                        ToolTip = 'Specifies the Tracking ID number.';
+                        Caption = 'Tracking-ID No.';
+                        Editable = false;
+                        Visible = false;
+                    }
                     field("Tracking ID No."; PackageHeader_GT."Tracking ID No.")
                     {
                         ToolTip = 'Specifies the Tracking ID number.';

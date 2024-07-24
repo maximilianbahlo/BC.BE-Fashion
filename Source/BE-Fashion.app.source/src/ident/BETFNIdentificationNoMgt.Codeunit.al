@@ -8,12 +8,12 @@ codeunit 5079473 "BET FN Identification No Mgt"
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
 
-    procedure InsertReservationEntry(Variant_PV: Variant; IdentCard_PT: Record "BET FN Identification Card"; Quantity_P: Decimal): boolean
+    procedure InsertReservationEntry(Variant_PV: Variant; IdentCard_PT: Record "BET FN Identification Card"; Quantity_P: Decimal)
     begin
-        exit(InsertReservationEntry(Variant_PV, IdentCard_PT, Quantity_P, true));
+        InsertReservationEntry(Variant_PV, IdentCard_PT, Quantity_P, true);
     end;
 
-    procedure InsertReservationEntry(Variant_PV: Variant; IdentCard_PT: Record "BET FN Identification Card"; Quantity_P: Decimal; ShowErrorIfEntryExists_P: boolean): boolean
+    procedure InsertReservationEntry(Variant_PV: Variant; IdentCard_PT: Record "BET FN Identification Card"; Quantity_P: Decimal; ShowErrorIfEntryExists_P: boolean)
     var
         ItemJournalLine_LT: Record "Item Journal Line";
         PurchaseLine_LT: Record "Purchase Line";
@@ -38,13 +38,13 @@ codeunit 5079473 "BET FN Identification No Mgt"
             Database::"Purchase Line":
                 begin
                     RecordRef_LRR.SetTable(PurchaseLine_LT);
-                    exit(CreateEntryFromPurchase(PurchaseLine_LT, IdentCard_PT, Quantity_P, ShowErrorIfEntryExists_P));
+                    CreateEntryFromPurchase(PurchaseLine_LT, IdentCard_PT, Quantity_P, ShowErrorIfEntryExists_P);
                 end;
 
             Database::"Sales Line":
                 begin
                     RecordRef_LRR.SetTable(SalesLine_LT);
-                    exit(CreateEntryFromSale(SalesLine_LT, IdentCard_PT, Quantity_P, ShowErrorIfEntryExists_P));
+                    CreateEntryFromSale(SalesLine_LT, IdentCard_PT, Quantity_P, ShowErrorIfEntryExists_P);
                 end;
 
             Database::"Transfer Line":
@@ -52,15 +52,15 @@ codeunit 5079473 "BET FN Identification No Mgt"
                     RecordRef_LRR.SetTable(TransferLine_LT);
 
                     if not CreateEntryFromTransfer(TransferLine_LT, IdentCard_PT, Quantity_P, 1, ShowErrorIfEntryExists_P) then
-                        exit(false); //Outbound
-                    exit(CreateEntryFromTransfer(TransferLine_LT, IdentCard_PT, Quantity_P, 0, ShowErrorIfEntryExists_P)); //Inbound
+                        exit; //Outbound
+                    CreateEntryFromTransfer(TransferLine_LT, IdentCard_PT, Quantity_P, 0, ShowErrorIfEntryExists_P); //Inbound
                 end;
 
             Database::"Item Journal Line":
                 begin
                     RecordRef_LRR.SetTable(ItemJournalLine_LT);
 
-                    exit(CreateEntryFromItemJrl(ItemJournalLine_LT, IdentCard_PT, Quantity_P));
+                    CreateEntryFromItemJrl(ItemJournalLine_LT, IdentCard_PT, Quantity_P);
                 end;
 
             else

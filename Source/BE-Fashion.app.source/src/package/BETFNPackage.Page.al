@@ -50,6 +50,14 @@ page 5232550 "BET FN Package"
                 {
                     ToolTip = 'Specifies the Shipping Unit.';
                 }
+                field("Tracking ID"; Rec."Tracking ID")
+                {
+                    ObsoleteTag = '23.3';
+                    ObsoleteReason = '#32217 Pending - field too short for most tracking numbers';
+                    ObsoleteState = Pending;
+                    ToolTip = 'Specifies the Tracking ID number.';
+                    Visible = false;
+                }
                 field("Tracking ID No."; Rec."Tracking ID No.")
                 {
                     ToolTip = 'Specifies the Tracking ID number.';

@@ -30,6 +30,14 @@ page 5232683 "BET FN Package Scan Sub"
                 {
                     ToolTip = 'Specifies the Warehouse Shipment No.';
                 }
+                field("Tracking ID"; Rec."Tracking ID")
+                {
+                    ObsoleteTag = '23.3';
+                    ObsoleteReason = '#32217 Pending - field too short for most tracking numbers';
+                    ObsoleteState = Pending;
+                    ToolTip = 'Specifies the Tracking ID No.';
+                    Visible = false;
+                }
                 field("Tracking ID No."; Rec."Tracking ID No.")
                 {
                     ToolTip = 'Specifies the Tracking ID No.';

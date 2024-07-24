@@ -1291,7 +1291,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                         exit;
                     end;
                     EAN_GT := EAN_LT;
-                    GeneralScanMgt_LC.ScanEANToPackage(PackageHeader_GT, EAN_GT.Code, Multiplier_G);
+                    GeneralScanMgt_LC.ScannEANToPackage(PackageHeader_GT, EAN_GT.Code, Multiplier_G);
                     Hint_G := StrSubstNo(QtyOfItemScannedTxt, Multiplier_G, Item_GT."No.");
                     UpdateQuantities();
                     ClearValues(3);

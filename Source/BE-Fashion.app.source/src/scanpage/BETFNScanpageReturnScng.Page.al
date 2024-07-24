@@ -942,7 +942,7 @@ page 5407510 "BET FN Scanpage Return Scng"
         exit(true);
     end;
 
-    procedure ReducePackageEan()
+    procedure ReducePackage()
     var
         PackageLine_LT: Record "BET FN Package Line";
         LogisticMgt_LC: Codeunit "BET FN General Scan Mgt";
@@ -1173,7 +1173,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                         exit;
                     end;
                     EAN_GT := EAN_LT;
-                    ReducePackageEan();
+                    ReducePackage();
                     Hint_G := StrSubstNo(ItemQtyCanceledTxt, Multiplier_G, Item_GT."No.");
                     UpdateQuantities();
                     ClearValues(3);
