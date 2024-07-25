@@ -379,9 +379,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
         ItemVariant_LT.Reset();
         ItemVariant_LT.SetRange("Item No.", PurchLine_PT."No.");
-        if ItemVariant_LT.Find('-') and (ItemVariant_LT.Next() = 0) then
-            PurchLine_PT.Validate("Variant Code", ItemVariant_LT.Code)
-        else begin
+        if ItemVariant_LT.Find('-') and (ItemVariant_LT.Next() = 0) then begin
+            PurchLine_PT.Validate("Variant Code", ItemVariant_LT.Code);
+            PurchLine_PT.UpdateDirectUnitCost(PurchLine_PT.FieldNo("No."));
+        end else begin
             ColoursAssigned_LT.Reset();
             ColoursAssigned_LT.SetRange("Item No.", PurchLine_PT."No.");
             if ColoursAssigned_LT.Find('-') and (ColoursAssigned_LT.Next() = 0) then begin
