@@ -45,7 +45,7 @@ codeunit 92006 "BET FN Library - Purchase"
 
         for Counter := 1 to 1 + LibraryRandom.RandInt(8) do begin
             BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
-            CreatePurchaseLine_FN(PurchaseLine, PurchaseHeader, PurchaseLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), 0);
+            CreatePurchaseLine_FN(PurchaseLine, PurchaseHeader, PurchaseLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandIntInRange(5, 100), 0);
         end;
     end;
 
