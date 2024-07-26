@@ -1551,6 +1551,9 @@ codeunit 92019 "BET FN Create FN Demo Data"
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'UMSCHICHT', 'Umschichtungsbelege', true, false, '1001', '1999');
         BETFNFashionSetup.Redistribution := NoSeries.Code;
 
+        Clear(NoSeries);
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'SCANNBELEG', 'Scanbeleg', true, false, 'SB000001', 'SB999991');
+        BETFNFashionSetup."Scan Check Nos." := NoSeries.Code;
         // Clear(NoSeries);
         // LibraryInventoryFN.CreateNoSeriesCode(NoSeries, '', '', true, false, '1001', '1999');
         // FashionSetup."Group Ident Nos." := NoSeries.Code;
