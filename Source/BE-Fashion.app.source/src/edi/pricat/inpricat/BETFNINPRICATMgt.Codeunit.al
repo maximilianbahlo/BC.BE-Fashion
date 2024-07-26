@@ -1108,14 +1108,20 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
     end;
 
-    procedure CheckEanItemVariantExists(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"): Boolean
+    procedure CheckEanItemVariantExists(var INPRICATLine_PT: Record "BET FN IN PRICAT Line") Result : Boolean
     var
         EAN2_LT: Record "BET FN EAN";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCheckEanItemVariantExists(INPRICATLine_PT,Result,IsHandled);
+        if IsHandled then
+            exit(Result);
+
         // BEDAV MR CZ 01.10.15
 
         EDIErrorCodesSetup_LT.Get();
@@ -1260,6 +1266,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         INPRICATLine2_LT: Record "BET FN IN PRICAT Line";
         INPRICATLine_LT: Record "BET FN IN PRICAT Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        IsHandled: Boolean;
     begin
         Clear(ErrorText_P);
 
@@ -1277,30 +1284,34 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         INPRICATLine_PT.Get(INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.");
 
-        INPRICATLine_LT.Reset();
-        INPRICATLine_LT.SetCurrentKey("EAN (internal)", "GLN Vendor", "GLN Customer");
-        INPRICATLine_LT.SetRange("GLN Customer", INPRICATLine_PT."GLN Customer");
-        INPRICATLine_LT.SetRange("GLN Vendor", INPRICATLine_PT."GLN Vendor");
-        INPRICATLine_LT.SetRange("EAN (internal)", INPRICATLine_PT."EAN (internal)");
+        IsHandled := false;        
+        OnProcessInPricatLineOnBeforeDeleteINPRICATLLines(INPRICATLine_LT,IsHandled);
+        if not IsHandled then begin
+            INPRICATLine_LT.Reset();
+            INPRICATLine_LT.SetCurrentKey("EAN (internal)", "GLN Vendor", "GLN Customer");
+            INPRICATLine_LT.SetRange("GLN Customer", INPRICATLine_PT."GLN Customer");
+            INPRICATLine_LT.SetRange("GLN Vendor", INPRICATLine_PT."GLN Vendor");
+            INPRICATLine_LT.SetRange("EAN (internal)", INPRICATLine_PT."EAN (internal)");
 
-        if not INPRICATLine_LT.FindSet(true) then
-            exit(true);
+            if not INPRICATLine_LT.FindSet(true) then
+                exit(true);
 
-        repeat
-            INPRICATLine2_LT := INPRICATLine_LT;
+            repeat
+                INPRICATLine2_LT := INPRICATLine_LT;
 
-            // the current line has already been adjusted in processing
-            if (INPRICATLine2_LT."Document No." <> INPRICATLine_PT."Document No.") or (INPRICATLine2_LT."Line No." <> INPRICATLine_PT."Line No.") then begin
-                INPRICATLine2_LT."Item No. (internal)" := INPRICATLine_PT."Item No. (internal)";
-                INPRICATLine2_LT."Variant Code (internal)" := INPRICATLine_PT."Variant Code (internal)";
-                INPRICATLine2_LT."EAN created" := INPRICATLine_PT."EAN created";
-                INPRICATLine2_LT."EAN Creation Date" := INPRICATLine_PT."EAN Creation Date";
-                INPRICATLine2_LT."EAN Creation Time" := INPRICATLine_PT."EAN Creation Time";
-                INPRICATLine2_LT.Modify();
-            end;
+                // the current line has already been adjusted in processing
+                if (INPRICATLine2_LT."Document No." <> INPRICATLine_PT."Document No.") or (INPRICATLine2_LT."Line No." <> INPRICATLine_PT."Line No.") then begin
+                    INPRICATLine2_LT."Item No. (internal)" := INPRICATLine_PT."Item No. (internal)";
+                    INPRICATLine2_LT."Variant Code (internal)" := INPRICATLine_PT."Variant Code (internal)";
+                    INPRICATLine2_LT."EAN created" := INPRICATLine_PT."EAN created";
+                    INPRICATLine2_LT."EAN Creation Date" := INPRICATLine_PT."EAN Creation Date";
+                    INPRICATLine2_LT."EAN Creation Time" := INPRICATLine_PT."EAN Creation Time";
+                    INPRICATLine2_LT.Modify();
+                end;
 
-            INPRICATLine2_LT.Delete(true);
-        until INPRICATLine_LT.Next() = 0;
+                INPRICATLine2_LT.Delete(true);
+            until INPRICATLine_LT.Next() = 0;
+        end;
 
         exit(true);
     end;
@@ -2172,6 +2183,16 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCheckINPRICATLineBeforePRICATLineModify(var BETFNINPRICATHeader: Record "BET FN IN PRICAT Header"; var BETFNINPRICATLine: Record "BET FN IN PRICAT Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckEanItemVariantExists(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnProcessInPricatLineOnBeforeDeleteINPRICATLLines(BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; var IsHandled: Boolean)
     begin
     end;
 }

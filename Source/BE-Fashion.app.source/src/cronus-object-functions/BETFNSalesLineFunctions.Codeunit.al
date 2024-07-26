@@ -194,7 +194,13 @@ codeunit 5079401 "BET FN Sales Line Functions"
     procedure GetEAN_FN(var SalesLine_PT: Record "Sales Line"): Boolean
     var
         EAN_LT: Record "BET FN EAN";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeGetEANFromSalesLine(SalesLine_PT,IsHandled);
+        if IsHandled then
+            exit;
+
         // beterna KWE 06.08.2019
         // Übernommen aus TAB37
         if ((SalesLine_PT."BET FN Identification Nos Type" <> SalesLine_PT."BET FN Identification Nos Type"::Default) and (SalesLine_PT."Variant Code" = '')) or (SalesLine_PT.Type <> SalesLine_PT.Type::Item) then
@@ -857,7 +863,14 @@ codeunit 5079401 "BET FN Sales Line Functions"
     end;
 
     procedure SetEANCode(var SalesLine_PT: Record "Sales Line"; xSalesLine_PT: Record "Sales Line")
+    var
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeSetEANCode(SalesLine_PT,xSalesLine_PT,IsHandled);
+        if IsHandled then
+            exit;
+
         // beterna SKe 17.09.2019
         // Set EAN code for item variant
         if SalesLine_PT."Variant Code" <> xSalesLine_PT."Variant Code" then
@@ -1009,6 +1022,16 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
         if not BETFNOrderType."Check Availability" then
             IsHandled := true;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetEANFromSalesLine(var SalesLine_PT: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetEANCode(var SalesLine_PT: Record "Sales Line"; xSalesLine_PT: Record "Sales Line"; var IsHandled: Boolean)
+    begin
     end;
 
     [IntegrationEvent(false, false)]

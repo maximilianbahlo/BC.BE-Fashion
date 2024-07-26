@@ -77,7 +77,12 @@ table 5138666 "BET FN Calculation Header"
             var
                 CalcHeader_LT: Record "BET FN Calculation Header";
                 CalculationActiveErr: Label 'Calculation %1 is active. Each modell can only have one active calculation.', Comment = '%1';
+                IsHandled: Boolean;
             begin
+                OnBeforeValidateStatusChange(Rec,xRec,IsHandled);
+                if IsHandled then
+                    exit;
+                    
                 if (xRec.Status <> Status) then
                     if (Status = Status::Active) then begin
                         CalcHeader_LT.Reset();
@@ -664,6 +669,11 @@ table 5138666 "BET FN Calculation Header"
             exit(true);
         end;
 
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateStatusChange(var FNCalculationHeader: Record "BET FN Calculation Header"; xFNCalculationHeader: Record "BET FN Calculation Header"; var IsHandled: Boolean)
+    begin
     end;
 }
 

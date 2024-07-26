@@ -18,7 +18,12 @@ codeunit 5138651 "BET FN Calculation Mgt"
     var
         CalcLine_LT: Record "BET FN Calculation Line";
         CalcLineTemplate_LT: Record "BET FN Calculation Template Ln";
+        IsHandled: Boolean;
     begin
+        OnBeforeCalculateTemplImpToCalculation(CalcHead_PT,CalcTempl_PT,IsHandled);
+        if IsHandled then
+            exit;
+
         CalcHead_PT.TestField(Status, CalcHead_PT.Status::Preparation);
 
         CalcLine_LT.Reset();
@@ -94,7 +99,12 @@ codeunit 5138651 "BET FN Calculation Mgt"
         Ges_L: Integer;
         I_L: Integer;
         CalculationLbl: Label 'Calculation #1####################\', Comment = '%1';
+        IsHandled: Boolean;
     begin
+        OnBeforeActualizeTemplateAtItem(CalcHeader_PT,IsHandled);
+        if IsHandled then
+            exit;
+
         if CalcHeader_PT.Find('-') then begin
             F_L.Open(CalculationLbl +
                      '@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@');
@@ -176,7 +186,12 @@ codeunit 5138651 "BET FN Calculation Mgt"
         ValueBase_L: Decimal;
         CalcColumn_L: Integer;
         i: Integer;
+        IsHandled: Boolean;
     begin
+        OnBeforeCalculateTopDown(CalcHeader_PT,IsHandled);
+        if IsHandled then
+            exit;
+
         CalcLine2_LT.Reset();
         CalcLine2_LT.SetRange("No.", CalcHeader_PT."No.");
         if CalcLine2_LT.Find('-') then
@@ -361,7 +376,12 @@ codeunit 5138651 "BET FN Calculation Mgt"
     procedure ResetAmounts(var CalculationLine_PT: Record "BET FN Calculation Line")
     var
         CalcLine_LT: Record "BET FN Calculation Line";
+        IsHandled: Boolean;
     begin
+        OnBeforeResetAmounts(CalculationLine_PT,IsHandled);
+        if IsHandled then
+            exit;
+
         if CalculationLine_PT.Modify() then; // Aufruf aus Form
 
         CalcLine_LT.Reset();
@@ -429,7 +449,12 @@ codeunit 5138651 "BET FN Calculation Mgt"
         VendNo_L: Code[20];
         Price_L: Decimal;
         i: Integer;
+        IsHandled: Boolean;
     begin
+        OnBeforeTransferMatCostToLine(CalculationHeader_PT,IsHandled);
+        if IsHandled then
+            exit;
+
         CalculationLine_LT.Reset();
         CalculationLine_LT.SetRange("No.", CalculationHeader_PT."No.");
         CalculationLine_LT.SetRange("Line Type", CalculationLine_LT."Line Type"::Ausgangswert);
@@ -637,7 +662,12 @@ codeunit 5138651 "BET FN Calculation Mgt"
         NoSalesPriceFoundErr: Label 'No sales prices found for type %1.', Comment = '%1';
         PriceFromCalcTypeNotActivatedErr: Label 'The transfer of sales prices for costing types has not been activated.';
         SalesPriceForTypeCreatedMsg: Label 'Sales Prices for type %1 have been created.', Comment = '%1';
+        IsHandled: Boolean;
     begin
+        OnBeforeCreateSalesPrice(CalculationHeader_PT,AskConfirm_P,IsHandled);
+        if IsHandled then
+            exit;
+
         //BEDAV SF 18.07.16
         if AskConfirm_P then
             if not ConfirmManagement.GetResponse(CreateSalesPriceQst, false) then
@@ -935,6 +965,36 @@ codeunit 5138651 "BET FN Calculation Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalculateTemplImpToCalculation(var BETFNCalculationHeader: Record "BET FN Calculation Header"; BETFNCalculationTmpltHdr: Record "BET FN Calculation Tmplt Hdr"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeActualizeTemplateAtItem(var BETFNCalculationHeader: Record "BET FN Calculation Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalculateTopDown(BETFNCalculationHeader: Record "BET FN Calculation Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeResetAmounts(var BETFNCalculationLine: Record "BET FN Calculation Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeTransferMatCostToLine(BETFNCalculationHeader: Record "BET FN Calculation Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSalesPrice(BETFNCalculationHeader: Record "BET FN Calculation Header"; AskConfirm: Boolean; var IsHandled: Boolean)
     begin
     end;
 }

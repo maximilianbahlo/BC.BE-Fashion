@@ -51,6 +51,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         Line_L: Text;
         ErrorResponse: Text[250];
         StartTime: Time;
+        IsHandled: Boolean;
     begin
         if TempOUTPRICATHeaderTemp_GTT.IsEmpty() then
             exit;
@@ -109,27 +110,35 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                 end;
 
                 // Datei Kopfsatz
-                RecRef_LTR.GetTable(TempOUTPRICATHeaderTemp_GTT);
-                LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(TempOUTPRICATHeaderTemp_GTT); //statt: OUTPRICATHeaderTemp_GT.FieldNo("ID Sender");
-                if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTPRICATHeaderTemp_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, EDISetup_LT."Export File Add BOM", false) then
-                    ExportFileList.Add(Line_L);
+                IsHandled := false;
+                OnExportGlobalTempRecToFileBeforeHeaderData(TempOUTPRICATHeaderTemp_GTT,ExportFileList,IsHandled);
+                if not IsHandled then begin
+                    RecRef_LTR.GetTable(TempOUTPRICATHeaderTemp_GTT);
+                    LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(TempOUTPRICATHeaderTemp_GTT); //statt: OUTPRICATHeaderTemp_GT.FieldNo("ID Sender");
+                    if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, TempOUTPRICATHeaderTemp_GTT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, EDISetup_LT."Export File Add BOM", false) then
+                        ExportFileList.Add(Line_L);
+                end;
 
                 // Positionsdaten
-                OUTPRICATLine_LT.Reset();
-                OUTPRICATLine_LT.SetRange("Document No.", TempOUTPRICATHeaderTemp_GTT."No.");
-                if OUTPRICATLine_LT.FindSet() then begin
-                    LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTPRICATLine_LT);
-                    if not HideDialog_G then
-                        DialogMgt_LC.OpenDialog(OUTPRICATLine_LT.Count(), ExportingToFileTxt);
-                    repeat
-                        RecRef_LTR.GetTable(OUTPRICATLine_LT);
-                        if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTPRICATLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, true) then
-                            ExportFileList.Add(Line_L);
+                IsHandled := false;
+                OnExportGlobalTempRecToFileBeforePositionData(TempOUTPRICATHeaderTemp_GTT,ExportFileList,IsHandled);
+                if not IsHandled then begin
+                    OUTPRICATLine_LT.Reset();
+                    OUTPRICATLine_LT.SetRange("Document No.", TempOUTPRICATHeaderTemp_GTT."No.");
+                    if OUTPRICATLine_LT.FindSet() then begin
+                        LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(OUTPRICATLine_LT);
                         if not HideDialog_G then
-                            DialogMgt_LC.UpdateDialog(0);
-                    until OUTPRICATLine_LT.Next() = 0;
-                    if not HideDialog_G then
-                        DialogMgt_LC.CloseDialog();
+                            DialogMgt_LC.OpenDialog(OUTPRICATLine_LT.Count(), ExportingToFileTxt);
+                        repeat
+                            RecRef_LTR.GetTable(OUTPRICATLine_LT);
+                            if EDIMgt_LC.CreateLine(RecRef_LTR, Line_L, OUTPRICATLine_LT.FieldNo("Record Key"), LastFieldNo_L, ConstSeparator_L, false, true) then
+                                ExportFileList.Add(Line_L);
+                            if not HideDialog_G then
+                                DialogMgt_LC.UpdateDialog(0);
+                        until OUTPRICATLine_LT.Next() = 0;
+                        if not HideDialog_G then
+                            DialogMgt_LC.CloseDialog();
+                    end;
                 end;
 
                 if not SummarizedExport_P then begin
@@ -404,6 +413,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTPRICATHeader_LT.FieldCaption("ID Receiver"));
         end;
         OnAfterCheckEDIInfoInSalesHeader(EDIExportHandler_PT, SalesHeader_PT, EDIMgt_PC);
+        OnAfterCheckEDIInfoInSalesHeader2(EDIExportHandler_PT, SalesHeader_PT, EDIMgt_PC, EDIPartner_LT, EDIErrorCodesSetup_LT, OUTPRICATHeader_LT);
     end;
 
     local procedure CheckEDIInfoInSalesLine(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesLine_PT: Record "Sales Line"; SalesHeader_PT: Record "Sales Header"; EDIMgt_PC: Codeunit "BET FN EDI Mgt")
@@ -420,6 +430,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         Parameter_L: Code[10];
         CannotBeFoundOrIsEmptyErr: Label '%1 cannot be found or is empty', Comment = '%1';
         ErrorText_L: Text;
+        IsHandled: Boolean;
     begin
         EDIErrorCodesSetup_LT.Get();
         EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesLine_PT."Sell-to Customer No.", 0);
@@ -456,12 +467,15 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         end;
 
         //EAN
-        if not EAN_LT.GetEAN_FN(SalesLine_PT."No.", SalesLine_PT."Variant Code", EAN_LT) then begin
-            EDIExportHandler_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTPRICATLine_LT.FieldCaption(EAN));
-            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                              EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTPRICATLine_LT.FieldCaption(EAN));
-        end;
+        IsHandled := false;
+        OnCheckEDIInfoInSalesLineBeforeCheckEAN(SalesLine_PT,EAN_LT,IsHandled);
+        if not IsHandled then
+            if not EAN_LT.GetEAN_FN(SalesLine_PT."No.", SalesLine_PT."Variant Code", EAN_LT) then begin
+                EDIExportHandler_PT."Has Error" := true;
+                ErrorText_L := StrSubstNo(CannotBeFoundOrIsEmptyErr, OUTPRICATLine_LT.FieldCaption(EAN));
+                EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTPRICATLine_LT.FieldCaption(EAN));
+            end;
 
         //Lieferant-Artikelnummer
         if SalesLine_PT."No." = '' then begin
@@ -591,7 +605,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
     var
         OUTPRICATHeader_LT: Record "BET FN OUT PRICAT Header";
         SalesLine_LT: Record "Sales Line";
-        LineNo_L: Integer;
+        LineNo_L: Integer;        
     begin
         CreatePRICATHeaderFromSalesHeader(OUTPRICATHeader_LT, SalesHeader_PT, EDIExportHandler_PT);
         LineNo_L := 1;
@@ -602,11 +616,13 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
 
-        if SalesLine_LT.FindSet(true) then
+        if SalesLine_LT.FindSet(true) then begin
             repeat
                 CreatePRICATLineFromSalesLine(OUTPRICATHeader_LT, LineNo_L, SalesLine_LT);
                 LineNo_L += 1;
             until SalesLine_LT.Next() = 0;
+            OnCreatePRICATFromSalesQuoteOrOrderAfterCreatePRICATLineFromSalesLine(OUTPRICATHeader_LT,SalesHeader_PT);
+        end;
     end;
 
     procedure CreatePRICATFromArchSalesOrder(SalesHeaderArchive_PT: Record "Sales Header Archive"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
@@ -735,6 +751,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         ErrorText_L: Text;
         ConstMessageName_L: Text[6];
+        IsHandled: Boolean;
     begin
         EDISetup_LT.Get();
         ConstMessageName_L := EDISetup_LT."PRICAT Message Name";
@@ -749,7 +766,10 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         //Artikel-Infos holen
         Item_LT.Get(SalesLine_PT."No.");
         ColoursAssigned_LT.Get(SalesLine_PT."No.", SalesLine_PT."BET FN Colour");
-        EAN_LT.GetEAN_FN(SalesLine_PT."No.", SalesLine_PT."Variant Code", EAN_LT);
+        IsHandled := false;
+        OnCreatePRICATLineFromSalesLineBeforeGetEAN(SalesLine_PT,EAN_LT,IsHandled);
+        if not IsHandled then
+            EAN_LT.GetEAN_FN(SalesLine_PT."No.", SalesLine_PT."Variant Code", EAN_LT);
         Season_LT.Get(SalesLine_PT."BET FN Season");
         Customer_LT.Get(SalesLine_PT."Sell-to Customer No.");
 
@@ -1096,6 +1116,35 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCheckEDIInfoInSalesHeader(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesHeader_PT: Record "Sales Header"; var EDIMgt_PC: Codeunit "BET FN EDI Mgt");
+    begin
+    end;
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckEDIInfoInSalesHeader2(var EDIExportHandler: Record "BET FN EDI Export Handler"; SalesHeader: Record "Sales Header"; var EDIMgt: Codeunit "BET FN EDI Mgt"; EDIPartner: Record "BET FN EDI Partner"; EDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup"; OUTPRICATHeader: Record "BET FN OUT PRICAT Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckEDIInfoInSalesLineBeforeCheckEAN(var SalesLine: Record "Sales Line"; var EAN: Record "BET FN EAN"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePRICATLineFromSalesLineBeforeGetEAN(var SalesLine: Record "Sales Line"; var EAN: Record "BET FN EAN"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnExportGlobalTempRecToFileBeforeHeaderData(var TempOUTPRICATHeader: Record "BET FN OUT PRICAT Header" temporary; var ExportFileList: List of [Text]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnExportGlobalTempRecToFileBeforePositionData(var TempOUTPRICATHeader: Record "BET FN OUT PRICAT Header" temporary; var ExportFileList: List of [Text]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePRICATFromSalesQuoteOrOrderAfterCreatePRICATLineFromSalesLine(var OUTPRICATHeader: Record "BET FN OUT PRICAT Header"; SalesHeader: Record "Sales Header")
     begin
     end;
 }

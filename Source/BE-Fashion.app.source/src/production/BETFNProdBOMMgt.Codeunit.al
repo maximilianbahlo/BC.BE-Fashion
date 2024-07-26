@@ -25,7 +25,12 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         i_L: Integer;
         LineNo_L: Integer;
         IngredientHasNoSizeRunErr: Label 'Ingredient has no size run.';
+        IsHandled: Boolean;
     begin
+        OnBeforeCreateMatrixSize(ProdBomNo_P,Item_PT,ProdBOMMatrixBuffer_PT,IsHandled);
+        if IsHandled then
+            exit;
+
         SizeRunsAss_LT.Reset();
         SizeRunsAss_LT.SetCurrentKey("Item No.");
         SizeRunsAss_LT.SetRange("Item No.", Item_PT."No.");
@@ -105,10 +110,15 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         end;
     end;
 
-    procedure MatrixSizeLookup(var ProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"): Code[10]
+    procedure MatrixSizeLookup(var ProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf")ReturnValue: Code[10]
     var
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
+        IsHandled: Boolean;
     begin
+        OnBeforeMatrixSizeLookup(ProdBOMMatrixBuffer_PT,IsHandled,ReturnValue);
+        if IsHandled then
+            exit(ReturnValue);
+
         SizesAssigned_LT.Reset();
         SizesAssigned_LT.SetRange("Size Run", ProdBOMMatrixBuffer_PT."Ingredient Size Run");
         if Page.RunModal(0, SizesAssigned_LT) = Action::LookupOK then
@@ -123,7 +133,12 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         RecRef_L: RecordRef;
         SizeModel_L: Code[10];
         LineNo_L: Integer;
+        IsHandled: Boolean;
     begin
+        OnBeforeMatrixSizeInsertSize(CurrentProdBOMMatrixBuffer_PT,ProdBOMMatrixBuffer_PT,SizeIngredient_P,FildNoSize_P,SizeIngredientOld_P,IsHandled);
+        if IsHandled then
+            exit;
+
         Clear(SizeModel_L);
         ProdBOMMatrixBuffer_PT.Get(CurrentProdBOMMatrixBuffer_PT."Entry No. Size");
         RecRef_L.GetTable(ProdBOMMatrixBuffer_PT);
@@ -206,7 +221,12 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         ProdBOMConsumption_LT: Record "BET FN Prod BOM Consump";
         LineNo_L: Integer;
         ElementDoesNotExistInColourErr: Label 'Element does not exist in Colour %1.', Comment = '%1';
+        IsHandled: Boolean;
     begin
+        OnBeforeMatrixColourInsertColour(ProdBOMLine_PT,IngredientColour_P,ModelNo_P,ModelColour_P,IngredientColourOld_P,IsHandled);
+        if IsHandled then
+            exit;
+
         // BEDAV USC 03.11.15 ModelColour_P, IngredientColour_P, IngredientColourOld_P Code10=>Code35
         // aus Größenverbrauchsmatrix alten Wert löschen!
         if IngredientColourOld_P <> '' then begin
@@ -283,7 +303,12 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         EntrySize_L: Integer;
         i_L: Integer;
         LineNo_L: Integer;
+        IsHandled: Boolean;
     begin
+        OnBeforeCreateMatrixConsumption(ProdBomNo_P,Item_PT,Colour_P,ProdBOMMatrix_PT,IsHandled);
+        if IsHandled then
+            exit;
+
         // BEDAV USC 03.11.15 Colour_P Code10=>Code35
         SizeRunsAss_LT.Reset();
         SizeRunsAss_LT.SetCurrentKey("Item No.");
@@ -562,7 +587,12 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         LineNo_L: Integer;
         CreateVariantPieceListLbl: Label 'Create Variant Piece List        \';
         ElementLbl: Label 'Element        #1###################\', Comment = '%1';
+        IsHandled: Boolean;
     begin
+        OnBeforeCreateProdBOMVariant(ProdBOMHeader_PT,IsHandled);
+        if IsHandled then
+            exit;
+
         // Löschen der bestehenden Variantenstückliste
         ProdBOMLine_LT.Reset();
         ProdBOMLine_LT.SetCurrentKey("Production BOM No.", "BET FN Base BOM");
@@ -651,13 +681,18 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         end;
     end;
 
-    procedure CheckIfFieldConsumptEditable(var CurrentProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; var ProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; FildNoSize_P: Integer): Boolean
+    procedure CheckIfFieldConsumptEditable(var CurrentProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; var ProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; FildNoSize_P: Integer) ReturnValue : Boolean
     var
         ProdBOMSize_LT: Record "BET FN Prod BOM Size Mtx";
         ModelVariant_LT: Record "Item Variant";
         RecRef_L: RecordRef;
         TmpSize_L: Code[10];
+        IsHandled: Boolean;
     begin
+        OnBeforeCheckIfFieldConsumptEditable(CurrentProdBOMMatrixBuffer_PT,ProdBOMMatrixBuffer_PT,FildNoSize_P,IsHandled,ReturnValue);
+        if IsHandled then
+            exit(ReturnValue);
+
         if CurrentProdBOMMatrixBuffer_PT."Line Type" = CurrentProdBOMMatrixBuffer_PT."Line Type"::Size then
             exit(false);
 
@@ -802,7 +837,12 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         ItemVariant_LT: Record "Item Variant";
         ProdBOMLine_LT: Record "Production BOM Line";
         LineNo_L: Integer;
+        IsHandled: Boolean;
     begin
+        OnBeforeInitIngridSizeIfOnlyOneSize(ProdBomHeader_PT,IsHandled);
+        if IsHandled then
+            exit;
+
         // wenn Komponenten nur eine Größe haben, dann diese sofort zurodnen
         ProdBOMLine_LT.Reset();
         ProdBOMLine_LT.SetCurrentKey("Production BOM No.", "BET FN Base BOM");
@@ -980,7 +1020,12 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         ProductionBOMLine_LT: Record "Production BOM Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         InitialiseColoursTxt: Label 'Farben initialisieren';
+        IsHandled: Boolean;
     begin
+        OnBeforeInitializeColour(ProductionHeader_PT,ProductionBOMLine_PT,IsHandled);
+        if IsHandled then
+            exit;
+
         ColoursAssignedBOM_LT.Reset();
         ColoursAssignedBOM_LT.SetRange(ColoursAssignedBOM_LT."Item No.", ProductionHeader_PT."BET FN Model No");
         if ColoursAssignedBOM_LT.Find('-') then begin
@@ -1005,6 +1050,51 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
             until ColoursAssignedBOM_LT.Next() = 0;
             DialogMgt_LC.CloseDialog();
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateMatrixConsumption(ProdBomNo: Code[20]; Item: Record Item; Colour: Code[35]; var BETFNProdBOMMtxBuf: Record "BET FN Prod BOM Mtx Buf"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateMatrixSize(ProdBomNo: Code[20]; Item: Record Item; var BETFNProdBOMMtxBuf: Record "BET FN Prod BOM Mtx Buf"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeMatrixColourInsertColour(var ProductionBOMLine: Record "Production BOM Line"; IngredientColour: Code[35]; ModelNo: Code[20]; ModelColour: Code[35]; IngredientColourOld: Code[35]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeMatrixSizeInsertSize(var CurrentBETFNProdBOMMtxBuf: Record "BET FN Prod BOM Mtx Buf"; var BETFNProdBOMMtxBuf: Record "BET FN Prod BOM Mtx Buf"; SizeIngredient: Code[10]; FieldNoSize: Integer; SizeIngredientOld: Code[10]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckIfFieldConsumptEditable(var CurrentBETFNProdBOMMtxBuf: Record "BET FN Prod BOM Mtx Buf"; var BETFNProdBOMMtxBuf: Record "BET FN Prod BOM Mtx Buf"; FieldNoSize: Integer; var IsHandled: Boolean; var ReturnValue: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateProdBOMVariant(ProductionBOMHeader: Record "Production BOM Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInitializeColour(ProductionBOMHeader: Record "Production BOM Header"; ProductionBOMLine: Record "Production BOM Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInitIngridSizeIfOnlyOneSize(ProductionBOMHeader: Record "Production BOM Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeMatrixSizeLookup(var BETFNProdBOMMtxBuf: Record "BET FN Prod BOM Mtx Buf"; var IsHandled: Boolean; var ReturnValue: Code[10])
+    begin
     end;
 }
 

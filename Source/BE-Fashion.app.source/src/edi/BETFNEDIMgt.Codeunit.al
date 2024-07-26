@@ -410,12 +410,18 @@ codeunit 5079459 "BET FN EDI Mgt"
             exit('');
     end;
 
-    procedure ConvertInternalPrice(InternalPrice_P: Decimal): Text[30]
+    procedure ConvertInternalPrice(InternalPrice_P: Decimal) Result: Text[30]
     var
         DecLength_L: Integer;
         Multiplicator_L: Integer;
         Filler_L: Text[2];
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeConvertInternalPrice(InternalPrice_P,Result,IsHandled);
+        if IsHandled then
+            exit;
+        
         DecLength_L := StrLen(Format(InternalPrice_P)) - StrLen(Format(Round(InternalPrice_P, 1, '<'))) - 1;
 
         // BEDAV USC 17.10.14...
@@ -1376,12 +1382,18 @@ codeunit 5079459 "BET FN EDI Mgt"
         exit(UnitOfMeasure_LT.Code);
     end;
 
-    procedure GetVATID(ParticipantType_P: Integer; InternalParticipantNo_P: Code[20]; ReturnOwnVATID_P: Boolean): Text[20]
+    procedure GetVATID(ParticipantType_P: Integer; InternalParticipantNo_P: Code[20]; ReturnOwnVATID_P: Boolean) Result: Text[20]
     var
         CompanyInfo_LT: Record "Company Information";
         Customer_LT: Record Customer;
         Vendor_LT: Record Vendor;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeGetVATID(ParticipantType_P,InternalParticipantNo_P,ReturnOwnVATID_P,Result,IsHandled);
+        if IsHandled then
+            exit;
+
         if ReturnOwnVATID_P then begin
             CompanyInfo_LT.Get();
             CompanyInfo_LT.TestField("VAT Registration No.");
@@ -2230,4 +2242,16 @@ codeunit 5079459 "BET FN EDI Mgt"
     local procedure OnGetEdiMessageTypeElseCase(MessageType: Text; BETFNEDISetup: Record "BET FN EDI Setup"; var Result: Enum "BET FN EDI Ev. Jnl. Doc. Type"; var IsHandled: Boolean)
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeConvertInternalPrice(InternalPrice: Decimal; var Result: Text[30]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetVATID(ParticipantType : Integer;InternalParticipantNo : Code[20];ReturnOwnVATID : Boolean;VAR Result : Text[20];VAR IsHandled : Boolean)
+    begin
+    end;
+
+    
 }

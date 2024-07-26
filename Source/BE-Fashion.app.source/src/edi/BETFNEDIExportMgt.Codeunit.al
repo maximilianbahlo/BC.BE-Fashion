@@ -169,6 +169,10 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         if IsHandled then
             exit;
 
+        OnBeforeCheckSendEdiDocument2(SourceType_P, SourceSubtype_P, SourceNo_P, EDIDocumentType_P, IsManualCall_P, CalledBy_P, ErrorText_P, Result, IsHandled);
+        if IsHandled then
+            exit(Result);
+
         if not EDISetup_LT.Get() then begin
             ErrorText_P := StrSubstNo(DoesNotExist2Err, EDISetup_LT.TableCaption());
             exit(false);
@@ -1430,9 +1434,15 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     end;
 
     procedure ProcessEntryForExport(var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
+    var
+        IsHandled: Boolean;
     begin
         // Exportiert für alle Datensätze, die Status = Status::Export haben die Export-Container....
         // Manueller Aufruf aus der Liste heraus
+        IsHandled := false;
+        OnBeforeProcessEntryForExport(EDIExportHandler_PT,IsHandled);
+        if IsHandled then
+            exit;
 
         EDIExportHandler_PT.SetRange(Status, EDIExportHandler_PT.Status::Export);
         // 0. OUT ORDERS
@@ -1664,8 +1674,19 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     begin
     end;
 
+    [Obsolete('Missing return paramater "Result". Use OnBeforeCheckSendEdiDocument2 instead','24.1')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckSendEdiDocument(SourceType: Integer; SourceSubtype: Integer; SourceNo: Code[20]; EDIDocumentType: Integer; IsManualCall: Boolean; CalledBy: Option; var ErrorText: Text; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckSendEdiDocument2(SourceType: Integer; SourceSubtype: Integer; SourceNo: Code[20]; EDIDocumentType: Integer; IsManualCall: Boolean; CalledBy: Option; var ErrorText: Text; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessEntryForExport(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; var IsHandled: Boolean)
     begin
     end;
 }

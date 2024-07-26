@@ -140,7 +140,13 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
     procedure DeleteLinksForOrderSalesLines(var SalesLine_PT: Record "Sales Line")
     var
         SalesLine_LT: Record "Sales Line";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeDeleteLinksForOrderSalesLines(SalesLine_PT,IsHandled);
+        if IsHandled then
+            exit;
+
         // beterna SKe 09.09.2019
         // clear links on linked sales line
         if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Order) and (SalesLine_PT."BET FN From Return Order No" <> '') then begin
@@ -154,7 +160,13 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
     procedure DeleteLinksForReturnOrderSalesLines(var SalesLine_PT: Record "Sales Line")
     var
         SalesLine_LT: Record "Sales Line";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeDeleteLinksForReturnOrderSalesLines(SalesLine_PT,IsHandled);
+        if IsHandled then
+            exit;
+
         // beterna SKe 09.09.2019
         // clear links on linked sales line
         if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::"Return Order") and (SalesLine_PT."BET FN Substitute Order No" <> '') then begin
@@ -163,6 +175,16 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
             SalesLine_LT."BET FN From Return Order Ln No" := 0;
             SalesLine_LT.Modify();
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeDeleteLinksForOrderSalesLines(var SalesLine_PT: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeDeleteLinksForReturnOrderSalesLines(var SalesLine_PT: Record "Sales Line"; var IsHandled: Boolean)
+    begin
     end;
 }
 
