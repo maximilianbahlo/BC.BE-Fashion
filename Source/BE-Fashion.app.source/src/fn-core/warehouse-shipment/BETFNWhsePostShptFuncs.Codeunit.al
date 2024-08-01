@@ -61,9 +61,10 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
 
         PackageLine_LT.CalcSums(Quantity);
 
-        if PackageLine_LT.Quantity < WhsShipHeader_PT."BET FN Total Quantity Outstd" then
-            if not ConfirmManagement.GetResponse(StrSubstNo(QuantityWhseShipmentQst, WhsShipHeader_PT."BET FN Total Quantity Outstd", PackageLine_LT.Quantity), false) then
-                Error(CancelledByUserErr);
+        if GuiAllowed then
+            if PackageLine_LT.Quantity < WhsShipHeader_PT."BET FN Total Quantity Outstd" then
+                if not ConfirmManagement.GetResponse(StrSubstNo(QuantityWhseShipmentQst, WhsShipHeader_PT."BET FN Total Quantity Outstd", PackageLine_LT.Quantity), false) then
+                    Error(CancelledByUserErr);
     end;
 
     /// <summary>
