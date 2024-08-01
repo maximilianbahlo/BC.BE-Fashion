@@ -604,9 +604,9 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
         Editable_G: Boolean;
         SizeFieldsStyle_G: Text;
         SizeCaption_G: array[40] of Text[30];
-        DateFilter_G: Text[1024];
-        DocumentNoFilter_G: Text[1024];
-        LocationFilter_G: Text[1024];
+        DateFilter_G: Text;
+        DocumentNoFilter_G: Text;
+        LocationFilter_G: Text;
 
     procedure ShowSize(WarehouseReceiptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx")
     var
@@ -641,7 +641,7 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
 
     procedure SetAllQuantities()
     begin
-        WhseReceiptLineMatrixMgmt_GC.SetShipToAllQuantities(Rec, LocationFilter_G, DocumentNoFilter_G, DateFilter_G);
+        WhseReceiptLineMatrixMgmt_GC.SetShipToAllQuantitiesNew(Rec, LocationFilter_G, DocumentNoFilter_G, DateFilter_G);
     end;
 
     procedure SetOrderQuantities()
@@ -654,6 +654,7 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
         WhseReceiptLineMatrixMgmt_GC.DisbandReceiptLineMatrix(Rec, WHRL_R_L);
     end;
 
+    [Obsolete('#32269 Pending removal - Parameter length 1024/100->Inf. ', '24.2')]
     procedure SetFilters(WHRL_LT: Record "Warehouse Receipt Line"; LocationFilter_L: Text[1024]; DocumentNoFilter_L: Text[1024]; DateFilter_L: Text[1024]): Boolean
     var
         WarehouseReceiptLineMatrix_LT: Record "BET FN Warehouse Rcpt Ln Mtx";
@@ -680,6 +681,33 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                                                  WarehouseReceiptLineMatrix_LT."Line Type"::Outstanding);
         WarehouseReceiptLineMatrix_LT.ModifyAll("Skip Line", false);
     end;
+
+    procedure SetFiltersNEW(WarehouseReceiptLine: Record "Warehouse Receipt Line"; LocationFilter: Text; DocumentNoFilter: Text; DateFilter: Text): Boolean
+    var
+        WarehouseReceiptLineMatrix: Record "BET FN Warehouse Rcpt Ln Mtx";
+    begin
+        LocationFilter_G := LocationFilter;
+        DocumentNoFilter_G := DocumentNoFilter;
+        DateFilter_G := DateFilter;
+
+        WarehouseReceiptLineMatrix.Reset();
+        WarehouseReceiptLineMatrix.SetRange("Warehouse Receipt No.", WarehouseReceiptLine."No.");
+        if not WarehouseReceiptLineMatrix.Find('-') then
+            exit;
+        WarehouseReceiptLineMatrix.ModifyAll("Skip Line", true);
+
+        WarehouseReceiptLineMatrix.SetFilter("Location Code", LocationFilter);
+        WarehouseReceiptLineMatrix.SetFilter(Date, DateFilter);
+        WarehouseReceiptLineMatrix.SetFilter("Document No.", DocumentNoFilter);
+        WarehouseReceiptLineMatrix.ModifyAll("Skip Line", false);
+
+        WarehouseReceiptLineMatrix.SetRange("Location Code");
+        WarehouseReceiptLineMatrix.SetRange(Date);
+        WarehouseReceiptLineMatrix.SetRange("Document No.");
+        WarehouseReceiptLineMatrix.SetFilter("Line Type", '%1|%2', WarehouseReceiptLineMatrix."Line Type"::Receipt, WarehouseReceiptLineMatrix."Line Type"::Outstanding);
+        WarehouseReceiptLineMatrix.ModifyAll("Skip Line", false);
+    end;
+
 
     local procedure FieldOnAfterValidate()
     begin

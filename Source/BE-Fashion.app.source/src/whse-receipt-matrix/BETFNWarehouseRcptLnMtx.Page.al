@@ -302,7 +302,7 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
 
     procedure UpdateFilters()
     begin
-        CurrPage.SubForm.Page.SetFilters(Rec,
+        CurrPage.SubForm.Page.SetFiltersNEW(Rec,
                                          Rec.GetFilter("BET FN Location Filter"),
                                          Rec.GetFilter("BET FN Document No Filter"),
                                          Rec.GetFilter("BET FN Date Filter"));
