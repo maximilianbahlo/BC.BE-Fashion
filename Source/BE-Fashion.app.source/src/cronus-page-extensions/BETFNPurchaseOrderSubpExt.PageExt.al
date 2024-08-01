@@ -848,7 +848,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         if Vendor_LT.Get(VendorNo_P) then
             BETFNShowVendorColours := Vendor_LT."BET FN Use Vendor Colours";
         // ..BEDAV USC 05.11.15
-        CurrPage.Update();  //beterna DAN 15.11.17
+        CurrPage.Update(false);  //beterna DAN 15.11.17
     end;
 
     procedure BETFNGetOrderLines(PurchaseLine_PT: Record "Purchase Line")
