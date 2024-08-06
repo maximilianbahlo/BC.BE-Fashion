@@ -1806,6 +1806,125 @@ codeunit 92005 "BET FN Purchase Documents"
         LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
 
+    [Test]
+    [HandlerFunctions('ConfirmHandler')]
+    procedure CheckDirectUnitCostUpdateInPurchaseOrderForOneItemVariant()
+    var
+        Vendor: Record Vendor;
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        CustomerPriceGroup: Record "Customer Price Group";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        Location: Record Location;
+        PriceListHeader: Record "Price List Header";
+        PriceListLine: Record "Price List Line";
+        BETFNOrderType: Record "BET FN Order Type";
+        BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
+        OrderTypeCodeRandom: Code[10];
+        NullGuid: Guid;
+        NextLineNo: Integer;
+    begin
+        // [FEATURE] [Purchase]
+        // [SCENARIO] #32515 variant code validation and update direct unit cost on purchase line
+
+        Initialize();
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
+
+        // [GIVEN] Create item with only one variant.
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+
+        // [GIVEN] Create location and add customer price group
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+        LibrarySales.CreateCustomerPriceGroup(CustomerPriceGroup);
+        CustomerPriceGroup.Validate("Price Includes VAT", true);
+        CustomerPriceGroup.Modify();
+        Location."BET FN Location Price Group" := CustomerPriceGroup.Code;
+        Location.Modify();
+
+        // [GIVEN] Create sales prices within the customer price group
+        BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
+                                        '', // Description
+                                        PriceListHeader."Source Group"::Customer, // SourceGroup
+                                        PriceListHeader."Source Type"::"Customer Price Group", // SourceType
+                                        CustomerPriceGroup.Code, // SourceNo
+                                        PriceListHeader."Price Type"::Sale, // PriceType
+                                        CustomerPriceGroup."BET FN Currency Code", // CurrencyCode
+                                        WorkDate(), // StartingDate
+                                        WorkDate(), // EndingDate
+                                        PriceListHeader.Status::Draft, // PriceStatus
+                                        PriceListHeader."Amount Type"::Price, //PriceAmountType
+                                        false,
+                                        Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+                                        '', // BET FN Source No
+                                        0, // BET FN Source Line No
+                                        NullGuid, // BET FN Source ID
+                                        false);
+
+        PriceListHeader."Price Includes VAT" := true;
+        PriceListHeader.Modify();
+
+        // create price list line for base unit of measure.
+        // unit price: 49.95
+        // Suggested Retail Price: 49.95
+        NextLineNo := 0;
+        BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine, // PriceListLine
+            NextLineNo, // LineNo
+            PriceListHeader.Code, // PriceListCode
+            PriceListHeader."Price Type", // PriceType
+            PriceListHeader."Source Type", // SourceType
+            PriceListHeader."Parent Source No.", // ParentSourceNo
+            PriceListHeader."Source No.", // SourceNo
+            PriceListHeader."Amount Type", // AmountType
+            PriceListLine."Asset Type"::Item, // AssetType
+            Item."No.", // AssetNo
+            ItemVariant.Code, // VariantCode
+            PriceListHeader."Starting Date", // StartingDate
+            PriceListHeader."Ending Date", // EndingDate 
+            49.95, // LineValue (Unit Price)
+            0,  // DiscountValue (Line Discount)
+            PriceListHeader.Status,
+            '', // Currency Code
+            Item."Base Unit of Measure", // Unit of Measure Code
+            49.95, // Suggested Retail Price
+            CustomerPriceGroup."Price Includes VAT",
+            Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+            '', // BET FN Source No
+            0, // BET FN Source Line No
+            NullGuid // BET FN Source ID
+        );
+
+        PriceListHeader.Validate(Status, PriceListHeader.Status::Active);
+        PriceListHeader.Modify();
+
+        // [GIVEN] Create a new vendor
+        Vendor.Get(BETFNLibraryPurchase.CreateVendorNo());
+
+        // [GIVEN] Create purchase order for given item and location. One sales line for each unit of measure (base and qty = 3)
+        OrderTypeCodeRandom := LibraryUtility.GenerateRandomCode(BETFNOrderType.FieldNo("Code"), Database::"BET FN Order Type");
+        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Purchase, OrderTypeCodeRandom, '', false, false);
+        PurchaseHeader.SetHideValidationDialog(true);
+        LibraryPurchase.CreatePurchHeader(PurchaseHeader, PurchaseHeader."Document Type"::Order, Vendor."No.");
+        PurchaseHeader.Validate("BET FN Order Type Variable", BETFNOrderType.Code);
+        PurchaseHeader.Validate("Location Code", Location.Code);
+        PurchaseHeader.Validate("Expected Receipt Date", WorkDate());
+        PurchaseHeader.Validate("Vendor Shipment No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FieldNo("Vendor Shipment No."), Database::"Purchase Header"));
+        PurchaseHeader.Validate("Vendor Invoice No.", LibraryUtility.GenerateRandomCode(PurchaseHeader.FieldNo("Vendor Invoice No."), Database::"Purchase Header"));
+        PurchaseHeader.Modify();
+
+
+        // [GIVEN] Create purchase line with base unit of measure.
+        LibraryPurchase.CreatePurchaseLine(PurchaseLine, PurchaseHeader, PurchaseLine.Type::Item, Item."No.", 1);
+
+        // [WHEN]
+        PurchaseLine.Validate("Variant Code", '1');
+        PurchaseLine.Modify();
+
+        // [THEN]
+        PurchaseLine.TestField("Direct Unit Cost");
+    end;
+
     #region handlers
 
     /// <summary>
