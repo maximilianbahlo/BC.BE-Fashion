@@ -69,25 +69,10 @@ table 5407679 "BET FN Scan Check Line"
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
             trigger OnValidate()
-            var
-                EAN_LT: Record "BET FN EAN";
-                ItemVariant_LT: Record "Item Variant";
             begin
-                if ItemVariant_LT.Get("Item No.", "Variant Code") then begin
-                    Colour := ItemVariant_LT."BET FN Colour";
-                    "Size Run" := ItemVariant_LT."BET FN Size Run";
-                    Size := ItemVariant_LT."BET FN Size";
-                    "Sequence Size" := ItemVariant_LT."BET FN Sequence Size";
-                    EAN_LT.Reset();
-                    EAN_LT.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure Code");
-                    EAN_LT.SetRange("Item No.", "Item No.");
-                    EAN_LT.SetRange("Variant Code", "Variant Code");
-                    if EAN_LT.FindLast() then
-                        "EAN-Code" := EAN_LT.Code;
-                end;
-
+                AddFNFields();
                 SetMedia();
-                SetVariantText();
+
             end;
         }
         field(24; "Serial No."; Code[20])
@@ -134,7 +119,7 @@ table 5407679 "BET FN Scan Check Line"
                 "Has Difference" := "Qty. Difference" <> 0;
 
                 //Behandle Summenzeilen
-                if ("Line Type" = "Line Type"::SKU) and (DiffQty_L <> 0) then
+                if ("Scan Line Type" in ["Scan Line Type"::SKU, "Scan Line Type"::Ident]) and (DiffQty_L <> 0) then
                     UpdateSumLines(Rec, DiffQty_L);
             end;
         }
@@ -155,8 +140,12 @@ table 5407679 "BET FN Scan Check Line"
         {
             Caption = 'Comment';
         }
+
         field(50; "Line Type"; Option)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Option -> Enum; New Field "Scan Line Type"';
+            ObsoleteTag = '24.3';
             Caption = 'Line Type';
             OptionCaption = ' ,Item,Colour,Variant,SKU';
             OptionMembers = " ",Item,Colour,Variant,SKU;
@@ -193,9 +182,17 @@ table 5407679 "BET FN Scan Check Line"
         {
             Caption = 'Variant Line No.';
         }
+        field(55; "SKU Line No."; Integer)
+        {
+            Caption = 'SKU Line No.';
+        }
         field(60; "Line processed"; Boolean)
         {
             Caption = 'Line processed';
+        }
+        field(70; "Scan Line Type"; Enum "BET FN Scan Check Line Type")
+        {
+            Caption = 'Line Type';
         }
         field(100; "Item Description"; Text[100])
         {
@@ -242,28 +239,11 @@ table 5407679 "BET FN Scan Check Line"
 
             trigger OnValidate()
             var
-                ItemVariant_LT: Record "Item Variant";
             begin
                 SetMedia();
-
                 if (xRec.Colour <> '') and (xRec.Colour <> Colour) then
-                    //Finde neue Variante
-                    if "Variant Code" <> '' then begin
-                        ItemVariant_LT.Reset();
-                        ItemVariant_LT.SetRange("Item No.", "Item No.");
-                        ItemVariant_LT.SetRange("BET FN Colour", Colour);
-                        ItemVariant_LT.SetRange("BET FN Size Run", "Size Run");
-                        ItemVariant_LT.SetRange("BET FN Size", Size);
-                        if ItemVariant_LT.FindFirst() then
-                            Validate("Variant Code", ItemVariant_LT.Code)
-                        else begin
-                            "Size Run" := '';
-                            Size := '';
-                            "Variant Code" := '';
-                            "EAN-Code" := '';
-                        end;
-                    end;
-                SetVariantText();
+                    AddFNFields();
+
             end;
         }
         field(5079220; "EAN-Code"; Code[20])
@@ -296,24 +276,31 @@ table 5407679 "BET FN Scan Check Line"
     var
         ScanCheckLine_LT: Record "BET FN Scan Check Line";
     begin
-        if ScanCheckLine_PT."Line Type" <> ScanCheckLine_PT."Line Type"::SKU then
-            exit;
+        if ScanCheckLine_PT."Scan Line Type" = ScanCheckLine_PT."Scan Line Type"::SKU then begin
 
-        if ScanCheckLine_PT."Item Line No." <> 0 then begin
-            ScanCheckLine_LT.Get(ScanCheckLine_PT."Document No.", ScanCheckLine_PT."Item Line No.");
-            ScanCheckLine_LT.Validate("Qty. Recorded", ScanCheckLine_LT."Qty. Recorded" + DiffQty_P);
-            ScanCheckLine_LT.Modify();
-        end;
-        if ScanCheckLine_PT."Item Colour Line No." <> 0 then begin
-            ScanCheckLine_LT.Get(ScanCheckLine_PT."Document No.", ScanCheckLine_PT."Item Colour Line No.");
-            ScanCheckLine_LT.Validate("Qty. Recorded", ScanCheckLine_LT."Qty. Recorded" + DiffQty_P);
-            ScanCheckLine_LT.Modify();
-        end;
-        if ScanCheckLine_PT."Item Variant Line No." <> 0 then begin
-            ScanCheckLine_LT.Get(ScanCheckLine_PT."Document No.", ScanCheckLine_PT."Item Variant Line No.");
-            ScanCheckLine_LT.Validate("Qty. Recorded", ScanCheckLine_LT."Qty. Recorded" + DiffQty_P);
-            ScanCheckLine_LT.Modify();
-        end;
+
+            if ScanCheckLine_PT."Item Line No." <> 0 then begin
+                ScanCheckLine_LT.Get(ScanCheckLine_PT."Document No.", ScanCheckLine_PT."Item Line No.");
+                ScanCheckLine_LT.Validate("Qty. Recorded", ScanCheckLine_LT."Qty. Recorded" + DiffQty_P);
+                ScanCheckLine_LT.Modify();
+            end;
+            if ScanCheckLine_PT."Item Colour Line No." <> 0 then begin
+                ScanCheckLine_LT.Get(ScanCheckLine_PT."Document No.", ScanCheckLine_PT."Item Colour Line No.");
+                ScanCheckLine_LT.Validate("Qty. Recorded", ScanCheckLine_LT."Qty. Recorded" + DiffQty_P);
+                ScanCheckLine_LT.Modify();
+            end;
+            if ScanCheckLine_PT."Item Variant Line No." <> 0 then begin
+                ScanCheckLine_LT.Get(ScanCheckLine_PT."Document No.", ScanCheckLine_PT."Item Variant Line No.");
+                ScanCheckLine_LT.Validate("Qty. Recorded", ScanCheckLine_LT."Qty. Recorded" + DiffQty_P);
+                ScanCheckLine_LT.Modify();
+            end;
+        end else
+            if ScanCheckLine_PT."Scan Line Type" = ScanCheckLine_PT."Scan Line Type"::Ident then
+                if ScanCheckLine_PT."SKU Line No." <> 0 then begin
+                    ScanCheckLine_LT.Get(ScanCheckLine_PT."Document No.", ScanCheckLine_PT."SKU Line No.");
+                    ScanCheckLine_LT.Validate("Qty. Recorded", ScanCheckLine_LT."Qty. Recorded" + DiffQty_P);
+                    ScanCheckLine_LT.Modify();
+                end;
     end;
 
     local procedure SetMedia()
@@ -356,6 +343,41 @@ table 5407679 "BET FN Scan Check Line"
                 "Variant Text" := CopyStr(Colour + ' - ' + "Colour Description", 1, 50);
             end else
                 "Variant Text" := '';
+    end;
+
+    /// <summary>
+    /// Init FN Default Fields related to ItemVariant
+    /// </summary>
+    procedure AddFNFields()
+    var
+        ItemVariant: Record "Item Variant";
+        EAN: Record "BET FN EAN";
+    begin
+        if ((Rec."Variant Code" <> '') and (ItemVariant.Get(Rec."Item No.", Rec."Variant Code"))) then begin
+            Rec."Size Run" := ItemVariant."BET FN Size Run";
+            Rec.Size := ItemVariant."BET FN Size";
+            Rec.Colour := ItemVariant."BET FN Colour";
+            Rec."Sequence Size" := ItemVariant."BET FN Sequence Size";
+            Rec.CalcFields("Colour Description");
+            Rec."Variant Text" := CopyStr(Rec.Colour + ' - ' + Rec."Colour Description" + ', ' + Rec."Size Run" + ' ' + Rec.Size, 1, 50);
+            EAN.Reset();
+            EAN.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure Code");
+            EAN.SetRange("Item No.", Rec."Item No.");
+            EAN.SetRange("Variant Code", Rec."Variant Code");
+            if EAN.FindLast() then
+                Rec."EAN-Code" := EAN.Code;
+        end else begin
+            Rec."Size Run" := '';
+            Rec.Size := '';
+            Rec."EAN-Code" := '';
+            Rec."Sequence Size" := 0;
+            Rec."Variant Text" := '';
+
+            if Rec."Scan Line Type" = Rec."Scan Line Type"::Colour then begin
+                Rec.CalcFields("Colour Description");
+                Rec."Variant Text" := CopyStr(Rec.Colour + ' - ' + Rec."Colour Description", 1, 50);
+            end;
+        end;
     end;
 }
 

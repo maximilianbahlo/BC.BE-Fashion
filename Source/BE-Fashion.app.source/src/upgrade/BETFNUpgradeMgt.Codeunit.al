@@ -254,12 +254,18 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             ReplaceVendorItemNoOnInSeasControllingMtx();
             UpgradeTagMgt.SetUpgradeTag(GetReplaceVendorItemNoOnInSeasControllingMtxTag());
         end;
+                // Replace Scan Check Line Type Option -> Enum
+        if not UpgradeTagMgt.HasUpgradeTag(GetReplaceScanCheckLineTypeOptionToEnumTag()) then begin
+            ReplaceScanCheckLineTypeOptionToEnum();
+            UpgradeTagMgt.SetUpgradeTag(GetReplaceScanCheckLineTypeOptionToEnumTag());
+        end;
 
-        // Replace field Tracking ID Code[20] with Tracking ID No. Text[50] in several tables
+                // Replace field Tracking ID Code[20] with Tracking ID No. Text[50] in several tables
         if not UpgradeTagMgt.HasUpgradeTag(GetReplaceTrackingIdTag()) then begin
             ReplaceTrackingId();
             UpgradeTagMgt.SetUpgradeTag(GetReplaceTrackingIdTag());
         end;
+
     end;
 
     #region MoveBrandPictures
@@ -1157,6 +1163,13 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('Be-Fashion-31360-ReplaceVendorItemNoOnInSeasControllingMtx-20240417');
     end;
+
+    local procedure GetReplaceScanCheckLineTypeOptionToEnumTag(): Code[250]
+    begin
+        // #31360
+        // [CompanyPrefix]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-ReplaceScanCheckLineTypeOptionToEnum-20240723');
+    end;
     #endregion VendorItemNo50
 
     #region Property Text Description
@@ -1843,6 +1856,45 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         exit('Be-Fashion-29179-RemoveCreationFieldsFromPackageScan-20231229');
     end;
     #endregion Package Scan
+    #region Scan Mgt.
+    local procedure ReplaceScanCheckLineTypeOptionToEnum()
+    var
+        BETFNScanCheckLine: Record "BET FN Scan Check Line";
+        BETFNScanCheckLineType: Enum "BET FN Scan Check Line Type";
+        DataTransferCopyfields: DataTransfer;
+        DataTransferCopyfields1: DataTransfer;
+        DataTransferCopyfields2: DataTransfer;
+        DataTransferCopyfields3: DataTransfer;
+        DataTransferCopyfields4: DataTransfer;
+    begin
+
+        DataTransferCopyfields.SetTables(Database::"BET FN Scan Check Line", Database::"BET FN Scan Check Line");
+        DataTransferCopyfields.AddSourceFilter(BETFNScanCheckLine.FieldNo("Line Type"), '=%1', BETFNScanCheckLine."Line Type"::" ");
+        DataTransferCopyfields.AddConstantValue(BETFNScanCheckLineType::" ", BETFNScanCheckLine.FieldNo("Scan Line Type"));
+        DataTransferCopyfields.CopyFields();
+
+        DataTransferCopyfields1.SetTables(Database::"BET FN Scan Check Line", Database::"BET FN Scan Check Line");
+        DataTransferCopyfields1.AddSourceFilter(BETFNScanCheckLine.FieldNo("Line Type"), '=%1', BETFNScanCheckLine."Line Type"::Colour);
+        DataTransferCopyfields1.AddConstantValue(BETFNScanCheckLineType::Colour, BETFNScanCheckLine.FieldNo("Scan Line Type"));
+        DataTransferCopyfields1.CopyFields();
+
+        DataTransferCopyfields2.SetTables(Database::"BET FN Scan Check Line", Database::"BET FN Scan Check Line");
+        DataTransferCopyfields2.AddSourceFilter(BETFNScanCheckLine.FieldNo("Line Type"), '=%1', BETFNScanCheckLine."Line Type"::Item);
+        DataTransferCopyfields2.AddConstantValue(BETFNScanCheckLineType::Item, BETFNScanCheckLine.FieldNo("Scan Line Type"));
+        DataTransferCopyfields2.CopyFields();
+
+        DataTransferCopyfields3.SetTables(Database::"BET FN Scan Check Line", Database::"BET FN Scan Check Line");
+        DataTransferCopyfields3.AddSourceFilter(BETFNScanCheckLine.FieldNo("Line Type"), '=%1', BETFNScanCheckLine."Line Type"::"Variant");
+        DataTransferCopyfields3.AddConstantValue(BETFNScanCheckLineType::"Variant", BETFNScanCheckLine.FieldNo("Scan Line Type"));
+        DataTransferCopyfields3.CopyFields();
+
+        DataTransferCopyfields4.SetTables(Database::"BET FN Scan Check Line", Database::"BET FN Scan Check Line");
+        DataTransferCopyfields4.AddSourceFilter(BETFNScanCheckLine.FieldNo("Line Type"), '=%1', BETFNScanCheckLine."Line Type"::"SKU");
+        DataTransferCopyfields4.AddConstantValue(BETFNScanCheckLineType::"SKU", BETFNScanCheckLine.FieldNo("Scan Line Type"));
+        DataTransferCopyfields4.CopyFields();
+
+    end;
+    #endregion
 
     #region Picking Proposal
     local procedure RemoveCreationFieldsFromPickingProposal()

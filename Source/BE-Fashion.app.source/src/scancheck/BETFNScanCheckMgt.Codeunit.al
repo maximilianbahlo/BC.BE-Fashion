@@ -95,6 +95,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         TransferLine: Record "Transfer Line";
         LineNo: Integer;
         NotValidTypeErr: Label 'The Type %1 is not valid for the Document %2', Comment = '%1; %2';
+
     begin
         BETFNScanCheckSourceTable.Get(Database::"Transfer Header");
 
@@ -151,7 +152,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                             if CreateSKULine(BETFNScanCheckLine, BETFNScanCheckHeader, TransferLine."Item No.", TransferLine."Variant Code", '',
                                           '', TransferLine."Outstanding Quantity", TransferLine."Line No.", LineNo) then begin
                                 AddFieldsFromTransOrderLine(BETFNScanCheckLine, TransferLine);
-                                AddSumLineFields(BETFNScanCheckLine, BETFNScanCheckLineItem."Line No.", BETFNScanCheckLineColour."Line No.", BETFNScanCheckLineVariant."Line No.");
+                                AddSumLineFields(BETFNScanCheckLine, BETFNScanCheckLineItem."Line No.", BETFNScanCheckLineColour."Line No.", BETFNScanCheckLineVariant."Line No.", 0);
                                 BETFNScanCheckLine.Modify();
                             end;
                         end;
@@ -166,7 +167,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                             if CreateSKULine(BETFNScanCheckLine, BETFNScanCheckHeader, TransferLine."Item No.", TransferLine."Variant Code", '',
                                           '', TransferLine."Quantity Shipped" - TransferLine."Quantity Received", TransferLine."Line No.", LineNo) then begin
                                 AddFieldsFromTransOrderLine(BETFNScanCheckLine, TransferLine);
-                                AddSumLineFields(BETFNScanCheckLine, BETFNScanCheckLineItem."Line No.", BETFNScanCheckLineColour."Line No.", BETFNScanCheckLineVariant."Line No.");
+                                AddSumLineFields(BETFNScanCheckLine, BETFNScanCheckLineItem."Line No.", BETFNScanCheckLineColour."Line No.", BETFNScanCheckLineVariant."Line No.", 0);
                                 BETFNScanCheckLine.Modify();
                             end;
                         end;
@@ -182,6 +183,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
         BETFNScanCheckLineColour: Record "BET FN Scan Check Line";
         BETFNScanCheckLineVariant: Record "BET FN Scan Check Line";
+        BETFNScanCheckLineIdent: Record "BET FN Scan Check Line";
         ScanCheckLineItem: Record "BET FN Scan Check Line";
         BETFNScanCheckSourceTable: Record "BET FN Scan Check Source Table";
         TempItemLedgerEntry: Record "Item Ledger Entry" temporary;
@@ -222,15 +224,22 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                             if CreateSKULine(BETFNScanCheckLine, BETFNScanCheckHeader, TransferReceiptLine."Item No.", TransferReceiptLine."Variant Code", TempItemLedgerEntry."Serial No.",
                                           TempItemLedgerEntry."Lot No.", TempItemLedgerEntry.Quantity, TransferReceiptLine."Line No.", LineNo) then begin
                                 AddFieldsFromItemLedgerEntry(BETFNScanCheckLine, TempItemLedgerEntry, 1);
-                                AddSumLineFields(BETFNScanCheckLine, ScanCheckLineItem."Line No.", BETFNScanCheckLineColour."Line No.", BETFNScanCheckLineVariant."Line No.");
+                                AddSumLineFields(BETFNScanCheckLine, ScanCheckLineItem."Line No.", BETFNScanCheckLineColour."Line No.", BETFNScanCheckLineVariant."Line No.", 0);
                                 BETFNScanCheckLine.Modify();
+                            end;
+
+                            if CreateIdentLine(BETFNScanCheckLine, BETFNScanCheckHeader, TransferReceiptLine."Item No.", TransferReceiptLine."Variant Code", TempItemLedgerEntry."Serial No.",
+                                          TempItemLedgerEntry."Lot No.", TempItemLedgerEntry.Quantity, TransferReceiptLine."Line No.", LineNo) then begin
+                                AddFieldsFromItemLedgerEntry(BETFNScanCheckLineIdent, TempItemLedgerEntry, 1);
+                                AddSumLineFields(BETFNScanCheckLineIdent, ScanCheckLineItem."Line No.", BETFNScanCheckLineColour."Line No.", BETFNScanCheckLineVariant."Line No.", BETFNScanCheckLine."Line No.");
+                                BETFNScanCheckLineIdent.Modify();
                             end;
                         until TempItemLedgerEntry.Next() = 0;
                 end else
                     if CreateSKULine(BETFNScanCheckLine, BETFNScanCheckHeader, TransferReceiptLine."Item No.", TransferReceiptLine."Variant Code", '',
                                   '', TransferReceiptLine.Quantity, TransferReceiptLine."Line No.", LineNo) then begin
                         AddFieldsFromTransReceiptLine(BETFNScanCheckLine, TransferReceiptLine);
-                        AddSumLineFields(BETFNScanCheckLine, ScanCheckLineItem."Line No.", BETFNScanCheckLineColour."Line No.", BETFNScanCheckLineVariant."Line No.");
+                        AddSumLineFields(BETFNScanCheckLine, ScanCheckLineItem."Line No.", BETFNScanCheckLineColour."Line No.", BETFNScanCheckLineVariant."Line No.", 0);
                         BETFNScanCheckLine.Modify();
                     end;
             until TransferReceiptLine.Next() = 0;
@@ -299,7 +308,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                     if CreateSKULine(BETFNScanCheckLine, BETFNScanCheckHeader, WarehouseReceiptLine."Item No.", WarehouseReceiptLine."Variant Code", '',
                                   '', WarehouseReceiptLine."Qty. Outstanding", WarehouseReceiptLine."Line No.", LineNo) then begin
                         AddFieldsFromWhseReceiptLine(BETFNScanCheckLine, WarehouseReceiptLine);
-                        AddSumLineFields(BETFNScanCheckLine, BETFNScanCheckLineItem."Line No.", BETFNScanCheckLineColour."Line No.", BETFNScanCheckLineVariant."Line No.");
+                        AddSumLineFields(BETFNScanCheckLine, BETFNScanCheckLineItem."Line No.", BETFNScanCheckLineColour."Line No.", BETFNScanCheckLineVariant."Line No.", 0);
                         BETFNScanCheckLine.Modify();
                     end;
             until WarehouseReceiptLine.Next() = 0;
@@ -342,6 +351,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNScanCheckLineVariant: Record "BET FN Scan Check Line";
         BETFNScanCheckSourceTable: Record "BET FN Scan Check Source Table";
         PhysInvtRecordLine: Record "Phys. Invt. Record Line";
+        Item: Record "Item";
         LineNo: Integer;
     begin
         BETFNScanCheckSourceTable.Get(Database::"Phys. Invt. Record Header");
@@ -370,6 +380,10 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 //CreateItemColourLine(ScanCheckLineColour_LT,ScanCheckHeader_LT,PhysInvtRecordingLine_LT."Item No.",PhysInvtRecordingLine_LT.Colour,PhysInvtRecordingLine_LT.Quantity,LineNo_L);
                 if BETFNScanCheckSourceTable."Scan Check Sum Item Variant" then
                     CreateItemVariantLine(BETFNScanCheckLineVariant, BETFNScanCheckHeader, PhysInvtRecordLine."Item No.", PhysInvtRecordLine."Variant Code", PhysInvtRecordLine.Quantity, LineNo);
+                //check ident nr. 
+                Item.Get(PhysInvtRecordLine."Item No.");
+                if Item."BET FN Identification Nos Type" in [Item."BET FN Identification Nos Type"::"Single Ident", Item."BET FN Identification Nos Type"::"Group Ident"] then
+                    Error('Identnummern für Inventur nicht implementiert');
 
                 //Prüfe Identnummern - nicht in Schritt 1
                 /*
@@ -389,7 +403,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 */
                 if CreateSKULine(BETFNScanCheckLine, BETFNScanCheckHeader, PhysInvtRecordLine."Item No.", PhysInvtRecordLine."Variant Code", '',
                               '', PhysInvtRecordLine.Quantity, PhysInvtRecordLine."Line No.", LineNo) then begin
-                    AddSumLineFields(BETFNScanCheckLine, BETFNScanCheckLineItem."Line No.", BETFNScanCheckLineColour."Line No.", BETFNScanCheckLineVariant."Line No.");
+                    AddSumLineFields(BETFNScanCheckLine, BETFNScanCheckLineItem."Line No.", BETFNScanCheckLineColour."Line No.", BETFNScanCheckLineVariant."Line No.", 0);
                     BETFNScanCheckLine.Modify();
                 end;
             //end;
@@ -483,7 +497,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                                     if CreateSKULine(BETFNScanCheckLine, BETFNScanCheckHeader, BETFNPurchaseLine."No.", BETFNPurchaseLine."Variant Code", '',
                                                   '', BETFNPurchaseLine."Outstanding Quantity", BETFNPurchaseLine."Line No.", LineNo) then begin
                                         AddFieldsFromPurchaseLine(BETFNScanCheckLine, BETFNPurchaseLine);
-                                        AddSumLineFields(BETFNScanCheckLine, BETFNScanCheckLineItem."Line No.", BETFNScanCheckLineColour."Line No.", BETFNScanCheckLineVariant."Line No.");
+                                        AddSumLineFields(BETFNScanCheckLine, BETFNScanCheckLineItem."Line No.", BETFNScanCheckLineColour."Line No.", BETFNScanCheckLineVariant."Line No.", 0);
                                         BETFNScanCheckLine.Modify();
                                     end;
                                 until BETFNPurchaseLine.Next() = 0;
@@ -504,7 +518,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                                     if CreateSKULine(BETFNScanCheckLine, BETFNScanCheckHeader, BETFNPurchaseLine."No.", BETFNPurchaseLine."Variant Code", '',
                                                   '', BETFNPurchaseLine."Return Qty. Shipped" - BETFNPurchaseLine."Quantity Invoiced", BETFNPurchaseLine."Line No.", LineNo) then begin
                                         AddFieldsFromPurchaseLine(BETFNScanCheckLine, BETFNPurchaseLine);
-                                        AddSumLineFields(BETFNScanCheckLine, BETFNScanCheckLineItem."Line No.", BETFNScanCheckLineColour."Line No.", BETFNScanCheckLineVariant."Line No.");
+                                        AddSumLineFields(BETFNScanCheckLine, BETFNScanCheckLineItem."Line No.", BETFNScanCheckLineColour."Line No.", BETFNScanCheckLineVariant."Line No.", 0);
                                         BETFNScanCheckLine.Modify();
                                     end;
                                 until BETFNPurchaseLine.Next() = 0;
@@ -551,7 +565,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNScanCheckLine.Reset();
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
         BETFNScanCheckLine.SetRange("Item No.", ItemNo);
-        BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::Item);
+        BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::Item);
         if BETFNScanCheckLine.Find('-') then begin
             BETFNScanCheckLine.Validate("Qty. Expected", BETFNScanCheckLine."Qty. Expected" + Qty);
             BETFNScanCheckLine.Modify();
@@ -565,7 +579,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                                               BETFNScanCheckHeader."Source Batch Name", 0, 0);
             BETFNScanCheckLine.Validate("Item No.", ItemNo);
             BETFNScanCheckLine.Validate("Qty. Expected", Qty);
-            BETFNScanCheckLine.Validate("Line Type", BETFNScanCheckLine."Line Type"::Item);
+            BETFNScanCheckLine.Validate("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::Item);
             BETFNScanCheckLine.Insert();
             exit(true);
         end;
@@ -577,7 +591,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
         BETFNScanCheckLine.SetRange("Item No.", ItemNo);
         BETFNScanCheckLine.SetRange(Colour, ColourCode);
-        BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::Colour);
+        BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::Colour);
         if BETFNScanCheckLine.Find('-') then begin
             BETFNScanCheckLine.Validate("Qty. Expected", BETFNScanCheckLine."Qty. Expected" + Qty);
             BETFNScanCheckLine.Modify();
@@ -592,8 +606,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             BETFNScanCheckLine."Item No." := ItemNo;
             BETFNScanCheckLine.Validate(Colour, ColourCode);
             BETFNScanCheckLine.Validate("Qty. Expected", Qty);
-            BETFNScanCheckLine.Validate("Line Type", BETFNScanCheckLine."Line Type"::Colour);
-            AddFNFields(BETFNScanCheckLine);
+            BETFNScanCheckLine.Validate("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::Colour);
             BETFNScanCheckLine.Insert();
             exit(true);
         end;
@@ -605,7 +618,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
         BETFNScanCheckLine.SetRange("Item No.", ItemNo);
         BETFNScanCheckLine.SetRange("Variant Code", VariantCode);
-        BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::Variant);
+        BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::Variant);
         if BETFNScanCheckLine.Find('-') then begin
             BETFNScanCheckLine.Validate("Qty. Expected", BETFNScanCheckLine."Qty. Expected" + Qty);
             BETFNScanCheckLine.Modify();
@@ -620,8 +633,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             BETFNScanCheckLine."Item No." := ItemNo;
             BETFNScanCheckLine.Validate("Variant Code", VariantCode);
             BETFNScanCheckLine.Validate("Qty. Expected", Qty);
-            BETFNScanCheckLine.Validate("Line Type", BETFNScanCheckLine."Line Type"::Variant);
-            AddFNFields(BETFNScanCheckLine);
+            BETFNScanCheckLine.Validate("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::Variant);
             BETFNScanCheckLine.Insert();
             exit(true);
         end;
@@ -633,14 +645,15 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
         BETFNScanCheckLine.SetRange("Item No.", ItemNo);
         BETFNScanCheckLine.SetRange("Variant Code", VariantCode);
-        BETFNScanCheckLine.SetRange("Serial No.", SerialNo);
-        BETFNScanCheckLine.SetRange("Lot No.", LotNo);
-        BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::SKU);
+        BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::SKU);
         if BETFNScanCheckLine.FindFirst() then begin
-            BETFNScanCheckLine.Validate("Qty. Expected", BETFNScanCheckLine."Qty. Expected" + Qty);
-            BETFNScanCheckLine.Modify();
-            exit(false);
+            if ((SerialNo = '') and (LotNo = '')) then begin
+                BETFNScanCheckLine.Validate("Qty. Recorded", BETFNScanCheckLine."Qty. Recorded" + Qty);
+                BETFNScanCheckLine.Modify();
+                exit(false);
+            end;
         end else begin
+
             BETFNScanCheckLine.Init();
             BETFNScanCheckLine."Document No." := BETFNScanCheckHeader."Document No.";
             LineNo += 10000;
@@ -649,10 +662,41 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                                               BETFNScanCheckHeader."Source Batch Name", 0, SourceLineNo);
             BETFNScanCheckLine."Item No." := ItemNo;
             BETFNScanCheckLine.Validate("Variant Code", VariantCode);
-            AddFNFields(BETFNScanCheckLine);
-            BETFNScanCheckLine.Validate("Line Type", BETFNScanCheckLine."Line Type"::SKU);
+            BETFNScanCheckLine.Validate("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::SKU);
             BETFNScanCheckLine.Insert();
             exit(true);
+        end;
+    end;
+
+    local procedure CreateIdentLine(var BETFNScanCheckLine: Record "BET FN Scan Check Line"; BETFNScanCheckHeader: Record "BET FN Scan Check Header"; ItemNo: Code[20]; VariantCode: Code[10]; SerialNo: Code[50]; LotNo: Code[50]; Qty: Decimal; SourceLineNo: Integer; var LineNo: Integer): Boolean
+    begin
+        if ((LotNo <> '') or (SerialNo <> '')) then begin
+            BETFNScanCheckLine.Reset();
+            BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
+            BETFNScanCheckLine.SetRange("Item No.", ItemNo);
+            BETFNScanCheckLine.SetRange("Variant Code", VariantCode);
+            BETFNScanCheckLine.SetRange("Serial No.", SerialNo);
+            BETFNScanCheckLine.SetRange("Lot No.", LotNo);
+            BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::Ident);
+            if BETFNScanCheckLine.FindFirst() then begin
+                BETFNScanCheckLine.Validate("Qty. Recorded", BETFNScanCheckLine."Qty. Recorded" + Qty);
+                BETFNScanCheckLine.Modify();
+                exit(false);
+            end else begin
+                BETFNScanCheckLine.Init();
+                BETFNScanCheckLine."Document No." := BETFNScanCheckHeader."Document No.";
+                LineNo += 10000;
+                BETFNScanCheckLine."Line No." := LineNo;
+                AddSourceFields(BETFNScanCheckLine, BETFNScanCheckHeader."Source Type", BETFNScanCheckHeader."Source Subtype", BETFNScanCheckHeader."Source No.",
+                                                BETFNScanCheckHeader."Source Batch Name", 0, SourceLineNo);
+                BETFNScanCheckLine."Item No." := ItemNo;
+                BETFNScanCheckLine.Validate("Variant Code", VariantCode);
+                BETFNScanCheckLine.Validate("Serial No.", SerialNo);
+                BETFNScanCheckLine.Validate("Lot No.", LotNo);
+                BETFNScanCheckLine.Validate("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::Ident);
+                BETFNScanCheckLine.Insert();
+                exit(true);
+            end;
         end;
     end;
 
@@ -732,30 +776,14 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     end;
 
-    local procedure AddFNFields(var BETFNScanCheckLine: Record "BET FN Scan Check Line")
-    var
-        ItemVariant: Record "Item Variant";
-    begin
-        if ItemVariant.Get(BETFNScanCheckLine."Item No.", BETFNScanCheckLine."Variant Code") then begin
-            BETFNScanCheckLine."Size Run" := ItemVariant."BET FN Size Run";
-            BETFNScanCheckLine.Size := ItemVariant."BET FN Size";
-            BETFNScanCheckLine.Colour := ItemVariant."BET FN Colour";
-            BETFNScanCheckLine."Sequence Size" := ItemVariant."BET FN Sequence Size";
-            BETFNScanCheckLine.CalcFields("Colour Description");
-            BETFNScanCheckLine."Variant Text" := CopyStr(BETFNScanCheckLine.Colour + ' - ' + BETFNScanCheckLine."Colour Description" + ', ' +
-                                                    BETFNScanCheckLine."Size Run" + ' ' + BETFNScanCheckLine.Size, 1, 50);
-        end else
-            if BETFNScanCheckLine."Line Type" = BETFNScanCheckLine."Line Type"::Colour then begin
-                BETFNScanCheckLine.CalcFields("Colour Description");
-                BETFNScanCheckLine."Variant Text" := CopyStr(BETFNScanCheckLine.Colour + ' - ' + BETFNScanCheckLine."Colour Description", 1, 50);
-            end;
-    end;
 
-    local procedure AddSumLineFields(var BETFNScanCheckLine: Record "BET FN Scan Check Line"; SumLineItem: Integer; SumLineColour: Integer; SumLineVariant: Integer)
+
+    local procedure AddSumLineFields(var BETFNScanCheckLine: Record "BET FN Scan Check Line"; SumLineItem: Integer; SumLineColour: Integer; SumLineVariant: Integer; SumLineSKU: Integer)
     begin
         BETFNScanCheckLine."Item Line No." := SumLineItem;
         BETFNScanCheckLine."Item Colour Line No." := SumLineColour;
         BETFNScanCheckLine."Item Variant Line No." := SumLineVariant;
+        BETFNScanCheckLine."SKU Line No." := SumLineSKU;
     end;
 
     #endregion
@@ -784,9 +812,11 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ItemNo: Code[20];
         Colour: Code[35];
         TableID: Integer;
+        IsSingleIdent: Boolean;
         NotAllowedToScanErr: Label 'Not allowed to this:\item: %1\colour: %2\sizerun: %3\size: %4\EAN: %5\\In Line: %6', Comment = 'item %1, colour %2, sizerun %3, size %4, EAN %5, LineNo %6';
         QtyNotValidErr: Label 'Quantity must be 1 for single ident items.';
         UnkownBarcodeErr: Label 'Unknown Barcode "%1"', Comment = '%1';
+        SingleIdentHaveToBeUniqueErr: Label '%1 already scanned - Singleident Items have to be unique', Comment = 'SerialNo %1';
     begin
         BETFNScanCheckHeader.TestField("Scan Finished", false);
 
@@ -798,22 +828,23 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         Clear(BarcodeScanMgt);
         TableID := BarcodeScanMgt.CheckBarcode(Barcode, ItemNo, VarCode);
-
+        IsSingleIdent := false;
         BETFNScanCheckLine.SetRange("Item No.", ItemNo);
         BETFNScanCheckLine.SetRange("Variant Code", VarCode);
-        BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::SKU);
+        BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::SKU); // default type
 
         // 1. maps scanned value to right Table and get variant info
         case TableID of
             Database::"BET FN Identification Card":
                 begin
                     BETFNIdentificationCard.Get(Barcode);
-
+                    BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::Ident);
                     if BETFNIdentificationCard."Ident Numbers Type" = BETFNIdentificationCard."Ident Numbers Type"::"Single Ident" then begin
                         if Qty <> 1 then
                             Error(QtyNotValidErr);
                         BETFNScanCheckLine.SetRange("Serial No.", Barcode);
                         BETFNScanCheckLine.SetRange("Lot No.", BETFNIdentificationCard."Main Ident No.");
+                        IsSingleIdent := true;
                     end else begin
                         BETFNScanCheckLine.SetRange("Serial No.", '');
                         BETFNScanCheckLine.SetRange("Lot No.", Barcode);
@@ -865,6 +896,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                                             BETFNScanCheckLine.Validate("Qty. Recorded", BETFNScanCheckLine."Qty. Recorded" + BETFNWhseReceiptPLine.Quantity)
                                         else
                                             Error('');
+
                                 BETFNScanCheckLine.Modify();
                             end else begin
                                 Clear(Barcode);
@@ -905,7 +937,12 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 BETFNScanCheckLine.Validate("Qty. Recorded", BETFNScanCheckLine."Qty. Recorded" - Qty)
             else
                 BETFNScanCheckLine.Validate("Qty. Recorded", BETFNScanCheckLine."Qty. Recorded" + Qty);
-            BETFNScanCheckLine.Modify();
+            if (IsSingleIdent and (BETFNScanCheckLine."Qty. Recorded" > 1)) then
+                Error(SingleIdentHaveToBeUniqueErr, BETFNScanCheckLine."Serial No.");
+            if ((BETFNScanCheckLine."Manually created") and (BETFNScanCheckLine."Qty. Recorded" = 0) and (Cancel)) then
+                BETFNScanCheckLine.Delete()
+            else
+                BETFNScanCheckLine.Modify();
         end;
 
         // 4. Check scanned input 
@@ -971,6 +1008,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckLineColour: Record "BET FN Scan Check Line";
         ScanCheckLineItem: Record "BET FN Scan Check Line";
         ScanCheckLineVariant: Record "BET FN Scan Check Line";
+        ScanCheckLineIdent: Record "BET FN Scan Check Line";
         ScanCheckSourceTable: Record "BET FN Scan Check Source Table";
         ItemVariant_LT: Record "Item Variant";
         EAN: Code[20];
@@ -994,7 +1032,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             if ScanCheckSourceTable."Scan Check Sum Item Variant" then
                 CreateItemVariantLine(ScanCheckLineVariant, BETFNScanCheckHeader, ItemNo, ItemVariant, 0, LineNo);
         end;
-
         case TableID of
             Database::"BET FN Identification Card":
                 begin
@@ -1011,24 +1048,27 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 EAN := Barcode;
         end;
 
-        CreateSKULine(BETFNScanCheckLine, BETFNScanCheckHeader, ItemNo, ItemVariant, SerialNo, LotNo, Qty, 0, LineNo);
+        if CreateSKULine(BETFNScanCheckLine, BETFNScanCheckHeader, ItemNo, ItemVariant, SerialNo, LotNo, Qty, 0, LineNo) then begin
+            BETFNScanCheckLine."Qty. Expected" := 0;
+            BETFNScanCheckLine."Manually created" := true;
+            BETFNScanCheckLine."Location Code" := BETFNScanCheckHeader."Document Location Code";
+            BETFNScanCheckLine."New Location Code" := BETFNScanCheckHeader."New Document Location Code";
+        end;
+        AddSumLineFields(BETFNScanCheckLine, ScanCheckLineItem."Line No.", ScanCheckLineColour."Line No.", ScanCheckLineVariant."Line No.", 0);
 
-        BETFNScanCheckLine."Manually created" := true;
-        AddSourceFields(BETFNScanCheckLine, BETFNScanCheckHeader."Source Type", BETFNScanCheckHeader."Source Subtype", BETFNScanCheckHeader."Source No.",
-                                          BETFNScanCheckHeader."Source Batch Name", 0, 0);
-        BETFNScanCheckLine."Location Code" := BETFNScanCheckHeader."Document Location Code";
-        BETFNScanCheckLine."New Location Code" := BETFNScanCheckHeader."New Document Location Code";
-
-        BETFNScanCheckLine."Serial No." := SerialNo;
-        BETFNScanCheckLine."Lot No." := LotNo;
-        BETFNScanCheckLine."EAN-Code" := EAN;
-
-        AddFNFields(BETFNScanCheckLine);
-        AddSumLineFields(BETFNScanCheckLine, ScanCheckLineItem."Line No.", ScanCheckLineColour."Line No.", ScanCheckLineVariant."Line No.");
-
-        BETFNScanCheckLine."Qty. Expected" := 0;
-        BETFNScanCheckLine.Validate("Qty. Recorded", Qty);
         BETFNScanCheckLine.Modify();
+
+        if CreateIdentLine(ScanCheckLineIdent, BETFNScanCheckHeader, ItemNo, ItemVariant, SerialNo, LotNo, Qty, 0, LineNo) then begin
+            ScanCheckLineIdent."Manually created" := true;
+            ScanCheckLineIdent."Location Code" := BETFNScanCheckHeader."Document Location Code";
+            ScanCheckLineIdent."New Location Code" := BETFNScanCheckHeader."New Document Location Code";
+            AddSumLineFields(ScanCheckLineIdent, ScanCheckLineItem."Line No.", ScanCheckLineColour."Line No.", ScanCheckLineVariant."Line No.", BETFNScanCheckLine."Line No.");
+            ScanCheckLineIdent."Qty. Expected" := 0;
+        end;
+        if ((SerialNo <> '') or (LotNo <> '')) then begin
+            ScanCheckLineIdent.Validate("Qty. Recorded", Qty);
+            ScanCheckLineIdent.Modify();
+        end;
     end;
 
 
@@ -1044,7 +1084,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         BETFNScanCheckLine.Reset();
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
-        BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::SKU);
+        BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::SKU);
         if BETFNScanCheckLine.FindSet(true) then
             repeat
                 BETFNScanCheckLine.Validate("Qty. Recorded", BETFNScanCheckLine."Qty. Expected");
@@ -1166,7 +1206,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         OvershipmentTxt: Label 'Overshipment';
     begin
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
-        BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::SKU);
+        BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::SKU);
         BETFNScanCheckLine.SetRange("Manually created", true);
         BETFNScanCheckLine.SetFilter("Qty. Recorded", '>%1', 0);
         if not BETFNScanCheckLine.IsEmpty() then
@@ -1174,7 +1214,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         BETFNScanCheckLine.Reset();
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
-        BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::SKU);
+        BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::SKU);
         BETFNScanCheckLine.SetRange("Manually created", false);
         BETFNScanCheckLine.SetFilter("Qty. Difference", '>%1', 0);
         if not BETFNScanCheckLine.IsEmpty() then
@@ -1188,7 +1228,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         UnknownSKUTxt: Label 'Unknown SKU';
     begin
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
-        BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::SKU);
+        BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::SKU);
         BETFNScanCheckLine.SetRange("Manually created", true);
         BETFNScanCheckLine.SetFilter("Qty. Recorded", '>%1', 0);
         if not BETFNScanCheckLine.IsEmpty() then
@@ -1196,7 +1236,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         BETFNScanCheckLine.Reset();
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
-        BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::SKU);
+        BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::SKU);
         BETFNScanCheckLine.SetRange("Manually created", false);
         BETFNScanCheckLine.SetFilter("Qty. Difference", '>%1', 0);
         if not BETFNScanCheckLine.IsEmpty() then
@@ -1211,7 +1251,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     begin
         BETFNScanCheckLine.Reset();
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
-        BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::SKU);
+        BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::SKU);
         BETFNScanCheckLine.SetRange("Manually created", true);
         BETFNScanCheckLine.SetFilter("Qty. Recorded", '>%1', 0);
         if not BETFNScanCheckLine.IsEmpty() then
@@ -1219,7 +1259,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         BETFNScanCheckLine.Reset();
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
-        BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::SKU);
+        BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::SKU);
         BETFNScanCheckLine.SetRange("Manually created", false);
         BETFNScanCheckLine.SetFilter("Qty. Difference", '>%1', 0);
         if not BETFNScanCheckLine.IsEmpty() then
@@ -1239,7 +1279,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         BETFNScanCheckLine.Reset();
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
-        BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::SKU);
+        BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::SKU);
         BETFNScanCheckLine.SetRange("Variant Code", '');
         if BETFNScanCheckLine.FindFirst() then begin
             BETFNScanCheckLine.CalcFields("Item Description");
@@ -1267,7 +1307,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     begin
         BETFNScanCheckLine.Reset();
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
-        BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::SKU);
+        BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::SKU);
         BETFNScanCheckLine.SetRange("Manually created", true);
         BETFNScanCheckLine.SetFilter("Qty. Recorded", '>%1', 0);
         if not BETFNScanCheckLine.IsEmpty() then
@@ -1275,7 +1315,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         BETFNScanCheckLine.Reset();
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
-        BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::SKU);
+        BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::SKU);
         BETFNScanCheckLine.SetRange("Manually created", false);
         BETFNScanCheckLine.SetFilter("Qty. Difference", '>%1', 0);
         if not BETFNScanCheckLine.IsEmpty() then
@@ -1406,23 +1446,27 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     var
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
         ScanCheckLine2: Record "BET FN Scan Check Line";
+        ScanCheckLineIdent: Record "BET FN Scan Check Line";
         TransferHeader: Record "Transfer Header";
         TransferLine: Record "Transfer Line";
+        BETFNIdentificationCard: Record "BET FN Identification Card";
         DialogMgt: Codeunit "BET FN Dialog Mgt";
         BETFNTransOrdPostRcptFct: Codeunit "BET FN Trans Ord Post Rcpt Fct";
         BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
+        BETFNIdentificationNoMgt: Codeunit "BET FN Identification No Mgt";
         Assignable, QtyToAssign : Decimal;
         NewLineNo: Integer;
         NotScannedErr: Label 'Please Scan Items first!';
         NotValidTypeErr: Label 'The Type %1 is not valid for the Document %2', Comment = '%1; %2';
         ProcessLineTxt: Label 'Processing lines';
+
     begin
         ResetQtyOnLines(BETFNScanCheckHeader);
 
         // Get and go through all needed scan lines  
         BETFNScanCheckLine.Reset();
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
-        BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::SKU);
+        BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::SKU);
         BETFNScanCheckLine.SetFilter("Qty. Recorded", '<>%1', 0);
         BETFNScanCheckLine.SetRange("Line processed", false);
 
@@ -1493,6 +1537,22 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             ScanCheckLine2."Line processed" := true;
             ScanCheckLine2.Modify();
 
+            // collect ident lines
+            ScanCheckLineIdent.Reset();
+            ScanCheckLineIdent.SetRange("Document No.", ScanCheckLine2."Document No.");
+            ScanCheckLineIdent.SetRange("Scan Line Type", ScanCheckLineIdent."Scan Line Type"::Ident);
+            ScanCheckLineIdent.SetFilter("Qty. Recorded", '<>%1', 0);
+            ScanCheckLineIdent.SetRange("Line processed", false);
+            ScanCheckLineIdent.SetRange("SKU Line No.", ScanCheckLine2."Line No.");
+            if ScanCheckLineIdent.FindSet(true) then
+                repeat
+                    if (ScanCheckLineIdent."Serial No." <> '') then
+                        BETFNIdentificationCard.Get(ScanCheckLineIdent."Serial No.")
+                    else
+                        BETFNIdentificationCard.Get(ScanCheckLineIdent."Lot No.");
+
+                    BETFNIdentificationNoMgt.InsertReservationEntry(TransferLine, BETFNIdentificationCard, ScanCheckLineIdent."Qty. Recorded");
+                until ScanCheckLineIdent.Next() = 0;
             DialogMgt.UpdateDialog(0);
         until BETFNScanCheckLine.Next() = 0;
 
@@ -1536,7 +1596,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         BETFNScanCheckLine.Reset();
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
-        BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::SKU);
+        BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::SKU);
         BETFNScanCheckLine.SetRange("Has Difference", true);
         BETFNScanCheckLine.SetRange("Line processed", false);
 
@@ -1615,7 +1675,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         BETFNScanCheckLine.Reset();
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
-        BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::SKU);
+        BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::SKU);
         BETFNScanCheckLine.SetFilter("Qty. Recorded", '<>%1', 0);
         BETFNScanCheckLine.SetRange("Line processed", false);
 
@@ -1755,7 +1815,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         PhysInvtRecordingHeader.Get(BETFNScanCheckHeader."Source No.", BETFNScanCheckHeader."Source Subtype");
         BETFNScanCheckLine.Reset();
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
-        BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::SKU);
+        BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::SKU);
         BETFNScanCheckLine.SetFilter("Qty. Recorded", '<>%1', 0);
         BETFNScanCheckLine.SetRange("Line processed", false);
 
@@ -1816,7 +1876,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         BETFNScanCheckLine.Reset();
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
-        BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::SKU);
+        BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::SKU);
         BETFNScanCheckLine.SetFilter("Qty. Recorded", '<>%1', 0);
         BETFNScanCheckLine.SetRange("Line processed", false);
 

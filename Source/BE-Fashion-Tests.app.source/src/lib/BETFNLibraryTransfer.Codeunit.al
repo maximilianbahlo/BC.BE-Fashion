@@ -28,10 +28,34 @@ codeunit 92010 "BET FN Library - Transfer"
             BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
             Quantity := LibraryRandom.RandInt(100);
             if PostTransfer_P then
-                CreateAndPostItemJrnlWithLocationAndCost_FN(ItemJournalLine."Entry Type"::"Positive Adjmt.", Item."No.", Quantity, LibraryRandom.RandIntInRange(10, 20), FromLocation, ItemVariant.Code);  // beterna CLI 08.07.19
+                CreateAndPostItemJrnlWithLocationAndCost_FN(ItemJournalLine."Entry Type"::"Positive Adjmt.", Item."No.", Quantity, LibraryRandom.RandIntInRange(10, 20), FromLocation, ItemVariant.Code);
             CreateTransferLines_FN(TransferLine, TransferHeader, Item."No.", ItemVariant.Code, Quantity);
         end;
     end;
+
+    /// <summary>
+    /// Fashion Transfer Header
+    /// </summary>
+    procedure CreateTransferOrderWithSerialNos(var TransferHeader: Record "Transfer Header"; FromLocation: Code[10]; ToLocation_P: Code[10]; InTransitLocation_P: Code[10]; PostTransfer_P: Boolean)
+    var
+        TransferLine: Record "Transfer Line";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        ItemJournalLine: Record "Item Journal Line";
+        LibraryRandom: Codeunit "Library - Random";
+        Quantity: Decimal;
+        Counter: Integer;
+    begin
+        LibraryWarehouse.CreateTransferHeader(TransferHeader, FromLocation, ToLocation_P, InTransitLocation_P);
+        for Counter := 1 to 2 + LibraryRandom.RandInt(8) do begin
+            BETFNLibraryInventory.CreateItemWithVariantSingleIdent(Item, ItemVariant);
+            Quantity := LibraryRandom.RandInt(100);
+            if PostTransfer_P then
+                CreateAndPostItemJrnlWithLocationAndCost_FN(ItemJournalLine."Entry Type"::"Positive Adjmt.", Item."No.", Quantity, LibraryRandom.RandIntInRange(10, 20), FromLocation, ItemVariant.Code);
+            CreateTransferLines_FN(TransferLine, TransferHeader, Item."No.", ItemVariant.Code, Quantity);
+        end;
+    end;
+
 
     /// <summary>
     /// Fashion Transfer Line
@@ -61,6 +85,7 @@ codeunit 92010 "BET FN Library - Transfer"
         ItemJournalLine.Validate(ItemJournalLine."Variant Code", VariantCode_P);
         ItemJournalLine.Validate(ItemJournalLine."Unit Cost", Cost_P);
         ItemJournalLine.Modify(true);
+        CreateItemTrackingLinesForItemJournalLine(ItemJournalLine);
 
         LibraryInventory.PostItemJournalLine(ItemJournalLine."Journal Template Name", ItemJournalLine."Journal Batch Name");
     end;
@@ -81,6 +106,42 @@ codeunit 92010 "BET FN Library - Transfer"
                                                   EntryType,
                                                   ItemNo,
                                                   Qty_P);
+
+    end;
+
+    procedure CreateItemTrackingLinesForItemJournalLine(ItemJournalLine: Record "Item Journal Line")
+    var
+        Item: Record Item;
+        ItemTracking: Record "Item Tracking Code";
+        ReservationEntry: Record "Reservation Entry";
+        LibaryItemTracking: Codeunit "Library - Item Tracking";
+        NoSeries: Codeunit "No. Series";
+        SerialNo: Code[20];
+        LotNo: Code[20];
+        i: Integer;
+
+
+
+    begin
+        if ItemJournalLine."Entry Type" <> ItemJournalLine."Entry Type"::"Positive Adjmt." then
+            exit;
+        if ItemJournalLine."Quantity (Base)" <= 0 then
+            exit;
+        Item.GET(ItemJournalLine."Item No.");
+        if Item."Item Tracking Code" = '' then
+            exit;
+        ItemTracking.Get(Item."Item Tracking Code");
+        if ItemTracking."SN Pos. Adjmt. Inb. Tracking" then
+            for i := 1 to ItemJournalLine."Quantity (Base)" do begin
+                SerialNo := NoSeries.GetNextNo(Item."Serial Nos.");
+                LibaryItemTracking.CreateItemJournalLineItemTracking(ReservationEntry, ItemJournalLine, SerialNo, '', 1);
+            end;
+
+        if ItemTracking."Lot Pos. Adjmt. Inb. Tracking" then begin
+            LotNo := NoSeries.GetNextNo(Item."Lot Nos.");
+            LibaryItemTracking.CreateItemJournalLineItemTracking(ReservationEntry, ItemJournalLine, '', LotNo, ItemJournalLine."Quantity (Base)");
+        end;
+
     end;
 }
 

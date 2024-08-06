@@ -139,7 +139,7 @@ table 5407678 "BET FN Scan Check Header"
         {
             CalcFormula = count("BET FN Scan Check Line" where("Document No." = field("Document No."),
                                                          "Has Difference" = const(true),
-                                                         "Line Type" = const(SKU)));
+                                                         "Scan Line Type" = const(SKU)));
             Caption = 'No. of Difference Lines';
             Editable = false;
             FieldClass = FlowField;
@@ -147,7 +147,7 @@ table 5407678 "BET FN Scan Check Header"
         field(101; "Qty. Expected"; Decimal)
         {
             CalcFormula = sum("BET FN Scan Check Line"."Qty. Expected" where("Document No." = field("Document No."),
-                                                                       "Line Type" = const(SKU)));
+                                                                       "Scan Line Type" = const(SKU)));
             Caption = 'Qty. Expected';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -156,7 +156,7 @@ table 5407678 "BET FN Scan Check Header"
         field(102; "Qty. Recorded"; Decimal)
         {
             CalcFormula = sum("BET FN Scan Check Line"."Qty. Recorded" where("Document No." = field("Document No."),
-                                                                       "Line Type" = const(SKU)));
+                                                                       "Scan Line Type" = const(SKU)));
             Caption = 'Qty. Recorded';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -165,7 +165,7 @@ table 5407678 "BET FN Scan Check Header"
         field(103; "Qty. Difference"; Decimal)
         {
             CalcFormula = sum("BET FN Scan Check Line"."Qty. Difference" where("Document No." = field("Document No."),
-                                                                         "Line Type" = const(SKU)));
+                                                                         "Scan Line Type" = const(SKU)));
             Caption = 'Qty. Difference';
             DecimalPlaces = 0 : 5;
             Editable = false;

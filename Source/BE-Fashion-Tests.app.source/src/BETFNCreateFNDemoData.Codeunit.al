@@ -1590,6 +1590,15 @@ codeunit 92019 "BET FN Create FN Demo Data"
         BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'COLLINVOIC', 'Sammelrechnungsliste', true, false, 'CI000001', '');
         BETFNFashionSetup."Collective Invoice Nos." := NoSeries.Code;
 
+        Clear(NoSeries);
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'E-IDNR', 'Nummernserie Einzelidentnummer', true, false, 'E10000000', '');
+        BETFNFashionSetup."Single Ident Nos." := NoSeries.Code;
+
+        Clear(NoSeries);
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'G-IDNR', 'Nummernserie Gruppenidentnummer', true, false, 'G10000000', '');
+        BETFNFashionSetup."Group Ident Nos." := NoSeries.Code;
+
+
         BETFNFashionSetup.Modify();
 
         // [edi]

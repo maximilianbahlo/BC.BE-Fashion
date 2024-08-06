@@ -1,3 +1,6 @@
+/// <summary>
+/// Enum BET FN Scan Check Process Type (ID 5079269).
+/// </summary>
 enum 5079269 "BET FN Scan Check Process Type"
 {
     Extensible = true;

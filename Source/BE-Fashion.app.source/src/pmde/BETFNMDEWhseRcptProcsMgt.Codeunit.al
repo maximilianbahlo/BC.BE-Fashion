@@ -27,7 +27,7 @@ codeunit 5407667 "BET FN MDE Whse Rcpt Procs Mgt"
         ScanCheckHeader_LT.Get(ScanCheckMgt_LC.CreateScanDocument(WarehouseReceiptHeader_LT, false));
         Clear(ScanCheckLine_LT);
         ScanCheckLine_LT.SetRange("Document No.", ScanCheckHeader_LT."Document No.");
-        ScanCheckLine_LT.SetRange("Line Type", ScanCheckLine_LT."Line Type"::SKU);
+        ScanCheckLine_LT.SetRange("Scan Line Type", ScanCheckLine_LT."Scan Line Type"::SKU);
         MDEWhseRecScanStat_LP.SetTableView(ScanCheckLine_LT);
         //Page.RunModal(0,ScanCheckLine_LT);
         MDEWhseRecScanStat_LP.RunModal();

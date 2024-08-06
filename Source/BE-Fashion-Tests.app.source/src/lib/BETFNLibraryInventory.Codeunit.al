@@ -10,15 +10,27 @@ codeunit 92001 "BET FN Library - Inventory"
         LibraryRandom: Codeunit "Library - Random";
         LibraryInventory: Codeunit "Library - Inventory";
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
-        LibraryPurchase: Codeunit "Library - Purchase";
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
+
+    /// <summary>
+    /// Create Fashion item.
+    /// Use EAN as Identification Nos Type" 
+    /// </summary>
+    /// <param name="Item"></param>
+    /// <param name="ItemVariant"></param>
+    /// <param name="BET FN Identification Nos Type">created item variant</param>
+    procedure CreateItemFN(var Item: Record Item; var ItemVariant: Record "Item Variant")
+    begin
+        CreateItemFN(Item, ItemVariant, Item."BET FN Identification Nos Type"::EAN);
+    end;
+
 
     /// <summary>
     /// Create Fashion item.
     /// </summary>
     /// <param name="Item"></param>
     /// <param name="ItemVariant"></param>
-    procedure CreateItemFN(var Item: Record Item; var ItemVariant: Record "Item Variant")
+    procedure CreateItemFN(var Item: Record Item; var ItemVariant: Record "Item Variant"; "BET FN Identification Nos Type": Option Default,"Single Ident","Group Ident",EAN)
     var
         BETFNBrand: Record "BET FN Brand";
         CustomerPriceGroup: Record "Customer Price Group";
@@ -27,6 +39,7 @@ codeunit 92001 "BET FN Library - Inventory"
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
         UnitofMeasure: Record "Unit of Measure";
+        FashionSetup: Record "BET FN Fashion Setup";
         BETFNPostingGroupHelper: Codeunit "BET FN Posting Group Helper";
         BETFNEDISnglInstBuffer: Codeunit "BET FN EDI Sngl Inst Buffer";
         RandomRetailSalesPrice: Decimal;
@@ -78,6 +91,22 @@ codeunit 92001 "BET FN Library - Inventory"
             Item.Validate("Vendor No.", BETFNLibraryPurchase.CreateVendorNo()); // uses fn VAT posting group. Should be replaced with LibraryPurchase.CreateVendor(Vendor); after refactoring to cronus posting groups
             Item."Vendor Item No." := LibraryUtility.GenerateRandomCodeWithLength(Item.FieldNo("Vendor Item No."), Database::Item, MaxStrLen(Item."Vendor Item No."));
 
+            Item.Validate("BET FN Identification Nos Type", "BET FN Identification Nos Type");
+
+            case "BET FN Identification Nos Type" of
+                "BET FN Identification Nos Type"::"Single Ident":
+                    begin
+                        FashionSetup.Get();
+                        Item.Validate("Serial Nos.", FashionSetup."Single Ident Nos.");
+                        Item.Validate("Item Tracking Code", FashionSetup."Tracking Code Single Ident");
+                    end;
+                "BET FN Identification Nos Type"::"Group Ident":
+                    begin
+                        FashionSetup.Get();
+                        Item.Validate("Lot Nos.", FashionSetup."Group Ident Nos.");
+                        Item.Validate("Item Tracking Code", FashionSetup."Tracking Code Group Ident");
+                    end;
+            end;
             OnCreateItemFNBeforeModifyItem(Item);
             Item.Modify(true);
         end;
@@ -129,6 +158,7 @@ codeunit 92001 "BET FN Library - Inventory"
 
     /// <summary>
     /// Create fashion item with item variant (BE-terna Fashion data model).
+    /// Uses EAN as Identification Nos Type
     /// </summary>
     /// <param name="Item">created item</param>
     /// <param name="ItemVariant">created item variant</param>
@@ -160,6 +190,40 @@ codeunit 92001 "BET FN Library - Inventory"
         // EAN
         CreateEAN(ItemVariant, BETFNEAN);
     end;
+
+    /// <summary>
+    /// Create fashion item with item variant (BE-terna Fashion data model).
+    /// Uses EAN as Identification Nos Type
+    /// </summary>
+    /// <param name="Item">created item</param>
+    /// <param name="ItemVariant">created item variant</param>
+    procedure CreateItemWithVariantSingleIdent(var Item: Record Item; var ItemVariant: Record "Item Variant")
+    var
+        BETFNColour: Record "BET FN Colour";
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+        BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
+        BETFNSizesTotal: Record "BET FN Sizes Total";
+    begin
+        // Item
+        CreateItemFN(Item, ItemVariant, Item."BET FN Identification Nos Type"::"Single Ident");
+
+        // Size Run, Sizes
+        CreateFullSizeRun(BETFNSizesTotal, BETFNSizeRunsTotal);
+        BETFNSizeRunsAssigned.Init();
+        BETFNSizeRunsAssigned."Size Run" := BETFNSizeRunsTotal.Code;
+        BETFNSizeRunsAssigned."Item No." := Item."No.";
+        BETFNSizeRunsAssigned.Insert(true);
+
+        // Colour
+        CreateColour(BETFNColour);
+        CreateAssignedColour(BETFNColoursAssigned, Item, BETFNColour);
+
+        CreateItemVariantFN(ItemVariant, Item."No.", BETFNColour.Code, BETFNSizeRunsTotal.Code, BETFNSizesTotal.Code);
+
+    end;
+
 
     /// <summary>
     /// Create fashion item with different item variants (BE-terna Fashion data model).

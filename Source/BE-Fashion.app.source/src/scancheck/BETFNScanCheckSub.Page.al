@@ -92,7 +92,7 @@ page 5407683 "BET FN Scan Check Sub"
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
-                field("Line Type"; Rec."Line Type")
+                field("Line Type"; Rec."Scan Line Type")
                 {
                     ToolTip = 'Specifies the value of the Line Type field.';
                     StyleExpr = StyleNormalField_G;
@@ -225,15 +225,15 @@ page 5407683 "BET FN Scan Check Sub"
         Rec.FilterGroup(2);
         case LineType_P of
             LineType_P::Tree:
-                Rec.SetRange("Line Type");
+                Rec.SetRange("Scan Line Type");
             LineType_P::Item:
-                Rec.SetRange("Line Type", Rec."Line Type"::Item);
+                Rec.SetRange("Scan Line Type", Rec."Scan Line Type"::Item);
             LineType_P::Colour:
-                Rec.SetRange("Line Type", Rec."Line Type"::Colour);
+                Rec.SetRange("Scan Line Type", Rec."Scan Line Type"::Colour);
             LineType_P::Variant:
-                Rec.SetRange("Line Type", Rec."Line Type"::Variant);
+                Rec.SetRange("Scan Line Type", Rec."Scan Line Type"::Variant);
             LineType_P::SKU:
-                Rec.SetRange("Line Type", Rec."Line Type"::SKU);
+                Rec.SetRange("Scan Line Type", Rec."Scan Line Type"::SKU);
         end;
         Rec.FilterGroup(0);
         LineView_G := LineType_P;
@@ -303,14 +303,14 @@ page 5407683 "BET FN Scan Check Sub"
         if LineView_G <> LineView_G::Tree then
             StyleNormalField_G := 'Standard'
         else
-            case Rec."Line Type" of
-                Rec."Line Type"::Item:
+            case Rec."Scan Line Type" of
+                Rec."Scan Line Type"::Item:
                     StyleNormalField_G := 'StrongAccent';
-                Rec."Line Type"::Colour:
+                Rec."Scan Line Type"::Colour:
                     StyleNormalField_G := 'StandardAccent';
-                Rec."Line Type"::Variant:
+                Rec."Scan Line Type"::Variant:
                     StyleNormalField_G := 'StandardAccent';
-                Rec."Line Type"::SKU:
+                Rec."Scan Line Type"::SKU:
                     StyleNormalField_G := 'Standard';
             end;
     end;

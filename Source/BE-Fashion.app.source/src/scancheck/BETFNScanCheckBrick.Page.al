@@ -376,7 +376,16 @@ page 5407685 "BET FN Scan Check Brick"
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
-                field("Line Type"; Rec."Line Type")
+                field("Line Type"; Rec."Scan Line Type")
+                {
+                    ObsoleteTag = '24.3';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Option -> Enum; New Field "Scan Line Type"';
+                    ToolTip = 'Specifies the value of the Line Type field.';
+                    Editable = false;
+                    StyleExpr = StyleNormalField_G;
+                }
+                field("Scan Line Type"; Rec."Scan Line Type")
                 {
                     ToolTip = 'Specifies the value of the Line Type field.';
                     Editable = false;
@@ -709,7 +718,7 @@ page 5407685 "BET FN Scan Check Brick"
 
     trigger OnAfterGetCurrRecord()
     begin
-        QtyRecVisible_G := QtyRecEditable_G and (Rec."Line Type" = Rec."Line Type"::SKU);
+        QtyRecVisible_G := QtyRecEditable_G and (Rec."Scan Line Type" = Rec."Scan Line Type"::SKU);
         SetStatus();
     end;
 
@@ -784,15 +793,15 @@ page 5407685 "BET FN Scan Check Brick"
         Rec.FilterGroup(2);
         case LineType_P of
             LineType_P::Tree:
-                Rec.SetRange("Line Type");
+                Rec.SetRange("Scan Line Type");
             LineType_P::Item:
-                Rec.SetRange("Line Type", Rec."Line Type"::Item);
+                Rec.SetRange("Scan Line Type", Rec."Scan Line Type"::Item);
             LineType_P::Colour:
-                Rec.SetRange("Line Type", Rec."Line Type"::Colour);
+                Rec.SetRange("Scan Line Type", Rec."Scan Line Type"::Colour);
             LineType_P::Variant:
-                Rec.SetRange("Line Type", Rec."Line Type"::Variant);
+                Rec.SetRange("Scan Line Type", Rec."Scan Line Type"::Variant);
             LineType_P::SKU:
-                Rec.SetRange("Line Type", Rec."Line Type"::SKU);
+                Rec.SetRange("Scan Line Type", Rec."Scan Line Type"::SKU);
         end;
         Rec.FilterGroup(0);
         LineView_G := LineType_P;
@@ -862,18 +871,18 @@ page 5407685 "BET FN Scan Check Brick"
         if LineView_G <> LineView_G::Tree then
             StyleNormalField_G := 'Standard'
         else
-            case Rec."Line Type" of
-                Rec."Line Type"::Item:
+            case Rec."Scan Line Type" of
+                Rec."Scan Line Type"::Item:
                     StyleNormalField_G := 'StrongAccent';
-                Rec."Line Type"::Colour:
+                Rec."Scan Line Type"::Colour:
                     StyleNormalField_G := 'StandardAccent';
-                Rec."Line Type"::Variant:
+                Rec."Scan Line Type"::Variant:
                     StyleNormalField_G := 'StandardAccent';
-                Rec."Line Type"::SKU:
+                Rec."Scan Line Type"::SKU:
                     StyleNormalField_G := 'Standard';
             end;
 
-        if (Rec."Line Type" = Rec."Line Type"::SKU) and (Rec."Variant Code" = '') then
+        if (Rec."Scan Line Type" = Rec."Scan Line Type"::SKU) and (Rec."Variant Code" = '') then
             StyleItemDescField_G := 'Attention'
         else
             StyleItemDescField_G := StyleNormalField_G;
