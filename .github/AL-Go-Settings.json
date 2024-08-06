@@ -21,6 +21,14 @@
       "release/*"
     ]
   },
+   "deployToBE-Fashion-QA": {
+    "EnvironmentName": "BE-Fashion-QA",
+    "ContinuousDeployment": true,
+    "Branches": [
+      "main"
+    ],
+    "SyncMode": "ForceSync"
+  },
   "DeliverToAzureDevopsNuget": {
     "Branches": [
       "main",
