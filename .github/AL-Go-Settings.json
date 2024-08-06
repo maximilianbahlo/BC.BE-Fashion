@@ -24,6 +24,7 @@
    "deployToBE-Fashion-QA": {
     "EnvironmentName": "BE-Fashion-QA",
     "ContinuousDeployment": true,
+     "Scope": "Dev",
     "Branches": [
       "main"
     ],
