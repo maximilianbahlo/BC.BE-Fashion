@@ -21,10 +21,10 @@
       "release/*"
     ]
   },
-   "deployToBE-Fashion-QA": {
+  "deployToBE-Fashion-QA": {
     "EnvironmentName": "BE-Fashion-QA",
     "ContinuousDeployment": false,
-     "Scope": "Dev",
+    "Scope": "Dev",
     "Branches": [
       "main"
     ],
@@ -39,5 +39,5 @@
   "runNumberOffset": 200000,
   "githubRunner": "BC-1",
   "memoryLimit": "20G",
-  "templateSha": "bf05ca89f5e08889a1d14f9a150356f141b5a632"
+  "templateSha": "173f75a74ecf7d846a89b49b57fba1e3507a5ddd"
 }
