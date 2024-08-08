@@ -36,6 +36,17 @@
       "release/*"
     ]
   },
+    "deliverToAppSource": {
+    "productId": "ffbc69a9-f92d-427d-a875-4dd182e08cc0",
+    "continuousDelivery": false,
+    "mainAppFolder": "BE-Fashion.app.source",
+    "includeDependencies": [
+      "BE-terna_BE-License-Management_24.0.*.app",
+      "BE-terna_BE-terna Barcode Service_24.0.*.app",
+      "BE-terna_BE-terna Controladdins_24.0.*.app",
+      "BE-terna_BE-terna Shipping Labels_24.0.*.app"
+    ]
+  },
   "runNumberOffset": 200000,
   "githubRunner": "BC-1",
   "memoryLimit": "20G",
