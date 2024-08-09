@@ -244,6 +244,7 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
         WhsePostShipment: Codeunit "Whse.-Post Shipment";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNC5763WhsePostShipManEH: Codeunit "BET FN C5763WhsePostShipManEH";
         WrongFunctionCallErr: Label '[intern] Incorrect function call.';
     begin
         //FreightDocumentLineArchive_PT gefilter auf WA wenn typ Paket, dann N Datensätze, bei Whse Shipment kommt ein DS rein
@@ -255,6 +256,10 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
         if BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then begin
             // Cronus Warehouse Shipment Posting
             WhsePostShipment.SetSuppressCommit(true);
+            Clear(BETFNC5763WhsePostShipManEH);
+            BETFNC5763WhsePostShipManEH.SetWarehouseShipmentHeaderNo(WarehouseShipmentLine_PT."No.");
+            BindSubscription(BETFNC5763WhsePostShipManEH);
+
             if not WhsePostShipment.Run(WarehouseShipmentLine_PT) then begin
                 FreightDocumentLineArchive_PT.ModifyAll("Error by Posting", true);
                 FreightDocumentLineArchive_PT.ModifyAll("Error Text", CopyStr(GetLastErrorText(), 1, MaxStrLen(FreightDocumentLineArchive_PT."Error Text")));
@@ -270,6 +275,8 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
 
                 FreightDocumentLineArchive_PT.ModifyAll("Posted Logistic Document", PostedWhseShipmentHeader_LT."No.");
             end;
+
+            UnbindSubscription(BETFNC5763WhsePostShipManEH);
         end else
             // FN Warehouse Shipment Posting
             if not WhsePostShipmentFN_LC.Run(WarehouseShipmentLine_PT) then begin

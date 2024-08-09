@@ -109,6 +109,9 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
             // [fn-core] Show error if cronus posting codeunit is used.
             BETFNWhsePostShptFuncs.ShowErrorForWrongPostingCodeunit()
         else begin
+            // check manual event handler for posting transfers with BE-Fashion is present
+            BETFNWhsePostShptFuncs.CheckManualFNWhseShpmtSubscriberPresent();
+
             // [general-whs] Warehouse Journal Bin Posting: Clear buffer before whse shipment posting.
             BETFNWarehouseJnlLnBuf.ClearBuffer();
 

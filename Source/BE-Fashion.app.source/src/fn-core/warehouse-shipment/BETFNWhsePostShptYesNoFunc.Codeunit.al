@@ -12,6 +12,7 @@ codeunit 5138660 "BET FN WhsePostShpt YesNo Func"
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
         WhsePostShipment: Codeunit "Whse.-Post Shipment";
         BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags";
+        BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
         CreateInvoice_L: Boolean;
         Invoice_L: Boolean;
         Selection_L: Integer;
@@ -51,6 +52,7 @@ codeunit 5138660 "BET FN WhsePostShpt YesNo Func"
             WhsePostShipmentFN_LC.GetResultMessage();
             Clear(WhsePostShipmentFN_LC);
         end else begin
+            /*
             BETFNWhsePostShptFlags.SetCreateInvoice(CreateInvoice_L);
             WhsePostShipment.SetPostingSettings(Invoice_L);
             BETFNWhsePostShptFlags.SetPrintDocuments(false);
@@ -59,6 +61,9 @@ codeunit 5138660 "BET FN WhsePostShpt YesNo Func"
             BETFNWhsePostShptFlags.ClearBufferAndFlags();
             WhsePostShipment.GetResultMessage();
             Clear(WhsePostShipment);
+            */
+            Clear(BETFNWhsePostShptFuncs);
+            BETFNWhsePostShptFuncs.PostWarehouseShipmentWithCronusCodeunit(WhseShptLine_PT, CreateInvoice_L, Invoice_L, false, true);
         end;
     end;
 

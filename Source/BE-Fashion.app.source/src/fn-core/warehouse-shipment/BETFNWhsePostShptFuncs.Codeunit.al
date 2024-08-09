@@ -630,6 +630,99 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
             Error(MoreThanOneXForOneYFoundErr, WarehouseShipmentLine.TableCaption(), SalesLine.TableCaption());
     end;
 
+    /// <summary>
+    /// Posts a warehouse receipt with the cronus posting codeunit, the feature for doing this must be activated. Commits are always suppressed and an instance of the
+    /// manual subscriber codeunit "BET FN C5763WhsePostShipManEH" is bound.
+    /// </summary>
+    /// <param name="WarehouseShipmentLine">the warehouse shipment lines to post</param>
+    /// <param name="CreateInvoice">create invoices after posting the shipments (Fashion functionality)</param>
+    /// <param name="Invoice">call the posting codeunits with the invoice option (cronus functionality)</param>
+    /// <param name="Print">start printing after the post (there will be a commit before the printing starts)</param>
+    /// <param name="CallResultMessage">call the function GetResultMessage of the posting codeunit after posting</param>
+    procedure PostWarehouseShipmentWithCronusCodeunit(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; CreateInvoice: Boolean; Invoice: Boolean; Print: Boolean; CallResultMessage: Boolean)
+    var
+        WhsePostShipment: Codeunit "Whse.-Post Shipment";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNC5763WhsePostShipManEH: Codeunit "BET FN C5763WhsePostShipManEH";
+        FeatureIsNoEnabledErr: Label 'The BE-Fashion feature for using the cronus whse. shipment posting codeunit is not enabled.';
+    begin
+        if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then
+            Error(FeatureIsNoEnabledErr);
+
+        Clear(WhsePostShipment);
+        WhsePostShipment.SetPostingSettings(Invoice);
+        WhsePostShipment.SetSuppressCommit(true);
+        BETFNWhsePostShptFlags.ClearBufferAndFlags();
+        BETFNWhsePostShptFlags.SetCreateInvoice(CreateInvoice);
+        BETFNWhsePostShptFlags.SetPrintDocuments(Print);
+        Clear(BETFNC5763WhsePostShipManEH);
+        BETFNC5763WhsePostShipManEH.SetWarehouseShipmentHeaderNo(WarehouseShipmentLine."No.");
+        BindSubscription(BETFNC5763WhsePostShipManEH);
+        WhsePostShipment.Run(WarehouseShipmentLine);
+        UnbindSubscription(BETFNC5763WhsePostShipManEH);
+        BETFNWhsePostShptFlags.ClearBufferAndFlags();
+
+        if CallResultMessage then
+            WhsePostShipment.GetResultMessage();
+    end;
+
+    /// <summary>
+    /// Posts a direct transfer with the Fashion codeunit "BET FN TransfOrd Without Trans" if this is set in Fashion setup.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader">the warehouse shipent to post</param>
+    /// <param name="TransHeader">the transfer order to post</param>
+    /// <param name="CounterSourceDocOK">the counter of the posted source documents of the warehouse shipment, this is increased if the function calls the posting codeunit for the transfer order</param>
+    /// <returns>true if the posting codeunit for the transfer header was called, false otherwise</returns>
+    procedure PostDirectTransfer(WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var TransHeader: Record "Transfer Header"; var CounterSourceDocOK: Integer): Boolean
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNTransfOrdWithoutTrans: Codeunit "BET FN TransfOrd Without Trans";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+    begin
+        if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then
+            exit(false);
+
+        if TransHeader."In-Transit Code" <> '' then
+            exit(false);
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+
+        if not BETFNFashionSetup."Post direct Transfer with FN" then
+            exit(false);
+
+        Clear(BETFNTransfOrdWithoutTrans);
+        BETFNTransfOrdWithoutTrans.SetWhseShptHeader(WarehouseShipmentHeader);
+        BETFNTransfOrdWithoutTrans.SetHideValidationDialog(true);
+        BETFNTransfOrdWithoutTrans.Run(TransHeader);
+
+        CounterSourceDocOK += 1;
+
+        exit(true);
+    end;
+
+    procedure CheckManualFNWhseShpmtSubscriberPresent()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        EventSubscription: Record "Event Subscription";
+        MissingManualEventSubscriberErr: Label 'There must be a manual BE-terna Fashion event subscriber active for the warehouse shipment posting codeunit.';
+    begin
+        BETFNFashionSetup.Get();
+        if BETFNFashionSetup."Skip manual whse event test" then
+            exit;
+
+        EventSubscription.Reset();
+        EventSubscription.SetRange("Publisher Object Type", EventSubscription."Publisher Object Type"::Codeunit);
+        EventSubscription.SetRange("Publisher Object ID", Codeunit::"Whse.-Post Shipment");
+        EventSubscription.SetRange("Subscriber Codeunit ID", Codeunit::"BET FN C5763WhsePostShipManEH");
+        EventSubscription.SetRange(Active, true);
+        EventSubscription.SetFilter("Active Manual Instances", '<>%1', 0);
+
+        if EventSubscription.IsEmpty() then
+            Error(MissingManualEventSubscriberErr);
+    end;
+
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckPackageQuantityIsQtyToShip(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var IsHandled: Boolean)
     begin

@@ -996,6 +996,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         WhsePostShipment: Codeunit "Whse.-Post Shipment";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags";
+        BETFNC5763WhsePostShipManEH: Codeunit "BET FN C5763WhsePostShipManEH";
         PackWithNoWeight_L: Integer;
     begin
         if WarehouseShipmentHeader_GT."No." <> '' then begin
@@ -1036,7 +1037,11 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                 BETFNWhsePostShptFlags.SetPrintDocuments(true);
                 OnDirectShipmentPostOnBeforeWhsePostShipmentRunCronus(WhsePostShipment, Customer_GT, WarehouseShipmentHeader_GT);
                 WhsePostShipment.SetSuppressCommit(true);
+                Clear(BETFNC5763WhsePostShipManEH);
+                BETFNC5763WhsePostShipManEH.SetWarehouseShipmentHeaderNo(WhseShptLine_LT."No.");
+                BindSubscription(BETFNC5763WhsePostShipManEH);
                 WhsePostShipment.Run(WhseShptLine_LT);
+                UnbindSubscription(BETFNC5763WhsePostShipManEH);
                 BETFNWhsePostShptFlags.ClearBufferAndFlags();
                 WhsePostShipment.GetResultMessage();
             end;
