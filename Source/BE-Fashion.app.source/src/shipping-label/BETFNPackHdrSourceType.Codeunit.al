@@ -40,6 +40,8 @@ codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type H
 
         BETSALShippingLabelMgt.SetBufferLineFields(BETSALShipLabelBufLine, BETSALShLabelBufHeader, PackageHeader."No.", PackageHeader.Weight, '', '', '', '', 0, 0);
 
+        OnAfterFillLabelDataFromRecord(BETSALShipLabelBufLine, BETSALShLabelBufHeader, PackageHeader);
+
         exit(true);
     end;
 
@@ -232,6 +234,11 @@ codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type H
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertBETSALShLabelBufHeader(WarehouseShipmentHeader: Record "Warehouse Shipment Header"; PackageHeader: Record "BET FN Package Header"; var BETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFillLabelDataFromRecord(var BETSALShipLabelBufLine: Record "BET SAL Ship. Label Buf. Line" temporary; var BETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header" temporary; PackageHeader: Record "BET FN Package Header")
     begin
     end;
 }
