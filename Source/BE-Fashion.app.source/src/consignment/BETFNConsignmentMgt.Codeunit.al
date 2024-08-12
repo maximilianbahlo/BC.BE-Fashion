@@ -75,7 +75,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
             Item_PT."BET FN Retail Consignment Type" = Item_PT."BET FN Retail Consignment Type"::" ":    //--> Keine Konsignation
                 begin
-                    OnChangePostingGroupsNoConsignment(Item_PT, LineModify_L, IsHandled_L);
+                    OnChangePostingGroupsNoConsignment2(Item_PT, LineModify_L, IsHandled_L);
                     if not IsHandled_L then begin
                         ItemCategory_LT.TestField("BET FN Def Gen Prod Post Gr");
                         ItemCategory_LT.TestField("BET FN Def Inventory Post Gr");
@@ -1694,7 +1694,13 @@ codeunit 5407705 "BET FN Consignment Mgt"
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('#32678 Pending removal - parameter must be var', '24.4')]
     local procedure OnChangePostingGroupsNoConsignment(var Item_PT: Record Item; LineModify_L: Boolean; IsHandled_L: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnChangePostingGroupsNoConsignment2(var Item_PT: Record Item; var LineModify_P: Boolean; var IsHandled_P: Boolean)
     begin
     end;
 }
