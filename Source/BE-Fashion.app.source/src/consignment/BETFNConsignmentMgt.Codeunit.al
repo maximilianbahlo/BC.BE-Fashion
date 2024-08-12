@@ -41,6 +41,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
     var
         ItemCategory_LT: Record "Item Category";
         LineModify_L: Boolean;
+        IsHandled_L: Boolean;
     begin
         if (Item_PT."Item Category Code" = '') then
             exit;
@@ -74,20 +75,23 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
             Item_PT."BET FN Retail Consignment Type" = Item_PT."BET FN Retail Consignment Type"::" ":    //--> Keine Konsignation
                 begin
-                    ItemCategory_LT.TestField("BET FN Def Gen Prod Post Gr");
-                    ItemCategory_LT.TestField("BET FN Def Inventory Post Gr");
+                    OnChangePostingGroupsNoConsignment(Item_PT, LineModify_L, IsHandled_L);
+                    if not IsHandled_L then begin
+                        ItemCategory_LT.TestField("BET FN Def Gen Prod Post Gr");
+                        ItemCategory_LT.TestField("BET FN Def Inventory Post Gr");
 
-                    if Item_PT."Gen. Prod. Posting Group" <> ItemCategory_LT."BET FN Def Gen Prod Post Gr" then begin
-                        Item_PT.Validate("Gen. Prod. Posting Group", ItemCategory_LT."BET FN Def Gen Prod Post Gr");
-                        LineModify_L := true;
+                        if Item_PT."Gen. Prod. Posting Group" <> ItemCategory_LT."BET FN Def Gen Prod Post Gr" then begin
+                            Item_PT.Validate("Gen. Prod. Posting Group", ItemCategory_LT."BET FN Def Gen Prod Post Gr");
+                            LineModify_L := true;
+                        end;
+
+                        if Item_PT."Inventory Posting Group" <> ItemCategory_LT."BET FN Def Inventory Post Gr" then begin
+                            Item_PT.Validate("Inventory Posting Group", ItemCategory_LT."BET FN Def Inventory Post Gr");
+                            LineModify_L := true;
+                        end;
+
+                        Item_PT.Validate("Costing Method", ItemCategory_LT."BET FN Def Costing Method");
                     end;
-
-                    if Item_PT."Inventory Posting Group" <> ItemCategory_LT."BET FN Def Inventory Post Gr" then begin
-                        Item_PT.Validate("Inventory Posting Group", ItemCategory_LT."BET FN Def Inventory Post Gr");
-                        LineModify_L := true;
-                    end;
-
-                    Item_PT.Validate("Costing Method", ItemCategory_LT."BET FN Def Costing Method");
                 end;
         end;
 
@@ -1686,6 +1690,11 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCalcExpDirectUnitCost(var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; ItemLedgerEntry: Record "Item Ledger Entry"; BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnChangePostingGroupsNoConsignment(var Item_PT: Record Item; LineModify_L: Boolean; IsHandled_L: Boolean)
     begin
     end;
 }
