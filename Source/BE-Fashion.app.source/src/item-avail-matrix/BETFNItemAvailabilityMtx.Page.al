@@ -16,7 +16,7 @@ page 5232545 "BET FN Item Availability Mtx"
     PageType = Worksheet;
     SourceTable = "BET FN Whole Sale Availability";
     SourceTableView = sorting("Line No.");
-    UsageCategory = None;
+    UsageCategory = ReportsAndAnalysis;
     ApplicationArea = All;
 
     layout
