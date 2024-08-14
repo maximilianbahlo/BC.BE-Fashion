@@ -25,19 +25,19 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         i_L: Integer;
         LineNo_L: Integer;
         IngredientHasNoSizeRunErr: Label 'Ingredient has no size run.';
-        IsHandled: Boolean;
+        IsHandled_L: Boolean;
     begin
-        OnBeforeCreateMatrixSize(ProdBomNo_P,Item_PT,ProdBOMMatrixBuffer_PT,IsHandled);
-        if IsHandled then
+        OnBeforeCreateMatrixSize(ProdBomNo_P, Item_PT, ProdBOMMatrixBuffer_PT, IsHandled_L);
+        if IsHandled_L then
             exit;
 
         SizeRunsAss_LT.Reset();
         SizeRunsAss_LT.SetCurrentKey("Item No.");
         SizeRunsAss_LT.SetRange("Item No.", Item_PT."No.");
-        if SizeRunsAss_LT.Find('-') then begin
+        if SizeRunsAss_LT.FindSet(false) then begin
             LineNo_L := 0;
             repeat
-                LineNo_L := LineNo_L + 1;
+                LineNo_L += 1;
                 ProdBOMMatrixBuffer_PT.Init();
                 CreateSizeLine(Item_PT."No.", '', SizeRunsAss_LT."Size Run", ProdBOMMatrixBuffer_PT, LineNo_L, RecRefSizes_L);
                 ProdBOMMatrixBufferSize_LT := ProdBOMMatrixBuffer_PT;
@@ -48,22 +48,17 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                 ProdBOMLine_LT.SetRange("Production BOM No.", ProdBomNo_P);
                 ProdBOMLine_LT.SetRange("BET FN Base BOM", true);
                 ProdBOMLine_LT.SetRange(Type, ProdBOMLine_LT.Type::Item);
-                if ProdBOMLine_LT.FindSet() then
+                if ProdBOMLine_LT.FindSet(false) then
                     repeat
-                        LineNo_L := LineNo_L + 1;
+                        LineNo_L += 1;
                         SizeRunsAssIngr_LT.Reset();
                         SizeRunsAssIngr_LT.SetCurrentKey("Item No.");
                         SizeRunsAssIngr_LT.SetRange("Item No.", ProdBOMLine_LT."No.");
 
-                        // BEDAV USC 15.07.15...
-                        //if not SizeRunsAssIngr_LT.Find('-') and (SizeRunsAssIngr_LT.Next() = 0) then
-                        //  Error(Text001);
-
-                        if not SizeRunsAssIngr_LT.Find('-') then
+                        if not SizeRunsAssIngr_LT.FindSet(false) then
                             Error(IngredientHasNoSizeRunErr);
 
                         repeat
-                            // ...BEDAV USC 15.07.15
 
                             ProdBOMMatrixBuffer_PT.Init();
                             ProdBOMMatrixBuffer_PT."Entry No." := LineNo_L;
@@ -80,7 +75,7 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                             ProdBOMMatrixBuffer_PT."Entry No. Size" := EntrySize_L;
                             ProdBOMMatrixBuffer_PT.Insert();
 
-                            // Material Größen aus Tabelle anzeigen
+                            // show component size from table
                             RecRef_L.GetTable(ProdBOMMatrixBufferSize_LT);
                             RecRefIngredientLine_L.GetTable(ProdBOMMatrixBuffer_PT);
 
@@ -97,26 +92,26 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                                 ProdBOMSize_LT.SetRange("Model Size", TmpSize_L);
                                 ProdBOMSize_LT.SetRange("Ingredient No.", ProdBOMMatrixBuffer_PT."Ingredient No.");
                                 ProdBOMSize_LT.SetRange("Ingredient Size Run", ProdBOMMatrixBuffer_PT."Ingredient Size Run");
-                                if ProdBOMSize_LT.Find('-') then begin
+                                if ProdBOMSize_LT.FindFirst() then begin
                                     FieldRefIngredientLine_L := RecRefIngredientLine_L.Field(i_L);
                                     FieldRefIngredientLine_L.Value(ProdBOMSize_LT."Ingredient Size");
                                     RecRefIngredientLine_L.Modify();
                                 end;
                             end;
-                            LineNo_L := LineNo_L + 1;  // BEDAV USC 15.07.15
-                        until SizeRunsAssIngr_LT.Next() = 0;  // BEDAV USC 15.07.15
+                            LineNo_L += 1;
+                        until SizeRunsAssIngr_LT.Next() = 0;
                     until ProdBOMLine_LT.Next() = 0;
             until SizeRunsAss_LT.Next() = 0;
         end;
     end;
 
-    procedure MatrixSizeLookup(var ProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf")ReturnValue: Code[10]
+    procedure MatrixSizeLookup(var ProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf") ReturnValue: Code[10]
     var
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
-        IsHandled: Boolean;
+        IsHandled_L: Boolean;
     begin
-        OnBeforeMatrixSizeLookup(ProdBOMMatrixBuffer_PT,IsHandled,ReturnValue);
-        if IsHandled then
+        OnBeforeMatrixSizeLookup(ProdBOMMatrixBuffer_PT, IsHandled_L, ReturnValue);
+        if IsHandled_L then
             exit(ReturnValue);
 
         SizesAssigned_LT.Reset();
@@ -130,21 +125,33 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         ProdBOMConsumption_LT: Record "BET FN Prod BOM Consump";
         ProdBOMSize_LT: Record "BET FN Prod BOM Size Mtx";
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
+        ItemVariant_LT: Record "Item Variant";
+        TempProdBOMMatrixBuffer_LTT: Record "BET FN Prod BOM Mtx Buf" temporary;
         RecRef_L: RecordRef;
         SizeModel_L: Code[10];
         LineNo_L: Integer;
-        IsHandled: Boolean;
+        IsHandled_L: Boolean;
     begin
-        OnBeforeMatrixSizeInsertSize(CurrentProdBOMMatrixBuffer_PT,ProdBOMMatrixBuffer_PT,SizeIngredient_P,FildNoSize_P,SizeIngredientOld_P,IsHandled);
-        if IsHandled then
+        OnBeforeMatrixSizeInsertSize(CurrentProdBOMMatrixBuffer_PT, ProdBOMMatrixBuffer_PT, SizeIngredient_P, FildNoSize_P, SizeIngredientOld_P, IsHandled_L);
+        if IsHandled_L then
             exit;
+
+        TempProdBOMMatrixBuffer_LTT.Copy(ProdBOMMatrixBuffer_PT, true);
+        if SizeIngredient_P <> '' then begin
+            ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
+            ItemVariant_LT.SetRange("Item No.", ProdBOMMatrixBuffer_PT."Ingredient No.");
+            ItemVariant_LT.SetRange("BET FN Size Run", ProdBOMMatrixBuffer_PT."Ingredient Size Run");
+            ItemVariant_LT.SetRange("BET FN Size", SizeIngredient_P);
+            if ItemVariant_LT.IsEmpty then
+                exit;
+        end;
 
         Clear(SizeModel_L);
         ProdBOMMatrixBuffer_PT.Get(CurrentProdBOMMatrixBuffer_PT."Entry No. Size");
         RecRef_L.GetTable(ProdBOMMatrixBuffer_PT);
         Evaluate(SizeModel_L, Format(RecRef_L.Field(FildNoSize_P)));
 
-        // aus Größenverbrauchsmatrix alten Wert löschen
+        // delete old value from size consumption matrix
         if SizeIngredientOld_P <> '' then begin
             ProdBOMConsumption_LT.Reset();
             ProdBOMConsumption_LT.SetCurrentKey("Production BOM No.", "Prod. BOM Line No. Base");
@@ -155,7 +162,8 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
             ProdBOMConsumption_LT.SetRange("Model No.", CurrentProdBOMMatrixBuffer_PT."Model No.");
             ProdBOMConsumption_LT.SetRange("Model Size Run", CurrentProdBOMMatrixBuffer_PT."Model Size Run");
             ProdBOMConsumption_LT.SetRange("Model Size", SizeModel_L);
-            ProdBOMConsumption_LT.DeleteAll(true);
+            if not ProdBOMConsumption_LT.IsEmpty then
+                ProdBOMConsumption_LT.DeleteAll(true);
         end;
 
         if SizeIngredient_P <> '' then begin
@@ -171,13 +179,15 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
             ProdBOMSize_LT.SetRange("Model Size", SizeModel_L);
             ProdBOMSize_LT.SetRange("Ingredient No.", CurrentProdBOMMatrixBuffer_PT."Ingredient No.");
             ProdBOMSize_LT.SetRange("Ingredient Size Run", CurrentProdBOMMatrixBuffer_PT."Ingredient Size Run");
-            if ProdBOMSize_LT.Find('-') then begin
+            ProdBOMSize_LT.LockTable();
+            if ProdBOMSize_LT.FindFirst() then begin
                 ProdBOMSize_LT."Ingredient Size" := SizeIngredient_P;
                 ProdBOMSize_LT.Modify();
             end else begin
                 ProdBOMSize_LT.Reset();
                 ProdBOMSize_LT.SetRange("Production BOM No.", CurrentProdBOMMatrixBuffer_PT."Prod. BOM No.");
-                if ProdBOMSize_LT.Find('+') then
+                ProdBOMSize_LT.LockTable();
+                if ProdBOMSize_LT.FindLast() then
                     LineNo_L := ProdBOMSize_LT."Line No." + 1
                 else
                     LineNo_L := 1;
@@ -205,13 +215,14 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
             ProdBOMSize_LT.SetRange("Model Size", SizeModel_L);
             ProdBOMSize_LT.SetRange("Ingredient No.", CurrentProdBOMMatrixBuffer_PT."Ingredient No.");
             ProdBOMSize_LT.SetRange("Ingredient Size Run", CurrentProdBOMMatrixBuffer_PT."Ingredient Size Run");
-            ProdBOMSize_LT.DeleteAll();
+            if not ProdBOMSize_LT.IsEmpty then
+                ProdBOMSize_LT.DeleteAll();
         end;
     end;
 
     procedure CreateMatrixColour()
     begin
-        // erfolgt über Standard Matrixcolour da Anzahl Modellfarben nicht fest definiert ist (im Gegensatz max. 20 Größen je Größengang)
+        // is done via standard matrix colour as the number of model colours is not defined (in contrast to max. 20 sizes per size range)
     end;
 
     procedure MatrixColourInsertColour(var ProdBOMLine_PT: Record "Production BOM Line"; IngredientColour_P: Code[35]; ModelNo_P: Code[20]; ModelColour_P: Code[35]; IngredientColourOld_P: Code[35])
@@ -221,14 +232,13 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         ProdBOMConsumption_LT: Record "BET FN Prod BOM Consump";
         LineNo_L: Integer;
         ElementDoesNotExistInColourErr: Label 'Element does not exist in Colour %1.', Comment = '%1';
-        IsHandled: Boolean;
+        IsHandled_L: Boolean;
     begin
-        OnBeforeMatrixColourInsertColour(ProdBOMLine_PT,IngredientColour_P,ModelNo_P,ModelColour_P,IngredientColourOld_P,IsHandled);
-        if IsHandled then
+        OnBeforeMatrixColourInsertColour(ProdBOMLine_PT, IngredientColour_P, ModelNo_P, ModelColour_P, IngredientColourOld_P, IsHandled_L);
+        if IsHandled_L then
             exit;
 
-        // BEDAV USC 03.11.15 ModelColour_P, IngredientColour_P, IngredientColourOld_P Code10=>Code35
-        // aus Größenverbrauchsmatrix alten Wert löschen!
+        // delete old value from size consumption matrix
         if IngredientColourOld_P <> '' then begin
             ProdBOMConsumption_LT.Reset();
             ProdBOMConsumption_LT.SetCurrentKey("Production BOM No.", "Prod. BOM Line No. Base");
@@ -237,7 +247,8 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
             ProdBOMConsumption_LT.SetRange("Model No.", ModelNo_P);
             ProdBOMConsumption_LT.SetRange("Model Colour", ModelColour_P);
             ProdBOMConsumption_LT.SetRange("Ingredient Colour", IngredientColourOld_P);
-            ProdBOMConsumption_LT.DeleteAll(true);
+            if not ProdBOMConsumption_LT.IsEmpty then
+                ProdBOMConsumption_LT.DeleteAll(true);
         end;
 
         if IngredientColour_P <> '' then begin
@@ -251,13 +262,15 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
             ProdBOMCol_LT.SetRange("Model No.", ModelNo_P);
             ProdBOMCol_LT.SetRange("Model Colour", ModelColour_P);
             ProdBOMCol_LT.SetRange("Ingredient No.", ProdBOMLine_PT."No.");
-            if ProdBOMCol_LT.Find('-') then begin
+            ProdBOMCol_LT.LockTable();
+            if ProdBOMCol_LT.FindFirst() then begin
                 ProdBOMCol_LT."Ingredient Colour" := IngredientColour_P;
                 ProdBOMCol_LT.Modify();
             end else begin
                 ProdBOMCol_LT.Reset();
                 ProdBOMCol_LT.SetRange("Production BOM No.", ProdBOMLine_PT."Production BOM No.");
-                if ProdBOMCol_LT.Find('+') then
+                ProdBOMCol_LT.LockTable();
+                if ProdBOMCol_LT.FindLast() then
                     LineNo_L := ProdBOMCol_LT."Line No." + 1
                 else
                     LineNo_L := 1;
@@ -283,7 +296,8 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
             ProdBOMCol_LT.SetRange("Model No.", ModelNo_P);
             ProdBOMCol_LT.SetRange("Model Colour", ModelColour_P);
             ProdBOMCol_LT.SetRange("Ingredient No.", ProdBOMLine_PT."No.");
-            ProdBOMCol_LT.DeleteAll(true);
+            if not ProdBOMCol_LT.IsEmpty then
+                ProdBOMCol_LT.DeleteAll(true);
         end;
     end;
 
@@ -303,24 +317,22 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         EntrySize_L: Integer;
         i_L: Integer;
         LineNo_L: Integer;
-        IsHandled: Boolean;
+        IsHandled_L: Boolean;
     begin
-        OnBeforeCreateMatrixConsumption(ProdBomNo_P,Item_PT,Colour_P,ProdBOMMatrix_PT,IsHandled);
-        if IsHandled then
+        OnBeforeCreateMatrixConsumption(ProdBomNo_P, Item_PT, Colour_P, ProdBOMMatrix_PT, IsHandled_L);
+        if IsHandled_L then
             exit;
 
-        // BEDAV USC 03.11.15 Colour_P Code10=>Code35
         SizeRunsAss_LT.Reset();
         SizeRunsAss_LT.SetCurrentKey("Item No.");
         SizeRunsAss_LT.SetRange("Item No.", Item_PT."No.");
-        if SizeRunsAss_LT.FindSet() then begin
+        if SizeRunsAss_LT.FindSet(false) then begin
             LineNo_L := 0;
             repeat
-                LineNo_L := LineNo_L + 1;
+                LineNo_L += 1;
                 ProdBOMMatrix_PT.Init();
 
-                // BEDAV USC 15.07.15 prüfen ob dem Größengang Komponenten zugeordnet wurden...
-                // statt: CreateSizeLine(Item_PT."No.",Colour_P,SizeRunsAss_LT."Size Run",ProdBOMMatrix_PT,LineNo_L,RecRefSizes_L);
+                // check if the size run has components
                 ProdBOMSize_LT.Reset();
                 ProdBOMSize_LT.SetCurrentKey("Production BOM No.", "Prod. BOM Line No. Base");
                 ProdBOMSize_LT.SetRange("Production BOM No.", ProdBomNo_P);
@@ -328,18 +340,17 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                 ProdBOMSize_LT.SetRange("Model Size Run", SizeRunsAss_LT."Size Run");
                 if not ProdBOMSize_LT.IsEmpty() then
                     CreateSizeLine(Item_PT."No.", Colour_P, SizeRunsAss_LT."Size Run", ProdBOMMatrix_PT, LineNo_L, RecRefSizes_L);
-                // ...BEDAV USC 15.07.15
 
                 EntrySize_L := LineNo_L;
 
-                // Basisstückliste holen
+                // get base BOM
                 ProdBOMBase_LT.Reset();
                 ProdBOMBase_LT.SetCurrentKey("Production BOM No.", "BET FN Base BOM");
                 ProdBOMBase_LT.SetRange("Production BOM No.", ProdBomNo_P);
                 ProdBOMBase_LT.SetRange("BET FN Base BOM", true);
-                if ProdBOMBase_LT.FindSet() then
+                if ProdBOMBase_LT.FindSet(false) then
                     repeat
-                        // Komponentenfarbe für Modell Farbe suchen
+                        // find component colour for model
                         ProdBOMCol_LT.Reset();
                         ProdBOMCol_LT.SetCurrentKey("Production BOM No.", "Prod. BOM Line No. Base");
                         ProdBOMCol_LT.SetRange("Production BOM No.", ProdBomNo_P);
@@ -347,9 +358,9 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                         ProdBOMCol_LT.SetRange("Model No.", Item_PT."No.");
                         ProdBOMCol_LT.SetRange("Model Colour", Colour_P);
                         ProdBOMCol_LT.SetRange("Ingredient No.", ProdBOMBase_LT."No.");
-                        if ProdBOMCol_LT.FindSet() then
+                        if ProdBOMCol_LT.FindSet(false) then
                             repeat
-                                // Komponentengrößen suchen
+                                // find component sizes
                                 ProdBOMSize_LT.Reset();
                                 ProdBOMSize_LT.SetCurrentKey("Production BOM No.", "Prod. BOM Line No. Base");
                                 ProdBOMSize_LT.SetRange("Production BOM No.", ProdBomNo_P);
@@ -357,7 +368,7 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                                 ProdBOMSize_LT.SetRange("Model No.", Item_PT."No.");
                                 ProdBOMSize_LT.SetRange("Model Size Run", SizeRunsAss_LT."Size Run");
                                 ProdBOMSize_LT.SetRange("Ingredient No.", ProdBOMCol_LT."Ingredient No.");
-                                if ProdBOMSize_LT.FindSet() then begin
+                                if ProdBOMSize_LT.FindSet(false) then begin
                                     TempSizeAssigned_LTT.DeleteAll();
                                     repeat
                                         if not TempSizeAssigned_LTT.Get(ProdBOMSize_LT."Ingredient Size Run", ProdBOMSize_LT."Ingredient Size") then begin
@@ -366,7 +377,7 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                                             TempSizeAssigned_LTT.Size := ProdBOMSize_LT."Ingredient Size";
                                             TempSizeAssigned_LTT.Insert();
 
-                                            LineNo_L := LineNo_L + 1;
+                                            LineNo_L += 1;
                                             ProdBOMMatrix_PT.Init();
                                             ProdBOMMatrix_PT."Entry No." := LineNo_L;
                                             ProdBOMMatrix_PT.Insert();
@@ -385,15 +396,15 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                                             ProdBOMMatrix_PT."Ingredient Size" := ProdBOMSize_LT."Ingredient Size";
                                             ProdBOMMatrix_PT."Ingredient Colour" := ProdBOMCol_LT."Ingredient Colour";
 
-                                            // Prüfen das Variante angelegt, da sonst bei Variantenstückliste Fehler
-                                            // Über boolean kennzeichen das Varianten fehlen!
+                                            //Check that the variant has been created, otherwise there will be errors in the variant BOM
+                                            // mark with boolean flag that variants are missing
 
                                             ProdBOMMatrix_PT."Prod. BOM No." := ProdBOMCol_LT."Production BOM No.";
                                             ProdBOMMatrix_PT."Prod. BOM Line No." := ProdBOMCol_LT."Prod. BOM Line No. Base";
                                             ProdBOMMatrix_PT."Ingredient Unit of Measure" := ProdBOMBase_LT."Unit of Measure Code";
                                             ProdBOMMatrix_PT.Modify();
 
-                                            // Komponentenverbrauch berechnen
+                                            // calculate component consumption
                                             ProdBOMConsumption_LT.Reset();
                                             ProdBOMConsumption_LT.SetCurrentKey("Production BOM No.", "Prod. BOM Line No. Base");
                                             ProdBOMConsumption_LT.SetRange("Production BOM No.", ProdBOMBase_LT."Production BOM No.");
@@ -409,18 +420,11 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                                             RecRef_L.GetTable(ProdBOMMatrix_PT);
                                             for i_L := ProdBOMMatrix_PT.FieldNo("Field 1") to ProdBOMMatrix_PT.FieldNo("Field 20") do begin
                                                 ProdBOMConsumption_LT.SetRange("Model Size", Format(RecRefSizes_L.Field(i_L)));
-                                                if ProdBOMConsumption_LT.Find('-') then begin
-                                                    TmpQty_L := 0;
-                                                    repeat
-                                                        TmpQty_L := TmpQty_L + ProdBOMConsumption_LT.Consumption;
-                                                    until ProdBOMConsumption_LT.Next() = 0;
-
-                                                    if TmpQty_L <> 0 then begin
-                                                        FieldRef_L := RecRef_L.Field(i_L);
-                                                        FieldRef_L.Value(Format(TmpQty_L));
-                                                        RecRef_L.Modify();
-                                                    end;
-                                                end;
+                                                ProdBOMConsumption_LT.CalcSums(Consumption);
+                                                TmpQty_L := ProdBOMConsumption_LT.Consumption;
+                                                FieldRef_L := RecRef_L.Field(i_L);
+                                                FieldRef_L.Value(Format(TmpQty_L));
+                                                RecRef_L.Modify();
                                             end;
                                         end;
                                     until ProdBOMSize_LT.Next() = 0;
@@ -439,8 +443,13 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         SizeModel_L: Code[10];
         DecConsumption_L: Decimal;
         LineNo_L: Integer;
+        IsHandled_L: boolean;
         InvalidValueInsertedErr: Label 'Invalid value inserted.';
     begin
+        OnBeforeMarixConsumptionInsertConsumpt(CurrentProdBOMMatrixBuffer_PT, ProdBOMMatrixBuffer_PT, FildNoSize_P, Consumption_P, IsHandled_L);
+        if IsHandled_L then
+            exit;
+
         Clear(SizeModel_L);
         ProdBOMMatrixBuffer_PT.Get(CurrentProdBOMMatrixBuffer_PT."Entry No. Size");
         RecRef_L.GetTable(ProdBOMMatrixBuffer_PT);
@@ -466,13 +475,15 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
             ProdBOMConsumption_LT.SetRange("Ingredient Size Run", CurrentProdBOMMatrixBuffer_PT."Ingredient Size Run");
             ProdBOMConsumption_LT.SetRange("Ingredient Size", CurrentProdBOMMatrixBuffer_PT."Ingredient Size");
             ProdBOMConsumption_LT.SetRange("Ingredient Colour", CurrentProdBOMMatrixBuffer_PT."Ingredient Colour");
-            if ProdBOMConsumption_LT.Find('-') then begin
+            ProdBOMConsumption_LT.LockTable();
+            if ProdBOMConsumption_LT.FindFirst() then begin
                 ProdBOMConsumption_LT.Consumption := DecConsumption_L;
                 ProdBOMConsumption_LT.Modify();
             end else begin
                 ProdBOMConsumption_LT.Reset();
                 ProdBOMConsumption_LT.SetRange("Production BOM No.", CurrentProdBOMMatrixBuffer_PT."Prod. BOM No.");
-                if ProdBOMConsumption_LT.Find('+') then
+                ProdBOMConsumption_LT.LockTable();
+                if ProdBOMConsumption_LT.FindLast() then
                     LineNo_L := ProdBOMConsumption_LT."Line No." + 1
                 else
                     LineNo_L := 1;
@@ -507,7 +518,8 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
             ProdBOMConsumption_LT.SetRange("Ingredient Size Run", CurrentProdBOMMatrixBuffer_PT."Ingredient Size Run");
             ProdBOMConsumption_LT.SetRange("Ingredient Size", CurrentProdBOMMatrixBuffer_PT."Ingredient Size");
             ProdBOMConsumption_LT.SetRange("Ingredient Colour", CurrentProdBOMMatrixBuffer_PT."Ingredient Colour");
-            ProdBOMConsumption_LT.DeleteAll();
+            if not ProdBOMConsumption_LT.IsEmpty() then
+                ProdBOMConsumption_LT.DeleteAll();
         end;
     end;
 
@@ -518,13 +530,18 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
         NextFieldNo_L: Integer;
+        IsHandled_L: boolean;
     begin
-        // BEDAV USC 03.11.15 ColourCode_P Code10=>Code35
+        OnBeforeCreateSizeLine(ItemNo_P, Colour_P, SizeRun_P, ProdBOMMatrixBuffer_PT, LineNo_P, RecRefSizes_P, IsHandled_L);
+        if IsHandled_L then
+            exit;
+
         SizesAss_LT.Reset();
         SizesAss_LT.SetCurrentKey("Size Run", Sequence, Size);
         SizesAss_LT.SetRange("Size Run", SizeRun_P);
-        if SizesAss_LT.Find('-') then begin
+        if SizesAss_LT.FindSet(false) then begin
             ProdBOMMatrixBuffer_PT."Entry No." := LineNo_P;
+            ProdBOMMatrixBuffer_PT."Entry No. Size" := LineNo_P;
             ProdBOMMatrixBuffer_PT."Line Type" := ProdBOMMatrixBuffer_PT."Line Type"::Size;
             ProdBOMMatrixBuffer_PT."Model No." := ItemNo_P;
             ProdBOMMatrixBuffer_PT."Model Colour" := Colour_P;
@@ -540,12 +557,11 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                 ItemVariant_LT.SetRange("BET FN Size Run", SizeRun_P);
                 ItemVariant_LT.SetRange("BET FN Size", SizesAss_LT.Size);
                 if not ItemVariant_LT.IsEmpty() then begin
-
                     if RecRef_L.FieldExist(NextFieldNo_L) then begin
                         FieldRef_L := RecRef_L.Field(NextFieldNo_L);
                         FieldRef_L.Value(SizesAss_LT.Size);
                     end;
-                    NextFieldNo_L := NextFieldNo_L + 1;
+                    NextFieldNo_L += 1;
                 end;
             until SizesAss_LT.Next() = 0;
             RecRef_L.Insert();
@@ -563,7 +579,6 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
             exit(false);
 
         if ProdBOMMatrixBuffer_PT.Get(CurrentProdBOMMatrixBuffer_PT."Entry No. Size") then begin
-            ;
             RecRef_L.GetTable(ProdBOMMatrixBuffer_PT);
             Evaluate(TmpSize_L, Format(RecRef_L.Field(FildNoSize_P)));
             if TmpSize_L <> '' then
@@ -581,46 +596,48 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         ModelVariant_LT: Record "Item Variant";
         ProdBOMLine_LT: Record "Production BOM Line";
         ProdBOMLineVariant_LT: Record "Production BOM Line";
+        ProductionBOMColourMatrix_LT: Record "BET FN Prod BOM Colour Mtx";
+        ProductionBOMSizeMatrix_LT: Record "BET FN Prod BOM Size Mtx";
         F_L: Dialog;
         Ges_L: Integer;
         I_L: Integer;
         LineNo_L: Integer;
         CreateVariantPieceListLbl: Label 'Create Variant Piece List        \';
         ElementLbl: Label 'Element        #1###################\', Comment = '%1';
-        IsHandled: Boolean;
+        IsHandled_L: Boolean;
     begin
-        OnBeforeCreateProdBOMVariant(ProdBOMHeader_PT,IsHandled);
-        if IsHandled then
+        OnBeforeCreateProdBOMVariant(ProdBOMHeader_PT, IsHandled_L);
+        if IsHandled_L then
             exit;
 
-        // Löschen der bestehenden Variantenstückliste
+        // delete the existing variant BOM
         ProdBOMLine_LT.Reset();
         ProdBOMLine_LT.SetCurrentKey("Production BOM No.", "BET FN Base BOM");
         ProdBOMLine_LT.SetRange("Production BOM No.", ProdBOMHeader_PT."No.");
         ProdBOMLine_LT.SetRange("BET FN Base BOM", false);
-        ProdBOMLine_LT.DeleteAll(true);
+        if not ProdBOMLine_LT.IsEmpty then
+            ProdBOMLine_LT.DeleteAll(true);
 
         ProdBOMLine_LT.Reset();
         ProdBOMLine_LT.SetRange("Production BOM No.", ProdBOMHeader_PT."No.");
-        if ProdBOMLine_LT.Find('+') then
+        ProdBOMLine_LT.LockTable();
+        if ProdBOMLine_LT.FindLast() then
             LineNo_L := ProdBOMLine_LT."Line No."
         else
             LineNo_L := 0;
 
-        // Schreiben der Variantenstücklisten; über Basisstückliste gehen damit nur DIESE Komponenten eingetragen werden
-        // (wenn Verbrauchsmatrix nicht aktuell sein sollte)
+        // write the variant BOM; go over the basic BOM so that only THESE components are entered
+        // (inc case the consumption matrix is not up to date)
         ProdBOMLine_LT.Reset();
         ProdBOMLine_LT.SetCurrentKey("Production BOM No.", "BET FN Base BOM");
         ProdBOMLine_LT.SetRange("Production BOM No.", ProdBOMHeader_PT."No.");
         ProdBOMLine_LT.SetRange("BET FN Base BOM", true);
-        if ProdBOMLine_LT.Find('-') then begin
-            F_L.Open(CreateVariantPieceListLbl +
-                     ElementLbl +
-                     '@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@');
+        if ProdBOMLine_LT.FindSet(false) then begin
+            F_L.Open(CreateVariantPieceListLbl + ElementLbl + '@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@');
             Ges_L := ProdBOMLine_LT.Count();
 
             repeat
-                I_L := I_L + 1;
+                I_L += 1;
                 F_L.Update(1, ProdBOMLine_LT."No.");
                 F_L.Update(2, Round(I_L / Ges_L * 10000, 1));
 
@@ -628,69 +645,95 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                 ProdBOMConsumption_LT.SetCurrentKey("Production BOM No.", "Prod. BOM Line No. Base");
                 ProdBOMConsumption_LT.SetRange("Production BOM No.", ProdBOMLine_LT."Production BOM No.");
                 ProdBOMConsumption_LT.SetRange("Prod. BOM Line No. Base", ProdBOMLine_LT."Line No.");
-                if ProdBOMConsumption_LT.Find('-') then
+                if ProdBOMConsumption_LT.FindSet(false) then
                     repeat
-                        LineNo_L := LineNo_L + 1;
+                        if ProdBOMConsumption_LT.Consumption > 0 then begin
 
-                        ProdBOMLineVariant_LT.Init();
-                        ProdBOMLineVariant_LT."Production BOM No." := ProdBOMLine_LT."Production BOM No.";
-                        ProdBOMLineVariant_LT."Version Code" := '';
-                        ProdBOMLineVariant_LT."Line No." := LineNo_L;
-                        ProdBOMLineVariant_LT.Insert(true);
+                            ProductionBOMColourMatrix_LT.Reset();
+                            ProductionBOMColourMatrix_LT.SetCurrentKey("Production BOM No.", "Prod. BOM Line No. Base");
+                            ProductionBOMColourMatrix_LT.SetRange("Production BOM No.", ProdBOMLine_LT."Production BOM No.");
+                            ProductionBOMColourMatrix_LT.SetRange("Prod. BOM Line No. Base", ProdBOMLine_LT."Line No.");
+                            ProductionBOMColourMatrix_LT.SetRange("Ingredient Colour", ProdBOMConsumption_LT."Ingredient Colour");
+                            ProductionBOMColourMatrix_LT.SetRange("Model Colour", ProdBOMConsumption_LT."Model Colour");
 
-                        ProdBOMLineVariant_LT.Validate(Type, ProdBOMLine_LT.Type);
-                        ProdBOMLineVariant_LT."BET FN Prod BOM Ln No Base" := ProdBOMLine_LT."Line No.";
+                            ProductionBOMSizeMatrix_LT.Reset();
+                            ProductionBOMSizeMatrix_LT.SetCurrentKey("Production BOM No.", "Prod. BOM Line No. Base");
+                            ProductionBOMSizeMatrix_LT.SetRange("Production BOM No.", ProdBOMLine_LT."Production BOM No.");
+                            ProductionBOMSizeMatrix_LT.SetRange("Prod. BOM Line No. Base", ProdBOMLine_LT."Line No.");
+                            ProductionBOMSizeMatrix_LT.SetRange("Ingredient Size Run", ProdBOMConsumption_LT."Ingredient Size Run");
+                            ProductionBOMSizeMatrix_LT.SetRange("Ingredient Size", ProdBOMConsumption_LT."Ingredient Size");
+                            ProductionBOMSizeMatrix_LT.SetRange("Model Size Run", ProdBOMConsumption_LT."Model Size Run");
+                            ProductionBOMSizeMatrix_LT.SetRange("Model Size", ProdBOMConsumption_LT."Model Size");
 
-                        ProdBOMLineVariant_LT.Validate("No.", ProdBOMConsumption_LT."Ingredient No.");
-                        ProdBOMLineVariant_LT."BET FN Ingredient Colour" := ProdBOMConsumption_LT."Ingredient Colour";
-                        ProdBOMLineVariant_LT."BET FN Ingredient Size Run" := ProdBOMConsumption_LT."Ingredient Size Run";
-                        ProdBOMLineVariant_LT."BET FN Ingredient Size" := ProdBOMConsumption_LT."Ingredient Size";
+                            // check in case this component-colour and component-size is available for this model colour or size
+                            if (not ProductionBOMColourMatrix_LT.IsEmpty) and (not ProductionBOMSizeMatrix_LT.IsEmpty) then begin
 
-                        IngredientVariant_LT.Reset();
-                        IngredientVariant_LT.SetCurrentKey("Item No.");
-                        IngredientVariant_LT.SetRange("Item No.", ProdBOMConsumption_LT."Ingredient No.");
-                        IngredientVariant_LT.SetRange("BET FN Size Run", ProdBOMConsumption_LT."Ingredient Size Run");
-                        IngredientVariant_LT.SetRange("BET FN Size", ProdBOMConsumption_LT."Ingredient Size");
-                        IngredientVariant_LT.SetRange("BET FN Colour", ProdBOMConsumption_LT."Ingredient Colour");
-                        IngredientVariant_LT.Find('-');
-                        ProdBOMLineVariant_LT."Variant Code" := IngredientVariant_LT.Code;
+                                LineNo_L += 1;
 
-                        ProdBOMLineVariant_LT.Validate("Unit of Measure Code", ProdBOMLine_LT."Unit of Measure Code");
-                        ProdBOMLineVariant_LT.Validate(Quantity, ProdBOMConsumption_LT.Consumption);
-                        ProdBOMLineVariant_LT.Validate("Quantity per", ProdBOMConsumption_LT.Consumption);
+                                ProdBOMLineVariant_LT.Init();
+                                ProdBOMLineVariant_LT."Production BOM No." := ProdBOMLine_LT."Production BOM No.";
+                                ProdBOMLineVariant_LT."Version Code" := '';
+                                ProdBOMLineVariant_LT."Line No." := LineNo_L;
+                                ProdBOMLineVariant_LT.Insert(true);
 
-                        ProdBOMLineVariant_LT.Validate("BET FN Model No", ProdBOMConsumption_LT."Model No.");
-                        ProdBOMLineVariant_LT."BET FN Model Colour" := ProdBOMConsumption_LT."Model Colour";
-                        ProdBOMLineVariant_LT."BET FN Model Size Run" := ProdBOMConsumption_LT."Model Size Run";
-                        ProdBOMLineVariant_LT."BET FN Model Size" := ProdBOMConsumption_LT."Model Size";
+                                ProdBOMLineVariant_LT.Validate(Type, ProdBOMLine_LT.Type);
+                                ProdBOMLineVariant_LT."BET FN Prod BOM Ln No Base" := ProdBOMLine_LT."Line No.";
 
-                        ModelVariant_LT.Reset();
-                        ModelVariant_LT.SetCurrentKey("Item No.");
-                        ModelVariant_LT.SetRange("Item No.", ProdBOMConsumption_LT."Model No.");
-                        ModelVariant_LT.SetRange("BET FN Size Run", ProdBOMConsumption_LT."Model Size Run");
-                        ModelVariant_LT.SetRange("BET FN Size", ProdBOMConsumption_LT."Model Size");
-                        ModelVariant_LT.SetRange("BET FN Colour", ProdBOMConsumption_LT."Model Colour");
-                        ModelVariant_LT.Find('-');
-                        ProdBOMLineVariant_LT."BET FN Model Variant" := ModelVariant_LT.Code;
-                        ProdBOMLineVariant_LT."BET FN Will Be Provided" := ProdBOMLine_LT."BET FN Will Be Provided";    // beterna MTH 25.07.18
-                        ProdBOMLineVariant_LT.Modify();
+                                ProdBOMLineVariant_LT.Validate("No.", ProdBOMConsumption_LT."Ingredient No.");
+                                ProdBOMLineVariant_LT."BET FN Ingredient Colour" := ProdBOMConsumption_LT."Ingredient Colour";
+                                ProdBOMLineVariant_LT."BET FN Ingredient Size Run" := ProdBOMConsumption_LT."Ingredient Size Run";
+                                ProdBOMLineVariant_LT."BET FN Ingredient Size" := ProdBOMConsumption_LT."Ingredient Size";
 
+                                IngredientVariant_LT.Reset();
+                                IngredientVariant_LT.SetCurrentKey("Item No.");
+                                IngredientVariant_LT.SetRange("Item No.", ProdBOMConsumption_LT."Ingredient No.");
+                                IngredientVariant_LT.SetRange("BET FN Size Run", ProdBOMConsumption_LT."Ingredient Size Run");
+                                IngredientVariant_LT.SetRange("BET FN Size", ProdBOMConsumption_LT."Ingredient Size");
+                                IngredientVariant_LT.SetRange("BET FN Colour", ProdBOMConsumption_LT."Ingredient Colour");
+                                IngredientVariant_LT.FindFirst();
+                                ProdBOMLineVariant_LT."Variant Code" := IngredientVariant_LT.Code;
+
+                                ProdBOMLineVariant_LT.Validate("Unit of Measure Code", ProdBOMLine_LT."Unit of Measure Code");
+                                ProdBOMLineVariant_LT.Validate(Quantity, ProdBOMConsumption_LT.Consumption);
+                                ProdBOMLineVariant_LT.Validate("Quantity per", ProdBOMConsumption_LT.Consumption);
+
+                                ProdBOMLineVariant_LT.Validate("BET FN Model No", ProdBOMConsumption_LT."Model No.");
+                                ProdBOMLineVariant_LT."BET FN Model Colour" := ProdBOMConsumption_LT."Model Colour";
+                                ProdBOMLineVariant_LT."BET FN Model Size Run" := ProdBOMConsumption_LT."Model Size Run";
+                                ProdBOMLineVariant_LT."BET FN Model Size" := ProdBOMConsumption_LT."Model Size";
+
+                                ModelVariant_LT.Reset();
+                                ModelVariant_LT.SetCurrentKey("Item No.");
+                                ModelVariant_LT.SetRange("Item No.", ProdBOMConsumption_LT."Model No.");
+                                ModelVariant_LT.SetRange("BET FN Size Run", ProdBOMConsumption_LT."Model Size Run");
+                                ModelVariant_LT.SetRange("BET FN Size", ProdBOMConsumption_LT."Model Size");
+                                ModelVariant_LT.SetRange("BET FN Colour", ProdBOMConsumption_LT."Model Colour");
+                                ModelVariant_LT.FindFirst();
+                                ProdBOMLineVariant_LT."BET FN Model Variant" := ModelVariant_LT.Code;
+                                ProdBOMLineVariant_LT."BET FN Model No 2" := ProdBOMHeader_PT."BET FN Model No 2";
+                                ProdBOMLineVariant_LT.Comment := ProdBOMLine_LT.Comment;
+                                ProdBOMLineVariant_LT."BET FN Will Be Provided" := ProdBOMLine_LT."BET FN Will Be Provided";
+                                ProdBOMLineVariant_LT.Modify();
+                                OnAfterInsertProdBomVariantLine(ProdBOMHeader_PT, ProdBOMLineVariant_LT, IngredientVariant_LT, ModelVariant_LT);
+                            end;
+                        end;
                     until ProdBOMConsumption_LT.Next() = 0;
             until ProdBOMLine_LT.Next() = 0;
             F_L.Close();
+            OnAfterCreateProdBOMVariant(ProdBOMHeader_PT);
         end;
     end;
 
-    procedure CheckIfFieldConsumptEditable(var CurrentProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; var ProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; FildNoSize_P: Integer) ReturnValue : Boolean
+    procedure CheckIfFieldConsumptEditable(var CurrentProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; var ProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; FildNoSize_P: Integer) ReturnValue: Boolean
     var
         ProdBOMSize_LT: Record "BET FN Prod BOM Size Mtx";
         ModelVariant_LT: Record "Item Variant";
         RecRef_L: RecordRef;
         TmpSize_L: Code[10];
-        IsHandled: Boolean;
+        IsHandled_L: Boolean;
     begin
-        OnBeforeCheckIfFieldConsumptEditable(CurrentProdBOMMatrixBuffer_PT,ProdBOMMatrixBuffer_PT,FildNoSize_P,IsHandled,ReturnValue);
-        if IsHandled then
+        OnBeforeCheckIfFieldConsumptEditable(CurrentProdBOMMatrixBuffer_PT, ProdBOMMatrixBuffer_PT, FildNoSize_P, IsHandled_L, ReturnValue);
+        if IsHandled_L then
             exit(ReturnValue);
 
         if CurrentProdBOMMatrixBuffer_PT."Line Type" = CurrentProdBOMMatrixBuffer_PT."Line Type"::Size then
@@ -703,7 +746,7 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
             if TmpSize_L = '' then
                 exit(false);
 
-            // Modellvariante vorhanden?
+            // exists model variant?
             ModelVariant_LT.Reset();
             ModelVariant_LT.SetCurrentKey("Item No.");
             ModelVariant_LT.SetRange("Item No.", CurrentProdBOMMatrixBuffer_PT."Model No.");
@@ -713,7 +756,7 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
             if ModelVariant_LT.IsEmpty() then
                 exit(false);
 
-            // ist Materialgröße der Modellgröße überhaupt zugeordnet?
+            // is the component size assigned to the model size?
             ProdBOMSize_LT.Reset();
             ProdBOMSize_LT.SetCurrentKey("Production BOM No.", "Model No.");
             ProdBOMSize_LT.SetRange("Production BOM No.", CurrentProdBOMMatrixBuffer_PT."Prod. BOM No.");
@@ -742,25 +785,26 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         ProdBomLine_LT: Record "Production BOM Line";
         LineNo_L: Integer;
     begin
-        // BEDAV USC 03.11.15 ModelColour_P Code10=>Code35
-        // aus Basisstückliste Komponentenmengen übertragen als Vorschlag
+        // transfer component quantities from base BOM as suggestion
 
-        // bestehenden Verbrauch löschen
+        // delete existing consumption
         ProdBOMConsumption_LT.Reset();
         ProdBOMConsumption_LT.SetCurrentKey("Production BOM No.", "Model No.", "Model Colour");
         ProdBOMConsumption_LT.SetRange("Production BOM No.", ProdBomNo_P);
         ProdBOMConsumption_LT.SetRange("Model No.", ModelNo_P);
         ProdBOMConsumption_LT.SetRange("Model Colour", ModelColour_P);
-        ProdBOMConsumption_LT.DeleteAll();
+        if not ProdBOMConsumption_LT.IsEmpty then
+            ProdBOMConsumption_LT.DeleteAll();
 
         ModelVariant_LT.Reset();
         ModelVariant_LT.SetCurrentKey("Item No.", "BET FN Colour");
         ModelVariant_LT.SetRange("Item No.", ModelNo_P);
         ModelVariant_LT.SetRange("BET FN Colour", ModelColour_P);
-        if ModelVariant_LT.Find('-') then begin
+        if ModelVariant_LT.FindSet(false) then begin
             ProdBOMConsumption_LT.Reset();
             ProdBOMConsumption_LT.SetRange("Production BOM No.", ProdBomNo_P);
-            if ProdBOMConsumption_LT.Find('+') then
+            ProdBOMConsumption_LT.LockTable();
+            if ProdBOMConsumption_LT.FindLast() then
                 LineNo_L := ProdBOMConsumption_LT."Line No." + 1
             else
                 LineNo_L := 1;
@@ -772,7 +816,7 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                 ProdBOMSize_LT.SetRange("Model No.", ModelVariant_LT."Item No.");
                 ProdBOMSize_LT.SetRange("Model Size Run", ModelVariant_LT."BET FN Size Run");
                 ProdBOMSize_LT.SetRange("Model Size", ModelVariant_LT."BET FN Size");
-                if ProdBOMSize_LT.Find('-') then
+                if ProdBOMSize_LT.FindSet(false) then
                     repeat
                         ProdBOMCol_LT.Reset();
                         ProdBOMCol_LT.SetRange("Production BOM No.", ProdBOMSize_LT."Production BOM No.");
@@ -780,14 +824,14 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                         ProdBOMCol_LT.SetRange("Model Colour", ModelColour_P);
                         ProdBOMCol_LT.SetRange("Ingredient No.", ProdBOMSize_LT."Ingredient No.");
                         ProdBOMCol_LT.SetRange("Prod. BOM Line No. Base", ProdBOMSize_LT."Prod. BOM Line No. Base");
-                        if ProdBOMCol_LT.Find('-') then
+                        if ProdBOMCol_LT.FindSet(false) then
                             repeat
                                 ProdBomLine_LT.Reset();
                                 ProdBomLine_LT.SetRange("Production BOM No.", ProdBOMSize_LT."Production BOM No.");
 
                                 ProdBomLine_LT.SetRange("Line No.", ProdBOMSize_LT."Prod. BOM Line No. Base");
-                                if ProdBomLine_LT.Find('-') then begin
-                                    // doppelte Zeilen vermeiden wenn Komp. dopplet (in 2 Farben) vorkommt...
+                                if ProdBomLine_LT.FindFirst() then begin
+                                    // avoid double lines if component occurs twice (in 2 colors)
                                     ProdBOMConsumptionExists_LT.Reset();
                                     ProdBOMConsumptionExists_LT.SetCurrentKey("Production BOM No.", "Model No.", "Model Colour");
                                     ProdBOMConsumptionExists_LT.SetRange("Production BOM No.", ProdBomLine_LT."Production BOM No.");
@@ -819,9 +863,9 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                                         ProdBOMConsumption_LT.Modify();
                                     end;
                                 end;
-                                LineNo_L := LineNo_L + 1
+                                LineNo_L += 1
                             until ProdBOMCol_LT.Next() = 0;
-                        LineNo_L := LineNo_L + 1;
+                        LineNo_L += 1;
                     until ProdBOMSize_LT.Next() = 0;
             until ModelVariant_LT.Next() = 0;
         end;
@@ -837,37 +881,37 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         ItemVariant_LT: Record "Item Variant";
         ProdBOMLine_LT: Record "Production BOM Line";
         LineNo_L: Integer;
-        IsHandled: Boolean;
+        IsHandled_L: Boolean;
     begin
-        OnBeforeInitIngridSizeIfOnlyOneSize(ProdBomHeader_PT,IsHandled);
-        if IsHandled then
+        OnBeforeInitIngridSizeIfOnlyOneSize(ProdBomHeader_PT, IsHandled_L);
+        if IsHandled_L then
             exit;
 
-        // wenn Komponenten nur eine Größe haben, dann diese sofort zurodnen
+        // if components have only one size, assign it immediately
         ProdBOMLine_LT.Reset();
         ProdBOMLine_LT.SetCurrentKey("Production BOM No.", "BET FN Base BOM");
         ProdBOMLine_LT.SetRange("Production BOM No.", ProdBomHeader_PT."No.");
         ProdBOMLine_LT.SetRange("BET FN Base BOM", true);
         ProdBOMLine_LT.SetRange(Type, ProdBOMLine_LT.Type::Item);
-        if ProdBOMLine_LT.Find('-') then
+        if ProdBOMLine_LT.FindSet(false) then
             repeat
                 SizeRunsAss_LT.Reset();
                 SizeRunsAss_LT.SetCurrentKey("Item No.");
                 SizeRunsAss_LT.SetRange("Item No.", ProdBOMLine_LT."No.");
-                SizeRunsAss_LT.Find('-');
+                SizeRunsAss_LT.FindFirst();
 
                 SizesAss_LT.Reset();
                 SizesAss_LT.SetRange("Size Run", SizeRunsAss_LT."Size Run");
                 if SizesAss_LT.Count() = 1 then begin
-                    SizesAss_LT.Find('-');
+                    SizesAss_LT.FindFirst();
                     ModelSizeRunsAss_LT.Reset();
                     ModelSizeRunsAss_LT.SetCurrentKey("Item No.");
                     ModelSizeRunsAss_LT.SetRange("Item No.", ProdBomHeader_PT."BET FN Model No");
-                    if ModelSizeRunsAss_LT.Find('-') then
+                    if ModelSizeRunsAss_LT.FindSet(false) then
                         repeat
                             ModelSizesAss_LT.Reset();
                             ModelSizesAss_LT.SetRange("Size Run", ModelSizeRunsAss_LT."Size Run");
-                            if ModelSizesAss_LT.Find('-') then
+                            if ModelSizesAss_LT.FindSet(false) then
                                 repeat
                                     ItemVariant_LT.Reset();
                                     ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Size Run");
@@ -885,13 +929,15 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                                         ProdBOMSize_LT.SetRange("Ingredient No.", ProdBOMLine_LT."No.");
                                         ProdBOMSize_LT.SetRange("Ingredient Size Run", SizesAss_LT.Size);
                                         ProdBOMSize_LT.SetRange("Prod. BOM Line No. Base", ProdBOMLine_LT."Line No.");
-                                        if ProdBOMSize_LT.Find('-') then begin
+                                        ProdBOMSize_LT.LockTable();
+                                        if ProdBOMSize_LT.FindFirst() then begin
                                             ProdBOMSize_LT."Ingredient Size" := SizesAss_LT.Size;
                                             ProdBOMSize_LT.Modify();
                                         end else begin
                                             ProdBOMSize_LT.Reset();
                                             ProdBOMSize_LT.SetRange("Production BOM No.", ProdBomHeader_PT."No.");
-                                            if ProdBOMSize_LT.Find('+') then
+                                            ProdBOMSize_LT.LockTable();
+                                            if ProdBOMSize_LT.FindLast() then
                                                 LineNo_L := ProdBOMSize_LT."Line No." + 1
                                             else
                                                 LineNo_L := 1;
@@ -928,10 +974,13 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         Ges_L: Integer;
         I_L: Integer;
         LineNo_L: Integer;
+        IsHandled_L: boolean;
         ChooseColourForCopyConsumptionMsg: Label 'Choose colour for copy consumption.';
         CopyUsageOnColoursLbl: Label 'Copy usage on colours';
     begin
-        // BEDAV USC 03.11.15 SourceModelColour_P Code10=>Code35
+        OnBeforeCopyConsumptionToOtherColour(ProdBomNo_P, ModelNo_P, SourceModelColour_P, CopyAtAllColours_P, IsHandled_L);
+        if IsHandled_L then
+            exit;
 
         if not CopyAtAllColours_P then begin
             ColoursAssigned_LT.Reset();
@@ -948,7 +997,8 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
 
         NewProdBOMConsumption_LT.Reset();
         NewProdBOMConsumption_LT.SetRange("Production BOM No.", ProdBomNo_P);
-        if NewProdBOMConsumption_LT.Find('+') then
+        NewProdBOMConsumption_LT.LockTable();
+        if NewProdBOMConsumption_LT.Findlast() then
             LineNo_L := NewProdBOMConsumption_LT."Line No." + 1
         else
             LineNo_L := 1;
@@ -957,16 +1007,16 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         ProdBOMConsumption_LT.SetCurrentKey("Production BOM No.", "Model No.", "Model Colour");
         ProdBOMConsumption_LT.SetRange("Production BOM No.", ProdBomNo_P);
         ProdBOMConsumption_LT.SetRange("Model Colour", SourceModelColour_P);
-        if ProdBOMConsumption_LT.Find('-') then begin
+        if ProdBOMConsumption_LT.FindSet(false) then begin
             F_L.Open(CopyUsageOnColoursLbl + '@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@');
             Ges_L := ProdBOMConsumption_LT.Count();
             repeat
-                I_L := I_L + 1;
+                I_L += 1;
                 F_L.Update(1, Round(I_L / Ges_L * 10000, 1));
-                if ColoursAssigned_LT.Find('-') then
+                if ColoursAssigned_LT.FindSet(false) then
                     repeat
                         if ColoursAssigned_LT."Colour Code" <> SourceModelColour_P then begin
-                            // bestehende Werte löschen
+                            // delete existing values
                             ProdBOMConsumptionDelte_LT.Reset();
                             ProdBOMConsumptionDelte_LT.SetCurrentKey("Production BOM No.", "Model No.", "Model Colour");
                             ProdBOMConsumptionDelte_LT.SetRange("Production BOM No.", ProdBomNo_P);
@@ -978,7 +1028,8 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                             ProdBOMConsumptionDelte_LT.SetRange("Ingredient Size", ProdBOMConsumption_LT."Ingredient Size");
 
                             ProdBOMConsumptionDelte_LT.SetRange("Prod. BOM Line No. Base", ProdBOMConsumption_LT."Prod. BOM Line No. Base");
-                            ProdBOMConsumptionDelte_LT.DeleteAll();
+                            if not ProdBOMConsumptionDelte_LT.IsEmpty then
+                                ProdBOMConsumptionDelte_LT.DeleteAll();
 
                             ProdBOMCol_LT.Reset();
                             ProdBOMCol_LT.SetCurrentKey("Production BOM No.", "Model No.", "Model Colour");
@@ -988,8 +1039,8 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                             ProdBOMCol_LT.SetRange("Ingredient No.", ProdBOMConsumption_LT."Ingredient No.");
 
                             ProdBOMCol_LT.SetRange("Prod. BOM Line No. Base", ProdBOMConsumption_LT."Prod. BOM Line No. Base");
-                            if ProdBOMCol_LT.Find('-') then begin
-                                // nur kopieren, wenn Variante für Zielfarbe vorhanden ist
+                            if ProdBOMCol_LT.FindFirst() then begin
+                                // only copy if variant for target color exists
                                 ItemVariant_LT.Reset();
                                 ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Colour");
                                 ItemVariant_LT.SetRange("Item No.", ProdBOMConsumption_LT."Model No.");
@@ -1005,7 +1056,7 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
                                     NewProdBOMConsumption_LT.Insert(true);
                                 end;
                             end;
-                            LineNo_L := LineNo_L + 1;
+                            LineNo_L += 1;
                         end;
                     until ColoursAssigned_LT.Next() = 0;
             until ProdBOMConsumption_LT.Next() = 0;
@@ -1020,15 +1071,15 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         ProductionBOMLine_LT: Record "Production BOM Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         InitialiseColoursTxt: Label 'Farben initialisieren';
-        IsHandled: Boolean;
+        IsHandled_L: Boolean;
     begin
-        OnBeforeInitializeColour(ProductionHeader_PT,ProductionBOMLine_PT,IsHandled);
-        if IsHandled then
+        OnBeforeInitializeColour(ProductionHeader_PT, ProductionBOMLine_PT, IsHandled_L);
+        if IsHandled_L then
             exit;
 
         ColoursAssignedBOM_LT.Reset();
         ColoursAssignedBOM_LT.SetRange(ColoursAssignedBOM_LT."Item No.", ProductionHeader_PT."BET FN Model No");
-        if ColoursAssignedBOM_LT.Find('-') then begin
+        if ColoursAssignedBOM_LT.FindSet(false) then begin
             DialogMgt_LC.OpenDialog(ColoursAssignedBOM_LT.Count(), InitialiseColoursTxt);
             repeat
                 DialogMgt_LC.UpdateDialog(0);
@@ -1094,6 +1145,31 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeMatrixSizeLookup(var BETFNProdBOMMtxBuf: Record "BET FN Prod BOM Mtx Buf"; var IsHandled: Boolean; var ReturnValue: Code[10])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeMarixConsumptionInsertConsumpt(var CurrentProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; var ProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; FildNoSize_P: Integer; Consumption_P: Text[30]; var IsHandled_P: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSizeLine(ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; var ProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; LineNo_P: Integer; var RecRefSizes_P: RecordRef; var IsHandled_P: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertProdBomVariantLine(ProdBOMHeader_PT: Record "Production BOM Header"; var ProductionBomLine_PT: Record "Production BOM Line"; IngredientVariant_PT: Record "Item Variant"; ModelVariant_PT: Record "Item Variant")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateProdBOMVariant(var ProdBOMHeader_PT: Record "Production BOM Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCopyConsumptionToOtherColour(ProdBomNo_P: Code[20]; ModelNo_P: Code[20]; SourceModelColour_P: Code[35]; CopyAtAllColours_P: Boolean; var IsHandled_P: Boolean)
     begin
     end;
 }
