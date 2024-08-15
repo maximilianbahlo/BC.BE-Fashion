@@ -155,6 +155,7 @@ page 5407517 "BET FN Scanpage Package Trkg"
                     Clear(WarehouseShipmentHeader_GT);
                     if not TestPackageHeader_LT.Get(Input_G) then begin
                         PackageHeader_GT.Validate("Tracking ID No.", Input_G);
+                        PackageHeader_GT."Tracking ID" := CopyStr(Input_G, 1, MaxStrLen(PackageHeader_GT."Tracking ID"));
                         PackageHeader_GT.Modify();
 
                         PackageLine_LT.Reset();
