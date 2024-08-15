@@ -85,6 +85,9 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         SalesLine_LT.Reset();
         SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
         SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
+
+        OnSetFilterOnBeforeResetPrepaymentInOrder(SalesLine_LT, SalesHeader_LT, WarehouseShipmentHeader_PT);
+
         if SalesLine_LT.FindSet(true) then
             repeat
                 if SalesLine_LT."Prepayment %" <> 0 then
@@ -447,5 +450,9 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnSetFilterOnBeforeResetPrepaymentInOrder(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"; WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    begin
+    end;
 }
 
