@@ -500,6 +500,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     local procedure PostSourceDocument(WarehouseShipmentLine: Record "Warehouse Shipment Line")
     var
         WhseSetup: Record "Warehouse Setup";
+        WhseShptHeader: Record "Warehouse Shipment Header";
         // BE-terna Fashion ...
         BETFNTransfOrdWithoutTrans: Codeunit "BET FN TransfOrd Without Trans";
         PurchPost: Codeunit "Purch.-Post";
