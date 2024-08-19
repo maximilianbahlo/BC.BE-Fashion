@@ -58,8 +58,12 @@ codeunit 5079370 "BET FN IC Drop Shipping Mgt."
     var
         Location: Record Location;
         xLocation: Record Location;
+        IsHandled: Boolean;
         LocationErr: Label 'You are not allowed to change the location in connection with the IC drop shipment transaction if document lines already exist.';
     begin
+        OnBeforeCheckLocation(LocationCode, xLocationCode, IsHandled);
+        if IsHandled then
+            exit;
         if Location.Get(LocationCode) or xLocation.Get(xLocationCode) then
             if Location."BET FN IC Drop Shipping" or xLocation."BET FN IC Drop Shipping" then
                 Error(LocationErr);
@@ -214,5 +218,10 @@ codeunit 5079370 "BET FN IC Drop Shipping Mgt."
         if SalesHeader."Document Type" = SalesHeader."Document Type"::"Return Order" then
             if IsFNICDropShipping(SalesHeader."Location Code") and SalesHeader."BET FN IC Drop Shipping" then
                 Error(NotAllowedToPostErr, SalesHeader."No.");
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckLocation(LocationCode: Code[10]; xLocationCode: Code[10]; var IsHandled: Boolean)
+    begin
     end;
 }
