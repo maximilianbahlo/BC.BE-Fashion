@@ -19,25 +19,28 @@ codeunit 5138661 "BET FN WhsePostShpt Print Func"
         Selection: Integer;
         ShipLbl: Label '&Ship,,';
         ShipShipAndCreateInvoiceLbl: Label '&Ship,,Ship and &Create Invoice';
+        IsHandled: Boolean;
     begin
         // beterna SKe 16.05.2019
         // Warenausgang buchen und drucken. Ersetzt COD5765 Whse.-Post Shipment + Print
         IsPosted_P := true;
         if WhseShptLine_PT.Find() then
             if not HideDialog_P then begin
-                case true of
-                    // Sammelrechnung
-                    WhsePostShipYesNoFun_LC.IfCombineShipment_FN(WhseShptLine_PT):
-                        Selection := StrMenu(ShipLbl, 1);
-                    // Umlagerungsdebitor
-                    WhsePostShipYesNoFun_LC.IfTransferCustomer_FN(WhseShptLine_PT):
-                        Selection := StrMenu(ShipLbl, 1);
-                    // Umlagerung
-                    WhseShptLine_PT."Source Type" = Database::"Transfer Line":
-                        Selection := StrMenu(ShipLbl, 1);
-                    else
-                        Selection := StrMenu(ShipShipAndCreateInvoiceLbl, 3);
-                end;
+                OnBeforeChooseSelection(WhseShptLine_PT, Selection, IsHandled);
+                if not IsHandled then
+                    case true of
+                        // Sammelrechnung
+                        WhsePostShipYesNoFun_LC.IfCombineShipment_FN(WhseShptLine_PT):
+                            Selection := StrMenu(ShipLbl, 1);
+                        // Umlagerungsdebitor
+                        WhsePostShipYesNoFun_LC.IfTransferCustomer_FN(WhseShptLine_PT):
+                            Selection := StrMenu(ShipLbl, 1);
+                        // Umlagerung
+                        WhseShptLine_PT."Source Type" = Database::"Transfer Line":
+                            Selection := StrMenu(ShipLbl, 1);
+                        else
+                            Selection := StrMenu(ShipShipAndCreateInvoiceLbl, 3);
+                    end;
                 if Selection = 0 then
                     exit;
                 CreateInvoice_L := Selection in [3];
@@ -67,6 +70,11 @@ codeunit 5138661 "BET FN WhsePostShpt Print Func"
             Clear(BETFNWhsePostShptFuncs);
             BETFNWhsePostShptFuncs.PostWarehouseShipmentWithCronusCodeunit(WhseShptLine_PT, CreateInvoice_L, Invoice, true, true);
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeChooseSelection(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var Selection: Integer; var IsHandled: Boolean)
+    begin
     end;
 }
 

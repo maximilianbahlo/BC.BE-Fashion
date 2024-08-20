@@ -18,25 +18,29 @@ codeunit 5138660 "BET FN WhsePostShpt YesNo Func"
         Selection_L: Integer;
         ShipShipAndCreateInvoiceTxt: Label '&Ship,,Ship and &Create Invoice';
         ShipTxt: Label '&Ship';
+        IsHandled: Boolean;
     begin
         // beterna SKe 16.05.2019
         // Warenausgang buchen. Ersetzt COD5764 Whse.-Post Shipment (Yes/No)
         IsPosted_P := true;
         if WhseShptLine_PT.Find() then
             if not HideDialog_P then begin
-                case true of
-                    // Sammelrechnung
-                    IfCombineShipment_FN(WhseShptLine_PT):
-                        Selection_L := StrMenu(ShipTxt, 1);
-                    // Umlagerungsdebitor
-                    IfTransferCustomer_FN(WhseShptLine_PT):
-                        Selection_L := StrMenu(ShipTxt, 1);
-                    // Umlagerung
-                    WhseShptLine_PT."Source Type" = Database::"Transfer Line":
-                        Selection_L := StrMenu(ShipTxt, 1);
-                    else
-                        Selection_L := StrMenu(ShipShipAndCreateInvoiceTxt, 3);
-                end;
+                OnBeforeChooseSelection(WhseShptLine_PT, Selection_L, IsHandled);
+                if not IsHandled then
+                    case true of
+                        // Sammelrechnung
+                        IfCombineShipment_FN(WhseShptLine_PT):
+                            Selection_L := StrMenu(ShipTxt, 1);
+                        // Umlagerungsdebitor
+                        IfTransferCustomer_FN(WhseShptLine_PT):
+                            Selection_L := StrMenu(ShipTxt, 1);
+                        // Umlagerung
+                        WhseShptLine_PT."Source Type" = Database::"Transfer Line":
+                            Selection_L := StrMenu(ShipTxt, 1);
+                        else
+                            Selection_L := StrMenu(ShipShipAndCreateInvoiceTxt, 3);
+                    end;
+
                 if Selection_L = 0 then
                     exit;
                 CreateInvoice_L := Selection_L in [3];
@@ -85,6 +89,11 @@ codeunit 5138660 "BET FN WhsePostShpt YesNo Func"
         if WarehouseShipmentLine_PT."Source Type" = Database::"Sales Line" then
             SalesHeader_LT.Get(WarehouseShipmentLine_PT."Source Subtype", WarehouseShipmentLine_PT."Source No.");
         exit(SalesHeader_LT."BET FN Transfer Customer");
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeChooseSelection(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var Selection: Integer; var IsHandled: Boolean)
+    begin
     end;
 }
 
