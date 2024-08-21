@@ -36,7 +36,7 @@
       "release/*"
     ]
   },
-    "deliverToAppSource": {
+  "deliverToAppSource": {
     "productId": "ffbc69a9-f92d-427d-a875-4dd182e08cc0",
     "continuousDelivery": false,
     "mainAppFolder": "Source/BE-Fashion.app.source",
@@ -50,5 +50,5 @@
   "runNumberOffset": 200000,
   "githubRunner": "BC-1",
   "memoryLimit": "20G",
-  "templateSha": "173f75a74ecf7d846a89b49b57fba1e3507a5ddd"
+  "templateSha": "ffb3a6e99436caf367f72f2cf38292bd885ae337"
 }
