@@ -23,7 +23,7 @@
   },
   "deployToBE-Fashion-QA": {
     "EnvironmentName": "BE-Fashion-QA",
-    "ContinuousDeployment": false,
+    "ContinuousDeployment": true,
     "Scope": "Dev",
     "Branches": [
       "main"
