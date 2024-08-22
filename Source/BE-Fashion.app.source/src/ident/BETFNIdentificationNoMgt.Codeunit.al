@@ -22,12 +22,17 @@ codeunit 5079473 "BET FN Identification No Mgt"
         RecordRef_LRR: RecordRef;
         TableHasToBeImplementedErr: Label 'Table %1 has to be implemented.', Comment = '%1';
         YouCanOnlyUseTablesForInputErr: Label 'You can only use tables for input.';
+        IdentNoTypeErr: Label 'Only %1 with %2 %3 and %4 can be used for this function.', Comment = '%1 Ident Card %2 Ident Numbers Type %3 Single Ident %4 Group Ident';
     begin
         if Quantity_P = 0 then
             exit;
 
         if IdentCard_PT."No." = '' then
             exit;
+
+        if (IdentCard_PT."Ident Numbers Type" <> IdentCard_PT."Ident Numbers Type"::"Single Ident") and
+            (IdentCard_PT."Ident Numbers Type" <> IdentCard_PT."Ident Numbers Type"::"Group Ident") then
+            Error(IdentNoTypeErr, IdentCard_PT.TableCaption, IdentCard_PT.FieldCaption("Ident Numbers Type"), IdentCard_PT."Ident Numbers Type"::"Single Ident", IdentCard_PT."Ident Numbers Type"::"Group Ident");
 
         if not Variant_PV.IsRecord() then
             Error(YouCanOnlyUseTablesForInputErr);

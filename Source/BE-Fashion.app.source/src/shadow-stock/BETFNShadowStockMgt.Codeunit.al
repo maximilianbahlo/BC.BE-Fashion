@@ -10,17 +10,11 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
     procedure SalesPostOnAfterPostSalesDoc(var SalesHeader: Record "Sales Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; SalesShptHdrNo: Code[20]; RetRcpHdrNo: Code[20]; SalesInvHdrNo: Code[20]; SalesCrMemoHdrNo: Code[20])
     var
         SalesShipmentHeader: Record "Sales Shipment Header";
-        ReturnReceiptHeader: Record "Return Receipt Header";
     begin
         // Event OnAfterPostSalesDoc COD80
         if (SalesShptHdrNo <> '') and SalesHeader.Ship then begin
             SalesShipmentHeader.Get(SalesShptHdrNo);
             PostPosAdjFromPostedWhseShipment(SalesShipmentHeader);
-        end;
-
-        if (RetRcpHdrNo <> '') and SalesHeader.Receive then begin
-            ReturnReceiptHeader.Get(RetRcpHdrNo);
-            PostNegAdjFromPostedReturnReceipt(ReturnReceiptHeader);
         end;
     end;
 
@@ -33,7 +27,6 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         QtyToReduce: Decimal;
-        NoQuantityInPostedWhseShipmentErr: Label 'No Quantity in posted Whse. Shipment.', Comment = 'DEU=Keine geb. Mengen vorhanden.;ENU=No Quantity in posted Whse. Shipment.';
         PosAdjPostLbl: Label 'Pos.Adj. Post', Comment = 'DEU=Zugang buchen.;ENU=Pos.Adj. Post';
         ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = FieldCaption, %2 = RecordId';
         ValueNotTrueErr: Label 'The value of the field "%1" of record "%2" must be true.', Comment = '%1 = FieldCaption, %2 = RecordId';
@@ -60,7 +53,9 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
         SalesShipmentLine.SetRange(Type, SalesShipmentLine.Type::Item);
         SalesShipmentLine.SetFilter(Quantity, '>%1', 0);
         if SalesShipmentLine.IsEmpty() then
-            Error(NoQuantityInPostedWhseShipmentErr);
+            //No error just exit because there could be e.g. only Ressource Lines to post
+            //if there is no line at all to post there would be the nothing to post error anyway
+            exit;
 
         SalesShipmentLine.LockTable();
         if SalesShipmentLine.Find('-') then begin
@@ -92,6 +87,7 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
 
     procedure CreateItemJnlLinePosAdj(SalesShipmentLine: Record "Sales Shipment Line"; var ItemJournalLine: Record "Item Journal Line"; ReasonCode: Code[10]; Quantity: Decimal; Location: Code[10]; GenBusPostingGroup: Code[20]; InvPostingGroup: Code[20])
     var
+        Item: Record Item;
         ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = FieldCaption, %2 = RecordId';
     begin
         Clear(ItemJournalLine);
@@ -119,6 +115,33 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
 
         if ItemJournalLine."Location Code" = '' then
             Error(ValueMustNotBeEmptyErr, ItemJournalLine.FieldCaption("Location Code"), ItemJournalLine.RecordId());
+
+        // Check for Serial and Lot No. Posting
+        if Item.Get(ItemJournalLine."Item No.") and (Item."Item Tracking Code" <> '') then begin
+            ItemJournalLine."Line No." := 10000;
+            CheckAndAddIdentNoPosAdjustment(SalesShipmentLine, ItemJournalLine);
+        end;
+    end;
+
+    procedure CheckAndAddIdentNoPosAdjustment(SalesShipmentLine: Record "Sales Shipment Line"; var ItemJournalLine: Record "Item Journal Line")
+    var
+        TempItemLedgerEntry: Record "Item Ledger Entry" temporary;
+        BETFNIdentificationCard: Record "BET FN Identification Card";
+        ItemTrackingDocManagement: Codeunit "Item Tracking Doc. Management";
+        BETFNIdentificationNoMgt: Codeunit "BET FN Identification No Mgt";
+        IdentNoQty: Decimal;
+    begin
+        // Get Serial and Lot No. Entries and create Reservation Lines
+        ItemTrackingDocManagement.RetrieveEntriesFromShptRcpt(TempItemLedgerEntry, Database::"Sales Shipment Line", 0, SalesShipmentLine."Document No.", '', 0, SalesShipmentLine."Line No.");
+        if TempItemLedgerEntry.FindSet(false) then
+            repeat
+                if TempItemLedgerEntry."Serial No." <> '' then
+                    BETFNIdentificationCard.Get(TempItemLedgerEntry."Serial No.")
+                else
+                    BETFNIdentificationCard.Get(TempItemLedgerEntry."Lot No.");
+                IdentNoQty := TempItemLedgerEntry.Quantity;
+                BETFNIdentificationNoMgt.InsertReservationEntry(ItemJournalLine, BETFNIdentificationCard, IdentNoQty);
+            until TempItemLedgerEntry.Next() = 0;
     end;
 
     procedure IsShadowLocation(LocationCode: Code[10]): Boolean
@@ -175,6 +198,7 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
         Page.RunModal(0, TempValueEntry);
     end;
 
+    [Obsolete('Not used anymore. Negative adj. for shadow inventory via function PostNegAdjFromReturnOrder', '24.4')]
     procedure PostNegAdjFromPostedReturnReceipt(ReturnReceiptHeader: Record "Return Receipt Header")
     var
         ReturnReceiptLine: Record "Return Receipt Line";
@@ -243,6 +267,74 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
         end;
     end;
 
+    procedure PostNegAdjFromReturnOrder(var SalesHeader: Record "Sales Header"; var TempSalesLineGlobal: Record "Sales Line" temporary)
+    var
+        ItemJournalLine: Record "Item Journal Line";
+        Location: Record Location;
+        ItemJnlPostLine: Codeunit "Item Jnl.-Post Line";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        QtyToReduce: Decimal;
+        NegAdjPostLbl: Label 'Neg.Adj. Post', Comment = 'DEU=Abgang buchen.;ENU=Neg.Adj. Post';
+        ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = FieldCaption, %2 = RecordId';
+        ValueNotTrueErr: Label 'The value of the field "%1" of record "%2" must be true.', Comment = '%1 = FieldCaption, %2 = RecordId';
+        ValueMustNotBeEmptyFashionSetupErr: Label 'The value of the field "%1" in "%2" must not be empty.', Comment = '%1 = Fieldcaption, %2 = TableCaption';
+    begin
+        //Schattenlager, gelieferte Positionen auf Schattenlager zubuchen
+        if not SalesHeader."BET FN Shadow Loc Customer" then
+            exit;
+        if SalesHeader."Document Type" <> SalesHeader."Document Type"::"Return Order" then
+            exit;
+
+        if SalesHeader."BET FN Shadow Location Code" = '' then
+            Error(ValueMustNotBeEmptyErr, SalesHeader.FieldCaption("BET FN Shadow Location Code"), SalesHeader.RecordId());
+        Location.Get(SalesHeader."BET FN Shadow Location Code");
+        if not Location."BET FN Shadow Location" then
+            Error(ValueNotTrueErr, Location.FieldCaption("BET FN Shadow Location"), Location.RecordId());
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Neg.Adj.Shadow Inv.PostingGrp" = '' then
+            Error(ValueMustNotBeEmptyFashionSetupErr, BETFNFashionSetup.FieldCaption("Neg.Adj.Shadow Inv.PostingGrp"), BETFNFashionSetup.TableCaption());
+        if BETFNFashionSetup."Neg.Adj.Shadow Posting Group" = '' then
+            Error(ValueMustNotBeEmptyFashionSetupErr, BETFNFashionSetup.FieldCaption("Neg.Adj.Shadow Posting Group"), BETFNFashionSetup.TableCaption());
+
+        TempSalesLineGlobal.Reset();
+        TempSalesLineGlobal.SetRange(Type, TempSalesLineGlobal.Type::Item);
+        TempSalesLineGlobal.SetFilter("Return Qty. to Receive", '>%1', 0);
+        if TempSalesLineGlobal.IsEmpty() then
+            //No error just exit because there could be e.g. only Ressource Lines to post
+            //if there is no line at all to post there would be the nothing to post error anyway
+            exit;
+
+        TempSalesLineGlobal.Reset();
+        if TempSalesLineGlobal.FindSet(false) then begin
+            BETFNDialogMgt.OpenDialog(TempSalesLineGlobal.Count(), NegAdjPostLbl);
+            repeat
+                BETFNDialogMgt.UpdateDialog(10);
+                QtyToReduce := TempSalesLineGlobal."Return Qty. to Receive";
+
+                //Abgang der Fehlmengen buchen
+                if QtyToReduce > 0 then begin
+                    Clear(ItemJournalLine);
+                    CreateItemJnlLineNegAdj(TempSalesLineGlobal,
+                                            ItemJournalLine,
+                                            '',
+                                            QtyToReduce,
+                                            SalesHeader."BET FN Shadow Location Code",
+                                            BETFNFashionSetup."Neg.Adj.Shadow Posting Group",
+                                            BETFNFashionSetup."Neg.Adj.Shadow Inv.PostingGrp");
+
+                    OnPostNegAdjFromSalesLineAfterCreateItemJnlLine(ItemJournalLine, TempSalesLineGlobal, QtyToReduce, SalesHeader);
+
+                    Clear(ItemJnlPostLine);
+                    ItemJnlPostLine.Run(ItemJournalLine);
+                end;
+            until TempSalesLineGlobal.Next() = 0;
+            BETFNDialogMgt.CloseDialog();
+        end;
+    end;
+
+    [Obsolete('Not used anymore. Negative adj. for shadow inventory via function PostNegAdjFromReturnOrder with other parameters for function CreateItemJnlLineNegAdj', '24.4')]
     procedure CreateItemJnlLineNegAdj(ReturnReceiptLine: Record "Return Receipt Line"; var ItemJournalLine: Record "Item Journal Line"; ReasonCode: Code[10]; Quantity: Decimal; Location: Code[10]; GenBusPostingGroup: Code[20]; InvPostingGroup: Code[20])
     var
         ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = FieldCaption, %2 = RecordId';
@@ -272,6 +364,65 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
 
         if ItemJournalLine."Location Code" = '' then
             Error(ValueMustNotBeEmptyErr, ItemJournalLine.FieldCaption("Location Code"), ItemJournalLine.RecordId());
+    end;
+
+    procedure CreateItemJnlLineNegAdj(SalesLine: Record "Sales Line"; var ItemJournalLine: Record "Item Journal Line"; ReasonCode: Code[10]; Quantity: Decimal; Location: Code[10]; GenBusPostingGroup: Code[20]; InvPostingGroup: Code[20])
+    var
+        Item: Record Item;
+        LocationCodeMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = FieldCaption, %2 = RecordId';
+    begin
+        Clear(ItemJournalLine);
+        ItemJournalLine.Reset();
+
+        ItemJournalLine.Init();
+        ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::"Negative Adjmt.");
+        ItemJournalLine.Validate("Posting Date", WorkDate());
+        ItemJournalLine.Validate("Document No.", SalesLine."Document No.");
+        ItemJournalLine.Validate("Item No.", SalesLine."No.");
+
+        if GenBusPostingGroup <> '' then
+            ItemJournalLine.Validate("Gen. Bus. Posting Group", GenBusPostingGroup);
+
+        ItemJournalLine.Validate("Location Code", Location);
+
+        if InvPostingGroup <> '' then
+            ItemJournalLine.Validate("Inventory Posting Group", InvPostingGroup);
+
+        ItemJournalLine.Validate("Variant Code", SalesLine."Variant Code");
+        ItemJournalLine.Validate(Quantity, Quantity);
+        ItemJournalLine."Reason Code" := ReasonCode;
+        ItemJournalLine."Document Line No." := SalesLine."Line No.";
+        ItemJournalLine."BET FN EAN Code" := SalesLine."BET FN EAN Code";
+
+        if ItemJournalLine."Location Code" = '' then
+            Error(LocationCodeMustNotBeEmptyErr, ItemJournalLine.FieldCaption("Location Code"), ItemJournalLine.RecordId());
+
+        // Check for Serial and Lot No. Posting
+        if Item.Get(ItemJournalLine."Item No.") and (Item."Item Tracking Code" <> '') then begin
+            ItemJournalLine."Line No." := 10000;
+            CheckAndAddIdentNoNegAdjustment(SalesLine, ItemJournalLine);
+        end;
+    end;
+
+    procedure CheckAndAddIdentNoNegAdjustment(SalesLine: Record "Sales Line"; var ItemJournalLine: Record "Item Journal Line")
+    var
+        ReservationEntry: Record "Reservation Entry";
+        BETFNIdentificationCard: Record "BET FN Identification Card";
+        BETFNIdentificationNoMgt: Codeunit "BET FN Identification No Mgt";
+        SalesLineReserve: Codeunit "Sales Line-Reserve";
+        IdentNoQty: Decimal;
+    begin
+        if SalesLineReserve.FindReservEntry(SalesLine, ReservationEntry) then begin
+            ReservationEntry.FindSet(true);
+            repeat
+                if ReservationEntry."Serial No." <> '' then
+                    BETFNIdentificationCard.Get(ReservationEntry."Serial No.")
+                else
+                    BETFNIdentificationCard.Get(ReservationEntry."Lot No.");
+                IdentNoQty := ReservationEntry.Quantity;
+                BETFNIdentificationNoMgt.InsertReservationEntry(ItemJournalLine, BETFNIdentificationCard, IdentNoQty);
+            until ReservationEntry.Next() = 0;
+        end;
     end;
 
     procedure ShowNegAdjFromPostedReturnReceipt(ReturnReceiptHeader: Record "Return Receipt Header")
@@ -316,6 +467,7 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
 
     #region Events
     [IntegrationEvent(false, false)]
+    [Obsolete('Not used anymore. Negative adj. for shadow inventory via new event OnPostNegAdjFromSalesLineAfterCreateItemJnlLine', '24.4')]
     local procedure OnPostNegAdjFromPostedReturnReceiptAfterCreateItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; var ReturnReceiptLine: Record "Return Receipt Line"; QtyToReduce: Decimal; ReturnReceiptHeader: Record "Return Receipt Header")
     begin
     end;
@@ -325,4 +477,9 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
     begin
     end;
     #endregion
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostNegAdjFromSalesLineAfterCreateItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; var SalesLine: Record "Sales Line"; QtyToReduce: Decimal; SalesHeader: Record "Sales Header")
+    begin
+    end;
 }

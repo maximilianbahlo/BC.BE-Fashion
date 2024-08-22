@@ -377,5 +377,13 @@ codeunit 5407797 "BET FN C80SalesPostEH"
         BETFNInvoicedQtyMgt.SetQtyInInvoiceFieldsForShipAndInvoice(SalesShptLine);
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforePostSalesLines, '', false, false)]
+    local procedure OnBeforePostSalesLines(var SalesHeader: Record "Sales Header"; var TempSalesLineGlobal: Record "Sales Line" temporary; var TempVATAmountLine: Record "VAT Amount Line" temporary; var EverythingInvoiced: Boolean)
+    var
+        BETFNShadowStockMgt: Codeunit "BET FN Shadow Stock Mgt.";
+    begin
+        // [shadow-stock]
+        BETFNShadowStockMgt.PostNegAdjFromReturnOrder(SalesHeader, TempSalesLineGlobal);
+    end;
 }
 
