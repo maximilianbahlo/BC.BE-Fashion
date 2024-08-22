@@ -490,5 +490,13 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
         // Use Inbound Whse. Handling Time from Target Location
         PurchaseLineFunctions_LC.ChangeInboundWhseHandlingTime(PurchaseLine, xPurchaseLine);
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnUpdateVATAmountsOnAfterSetFilters, '', false, false)]
+    local procedure OnUpdateVATAmountsOnAfterSetFilters(var PurchaseLine: Record "Purchase Line"; var PurchaseLine2: Record "Purchase Line")
+    begin
+        // Transfer Suspend Status Check to other Purch. Line Variable
+        if PurchaseLine.GetSuspendedStatusCheck() then
+            PurchaseLine2.SuspendStatusCheck(true);
+    end;
 }
 
