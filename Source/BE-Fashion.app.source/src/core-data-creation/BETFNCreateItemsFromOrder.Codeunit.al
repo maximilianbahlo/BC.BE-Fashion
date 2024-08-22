@@ -115,7 +115,7 @@ codeunit 5079300 "BET FN Create Items From Order"
 
         if PurchaseLine."No." = '' then begin
             PurchaseLine.TestField("Vendor Item No.");
-            NewNoItemNo := CreateNewItemNo(PurchaseLine."Item Category Code", NoSeries);
+            NewNoItemNo := CreateNewItemNo(NoSeries);
         end else
             NewNoItemNo := PurchaseLine."No.";
 
@@ -126,6 +126,7 @@ codeunit 5079300 "BET FN Create Items From Order"
         else begin
             Item.Init();
             Item."No." := NewNoItemNo;
+            OnAfterInitNewItemFromOrderLine(Item, PurchaseLine);
             Item.Validate("Vendor No.", PurchaseLine."Buy-from Vendor No.");         // BEDAV CZ 11.03.16    --> Validierung der Retail Konsignationsart
             Item.Validate(Description, PurchaseLine.Description);
             Item.Validate("Item Category Code", PurchaseLine."Item Category Code");
@@ -298,7 +299,7 @@ codeunit 5079300 "BET FN Create Items From Order"
         OnAfterCreateItemFromOrderLine(PurchaseLine, Item);
     end;
 
-    procedure CreateNewItemNo(ItemCategoryCode: Code[10]; var NoSeriesCode: Code[10]) NewItemNo: Code[20]
+    procedure CreateNewItemNo(var NoSeriesCode: Code[20]) NewItemNo: Code[20]
     var
         InventorySetup: Record "Inventory Setup";
         NoSeries: Codeunit "No. Series";
@@ -309,6 +310,21 @@ codeunit 5079300 "BET FN Create Items From Order"
             NoSeriesCode := ''
         else
             NoSeriesCode := InventorySetup."Item Nos.";
+        NewItemNo := NoSeries.GetNextNo(NoSeriesCode);
+        exit(NewItemNo);
+    end;
+
+    procedure CreateNewItemNo(ItemCategoryCode: Code[10]; var NoSeriesCode: Code[10]) NewItemNo: Code[20]
+    var
+        InventorySetup: Record "Inventory Setup";
+        NoSeries: Codeunit "No. Series";
+    begin
+        InventorySetup.Get();
+        InventorySetup.TestField("Item Nos.");
+        if NoSeries.AreRelated(InventorySetup."Item Nos.", '') then
+            NoSeriesCode := ''
+        else
+            NoSeriesCode := CopyStr(InventorySetup."Item Nos.", 1, MaxStrLen(NoSeriesCode));
         NewItemNo := NoSeries.GetNextNo(NoSeriesCode);
         exit(NewItemNo);
     end;
@@ -365,7 +381,12 @@ codeunit 5079300 "BET FN Create Items From Order"
         PriceListHeader: Record "Price List Header";
         PriceListHeader2: Record "Price List Header";
         PriceListLine: Record "Price List Line";
+        IsHandled: Boolean;
     begin
+        OnBeforeCreatePrices(PurchaseLine, IsHandled);
+        if IsHandled then
+            exit;
+
         BETFNFashionSetup.TestField("Retail Price Group");
         CustomerPriceGroup.Get(BETFNFashionSetup."Retail Price Group");
 
@@ -791,6 +812,11 @@ codeunit 5079300 "BET FN Create Items From Order"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterInsertPurchasePrice(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInitNewItemFromOrderLine(Item: Record Item; var PurchaseLine: Record "Purchase Line")
     begin
     end;
 }
