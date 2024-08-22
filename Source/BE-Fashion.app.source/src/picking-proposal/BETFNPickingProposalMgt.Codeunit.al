@@ -1750,6 +1750,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PreselectionSetWhsShipCreated(PickingProposalHeader_PT);
         if CheckIfToFinishPickingProposal(PickingProposalHeader_PT) then
             FinishPickingProposal(PickingProposalHeader_PT, false);
+
+        OnAfterStartCreateWhsShpWithPresel(PickingProposalHeader_PT, TempWhsShipHeaderCreated_LTT, TempCustomerCreated_LTT);
     end;
 
     procedure PreselectionSetWhsShipCreated(PickingProposalHeader_PT: Record "BET FN Picking Proposal Header")
@@ -2165,12 +2167,16 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     var
         ConfirmManagement: Codeunit "Confirm Management";
         CreatePickingListForSalesOrderQst: Label 'Do you want to create a picking list for sales order %1?', Comment = '%1';
+        IsHandled: Boolean;
     begin
-        if AskConfirm_P then
-            if not ConfirmManagement.GetResponse(StrSubstNo(CreatePickingListForSalesOrderQst, SalesHeader_PT."No."), false) then
-                exit;
+        OnBeforeStartPickProposalFromSingleOrder(SalesHeader_PT, ShowWhseShipments_P, ReleaseWhseShipments_P, IsHandled);
+        if not IsHandled then begin
+            if AskConfirm_P then
+                if not ConfirmManagement.GetResponse(StrSubstNo(CreatePickingListForSalesOrderQst, SalesHeader_PT."No."), false) then
+                    exit;
 
-        PickProposalFromSingleOrder(SalesHeader_PT, ShowWhseShipments_P, ReleaseWhseShipments_P);
+            PickProposalFromSingleOrder(SalesHeader_PT, ShowWhseShipments_P, ReleaseWhseShipments_P);
+        end
     end;
 
     local procedure ExistsSourceNoInPickingProposal(SourceNo_P: Code[20]; SourceLineNo_P: Integer): Boolean
@@ -2407,6 +2413,16 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     local procedure OnBeforeCalcGetQuantity(var SalesLine_PT: Record "Sales Line"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var PickingProposalLine: Record "BET FN Picking Proposal Line"; var InventoryQuantity: Decimal; var QuantityRequired: Decimal; var IsHandled: Boolean; var ResultQuantity: Decimal)
     begin
 
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeStartPickProposalFromSingleOrder(var SalesHeader: Record "Sales Header"; var ShowWhseShipments: Boolean; var ReleaseWhseShipments_P: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterStartCreateWhsShpWithPresel(var BETFNPickingProposalHeader: Record "BET FN Picking Proposal Header"; var TempWhsShipHeaderCreated: Record "Warehouse Shipment Header" temporary; var TempCustomerCreated: Record Customer temporary)
+    begin
     end;
 }
 
