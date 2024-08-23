@@ -214,5 +214,6 @@ codeunit 5079258 "BET FN Install"
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
         BETFNFeatureKeyMgt.CreateCronusWhseShipmentPostingFeatureKey();
+        BETFNFeatureKeyMgt.CreateCronusOverReceiptHandlingFeatureKey();
     end;
 }

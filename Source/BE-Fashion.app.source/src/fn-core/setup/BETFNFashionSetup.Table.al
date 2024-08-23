@@ -1200,6 +1200,41 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Advanced Inventory Information with Lots';
             DataClassification = CustomerContent;
         }
+        field(38; "Over-Receipt Percent Handling"; Enum "BET FN Over-Receipt Check Type")
+        {
+            Caption = 'Over-Receipt Percent Handling';
+            DataClassification = CustomerContent;
+
+            trigger OnValidate()
+            begin
+                if Rec."Over-Receipt Percent Handling" <> xRec."Over-Receipt Percent Handling" then
+                    Clear(Rec."Max. Over-Receipt %");
+            end;
+        }
+        field(39; "Max. Over-Receipt %"; Decimal)
+        {
+            Caption = 'Maximum Over-Receipt %';
+            DataClassification = CustomerContent;
+            DecimalPlaces = 0 : 2;
+            MinValue = 0;
+
+            trigger OnValidate()
+            begin
+                if Rec."Max. Over-Receipt %" <> 0 then
+                    Rec.TestField("Over-Receipt Percent Handling", Rec."Over-Receipt Percent Handling"::Limited);
+            end;
+        }
+        field(60; "Allow O.-Rec. without Wh. Rec."; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Allow Over-Receipt without Whse. Rec.';
+        }
+        field(64; "Under-Rec. Cancel Reason Code"; Code[10])
+        {
+            Caption = 'Under-Receipt Cancel Reason Code';
+            DataClassification = CustomerContent;
+            TableRelation = "BET FN Cancel Reason".Code;
+        }
     }
 
     keys

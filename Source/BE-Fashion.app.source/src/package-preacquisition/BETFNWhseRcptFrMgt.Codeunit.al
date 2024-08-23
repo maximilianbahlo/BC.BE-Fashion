@@ -229,6 +229,7 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
         ConfirmManagement: Codeunit "Confirm Management";
         PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
         WhsePurchRelease: Codeunit "Whse.-Purch. Release";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         HideDialog: Boolean;
         IsHandled: Boolean;
         ShowWhseReceipt: Boolean;
@@ -415,7 +416,9 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
                 WarehouseReceiptLine.FindFirst();
 
                 if TempPurchaseLine2."BET FN Canceled" then  // If overshipping is allowed
-                    WarehouseReceiptLine."BET FN Change Outstanding Qty" := true;
+                    if not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
+                        WarehouseReceiptLine."BET FN Change Outstanding Qty" := true;
+
                 WarehouseReceiptLine.Validate("Qty. to Receive", TempPurchaseLine2.Quantity);
                 WarehouseReceiptLine."BET FN Whse. Rcpt. Freight No." := BETFNWhseRcptFreightH."No.";
                 WarehouseReceiptLine.Modify();

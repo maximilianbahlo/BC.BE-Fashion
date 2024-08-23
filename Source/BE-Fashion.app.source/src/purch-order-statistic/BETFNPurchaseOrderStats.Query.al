@@ -160,6 +160,13 @@ query 5407541 "BET FN Purchase Order Stats"
                 column(Sum_Qty_overshipped; "BET FN Quantity Overshipped")
                 {
                     Method = Sum;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'replaced by Cronus Over-Receipt module';
+                    ObsoleteTag = '24.0';
+                }
+                column(Sum_Over_Receipt_Quantity; "Over-Receipt Quantity")
+                {
+                    Method = Sum;
                 }
                 column(Sum_Amount_LCY; "BET FN Amount LCY")
                 {

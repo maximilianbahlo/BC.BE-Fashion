@@ -325,6 +325,7 @@ table 5079410 "BET FN Purchase Order Stats"
 
     procedure CreateLinesWithQuery(var PurchaseOrderStatisticFilter_PT: Record "BET FN Purchase Order Stats"; var PurchaseOrderStatisticTemp_PT: Record "BET FN Purchase Order Stats")
     var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         PurchaseOrderStatistic_LQ: Query "BET FN Purchase Order Stats";
         DecimalBuffer_L: Decimal;
         Nextcounter_L: Integer;
@@ -396,7 +397,12 @@ table 5079410 "BET FN Purchase Order Stats"
 
             // Mengenwerte.....
             PurchaseOrderStatisticTemp_PT.Quantity := PurchaseOrderStatistic_LQ.Sum_Quantity;
-            PurchaseOrderStatisticTemp_PT."Original Quantity" := PurchaseOrderStatistic_LQ.Sum_Quantity - PurchaseOrderStatistic_LQ.Sum_Qty_overshipped;
+
+            if BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
+                PurchaseOrderStatisticTemp_PT."Original Quantity" := PurchaseOrderStatistic_LQ.Sum_Quantity - PurchaseOrderStatistic_LQ.Sum_Over_Receipt_Quantity
+            else
+                PurchaseOrderStatisticTemp_PT."Original Quantity" := PurchaseOrderStatistic_LQ.Sum_Quantity - PurchaseOrderStatistic_LQ.Sum_Qty_overshipped;
+
             PurchaseOrderStatisticTemp_PT."Quantity Outst. Order" := PurchaseOrderStatistic_LQ.Sum_Outstanding_Quantity;
             PurchaseOrderStatisticTemp_PT."Quantity Canceled" := PurchaseOrderStatistic_LQ.Sum_Canceled_Quantity;
             PurchaseOrderStatisticTemp_PT."Quantity Shipped" := PurchaseOrderStatistic_LQ.Sum_Quantity_Received;

@@ -381,11 +381,18 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     procedure FillFNFieldsInInsertReceiptLine(var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; var PurchRcptHeader: Record "Purch. Rcpt. Header"; var PurchLine_PT: Record "Purchase Line"; PostedWhseRcptLine: Record "Posted Whse. Receipt Line")
     var
         PurchaseLine_LT: Record "Purchase Line";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
         // beterna SKe 09.05.2019
         // FN Felder füllen in Purchase Receipt Line (InsertReceiptLine)
         PurchRcptLine_PT."BET FN Warehouse Receipt No" := PostedWhseRcptLine."Whse. Receipt No.";
         PurchRcptLine_PT."BET FN Currency Code Normal" := PurchRcptHeader."Currency Code";
+
+        if not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then begin
+            PurchRcptLine_PT."BET FN Quantity Overshipped" := PurchLine_PT."BET FN Quantity To Overship";
+            PurchRcptLine_PT."BET FN Quantity To Overship" := 0;
+        end;
+
         PurchRcptLine_PT."BET FN Vendor Shipment No" := PurchRcptHeader."Vendor Shipment No.";
         PurchRcptLine_PT."BET FN Posted Whse Rcpt No" := PostedWhseRcptLine."No.";
         PurchRcptLine_PT."BET FN Posted Whse Rcpt Ln No" := PostedWhseRcptLine."Line No.";
@@ -631,6 +638,7 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
             Error(NoSuppressCommitErr);
     end;
 
+    [Obsolete('will be replaced by Cronus Over-Receipt module', '24.1')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeOvershipQtyCorrection_FN(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
     begin

@@ -434,6 +434,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         EAN_LT: Record "BET FN EAN";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
+        PurchaseLine: Record "Purchase Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
         Parameter_L: Code[10];
@@ -441,6 +442,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         DecimalBuffer_L: Decimal;
         ExistingINORDRSPTxt: Label 'Existing IN ORDRSP Documents. Vendor No. %1, Vendor Order No. %2.', Comment = '%1 %2';
         InvalidValueInFieldErr: Label 'The value of field %1 is not valid.', Comment = '%1';
+        NoRemainingQtyForWhseRcpt: Label 'There is no remaining quantity for a whse. receipt in order no. %1 and line no. %2.', Comment = '%1 order no., %2 order line no.';
         ErrorText_L: Text;
     begin
         // beterna BL 30.07.2018 ...
@@ -517,6 +519,16 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                                                 EDIErrorCodesSetup_LT."Order Quantity not Valid", StrSubstNo(ExistingINORDRSPTxt, INDESADVLine_PT."Vendor No. (int.)", INDESADVLine_PT."Vendor Order No. (int.)"), INDESADVLine_PT.FieldCaption("Vendor Order No. (int.)"));
         end;
 
+        if (INDESADVLine_PT."Purchase Order No. (int.)" <> '') and (INDESADVLine_PT."Purchase Order Line No. (int.)" <> 0) and (INDESADVLine_PT."Delivery Qty (internal)" > 0) then begin
+            PurchaseLine.SetAutoCalcFields("BET FN Outstanding Qty In Whse");
+            PurchaseLine.SetLoadFields("Outstanding Quantity");
+            PurchaseLine.Get(PurchaseLine."Document Type"::Order, INDESADVLine_PT."Purchase Order No. (int.)", INDESADVLine_PT."Purchase Order Line No. (int.)"); // must exist
+
+            if PurchaseLine."BET FN Outstanding Qty In Whse" >= PurchaseLine."Outstanding Quantity" then begin
+                INDESADVLine_PT."Has Error" := true;
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN DESADV Line", INDESADVLine_PT."Document No.", INDESADVLine_PT."Line No.", EDIErrorCodesSetup_LT."Order Quantity not Valid", StrSubstNo(NoRemainingQtyForWhseRcpt, INDESADVLine_PT."Purchase Order No. (int.)", INDESADVLine_PT."Purchase Order Line No. (int.)"), '');
+            end;
+        end;
 
         INDESADVLine_PT.Modify();
         exit(not INDESADVLine_PT."Has Error");
@@ -1167,7 +1179,6 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                     Clear(BETFNSkipWhseRcptLineCr);
 
                     GetSourceDocuments_LR.GetLastReceiptHeader(WarehouseReceiptHeader_LT);
-
 
                     WarehouseReceiptHeader_LT."BET FN Expected Receipt Date" := INDESADVHeader_PT."Delivery Receipt Date (int.)";
                     WarehouseReceiptHeader_LT."Posting Date" := INDESADVHeader_PT."Delivery Receipt Date (int.)";

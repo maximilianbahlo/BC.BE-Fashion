@@ -124,7 +124,6 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
             }
         }
     }
-
     actions
     {
         addfirst(processing)
@@ -202,6 +201,4 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
         // [licensing]
         BETFNLicenseCheckMgt.CheckLicense();
     end;
-
-
 }

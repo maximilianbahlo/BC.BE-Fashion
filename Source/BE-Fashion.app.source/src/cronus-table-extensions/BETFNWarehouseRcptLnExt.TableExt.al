@@ -269,47 +269,89 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
 
             trigger OnValidate()
             var
+                BETFNFashionSetup: Record "BET FN Fashion Setup";
                 PurchaseLine_LT: Record "Purchase Line";
                 PurchaseLineBuffer_LT: Record "Purchase Line";
                 PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";
                 WhseRcptLineFunctions_LC: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
                 ConfirmManagement: Codeunit "Confirm Management";
-                SetOutstandingQtyToZeroQst: Label 'Do Your really want to set the outstanding quantity to "0"?';
+                BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+                BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+                SetOutstandingQtyToZeroQst: Label 'Do You really want to set the outstanding quantity to "0"?';
             begin
-                TestField("Source Document", "Source Document"::"Purchase Order");
+                if BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then begin
+                    if Rec."BET FN Change Outstanding Qty" then
+                        if Rec."Qty. to Receive" + Rec."Qty. Received" < Rec.Quantity then begin
+                            if CurrFieldNo <> 0 then
+                                if "Qty. to Receive" + "Qty. Received" = 0 then
+                                    if not ConfirmManagement.GetResponse(SetOutstandingQtyToZeroQst, false) then
+                                        Error('');
 
-                if "BET FN Change Outstanding Qty" then begin
-                    //beterna MTH 15.02.17...
-                    if CurrFieldNo <> 0 then
-                        if "Qty. to Receive" + "Qty. Received" = 0 then
-                            if not ConfirmManagement.GetResponse(SetOutstandingQtyToZeroQst, false) then
-                                Error('');
-                    //...beterna MTH 15.02.17
+                            BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+                            BETFNFashionSetup.TestField("Under-Rec. Cancel Reason Code");
 
-                    Validate(Quantity, "Qty. to Receive" + "Qty. Received");
+                            Rec.Validate(Quantity, Rec."Qty. to Receive" + Rec."Qty. Received");
 
-                    WhseRcptLineFunctions_LC.ChangeOutstandQty_FN(Rec);
-                    "BET FN Change Outstanding Qty" := true;
+                            PurchaseLine_LT.LockTable();
 
-                    if ("Source Type" = 39) and PurchaseLine_LT.Get("Source Subtype", "Source No.", "Source Line No.") then begin
-                        // beterna CLI 09.08.19...
-                        // PurchaseLine_LT.SetCallFromWhsReceipt_FN(true);
-                        // PurchaseLine_LT.Get("Source Subtype","Source No.","Source Line No.");
-                        // PurchaseLine_LT.WareHouseAllowChangeQty_FN(true);
-                        // PurchaseHeader_LT.Get("Source Subtype", "Source No.");                        
-                        // PurchaseHeader_LT."Whse. Allow Change Qty." := true;
-                        // PurchaseHeader_LT.Modify();
-                        PurchaseLine_LT.SuspendStatusCheck(true); // replaces SetCallFromWhsReceipt_FN
-                        PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(true);
-                        // ...beterna CLI 09.08.19
+                            if (Rec."Source Type" = Database::"Purchase Line") and PurchaseLine_LT.Get("Source Subtype", "Source No.", "Source Line No.") then
+                                if Abs(Rec.Quantity) < Abs(PurchaseLine_LT.Quantity) then begin
+                                    // Restmenge stornieren
+                                    PurchaseLine_LT.SuspendStatusCheck(true); // replaces SetCallFromWhsReceipt_FN
+                                    PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(true);
 
-                        PurchaseLineBuffer_LT := PurchaseLine_LT;
-                        PurchaseLine_LT.Validate(Quantity, Quantity);
-                        PurchaseLine_LT.Validate("Direct Unit Cost", PurchaseLineBuffer_LT."Direct Unit Cost");
-                        PurchaseLine_LT.Validate("Line Discount %", PurchaseLineBuffer_LT."Line Discount %");
-                        PurchaseLine_LT.Modify();
+                                    PurchaseLine_LT.Validate("BET FN Canceled Quantity", PurchaseLine_LT."BET FN Canceled Quantity" + Abs(PurchaseLine_LT.Quantity) - Abs(Rec.Quantity));
+                                    PurchaseLine_LT."BET FN Cancel Reason Code" := BETFNFashionSetup."Under-Rec. Cancel Reason Code";
 
-                        PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(false);
+                                    PurchaseLineBuffer_LT := PurchaseLine_LT;
+                                    PurchaseLine_LT.Validate(Quantity, Quantity);
+                                    PurchaseLine_LT.Validate("Direct Unit Cost", PurchaseLineBuffer_LT."Direct Unit Cost");
+                                    PurchaseLine_LT.Validate("Line Discount %", PurchaseLineBuffer_LT."Line Discount %");
+                                    PurchaseLine_LT.Modify();
+
+                                    PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(false);
+                                end;
+                        end;
+                end else begin
+                    TestField("Source Document", "Source Document"::"Purchase Order");
+
+                    if "BET FN Change Outstanding Qty" then begin
+                        //beterna MTH 15.02.17...
+                        if CurrFieldNo <> 0 then
+                            if "Qty. to Receive" + "Qty. Received" = 0 then
+                                if not ConfirmManagement.GetResponse(SetOutstandingQtyToZeroQst, false) then
+                                    Error('');
+                        //...beterna MTH 15.02.17
+
+                        Validate(Quantity, "Qty. to Receive" + "Qty. Received");
+
+                        WhseRcptLineFunctions_LC.ChangeOutstandQty_FN(Rec);
+                        "BET FN Change Outstanding Qty" := true;
+
+                        if ("Source Type" = 39) and PurchaseLine_LT.Get("Source Subtype", "Source No.", "Source Line No.") then begin
+                            // beterna CLI 09.08.19...
+                            // PurchaseLine_LT.SetCallFromWhsReceipt_FN(true);
+                            // PurchaseLine_LT.Get("Source Subtype","Source No.","Source Line No.");
+                            // PurchaseLine_LT.WareHouseAllowChangeQty_FN(true);
+                            // PurchaseHeader_LT.Get("Source Subtype", "Source No.");                        
+                            // PurchaseHeader_LT."Whse. Allow Change Qty." := true;
+                            // PurchaseHeader_LT.Modify();
+                            PurchaseLine_LT.SuspendStatusCheck(true); // replaces SetCallFromWhsReceipt_FN
+                            PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(true);
+                            // ...beterna CLI 09.08.19
+                            if Abs(Quantity) < Abs(PurchaseLine_LT.Quantity) then
+                                PurchaseLine_LT."BET FN Quantity To Overship" := PurchaseLine_LT."BET FN Quantity To Overship" + (Abs(Quantity) - Abs(PurchaseLine_LT.Quantity))
+                            else
+                                PurchaseLine_LT."BET FN Quantity To Overship" := PurchaseLine_LT."BET FN Quantity To Overship" - (Abs(Quantity) - Abs(PurchaseLine_LT.Quantity));
+
+                            PurchaseLineBuffer_LT := PurchaseLine_LT;
+                            PurchaseLine_LT.Validate(Quantity, Quantity);
+                            PurchaseLine_LT.Validate("Direct Unit Cost", PurchaseLineBuffer_LT."Direct Unit Cost");
+                            PurchaseLine_LT.Validate("Line Discount %", PurchaseLineBuffer_LT."Line Discount %");
+                            PurchaseLine_LT.Modify();
+
+                            PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(false);
+                        end;
                     end;
                 end;
             end;
@@ -553,4 +595,17 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
             IncludedFields = "Qty. to Receive";
         }
     }
+
+    var
+        BETFNFromOverReceiptHandling: Boolean;
+
+    procedure BETFNSetFromOverReceiptHandling(FromOverReceiptHandling2: Boolean)
+    begin
+        BETFNFromOverReceiptHandling := FromOverReceiptHandling2;
+    end;
+
+    procedure BETFNGetFromOverReceiptHandling(): Boolean
+    begin
+        exit(BETFNFromOverReceiptHandling);
+    end;
 }

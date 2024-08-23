@@ -401,10 +401,12 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     local procedure OnValidateQtyToReceiveOnAfterCheck_FN(var PurchaseLine: Record "Purchase Line"; CallingFieldNo: Integer)
     var
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
-        // if not PurchaseLine.IsTemporary() then
-        // [cronus-object-functions] Calc "Qty. To Overship".
-        //     PurchaseLineFunctions_LC.CalcQtyToOvership(PurchaseLine, CallingFieldNo);
+        if not PurchaseLine.IsTemporary() then
+            if not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
+                // [cronus-object-functions] Calc "Qty. To Overship".
+                PurchaseLineFunctions_LC.CalcQtyToOvership(PurchaseLine, CallingFieldNo);
     end;
 
     [Obsolete('#29862 Pending removal - procedure will be removed in future updates.')]
@@ -489,6 +491,14 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     begin
         // Use Inbound Whse. Handling Time from Target Location
         PurchaseLineFunctions_LC.ChangeInboundWhseHandlingTime(PurchaseLine, xPurchaseLine);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnUpdateVATAmountsOnBeforeValidateLineDiscountPercent, '', false, false)]
+    local procedure OnUpdateVATAmountsOnBeforeValidateLineDiscountPercent(PurchaseLine: Record "Purchase Line"; var PurchLine2: Record "Purchase Line")
+    var
+        BETFNOverReceiptMgt: Codeunit "BET FN Over-Receipt Mgt.";
+    begin
+        BETFNOverReceiptMgt.OnUpdateVATAmountsOnBeforeValidateLineDiscountPercent(PurchaseLine, PurchLine2);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnUpdateVATAmountsOnAfterSetFilters, '', false, false)]

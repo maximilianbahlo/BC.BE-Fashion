@@ -158,8 +158,18 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     end;
 
     procedure ClearPurchLineFashionFields_FN(var PurchLine_PT: Record "Purchase Line")
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
         // beterna CLI 18.07.19 aus COD6620
+        if BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then begin
+            PurchLine_PT."Over-Receipt Code" := '';
+            PurchLine_PT."Over-Receipt Quantity" := 0;
+        end else begin
+            PurchLine_PT."BET FN Quantity To Overship" := 0;
+            PurchLine_PT."BET FN Quantity Overshipped" := 0;
+        end;
+
         PurchLine_PT."BET FN Attached To Order No" := '';
         PurchLine_PT."BET FN Cancel Posting" := false;
         PurchLine_PT."BET FN Canceled" := false;

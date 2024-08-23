@@ -14,6 +14,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         Item_LT: Record Item;
         ProductionBOMHeader_LT: Record "Production BOM Header";
         ProductionBOMLine_LT: Record "Production BOM Line";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         CancelQtyChange_L: Boolean;
         OverShipQtyChange_L: Boolean;
         QtyChange_L: Boolean;
@@ -110,7 +111,11 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
                 QtyChange_L := PurchaseLine_PT.Quantity <> xPurchaseLine_PT.Quantity;
 
             CancelQtyChange_L := PurchaseLine_PT."BET FN Canceled Quantity" <> xPurchaseLine_PT."BET FN Canceled Quantity";
-            OverShipQtyChange_L := PurchaseLine_PT."BET FN Quantity To Overship" <> xPurchaseLine_PT."BET FN Quantity To Overship";
+
+            if BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
+                OverShipQtyChange_L := PurchaseLine_PT."Over-Receipt Quantity" <> xPurchaseLine_PT."Over-Receipt Quantity"
+            else
+                OverShipQtyChange_L := PurchaseLine_PT."BET FN Quantity To Overship" <> xPurchaseLine_PT."BET FN Quantity To Overship";
 
             if QtyChange_L or CancelQtyChange_L or OverShipQtyChange_L then begin
                 if not (CancelQtyChange_L or OverShipQtyChange_L) then begin
@@ -637,6 +642,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
     local procedure UpdatePurchaseComponentValue(var BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"; PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line")
     var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         CancelQtyChange: Boolean;
         OverShipQtyChange: Boolean;
         QtyChange: Boolean;
@@ -648,7 +654,11 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
         QtyChange := PurchaseLine.Quantity <> xPurchaseLine.Quantity;
         CancelQtyChange := PurchaseLine."BET FN Canceled Quantity" <> xPurchaseLine."BET FN Canceled Quantity";
-        OverShipQtyChange := PurchaseLine."Over-Receipt Quantity" <> xPurchaseLine."Over-Receipt Quantity";
+
+        if BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
+            OverShipQtyChange := PurchaseLine."Over-Receipt Quantity" <> xPurchaseLine."Over-Receipt Quantity"
+        else
+            OverShipQtyChange := PurchaseLine."BET FN Quantity To Overship" <> xPurchaseLine."BET FN Quantity To Overship";
 
         IsHandled := false;
         OnBeforeUpdatePurchaseComponentValue(BETFNPurchaseComponentLine, PurchaseLine, xPurchaseLine, IsHandled);

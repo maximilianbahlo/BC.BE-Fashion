@@ -89,6 +89,9 @@ tableextension 5407876 "BET FN Pstd Whse Rcpt Ln Ext" extends "Posted Whse. Rece
         {
             DataClassification = CustomerContent;
             Caption = 'Change Outstanding Qty';
+            ObsoleteState = Pending;
+            ObsoleteReason = 'replaced by Cronus over-receipt module';
+            ObsoleteTag = '24.0';
         }
         field(5079294; "BET FN Colour Description"; Text[50])
         {

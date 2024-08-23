@@ -219,8 +219,8 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Qty. to overship.';
-                Visible = false;
-                Enabled = false;
+                Visible = ShowOvershippingFields;
+                Enabled = ShowOvershippingFields;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#30848 Pending removal - field will be replaced with field Over-Receipt Quantity.';
                 ObsoleteTag = '23.5';
@@ -229,8 +229,8 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the overshipped quantity.';
-                Visible = false;
-                Enabled = false;
+                Visible = ShowOvershippingFields;
+                Enabled = ShowOvershippingFields;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#30848 Pending removal - field will be replaced with field Over-Receipt Quantity.';
                 ObsoleteTag = '23.5';
@@ -390,6 +390,18 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 ToolTip = 'Specifies the Component Providing Date.';
                 Editable = false;
             }
+        }
+
+        modify("Over-Receipt Code")
+        {
+            Visible = not ShowOvershippingFields;
+            Enabled = not ShowOvershippingFields;
+        }
+
+        modify("Over-Receipt Quantity")
+        {
+            Visible = not ShowOvershippingFields;
+            Enabled = not ShowOvershippingFields;
         }
     }
 
@@ -621,10 +633,18 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         }
     }
 
+    trigger OnOpenPage()
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+    begin
+        ShowOvershippingFields := not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled();
+    end;
+
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         SourceRef: RecordRef;
         BETFNShowVendorColours: Boolean;
+        ShowOvershippingFields: Boolean;
 
     procedure BETFNCreateItem()
     var

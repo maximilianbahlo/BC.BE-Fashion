@@ -266,6 +266,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpgradeTagMgt.SetUpgradeTag(GetReplaceTrackingIdTag());
         end;
 
+        // Create Cronus Over-Receipt feature
+        if not UpgradeTagMgt.HasUpgradeTag(GetCronusOverReceiptHandlingTag()) then begin
+            CreateCronusOverReceiptHandlingFeature();
+            UpgradeTagMgt.SetUpgradeTag(GetCronusOverReceiptHandlingTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -2156,6 +2161,24 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion CronusWhseShipmentPosting
 
+    #region CronusOverReceiptHandling
+    local procedure GetCronusOverReceiptHandlingTag(): Code[50]
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+    begin
+        // #32384
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit(BETFNFeatureKeyMgt.GetCronusOverReceiptHandlingFeatureKey());
+    end;
+
+    local procedure CreateCronusOverReceiptHandlingFeature()
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+    begin
+        BETFNFeatureKeyMgt.CreateCronusOverReceiptHandlingFeatureKey();
+    end;
+    #endregion CronusOverReceiptHandling
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]]);
@@ -2201,6 +2224,8 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetRemoveBETFNVendorItemNoFromPurchLineTag());
         PerCompanyUpgradeTags.Add(GetReplaceVendorItemNoOnInSeasControllingMtxTag());
         PerCompanyUpgradeTags.Add(GetReplaceTrackingIdTag());
+        PerCompanyUpgradeTags.Add(GetCronusWhseShipmentPostingTag());
+        PerCompanyUpgradeTags.Add(GetCronusOverReceiptHandlingTag());
     end;
 
 }

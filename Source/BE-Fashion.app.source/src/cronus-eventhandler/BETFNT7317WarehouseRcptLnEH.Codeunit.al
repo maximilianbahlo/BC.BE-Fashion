@@ -42,11 +42,34 @@ codeunit 5232640 "BET FN T7317WarehouseRcptLnEH"
 
     [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Line", OnBeforeOverReceiptProcessing, '', false, false)]
     local procedure OnBeforeOverReceiptProcessing(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var Result: Boolean; var IsHandled: Boolean; xWarehouseReceiptLine: Record "Warehouse Receipt Line");
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNOverReceiptMgt: Codeunit "BET FN Over-Receipt Mgt.";
     begin
-        // don't use BC OverReceipt error message
-        Result := false;
+        if IsHandled then
+            exit;
+
+        if BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
+            // do own BE-Fashion over-receipt handling
+            Result := BETFNOverReceiptMgt.OverReceiptProcessing(WarehouseReceiptLine, xWarehouseReceiptLine)
+        else
+            // don't use BC OverReceipt error message
+            Result := false;
+
         IsHandled := true;
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Line", OnValidateOverReceiptQuantity, '', false, false)]
+    local procedure OnValidateOverReceiptQuantity(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; xWarehouseReceiptLine: Record "Warehouse Receipt Line"; CalledByFieldNo: Integer; var Handled: Boolean)
+    var
+        BETFNOverReceiptMgt: Codeunit "BET FN Over-Receipt Mgt.";
+    begin
+        if Handled then
+            exit;
+
+        Handled := BETFNOverReceiptMgt.OnValidateWhseReceiptOverReceiptQuantity(WarehouseReceiptLine, xWarehouseReceiptLine, CalledByFieldNo);
+    end;
+
 
 }
 

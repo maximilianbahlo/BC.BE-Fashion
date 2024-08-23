@@ -76,6 +76,9 @@ page 5407578 "BET FN Feature Management"
 
                                     BETFNFeatureMgtFacade.OnAfterFeatureEnableConfirmed(Rec);
 
+                                    // function that handles enabled fashion features
+                                    BETFNFeatureKeyMgt.HandleOnAfterFeatureEnableConfirmed(Rec);
+
                                     if not BETFNFeatureMgtFacade.Update(BETFNFeatureDataUpdateSts) then
                                         Error('');
                                 end;

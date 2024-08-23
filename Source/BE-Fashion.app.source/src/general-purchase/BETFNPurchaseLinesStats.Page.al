@@ -110,6 +110,7 @@ page 5232543 "BET FN Purchase Lines Stats"
     procedure CalculateTotals(var PurchaseLine_PT: Record "Purchase Line"): Boolean
     var
         ConfirmManagement: Codeunit "Confirm Management";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         Price_L: Decimal;
         Window_L: Dialog;
         Count_L: Integer;
@@ -141,7 +142,11 @@ page 5232543 "BET FN Purchase Lines Stats"
                 OutstandingQuantity_G := OutstandingQuantity_G + PurchaseLine_PT."Outstanding Quantity";
                 ReceivedQuantity_G := ReceivedQuantity_G + PurchaseLine_PT."Quantity Received";
                 ReceivedNotInvQuantity_G := ReceivedNotInvQuantity_G + PurchaseLine_PT."Qty. Rcd. Not Invoiced";
-                OvershippedQuantity_G := OvershippedQuantity_G + PurchaseLine_PT."BET FN Quantity Overshipped";
+
+                if BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
+                    OvershippedQuantity_G := OvershippedQuantity_G + PurchaseLine_PT."Over-Receipt Quantity"
+                else
+                    OvershippedQuantity_G := OvershippedQuantity_G + PurchaseLine_PT."BET FN Quantity Overshipped";
 
                 if PurchaseLine_PT.Quantity <> 0 then
                     Price_L := PurchaseLine_PT."BET FN Amount LCY" / PurchaseLine_PT.Quantity
@@ -152,7 +157,11 @@ page 5232543 "BET FN Purchase Lines Stats"
                 OutstandingAmountLCY_G := OutstandingAmountLCY_G + Price_L * PurchaseLine_PT."Outstanding Quantity";
                 ReceivedAmountLCY_G := ReceivedAmountLCY_G + Price_L * PurchaseLine_PT."Quantity Received";
                 ReceivedNotInvoicedAmountLCY_G := ReceivedNotInvoicedAmountLCY_G + Price_L * PurchaseLine_PT."Qty. Rcd. Not Invoiced";
-                OvershippedAmountLCY_G := OvershippedAmountLCY_G + Price_L * PurchaseLine_PT."BET FN Quantity Overshipped";
+
+                if BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
+                    OvershippedAmountLCY_G := OvershippedAmountLCY_G + Price_L * PurchaseLine_PT."Over-Receipt Quantity"
+                else
+                    OvershippedAmountLCY_G := OvershippedAmountLCY_G + Price_L * PurchaseLine_PT."BET FN Quantity Overshipped";
 
                 Index_L := Index_L + 1;
                 Window_L.Update(1, Round(Index_L / Count_L * 10000, 1));

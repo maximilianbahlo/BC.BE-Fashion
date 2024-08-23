@@ -9,9 +9,14 @@ codeunit 5407796 "BET FN C90PurchPostEH"
     var
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
         // [fn-core] Show error if cronus posting codeunit is used without commit.
         PurchPostFunctions_LC.ShowNoSuppressCommitError(CommitIsSupressed);
+
+        if not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
+            // [cronus-object-functions] überlieferte Menge auf Einkaufsbestellung aktualisieren.
+            PurchPostFunctions_LC.OvershipQtyCorrection_FN(PurchaseHeader);
 
         // [cronus-object-functions] Pflichtfeldprüfung Reklamationsgrund für Einkaufsreklamation, Einkaufsgutschrift.
         PurchPostFunctions_LC.CheckReturnReason_FN(PurchaseHeader);
@@ -220,9 +225,11 @@ codeunit 5407796 "BET FN C90PurchPostEH"
     local procedure OnBeforePostUpdateOrderLineModifyTempLine_FN(var TempPurchaseLine: Record "Purchase Line" temporary; WhseShip: Boolean; WhseReceive: Boolean; PurchHeader: Record "Purchase Header"; CommitIsSuppressed: Boolean)
     var
         PurchPostFunctions_LC: Codeunit "BET FN Purchase Posting Funcs";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
         // [cronus-object-functions] FN Felder füllen in Purchase Line Update bei Buchung.
-        // PurchPostFunctions_LC.FillFNFieldsInPostUpdateOrderLine(TempPurchaseLine, WhseShip, WhseReceive, PurchHeader);
+        if not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
+            PurchPostFunctions_LC.FillFNFieldsInPostUpdateOrderLine(TempPurchaseLine, WhseShip, WhseReceive, PurchHeader);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnBeforeSendICDocument, '', false, false)]

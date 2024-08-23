@@ -241,6 +241,34 @@ page 5079200 "BET FN Fashion Setup"
                         ToolTip = 'Specifies if reductions are realized by posted transfer orders.';
                     }
                 }
+                group("Over-Receipt")
+                {
+                    Caption = 'Over-Receipt';
+                    Visible = ShowOverReceiptFields;
+                    Enabled = ShowOverReceiptFields;
+
+                    field("Over-Receipt Percent Handling"; Rec."Over-Receipt Percent Handling")
+                    {
+                        ToolTip = 'Specifies the value of the Over-Receipt Percent Handling field.';
+                        ApplicationArea = All;
+                    }
+                    field("Max. Over-Receipt %"; Rec."Max. Over-Receipt %")
+                    {
+                        ToolTip = 'Specifies the value of the Maximum Over-Receipt % field.';
+                        //Visible = Rec."Over-Receipt Percent Handling" = Rec."Over-Receipt Percent Handling"::Limited;
+                        Enabled = Rec."Over-Receipt Percent Handling" = Rec."Over-Receipt Percent Handling"::Limited;
+                        ApplicationArea = All;
+                    }
+                    field("Allow O.-Rec. without Wh. Rec."; Rec."Allow O.-Rec. without Wh. Rec.")
+                    {
+                        ToolTip = 'Specifies the value of the Allow Over-Receipt without Whse. Rec. field.';
+                        ApplicationArea = All;
+                    }
+                    field("Under-Rec. Cancel Reason Code"; Rec."Under-Rec. Cancel Reason Code")
+                    {
+                        ToolTip = 'Specifies the value of the Under-Receipt Cancel Reason Code field.';
+                    }
+                }
             }
             group(Sales)
             {
@@ -838,7 +866,7 @@ page 5079200 "BET FN Fashion Setup"
                     {
                         ToolTip = 'Specifies consignment calculation.';
                     }
-                    field("Advanced Consignment Handling "; Rec."Advanced Consignment Handling")
+                    field("Advanced Consignment Handling"; Rec."Advanced Consignment Handling")
                     {
                         ToolTip = 'Specifies if advanced consignment handling should be used.';
                         ObsoleteState = Pending;
@@ -993,6 +1021,7 @@ page 5079200 "BET FN Fashion Setup"
     trigger OnOpenPage()
     var
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
         // [licence]
         BETFNLicenseCheckMgt.CheckLicense();
@@ -1004,9 +1033,11 @@ page 5079200 "BET FN Fashion Setup"
 
         // [price-management]
         UsePriceNotifEntryEnabled := not Rec."Use Price Notif. Entry";
+        ShowOverReceiptFields := BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled();
     end;
 
     var
         UsePriceNotifEntryEnabled: Boolean;
+        ShowOverReceiptFields: Boolean;
 }
 

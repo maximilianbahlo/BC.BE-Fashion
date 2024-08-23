@@ -1866,6 +1866,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         PurchaseLine: Record "Purchase Line";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         Assignable, QtyToAssign : Decimal;
         NewLineNo: Integer;
         NotScannedErr: Label 'Please Scan Items first!';
@@ -1924,6 +1925,16 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                         end else begin
                             PurchaseLine.Validate("Return Qty. to Ship", Assignable);
                             QtyToAssign := QtyToAssign - Assignable;
+
+                            if not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then begin
+                                // if Overshippment is allowed, modify total quantity and add remaining QtyToAssign to Qty. To Ship
+                                BETFNScanCheckSourceTable.Get(Database::"Purchase Header");
+                                if BETFNScanCheckSourceTable."Allow Overship" then begin
+                                    PurchaseLine.Validate("BET FN Quantity To Overship", PurchaseLine."BET FN Quantity To Overship" + QtyToAssign);
+                                    PurchaseLine.Validate(Quantity, PurchaseLine.Quantity + QtyToAssign);
+                                    QtyToAssign := 0;
+                                end;
+                            end;
                         end;
                         PurchaseLine.Modify();
                     end;
