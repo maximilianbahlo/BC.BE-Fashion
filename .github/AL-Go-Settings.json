@@ -36,15 +36,6 @@
       "release/*"
     ]
   },
-  "appDependencyProbingPaths": [
-    {
-      "repo": "https://github.com/BE-terna-OneBC/BC.BE-AppSource-Licensing",
-      "version": "latest",
-      "release_status": "latestBuild",
-      "branch": "main",
-      "projects": "*"
-    }
-  ],
   "deliverToAppSource": {
     "productId": "ffbc69a9-f92d-427d-a875-4dd182e08cc0",
     "continuousDelivery": false,
