@@ -25,10 +25,10 @@
     "EnvironmentName": "BE-Fashion-QA",
     "ContinuousDeployment": false,
     "Scope": "Dev",
-    "SyncMode": "ForceSync"
+    "SyncMode": "ForceSync",
     "Branches": [
       "main"
-    ],
+    ]
   },
   "DeliverToAzureDevopsNuget": {
     "Branches": [
