@@ -648,7 +648,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::SKU);
         if BETFNScanCheckLine.FindFirst() then begin
             if ((SerialNo = '') and (LotNo = '')) then begin
-                BETFNScanCheckLine.Validate("Qty. Recorded", BETFNScanCheckLine."Qty. Recorded" + Qty);
+                BETFNScanCheckLine.Validate("Qty. Expected", BETFNScanCheckLine."Qty. Expected" + Qty);
                 BETFNScanCheckLine.Modify();
                 exit(false);
             end;
@@ -679,7 +679,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             BETFNScanCheckLine.SetRange("Lot No.", LotNo);
             BETFNScanCheckLine.SetRange("Scan Line Type", BETFNScanCheckLine."Scan Line Type"::Ident);
             if BETFNScanCheckLine.FindFirst() then begin
-                BETFNScanCheckLine.Validate("Qty. Recorded", BETFNScanCheckLine."Qty. Recorded" + Qty);
+                BETFNScanCheckLine.Validate("Qty. Expected", BETFNScanCheckLine."Qty. Expected" + Qty);
                 BETFNScanCheckLine.Modify();
                 exit(false);
             end else begin
