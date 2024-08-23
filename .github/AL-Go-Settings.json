@@ -47,6 +47,7 @@
       "BE-terna_BE-terna Shipping Labels_24.0.*.app"
     ]
   },
+   "generateDependencyArtifact": true
   "runNumberOffset": 200000,
   "githubRunner": "BC-1",
   "memoryLimit": "20G",
