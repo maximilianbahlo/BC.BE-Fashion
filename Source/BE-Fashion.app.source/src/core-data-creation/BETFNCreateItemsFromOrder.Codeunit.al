@@ -127,6 +127,7 @@ codeunit 5079300 "BET FN Create Items From Order"
             Item.Init();
             Item."No." := NewNoItemNo;
             OnAfterInitNewItemFromOrderLine(Item, PurchaseLine);
+            OnAfterInitNewItemFromOrderLine2(Item, PurchaseLine);
             Item.Validate("Vendor No.", PurchaseLine."Buy-from Vendor No.");         // BEDAV CZ 11.03.16    --> Validierung der Retail Konsignationsart
             Item.Validate(Description, PurchaseLine.Description);
             Item.Validate("Item Category Code", PurchaseLine."Item Category Code");
@@ -815,8 +816,14 @@ codeunit 5079300 "BET FN Create Items From Order"
     begin
     end;
 
+    [Obsolete('#33053 Pending removal - var parameter', '24-4')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterInitNewItemFromOrderLine(Item: Record Item; var PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInitNewItemFromOrderLine2(var Item: Record Item; PurchaseLine: Record "Purchase Line")
     begin
     end;
 }
