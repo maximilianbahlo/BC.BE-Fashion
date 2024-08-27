@@ -1055,7 +1055,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             BETFNScanCheckLine."New Location Code" := BETFNScanCheckHeader."New Document Location Code";
         end;
         AddSumLineFields(BETFNScanCheckLine, ScanCheckLineItem."Line No.", ScanCheckLineColour."Line No.", ScanCheckLineVariant."Line No.", 0);
-
+        if ((SerialNo = '') and (LotNo = '')) then // GTIN was scanned
+            BETFNScanCheckLine.Validate("Qty. Recorded", Qty);
         BETFNScanCheckLine.Modify();
 
         if CreateIdentLine(ScanCheckLineIdent, BETFNScanCheckHeader, ItemNo, ItemVariant, SerialNo, LotNo, Qty, 0, LineNo) then begin
@@ -1065,7 +1066,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             AddSumLineFields(ScanCheckLineIdent, ScanCheckLineItem."Line No.", ScanCheckLineColour."Line No.", ScanCheckLineVariant."Line No.", BETFNScanCheckLine."Line No.");
             ScanCheckLineIdent."Qty. Expected" := 0;
         end;
-        if ((SerialNo <> '') or (LotNo <> '')) then begin
+        if ((SerialNo <> '') or (LotNo <> '')) then begin  // LotNo or SerialNo was scanned
             ScanCheckLineIdent.Validate("Qty. Recorded", Qty);
             ScanCheckLineIdent.Modify();
         end;
