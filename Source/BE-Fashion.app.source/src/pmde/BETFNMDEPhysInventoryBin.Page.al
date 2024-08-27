@@ -165,7 +165,7 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
 
                 trigger OnAction()
                 begin
-                    ShowScanResult(Rec);
+                    ShowScanResult();
                 end;
             }
             action("Bin Content")
@@ -379,7 +379,7 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
         CurrPage.BETFNScanField.Value('');
     end;
 
-    local procedure ShowScanResult(var MDEProcess_PT: Record "BET FN MDE Process")
+    local procedure ShowScanResult()
     var
         MDEPhysInventoryMgt_LC: Codeunit "BET FN MDE Phys Inventory Mgt";
     begin
@@ -429,14 +429,6 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
     begin
         MDEPhysInventoryMgt_LC.SetQuantity(MDEProcess_PT, TempMDEProcess_GTT);
         UpdateTotals(MDEProcess_PT);
-    end;
-
-    local procedure SetScanFactor()
-    var
-        MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
-    begin
-        TempMDEProcess_GTT.Quantity := MDEGeneralMgt_LC.LookupNumpad(TempMDEProcess_GTT.Quantity);
-        UpdateTotals(TempMDEProcess_GTT);
     end;
 
     local procedure CheckBeforeClose()

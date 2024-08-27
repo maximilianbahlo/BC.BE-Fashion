@@ -1190,8 +1190,6 @@ report 5079370 "BET FN Item Information List"
                             Item3_GT.CalcFields(Inventory, "Qty. on Purch. Order");
                             GBestand_G[i_G] := Item3_GT.Inventory;
                             O_G[i_G] := Item3_GT."Qty. on Purch. Order";
-                            if O_G[i_G] <> 0 then
-                                OrderQtyExist_G := true;
                             if GBestand_G[i_G] <> 0 then
                                 Bestand_GQtyExist_G := true;
                             if WithTransit_G then begin
@@ -1282,7 +1280,7 @@ report 5079370 "BET FN Item Information List"
             trigger OnPreDataItem()
             begin
                 CompanyInfo_GT.Get();
-                CompName_G := CompanyInfo_GT.Name;
+                CompName_G := CopyStr(CompanyInfo_GT.Name, 1, MaxStrLen(CompName_G));
                 FashionSetup_GT.Get();
                 GeneralLedgerSetup_GT.Get();
 
@@ -1295,14 +1293,14 @@ report 5079370 "BET FN Item Information List"
                     else
                         SetRange("Date Filter", CalcDate('<-1M>', WorkDate()), WorkDate());
 
-                FirstPeriod_G := GetFilter("Date Filter");
+                FirstPeriod_G := CopyStr(GetFilter("Date Filter"), 1, MaxStrLen(FirstPeriod_G));
 
                 if SecondPeriod_G <> '' then
                     SetFilter("Date Filter", SecondPeriod_G)
                 else
                     SetRange("Date Filter", CalcDate('<-6M>', WorkDate()), WorkDate());
 
-                Period2_G := GetFilter("Date Filter");
+                Period2_G := CopyStr(GetFilter("Date Filter"), 1, MaxStrLen(Period2_G));
                 SetRange("Date Filter");
             end;
         }
@@ -1365,7 +1363,6 @@ report 5079370 "BET FN Item Information List"
         TransferRoute_GT: Record "Transfer Route";
         ItemCostMgt_GC: Codeunit ItemCostManagement;
         Bestand_GQtyExist_G: Boolean;
-        OrderQtyExist_G: Boolean;
         TransitQtyExist_G: Boolean;
         VerkaufQtyExist_G: Boolean;
         WithTransit_G: Boolean;

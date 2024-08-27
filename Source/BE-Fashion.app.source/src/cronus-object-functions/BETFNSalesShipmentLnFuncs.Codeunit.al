@@ -6,6 +6,12 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
 {
 
 
+    /// <summary>
+    /// PostedWhseShpmtShown_FN.
+    /// </summary>
+    /// <param name="PostedWhseShpmtLine_PT">Record "Posted Whse. Shipment Line".</param>
+    /// <param name="SalesLine_PT">Record "Sales Line".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure PostedWhseShpmtShown_FN(PostedWhseShpmtLine_PT: Record "Posted Whse. Shipment Line"; SalesLine_PT: Record "Sales Line"): Boolean
     var
         PostedWhseShpmtLine_LT: Record "Posted Whse. Shipment Line";
@@ -46,6 +52,12 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
         end;
     end;
 
+    /// <summary>
+    /// FillFNFieldsInSalesLineFromSalesShipmentLine.
+    /// </summary>
+    /// <param name="SalesShipmentLine_PT">Record "Sales Shipment Line".</param>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="SalesOrderLine_PT">Record "Sales Line".</param>
     procedure FillFNFieldsInSalesLineFromSalesShipmentLine(SalesShipmentLine_PT: Record "Sales Shipment Line"; var SalesLine_PT: Record "Sales Line"; SalesOrderLine_PT: Record "Sales Line")
     var
         SalesInvHeader: Record "Sales Header";
@@ -59,6 +71,14 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
         SalesLine_PT."BET FN Status" := SalesInvHeader.Status;
     end;
 
+    /// <summary>
+    /// InsertDescriptionLineWithShipmentNo.
+    /// </summary>
+    /// <param name="SalesShipmentLine">Record "Sales Shipment Line".</param>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    /// <param name="TempSalesLine">Record "Sales Line".</param>
+    /// <param name="SalesInvHeader">VAR Record "Sales Header".</param>
+    /// <param name="NextLineNo">VAR Integer.</param>
     procedure InsertDescriptionLineWithShipmentNo(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: Integer)
     var
         PostedWhseShpmtLine_LT: Record "Posted Whse. Shipment Line";
@@ -111,6 +131,14 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
         end;
     end;
 
+    /// <summary>
+    /// InsertDescriptionLineWithExternalDocNo.
+    /// </summary>
+    /// <param name="SalesShipmentLine">Record "Sales Shipment Line".</param>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    /// <param name="TempSalesLine">Record "Sales Line".</param>
+    /// <param name="SalesInvHeader">VAR Record "Sales Header".</param>
+    /// <param name="NextLineNo">VAR Integer.</param>
     procedure InsertDescriptionLineWithExternalDocNo(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: Integer)
     var
         SalesHeaderOrder_LT: Record "Sales Header";
@@ -137,6 +165,14 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
         // ...BEDAV SF 20.04.15
     end;
 
+    /// <summary>
+    /// InsertDescriptionLineWithOrderNo.
+    /// </summary>
+    /// <param name="SalesShipmentLine">Record "Sales Shipment Line".</param>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    /// <param name="TempSalesLine">Record "Sales Line".</param>
+    /// <param name="SalesInvHeader">VAR Record "Sales Header".</param>
+    /// <param name="NextLineNo">VAR Integer.</param>
     procedure InsertDescriptionLineWithOrderNo(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: Integer)
     var
         SalesHeaderOrder_LT: Record "Sales Header";
@@ -165,6 +201,14 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
         // ...BEDAV SF 20.04.15
     end;
 
+    /// <summary>
+    /// InsertDescriptionLineWithShipToAddr.
+    /// </summary>
+    /// <param name="SalesShipmentLine">Record "Sales Shipment Line".</param>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    /// <param name="TempSalesLine">Record "Sales Line".</param>
+    /// <param name="SalesInvHeader">VAR Record "Sales Header".</param>
+    /// <param name="NextLineNo">VAR Integer.</param>
     procedure InsertDescriptionLineWithShipToAddr(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: Integer)
     var
         SalesShpmtHeader_LT: Record "Sales Shipment Header";

@@ -1415,6 +1415,10 @@ page 5138689 "BET FN Model List"
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Model List");
     end;
 
+    /// <summary>
+    /// GetSelectionFilter.
+    /// </summary>
+    /// <returns>Return value of type Code[80].</returns>
     procedure GetSelectionFilter(): Code[80]
     var
         Item_LT: Record Item;
@@ -1447,25 +1451,32 @@ page 5138689 "BET FN Model List"
                                 More := false;
                         end;
                 if SelectionFilter <> '' then
-                    SelectionFilter := SelectionFilter + '|';
+                    SelectionFilter := CopyStr(SelectionFilter + '|', 1, MaxStrLen(SelectionFilter));
                 if FirstItem = LastItem then
-                    SelectionFilter := SelectionFilter + FirstItem
+                    SelectionFilter := CopyStr(SelectionFilter + FirstItem, 1, MaxStrLen(SelectionFilter))
                 else
-                    SelectionFilter := SelectionFilter + FirstItem + '..' + LastItem;
+                    SelectionFilter := CopyStr(SelectionFilter + FirstItem + '..' + LastItem, 1, MaxStrLen(SelectionFilter));
                 if ItemCount > 0 then begin
                     Item_LT.MarkedOnly(true);
                     Item_LT.Next();
                 end;
             end;
         end;
-        exit(SelectionFilter);
+        exit(CopyStr(SelectionFilter, 1, 80));
     end;
 
+    /// <summary>
+    /// SetSelection.
+    /// </summary>
+    /// <param name="Item">VAR Record Item.</param>
     procedure SetSelection(var Item: Record Item)
     begin
         CurrPage.SetSelectionFilter(Item);
     end;
 
+    /// <summary>
+    /// ShowDim_FN.
+    /// </summary>
     procedure ShowDim_FN()
     var
         Dim_LT: Record "BET FN Fashion Dimensions";
@@ -1476,7 +1487,7 @@ page 5138689 "BET FN Model List"
         if FashionSetup.FDim1 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim1);
             if Dim_LT.Name <> '' then
-                DimCaption_G[1] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[1] := CopyStr('12,' + Dim_LT.Name + ',1', 1, MaxStrLen(DimCaption_G[1]))
             else
                 DimCaption_G[1] := '12,' + FashionSetup.FDim1 + ',1'
         end else
@@ -1485,7 +1496,7 @@ page 5138689 "BET FN Model List"
         if FashionSetup.FDim2 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim2);
             if Dim_LT.Name <> '' then
-                DimCaption_G[2] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[2] := CopyStr('12,' + Dim_LT.Name + ',1', 1, MaxStrLen(DimCaption_G[2]))
             else
                 DimCaption_G[2] := '12,' + FashionSetup.FDim2 + ',1'
         end else
@@ -1494,7 +1505,7 @@ page 5138689 "BET FN Model List"
         if FashionSetup.FDim3 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim3);
             if Dim_LT.Name <> '' then
-                DimCaption_G[3] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[3] := CopyStr('12,' + Dim_LT.Name + ',1', 1, MaxStrLen(DimCaption_G[3]))
             else
                 DimCaption_G[3] := '12,' + FashionSetup.FDim3 + ',1'
         end else
@@ -1503,7 +1514,7 @@ page 5138689 "BET FN Model List"
         if FashionSetup.FDim4 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim4);
             if Dim_LT.Name <> '' then
-                DimCaption_G[4] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[4] := CopyStr('12,' + Dim_LT.Name + ',1', 1, MaxStrLen(DimCaption_G[4]))
             else
                 DimCaption_G[4] := '12,' + FashionSetup.FDim4 + ',1'
         end else
@@ -1512,7 +1523,7 @@ page 5138689 "BET FN Model List"
         if FashionSetup.FDim5 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim5);
             if Dim_LT.Name <> '' then
-                DimCaption_G[5] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[5] := CopyStr('12,' + Dim_LT.Name + ',1', 1, MaxStrLen(DimCaption_G[5]))
             else
                 DimCaption_G[5] := '12,' + FashionSetup.FDim5 + ',1'
         end else
@@ -1521,7 +1532,7 @@ page 5138689 "BET FN Model List"
         if FashionSetup.FDim6 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim6);
             if Dim_LT.Name <> '' then
-                DimCaption_G[6] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[6] := CopyStr('12,' + Dim_LT.Name + ',1', 1, MaxStrLen(DimCaption_G[6]))
             else
                 DimCaption_G[6] := '12,' + FashionSetup.FDim6 + ',1'
         end else
@@ -1530,7 +1541,7 @@ page 5138689 "BET FN Model List"
         if FashionSetup.FDim7 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim7);
             if Dim_LT.Name <> '' then
-                DimCaption_G[7] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[7] := CopyStr('12,' + Dim_LT.Name + ',1', 1, MaxStrLen(DimCaption_G[7]))
             else
                 DimCaption_G[7] := '12,' + FashionSetup.FDim7 + ',1'
         end else
@@ -1539,7 +1550,7 @@ page 5138689 "BET FN Model List"
         if FashionSetup.FDim8 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim8);
             if Dim_LT.Name <> '' then
-                DimCaption_G[8] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[8] := CopyStr('12,' + Dim_LT.Name + ',1', 1, MaxStrLen(DimCaption_G[8]))
             else
                 DimCaption_G[8] := '12,' + FashionSetup.FDim8 + ',1'
         end else
@@ -1548,7 +1559,7 @@ page 5138689 "BET FN Model List"
         if FashionSetup.FDim9 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim9);
             if Dim_LT.Name <> '' then
-                DimCaption_G[9] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[9] := CopyStr('12,' + Dim_LT.Name + ',1', 1, MaxStrLen(DimCaption_G[9]))
             else
                 DimCaption_G[9] := '12,' + FashionSetup.FDim9 + ',1'
         end else
@@ -1557,18 +1568,26 @@ page 5138689 "BET FN Model List"
         if FashionSetup.FDim10 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim10);
             if Dim_LT.Name <> '' then
-                DimCaption_G[10] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[10] := CopyStr('12,' + Dim_LT.Name + ',1', 1, MaxStrLen(DimCaption_G[10]))
             else
                 DimCaption_G[10] := '12,' + FashionSetup.FDim10 + ',1'
         end else
             DimCaption_G[10] := '12,' + 'Dimension 10' + ',1';
     end;
 
+    /// <summary>
+    /// FashionGetSelectionFilter.
+    /// </summary>
+    /// <param name="Item_PT">VAR Record Item.</param>
     procedure FashionGetSelectionFilter(var Item_PT: Record Item)
     begin
         CurrPage.SetSelectionFilter(Item_PT);
     end;
 
+    /// <summary>
+    /// SetActionsVisible.
+    /// </summary>
+    /// <param name="Item_PT">Record Item.</param>
     procedure SetActionsVisible(Item_PT: Record Item)
     var
         AdmeasProdDevelopm_LT: Record "BET FN Admeas Prod Dvlpmt";
@@ -1681,24 +1700,6 @@ page 5138689 "BET FN Model List"
         end else begin
             CalcNewVisible_G := false;
             CalcVisible_G := true;
-        end;
-
-        // Arbeitsplan
-        if Item_PT."Routing No." = '' then begin
-            RoutingNewVisible_G := true;
-            RoutingVisible_G := false;
-        end else begin
-            RoutingNewVisible_G := false;
-            RoutingVisible_G := true;
-        end;
-
-        // Stückliste
-        if Item_PT."Production BOM No." = '' then begin
-            BOMNewVisible_G := true;
-            BOMVisible_G := false;
-        end else begin
-            BOMNewVisible_G := false;
-            BOMVisible_G := true;
         end;
     end;
 

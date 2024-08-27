@@ -6,6 +6,9 @@ codeunit 5079408 "BET FN Resource Jnl Ln Funcs"
 {
 
 
+    /// <summary>
+    /// SetCommit_FN.
+    /// </summary>
     procedure SetCommit_FN()
     begin
         // beterna KWE 19.07.2019
@@ -15,6 +18,11 @@ codeunit 5079408 "BET FN Resource Jnl Ln Funcs"
         Commit(); //BEDAV TK 16.10.2016 Ticket 559
     end;
 
+    /// <summary>
+    /// FillFNFieldsInResLedgEntryFromResJnlLine.
+    /// </summary>
+    /// <param name="ResLedgerEntry_PT">VAR Record "Res. Ledger Entry".</param>
+    /// <param name="ResJournalLine_PT">Record "Res. Journal Line".</param>
     procedure FillFNFieldsInResLedgEntryFromResJnlLine(var ResLedgerEntry_PT: Record "Res. Ledger Entry"; ResJournalLine_PT: Record "Res. Journal Line")
     begin
         // beterna USC 02.02.2018 
@@ -26,6 +34,10 @@ codeunit 5079408 "BET FN Resource Jnl Ln Funcs"
         ResLedgerEntry_PT."BET FN Cash Register No" := ResJournalLine_PT."BET FN Cash Register No";
     end;
 
+    /// <summary>
+    /// CopyFromResLedgerEntryToResLedgerEntry_FN.
+    /// </summary>
+    /// <param name="ResLedgEntry_PT">VAR Record "Res. Ledger Entry".</param>
     procedure CopyFromResLedgerEntryToResLedgerEntry_FN(var ResLedgEntry_PT: Record "Res. Ledger Entry")
     begin
         // beterna CLI 18.03.2019

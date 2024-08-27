@@ -36,7 +36,7 @@ page 5407689 "BET FN MDE Whse Pick Activs"
 
                         trigger OnDrillDown()
                         begin
-                            MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, UserId(), false, Enum::"BET FN Picking Type"::"Single Order");
+                            MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, CopyStr(UserId(), 1, 50), false, Enum::"BET FN Picking Type"::"Single Order");
                             CurrPage.Update();
                         end;
                     }
@@ -60,7 +60,7 @@ page 5407689 "BET FN MDE Whse Pick Activs"
 
                         trigger OnDrillDown()
                         begin
-                            MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, UserId(), false, Enum::"BET FN Picking Type"::"Multi Order");
+                            MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, CopyStr(UserId(), 1, 50), false, Enum::"BET FN Picking Type"::"Multi Order");
                             CurrPage.Update();
                         end;
                     }
@@ -84,7 +84,7 @@ page 5407689 "BET FN MDE Whse Pick Activs"
 
                         trigger OnDrillDown()
                         begin
-                            MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, UserId(), false, Enum::"BET FN Picking Type"::"One Item Order");
+                            MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, CopyStr(UserId(), 1, 50), false, Enum::"BET FN Picking Type"::"One Item Order");
                             CurrPage.Update();
                         end;
                     }

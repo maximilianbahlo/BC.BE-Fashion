@@ -472,14 +472,14 @@ report 5079403 "BET FN Sales Credit Memo FN"
                         Clear(DimText);
                         Continue := false;
                         repeat
-                            OldDimText := DimText;
+                            OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                             if DimText = '' then
                                 DimText := StrSubstNo('%1 %2', DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code")
                             else
                                 DimText :=
-                                  StrSubstNo(
+                                  CopyStr(StrSubstNo(
                                     '%1, %2 %3', DimText,
-                                    DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code");
+                                    DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code"), 1, MaxStrLen(DimText));
                             if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                 DimText := OldDimText;
                                 Continue := true;
@@ -663,14 +663,14 @@ report 5079403 "BET FN Sales Credit Memo FN"
                             Clear(DimText);
                             Continue := false;
                             repeat
-                                OldDimText := DimText;
+                                OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                 if DimText = '' then
                                     DimText := StrSubstNo('%1 %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
                                 else
                                     DimText :=
-                                      StrSubstNo(
+                                      CopyStr(StrSubstNo(
                                         '%1, %2 %3', DimText,
-                                        DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                        DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code"), 1, MaxStrLen(DimText));
                                 if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                     DimText := OldDimText;
                                     Continue := true;
@@ -1311,14 +1311,14 @@ report 5079403 "BET FN Sales Credit Memo FN"
                                 Clear(DimText);
                                 Continue := false;
                                 repeat
-                                    OldDimText := DimText;
+                                    OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                     if DimText = '' then
                                         DimText := StrSubstNo('%1 %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
                                     else
                                         DimText :=
-                                          StrSubstNo(
+                                          CopyStr(StrSubstNo(
                                             '%1, %2 %3', DimText,
-                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code"), 1, MaxStrLen(DimText));
                                     if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                         DimText := OldDimText;
                                         Continue := true;
@@ -2149,11 +2149,18 @@ report 5079403 "BET FN Sales Credit Memo FN"
         VATNoText: Text[80];
         DimText: Text[120];
 
+    /// <summary>
+    /// InitLogInteraction.
+    /// </summary>
     procedure InitLogInteraction()
     begin
         LogInteraction := SegManagement.FindInteractionTemplateCode(Enum::"Interaction Log Entry Document Type"::"Sales Cr. Memo") <> '';
     end;
 
+    /// <summary>
+    /// FindPostedShipmentDate.
+    /// </summary>
+    /// <returns>Return value of type Date.</returns>
     procedure FindPostedShipmentDate(): Date
     var
         ReturnReceiptHeader: Record "Return Receipt Header";
@@ -2196,6 +2203,10 @@ report 5079403 "BET FN Sales Credit Memo FN"
             exit("Sales Cr.Memo Header"."Posting Date");
     end;
 
+    /// <summary>
+    /// GenerateBufferFromValueEntry.
+    /// </summary>
+    /// <param name="SalesCrMemoLine2">Record "Sales Cr.Memo Line".</param>
     procedure GenerateBufferFromValueEntry(SalesCrMemoLine2: Record "Sales Cr.Memo Line")
     var
         ItemLedgerEntry: Record "Item Ledger Entry";
@@ -2226,6 +2237,10 @@ report 5079403 "BET FN Sales Credit Memo FN"
             until (ValueEntry.Next() = 0) or (TotalQuantity = 0);
     end;
 
+    /// <summary>
+    /// GenerateBufferFromShipment.
+    /// </summary>
+    /// <param name="SalesCrMemoLine">Record "Sales Cr.Memo Line".</param>
     procedure GenerateBufferFromShipment(SalesCrMemoLine: Record "Sales Cr.Memo Line")
     var
         ReturnReceiptHeader: Record "Return Receipt Header";
@@ -2285,6 +2300,10 @@ report 5079403 "BET FN Sales Credit Memo FN"
             until (ReturnReceiptLine.Next() = 0) or (TotalQuantity = 0);
     end;
 
+    /// <summary>
+    /// CorrectShipment.
+    /// </summary>
+    /// <param name="ReturnReceiptLine">VAR Record "Return Receipt Line".</param>
     procedure CorrectShipment(var ReturnReceiptLine: Record "Return Receipt Line")
     var
         SalesCrMemoLine: Record "Sales Cr.Memo Line";
@@ -2298,6 +2317,12 @@ report 5079403 "BET FN Sales Credit Memo FN"
             until SalesCrMemoLine.Next() = 0;
     end;
 
+    /// <summary>
+    /// AddBufferEntry.
+    /// </summary>
+    /// <param name="SalesCrMemoLine">Record "Sales Cr.Memo Line".</param>
+    /// <param name="QtyOnShipment">Decimal.</param>
+    /// <param name="PostingDate">Date.</param>
     procedure AddBufferEntry(SalesCrMemoLine: Record "Sales Cr.Memo Line"; QtyOnShipment: Decimal; PostingDate: Date)
     begin
         TempSalesShipmentBuffer.SetRange("Document No.", SalesCrMemoLine."Document No.");
@@ -2360,7 +2385,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
         FashionLayoutMgt_GC.SetTotalLabels(SalesCrMemoHeader."Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
         FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, SalesCrMemoHeader."Salesperson Code", CurrSalesPersText);
         SalesPersonText := CopyStr(CurrSalesPersText, 1, maxstrlen(SalesPersonText));
-        
+
         FashionLayoutMgt_GC.GetDocumentFooterAsArrayOrPicture(CurrReportNo, SalesCrMemoHeader."Language Code", SalesCrMemoHeader."Sell-to Country/Region Code", FooterArray_G, TempTenantMediaFooter_GTT);
 
         GetSalesPersonData(SalesPurchPerson);
@@ -2383,6 +2408,12 @@ report 5079403 "BET FN Sales Credit Memo FN"
         SalesPurchPersonEmail := Salesperson."E-Mail";
     end;
 
+    /// <summary>
+    /// InitializeRequest.
+    /// </summary>
+    /// <param name="NewNoOfCopies">Integer.</param>
+    /// <param name="NewShowInternalInfo">Boolean.</param>
+    /// <param name="NewLogInteraction">Boolean.</param>
     procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewLogInteraction: Boolean)
     begin
         NoOfCopies := NewNoOfCopies;
@@ -2436,6 +2467,12 @@ report 5079403 "BET FN Sales Credit Memo FN"
         // ... FN TB 01.07.14
     end;
 
+    /// <summary>
+    /// FindPostedShipmentDateForMatrixLine.
+    /// </summary>
+    /// <param name="PrintMatrixContainer_PT">VAR Record "BET FN Print Matrix Container".</param>
+    /// <param name="PrintMatrixContainerEntry_PT">VAR Record "BET FN Print Matrix Cntr Ent".</param>
+    /// <returns>Return value of type Date.</returns>
     procedure FindPostedShipmentDateForMatrixLine(var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"): Date
     var
         ReturnReceiptHeader: Record "Return Receipt Header";

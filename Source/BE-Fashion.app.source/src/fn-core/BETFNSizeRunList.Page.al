@@ -446,6 +446,10 @@ page 5079205 "BET FN Size Run List"
         G_G: array[40] of Code[10];
         i_G: Integer;
 
+    /// <summary>
+    /// GetSelectionFilter.
+    /// </summary>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilter(): Text
     var
         SizeRunsTotal: Record "BET FN Size Runs Total";
@@ -455,6 +459,10 @@ page 5079205 "BET FN Size Run List"
         exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilterForSizeRun_FN(SizeRunsTotal));
     end;
 
+    /// <summary>
+    /// SetSelection.
+    /// </summary>
+    /// <param name="SizeRunsTotal_PT">VAR Record "BET FN Size Runs Total".</param>
     procedure SetSelection(var SizeRunsTotal_PT: Record "BET FN Size Runs Total")
     begin
         // BEDAV USC 23.07.14

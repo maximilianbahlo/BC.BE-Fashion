@@ -5,6 +5,12 @@
 codeunit 5079227 "BET FN Navigate Functions"
 {
 
+    /// <summary>
+    /// FindPostedLogCorrHeader.
+    /// </summary>
+    /// <param name="DocumentEntry_PT">VAR Record "Document Entry".</param>
+    /// <param name="DocNoFilter_P">Text.</param>
+    /// <param name="PostingDateFilter_P">Text.</param>
     procedure FindPostedLogCorrHeader(var DocumentEntry_PT: Record "Document Entry"; DocNoFilter_P: Text; PostingDateFilter_P: Text)
     var
         PostedLogCorrectionHeader_LT: Record "BET FN Posted Logistic Cor Hdr";
@@ -17,6 +23,12 @@ codeunit 5079227 "BET FN Navigate Functions"
         end;
     end;
 
+    /// <summary>
+    /// FindStockValueEntries.
+    /// </summary>
+    /// <param name="DocumentEntry_PT">VAR Record "Document Entry".</param>
+    /// <param name="DocNoFilter_P">Text.</param>
+    /// <param name="PostingDateFilter_P">Text.</param>
     procedure FindStockValueEntries(var DocumentEntry_PT: Record "Document Entry"; DocNoFilter_P: Text; PostingDateFilter_P: Text)
     var
         StockValueEntry_LT: Record "BET FN Stock Value Entry";
@@ -31,6 +43,13 @@ codeunit 5079227 "BET FN Navigate Functions"
         end;
     end;
 
+    /// <summary>
+    /// ShowFNRecords.
+    /// </summary>
+    /// <param name="TableID_P">Integer.</param>
+    /// <param name="DocNoFilter_P">Text.</param>
+    /// <param name="PostingDateFilter_P">Text.</param>
+    /// <param name="ItemTrackingSearch_P">Boolean.</param>
     procedure ShowFNRecords(TableID_P: Integer; DocNoFilter_P: Text; PostingDateFilter_P: Text; ItemTrackingSearch_P: Boolean)
     begin
         if not ItemTrackingSearch_P then
@@ -65,7 +84,7 @@ codeunit 5079227 "BET FN Navigate Functions"
         Page.Run(0, StockValueEntry_LT);
     end;
 
-    local procedure InsertIntoDocEntry(DocTableID: Integer; DocType: Enum "Document Entry Document Type"; DocTableName: Text[1024]; DocNoOfRecords: Integer; var DocumentEntry_PT: Record "Document Entry")
+    local procedure InsertIntoDocEntry(DocTableID: Integer; DocType: Enum "Document Entry Document Type"; DocTableName: Text; DocNoOfRecords: Integer; var DocumentEntry_PT: Record "Document Entry")
     begin
         if DocNoOfRecords = 0 then
             exit;

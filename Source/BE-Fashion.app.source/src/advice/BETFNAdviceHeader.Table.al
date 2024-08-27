@@ -386,6 +386,11 @@ table 5079418 "BET FN Advice Header"
         end;
     end;
 
+    /// <summary>
+    /// AssistEdit.
+    /// </summary>
+    /// <param name="OldQualityControlHeader_PT">Record "BET FN Advice Header".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure AssistEdit(OldQualityControlHeader_PT: Record "BET FN Advice Header"): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -403,6 +408,9 @@ table 5079418 "BET FN Advice Header"
         end;
     end;
 
+    /// <summary>
+    /// CheckIfLinesExists.
+    /// </summary>
     procedure CheckIfLinesExists()
     var
         AdviseLine_LT: Record "BET FN Advice Line";

@@ -58,7 +58,7 @@ page 5407678 "BET FN MDE Free Put Away"
 
                 trigger OnValidate(Value: Boolean)
                 begin
-                    ValidateToggleSwitch(Value);
+                    ValidateToggleSwitch();
                 end;
             }
             field(LocationTargetBin; WarehouseEmployee."Location Code" + ' | ' + TempBETFNMDEProcess."Transfer Bin Scanned Descr.")
@@ -242,8 +242,7 @@ page 5407678 "BET FN MDE Free Put Away"
     /// <summary>
     /// Process the validate of the cancel button.
     /// </summary>
-    /// <param name="Value">The current value.</param>
-    local procedure ValidateToggleSwitch(Value: Boolean)
+    local procedure ValidateToggleSwitch()
     begin
         TempBETFNMDEProcess."Is Cancel" := not TempBETFNMDEProcess."Is Cancel";
         ClearPutBox();

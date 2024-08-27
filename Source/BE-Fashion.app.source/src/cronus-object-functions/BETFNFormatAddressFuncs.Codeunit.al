@@ -6,6 +6,12 @@ codeunit 5079419 "BET FN Format Address Funcs"
 {
 
 
+    /// <summary>
+    /// WhsShipmentAddr_FN.
+    /// </summary>
+    /// <param name="AddrArray_P">VAR array[8] of Text[50].</param>
+    /// <param name="WhsShipHeader_PT">Record "Warehouse Shipment Header".</param>
+    /// <param name="CustAddrArray_P">VAR array[8] of Text[50].</param>
     procedure WhsShipmentAddr_FN(var AddrArray_P: array[8] of Text[50]; WhsShipHeader_PT: Record "Warehouse Shipment Header"; var CustAddrArray_P: array[8] of Text[50])
     var
         SalesHeader_LT: Record "Sales Header";
@@ -42,6 +48,11 @@ codeunit 5079419 "BET FN Format Address Funcs"
             end;
     end;
 
+    /// <summary>
+    /// PackageShipToAddr_FN.
+    /// </summary>
+    /// <param name="AddrArray">VAR array[8] of Text[50].</param>
+    /// <param name="PackageHeader_PT">VAR Record "BET FN Package Header".</param>
     procedure PackageShipToAddr_FN(var AddrArray: array[8] of Text[50]; var PackageHeader_PT: Record "BET FN Package Header")
     var
         FormatAddress_LC: Codeunit "Format Address";
@@ -55,6 +66,11 @@ codeunit 5079419 "BET FN Format Address Funcs"
                   PackageHeader_PT."Ship-to City", PackageHeader_PT."Ship-to Post Code", PackageHeader_PT."Ship-to County", PackageHeader_PT."Ship-to Country/Region Code");
     end;
 
+    /// <summary>
+    /// PackageReceivingAddr_FN.
+    /// </summary>
+    /// <param name="AddrArray">VAR array[8] of Text[50].</param>
+    /// <param name="PackageHeader_PT">VAR Record "BET FN Package Header".</param>
     procedure PackageReceivingAddr_FN(var AddrArray: array[8] of Text[50]; var PackageHeader_PT: Record "BET FN Package Header")
     var
         FormatAddress_LC: Codeunit "Format Address";
@@ -68,6 +84,11 @@ codeunit 5079419 "BET FN Format Address Funcs"
                   PackageHeader_PT."BET FN Receiving City", PackageHeader_PT."BET FN Receiving Post Code", PackageHeader_PT."BET FN Receiving County", PackageHeader_PT."BET FN Rec. Country/Region");
     end;
 
+    /// <summary>
+    /// PackageArchiveShipToAddr_FN.
+    /// </summary>
+    /// <param name="AddrArray">VAR array[8] of Text[50].</param>
+    /// <param name="PackageHeaderArchive_PT">VAR Record "BET FN Package Header Archive".</param>
     procedure PackageArchiveShipToAddr_FN(var AddrArray: array[8] of Text[50]; var PackageHeaderArchive_PT: Record "BET FN Package Header Archive")
     var
         FormatAddress_LC: Codeunit "Format Address";
@@ -81,6 +102,11 @@ codeunit 5079419 "BET FN Format Address Funcs"
                   PackageHeaderArchive_PT."Ship-to City", PackageHeaderArchive_PT."Ship-to Post Code", PackageHeaderArchive_PT."Ship-to County", PackageHeaderArchive_PT."Ship-to Country/Region Code");
     end;
 
+    /// <summary>
+    /// PackageArchiveReceivingAddr_FN.
+    /// </summary>
+    /// <param name="AddrArray">VAR array[8] of Text[50].</param>
+    /// <param name="PackageHeaderArchive_PT">VAR Record "BET FN Package Header Archive".</param>
     procedure PackageArchiveReceivingAddr_FN(var AddrArray: array[8] of Text[50]; var PackageHeaderArchive_PT: Record "BET FN Package Header Archive")
     var
         FormatAddress_LC: Codeunit "Format Address";
@@ -94,6 +120,11 @@ codeunit 5079419 "BET FN Format Address Funcs"
                   PackageHeaderArchive_PT."BET FN Receiving City", PackageHeaderArchive_PT."BET FN Receiving Post Code", PackageHeaderArchive_PT."BET FN Receiving County", PackageHeaderArchive_PT."BET FN Rec. Country/Region");
     end;
 
+    /// <summary>
+    /// PostedWhseShipmentAddr_FN.
+    /// </summary>
+    /// <param name="AddrArray">VAR array[8] of Text[50].</param>
+    /// <param name="PostedWhseShipmentHeader_PT">VAR Record "Posted Whse. Shipment Header".</param>
     procedure PostedWhseShipmentAddr_FN(var AddrArray: array[8] of Text[50]; var PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header")
     var
         FormatAddress_LC: Codeunit "Format Address";
@@ -107,6 +138,11 @@ codeunit 5079419 "BET FN Format Address Funcs"
                   PostedWhseShipmentHeader_PT."BET FN Ship To City", PostedWhseShipmentHeader_PT."BET FN Ship To Posting Code", PostedWhseShipmentHeader_PT."BET FN Ship To County", PostedWhseShipmentHeader_PT."BET FN Ship To Cntry Rgn Code");
     end;
 
+    /// <summary>
+    /// Location_FN.
+    /// </summary>
+    /// <param name="AddrArray">VAR array[8] of Text[50].</param>
+    /// <param name="Location">VAR Record Location.</param>
     procedure Location_FN(var AddrArray: array[8] of Text[50]; var Location: Record Location)
     var
         FormatAddress_LC: Codeunit "Format Address";

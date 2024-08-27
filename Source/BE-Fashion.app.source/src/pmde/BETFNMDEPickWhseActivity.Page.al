@@ -47,7 +47,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
 
                 trigger OnValidate(Value: Text)
                 begin
-                    ValidateScanField(Value);
+                    ValidateScanField(CopyStr(Value, 1, 50));
                 end;
             }
             usercontrol(BETADDToggleSwitch; "BET ADD ToggleSwitch")
@@ -60,7 +60,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
 
                 trigger OnValidate(Value: Boolean)
                 begin
-                    ValidateToggleSwitch(Value);
+                    ValidateToggleSwitch();
                 end;
             }
             field("MDEProcess_GTT.Quantity"; TempBETFNMDEProcess.Quantity)
@@ -358,7 +358,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         CurrPage.BETFNScanField.Create();
     end;
 
-    local procedure ValidateScanField(Value: Text)
+    local procedure ValidateScanField(Value: Text[50])
     var
         ErrorText: Text;
     begin
@@ -390,7 +390,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
         CurrPage.BETADDToggleSwitch.Create();
     end;
 
-    local procedure ValidateToggleSwitch(Value: Boolean)
+    local procedure ValidateToggleSwitch()
     var
         CancelNotImplementedErr: Label 'Cancel not implemented yet. Use "MDE Free Take" or "MDE Free Putaway" instead.';
     begin
@@ -440,11 +440,17 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     end;
 
 
+    /// <summary>
+    /// SetParameters.
+    /// </summary>
+    /// <param name="LocationCode_P">Code[10].</param>
+    /// <param name="UserID_P">Code[50].</param>
+    /// <param name="WhseActivityNo_P">Code[20].</param>
+    /// <param name="FromExternal_P">Boolean.</param>
     procedure SetParameters(LocationCode_P: Code[10]; UserID_P: Code[50]; WhseActivityNo_P: Code[20]; FromExternal_P: Boolean)
     var
         ErrorText: Text;
     begin
-        FromExternal_G := FromExternal_P;
         WarehouseActivityHeader.Get(WarehouseActivityHeader.Type::Pick, WhseActivityNo_P);
         if not BETFNMDEPickWhseMgt.GetWarehouseActivityLine(WarehouseActivityHeader, WarehouseActivityLine, ErrorText) then
             Error(ErrorText);

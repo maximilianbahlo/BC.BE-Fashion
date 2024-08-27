@@ -77,6 +77,10 @@ page 5407705 "BET FN Scan Package Lines"
     }
 
 
+    /// <summary>
+    /// SetPackageNoFilter.
+    /// </summary>
+    /// <param name="PackageHeaderNo_P">Code[20].</param>
     procedure SetPackageNoFilter(PackageHeaderNo_P: Code[20])
     begin
         Rec.SetRange("Document No.", PackageHeaderNo_P);

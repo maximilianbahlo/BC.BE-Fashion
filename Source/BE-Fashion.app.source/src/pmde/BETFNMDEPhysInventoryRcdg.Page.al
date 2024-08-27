@@ -231,7 +231,6 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
     var
         TempMDEProcess_GTT: Record "BET FN MDE Process" temporary;
         Cancel_G: Boolean;
-        DeactivateScan_G: Boolean;
         ChooseLocationLbl: Label 'Choose Location';
         InventoryOrderLbl: Label 'Phys. Inventory Order';
         ItemLbl: Label 'Item';
@@ -452,15 +451,6 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
         MDEPhysInventoryMgt_LC: Codeunit "BET FN MDE Phys Inventory Mgt";
     begin
         MDEPhysInventoryMgt_LC.SelectPhysInvtRecording(MDEProcess_PT);
-    end;
-
-    local procedure SetScanFactor()
-    var
-        MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
-    begin
-        DeactivateScan_G := true;
-        TempMDEProcess_GTT.Quantity := MDEGeneralMgt_LC.LookupNumpad(TempMDEProcess_GTT.Quantity);
-        DeactivateScan_G := false;
     end;
 }
 

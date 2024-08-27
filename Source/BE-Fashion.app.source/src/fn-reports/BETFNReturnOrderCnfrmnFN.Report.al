@@ -215,14 +215,14 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                         Clear(DimText);
                         Continue := false;
                         repeat
-                            OldDimText := DimText;
+                            OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                             if DimText = '' then
                                 DimText := StrSubstNo('%1 %2', DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code")
                             else
                                 DimText :=
-                                  StrSubstNo(
+                                  CopyStr(StrSubstNo(
                                     '%1, %2 %3', DimText,
-                                    DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code");
+                                    DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code"), 1, MaxStrLen(DimText));
                             if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                 DimText := OldDimText;
                                 Continue := true;
@@ -449,14 +449,14 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                             Clear(DimText);
                             Continue := false;
                             repeat
-                                OldDimText := DimText;
+                                OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                 if DimText = '' then
                                     DimText := StrSubstNo('%1 %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
                                 else
                                     DimText :=
-                                      StrSubstNo(
+                                      CopyStr(StrSubstNo(
                                         '%1, %2 %3', DimText,
-                                        DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                        DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code"), 1, MaxStrLen(DimText));
                                 if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                     DimText := OldDimText;
                                     Continue := true;
@@ -987,14 +987,14 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                                 Clear(DimText);
                                 Continue := false;
                                 repeat
-                                    OldDimText := DimText;
+                                    OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                     if DimText = '' then
                                         DimText := StrSubstNo('%1 %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
                                     else
                                         DimText :=
-                                          StrSubstNo(
+                                          CopyStr(StrSubstNo(
                                             '%1, %2 %3', DimText,
-                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code"), 1, MaxStrLen(DimText));
                                     if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                         DimText := OldDimText;
                                         Continue := true;
@@ -1379,11 +1379,11 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
                 if "Your Reference" = '' then
                     ReferenceText := ''
                 else
-                    ReferenceText := FieldCaption("Your Reference");
+                    ReferenceText := CopyStr(FieldCaption("Your Reference"), 1, MaxStrLen(ReferenceText));
                 if "VAT Registration No." = '' then
                     VATNoText := ''
                 else
-                    VATNoText := FieldCaption("VAT Registration No.");
+                    VATNoText := CopyStr(FieldCaption("VAT Registration No."), 1, MaxStrLen(VATNoText));
                 if "Currency Code" = '' then begin
                     GLSetup.TestField("LCY Code");
                     TotalText := StrSubstNo(TotalOfLbl, GLSetup."LCY Code");
@@ -1733,11 +1733,19 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
         VATNoText: Text[80];
         DimText: Text[120];
 
+    /// <summary>
+    /// InitLogInteraction.
+    /// </summary>
     procedure InitLogInteraction()
     begin
         LogInteraction := SegManagement.FindInteractionTemplateCode(Enum::"Interaction Log Entry Document Type"::"Sales Return Order") <> '';
     end;
 
+    /// <summary>
+    /// InitializeRequest.
+    /// </summary>
+    /// <param name="ShowInternalInfoFrom">Boolean.</param>
+    /// <param name="LogInteractionFrom">Boolean.</param>
     procedure InitializeRequest(ShowInternalInfoFrom: Boolean; LogInteractionFrom: Boolean)
     begin
         InitLogInteraction();
@@ -1745,6 +1753,11 @@ report 5079404 "BET FN Return Order Cnfrmn FN"
         LogInteraction := LogInteractionFrom;
     end;
 
+    /// <summary>
+    /// GetReportNo.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <returns>Return value of type Code[20].</returns>
     procedure GetReportNo(ItemNo_P: Code[20]): Code[20]
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

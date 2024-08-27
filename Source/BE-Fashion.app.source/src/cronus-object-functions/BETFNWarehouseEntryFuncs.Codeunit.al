@@ -10,6 +10,11 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
     Permissions = tabledata "Warehouse Entry" = rm;
 
 
+    /// <summary>
+    /// FillFNFieldsOnWhseEntry.
+    /// </summary>
+    /// <param name="WarehouseEntry_PT">VAR Record "Warehouse Entry".</param>
+    /// <param name="WarehouseJournalLine_PT">Record "Warehouse Journal Line".</param>
     procedure FillFNFieldsOnWhseEntry(var WarehouseEntry_PT: Record "Warehouse Entry"; WarehouseJournalLine_PT: Record "Warehouse Journal Line")
     begin
         // beterna CLI 07.05.19
@@ -42,6 +47,10 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
 
     end;
 
+    /// <summary>
+    /// CloseEntry.
+    /// </summary>
+    /// <param name="WhseEntry_PT">VAR Record "Warehouse Entry".</param>
     procedure CloseEntry(var WhseEntry_PT: Record "Warehouse Entry")
     var
         WhseEntry1_LT: Record "Warehouse Entry";
@@ -102,6 +111,11 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
         // ...Fashion WHS
     end;
 
+    /// <summary>
+    /// FillFNFieldsInInsertToBinContent.
+    /// </summary>
+    /// <param name="BinContent">VAR Record "Bin Content".</param>
+    /// <param name="WarehouseEntry">Record "Warehouse Entry".</param>
     procedure FillFNFieldsInInsertToBinContent(var BinContent: Record "Bin Content"; WarehouseEntry: Record "Warehouse Entry")
     var
         Item_LT: Record Item;
@@ -126,6 +140,12 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
             BinContent.Fixed := false;
     end;
 
+    /// <summary>
+    /// UpdateBinIsEmpty.
+    /// </summary>
+    /// <param name="WhseEntry_PT">Record "Warehouse Entry".</param>
+    /// <param name="Bin_PT">VAR Record Bin.</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure UpdateBinIsEmpty(WhseEntry_PT: Record "Warehouse Entry"; var Bin_PT: Record Bin; var IsHandled_P: Boolean)
     var
         WhseEntry2_LT: Record "Warehouse Entry";

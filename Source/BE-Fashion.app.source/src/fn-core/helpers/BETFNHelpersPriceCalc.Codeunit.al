@@ -8,20 +8,25 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
     // SKe 23.08.2021 - #15228 added SalesTypeToPriceSourceType().
 
     /// <summary>
+    /// CreateOrUseDefaultPriceListHeader.
     /// Creates a new price list header for the given params or uses the default price list header.
     /// </summary>
-    /// <param name="PriceListHeader"></param>
-    /// <param name="Description"></param>
-    /// <param name="SourceGroup"></param>
-    /// <param name="SourceType"></param>
-    /// <param name="SourceNo"></param>
-    /// <param name="PriceType"></param>
-    /// <param name="CurrencyCode"></param>
-    /// <param name="StartingDate"></param>
-    /// <param name="EndingDate"></param>
-    /// <param name="PriceStatus"></param>
-    /// <param name="AmountType"></param>
-    /// <param name="SkipModify"></param>
+    /// <param name="PriceListHeader">VAR Record "Price List Header".</param>
+    /// <param name="Description">Text[250].</param>
+    /// <param name="SourceGroup">Enum "Price Source Group".</param>
+    /// <param name="SourceType">Enum "Price Source Type".</param>
+    /// <param name="SourceNo">Code[20].</param>
+    /// <param name="PriceType">Enum "Price Type".</param>
+    /// <param name="CurrencyCode">Code[10].</param>
+    /// <param name="StartingDate">Date.</param>
+    /// <param name="EndingDate">Date.</param>
+    /// <param name="PriceStatus">Enum "Price Status".</param>
+    /// <param name="AmountType">Enum "Price Amount Type".</param>
+    /// <param name="BETFNSourceType">Enum "BET FN Price List Source Type".</param>
+    /// <param name="BETFNSourceNo">Code[20].</param>
+    /// <param name="BETFNSourceLineNo">Integer.</param>
+    /// <param name="BETFNSourceId">Guid.</param>
+    /// <param name="SkipModify">Boolean.</param>
     procedure CreateOrUseDefaultPriceListHeader(var PriceListHeader: Record "Price List Header"; Description: Text[250]; SourceGroup: Enum "Price Source Group"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; PriceType: Enum "Price Type"; CurrencyCode: Code[10]; StartingDate: Date; EndingDate: Date; PriceStatus: Enum "Price Status"; AmountType: Enum "Price Amount Type"; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid; SkipModify: Boolean)
     var
         PriceListManagement: Codeunit "Price List Management";
@@ -63,6 +68,16 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
     /// <summary>
     /// Find a price list header that matches the price list line.
     /// </summary>
+    /// <param name="PriceListHeader">VAR Record "Price List Header".</param>
+    /// <param name="SourceGroup">Enum "Price Source Group".</param>
+    /// <param name="SourceType">Enum "Price Source Type".</param>
+    /// <param name="SourceNo">Code[20].</param>
+    /// <param name="PriceType">Enum "Price Type".</param>
+    /// <param name="CurrencyCode">Code[10].</param>
+    /// <param name="StartingDate">Date.</param>
+    /// <param name="EndingDate">Date.</param>
+    /// <param name="PriceStatus">Enum "Price Status".</param>
+    /// <param name="AmountType">Enum "Price Amount Type".</param>
     /// <returns>Existing matching price list header</returns>
     procedure FindPriceListHeader(var PriceListHeader: Record "Price List Header"; SourceGroup: Enum "Price Source Group"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; PriceType: Enum "Price Type"; CurrencyCode: Code[10]; StartingDate: Date; EndingDate: Date; PriceStatus: Enum "Price Status"; AmountType: Enum "Price Amount Type"): Boolean;
     begin
@@ -81,6 +96,11 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
     /// <summary>
     /// Find a price list header
     /// </summary>
+    /// <param name="PriceListHeader">VAR Record "Price List Header".</param>
+    /// <param name="BETFNSourceType">Enum "BET FN Price List Source Type".</param>
+    /// <param name="BETFNSourceNo">Code[20].</param>
+    /// <param name="BETFNSourceLineNo">Integer.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure FindPriceListHeader(var PriceListHeader: Record "Price List Header"; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer): Boolean;
     begin
         PriceListHeader.SetRange("BET FN Source Type", BETFNSourceType);
@@ -124,6 +144,10 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
     /// <param name="PriceStatus"></param>
     /// <param name="AmountType"></param>
     /// <param name="AllowUpdatingDefaults"></param>
+    /// <param name="BETFNSourceType">Enum "BET FN Price List Source Type".</param>
+    /// <param name="BETFNSourceNo">Code[20].</param>
+    /// <param name="BETFNSourceLineNo">Integer.</param>
+    /// <param name="BETFNSourceId">Guid.</param>
     /// <param name="SkipModify"></param>
     procedure CreatePriceListHeader(var PriceListHeader: Record "Price List Header"; Description: Text[250]; SourceGroup: Enum "Price Source Group"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; PriceType: Enum "Price Type"; CurrencyCode: Code[10]; StartingDate: Date; EndingDate: Date; PriceStatus: Enum "Price Status"; AmountType: Enum "Price Amount Type"; AllowUpdatingDefaults: Boolean; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid; SkipModify: Boolean)
     begin
@@ -155,22 +179,32 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
     end;
 
     /// <summary>
-    /// Create price list line for the given parameters
+    /// Create price list line for the given parameters.
     /// </summary>
-    /// <param name="PriceListLine"></param>
-    /// <param name="LineNo"></param>
-    /// <param name="PriceListCode"></param>
-    /// <param name="PriceType"></param>
-    /// <param name="SourceType"></param>
-    /// <param name="ParentSourceNo"></param>
-    /// <param name="SourceNo"></param>
-    /// <param name="AmountType"></param>
-    /// <param name="AssetType"></param>
-    /// <param name="AssetNo"></param>
-    /// <param name="VariantCode"></param>
-    /// <param name="StartingDate"></param>
-    /// <param name="EndingDate"></param>
-    /// <param name="LineValue"></param>
+    /// <param name="PriceListLine">VAR Record "Price List Line".</param>
+    /// <param name="LineNo">VAR Integer.</param>
+    /// <param name="PriceListCode">Code[20].</param>
+    /// <param name="PriceType">Enum "Price Type".</param>
+    /// <param name="SourceType">Enum "Price Source Type".</param>
+    /// <param name="ParentSourceNo">Code[20].</param>
+    /// <param name="SourceNo">Code[20].</param>
+    /// <param name="AmountType">Enum "Price Amount Type".</param>
+    /// <param name="AssetType">Enum "Price Asset Type".</param>
+    /// <param name="AssetNo">Code[20].</param>
+    /// <param name="VariantCode">Code[10].</param>
+    /// <param name="StartingDate">Date.</param>
+    /// <param name="EndingDate">Date.</param>
+    /// <param name="PriceValue">Decimal.</param>
+    /// <param name="DiscountValue">Decimal.</param>
+    /// <param name="PriceStatus">Enum "Price Status".</param>
+    /// <param name="CurrencyCode">Code[10].</param>
+    /// <param name="UnitofMeasureCode">Code[10].</param>
+    /// <param name="SuggestedRetailPrice">Decimal.</param>
+    /// <param name="PriceInclVAT">Boolean.</param>
+    /// <param name="BETFNSourceType">Enum "BET FN Price List Source Type".</param>
+    /// <param name="BETFNSourceNo">Code[20].</param>
+    /// <param name="BETFNSourceLineNo">Integer.</param>
+    /// <param name="BETFNSourceId">Guid.</param>
     procedure CreatePriceListLine(var PriceListLine: Record "Price List Line"; var LineNo: Integer; PriceListCode: Code[20]; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; ParentSourceNo: Code[20]; SourceNo: Code[20]; AmountType: Enum "Price Amount Type"; AssetType: Enum "Price Asset Type"; AssetNo: Code[20]; VariantCode: Code[10]; StartingDate: Date; EndingDate: Date; PriceValue: Decimal; DiscountValue: Decimal; PriceStatus: Enum "Price Status"; CurrencyCode: Code[10]; UnitofMeasureCode: Code[10]; SuggestedRetailPrice: Decimal; PriceInclVAT: Boolean; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
     begin
         PriceListLine.Init();

@@ -451,7 +451,7 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
         FashionSetup_LT.Get();
         Clear(ControllingMatrixMgt_GC);
         BETFNInSeasonCtrlgMtx_GT."Compression Type" := FashionSetup_LT."Default Reduction Level";
-        BETFNInSeasonCtrlgMtx_GT."Company Filter" := CompanyName();
+        BETFNInSeasonCtrlgMtx_GT."Company Filter" := CopyStr(CompanyName(), 1, MaxStrLen(BETFNInSeasonCtrlgMtx_GT."Company Filter"));
         BETFNInSeasonCtrlgMtx_GT."Season Filter" := ControllingMatrixMgt_GC.GetCurrentSeason();
         BETFNInSeasonCtrlgMtx_GT."Price Group Filter" := FashionSetup_LT."Retail Price Group";
     end;
@@ -481,6 +481,11 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
         ReductionSum_G: Decimal;
         CompressionType_G: Option "Item Category",Item,"Item Colour";
 
+    /// <summary>
+    /// DrillDownMovement.
+    /// </summary>
+    /// <param name="ControllingMatrix_PT">VAR Record "BET FN In Season Ctrlg Mtx".</param>
+    /// <param name="FieldNo_P">Integer.</param>
     procedure DrillDownMovement(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; FieldNo_P: Integer)
     var
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
@@ -547,6 +552,9 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
         Rec.Modify();
     end;
 
+    /// <summary>
+    /// OpenInSeasonContLocationMatrix.
+    /// </summary>
     procedure OpenInSeasonContLocationMatrix()
     var
         InSeasonControllingMatrix_LT: Record "BET FN In Season Ctrlg Mtx";
@@ -564,6 +572,10 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
         Page.RunModal(Page::"BET FN In Season Loc Ctrlg Mtx", TempInSeasonLocContMatrix_LTT);
     end;
 
+    /// <summary>
+    /// SetTemporaryRecord.
+    /// </summary>
+    /// <param name="BETFNInSeasonCtrlgMtx">Temporary VAR Record "BET FN In Season Ctrlg Mtx".</param>
     procedure SetTemporaryRecord(var BETFNInSeasonCtrlgMtx: Record "BET FN In Season Ctrlg Mtx" temporary)
     begin
         if not Rec.Get(BETFNInSeasonCtrlgMtx."Entry No.") then begin
@@ -573,28 +585,45 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
         end;
     end;
 
+    /// <summary>
+    /// SetCalcNoOfBranches.
+    /// </summary>
+    /// <param name="CalcNoOfBranches">Boolean.</param>
     procedure SetCalcNoOfBranches(CalcNoOfBranches: Boolean)
     begin
         CalcNoOfBranches_G := CalcNoOfBranches;
     end;
 
+    /// <summary>
+    /// SetCompressionType.
+    /// </summary>
+    /// <param name="CompressionType">Option "Item Category",Item,"Item Colour".</param>
     procedure SetCompressionType(CompressionType: Option "Item Category",Item,"Item Colour")
     begin
         CompressionType_G := CompressionType;
         UpdateColumnsVisible();
     end;
 
+    /// <summary>
+    /// ActivateFirstLine.
+    /// </summary>
     procedure ActivateFirstLine()
     begin
         if Rec.FindFirst() then
             CurrPage.Activate();
     end;
 
+    /// <summary>
+    /// DeleteAll.
+    /// </summary>
     procedure DeleteAll()
     begin
         Rec.DeleteAll();
     end;
 
+    /// <summary>
+    /// UpdateColumnsVisible.
+    /// </summary>
     procedure UpdateColumnsVisible()
     begin
         case CompressionType_G of

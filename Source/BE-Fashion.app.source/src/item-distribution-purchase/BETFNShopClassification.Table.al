@@ -62,6 +62,9 @@ table 5079312 "BET FN Shop Classification"
     {
     }
 
+    /// <summary>
+    /// TestShare.
+    /// </summary>
     procedure TestShare()
     var
         ShopClass_LT: Record "BET FN Shop Classification";

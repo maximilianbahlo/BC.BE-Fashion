@@ -59,7 +59,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
 
                 trigger OnValidate(Value: Boolean)
                 begin
-                    ValidateToggleSwitch(Value);
+                    ValidateToggleSwitch();
                 end;
             }
             field(Location; FirstLine_G)
@@ -208,7 +208,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
         end else begin
             Clear(WarehouseReceiptHeader_GT);
             TempMDEProcess_GTT."Whse. Receipt No." := '';
-            if MDEGeneralMgt_GC.LookUpWhseReceiptHeader(WarehouseReceiptHeader_GT, '', TempMDEProcess_GTT."Location Code") then begin
+            if MDEGeneralMgt_GC.LookUpWhseReceiptHeader(WarehouseReceiptHeader_GT, '', CopyStr(TempMDEProcess_GTT."Location Code", 1, 10)) then begin
                 TempMDEProcess_GTT."Whse. Receipt No." := WarehouseReceiptHeader_GT."No.";
                 TempMDEProcess_GTT."Bin Code" := WarehouseReceiptHeader_GT."Bin Code";
                 MDEWhseReceiptProcessMgt_GC.InitMDEProcessForReceipt(TempMDEProcess_GTT);
@@ -241,7 +241,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
             if Value <> '' then begin
                 HasError_L := StrLen(Value) > 20;
                 if not HasError_L then
-                    BETFNMDEScannedValue := MDEGeneralMgt_GC.WhatIsScanned(Value);
+                    BETFNMDEScannedValue := MDEGeneralMgt_GC.WhatIsScanned(CopyStr(Value, 1, 50));
                 if not (BETFNMDEScannedValue in [BETFNMDEScannedValue::EAN, BETFNMDEScannedValue::Location, BETFNMDEScannedValue::Quantity, BETFNMDEScannedValue::"Whse. Receipt"]) then begin // beterna SFI 30.06.20
                     ErrorOption_G := ErrorOption_G::"Ungültiger Wert";
                     HasError_L := true;
@@ -256,7 +256,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
                         BETFNMDEScannedValue::Quantity:
                             ScanQuantity(TempMDEProcess_GTT, Value);
                         BETFNMDEScannedValue::EAN:
-                            ScanEAN(TempMDEProcess_GTT, WarehouseReceiptHeader_GT, HasError_L, ErrorOption_G, Value);
+                            ScanEAN(TempMDEProcess_GTT, HasError_L, ErrorOption_G, Value);
                         else
                             if Value <> '' then begin
                                 ClearPutBox();
@@ -285,7 +285,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
         CurrPage.BETADDToggleSwitch.Create();
     end;
 
-    local procedure ValidateToggleSwitch(Value: Boolean)
+    local procedure ValidateToggleSwitch()
     var
         FirstLineCapLbl: Label '%1 %2 (%3 | %4)', Comment = '%1 %2 %3 %4';
     begin
@@ -336,17 +336,6 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
         end;
     end;
 
-    local procedure ActivateScan(Activate_P: Boolean)
-    begin
-        if Activate_P then begin
-            DeactivateScan_G := not Activate_P;
-            CurrPage.BETFNScanField.Enable();
-        end else begin
-            DeactivateScan_G := Activate_P;
-            CurrPage.BETFNScanField.Disable();
-        end;
-    end;
-
     local procedure UpdatePutBox()
     begin
         case true of
@@ -388,7 +377,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
     local procedure ScanWhseReceipt(var MDEProcess_PTT: Record "BET FN MDE Process" temporary; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; var HasError_P: Boolean; Value_P: Text)
     begin
         TempMDEProcess_GTT.TestField("Location Code");
-        if not MDEGeneralMgt_GC.LookUpWhseReceiptHeader(WarehouseReceiptHeader_GT, Value_P, TempMDEProcess_GTT."Location Code") then
+        if not MDEGeneralMgt_GC.LookUpWhseReceiptHeader(WarehouseReceiptHeader_GT, Value_P, CopyStr(TempMDEProcess_GTT."Location Code", 1, 10)) then
             HasError_P := true;
         if not HasError_P then begin
             MDEProcess_PTT."Whse. Receipt No." := WarehouseReceiptHeader_PT."No.";
@@ -401,7 +390,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
         Evaluate(MDEProcess_PTT.Quantity, Value_P);
     end;
 
-    local procedure ScanEAN(var MDEProcess_PTT: Record "BET FN MDE Process" temporary; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; var HasError_P: Boolean; var ErrorOption_P: Option "Ungültiger Wert",Lagerort,"Fehler in CU",Wareneingang; Value_P: Text)
+    local procedure ScanEAN(var MDEProcess_PTT: Record "BET FN MDE Process" temporary; var HasError_P: Boolean; var ErrorOption_P: Option "Ungültiger Wert",Lagerort,"Fehler in CU",Wareneingang; Value_P: Text)
     begin
         if MDEProcess_PTT."Location Code" = '' then begin
             ErrorOption_P := ErrorOption_P::Lagerort;
@@ -412,7 +401,7 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
             HasError_P := true;
         end;
         if not HasError_P then begin
-            MDEProcess_PTT."Scan Input" := Value_P;
+            MDEProcess_PTT."Scan Input" := CopyStr(Value_P, 1, MaxStrLen(MDEProcess_PTT."Scan Input"));
             if not MDEPostDocuments_GC.Run(TempMDEProcess_GTT) then begin
                 HasError_P := true;
                 ErrorOption_P := ErrorOption_P::"Fehler in CU";

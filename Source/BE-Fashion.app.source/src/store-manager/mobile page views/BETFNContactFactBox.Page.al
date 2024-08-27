@@ -202,13 +202,9 @@ page 5594150 "BET FN Contact FactBox"
         NoOfBuys: Integer;
         NoOfBuys1Y: Integer;
         NoOfChannels: Integer;
-        NoOfChannels1Y: Integer;
         NoOfIItem: Integer;
-        NoOfIItem1Y: Integer;
         NoOfItemCat: Integer;
-        NoOfItemCat1Y: Integer;
         NoOfSizeRun: Integer;
-        NoOfSizeRun1Y: Integer;
 
     local procedure CalcValues()
     var
@@ -228,10 +224,6 @@ page 5594150 "BET FN Contact FactBox"
 
         BETFNMobileStoremanagerMgt.GetContactStatistic(BETFNMobStoremanagerSetup."Contact Statistic Source Type", SourceNo, TempBETFNContactStatisticView1Y, CalcDate('<-1Y>', Today), Today);
         // NoOfBuys1Y := BEStoreManagement_GC.GetNoOfStoreStatisticEntries(BETFNContactStatisticView1Y, Database::"POS Receipt");
-        NoOfSizeRun1Y := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(TempBETFNContactStatisticView1Y, Database::"BET FN Sizes Assigned");
-        NoOfItemCat1Y := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(TempBETFNContactStatisticView1Y, Database::"Item Category");
-        NoOfIItem1Y := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(TempBETFNContactStatisticView1Y, Database::Item);
-        NoOfChannels1Y := BETFNMobileStoremanagerMgt.GetNoOfStoreStatisticEntries(TempBETFNContactStatisticView1Y, Database::Location);
 
         if NoOfBuys <> 0 then begin
             ItemsPerReceipt := SaleQty / NoOfBuys;

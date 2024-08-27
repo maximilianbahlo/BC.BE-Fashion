@@ -130,6 +130,10 @@ page 5079374 "BET FN NOS Proposal"
         PriceLine_GT: Record "BET FN NOS Proposal Line";
         Cnt_G: Integer;
 
+    /// <summary>
+    /// Numbering.
+    /// </summary>
+    /// <param name="WithConfirm_P">Boolean.</param>
     procedure Numbering(WithConfirm_P: Boolean)
     var
         ConfirmManagement: Codeunit "Confirm Management";

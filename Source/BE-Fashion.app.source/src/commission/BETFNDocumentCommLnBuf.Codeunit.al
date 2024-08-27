@@ -14,6 +14,9 @@ codeunit 5407641 "BET FN Document Comm Ln Buf"
     var
         TempDocumentCommissionLine_GTT: Record "BET FN Document Commission Ln" temporary;
 
+    /// <summary>
+    /// ClearBuffer.
+    /// </summary>
     procedure ClearBuffer()
     begin
         // beterna SKe 05.09.2019
@@ -22,6 +25,11 @@ codeunit 5407641 "BET FN Document Comm Ln Buf"
         TempDocumentCommissionLine_GTT.DeleteAll();
     end;
 
+    /// <summary>
+    /// GetDocComLinesFromBuffer.
+    /// </summary>
+    /// <param name="DocumentCommissionLine_PTT">Temporary VAR Record "BET FN Document Commission Ln".</param>
+    /// <param name="OldSalesLine_PT">Record "Sales Line".</param>
     procedure GetDocComLinesFromBuffer(var DocumentCommissionLine_PTT: Record "BET FN Document Commission Ln" temporary; OldSalesLine_PT: Record "Sales Line")
     begin
         // beterna SKe 05.09.2019
@@ -35,6 +43,11 @@ codeunit 5407641 "BET FN Document Comm Ln Buf"
             until TempDocumentCommissionLine_GTT.Next() = 0;
     end;
 
+    /// <summary>
+    /// GetDocComLinesFromBuffer.
+    /// </summary>
+    /// <param name="DocumentCommissionLine_PTT">Temporary VAR Record "BET FN Document Commission Ln".</param>
+    /// <param name="OldPurchaseLine_PT">Record "Purchase Line".</param>
     procedure GetDocComLinesFromBuffer(var DocumentCommissionLine_PTT: Record "BET FN Document Commission Ln" temporary; OldPurchaseLine_PT: Record "Purchase Line")
     begin
         // beterna SKe 05.09.2019
@@ -48,6 +61,10 @@ codeunit 5407641 "BET FN Document Comm Ln Buf"
             until TempDocumentCommissionLine_GTT.Next() = 0;
     end;
 
+    /// <summary>
+    /// SetDocComLinesToBuffer.
+    /// </summary>
+    /// <param name="DocumentCommissionLine_PTT">Temporary VAR Record "BET FN Document Commission Ln".</param>
     procedure SetDocComLinesToBuffer(var DocumentCommissionLine_PTT: Record "BET FN Document Commission Ln" temporary)
     begin
         // beterna SKe 05.09.2019

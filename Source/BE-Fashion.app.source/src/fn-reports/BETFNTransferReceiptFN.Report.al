@@ -122,14 +122,14 @@ report 5079399 "BET FN Transfer Receipt FN"
                         Clear(DimText);
                         Continue := false;
                         repeat
-                            OldDimText := DimText;
+                            OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                             if DimText = '' then
                                 DimText := StrSubstNo('%1 - %2', DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code")
                             else
                                 DimText :=
-                                  StrSubstNo(
+                                  CopyStr(StrSubstNo(
                                     '%1; %2 - %3', DimText,
-                                    DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code");
+                                    DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code"), 1, MaxStrLen(DimText));
                             if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                 DimText := OldDimText;
                                 Continue := true;
@@ -212,14 +212,14 @@ report 5079399 "BET FN Transfer Receipt FN"
                             Clear(DimText);
                             Continue := false;
                             repeat
-                                OldDimText := DimText;
+                                OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                 if DimText = '' then
                                     DimText := StrSubstNo('%1 - %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
                                 else
                                     DimText :=
-                                      StrSubstNo(
+                                      CopyStr(StrSubstNo(
                                         '%1; %2 - %3', DimText,
-                                        DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                        DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code"), 1, MaxStrLen(DimText));
                                 if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                     DimText := OldDimText;
                                     Continue := true;
@@ -606,14 +606,14 @@ report 5079399 "BET FN Transfer Receipt FN"
                                 Clear(DimText);
                                 Continue := false;
                                 repeat
-                                    OldDimText := DimText;
+                                    OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                     if DimText = '' then
                                         DimText := StrSubstNo('%1 - %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
                                     else
                                         DimText :=
-                                          StrSubstNo(
+                                          CopyStr(StrSubstNo(
                                             '%1; %2 - %3', DimText,
-                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code"), 1, MaxStrLen(DimText));
                                     if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                         DimText := OldDimText;
                                         Continue := true;
@@ -871,6 +871,11 @@ report 5079399 "BET FN Transfer Receipt FN"
         OldDimText: Text[75];
         DimText: Text[120];
 
+    /// <summary>
+    /// GetReportItemNo.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <returns>Return value of type Code[20].</returns>
     procedure GetReportItemNo(ItemNo_P: Code[20]): Code[20]
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

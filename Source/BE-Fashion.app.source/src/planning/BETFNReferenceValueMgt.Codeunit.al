@@ -7,6 +7,10 @@ codeunit 5138637 "BET FN Reference Value Mgt"
 {
 
 
+    /// <summary>
+    /// CalcReferenceValueCube.
+    /// </summary>
+    /// <param name="PlanDoc_RT">VAR Record "BET FN Planning Document".</param>
     procedure CalcReferenceValueCube(var PlanDoc_RT: Record "BET FN Planning Document")
     var
         FashionStatEntry_LT: Record "BET FN Fashion Statistic Entry";
@@ -270,8 +274,8 @@ codeunit 5138637 "BET FN Reference Value Mgt"
                     Date_LT.Reset();
                     Date_LT.SetRange("Period Type", PlanDoc_RT."Date Unit");
                     Date_LT.SetRange("Period Start", PlanDocDateRef_LT."Reference Date");
-                    Date_LT.Find('-');
-                    Filtertext_L := Filtertext_L + Format(NormalDate(Date_LT."Period End")) + ')';
+                    Date_LT.FindFirst();
+                    Filtertext_L := CopyStr(Filtertext_L + Format(NormalDate(Date_LT."Period End")) + ')', 1, MaxStrLen(Filtertext_L));
                 end;
 
                 Filtertext_L := DelChr(Filtertext_L, '>', ',');
@@ -419,10 +423,14 @@ codeunit 5138637 "BET FN Reference Value Mgt"
 
     end;
 
+    /// <summary>
+    /// GetPeriodWithValues.
+    /// </summary>
+    /// <param name="Date_RT">VAR Record Date.</param>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     procedure GetPeriodWithValues(var Date_RT: Record Date; PlanDoc_PT: Record "BET FN Planning Document")
     var
         Date_LT: Record Date;
-        PlanDate_L: Date;
         RefDate_L: Date;
         Day_L: Integer;
         Month_L: Integer;
@@ -446,7 +454,6 @@ codeunit 5138637 "BET FN Reference Value Mgt"
 
         //### Monat in Vorjahr und Planjahr festlegen:
         Evaluate(PlanYear_L, PlanDoc_PT."Financial Year");
-        PlanDate_L := DMY2Date(Day_L, Month_L, PlanYear_L);
         PrevYear_L := PlanYear_L - 1;
         RefDate_L := DMY2Date(Day_L, Month_L, PrevYear_L);
 
@@ -464,6 +471,10 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         //### ...BEDAV ASH 150917
     end;
 
+    /// <summary>
+    /// UpdateRefViewData.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     procedure UpdateRefViewData(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanView_LT: Record "BET FN Planning View";
@@ -495,6 +506,11 @@ codeunit 5138637 "BET FN Reference Value Mgt"
             until PlanView_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CalcRefViewData.
+    /// </summary>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
+    /// <param name="TotalSalesAmount_P">Decimal.</param>
     procedure CalcRefViewData(PlanView_PT: Record "BET FN Planning View"; TotalSalesAmount_P: Decimal)
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -661,6 +677,10 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         PlanView2_LT.Modify();
     end;
 
+    /// <summary>
+    /// GetRefPricesAndMargins.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     procedure GetRefPricesAndMargins(var PlanView_RT: Record "BET FN Planning View")
     begin
 
@@ -699,6 +719,12 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         PlanView_RT."Plan Calc. Closing Inv. %" := PlanView_RT."Ref. Calc. Closing Inv. %";
     end;
 
+    /// <summary>
+    /// CalcOutstandingOrders.
+    /// </summary>
+    /// <param name="RefCube_RT">VAR Record "BET FN Reference Value Cube".</param>
+    /// <param name="PlanDocLevel_PT">Record "BET FN Planning Document Level".</param>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     procedure CalcOutstandingOrders(var RefCube_RT: Record "BET FN Reference Value Cube"; PlanDocLevel_PT: Record "BET FN Planning Document Level"; PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanStat_LT: Record "BET FN Planning Statistic";
@@ -714,17 +740,17 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         for i_L := 1 to PL_Functions_LC.GetMaxNoOfLevels() do begin
             case i_L of
                 1:
-                    Filter_L := RefCube_RT."Index 1";
+                    Filter_L := CopyStr(RefCube_RT."Index 1", 1, MaxStrLen(Filter_L));
                 2:
-                    Filter_L := RefCube_RT."Index 2";
+                    Filter_L := CopyStr(RefCube_RT."Index 2", 1, MaxStrLen(Filter_L));
                 3:
-                    Filter_L := RefCube_RT."Index 3";
+                    Filter_L := CopyStr(RefCube_RT."Index 3", 1, MaxStrLen(Filter_L));
                 4:
-                    Filter_L := RefCube_RT."Index 4";
+                    Filter_L := CopyStr(RefCube_RT."Index 4", 1, MaxStrLen(Filter_L));
                 5:
-                    Filter_L := RefCube_RT."Index 5";
+                    Filter_L := CopyStr(RefCube_RT."Index 5", 1, MaxStrLen(Filter_L));
                 6:
-                    Filter_L := RefCube_RT."Index 6";
+                    Filter_L := CopyStr(RefCube_RT."Index 6", 1, MaxStrLen(Filter_L));
             end;
 
             FieldRef_L := RecRef_L.Field(1002 + (i_L * 10));     //### Tabellennummern statt Code verwenden
@@ -769,7 +795,7 @@ codeunit 5138637 "BET FN Reference Value Mgt"
             Date_LT.Reset();
             Date_LT.SetRange("Period Type", PlanDoc_PT."Date Unit");
             Date_LT.SetRange("Period Start", RefCube_RT.Date);
-            if Date_LT.Find('-') then
+            if Date_LT.FindFirst() then
                 //### für ersten Monat: alle bis dahin offenen Orders mit in den ersten Monat nehmen
                 if RefCube_RT.Date = PlanDoc_PT."Start Date" then    //### erster Monat
                     PlanStat_LT.SetFilter(DateFilter, '<=%1', NormalDate(Date_LT."Period End"))
@@ -783,6 +809,10 @@ codeunit 5138637 "BET FN Reference Value Mgt"
         RefCube_RT."Purch. Order Outst. Amt." := PlanStat_LT."PSE Outst. Gross Sal. Amt.";
     end;
 
+    /// <summary>
+    /// GetStartInventory.
+    /// </summary>
+    /// <param name="PlanDoc_RT">VAR Record "BET FN Planning Document".</param>
     procedure GetStartInventory(var PlanDoc_RT: Record "BET FN Planning Document")
     var
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -1070,6 +1100,20 @@ codeunit 5138637 "BET FN Reference Value Mgt"
 
     end;
 
+    /// <summary>
+    /// CalculateTotalView.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
+    /// <param name="PlanView_RTT">Temporary VAR Record "BET FN Planning View".</param>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
+    /// <param name="IndexFilter1_P">Text.</param>
+    /// <param name="IndexFilter2_P">Text.</param>
+    /// <param name="IndexFilter3_P">Text.</param>
+    /// <param name="IndexFilter4_P">Text.</param>
+    /// <param name="IndexFilter5_P">Text.</param>
+    /// <param name="IndexFilter6_P">Text.</param>
+    /// <param name="DateFilter_P">Text.</param>
+    /// <param name="DateFilterActivated_P">Boolean.</param>
     procedure CalculateTotalView(PlanDoc_PT: Record "BET FN Planning Document"; var PlanView_RTT: Record "BET FN Planning View" temporary; PlanView_PT: Record "BET FN Planning View"; IndexFilter1_P: Text; IndexFilter2_P: Text; IndexFilter3_P: Text; IndexFilter4_P: Text; IndexFilter5_P: Text; IndexFilter6_P: Text; DateFilter_P: Text; DateFilterActivated_P: Boolean)
     var
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
@@ -1532,6 +1576,11 @@ codeunit 5138637 "BET FN Reference Value Mgt"
 
     end;
 
+    /// <summary>
+    /// CalcTotalRefSalesAmount.
+    /// </summary>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure CalcTotalRefSalesAmount(PlanView_PT: Record "BET FN Planning View"): Decimal
     var
         RefCube_LT: Record "BET FN Reference Value Cube";

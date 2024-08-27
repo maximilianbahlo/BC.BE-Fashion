@@ -198,6 +198,10 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         ItemTrackCode_GT: Record "Item Tracking Code";
         ItemVar_GT: Record "Item Variant";
 
+    /// <summary>
+    /// CheckDelete.
+    /// </summary>
+    /// <param name="RecRefToDelete_PTR">RecordRef.</param>
     procedure CheckDelete(RecRefToDelete_PTR: RecordRef)
     var
         Brand_LT: Record "BET FN Brand";
@@ -340,6 +344,11 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         end;
     end;
 
+    /// <summary>
+    /// FindItemVariant.
+    /// </summary>
+    /// <param name="RecRefToFindWith_PTR">RecordRef.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure FindItemVariant(RecRefToFindWith_PTR: RecordRef): Boolean
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -371,6 +380,11 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(not ItemVariant_LT.IsEmpty());
     end;
 
+    /// <summary>
+    /// FindEAN.
+    /// </summary>
+    /// <param name="RecRefToFindWith_PTR">RecordRef.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure FindEAN(RecRefToFindWith_PTR: RecordRef): Boolean
     var
         EAN_LT: Record "BET FN EAN";
@@ -388,6 +402,11 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(not EAN_LT.IsEmpty());
     end;
 
+    /// <summary>
+    /// FindLot.
+    /// </summary>
+    /// <param name="RecRefToFindWith_PTR">RecordRef.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure FindLot(RecRefToFindWith_PTR: RecordRef): Boolean
     var
         LotDetailLine_LT: Record "BET FN Lot Detail Line";
@@ -417,6 +436,11 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(not PriceListLine.IsEmpty());
     end;
 
+    /// <summary>
+    /// FindItemReference.
+    /// </summary>
+    /// <param name="RecRefToFindWith_PTR">RecordRef.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure FindItemReference(RecRefToFindWith_PTR: RecordRef): Boolean
     var
         ItemReference_LT: Record "Item Reference";
@@ -433,6 +457,11 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(not ItemReference_LT.IsEmpty());
     end;
 
+    /// <summary>
+    /// FindItemOversize.
+    /// </summary>
+    /// <param name="RecRefToFindWith_PTR">RecordRef.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure FindItemOversize(RecRefToFindWith_PTR: RecordRef): Boolean
     var
         ItemOversize_LT: Record "BET FN Item Oversizes";
@@ -463,6 +492,11 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(not ItemOversize_LT.IsEmpty());
     end;
 
+    /// <summary>
+    /// FindItemSubstitution.
+    /// </summary>
+    /// <param name="RecRefToFindWith_PTR">RecordRef.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure FindItemSubstitution(RecRefToFindWith_PTR: RecordRef): Boolean
     var
         ItemSubstitution_LT: Record "Item Substitution";
@@ -489,6 +523,10 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         end;
     end;
 
+    /// <summary>
+    /// FindDependenciesPerName.
+    /// </summary>
+    /// <param name="FieldRefToFindWith_P">FieldRef.</param>
     procedure FindDependenciesPerName(FieldRefToFindWith_P: FieldRef)
     var
         TempObject_LT: Record AllObjWithCaption temporary;
@@ -505,11 +543,11 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
         FieldSearch_LT.Reset();
         FieldSearch_LT.SetRange(FieldName, FieldToFindWith_LT.FieldName);
-        if FieldSearch_LT.FindFirst() then
+        if FieldSearch_LT.FindSet() then
             repeat
                 RecRefSearch_L.Open(FieldSearch_LT.TableNo);
-                ViewText_L := StrSubstNo('SORTING(%1) WHERE(%2=%3)', RecRefSearch_L.CurrentKey(), FieldRefToFindWith_P.Caption(),
-                  FieldRefToFindWith_P.Value());
+                ViewText_L := CopyStr(StrSubstNo('SORTING(%1) WHERE(%2=%3)', RecRefSearch_L.CurrentKey(), FieldRefToFindWith_P.Caption(),
+                  FieldRefToFindWith_P.Value()), 1, MaxStrLen(ViewText_L));
                 if RecRefSearch_L.FindFirst() then begin
                     TempObject_LT.Init();
                     TempObject_LT."Object Type" := TempObject_LT."Object Type"::Table;
@@ -519,6 +557,17 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
             until FieldSearch_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// FindTransactions.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="VariantCode_P">Code[10].</param>
+    /// <param name="LotCode_P">Code[10].</param>
+    /// <param name="SerialNo_P">Code[20].</param>
+    /// <param name="LotNo_P">Code[20].</param>
+    /// <param name="EANCode_P">Code[20].</param>
+    /// <param name="TableCaption_P">VAR Text[250].</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure FindTransactions(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LotCode_P: Code[10]; SerialNo_P: Code[20]; LotNo_P: Code[20]; EANCode_P: Code[20]; var TableCaption_P: Text[250]): Boolean
     var
         ItemJnlLine_LT: Record "Item Journal Line";
@@ -625,53 +674,57 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                 case true of
                     SalesLine_LT.FindFirst():
                         begin
-                            TableCaption_P := SalesLine_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                             exit(true);
                         end;
                     PurchLine_LT.FindFirst():
                         begin
-                            TableCaption_P := PurchLine_LT.TableCaption();
+                            TableCaption_P := CopyStr(PurchLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                             exit(true);
                         end;
                 end;
             ItemLedgerEntry_LT.FindFirst():
                 begin
-                    TableCaption_P := ItemLedgerEntry_LT.TableCaption();
+                    TableCaption_P := CopyStr(ItemLedgerEntry_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                     exit(true);
                 end;
             SalesLine_LT.FindFirst():
                 begin
-                    TableCaption_P := SalesLine_LT.TableCaption();
+                    TableCaption_P := CopyStr(SalesLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                     exit(true);
                 end;
             PurchLine_LT.FindFirst():
                 begin
-                    TableCaption_P := PurchLine_LT.TableCaption();
+                    TableCaption_P := CopyStr(PurchLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                     exit(true);
                 end;
             ItemJnlLine_LT.FindFirst():
                 begin
-                    TableCaption_P := ItemJnlLine_LT.TableCaption();
+                    TableCaption_P := CopyStr(ItemJnlLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                     exit(true);
                 end;
             TransferLine_LT.FindFirst():
                 begin
-                    TableCaption_P := TransferLine_LT.TableCaption();
+                    TableCaption_P := CopyStr(TransferLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                     exit(true);
                 end;
             PhysInvRecLine_LT.FindFirst():
                 begin
-                    TableCaption_P := PhysInvRecLine_LT.TableCaption();
+                    TableCaption_P := CopyStr(PhysInvRecLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                     exit(true);
                 end;
             CheckReservation_L and ReservEntry_LT.FindFirst():
                 begin
-                    TableCaption_P := ReservEntry_LT.TableCaption();
+                    TableCaption_P := CopyStr(ReservEntry_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                     exit(true);
                 end;
         end;
     end;
 
+    /// <summary>
+    /// CheckModify.
+    /// </summary>
+    /// <param name="RecRefToModify_PTR">RecordRef.</param>
     procedure CheckModify(RecRefToModify_PTR: RecordRef)
     var
         EAN_LT: Record "BET FN EAN";
@@ -715,6 +768,12 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     end;
 
+    /// <summary>
+    /// CheckEANCode.
+    /// </summary>
+    /// <param name="EANCode_P">Code[20].</param>
+    /// <param name="ThrowError_P">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckEANCode(EANCode_P: Code[20]; ThrowError_P: Boolean): Boolean
     var
         EANCheckDigitErr: Label 'EAN check digit error.';
@@ -743,6 +802,11 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(true);
     end;
 
+    /// <summary>
+    /// TestItemVariantDelete.
+    /// </summary>
+    /// <param name="ItemVariant_PT">Record "Item Variant".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure TestItemVariantDelete(ItemVariant_PT: Record "Item Variant"): Boolean
     var
         RecRefToDelete_LTR: RecordRef;
@@ -771,6 +835,11 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(true);
     end;
 
+    /// <summary>
+    /// FindItem.
+    /// </summary>
+    /// <param name="RecRefToFindWith_PTR">RecordRef.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure FindItem(RecRefToFindWith_PTR: RecordRef): Boolean
     var
         Brand_LT: Record "BET FN Brand";
@@ -805,6 +874,11 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(not Item_LT.IsEmpty());
     end;
 
+    /// <summary>
+    /// FindMainWaregroup.
+    /// </summary>
+    /// <param name="RecRefToFindWith_PTR">RecordRef.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure FindMainWaregroup(RecRefToFindWith_PTR: RecordRef): Boolean
     var
         Division_LT: Record "BET FN Division";
@@ -818,6 +892,11 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(not MainWaregroup_LT.IsEmpty());
     end;
 
+    /// <summary>
+    /// FindItemCategory.
+    /// </summary>
+    /// <param name="RecRefToFindWith_PTR">RecordRef.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure FindItemCategory(RecRefToFindWith_PTR: RecordRef): Boolean
     var
         Division_LT: Record "BET FN Division";
@@ -834,6 +913,11 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(not ItemCategory_LT.IsEmpty());
     end;
 
+    /// <summary>
+    /// FindBrandsAssigned.
+    /// </summary>
+    /// <param name="RecRefToFindWith_PTR">RecordRef.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure FindBrandsAssigned(RecRefToFindWith_PTR: RecordRef): Boolean
     var
         Brand_LT: Record "BET FN Brand";
@@ -850,6 +934,10 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(not BrandsAssigned_LT.IsEmpty());
     end;
 
+    /// <summary>
+    /// CheckCompanyLocation.
+    /// </summary>
+    /// <param name="ItemJournalLine_PT">Record "Item Journal Line".</param>
     procedure CheckCompanyLocation(ItemJournalLine_PT: Record "Item Journal Line")
     var
         Location_LT: Record Location;
@@ -869,7 +957,7 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         // ... BEDAV FN BSF 09.07.2015
     end;
 
-    local procedure FindDocument(RecRefToFindWith_PTR: RecordRef; var TableCaption_P: Text): Boolean
+    local procedure FindDocument(RecRefToFindWith_PTR: RecordRef; var TableCaption_P: Text[250]): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         SupplierCondition_LT: Record "BET FN Supplier Condition";
@@ -945,39 +1033,39 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
                     case true of
                         (not Customer_LT.IsEmpty()):
-                            TableCaption_P := Customer_LT.TableCaption();
+                            TableCaption_P := CopyStr(Customer_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not Vendor_LT.IsEmpty()):
-                            TableCaption_P := Vendor_LT.TableCaption();
+                            TableCaption_P := CopyStr(Vendor_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesHeader_LT.IsEmpty()):
-                            TableCaption_P := SalesHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PurchaseHeader_LT.IsEmpty()):
-                            TableCaption_P := PurchaseHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(PurchaseHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := SalesShipmentHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesInvoiceHeader_LT.IsEmpty()):
-                            TableCaption_P := SalesInvoiceHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesInvoiceHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesCrMemoHeader_LT.IsEmpty()):
-                            TableCaption_P := SalesCrMemoHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesCrMemoHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PurchRcptHeader_LT.IsEmpty()):
-                            TableCaption_P := PurchRcptHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(PurchRcptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PurchInvHeader_LT.IsEmpty()):
-                            TableCaption_P := PurchInvHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(PurchInvHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PurchCrMemoHdr_LT.IsEmpty()):
-                            TableCaption_P := PurchCrMemoHdr_LT.TableCaption();
+                            TableCaption_P := CopyStr(PurchCrMemoHdr_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PaymentMethod_LT.IsEmpty()):
-                            TableCaption_P := PaymentMethod_LT.TableCaption();
+                            TableCaption_P := CopyStr(PaymentMethod_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesHeaderArchive_LT.IsEmpty()):
-                            TableCaption_P := SalesHeaderArchive_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PurchaseHeaderArchive_LT.IsEmpty()):
-                            TableCaption_P := PurchaseHeaderArchive_LT.TableCaption();
+                            TableCaption_P := CopyStr(PurchaseHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not ReturnReceiptHeader_LT.IsEmpty()):
-                            TableCaption_P := ReturnReceiptHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(ReturnReceiptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not ReturnShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := ReturnShipmentHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(ReturnShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not WarehouseShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := WarehouseShipmentHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(WarehouseShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SupplierCondition_LT.IsEmpty()):
-                            TableCaption_P := SupplierCondition_LT.TableCaption();
+                            TableCaption_P := CopyStr(SupplierCondition_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                     end;
                 end;
 
@@ -1004,35 +1092,35 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
                     case true of
                         (not Customer_LT.IsEmpty()):
-                            TableCaption_P := Customer_LT.TableCaption();
+                            TableCaption_P := CopyStr(Customer_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesHeader_LT.IsEmpty()):
-                            TableCaption_P := SalesHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesLine_LT.IsEmpty()):
-                            TableCaption_P := SalesLine_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := SalesShipmentHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesShipmentLine_LT.IsEmpty()):
-                            TableCaption_P := SalesShipmentLine_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesShipmentLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesInvoiceHeader_LT.IsEmpty()):
-                            TableCaption_P := SalesInvoiceHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesInvoiceHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesInvoiceLine_LT.IsEmpty()):
-                            TableCaption_P := SalesInvoiceLine_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesInvoiceLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesCrMemoHeader_LT.IsEmpty()):
-                            TableCaption_P := SalesCrMemoHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesCrMemoHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesCrMemoLine_LT.IsEmpty()):
-                            TableCaption_P := SalesCrMemoLine_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesCrMemoLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesHeaderArchive_LT.IsEmpty()):
-                            TableCaption_P := SalesHeaderArchive_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesLineArchive_LT.IsEmpty()):
-                            TableCaption_P := SalesLineArchive_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesLineArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not ReturnReceiptHeader_LT.IsEmpty()):
-                            TableCaption_P := ReturnReceiptHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(ReturnReceiptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not ReturnReceiptLine_LT.IsEmpty()):
-                            TableCaption_P := ReturnReceiptLine_LT.TableCaption();
+                            TableCaption_P := CopyStr(ReturnReceiptLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not FashionSetup_LT.IsEmpty()):
-                            TableCaption_P := FashionSetup_LT.TableCaption();
+                            TableCaption_P := CopyStr(FashionSetup_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PriceListLine_LT.IsEmpty()):
-                            TableCaption_P := PriceListLine_LT.TableCaption();
+                            TableCaption_P := CopyStr(PriceListLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                     end;
                 end;
 
@@ -1062,45 +1150,45 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
                     case true of
                         (not Customer_LT.IsEmpty()):
-                            TableCaption_P := Customer_LT.TableCaption();
+                            TableCaption_P := CopyStr(Customer_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not Vendor_LT.IsEmpty()):
-                            TableCaption_P := Vendor_LT.TableCaption();
+                            TableCaption_P := CopyStr(Vendor_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesHeader_LT.IsEmpty()):
-                            TableCaption_P := SalesHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PurchaseHeader_LT.IsEmpty()):
-                            TableCaption_P := PurchaseHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(PurchaseHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := SalesShipmentHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesInvoiceHeader_LT.IsEmpty()):
-                            TableCaption_P := SalesInvoiceHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesInvoiceHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesCrMemoHeader_LT.IsEmpty()):
-                            TableCaption_P := SalesCrMemoHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesCrMemoHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PurchRcptHeader_LT.IsEmpty()):
-                            TableCaption_P := PurchRcptHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(PurchRcptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PurchInvHeader_LT.IsEmpty()):
-                            TableCaption_P := PurchInvHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(PurchInvHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PurchCrMemoHdr_LT.IsEmpty()):
-                            TableCaption_P := PurchCrMemoHdr_LT.TableCaption();
+                            TableCaption_P := CopyStr(PurchCrMemoHdr_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not ShiptoAddress_LT.IsEmpty()):
-                            TableCaption_P := ShiptoAddress_LT.TableCaption();
+                            TableCaption_P := CopyStr(ShiptoAddress_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesHeaderArchive_LT.IsEmpty()):
-                            TableCaption_P := SalesHeaderArchive_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PurchaseHeaderArchive_LT.IsEmpty()):
-                            TableCaption_P := PurchaseHeaderArchive_LT.TableCaption();
+                            TableCaption_P := CopyStr(PurchaseHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not TransferHeader_LT.IsEmpty()):
-                            TableCaption_P := TransferHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(TransferHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not TransferReceiptHeader_LT.IsEmpty()):
-                            TableCaption_P := TransferReceiptHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(TransferReceiptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not TransferShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := TransferShipmentHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(TransferShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not ReturnShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := ReturnShipmentHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(ReturnShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not ReturnReceiptHeader_LT.IsEmpty()):
-                            TableCaption_P := ReturnReceiptHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(ReturnReceiptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not WarehouseShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := WarehouseShipmentHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(WarehouseShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SupplierCondition_LT.IsEmpty()):
-                            TableCaption_P := SupplierCondition_LT.TableCaption();
+                            TableCaption_P := CopyStr(SupplierCondition_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                     end;
                 end;
 
@@ -1126,37 +1214,37 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
                     case true of
                         (not Customer_LT.IsEmpty()):
-                            TableCaption_P := Customer_LT.TableCaption();
+                            TableCaption_P := CopyStr(Customer_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not CustLedgerEntry_LT.IsEmpty()):
-                            TableCaption_P := CustLedgerEntry_LT.TableCaption();
+                            TableCaption_P := CopyStr(CustLedgerEntry_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not Vendor_LT.IsEmpty()):
-                            TableCaption_P := Vendor_LT.TableCaption();
+                            TableCaption_P := CopyStr(Vendor_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not VendorLedgerEntry_LT.IsEmpty()):
-                            TableCaption_P := VendorLedgerEntry_LT.TableCaption();
+                            TableCaption_P := CopyStr(VendorLedgerEntry_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesHeader_LT.IsEmpty()):
-                            TableCaption_P := SalesHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PurchaseHeader_LT.IsEmpty()):
-                            TableCaption_P := PurchaseHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(PurchaseHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := SalesShipmentHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesInvoiceHeader_LT.IsEmpty()):
-                            TableCaption_P := SalesInvoiceHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesInvoiceHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesCrMemoHeader_LT.IsEmpty()):
-                            TableCaption_P := SalesCrMemoHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesCrMemoHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PurchRcptHeader_LT.IsEmpty()):
-                            TableCaption_P := PurchRcptHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(PurchRcptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PurchInvHeader_LT.IsEmpty()):
-                            TableCaption_P := PurchInvHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(PurchInvHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PurchCrMemoHdr_LT.IsEmpty()):
-                            TableCaption_P := PurchCrMemoHdr_LT.TableCaption();
+                            TableCaption_P := CopyStr(PurchCrMemoHdr_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesHeaderArchive_LT.IsEmpty()):
-                            TableCaption_P := SalesHeaderArchive_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PurchaseHeaderArchive_LT.IsEmpty()):
-                            TableCaption_P := PurchaseHeaderArchive_LT.TableCaption();
+                            TableCaption_P := CopyStr(PurchaseHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not ReturnShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := ReturnShipmentHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(ReturnShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not ReturnReceiptHeader_LT.IsEmpty()):
-                            TableCaption_P := ReturnReceiptHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(ReturnReceiptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                     end;
                 end;
 
@@ -1188,49 +1276,49 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
                     case true of
                         (not Customer_LT.IsEmpty()):
-                            TableCaption_P := Customer_LT.TableCaption();
+                            TableCaption_P := CopyStr(Customer_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not Vendor_LT.IsEmpty()):
-                            TableCaption_P := Vendor_LT.TableCaption();
+                            TableCaption_P := CopyStr(Vendor_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesHeader_LT.IsEmpty()):
-                            TableCaption_P := SalesHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesLine_LT.IsEmpty()):
-                            TableCaption_P := SalesLine_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PurchaseHeader_LT.IsEmpty()):
-                            TableCaption_P := PurchaseHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(PurchaseHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := SalesShipmentHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesInvoiceHeader_LT.IsEmpty()):
-                            TableCaption_P := SalesInvoiceHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesInvoiceHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PurchRcptHeader_LT.IsEmpty()):
-                            TableCaption_P := PurchRcptHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(PurchRcptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not ShiptoAddress_LT.IsEmpty()):
-                            TableCaption_P := ShiptoAddress_LT.TableCaption();
+                            TableCaption_P := CopyStr(ShiptoAddress_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesHeaderArchive_LT.IsEmpty()):
-                            TableCaption_P := SalesHeaderArchive_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesLineArchive_LT.IsEmpty()):
-                            TableCaption_P := SalesLineArchive_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesLineArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PurchaseHeaderArchive_LT.IsEmpty()):
-                            TableCaption_P := PurchaseHeaderArchive_LT.TableCaption();
+                            TableCaption_P := CopyStr(PurchaseHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not TransferHeader_LT.IsEmpty()):
-                            TableCaption_P := TransferHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(TransferHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not TransferLine_LT.IsEmpty()):
-                            TableCaption_P := TransferLine_LT.TableCaption();
+                            TableCaption_P := CopyStr(TransferLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not TransferReceiptHeader_LT.IsEmpty()):
-                            TableCaption_P := TransferReceiptHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(TransferReceiptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not TransferReceiptLine_LT.IsEmpty()):
-                            TableCaption_P := TransferReceiptLine_LT.TableCaption();
+                            TableCaption_P := CopyStr(TransferReceiptLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not TransferShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := TransferShipmentHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(TransferShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not TransferShipmentLine_LT.IsEmpty()):
-                            TableCaption_P := TransferShipmentLine_LT.TableCaption();
+                            TableCaption_P := CopyStr(TransferShipmentLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not ShippingAgentServices_LT.IsEmpty()):
-                            TableCaption_P := ShippingAgentServices_LT.TableCaption();
+                            TableCaption_P := CopyStr(ShippingAgentServices_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not WarehouseReceiptHeader_LT.IsEmpty()):
-                            TableCaption_P := WarehouseReceiptHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(WarehouseReceiptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not WarehouseShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := WarehouseShipmentHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(WarehouseShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PostedWhseShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := PostedWhseShipmentHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(PostedWhseShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                     end;
                 end;
 
@@ -1277,42 +1365,42 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
                     case true of
                         (not Customer_LT.IsEmpty()):
-                            TableCaption_P := Customer_LT.TableCaption();
+                            TableCaption_P := CopyStr(Customer_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         //(not Vendor_LT.IsEmpty()): TableCaption_P := Vendor_LT.TableCaption();
                         (not SalesHeader_LT.IsEmpty()):
-                            TableCaption_P := SalesHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesLine_LT.IsEmpty()):
-                            TableCaption_P := SalesLine_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PurchaseHeader_LT.IsEmpty()):
-                            TableCaption_P := PurchaseHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(PurchaseHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := SalesShipmentHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PurchRcptHeader_LT.IsEmpty()):
-                            TableCaption_P := PurchRcptHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(PurchRcptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not ShiptoAddress_LT.IsEmpty()):
-                            TableCaption_P := ShiptoAddress_LT.TableCaption();
+                            TableCaption_P := CopyStr(ShiptoAddress_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesHeaderArchive_LT.IsEmpty()):
-                            TableCaption_P := SalesHeaderArchive_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not SalesLineArchive_LT.IsEmpty()):
-                            TableCaption_P := SalesLineArchive_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesLineArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PurchaseHeaderArchive_LT.IsEmpty()):
-                            TableCaption_P := PurchaseHeaderArchive_LT.TableCaption();
+                            TableCaption_P := CopyStr(PurchaseHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not TransferHeader_LT.IsEmpty()):
-                            TableCaption_P := TransferHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(TransferHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not TransferLine_LT.IsEmpty()):
-                            TableCaption_P := TransferLine_LT.TableCaption();
+                            TableCaption_P := CopyStr(TransferLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not TransferReceiptHeader_LT.IsEmpty()):
-                            TableCaption_P := TransferReceiptHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(TransferReceiptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not TransferReceiptLine_LT.IsEmpty()):
-                            TableCaption_P := TransferReceiptLine_LT.TableCaption();
+                            TableCaption_P := CopyStr(TransferReceiptLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not TransferShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := TransferShipmentHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(TransferShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not TransferShipmentLine_LT.IsEmpty()):
-                            TableCaption_P := TransferShipmentLine_LT.TableCaption();
+                            TableCaption_P := CopyStr(TransferShipmentLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not WarehouseShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := WarehouseShipmentHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(WarehouseShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not PostedWhseShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := PostedWhseShipmentHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(PostedWhseShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                     end;
                 end;
 
@@ -1341,19 +1429,19 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                                 ReturnShipmentHeader_LT.SetRange("BET FN Supplier Condition", Code_L);
                                 case true of
                                     (not Vendor_LT.IsEmpty()):
-                                        TableCaption_P := Vendor_LT.TableCaption();
+                                        TableCaption_P := CopyStr(Vendor_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                                     (not PurchaseHeader_LT.IsEmpty()):
-                                        TableCaption_P := PurchaseHeader_LT.TableCaption();
+                                        TableCaption_P := CopyStr(PurchaseHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                                     (not PurchRcptHeader_LT.IsEmpty()):
-                                        TableCaption_P := PurchRcptHeader_LT.TableCaption();
+                                        TableCaption_P := CopyStr(PurchRcptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                                     (not PurchInvHeader_LT.IsEmpty()):
-                                        TableCaption_P := PurchInvHeader_LT.TableCaption();
+                                        TableCaption_P := CopyStr(PurchInvHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                                     (not PurchCrMemoHdr_LT.IsEmpty()):
-                                        TableCaption_P := PurchCrMemoHdr_LT.TableCaption();
+                                        TableCaption_P := CopyStr(PurchCrMemoHdr_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                                     (not PurchaseHeaderArchive_LT.IsEmpty()):
-                                        TableCaption_P := PurchaseHeaderArchive_LT.TableCaption();
+                                        TableCaption_P := CopyStr(PurchaseHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                                     (not ReturnShipmentHeader_LT.IsEmpty()):
-                                        TableCaption_P := ReturnShipmentHeader_LT.TableCaption();
+                                        TableCaption_P := CopyStr(ReturnShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                                 end;
                             end;
                         '1':
@@ -1374,19 +1462,19 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                                 ReturnReceiptHeader_LT.SetRange("BET FN Supplier Condition", Code_L);
                                 case true of
                                     (not Customer_LT.IsEmpty()):
-                                        TableCaption_P := Customer_LT.TableCaption();
+                                        TableCaption_P := CopyStr(Customer_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                                     (not SalesHeader_LT.IsEmpty()):
-                                        TableCaption_P := SalesHeader_LT.TableCaption();
+                                        TableCaption_P := CopyStr(SalesHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                                     (not SalesShipmentHeader_LT.IsEmpty()):
-                                        TableCaption_P := SalesShipmentHeader_LT.TableCaption();
+                                        TableCaption_P := CopyStr(SalesShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                                     (not SalesInvoiceHeader_LT.IsEmpty()):
-                                        TableCaption_P := SalesInvoiceHeader_LT.TableCaption();
+                                        TableCaption_P := CopyStr(SalesInvoiceHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                                     (not SalesCrMemoHeader_LT.IsEmpty()):
-                                        TableCaption_P := SalesCrMemoHeader_LT.TableCaption();
+                                        TableCaption_P := CopyStr(SalesCrMemoHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                                     (not SalesHeaderArchive_LT.IsEmpty()):
-                                        TableCaption_P := SalesHeaderArchive_LT.TableCaption();
+                                        TableCaption_P := CopyStr(SalesHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                                     (not ReturnReceiptHeader_LT.IsEmpty()):
-                                        TableCaption_P := ReturnReceiptHeader_LT.TableCaption();
+                                        TableCaption_P := CopyStr(ReturnReceiptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                                 end;
                             end;
                     end;
@@ -1407,9 +1495,9 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
                     case true of
                         (not SalesHeader_LT.IsEmpty()):
-                            TableCaption_P := SalesHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(SalesHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                         (not WarehouseShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := WarehouseShipmentHeader_LT.TableCaption();
+                            TableCaption_P := CopyStr(WarehouseShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
                     end;
                 end;
         //...BEDAV SF 16.02.16

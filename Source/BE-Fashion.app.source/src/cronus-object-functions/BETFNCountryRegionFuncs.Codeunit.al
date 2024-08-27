@@ -6,6 +6,10 @@ codeunit 5232545 "BET FN Country Region Funcs"
 {
 
 
+    /// <summary>
+    /// ValidateISOCode_FN.
+    /// </summary>
+    /// <param name="CountryRegion_PT">VAR Record "Country/Region".</param>
     procedure ValidateISOCode_FN(var CountryRegion_PT: Record "Country/Region")
     var
         CountryRegion_LT: Record "Country/Region";
@@ -22,6 +26,10 @@ codeunit 5232545 "BET FN Country Region Funcs"
         end;
     end;
 
+    /// <summary>
+    /// ValidateReferenceSize_FN.
+    /// </summary>
+    /// <param name="CountryRegion_PT">VAR Record "Country/Region".</param>
     procedure ValidateReferenceSize_FN(var CountryRegion_PT: Record "Country/Region")
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";

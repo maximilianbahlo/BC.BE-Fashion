@@ -1303,6 +1303,10 @@ table 5138649 "BET FN Planning View"
     var
         CalcPlanValues_GC: Codeunit "BET FN Calculate Planning Vals";
 
+    /// <summary>
+    /// CalcInventoryFollowingMonths.
+    /// </summary>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.3')]
     procedure CalcInventoryFollowingMonths(PlanView_PT: Record "BET FN Planning View")
     var

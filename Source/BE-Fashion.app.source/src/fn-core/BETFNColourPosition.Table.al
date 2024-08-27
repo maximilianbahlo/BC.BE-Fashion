@@ -76,14 +76,18 @@ table 5138671 "BET FN Colour Position"
     var
         YouCanOnlyDeleteErr: Label 'You only can delete record and insert a new.';
 
+    /// <summary>
+    /// CopyPositionsFormItem.
+    /// </summary>
+    /// <param name="ItemNo_P">VAR Code[20].</param>
     procedure CopyPositionsFormItem(var ItemNo_P: Code[20])
     var
         ColourPosition2_LT: Record "BET FN Colour Position";
         ColourPosition_LT: Record "BET FN Colour Position";
         ColourPositionText2_LT: Record "BET FN Colour Position Text";
         ColourPositionText_LT: Record "BET FN Colour Position Text";
-        ConfirmManagement: Codeunit "Confirm Management";
         Item_LT: Record Item;
+        ConfirmManagement: Codeunit "Confirm Management";
         ColourPositionsWillBeDeletedQst: Label 'There are colour positions for this item, which will be deleted. Continue?';
     begin
         Item_LT.Reset();

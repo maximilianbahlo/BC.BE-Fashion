@@ -68,7 +68,7 @@ codeunit 5138683 "BET FN Archive Mgt Funcs"
     /// <summary>
     /// "Letzte archivierte Version" setzen.
     /// </summary>
-    /// <param name="PurchHeaderArchive_PT"></param>
+    /// <param name="PurchaseHeaderArchive_PT">VAR Record "Purchase Header Archive".</param>
     procedure ResetLastPurchArchiv_FN(var PurchaseHeaderArchive_PT: Record "Purchase Header Archive")
     var
         PurchaseHeaderArchive_LT: Record "Purchase Header Archive";

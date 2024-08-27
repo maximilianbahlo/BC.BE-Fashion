@@ -1,3 +1,6 @@
+/// <summary>
+/// Codeunit BET FN Demo Create Data (ID 5079287).
+/// </summary>
 codeunit 5079287 "BET FN Demo Create Data"
 {
     ObsoleteState = Pending;
@@ -8,6 +11,10 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNDemoLibraryInventory: Codeunit "BET FN Demo Library Inventory";
 
 
+    /// <summary>
+    /// CreateFNDemoData.
+    /// </summary>
+    /// <param name="CheckStatus">Boolean.</param>
     procedure CreateFNDemoData(CheckStatus: Boolean)
     var
         Dialog: Dialog;
@@ -277,6 +284,9 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNDemoLibraryInventory.CreateUnitOfMeasureCode(UnitOfMeasure, 'TAG', 'Tag', 'DAY');
     end;
 
+    /// <summary>
+    /// CreatePostingGroupSetup.
+    /// </summary>
     procedure CreatePostingGroupSetup()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -568,12 +578,12 @@ codeunit 5079287 "BET FN Demo Create Data"
 
         Clear(NoSeries);
         BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'G-IDNR', 'Nummernserie Gruppenidentnummern', true, false, '1000000', '');
-        BETFNFashionSetup."Tracking Code Group Ident" := NoSeries.Code;
+        BETFNFashionSetup."Tracking Code Group Ident" := CopyStr(NoSeries.Code, 1, MaxStrLen(BETFNFashionSetup."Tracking Code Group Ident"));
         BETFNFashionSetup."Group Ident Nos." := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'E-IDNR', 'Nummernserie Einzelidentnummern', true, false, '20000000', '');
-        BETFNFashionSetup."Tracking Code Single Ident" := NoSeries.Code;
+        BETFNFashionSetup."Tracking Code Single Ident" := CopyStr(NoSeries.Code, 1, MaxStrLen(BETFNFashionSetup."Tracking Code Single Ident"));
         BETFNFashionSetup."Single Ident Nos." := NoSeries.Code;
 
         Clear(NoSeries);
@@ -832,6 +842,9 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNItemRequestSetup.Modify();
     end;
 
+    /// <summary>
+    /// SetupAdviceProcess.
+    /// </summary>
     procedure SetupAdviceProcess()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -996,6 +1009,10 @@ codeunit 5079287 "BET FN Demo Create Data"
         Location.Modify();
     end;
 
+    /// <summary>
+    /// CreateTransitLocations.
+    /// </summary>
+    /// <param name="Location">VAR Record Location.</param>
     procedure CreateTransitLocations(var Location: Record Location)
     var
         NoTransitLocation: Record Location;
@@ -1048,6 +1065,9 @@ codeunit 5079287 "BET FN Demo Create Data"
         end;
     end;
 
+    /// <summary>
+    /// CreateLocationGroups.
+    /// </summary>
     procedure CreateLocationGroups()
     var
         BETFNLocationGroup: Record "BET FN Location Group";
@@ -1061,6 +1081,9 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNDemoLibraryInventory.CreatetLocationGroup(BETFNLocationGroup, 'V-VK', 'Verfügbarkeit Verkauf');
     end;
 
+    /// <summary>
+    /// AssignLocationsToLocationGroups.
+    /// </summary>
     procedure AssignLocationsToLocationGroups()
     var
         BETFNLocationAssigned: Record "BET FN Location Assigned";
@@ -1088,6 +1111,9 @@ codeunit 5079287 "BET FN Demo Create Data"
         end;
     end;
 
+    /// <summary>
+    /// CreateInventoryPostingSetup.
+    /// </summary>
     procedure CreateInventoryPostingSetup()
     var
         InventoryPostingSetup: Record "Inventory Posting Setup";
@@ -2566,7 +2592,6 @@ codeunit 5079287 "BET FN Demo Create Data"
     /// <summary>
     /// Create Statistic Colour.
     /// </summary>
-    /// <param name="BETFNStatisticColour"></param>
     procedure CreateStatisticColours()
     var
         BETFNStatisticColour: Record "BET FN Statistic Colour";
@@ -2600,7 +2625,6 @@ codeunit 5079287 "BET FN Demo Create Data"
     /// <summary>
     /// Create brands
     /// </summary>
-    /// <param name="BETFNBrand"></param>
     procedure CreateBrands()
     var
         BETFNBrand: Record "BET FN Brand";
@@ -2619,7 +2643,6 @@ codeunit 5079287 "BET FN Demo Create Data"
     /// <summary>
     /// Create seasons
     /// </summary>
-    /// <param name="BETFNBrand"></param>
     procedure CreateSeasons()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -2678,7 +2701,6 @@ codeunit 5079287 "BET FN Demo Create Data"
     /// <summary>
     /// Create Main Waregroup
     /// </summary>
-    /// <param name="BETFNMainWaregroup"></param>
     procedure CreateMainWaregroups()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -3435,6 +3457,9 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNDemoLibraryInventory.CreateCancelReason(CancelReason, 'NL', 'Nicht lieferbar');
     end;
 
+    /// <summary>
+    /// CreateBETFNFashionDocSrcTabs.
+    /// </summary>
     procedure CreateBETFNFashionDocSrcTabs()
     var
         BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
@@ -3442,6 +3467,9 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNDemoLibraryInventory.CreateBETFNFashionDocSrcTabs(BETFNFashionDocSrcTabs, Database::Item);
     end;
 
+    /// <summary>
+    /// CreateBETFNAttachmentType.
+    /// </summary>
     procedure CreateBETFNAttachmentType()
     var
         BETFNAttachmentType: Record "BET FN Attachment Type";
@@ -3449,6 +3477,9 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNDemoLibraryInventory.CreateBETFNAttachmentType(BETFNAttachmentType, 'DATABASE', 'Database');
     end;
 
+    /// <summary>
+    /// CreateBETFNFashionDocTypAssgd.
+    /// </summary>
     procedure CreateBETFNFashionDocTypAssgd()
     var
         BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
@@ -3475,7 +3506,7 @@ codeunit 5079287 "BET FN Demo Create Data"
         ColourFilter := '<>000';
         BETFNDemoLibraryInventory.CreateColourCodeArrayFNDemo(ColourCodeArray, CountMax, ColourFilter);
         BETFNDemoLibraryInventory.CreateFashionDemoItemWithVariants(Item, ItemVariant,
-                                                                    'BE-terna Fashion', // Brand
+                                                                    'BE-Fashion', // Brand
                                                                     '22/1', // Season
                                                                     '202', // Item Category Code
                                                                     'HANDEL', // Gen. Prod. Posting Group
@@ -3518,7 +3549,7 @@ codeunit 5079287 "BET FN Demo Create Data"
         ColourFilter := '<>000';
         BETFNDemoLibraryInventory.CreateColourCodeArrayFNDemo(ColourCodeArray, CountMax, ColourFilter);
         BETFNDemoLibraryInventory.CreateFashionDemoItemWithVariants(Item, ItemVariant,
-                                                                    'BE-terna Fashion', // Brand
+                                                                    'BE-Fashion', // Brand
                                                                     '22/1', // Season
                                                                     '101', // Item Category Code
                                                                     'HANDEL', // Gen. Prod. Posting Group
@@ -3560,7 +3591,7 @@ codeunit 5079287 "BET FN Demo Create Data"
         ColourFilter := '100..106';
         BETFNDemoLibraryInventory.CreateColourCodeArrayFNDemo(ColourCodeArray, CountMax, ColourFilter);
         BETFNDemoLibraryInventory.CreateFashionDemoItemWithVariants(Item, ItemVariant,
-                                                                    'BE-terna Fashion', // Brand
+                                                                    'BE-Fashion', // Brand
                                                                     '21/0', // Season
                                                                     '104', // Item Category Code
                                                                     'HANDEL', // Gen. Prod. Posting Group
@@ -3603,7 +3634,7 @@ codeunit 5079287 "BET FN Demo Create Data"
         ColourFilter := '001..099';
         BETFNDemoLibraryInventory.CreateColourCodeArrayFNDemo(ColourCodeArray, CountMax, ColourFilter);
         BETFNDemoLibraryInventory.CreateFashionDemoItemWithVariants(Item, ItemVariant,
-                                                                    'BE-terna Fashion', // Brand
+                                                                    'BE-Fashion', // Brand
                                                                     '22/1', // Season
                                                                     '125', // Item Category Code
                                                                     'HANDEL', // Gen. Prod. Posting Group

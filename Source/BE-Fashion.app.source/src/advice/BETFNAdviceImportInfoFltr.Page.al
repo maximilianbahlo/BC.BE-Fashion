@@ -65,6 +65,12 @@ page 5407740 "BET FN Advice Import Info Fltr"
         ExpectedReceiptDateFilterText_G: Text;
         LocationFilterText_G: Text;
 
+    /// <summary>
+    /// SetFiltersInPage.
+    /// </summary>
+    /// <param name="LocationFilter_P">Text.</param>
+    /// <param name="ExpectedReceiptDateFilter_P">Text.</param>
+    /// <param name="BuyFromVendorNoFilter_P">Text.</param>
     procedure SetFiltersInPage(LocationFilter_P: Text; ExpectedReceiptDateFilter_P: Text; BuyFromVendorNoFilter_P: Text)
     begin
         LocationFilterText_G := LocationFilter_P;
@@ -72,6 +78,12 @@ page 5407740 "BET FN Advice Import Info Fltr"
         BuyFromVendorNoFilterText_G := BuyFromVendorNoFilter_P;
     end;
 
+    /// <summary>
+    /// GetFiltersFormPage.
+    /// </summary>
+    /// <param name="LocationFilter_P">VAR Text.</param>
+    /// <param name="ExpectedReceiptDateFilter_P">VAR Text.</param>
+    /// <param name="BuyFromVendorNoFilter_P">VAR Text.</param>
     procedure GetFiltersFormPage(var LocationFilter_P: Text; var ExpectedReceiptDateFilter_P: Text; var BuyFromVendorNoFilter_P: Text)
     begin
         LocationFilter_P := LocationFilterText_G;

@@ -27,6 +27,15 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
 
     // ------------------------------------ Setter Functions ------------------------------------
 
+    /// <summary>
+    /// SetFilter.
+    /// </summary>
+    /// <param name="LocationGroupCode">Code[10].</param>
+    /// <param name="ItemCode">Code[10].</param>
+    /// <param name="SizeRunCode">Code[10].</param>
+    /// <param name="ColourCode">Code[35].</param>
+    /// <param name="Date">Date.</param>
+    /// <param name="OwnLocation">Code[10].</param>
     [Obsolete('#31833. Pending removal - Replaced by function SetRecordFilters', '24.1')]
     procedure SetFilter(LocationGroupCode: Code[10]; ItemCode: Code[10]; SizeRunCode: Code[10]; ColourCode: Code[35]; Date: Date; OwnLocation: Code[10]);
     begin
@@ -46,6 +55,7 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
     /// <param name="SizeRunCode">Optional</param>
     /// <param name="ColourCode">Optional</param>
     /// <param name="Date">Optional, default Workdate</param>
+    /// <param name="OwnLocation">Code[10].</param>
     procedure SetRecordFilters(LocationGroupCode: Code[10]; ItemCode: Code[20]; SizeRunCode: Code[10]; ColourCode: Code[35]; Date: Date; OwnLocation: Code[10]);
     begin
         SetLocationGroupCode(LocationGroupCode);
@@ -123,6 +133,11 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
 
     //------------------------------------ ----------------- ------------------------------------
 
+    /// <summary>
+    /// CreateMatrix.
+    /// </summary>
+    /// <param name="BETFNGenericMatrix">VAR Record "BET FN Generic Matrix".</param>
+    /// <returns>Return variable MaxNoOfSizes of type Integer.</returns>
     procedure CreateMatrix(var BETFNGenericMatrix: Record "BET FN Generic Matrix") MaxNoOfSizes: Integer
     var
         TempBETFNGenericMatrixCopy: Record "BET FN Generic Matrix" temporary; // To save all needed data to calculate and fill the fields
@@ -286,6 +301,7 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
     /// </summary>
     /// <param name="TempBETFNGenericMatrixCopy">The Record with all needed information to modify the line.</param>
     /// <param name="SizeRunCode">The Size Run to get the sizes.</param>
+    /// <returns>Return value of type Integer.</returns>
     procedure GetSizeFields(var TempBETFNGenericMatrixCopy: Record "BET FN Generic Matrix" temporary; SizeRunCode: Code[10]): Integer
     var
         BETFNSizesAssigned: Record "BET FN Sizes Assigned";
@@ -361,6 +377,12 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
         exit(hasInventory);
     end;
 
+    /// <summary>
+    /// GetInventory.
+    /// </summary>
+    /// <param name="ItemVariant">Record "Item Variant".</param>
+    /// <param name="TempBETFNGenericMatrixCopy">Record "BET FN Generic Matrix".</param>
+    /// <returns>Return variable Quantity of type Decimal.</returns>
     [Obsolete('#29392 replaced by GetInventory with ChangeCompany()', '23.1')]
     procedure GetInventory(ItemVariant: Record "Item Variant"; TempBETFNGenericMatrixCopy: Record "BET FN Generic Matrix") Quantity: Decimal
     var
@@ -382,14 +404,14 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
     var
         BETFNReplenishmentMgt: Codeunit "BET FN Replenishment Mgt";
     begin
-        exit(BETFNReplenishmentMgt.GetInventoryQty(TempBETFNGenericMatrixCopy."Item No.", ItemVariantCode, TempBETFNGenericMatrixCopy."Location Code", CompanyName));
+        Quantity := BETFNReplenishmentMgt.GetInventoryQty(TempBETFNGenericMatrixCopy."Item No.", ItemVariantCode, TempBETFNGenericMatrixCopy."Location Code", CompanyName);
+        exit(Quantity);
 
     end;
 
     /// <summary>
     /// Sets and calculates all necessary fields for the Line Type "Availability".
-    /// </summary>
-    /// <param name="BETFNGenericMatrix">The record to build the matrix.</param>
+    /// </summary>    
     /// <param name="TempBETFNGenericMatrixCopy">The Record with all needed information to calculate the availability.</param>
     /// <param name="Date">The specific day on which the availability is to be calculated.</param>
     /// <returns>true if at leat one size is available.</returns>
@@ -431,6 +453,16 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
         exit(hasAvailability);
     end;
 
+    /// <summary>
+    /// GetItemVariant.
+    /// </summary>
+    /// <param name="ItemVariant">VAR Record "Item Variant".</param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="SizeRunCode">Code[10].</param>
+    /// <param name="SizeCode">Code[10].</param>
+    /// <param name="ColourCode">Code[35].</param>
+    /// <param name="ThrowError">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetItemVariant(var ItemVariant: Record "Item Variant"; ItemNo: Code[20]; SizeRunCode: Code[10]; SizeCode: Code[10]; ColourCode: Code[35]; ThrowError: Boolean): Boolean
     var
         MultipleVariantsErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.',

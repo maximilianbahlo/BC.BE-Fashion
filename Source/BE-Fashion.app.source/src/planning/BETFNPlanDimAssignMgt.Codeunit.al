@@ -1,6 +1,17 @@
+/// <summary>
+/// Codeunit BET FN Plan. Dim. Assign. Mgt. (ID 5079354).
+/// </summary>
 codeunit 5079354 "BET FN Plan. Dim. Assign. Mgt."
 {
 
+    /// <summary>
+    /// CheckSingleBufferIndex.
+    /// </summary>
+    /// <param name="IndexOK_P">VAR Boolean.</param>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
+    /// <param name="PlanLevel_PT">Record "BET FN Planning Level".</param>
+    /// <param name="PlanType_PT">Record "BET FN Planning Type".</param>
+    /// <param name="Index_P">Code[20].</param>
     procedure CheckSingleBufferIndex(var IndexOK_P: Boolean; PlanDoc_PT: Record "BET FN Planning Document"; PlanLevel_PT: Record "BET FN Planning Level"; PlanType_PT: Record "BET FN Planning Type"; Index_P: Code[20])
     var
         PlanDimAssign_LT: Record "BET FN Plan. Dim. Assign.";
@@ -38,6 +49,14 @@ codeunit 5079354 "BET FN Plan. Dim. Assign. Mgt."
         IndexOK_P := RecRef_LRR.FindFirst();
     end;
 
+    /// <summary>
+    /// CheckBufferIndexComplete.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
+    /// <param name="PlanDocLevel_PT">Record "BET FN Planning Document Level".</param>
+    /// <param name="PlanDocLevelBuffer_PT">Record "BET FN Planning Doc Lvl Buf".</param>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckBufferIndexComplete(PlanDoc_PT: Record "BET FN Planning Document"; PlanDocLevel_PT: Record "BET FN Planning Document Level"; PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; PlanView_PT: Record "BET FN Planning View"): Boolean
     var
         PlanDimAssign_LT: Record "BET FN Plan. Dim. Assign.";
@@ -145,6 +164,10 @@ codeunit 5079354 "BET FN Plan. Dim. Assign. Mgt."
         exit(not RecRef_LRR.IsEmpty);
     end;
 
+    /// <summary>
+    /// InitFromItemLedgerEntry.
+    /// </summary>
+    /// <param name="ShowConfirm_P">Boolean.</param>
     procedure InitFromItemLedgerEntry(ShowConfirm_P: Boolean)
     var
         PlanDimAss2_LT: Record "BET FN Plan. Dim. Assign.";

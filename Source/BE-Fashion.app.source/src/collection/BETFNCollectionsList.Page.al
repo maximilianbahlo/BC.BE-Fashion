@@ -112,6 +112,10 @@ page 5138724 "BET FN Collections List"
             }
         }
     }
+    /// <summary>
+    /// GetSelectionFilter.
+    /// </summary>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilter(): Text
     var
         Collection_LT: Record "BET FN Collection Header";

@@ -10,6 +10,15 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
 
 
 
+    /// <summary>
+    /// ScannedItemCodeIsValid.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
+    /// <param name="MDEProcess2_PT">VAR Record "BET FN MDE Process".</param>
+    /// <param name="Value_P">Text.</param>
+    /// <param name="ErrorMessage_P">VAR Text.</param>
+    /// <param name="Cancel_P">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure ScannedItemCodeIsValid(var MDEProcess_PT: Record "BET FN MDE Process"; var MDEProcess2_PT: Record "BET FN MDE Process"; Value_P: Text; var ErrorMessage_P: Text; Cancel_P: Boolean): Boolean
     var
         EAN_LT: Record "BET FN EAN";
@@ -38,6 +47,13 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     end;
 
 
+    /// <summary>
+    /// BinCodeIsValid.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
+    /// <param name="Value_P">Text.</param>
+    /// <param name="ErrorMessage_P">VAR Text.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure BinCodeIsValid(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text; var ErrorMessage_P: Text): Boolean
     var
         Bin_LT: Record Bin;
@@ -63,6 +79,13 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     end;
 
 
+    /// <summary>
+    /// LocationCodeIsValid.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
+    /// <param name="Value_P">Text.</param>
+    /// <param name="ErrorMessage_P">VAR Text.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure LocationCodeIsValid(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text; var ErrorMessage_P: Text): Boolean
     var
         Location_LT: Record Location;
@@ -80,12 +103,19 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
             exit(false);
         end;
 
-        MDEProcess_PT."Location Code" := Value_P;
+        MDEProcess_PT."Location Code" := CopyStr(Value_P, 1, MaxStrLen(MDEProcess_PT."Location Code"));
         MDEProcess_PT.Modify();
         exit(true);
     end;
 
 
+    /// <summary>
+    /// PhysInvOrderCodeIsValid.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
+    /// <param name="Value_P">Text.</param>
+    /// <param name="ErrorMessage_P">VAR Text.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure PhysInvOrderCodeIsValid(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text; var ErrorMessage_P: Text): Boolean
     var
         PhysInvtOrderHeader_LT: Record "Phys. Invt. Order Header";
@@ -96,17 +126,31 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
             exit(false);
         end;
 
-        MDEProcess_PT."Phys. Inventory Order No." := Value_P;
+        MDEProcess_PT."Phys. Inventory Order No." := CopyStr(Value_P, 1, MaxStrLen(MDEProcess_PT."Phys. Inventory Order No."));
         MDEProcess_PT.Modify();
         exit(true);
     end;
 
+    /// <summary>
+    /// PhysInvRecordingCodeIsValidWrapper.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
+    /// <param name="Value_P">Integer.</param>
+    /// <param name="ErrorMessage_P">VAR Text.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure PhysInvRecordingCodeIsValidWrapper(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Integer; var ErrorMessage_P: Text): Boolean
     var
     begin
         PhysInvRecordingCodeIsValid(MDEProcess_PT, Format(Value_P), ErrorMessage_P)
     end;
 
+    /// <summary>
+    /// PhysInvRecordingCodeIsValid.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
+    /// <param name="Value_P">Text.</param>
+    /// <param name="ErrorMessage_P">VAR Text.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure PhysInvRecordingCodeIsValid(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text; var ErrorMessage_P: Text): Boolean
     var
         PhysInvtRecordHeader_LT: Record "Phys. Invt. Record Header";
@@ -123,6 +167,11 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     end;
 
 
+    /// <summary>
+    /// InitMDEPhysInvt.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
+    /// <param name="BinMandantory_P">Boolean.</param>
     procedure InitMDEPhysInvt(var MDEProcess_PT: Record "BET FN MDE Process"; BinMandantory_P: Boolean)
     var
         Location_LT: Record Location;
@@ -142,6 +191,12 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     end;
 
 
+    /// <summary>
+    /// RegisterWhsePhysInvt.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
+    /// <param name="MDEProcess2_PT">VAR Record "BET FN MDE Process".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure RegisterWhsePhysInvt(var MDEProcess_PT: Record "BET FN MDE Process"; var MDEProcess2_PT: Record "BET FN MDE Process"): Boolean
     var
         Bin_LT: Record Bin;
@@ -167,7 +222,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
                     TempInventoryBuffer_LTT.Init();
                     TempInventoryBuffer_LTT."Item No." := MDEProcess2_PT."Item No.";
                     TempInventoryBuffer_LTT."Variant Code" := MDEProcess2_PT."Variant Code";
-                    TempInventoryBuffer_LTT."Location Code" := MDEProcess_PT."Location Code";
+                    TempInventoryBuffer_LTT."Location Code" := CopyStr(MDEProcess_PT."Location Code", 1, MaxStrLen(TempInventoryBuffer_LTT."Location Code"));
                     TempInventoryBuffer_LTT."Bin Code" := MDEProcess_PT."Bin Code";
                     TempInventoryBuffer_LTT."Lot No." := MDEProcess2_PT."Lot No.";
                     TempInventoryBuffer_LTT."Serial No." := MDEProcess2_PT."Serial No.";
@@ -211,7 +266,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         TempInventoryBuffer_LTT.Reset();
         if TempInventoryBuffer_LTT.FindSet() then
             repeat
-                CreateAndRegPhysInvtMDE(TempInventoryBuffer_LTT, WorkDate(), TempInventoryBuffer_LTT.Quantity, Quantity_L, '', Database::"BET FN MDE Process", MDEProcess_PT.Type, '', 0, true);
+                CreateAndRegPhysInvtMDE(TempInventoryBuffer_LTT, WorkDate(), TempInventoryBuffer_LTT.Quantity, Quantity_L, '', true);
             until TempInventoryBuffer_LTT.Next() = 0;
 
         // Inventurkennzeichnung setzen
@@ -239,6 +294,11 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     end;
 
 
+    /// <summary>
+    /// SetParametersBeforeRegister.
+    /// </summary>
+    /// <param name="WarehouseJournalLine_PT">VAR Record "Warehouse Journal Line".</param>
+    /// <param name="HideDialog_P">VAR Boolean.</param>
     procedure SetParametersBeforeRegister(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; var HideDialog_P: Boolean)
     begin
         if (WarehouseJournalLine_PT."Whse. Document Type" = WarehouseJournalLine_PT."Whse. Document Type"::"Whse. Phys. Inventory") and WarehouseJournalLine_PT."Phys. Inventory" and
@@ -248,6 +308,11 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     end;
 
 
+    /// <summary>
+    /// SelectLocation.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
+    /// <param name="BinMandatory_P">Boolean.</param>
     procedure SelectLocation(var MDEProcess_PT: Record "BET FN MDE Process"; BinMandatory_P: Boolean)
     var
         Location_LT: Record Location;
@@ -287,6 +352,10 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     end;
 
 
+    /// <summary>
+    /// ShowScanBuffer.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
     procedure ShowScanBuffer(var MDEProcess_PT: Record "BET FN MDE Process")
     begin
         MDEProcess_PT.Reset();
@@ -295,6 +364,10 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     end;
 
 
+    /// <summary>
+    /// ShowPhysInvtRecLines.
+    /// </summary>
+    /// <param name="MDEProcess_PT">Record "BET FN MDE Process".</param>
     procedure ShowPhysInvtRecLines(MDEProcess_PT: Record "BET FN MDE Process")
     var
         PhysInvtRecordLine_LT: Record "Phys. Invt. Record Line";
@@ -306,6 +379,11 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     end;
 
 
+    /// <summary>
+    /// SetQuantity.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
+    /// <param name="MDEProcess2_PT">VAR Record "BET FN MDE Process".</param>
     procedure SetQuantity(var MDEProcess_PT: Record "BET FN MDE Process"; var MDEProcess2_PT: Record "BET FN MDE Process")
     var
         PhysInvtRecordLine_LT: Record "Phys. Invt. Record Line";
@@ -340,6 +418,10 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     end;
 
 
+    /// <summary>
+    /// SelectPhysInvtOrder.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
     procedure SelectPhysInvtOrder(var MDEProcess_PT: Record "BET FN MDE Process")
     var
         PhysInvtOrderHeader_LT: Record "Phys. Invt. Order Header";
@@ -357,6 +439,10 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     end;
 
 
+    /// <summary>
+    /// SelectPhysInvtRecording.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
     procedure SelectPhysInvtRecording(var MDEProcess_PT: Record "BET FN MDE Process")
     var
         PhysInvtRecordHeader_LT: Record "Phys. Invt. Record Header";
@@ -374,6 +460,10 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     end;
 
 
+    /// <summary>
+    /// CreateNewPhysInvtRecording.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
     procedure CreateNewPhysInvtRecording(var MDEProcess_PT: Record "BET FN MDE Process")
     var
         PhysInvtRecordHeader_LT: Record "Phys. Invt. Record Header";
@@ -480,7 +570,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         SetItemInfoOnMDEProcess(MDEProcess_PT, MDEProcess2_PT);
     end;
 
-    local procedure CreateAndRegPhysInvtMDE(InventoryBuffer_PT: Record "Inventory Buffer"; RegisteringDate_P: Date; PhysInventoryQty_P: Decimal; var InventoryQty_P: Decimal; DocumentNo_P: Code[20]; SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; SourceLineNo_P: Integer; CalcWhseInventory_P: Boolean)
+    local procedure CreateAndRegPhysInvtMDE(InventoryBuffer_PT: Record "Inventory Buffer"; RegisteringDate_P: Date; PhysInventoryQty_P: Decimal; var InventoryQty_P: Decimal; DocumentNo_P: Code[20]; CalcWhseInventory_P: Boolean)
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
         MDEProcess_LT: Record "BET FN MDE Process";

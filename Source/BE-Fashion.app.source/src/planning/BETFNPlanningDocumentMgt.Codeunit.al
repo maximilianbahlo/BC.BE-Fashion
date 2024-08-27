@@ -7,6 +7,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 {
 
 
+    /// <summary>
+    /// CreateRefDateTab.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     procedure CreateRefDateTab(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
@@ -55,6 +59,11 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CreateBufferNew.
+    /// </summary>
+    /// <param name="PlanningDocumentNo_P">Code[20].</param>
+    /// <param name="Level_P">Integer.</param>
     procedure CreateBufferNew(PlanningDocumentNo_P: Code[20]; Level_P: Integer)
     var
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -171,6 +180,11 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CreateBuffer.
+    /// </summary>
+    /// <param name="PlanningDocumentNo_P">Code[20].</param>
+    /// <param name="ShowDialog_P">Boolean.</param>
     [Obsolete('Pending removal', '22.4')]
     procedure CreateBuffer(PlanningDocumentNo_P: Code[20]; ShowDialog_P: Boolean)
     var
@@ -246,6 +260,12 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         Window_L.Close();
     end;
 
+    /// <summary>
+    /// BufferElementIsValid.
+    /// </summary>
+    /// <param name="PlanDocLevel_PT">Record "BET FN Planning Document Level".</param>
+    /// <param name="IndexCode_P">Code[20].</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure BufferElementIsValid(PlanDocLevel_PT: Record "BET FN Planning Document Level"; IndexCode_P: Code[20]): Boolean
     var
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -330,6 +350,12 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// BufferIsValid.
+    /// </summary>
+    /// <param name="PlanDocLevelBuffer_PT">Record "BET FN Planning Doc Lvl Buf".</param>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
+    /// <returns>Return value of type Boolean.</returns>
     [Obsolete('Pending removal', '22.4')]
     procedure BufferIsValid(PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; PlanView_PT: Record "BET FN Planning View"): Boolean
     var
@@ -439,6 +465,14 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             exit(true);
     end;
 
+    /// <summary>
+    /// BufferIsValid.
+    /// </summary>
+    /// <param name="PlanDocLevelBuffer_PT">Record "BET FN Planning Doc Lvl Buf".</param>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
+    /// <param name="PlanDocLevel_PT">Record "BET FN Planning Document Level".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure BufferIsValid(PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; PlanView_PT: Record "BET FN Planning View"; PlanDoc_PT: Record "BET FN Planning Document"; PlanDocLevel_PT: Record "BET FN Planning Document Level"): Boolean
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -556,6 +590,13 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             exit(true);
     end;
 
+    /// <summary>
+    /// FoundRelatedUpperLevel.
+    /// </summary>
+    /// <param name="NewLevel_PT">Record "BET FN Planning Level".</param>
+    /// <param name="ExistingLevel_PT">Record "BET FN Planning Level".</param>
+    /// <param name="DocNo_P">Code[20].</param>
+    /// <returns>Return value of type Boolean.</returns>
     [Obsolete('Pending removal', '22.4')]
     procedure FoundRelatedUpperLevel(NewLevel_PT: Record "BET FN Planning Level"; ExistingLevel_PT: Record "BET FN Planning Level"; DocNo_P: Code[20]): Boolean
     var
@@ -574,6 +615,13 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                 exit(false);
     end;
 
+    /// <summary>
+    /// LevelIsNotAllowed.
+    /// </summary>
+    /// <param name="NewLevel_PT">Record "BET FN Planning Level".</param>
+    /// <param name="ExistingLevel_PT">Record "BET FN Planning Level".</param>
+    /// <param name="DocNo_P">Code[20].</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure LevelIsNotAllowed(NewLevel_PT: Record "BET FN Planning Level"; ExistingLevel_PT: Record "BET FN Planning Level"; DocNo_P: Code[20]): Boolean
     var
         PlanLevel_LT: Record "BET FN Planning Level";
@@ -595,6 +643,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                     exit(false);
     end;
 
+    /// <summary>
+    /// CreateNewLevelLine.
+    /// </summary>
+    /// <param name="PlanDocLevel_PT">Record "BET FN Planning Document Level".</param>
     procedure CreateNewLevelLine(PlanDocLevel_PT: Record "BET FN Planning Document Level")
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -625,6 +677,12 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             Error(ChangingLevelsNotAllowedErr);
     end;
 
+    /// <summary>
+    /// CreateStructureTemplate.
+    /// </summary>
+    /// <param name="PlanDoc_RT">VAR Record "BET FN Planning Document".</param>
+    /// <param name="PlanType_P">Code[20].</param>
+    /// <param name="ShowDialog_P">Boolean.</param>
     procedure CreateStructureTemplate(var PlanDoc_RT: Record "BET FN Planning Document"; PlanType_P: Code[20]; ShowDialog_P: Boolean)
     var
         TotalDocLevel_LT: Record "BET FN Planning Document Level";
@@ -735,6 +793,15 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             Error(CouldNotCreateReceiptLevelErr);
     end;
 
+    /// <summary>
+    /// CreateLevel.
+    /// </summary>
+    /// <param name="DateTime_P">DateTime.</param>
+    /// <param name="IndexCode_P">Code[20].</param>
+    /// <param name="IndexTableNo_P">Integer.</param>
+    /// <param name="IndexDescription_P">Text[30].</param>
+    /// <param name="DocNo_P">Code[20].</param>
+    /// <param name="Level_P">Integer.</param>
     procedure CreateLevel(DateTime_P: DateTime; IndexCode_P: Code[20]; IndexTableNo_P: Integer; IndexDescription_P: Text[30]; DocNo_P: Code[20]; Level_P: Integer)
     var
         ParentPlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -815,6 +882,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanDocLevel_LT.UpdateNoOfRecords(PlanDocLevel_LT);
     end;
 
+    /// <summary>
+    /// CheckPathEnd.
+    /// </summary>
+    /// <param name="PlanDocLevel_RT">VAR Record "BET FN Planning Document Level".</param>
     procedure CheckPathEnd(var PlanDocLevel_RT: Record "BET FN Planning Document Level")
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -828,6 +899,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             PlanDocLevel_RT."Path End" := false;
     end;
 
+    /// <summary>
+    /// DeleteLevelLine.
+    /// </summary>
+    /// <param name="PlanDocLevel_PT">Record "BET FN Planning Document Level".</param>
     procedure DeleteLevelLine(PlanDocLevel_PT: Record "BET FN Planning Document Level")
     var
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -865,6 +940,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             Error(LevelChangeNotAllowedErr);
     end;
 
+    /// <summary>
+    /// CreatePlanningDocumentLevels.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure CreatePlanningDocumentLevels(PlanDoc_PT: Record "BET FN Planning Document")
     var
@@ -1057,6 +1136,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanDoc_PT.Modify();
     end;
 
+    /// <summary>
+    /// DeleteInvalidCombinations.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     procedure DeleteInvalidCombinations(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -1066,11 +1149,8 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanViewDelete_LT: Record "BET FN Planning View";
         PlanViewPathend_LT: Record "BET FN Planning View";
         Window_L: Dialog;
-        BufferChanged_L: Integer;
         counterA_L: Integer;
         counterB_L: Integer;
-        DeleteCounter_L: Integer;
-        DeleteCounterDate_L: Integer;
         TotalA_L: Integer;
         TotalB_L: Integer;
         DeleteInvalidLinesLbl: Label 'Delete invalid lines\@1@@@@@@@@@@@@@@@@\@2@@@@@@@@@@@@@@@@';
@@ -1089,10 +1169,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanDocLevelPathend_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
         PlanDocLevelPathend_LT.SetRange("Path End", true);
         PlanDocLevelPathend_LT.FindLast();
-
-        DeleteCounter_L := 0;
-        DeleteCounterDate_L := 0;
-        BufferChanged_L := 0;
 
         PlanViewPathend_LT.Reset();
         PlanViewPathend_LT.SetRange("Planning Document No.", PlanDocLevelPathend_LT."Planning Document No.");
@@ -1148,8 +1224,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                             PlanViewDelete_LT.SetRange("Index 4", PlanView_LT."Index 4");
                             PlanViewDelete_LT.SetRange("Index 5", PlanView_LT."Index 5");
                             PlanViewDelete_LT.SetRange("Index 6", PlanView_LT."Index 6");
-                            DeleteCounter_L += 1;
-                            DeleteCounterDate_L += PlanViewDelete_LT.Count();
                             PlanViewDelete_LT.DeleteAll();
 
                             //### noch das entsprechende Bufferelement auf inaktiv setzen:
@@ -1175,7 +1249,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                                 if PlanDocLevelBuffer_LT.Active then begin
                                     PlanDocLevelBuffer_LT.Active := false;
                                     PlanDocLevelBuffer_LT.Modify();
-                                    BufferChanged_L += 1;
                                 end;
                         end;
                     until PlanView_LT.Next() = 0;
@@ -1184,6 +1257,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         Window_L.Close();
     end;
 
+    /// <summary>
+    /// CountLinesPerLevel.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     procedure CountLinesPerLevel(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -1213,6 +1290,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             until PlanDocLevel_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CountBufferPerLevel.
+    /// </summary>
+    /// <param name="DocNo_P">Code[20].</param>
     procedure CountBufferPerLevel(DocNo_P: Code[20])
     var
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -1232,6 +1313,13 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             until PlanDocLevel_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// InsertFirstView.
+    /// </summary>
+    /// <param name="PlanDocLevel_PT">Record "BET FN Planning Document Level".</param>
+    /// <param name="DateVar_P">Date.</param>
+    /// <param name="firstmonth_P">Boolean.</param>
+    /// <param name="LastDatePlan_P">Date.</param>
     procedure InsertFirstView(PlanDocLevel_PT: Record "BET FN Planning Document Level"; DateVar_P: Date; firstmonth_P: Boolean; LastDatePlan_P: Date)
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -1268,6 +1356,14 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// InsertAdditionalView.
+    /// </summary>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
+    /// <param name="PlanDocLevelBuffer_PT">Record "BET FN Planning Doc Lvl Buf".</param>
+    /// <param name="DateVar_P">Date.</param>
+    /// <param name="firstmonth_P">Boolean.</param>
+    /// <param name="LastDatePlan_P">Date.</param>
     procedure InsertAdditionalView(PlanView_PT: Record "BET FN Planning View"; PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; DateVar_P: Date; firstmonth_P: Boolean; LastDatePlan_P: Date)
     var
         PlanView_LT: Record "BET FN Planning View";
@@ -1334,6 +1430,15 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// InsertIntoPlanningValueCube.
+    /// </summary>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
+    /// <param name="PlanDocLevelBuffer_PT">Record "BET FN Planning Doc Lvl Buf".</param>
+    /// <param name="DateVar_P">Date.</param>
+    /// <param name="firstmonth_P">Boolean.</param>
+    /// <param name="LastDatePlan_P">Date.</param>
+    /// <param name="PlanCubeEntryNo_R">VAR Integer.</param>
     procedure InsertIntoPlanningValueCube(PlanView_PT: Record "BET FN Planning View"; PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; DateVar_P: Date; firstmonth_P: Boolean; LastDatePlan_P: Date; var PlanCubeEntryNo_R: Integer)
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -1392,6 +1497,16 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// InsertIntoReferenceValueCube.
+    /// </summary>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
+    /// <param name="PlanDocLevelBuffer_PT">Record "BET FN Planning Doc Lvl Buf".</param>
+    /// <param name="DateVar_P">Date.</param>
+    /// <param name="firstmonth_P">Boolean.</param>
+    /// <param name="RowOther_P">Boolean.</param>
+    /// <param name="LastDateRef_P">Date.</param>
+    /// <param name="PlanCubeEntryNo_P">Integer.</param>
     [Obsolete('Pending removal', '22.4')]
     procedure InsertIntoReferenceValueCube(PlanView_PT: Record "BET FN Planning View"; PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; DateVar_P: Date; firstmonth_P: Boolean; RowOther_P: Boolean; LastDateRef_P: Date; PlanCubeEntryNo_P: Integer)
     var
@@ -1450,6 +1565,15 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// InsertIntoReferenceValueCube.
+    /// </summary>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
+    /// <param name="PlanDocLevelBuffer_PT">Record "BET FN Planning Doc Lvl Buf".</param>
+    /// <param name="DateVar_P">Date.</param>
+    /// <param name="firstmonth_P">Boolean.</param>
+    /// <param name="LastDateRef_P">Date.</param>
+    /// <param name="PlanCubeEntryNo_P">Integer.</param>
     procedure InsertIntoReferenceValueCube(PlanView_PT: Record "BET FN Planning View"; PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; DateVar_P: Date; firstmonth_P: Boolean; LastDateRef_P: Date; PlanCubeEntryNo_P: Integer)
     var
         RefCube_LT: Record "BET FN Reference Value Cube";
@@ -1499,6 +1623,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CheckViewDataValidity.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     procedure CheckViewDataValidity(var PlanView_RT: Record "BET FN Planning View")
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -1511,8 +1639,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         Window_L: Dialog;
         counter_L: Integer;
         i_L: Integer;
-        mcounter1_L: Integer;
-        mcounter2_L: Integer;
         CheckActualityLbl: Label 'Check actuality\@1@@@@@@@@@@@@@@';
     begin
         PlanView1_LT.Reset();
@@ -1569,8 +1695,6 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                                 Evaluate(counter_L, Format(dec_var_L));
                                 if counter_L = 0 then
                                     counter_L := 1;
-                                mcounter1_L := 0;
-                                mcounter2_L := 0;
                                 repeat
                                     Window_L.Update(1, Round(i_L / counter_L * 9999, 1));
 
@@ -1603,13 +1727,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                                     PlanView2_LT.LockTable(); //BEDAV TK 141206 hole Satz zum schreiben
                                     PlanView2_LT.Get(PlanView1_LT."View Entry No.");
 
-                                    if not PlanCube_LT.IsEmpty() then begin     //### Cube ist aktueller als View: View markieren
-                                        mcounter1_L += 1;
-                                        PlanView2_LT."To Update (Plan)" := true;
-                                    end else begin
-                                        mcounter2_L += 1;
+                                    if not PlanCube_LT.IsEmpty() then    //### Cube ist aktueller als View: View markieren
+                                        PlanView2_LT."To Update (Plan)" := true
+                                    else
                                         PlanView2_LT."Timestamp Planning Values" := PlanDoc_LT."Timestamp Planning Values";
-                                    end;
 
                                     PlanView2_LT.Modify();
 
@@ -1624,6 +1745,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// UpdateViewData.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     procedure UpdateViewData(var PlanView_RT: Record "BET FN Planning View")
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -1795,6 +1920,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// UpdateViewDataControlDoc.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure UpdateViewDataControlDoc(var PlanView_RT: Record "BET FN Planning View")
     var
@@ -1995,6 +2124,11 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// ExistUnsavedLines.
+    /// </summary>
+    /// <param name="DocNo_P">Code[20].</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure ExistUnsavedLines(DocNo_P: Code[20]): Boolean
     var
         PlanView_LT: Record "BET FN Planning View";
@@ -2006,6 +2140,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         exit(not PlanView_LT.IsEmpty());
     end;
 
+    /// <summary>
+    /// ShowUnsavedLines.
+    /// </summary>
+    /// <param name="DocNo_P">Code[20].</param>
     procedure ShowUnsavedLines(DocNo_P: Code[20])
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -2073,6 +2211,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// UpdateAllOldLines.
+    /// </summary>
+    /// <param name="DocNo_P">Code[20].</param>
     [Obsolete('Pending removal', '22.4')]
     procedure UpdateAllOldLines(DocNo_P: Code[20])
     var
@@ -2097,6 +2239,11 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             until PlanDocLevel_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// ViewIsPathEnd.
+    /// </summary>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
+    /// <returns>Return value of type Boolean.</returns>
     [Obsolete('Pending removal', '22.4')]
     procedure ViewIsPathEnd(PlanView_PT: Record "BET FN Planning View"): Boolean
     var
@@ -2106,6 +2253,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         exit(PlanDocLevel_LT."Path End");
     end;
 
+    /// <summary>
+    /// UpdateDescriptions.
+    /// </summary>
+    /// <param name="DocNo_P">Code[20].</param>
     procedure UpdateDescriptions(DocNo_P: Code[20])
     var
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -2190,6 +2341,12 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         //### ...BEDAV ASH 141104
     end;
 
+    /// <summary>
+    /// LevelsAreInHierarchy.
+    /// </summary>
+    /// <param name="CurrentLevel_PT">Record "BET FN Planning Document Level".</param>
+    /// <param name="FoundLevel_PT">Record "BET FN Planning Document Level".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure LevelsAreInHierarchy(CurrentLevel_PT: Record "BET FN Planning Document Level"; FoundLevel_PT: Record "BET FN Planning Document Level"): Boolean
     var
         PlanLevel_LT: Record "BET FN Planning Level";
@@ -2216,6 +2373,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// ResetPlanningDocument.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     procedure ResetPlanningDocument(PlanDoc_PT: Record "BET FN Planning Document")
     var
         DateRef_LT: Record "BET FN Planning Document D Ref";
@@ -2264,6 +2425,11 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         Window_L.Close();
     end;
 
+    /// <summary>
+    /// CopyLevelsFromPlanningDocument.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
+    /// <param name="ShowConfirm_P">Boolean.</param>
     procedure CopyLevelsFromPlanningDocument(PlanDoc_PT: Record "BET FN Planning Document"; ShowConfirm_P: Boolean)
     var
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -2352,6 +2518,12 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CopyPlanningDocument.
+    /// </summary>
+    /// <param name="PlanDocSrc_PT">Record "BET FN Planning Document".</param>
+    /// <param name="UseConfirm_P">Boolean.</param>
+    /// <returns>Return value of type Code[20].</returns>
     [Obsolete('Pending removal', '22.4')]
     procedure CopyPlanningDocument(PlanDocSrc_PT: Record "BET FN Planning Document"; UseConfirm_P: Boolean): Code[20]
     var
@@ -2543,6 +2715,12 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         exit(PlanDocNoNew_L);
     end;
 
+    /// <summary>
+    /// CheckLevelExist.
+    /// </summary>
+    /// <param name="PlanView_PT">VAR Record "BET FN Planning View".</param>
+    /// <param name="Direction_P">Integer.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckLevelExist(var PlanView_PT: Record "BET FN Planning View"; Direction_P: Integer): Boolean
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -2562,6 +2740,12 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         exit(not PlanDocLevel_LT.IsEmpty());
     end;
 
+    /// <summary>
+    /// CheckPlanDocCreated.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
+    /// <param name="ShowError_P">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckPlanDocCreated(PlanDoc_PT: Record "BET FN Planning Document"; ShowError_P: Boolean): Boolean
     var
         DocumentNotCreatedErr: Label 'Document not yet created.';
@@ -2575,6 +2759,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             exit(true);
     end;
 
+    /// <summary>
+    /// ShowPlanDocLevels.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     procedure ShowPlanDocLevels(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -2591,6 +2779,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// OpenPlanningView.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     procedure OpenPlanningView(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -2618,6 +2810,11 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CreatePlanningDocumentLevels.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
+    /// <param name="ShowConfirm_P">Boolean.</param>
     procedure CreatePlanningDocumentLevels(PlanDoc_PT: Record "BET FN Planning Document"; ShowConfirm_P: Boolean)
     var
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -2811,6 +3008,11 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         OnAfterCreatePlanningDocumentLevels(PlanDoc_PT, ShowConfirm_P, IsHandled);
     end;
 
+    /// <summary>
+    /// ReleasePlanDoc.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
+    /// <param name="ShowConfirm_P">Boolean.</param>
     procedure ReleasePlanDoc(PlanDoc_PT: Record "BET FN Planning Document"; ShowConfirm_P: Boolean);
     var
         PlanSetup_LT: Record "BET FN Planning Setup";
@@ -2849,6 +3051,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CreateForecastPlan.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     procedure CreateForecastPlan(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -2868,6 +3074,13 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         CopyPlanningDocument(PlanDoc_PT, false, true);
     end;
 
+    /// <summary>
+    /// CopyPlanningDocument.
+    /// </summary>
+    /// <param name="PlanDocSrc_PT">Record "BET FN Planning Document".</param>
+    /// <param name="UseConfirm_P">Boolean.</param>
+    /// <param name="CreateForecast_P">Boolean.</param>
+    /// <returns>Return value of type Code[20].</returns>
     procedure CopyPlanningDocument(PlanDocSrc_PT: Record "BET FN Planning Document"; UseConfirm_P: Boolean; CreateForecast_P: Boolean): Code[20]
     var
         LevelBufferDest_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -3059,6 +3272,11 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         exit(PlanDocNoNew_L);
     end;
 
+    /// <summary>
+    /// ReopenPlanDoc.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
+    /// <param name="ShowConfirm_P">Boolean.</param>
     procedure ReopenPlanDoc(PlanDoc_PT: Record "BET FN Planning Document"; ShowConfirm_P: Boolean)
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -3080,6 +3298,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanFunctions_LC.DeletePlanningEntries(PlanDoc_LT."No.");
     end;
 
+    /// <summary>
+    /// ImportPlanningValues.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     procedure ImportPlanningValues(PlanDoc_PT: Record "BET FN Planning Document")
     var
         IsHandled: Boolean;

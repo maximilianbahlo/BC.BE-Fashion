@@ -6,6 +6,12 @@ codeunit 5138719 "BET FN PstdPhysInvtRecHdr Func"
 {
 
 
+    /// <summary>
+    /// FindFirstAllowedRec_FN.
+    /// </summary>
+    /// <param name="PstdPhysInvtRecordHdr_PT">VAR Record "Pstd. Phys. Invt. Record Hdr".</param>
+    /// <param name="Which_P">Text[1024].</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure FindFirstAllowedRec_FN(var PstdPhysInvtRecordHdr_PT: Record "Pstd. Phys. Invt. Record Hdr"; Which_P: Text[1024]): Boolean
     var
         PostedPhysInvtRecHeader_LT: Record "Pstd. Phys. Invt. Record Hdr";
@@ -35,6 +41,12 @@ codeunit 5138719 "BET FN PstdPhysInvtRecHdr Func"
         exit(false);
     end;
 
+    /// <summary>
+    /// FindNextAllowedRec_FN.
+    /// </summary>
+    /// <param name="PstdPhysInvtRecordHdr_PT">VAR Record "Pstd. Phys. Invt. Record Hdr".</param>
+    /// <param name="Steps_P">Integer.</param>
+    /// <returns>Return value of type Integer.</returns>
     procedure FindNextAllowedRec_FN(var PstdPhysInvtRecordHdr_PT: Record "Pstd. Phys. Invt. Record Hdr"; Steps_P: Integer): Integer
     var
         PostedPhysInvtRecHeader_LT: Record "Pstd. Phys. Invt. Record Hdr";
@@ -60,6 +72,9 @@ codeunit 5138719 "BET FN PstdPhysInvtRecHdr Func"
         exit(RealSteps_L);
     end;
 
+    /// <summary>
+    /// ErrorIfUserIsNotWhseEmployee_FN.
+    /// </summary>
     procedure ErrorIfUserIsNotWhseEmployee_FN()
     var
         WhseEmployee_LT: Record "Warehouse Employee";

@@ -82,6 +82,10 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
         BusinessChartBufferGlobal.UpdateChart(CurrPage.Chart);
     end;
 
+    /// <summary>
+    /// UpdateData.
+    /// </summary>
+    /// <param name="BusinessChartBuffer">VAR Record "Business Chart Buffer".</param>
     procedure UpdateData(var BusinessChartBuffer: Record "Business Chart Buffer")
     var
         FromDate: array[12] of Date;
@@ -136,6 +140,10 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
         exit(Qty);
     end;
 
+    /// <summary>
+    /// DrillDown.
+    /// </summary>
+    /// <param name="BusinessChartBuffer">VAR Record "Business Chart Buffer".</param>
     procedure DrillDown(var BusinessChartBuffer: Record "Business Chart Buffer")
     var
         ValueEntry: Record "Value Entry";

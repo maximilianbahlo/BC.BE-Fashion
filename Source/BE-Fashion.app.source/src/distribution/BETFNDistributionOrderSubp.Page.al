@@ -400,7 +400,6 @@ page 5079294 "BET FN Distribution Order Subp"
     trigger OnAfterGetCurrRecord()
     begin
         // BEDAV DAN #790 ..
-        IsQuantityLineType_G := (Rec."Line Type" = Rec."Line Type"::Distribute) or (Rec."Line Type" = Rec."Line Type"::Branch);
 
         if xAttachedTo_G <> Rec."Attached to" then
             UpdateSizeCaption();
@@ -419,7 +418,6 @@ page 5079294 "BET FN Distribution Order Subp"
         GetDistributionRecRef();
         SetFieldsEditable();
         FieldEmphasize_G := Rec."Line Type" in [Rec."Line Type"::Inventory, Rec."Line Type"::Rest];
-        IsQuantityLineType_G := (Rec."Line Type" = Rec."Line Type"::Distribute) or (Rec."Line Type" = Rec."Line Type"::Branch);
         // ..BEDAV DAN #790
     end;
 
@@ -492,7 +490,6 @@ page 5079294 "BET FN Distribution Order Subp"
         Field30Editable_G: Boolean;
         Field30Visible_G: Boolean;
         FieldEmphasize_G: Boolean;
-        IsQuantityLineType_G: Boolean;
         LotEditable_G: Boolean;
         LotVisible_G: Boolean;
         OrderNoEditable_G: Boolean;
@@ -500,6 +497,9 @@ page 5079294 "BET FN Distribution Order Subp"
         xAttachedTo_G: Integer;
         Name_G: array[30] of Text[30];
 
+    /// <summary>
+    /// SetFieldsEditable.
+    /// </summary>
     procedure SetFieldsEditable()
     var
         Editable_L: Boolean;
@@ -543,6 +543,10 @@ page 5079294 "BET FN Distribution Order Subp"
         // ..BEDAV DAN #790
     end;
 
+    /// <summary>
+    /// UpdateLot.
+    /// </summary>
+    /// <param name="LP_Anzeige">Boolean.</param>
     procedure UpdateLot(LP_Anzeige: Boolean)
     begin
         LotVisible_G := LP_Anzeige;
@@ -554,12 +558,11 @@ page 5079294 "BET FN Distribution Order Subp"
     begin
         CurrPage.Update(false);
     end;
-
-    local procedure FieldOnAfterValidate()
-    begin
-        CurrPage.Update();
-    end;
-
+    /// <summary>
+    /// GetCaptionClassValue.
+    /// </summary>
+    /// <param name="FieldNo_P">Integer.</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetCaptionClassValue(FieldNo_P: Integer): Text
     begin
         // BEDAV USC 11.02.13..
@@ -608,6 +611,9 @@ page 5079294 "BET FN Distribution Order Subp"
         end;
     end;
 
+    /// <summary>
+    /// DisplaySizes.
+    /// </summary>
     procedure DisplaySizes()
     var
         IntegerBuffer_L: Integer;

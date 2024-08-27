@@ -81,7 +81,7 @@ page 5079206 "BET FN Assigned Size Runs"
             repeat
                 Delimiter_L := '  ';
                 if (StrLen(SizesAssigned_GT.Size) + StrLen(AllSizesText_G) + StrLen(Delimiter_L)) <= MaxStrLen(AllSizesText_G) then //FN ROP 11.06.18
-                    AllSizesText_G := AllSizesText_G + SizesAssigned_GT.Size + Delimiter_L;
+                    AllSizesText_G := CopyStr(AllSizesText_G + SizesAssigned_GT.Size + Delimiter_L, 1, MaxStrLen(AllSizesText_G));
             until SizesAssigned_GT.Next() = 0;
         AllSizesText_G := DelChr(AllSizesText_G, '>', ' ');
     end;
@@ -100,6 +100,10 @@ page 5079206 "BET FN Assigned Size Runs"
         SizesAssigned_GT: Record "BET FN Sizes Assigned";
         AllSizesText_G: Text[200];
 
+    /// <summary>
+    /// GetSelectionFilter.
+    /// </summary>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilter(): Text
     var
         BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";

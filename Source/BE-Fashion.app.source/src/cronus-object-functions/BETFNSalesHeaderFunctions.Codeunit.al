@@ -7,6 +7,10 @@ codeunit 5079400 "BET FN Sales Header Functions"
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
+    /// <summary>
+    /// InitSalesHeader_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
     procedure InitSalesHeader_FN(var SalesHeader_PT: Record "Sales Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -17,6 +21,10 @@ codeunit 5079400 "BET FN Sales Header Functions"
         OnAfterInitSalesHeader(SalesHeader_PT);
     end;
 
+    /// <summary>
+    /// SetModificationFieldsOnSalesHeader_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
     [Obsolete('#15009 Pending removal - fields will be replaced with System fields', '22.4')]
     procedure SetModificationFieldsOnSalesHeader_FN(var SalesHeader_PT: Record "Sales Header")
     begin
@@ -28,6 +36,12 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     end;
 
+    /// <summary>
+    /// UpdateSalesLineByChangedFieldName_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="ChangedFieldName_P">Text[100].</param>
     procedure UpdateSalesLineByChangedFieldName_FN(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; ChangedFieldName_P: Text[100])
     begin
         // beterna USC 01.02.2018
@@ -61,6 +75,10 @@ codeunit 5079400 "BET FN Sales Header Functions"
         end;
     end;
 
+    /// <summary>
+    /// CalculateReduce_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
     procedure CalculateReduce_FN(var SalesHeader_PT: Record "Sales Header")
     var
         SalesLine_LT: Record "Sales Line";
@@ -102,6 +120,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     end;
 
+    /// <summary>
+    /// SetNoStyle_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure SetNoStyle_FN(SalesHeader_PT: Record "Sales Header"): Text
     begin
         // beterna KWE 26.07.2019
@@ -111,6 +134,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
         exit('Standard');
     end;
 
+    /// <summary>
+    /// SetShipDateStyle_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure SetShipDateStyle_FN(SalesHeader_PT: Record "Sales Header"): Text
     begin
         // beterna KWE 26.07.2019
@@ -124,6 +152,19 @@ codeunit 5079400 "BET FN Sales Header Functions"
         exit('Standard');
     end;
 
+    /// <summary>
+    /// GetLastScanInformation_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="EAN_P">Code[20].</param>
+    /// <param name="LastScanItemNo_P">VAR Code[20].</param>
+    /// <param name="LastScanItemDescription_P">VAR Text[50].</param>
+    /// <param name="LastScanSize_P">VAR Code[10].</param>
+    /// <param name="LastScanColour_P">VAR Code[35].</param>
+    /// <param name="LastScanColourText_P">VAR Text[50].</param>
+    /// <param name="LastEAN_P">VAR Code[20].</param>
+    /// <param name="QtyScannedLastSKU_P">VAR Decimal.</param>
+    /// <param name="QtyTotalScanned_P">VAR Decimal.</param>
     procedure GetLastScanInformation_FN(SalesHeader_PT: Record "Sales Header"; EAN_P: Code[20]; var LastScanItemNo_P: Code[20]; var LastScanItemDescription_P: Text[50]; var LastScanSize_P: Code[10]; var LastScanColour_P: Code[35]; var LastScanColourText_P: Text[50]; var LastEAN_P: Code[20]; var QtyScannedLastSKU_P: Decimal; var QtyTotalScanned_P: Decimal)
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -149,7 +190,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
                 begin
                     EAN_LT.Get(EAN_P);
                     LastScanItemNo_P := EAN_LT."Item No.";
-                    LastScanItemDescription_P := EAN_LT.Description;
+                    LastScanItemDescription_P := CopyStr(EAN_LT.Description, 1, MaxStrLen(LastScanItemDescription_P));
                     LastScanSize_P := EAN_LT.Size;
                     LastScanColour_P := EAN_LT."Colour Code";  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
                     LastEAN_P := EAN_LT.Code;
@@ -158,7 +199,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
                 begin
                     IdentCard_LT.Get(EAN_P);
                     LastScanItemNo_P := IdentCard_LT."Item No.";
-                    LastScanItemDescription_P := IdentCard_LT.Description;
+                    LastScanItemDescription_P := CopyStr(IdentCard_LT.Description, 1, MaxStrLen(LastScanItemDescription_P));
                     LastScanSize_P := IdentCard_LT.Size;
                     LastScanColour_P := IdentCard_LT.Colour;  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
                     LastEAN_P := IdentCard_LT."No.";
@@ -187,6 +228,13 @@ codeunit 5079400 "BET FN Sales Header Functions"
         QtyTotalScanned_P := SalesLine_LT.Quantity;
     end;
 
+    /// <summary>
+    /// InsertSalesLineFromItemNo2_FN.
+    /// </summary>
+    /// <param name="ItemNo2_P">Code[20].</param>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="OpenMatrix_P">Boolean.</param>
+    /// <param name="ItemNo_P">Code[20].</param>
     procedure InsertSalesLineFromItemNo2_FN(var ItemNo2_P: Code[20]; SalesHeader_PT: Record "Sales Header"; OpenMatrix_P: Boolean; ItemNo_P: Code[20])
     var
         Item_LT: Record Item;
@@ -239,6 +287,12 @@ codeunit 5079400 "BET FN Sales Header Functions"
         end;
     end;
 
+    /// <summary>
+    /// PostMarkedDocuments_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="Print_P">Boolean.</param>
+    /// <param name="AskConfirm_P">Boolean.</param>
     procedure PostMarkedDocuments_FN(var SalesHeader_PT: Record "Sales Header"; Print_P: Boolean; AskConfirm_P: Boolean)
     var
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
@@ -280,6 +334,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
         until SalesHeader_PT.Next() = 0;
     end;
 
+    /// <summary>
+    /// IsReorder_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure IsReorder_FN(SalesHeader_PT: Record "Sales Header"): Boolean
     var
         OrderType_LT: Record "BET FN Order Type";
@@ -299,6 +358,10 @@ codeunit 5079400 "BET FN Sales Header Functions"
         exit(false);
     end;
 
+    /// <summary>
+    /// CheckSalesInvoiceOrCRMemoItemWithoutShipment_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
     procedure CheckSalesInvoiceOrCRMemoItemWithoutShipment_FN(SalesHeader_PT: Record "Sales Header")
     var
         Customer1_LT: Record Customer;
@@ -352,6 +415,10 @@ codeunit 5079400 "BET FN Sales Header Functions"
         end;
     end;
 
+    /// <summary>
+    /// UpdatePmtDiscDate_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
     procedure UpdatePmtDiscDate_FN(var SalesHeader_PT: Record "Sales Header")
     begin
         // beterna KWE 26.07.2019
@@ -363,6 +430,12 @@ codeunit 5079400 "BET FN Sales Header Functions"
                 SalesHeader_PT."Pmt. Discount Date" := SalesHeader_PT."Due Date";
     end;
 
+    /// <summary>
+    /// ErrorIfSalesLinesExist_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="ChangedFieldName_P">Text.</param>
+    /// <param name="CustomText_P">Text.</param>
     procedure ErrorIfSalesLinesExist_FN(SalesHeader_PT: Record "Sales Header"; ChangedFieldName_P: Text; CustomText_P: Text)
     var
         SalesLinesExistErr: Label 'You can not change field %1 on the sales header, because sales lines exists.', Comment = '%1';
@@ -376,6 +449,12 @@ codeunit 5079400 "BET FN Sales Header Functions"
             Error(SalesLinesExistErr + CustomText_P, ChangedFieldName_P);
     end;
 
+    /// <summary>
+    /// OnAfterValidatePromisedDeliveryDate_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="xSalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure OnAfterValidatePromisedDeliveryDate_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     var
         Ishandled: Boolean;
@@ -390,6 +469,12 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesHeader_PT.Validate(SalesHeader_PT."Shipment Date", SalesHeader_PT."Promised Delivery Date");
     end;
 
+    /// <summary>
+    /// UpdateShiptoCountryRegionCodeOnSalesLines.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="xSalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure UpdateShiptoCountryRegionCodeOnSalesLines(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     var
         SalesLine_LT: Record "Sales Line";
@@ -407,6 +492,12 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     end;
 
+    /// <summary>
+    /// ValidateValutaDays.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="xSalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure ValidateValutaDays(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 20.08.2019
@@ -416,6 +507,12 @@ codeunit 5079400 "BET FN Sales Header Functions"
             SalesHeader_PT.Validate(SalesHeader_PT."BET FN Value Date Days");
     end;
 
+    /// <summary>
+    /// ValidateValutaDays2.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="xSalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure ValidateValutaDays2(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 20.08.2019
@@ -424,14 +521,26 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesHeader_PT.Validate(SalesHeader_PT."BET FN Value Date Days");
     end;
 
+    /// <summary>
+    /// UpdateOrderDateOnSalesLines.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="xSalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure UpdateOrderDateOnSalesLines(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 20.08.2019
         // update "Order Date" on sales line
         // Übernommen aus TAB36 "Sales Header" Order Date - OnValidate().
-        SalesHeader_PT.UpdateSalesLines(SalesHeader_PT.FieldCaption(SalesHeader_PT."Order Date"), false);
+        SalesHeader_PT.UpdateSalesLines(CopyStr(SalesHeader_PT.FieldCaption(SalesHeader_PT."Order Date"), 1, 100), false);
     end;
 
+    /// <summary>
+    /// UpdateShipToCodeOnSalesLines.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="xSalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure UpdateShipToCodeOnSalesLines(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     var
         SalesLine_LT: Record "Sales Line";
@@ -449,14 +558,26 @@ codeunit 5079400 "BET FN Sales Header Functions"
             SalesLine_LT.ModifyAll("BET FN Ship To Code", SalesHeader_PT."Ship-to Code");
     end;
 
+    /// <summary>
+    /// UpdateDueDateOnSalesLines.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="xSalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure UpdateDueDateOnSalesLines(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 20.08.2019
         // update "Due Date"" on sales line
         // Übernommen aus TAB36 "Sales Header" Due Date - OnValidate().
-        SalesHeader_PT.UpdateSalesLines(SalesHeader_PT.FieldCaption(SalesHeader_PT."Due Date"), false);
+        SalesHeader_PT.UpdateSalesLines(CopyStr(SalesHeader_PT.FieldCaption(SalesHeader_PT."Due Date"), 1, 100), false);
     end;
 
+    /// <summary>
+    /// OnAfterValidateShipmentDate_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="xSalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure OnAfterValidateShipmentDate_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 20.08.2019
@@ -467,6 +588,12 @@ codeunit 5079400 "BET FN Sales Header Functions"
     end;
 
     #region [shadow-stock]
+    /// <summary>
+    /// OnAfterValidateShadowLocationCustomer_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="xSalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure OnAfterValidateShadowLocationCustomer_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer);
     var
         Customer: Record Customer;
@@ -502,6 +629,12 @@ codeunit 5079400 "BET FN Sales Header Functions"
             end;
     end;
 
+    /// <summary>
+    /// OnAfterValidateShadowLocationCode_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="xSalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure OnAfterValidateShadowLocationCode_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer);
     begin
         // beterna FD 27.01.2022
@@ -509,6 +642,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
             SalesHeader_PT.Validate("BET FN Shadow Loc Customer", SalesHeader_PT."BET FN Shadow Location Code" <> '');
     end;
 
+    /// <summary>
+    /// CheckTransferAndShadowCustomer.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="xSalesHeader_PT">VAR Record "Sales Header".</param>
     procedure CheckTransferAndShadowCustomer(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header");
     var
         ValueNotFalseErr: Label 'The value of the field "%1" of record "%2" must be false.', Comment = '%1 = Fieldcaption, %2 = RecordId';
@@ -523,6 +661,14 @@ codeunit 5079400 "BET FN Sales Header Functions"
     end;
     #endregion [shadow-stock]
 
+    /// <summary>
+    /// CalcDueDate2_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="xSalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="CalledByFieldNo_P">Integer.</param>
+    /// <param name="CallingFieldNo_P">Integer.</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure CalcDueDate2_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CalledByFieldNo_P: Integer; CallingFieldNo_P: Integer; var IsHandled_P: Boolean)
     var
         PaymentTerms_LT: Record "Payment Terms";
@@ -541,6 +687,14 @@ codeunit 5079400 "BET FN Sales Header Functions"
         IsHandled_P := true;
     end;
 
+    /// <summary>
+    /// CalcPmtDiscDate_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="xSalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="CalledByFieldNo_P">Integer.</param>
+    /// <param name="CallingFieldNo_P">Integer.</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure CalcPmtDiscDate_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CalledByFieldNo_P: Integer; CallingFieldNo_P: Integer; var IsHandled_P: Boolean)
     var
         PaymentTerms_LT: Record "Payment Terms";
@@ -561,6 +715,13 @@ codeunit 5079400 "BET FN Sales Header Functions"
         IsHandled_P := true;
     end;
 
+    /// <summary>
+    /// CalcDueDate_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="xSalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure CalcDueDate_FN(var SalesHeader_PT: Record "Sales Header"; xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer; var IsHandled_P: Boolean)
     var
         DueDateCalcStartingDate_L: Date;
@@ -576,6 +737,10 @@ codeunit 5079400 "BET FN Sales Header Functions"
         IsHandled_P := true;
     end;
 
+    /// <summary>
+    /// SetDeletedManually.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
     procedure SetDeletedManually(var SalesHeader_PT: Record "Sales Header")
     begin
         // beterna SKe 02.09.2019
@@ -584,6 +749,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
             SalesHeader_PT."BET FN Deleted Manually" := true;
     end;
 
+    /// <summary>
+    /// SetBlockOrderFromCustomer.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="Customer_PT">Record Customer.</param>
     [Obsolete('replaced by BETFNBlockOrderMgt.SetBlockOrderFromCustomer()', '23.1')]
     procedure SetBlockOrderFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     var
@@ -593,6 +763,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
         BETFNBlockOrderMgt.SetBlockOrderFromCustomer(SalesHeader_PT, Customer_PT);
     end;
 
+    /// <summary>
+    /// SetShipToCountryRegionCodeFromCustomer.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="Customer_PT">Record Customer.</param>
     procedure SetShipToCountryRegionCodeFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // beterna SKe 02.09.2019
@@ -602,6 +777,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
         // end;
     end;
 
+    /// <summary>
+    /// SetPriorityFromCustomer.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="Customer_PT">Record Customer.</param>
     procedure SetPriorityFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // beterna SKe 02.09.2019
@@ -609,6 +789,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesHeader_PT."BET FN Priority" := Customer_PT.Priority;
     end;
 
+    /// <summary>
+    /// SetCustomerTypeFromCustomer.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="Customer_PT">Record Customer.</param>
     procedure SetCustomerTypeFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // beterna SKe 02.09.2019
@@ -616,6 +801,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesHeader_PT."BET FN Customer Type" := Customer_PT."BET FN Customer Type";
     end;
 
+    /// <summary>
+    /// SetBusinessTypeFromCustomer.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="Customer_PT">Record Customer.</param>
     procedure SetBusinessTypeFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // beterna SKe 02.09.2019
@@ -623,6 +813,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesHeader_PT."BET FN Business Type" := Customer_PT."BET FN Business Type";
     end;
 
+    /// <summary>
+    /// SetInvoiceSettingsFromCustomer.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="Customer_PT">Record Customer.</param>
     procedure SetInvoiceSettingsFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // beterna SKe 02.09.2019
@@ -630,6 +825,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesHeader_PT."BET FN Invoice Copies" := Customer_PT."Invoice Copies";
     end;
 
+    /// <summary>
+    /// SetAgentNoFromCustomer.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="Customer_PT">Record Customer.</param>
     procedure SetAgentNoFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // beterna SKe 02.09.2019
@@ -637,6 +837,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesHeader_PT.Validate(SalesHeader_PT."BET FN Agent No", Customer_PT."BET FN Agent No");
     end;
 
+    /// <summary>
+    /// SetSupplierConditionFromCustomer.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="Customer_PT">Record Customer.</param>
     procedure SetSupplierConditionFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // beterna SKe 02.09.2019
@@ -645,6 +850,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
             SalesHeader_PT.Validate(SalesHeader_PT."BET FN Supplier Condition", Customer_PT."BET FN Def Condition");
     end;
 
+    /// <summary>
+    /// SetDefShipToAddrFromCustomer.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="Customer_PT">Record Customer.</param>
     [Obsolete('replaced by Standard', '23.5')]
     procedure SetDefShipToAddrFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
@@ -654,6 +864,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
             SalesHeader_PT.Validate(SalesHeader_PT."Ship-to Code", Customer_PT."BET FN Def Ship To Address");
     end;
 
+    /// <summary>
+    /// SetWhseShipSettingsFromCustomer.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="Customer_PT">Record Customer.</param>
     procedure SetWhseShipSettingsFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // beterna SKe 02.09.2019
@@ -664,6 +879,10 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     end;
 
+    /// <summary>
+    /// CheckIfShipToAddressesExist.
+    /// </summary>
+    /// <param name="Customer_PT">Record Customer.</param>
     procedure CheckIfShipToAddressesExist(Customer_PT: Record Customer)
     var
         ShiptoAddress_LT: Record "Ship-to Address";
@@ -681,6 +900,12 @@ codeunit 5079400 "BET FN Sales Header Functions"
         end;
     end;
 
+    /// <summary>
+    /// ClearSupplierCondition.
+    /// </summary>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="xSalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="Customer_PT">Record Customer.</param>
     procedure ClearSupplierCondition(SalesHeader_PT: Record "Sales Header"; xSalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // beterna SKe 03.09.2019
@@ -692,6 +917,13 @@ codeunit 5079400 "BET FN Sales Header Functions"
                 SalesHeader_PT.Validate(SalesHeader_PT."BET FN Supplier Condition", '');
     end;
 
+    /// <summary>
+    /// SkipUpdateAmounts.
+    /// </summary>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="xSalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure SkipUpdateAmounts(SalesHeader_PT: Record "Sales Header"; xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer; var IsHandled_P: Boolean)
     begin
         // beterna SKe 04.09.2019
@@ -701,6 +933,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
             IsHandled_P := true;
     end;
 
+    /// <summary>
+    /// SkipCheckCreditLimit.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure SkipCheckCreditLimit(var SalesHeader_PT: Record "Sales Header"; var IsHandled_P: Boolean)
     begin
         // beterna SKe 05.09.2019
@@ -708,6 +945,12 @@ codeunit 5079400 "BET FN Sales Header Functions"
         IsHandled_P := true;
     end;
 
+    /// <summary>
+    /// CheckSeasonColour.
+    /// </summary>
+    /// <param name="Type_P">Option.</param>
+    /// <param name="OrderType_P">Code[10].</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckSeasonColour(Type_P: Option; OrderType_P: Code[10]): Boolean
     var
         OrderType_LT: Record "BET FN Order Type";
@@ -826,13 +1069,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         end;
     end;
 
-    /// <summary>
-    /// Adds additional Dimension source table(s) on a Sales Header, called by Subscriber OnAfterCreateDimTableIDs.
-    /// </summary>
-    /// <param name="SalesHeader">Sales Header to create the Dimension Set ID for.</param>
-    /// <param name="CallingFieldNo">CurrFieldNo.</param>
-    /// <param name="TableID">Integer array of relevant table numbers.</param>
-    /// <param name="No">Code array of relevant field values.</param>
     [Obsolete('#27354 Pending removal - Replaced by procedure OnAfterInitDefaultDimensionSources_FN() in codeunit Sales Header Functions', '22.5')]
     procedure OnAfterCreateDimTableIDs_FN(var SalesHeader: Record "Sales Header"; CallingFieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
     var

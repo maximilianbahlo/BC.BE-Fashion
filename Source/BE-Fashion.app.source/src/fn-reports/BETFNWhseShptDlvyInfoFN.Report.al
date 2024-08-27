@@ -289,13 +289,13 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
 
                                 if TempPrintMatrixContainer_GTT."Order No." <> '' then
                                     if SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, TempPrintMatrixContainer_GTT."Order No.") then
-                                        CustOrderNo_G := SalesHeader_LT."External Document No."
+                                        CustOrderNo_G := CopyStr(SalesHeader_LT."External Document No.", 1, MaxStrLen(CustOrderNo_G))
                                     else begin
                                         SalesHeaderArchive_LT.Reset();
                                         SalesHeaderArchive_LT.SetRange("Document Type", SalesHeaderArchive_LT."Document Type"::Order);
                                         SalesHeaderArchive_LT.SetRange("No.", TempPrintMatrixContainer_GTT."Order No.");
                                         if SalesHeaderArchive_LT.FindFirst() then
-                                            CustOrderNo_G := SalesHeaderArchive_LT."External Document No.";
+                                            CustOrderNo_G := CopyStr(SalesHeaderArchive_LT."External Document No.", 1, MaxStrLen(CustOrderNo_G));
                                     end;
 
                                 SizeRun_G := '';
@@ -363,12 +363,9 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
                     Clear(Cust);
 
                 FormatAddr.SalesHeaderShipTo(ShipToAddr, CustAddr, SalesHeader_GT); //BEDAV HW 12.09.16 +CustAddr
-                ShowShippingAddr := SalesHeader_GT."Sell-to Customer No." <> SalesHeader_GT."Bill-to Customer No.";
                 for i := 1 to ArrayLen(ShipToAddr) do
                     if ShipToAddr[i] <> CustAddr[i] then
-                        ShowShippingAddr := true;
-
-                TempPrintMatrixContainer_GTT.Reset();
+                        TempPrintMatrixContainer_GTT.Reset();
                 TempPrintMatrixContainer_GTT.DeleteAll();
                 TempPrintMatrixContainerEntr_GTT.Reset();
                 TempPrintMatrixContainerEntr_GTT.DeleteAll();
@@ -386,13 +383,6 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
 
                 UserSetup_GT.Reset();
                 Agent_LT.Reset();
-
-                DueDate_G := 0D;
-                PmtDiscountDate_G := 0D;
-                PmtDicountAmount_G := 0;
-                AmountInclVat_G := 0;
-                DueDate_G := SalesHeader_GT."Due Date";
-                PmtDiscountDate_G := SalesHeader_GT."Pmt. Discount Date";
 
                 Country_GT.Reset();
                 if Country_GT.Get(SalesHeader_GT."Bill-to Country/Region Code") then;
@@ -520,15 +510,10 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
         VatBusPostGrp_GT: Record "VAT Business Posting Group";
         FormatAddr: Codeunit "Format Address";
         FirstLine_G: Boolean;
-        ShowShippingAddr: Boolean;
         CurrencyText_G: Code[10];
         CustOrderNo_G: Code[20];
         SizeRun_G: Code[20];
-        DueDate_G: Date;
-        PmtDiscountDate_G: Date;
-        AmountInclVat_G: Decimal;
         LineAmount_G: Decimal;
-        PmtDicountAmount_G: Decimal;
         TotalAmountDocument_G: Decimal;
         TotalAmountIncVatDocument_G: Decimal;
         TotalQtyItemDocument_G: Decimal;

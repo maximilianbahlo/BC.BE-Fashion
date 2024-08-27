@@ -89,6 +89,9 @@ table 5079265 "BET FN Opening Times"
     end;
 
 
+    /// <summary>
+    /// CalculateHours.
+    /// </summary>
     procedure CalculateHours()
     begin
         Hours := 0;

@@ -10,6 +10,12 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         BETFNMDEGeneralMgtGlobal: Codeunit "BET FN MDE General Mgt";
 
+    /// <summary>
+    /// InitMDEProcessFromMultiOrder.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
+    /// <param name="PickingCarriageHeader_PT">VAR Record "BET FN Picking Carriage Header".</param>
+    /// <param name="WarehouseActivityHeader_PT">VAR Record "Warehouse Activity Header".</param>
     procedure InitMDEProcessFromMultiOrder(var MDEProcess_PT: Record "BET FN MDE Process"; var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"; var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
     var
         MDEPickWhseMgt_LC: Codeunit "BET FN MDE Pick Whse Mgt";
@@ -42,11 +48,11 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                     DeletePackagesForPickingCarriage(PickingCarriageHeader_PT);
                     // Kommissionierung erstellen
                     if WarehouseActivityHeader_PT."No." = '' then begin
-                        MDEProcess_PT."Source Document No." := CollectWhseShipmentsForMultiPicking(PickingCarriageHeader_PT, MDEProcess_PT."Location Code");
+                        MDEProcess_PT."Source Document No." := CollectWhseShipmentsForMultiPicking(PickingCarriageHeader_PT, CopyStr(MDEProcess_PT."Location Code", 1, 10));
                         WarehouseActivityHeader_PT.Get(WarehouseActivityHeader_PT.Type::Pick, MDEProcess_PT."Source Document No.");
                     end;
 
-                    PickingCarriageHeader_PT."User-ID Picking" := UserId;
+                    PickingCarriageHeader_PT."User-ID Picking" := CopyStr(UserId, 1, MaxStrLen(PickingCarriageHeader_PT."User-ID Picking"));
                     PickingCarriageHeader_PT.Modify();
                 end;
             PickingCarriageHeader_PT.Status::Picking:
@@ -74,6 +80,13 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
     #region Lookup
 
+    /// <summary>
+    /// LookupPickingCarriage.
+    /// </summary>
+    /// <param name="PickingCarriageHeader_PT">VAR Record "BET FN Picking Carriage Header".</param>
+    /// <param name="InputBarcode_P">Text.</param>
+    /// <param name="Type_P">Option "Multi Order","One Item Order",,,,,All.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure LookupPickingCarriage(var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"; InputBarcode_P: Text; Type_P: Option "Multi Order","One Item Order",,,,,All): Boolean
     begin
         if Type_P <> Type_P::All then
@@ -113,6 +126,13 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     end;
 
 
+    /// <summary>
+    /// LookUpBarCode.
+    /// </summary>
+    /// <param name="EAN_PT">VAR Record "BET FN EAN".</param>
+    /// <param name="Item_PT">VAR Record Item.</param>
+    /// <param name="InputBarcode_P">Text.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure LookUpBarCode(var EAN_PT: Record "BET FN EAN"; var Item_PT: Record Item; InputBarcode_P: Text): Boolean
     var
         EAN_LT: Record "BET FN EAN";
@@ -144,6 +164,12 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     end;
 
 
+    /// <summary>
+    /// LookupContainerNo.
+    /// </summary>
+    /// <param name="PickingCarriageLine_PT">VAR Record "BET FN Picking Carriage Line".</param>
+    /// <param name="InputBarcode_P">Text.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure LookupContainerNo(var PickingCarriageLine_PT: Record "BET FN Picking Carriage Line"; InputBarcode_P: Text): Boolean
     begin
         if InputBarcode_P <> '' then begin
@@ -164,6 +190,12 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
     #region Process
 
+    /// <summary>
+    /// FindWhseActivitityPerPickingCarriage.
+    /// </summary>
+    /// <param name="WarehouseActivityHeader_PT">Record "Warehouse Activity Header".</param>
+    /// <param name="PickingCarriageHeader_PT">Record "BET FN Picking Carriage Header".</param>
+    /// <returns>Return value of type Code[20].</returns>
     procedure FindWhseActivitityPerPickingCarriage(WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"): Code[20]
     var
         WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
@@ -174,7 +206,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
             WarehouseActivityHeader_LT.SetRange("No.", WarehouseActivityHeader_PT."No.");
 
         WarehouseActivityHeader_LT.SetRange("BET FN Picking Carriage No", PickingCarriageHeader_PT."No.");
-        WarehouseActivityHeader_LT.FindSet();
+        WarehouseActivityHeader_LT.FindFirst();
         if PickingCarriageHeader_PT."User-ID Picking" <> UserId then
             Error(PickCarrInUseErr, PickingCarriageHeader_PT."User-ID Picking", WarehouseActivityHeader_LT."No.");
 
@@ -182,6 +214,12 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     end;
 
 
+    /// <summary>
+    /// FindContainerNoFromBarCode.
+    /// </summary>
+    /// <param name="PickingCarriageLine_PT">VAR Record "BET FN Picking Carriage Line".</param>
+    /// <param name="InputBarcode_P">Text.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure FindContainerNoFromBarCode(var PickingCarriageLine_PT: Record "BET FN Picking Carriage Line"; InputBarcode_P: Text): Boolean
     begin
         if InputBarcode_P = '' then begin
@@ -203,6 +241,12 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     end;
 
 
+    /// <summary>
+    /// FindPickingCarriageFromContainerNo.
+    /// </summary>
+    /// <param name="PickingCarriageHeader_PT">VAR Record "BET FN Picking Carriage Header".</param>
+    /// <param name="InputBarcode_P">Text.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure FindPickingCarriageFromContainerNo(var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"; InputBarcode_P: Text): Boolean
     var
         PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
@@ -218,7 +262,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         Clear(PickingCarriageLine_LT);
         PickingCarriageLine_LT.SetCurrentKey(Barcode);
         PickingCarriageLine_LT.SetRange(Barcode, InputBarcode_P);
-        if not PickingCarriageLine_LT.FindSet() then begin
+        if not PickingCarriageLine_LT.FindFirst() then begin
             Clear(PickingCarriageHeader_PT);
             exit(false);
         end;
@@ -230,6 +274,14 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     end;
 
 
+    /// <summary>
+    /// CheckAllPickLinesHasAContainerNo.
+    /// </summary>
+    /// <param name="WarehouseActivityHeader_PT">VAR Record "Warehouse Activity Header".</param>
+    /// <param name="PickingCarriageHeader_PT">Record "BET FN Picking Carriage Header".</param>
+    /// <param name="OnlyCheck_P">Boolean.</param>
+    /// <param name="ShowError_P">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckAllPickLinesHasAContainerNo(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"; OnlyCheck_P: Boolean; ShowError_P: Boolean): Boolean
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -358,7 +410,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                     PickingCarriageLine_LT.SetRange("Document No.", PickingCarriageHeader_PT."No.");
                     PickingCarriageLine_LT.FindSet();
                     repeat
-                        CurrContainerNo_L := PickingCarriageLine_LT.Barcode;
+                        CurrContainerNo_L := CopyStr(PickingCarriageLine_LT.Barcode, 1, MaxStrLen(CurrContainerNo_L));
                         IsContainerNoUsedInWhseActLine(WarehouseActivityHeader_PT, CurrContainerNo_L);//harter Fehler, sollte nicht sein!
                         UpdateWarehouseActivityLine_LT.SetRange("BET FN Picking Container No", '');
                         if IsContainerNoFreeForCurrDocument(CurrContainerNo_L, TempPickingCarriageHeader_LTT) then begin
@@ -416,6 +468,10 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
     #region Pakete
 
+    /// <summary>
+    /// DeletePackagesForPickingCarriage.
+    /// </summary>
+    /// <param name="PickingCarriageHeader_PT">Record "BET FN Picking Carriage Header".</param>
     procedure DeletePackagesForPickingCarriage(PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header")
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -441,6 +497,14 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     end;
 
 
+    /// <summary>
+    /// FindOrCreatePackageForContainer.
+    /// </summary>
+    /// <param name="PackageHeader_PT">VAR Record "BET FN Package Header".</param>
+    /// <param name="WarehouseShipmentNo_P">Code[20].</param>
+    /// <param name="WarehouseActivityNo_P">Code[20].</param>
+    /// <param name="PickingCarriageNo_P">Code[10].</param>
+    /// <param name="PickingContainerNo_P">Code[10].</param>
     procedure FindOrCreatePackageForContainer(var PackageHeader_PT: Record "BET FN Package Header"; WarehouseShipmentNo_P: Code[20]; WarehouseActivityNo_P: Code[20]; PickingCarriageNo_P: Code[10]; PickingContainerNo_P: Code[10])
     var
         PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
@@ -475,6 +539,12 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
     #region create multi picking document
 
+    /// <summary>
+    /// CollectWhseShipmentsForMultiPicking.
+    /// </summary>
+    /// <param name="PickingCarriageHeader_PT">VAR Record "BET FN Picking Carriage Header".</param>
+    /// <param name="LocationCode_P">Code[10].</param>
+    /// <returns>Return value of type Code[20].</returns>
     procedure CollectWhseShipmentsForMultiPicking(var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"; LocationCode_P: Code[10]): Code[20]
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
@@ -544,6 +614,11 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         exit('');
     end;
 
+    /// <summary>
+    /// WhseShipmentAlreadyInMultiPicking.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">Record "Warehouse Shipment Header".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure WhseShipmentAlreadyInMultiPicking(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"): Boolean
     var
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
@@ -559,6 +634,11 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
             exit(true);
     end;
 
+    /// <summary>
+    /// AddWhseShptHeader.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PTT">Temporary VAR Record "Warehouse Shipment Header".</param>
+    /// <param name="WarehouseShipmentHeader_LT">Record "Warehouse Shipment Header".</param>
     procedure AddWhseShptHeader(var WarehouseShipmentHeader_PTT: Record "Warehouse Shipment Header" temporary; WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header")
     begin
         if not WarehouseShipmentHeader_PTT.Get(WarehouseShipmentHeader_LT."No.") then begin
@@ -569,6 +649,12 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CreateWhsePickFromWhseWorksheetLine.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PTT">Temporary VAR Record "Warehouse Shipment Header".</param>
+    /// <param name="LocationCode_P">Code[10].</param>
+    /// <returns>Return value of type Code[20].</returns>
     procedure CreateWhsePickFromWhseWorksheetLine(var WarehouseShipmentHeader_PTT: Record "Warehouse Shipment Header" temporary; LocationCode_P: Code[10]): Code[20]
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -613,6 +699,10 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
     #region Calc Multi
 
+    /// <summary>
+    /// CheckAndCalculatePickingTypInWhseShipment.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">VAR Record "Warehouse Shipment Header".</param>
     procedure CheckAndCalculatePickingTypInWhseShipment(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
@@ -654,6 +744,12 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
     #region misc
 
+    /// <summary>
+    /// FindCurrentActivityLine.
+    /// </summary>
+    /// <param name="MDEProcess_PTT">Record "BET FN MDE Process".</param>
+    /// <param name="WarehouseActivityLine_PT">VAR Record "Warehouse Activity Line".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure FindCurrentActivityLine(MDEProcess_PTT: Record "BET FN MDE Process"; var WarehouseActivityLine_PT: Record "Warehouse Activity Line"): Boolean
     begin
         if not WarehouseActivityLine_PT.Get(MDEProcess_PTT."Source Document Type", MDEProcess_PTT."Source Document No.", MDEProcess_PTT."Next Source Document Line No.") then begin
@@ -664,6 +760,10 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     end;
 
 
+    /// <summary>
+    /// DeletePickingCarriage.
+    /// </summary>
+    /// <param name="WarehouseActivityHeader_PT">Record "Warehouse Activity Header".</param>
     procedure DeletePickingCarriage(WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
     var
         PickingCarriageHeader_LT: Record "BET FN Picking Carriage Header";
@@ -696,6 +796,13 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
     #region RePack PC
 
+    /// <summary>
+    /// RePackContainer.
+    /// </summary>
+    /// <param name="ContainerNo_P">Code[20].</param>
+    /// <param name="PackageType_P">Code[10].</param>
+    /// <param name="WarehouseShipmentNo_P">Code[20].</param>
+    /// <returns>Return value of type Code[20].</returns>
     procedure RePackContainer(ContainerNo_P: Code[20]; PackageType_P: Code[10]; WarehouseShipmentNo_P: Code[20]): Code[20]
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -769,6 +876,8 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     /// Process Scan from MDE Pick Multi Order Page
     /// </summary>
     /// <param name="TempBETFNMDEProcess"></param>
+    /// <param name="BETFNPickingCarriageHeader">VAR Record "BET FN Picking Carriage Header".</param>
+    /// <param name="WarehouseActivityHeader">VAR Record "Warehouse Activity Header".</param>
     /// <param name="Value"></param>
     /// <param name="ErrorText"></param>
     /// <returns>true, if scanned input was processed, false if not</returns>
@@ -786,7 +895,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
         BETFNMDEScannedValue := BETFNMDEGeneralMgtGlobal.WhatIsScanned(Value);
 
-        TempBETFNMDEProcess."Scan Input" := Value;
+        TempBETFNMDEProcess."Scan Input" := CopyStr(Value, 1, MaxStrLen(TempBETFNMDEProcess."Scan Input"));
 
         case BETFNMDEScannedValue of
             "BET FN MDE Scanned Value"::"Picking Trolley":
@@ -826,7 +935,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     local procedure ScanPickingCarriage(var BETFNPickingCarriageHeader: Record "BET FN Picking Carriage Header"
                                         ; var WarehouseActivityHeader: Record "Warehouse Activity Header"
                                         ; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary
-                                        ; var Value_P: Text): Boolean
+                                        ; Value_P: Text): Boolean
     begin
         if not LookupPickingCarriage(BETFNPickingCarriageHeader, Value_P, 0) then
             exit(false);

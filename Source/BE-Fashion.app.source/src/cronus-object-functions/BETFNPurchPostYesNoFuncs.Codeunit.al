@@ -6,6 +6,12 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
 {
 
 
+    /// <summary>
+    /// PurchPostYesNo_FN.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="HideDialog_P">Boolean.</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure PurchPostYesNo_FN(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean; var IsHandled_P: Boolean)
     var
         BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
@@ -95,7 +101,7 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
         exit(true);
     end;
 
-    local procedure AskConfirmIC_FN(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean): Boolean
+    local procedure AskConfirmIC_FN(var PurchaseHeader_PT: Record "Purchase Header"; HideDialog_P: Boolean): Boolean
     var
         ConfirmManagement: Codeunit "Confirm Management";
         PostConfirmQst: Label 'Do you want to post the %1?', Comment = '%1 = Document Type';
@@ -116,6 +122,12 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
         exit(true);
     end;
 
+    /// <summary>
+    /// OnRunPreview.
+    /// </summary>
+    /// <param name="RecVariant">Variant.</param>
+    /// <param name="Result">VAR Boolean.</param>
+    /// <param name="IsHandled">VAR Boolean.</param>
     procedure OnRunPreview(RecVariant: Variant; var Result: Boolean; var IsHandled: Boolean)
     var
         PurchaseHeader: Record "Purchase Header";

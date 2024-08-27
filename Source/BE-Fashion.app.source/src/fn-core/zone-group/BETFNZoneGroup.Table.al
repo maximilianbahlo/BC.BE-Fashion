@@ -42,6 +42,12 @@ table 5232654 "BET FN Zone Group"
     {
     }
 
+    /// <summary>
+    /// GetZoneFilter.
+    /// </summary>
+    /// <param name="ZoneGroupCode_P">Code[10].</param>
+    /// <param name="CompanyName_P">Text[30].</param>
+    /// <returns>Return variable ZoneFilter_P of type Text[250].</returns>
     procedure GetZoneFilter(ZoneGroupCode_P: Code[10]; CompanyName_P: Text[30]) ZoneFilter_P: Text[250]
     var
         ZoneAssigned_LT: Record "BET FN Zone Assigned";

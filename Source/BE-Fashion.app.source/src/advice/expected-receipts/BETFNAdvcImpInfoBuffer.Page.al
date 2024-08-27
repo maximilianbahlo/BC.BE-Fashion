@@ -12,6 +12,7 @@ page 5407735 "BET FN Advc Imp Info Buffer"
     SourceTableTemporary = true;
     SourceTableView = sorting("Expected Receipt Date");
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {
@@ -332,6 +333,10 @@ page 5407735 "BET FN Advc Imp Info Buffer"
         CalcDate_Lbl: Label '<-5d>';
         DateStyleExpr_G: Text;
 
+    /// <summary>
+    /// SetRecords.
+    /// </summary>
+    /// <param name="AdviceInformationBuffer_PTT">Temporary VAR Record "BET FN Advc Info Buffer MDE".</param>
     procedure SetRecords(var AdviceInformationBuffer_PTT: Record "BET FN Advc Info Buffer MDE" temporary)
     begin
         if AdviceInformationBuffer_PTT.FindSet() then

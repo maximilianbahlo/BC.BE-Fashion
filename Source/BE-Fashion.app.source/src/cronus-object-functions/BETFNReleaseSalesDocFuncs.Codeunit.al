@@ -6,6 +6,10 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
 {
 
 
+    /// <summary>
+    /// GeneralFNChecks.
+    /// </summary>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
     procedure GeneralFNChecks(SalesHeader_PT: Record "Sales Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -24,6 +28,10 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         // InventorySetup_LT.TestField("Location Mandatory",true);
     end;
 
+    /// <summary>
+    /// CheckExistsNotExplodeCombiItems_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
     procedure CheckExistsNotExplodeCombiItems_FN(var SalesHeader_PT: Record "Sales Header")
     var
         BOMComponent_LT: Record "BOM Component";
@@ -51,6 +59,10 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
             until SalesLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CheckPriceExists_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
     procedure CheckPriceExists_FN(SalesHeader_PT: Record "Sales Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -89,6 +101,10 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         end;
     end;
 
+    /// <summary>
+    /// UpdateWhseShipment_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
     procedure UpdateWhseShipment_FN(SalesHeader_PT: Record "Sales Header")
     var
         SalesLine_LT: Record "Sales Line";
@@ -117,6 +133,11 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
 
     end;
 
+    /// <summary>
+    /// SetStatusOnSalesLinesOnRelease.
+    /// </summary>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="LinesWereModified_P">VAR Boolean.</param>
     procedure SetStatusOnSalesLinesOnRelease(SalesHeader_PT: Record "Sales Header"; var LinesWereModified_P: Boolean)
     var
         SalesLine_LT: Record "Sales Line";
@@ -131,6 +152,10 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         LinesWereModified_P := true;  // BEDAV DAN 18.10.16
     end;
 
+    /// <summary>
+    /// SetStatusOnSalesLinesOnReopen.
+    /// </summary>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
     procedure SetStatusOnSalesLinesOnReopen(SalesHeader_PT: Record "Sales Header")
     var
         SalesLine_LT: Record "Sales Line";
@@ -144,6 +169,10 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         SalesLine_LT.ModifyAll("BET FN Status", SalesHeader_PT.Status);
     end;
 
+    /// <summary>
+    /// SetICSourceCompanyInSalesDoc.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
     procedure SetICSourceCompanyInSalesDoc(var SalesHeader_PT: Record "Sales Header")
     var
         ICPartner_LT: Record "IC Partner";
@@ -154,11 +183,15 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         if (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::Invoice, SalesHeader_PT."Document Type"::"Credit Memo"]) and
                (SalesHeader_PT."Sell-to IC Partner Code" <> '') then begin
             ICPostingMgt_LC.GetICPartner(SalesHeader_PT."Sell-to IC Partner Code", ICPartner_LT);
-            SalesHeader_PT."BET FN Intercompany Source Co" := ICPartner_LT."Inbox Details";
+            SalesHeader_PT."BET FN Intercompany Source Co" := CopyStr(ICPartner_LT."Inbox Details", 1, MaxStrLen(SalesHeader_PT."BET FN Intercompany Source Co"));
             SalesHeader_PT.Modify();
         end;
     end;
 
+    /// <summary>
+    /// CheckIfUnpostedPrepaymentExists.
+    /// </summary>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
     procedure CheckIfUnpostedPrepaymentExists(SalesHeader_PT: Record "Sales Header")
     var
         Location_LT: Record Location;
@@ -177,6 +210,12 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         // ...beterna MTH 28.08.18
     end;
 
+    /// <summary>
+    /// OnPerformManualReleaseOnBeforeTestSalesPrepayment.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
+    /// <param name="PreviewMode">Boolean.</param>
+    /// <param name="IsHandled">VAR Boolean.</param>
     procedure OnPerformManualReleaseOnBeforeTestSalesPrepayment(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var IsHandled: Boolean)
     var
         Location: Record Location;
@@ -188,6 +227,12 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
         end;
     end;
 
+    /// <summary>
+    /// OnCodeOnAfterCalcShouldSetStatusPrepayment.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
+    /// <param name="PreviewMode">Boolean.</param>
+    /// <param name="ShouldSetStatusPrepayment">Boolean.</param>
     procedure OnCodeOnAfterCalcShouldSetStatusPrepayment(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var ShouldSetStatusPrepayment: Boolean)
     var
         SalesLineDummy: Record "Sales Line";
@@ -197,6 +242,10 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
             ReleaseSalesDocument.CalcAndUpdateVATOnLines(SalesHeader, SalesLineDummy);
     end;
 
+    /// <summary>
+    /// SetSkipCheckReleaseRestrictions.
+    /// </summary>
+    /// <param name="SkipCheckReleaseRestrictionsParam">Boolean.</param>
     procedure SetSkipCheckReleaseRestrictions(SkipCheckReleaseRestrictionsParam: Boolean)
     begin
         SkipCheckReleaseRestrictions := SkipCheckReleaseRestrictionsParam;

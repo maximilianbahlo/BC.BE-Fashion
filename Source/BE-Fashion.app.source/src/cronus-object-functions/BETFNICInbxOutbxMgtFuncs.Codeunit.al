@@ -6,6 +6,11 @@ codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
 {
 
 
+    /// <summary>
+    /// DisableCreateOutboxSalesInvTrans.
+    /// </summary>
+    /// <param name="SalesInvHdr">VAR Record "Sales Invoice Header".</param>
+    /// <param name="IsHandled">VAR Boolean.</param>
     procedure DisableCreateOutboxSalesInvTrans(var SalesInvHdr: Record "Sales Invoice Header"; var IsHandled: Boolean)
     var
         ICSetup_LT: Record "BET FN Intercompany Setup";
@@ -18,6 +23,11 @@ codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
             IsHandled := false;
     end;
 
+    /// <summary>
+    /// DisableCreateOutboxSalesCrMemoTrans.
+    /// </summary>
+    /// <param name="SalesCrMemoHdr">VAR Record "Sales Cr.Memo Header".</param>
+    /// <param name="IsHandled">VAR Boolean.</param>
     procedure DisableCreateOutboxSalesCrMemoTrans(var SalesCrMemoHdr: Record "Sales Cr.Memo Header"; var IsHandled: Boolean)
     var
         ICSetup_LT: Record "BET FN Intercompany Setup";
@@ -30,6 +40,11 @@ codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
             IsHandled := false;
     end;
 
+    /// <summary>
+    /// FillFNFieldsInOutboxTransToInbox.
+    /// </summary>
+    /// <param name="ICOutboxTrans_PT">Record "IC Outbox Transaction".</param>
+    /// <param name="ICInboxTrans_PT">VAR Record "IC Inbox Transaction".</param>
     procedure FillFNFieldsInOutboxTransToInbox(ICOutboxTrans_PT: Record "IC Outbox Transaction"; var ICInboxTrans_PT: Record "IC Inbox Transaction")
     begin
         // beterna SKe 27.06.2019
@@ -43,6 +58,10 @@ codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
         ICInboxTrans_PT."BET FN Delete S. Return O. No." := ICOutboxTrans_PT."BET FN Delete S. Return O. No.";
     end;
 
+    /// <summary>
+    /// MoveItemChargeOutboxToInbox.
+    /// </summary>
+    /// <param name="ICOutboxTransaction_PT">Record "IC Outbox Transaction".</param>
     procedure MoveItemChargeOutboxToInbox(ICOutboxTransaction_PT: Record "IC Outbox Transaction")
     var
         ICInboxItemChargeAs_LT: Record "BET FN IC Inbox Item Chrg";

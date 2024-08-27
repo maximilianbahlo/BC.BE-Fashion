@@ -62,6 +62,9 @@ table 5138647 "BET FN Planning Document D Ref"
     {
     }
 
+    /// <summary>
+    /// CheckPercentage.
+    /// </summary>
     [Obsolete('Pending removal', '22.3')]
     procedure CheckPercentage()
     var

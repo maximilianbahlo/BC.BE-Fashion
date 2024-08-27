@@ -1,14 +1,25 @@
+/// <summary>
+/// Codeunit BET FN Cons. Phys. Inv. Mgt. (ID 5079359).
+/// </summary>
 codeunit 5079359 "BET FN Cons. Phys. Inv. Mgt."
 {
     SingleInstance = true;
 
 
+    /// <summary>
+    /// ClearBuffer.
+    /// </summary>
     procedure ClearBuffer()
     begin
         TempPurchaseLine.Reset();
         TempPurchaseLine.DeleteAll();
     end;
 
+    /// <summary>
+    /// AddLineToBuffer.
+    /// </summary>
+    /// <param name="PstdPhysInvtOrderLine">Record "Phys. Invt. Order Line".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure AddLineToBuffer(PstdPhysInvtOrderLine: Record "Phys. Invt. Order Line"): Boolean
     var
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
@@ -21,6 +32,10 @@ codeunit 5079359 "BET FN Cons. Phys. Inv. Mgt."
         exit(true);
     end;
 
+    /// <summary>
+    /// PostBuffer.
+    /// </summary>
+    /// <param name="PstdPhysInvtOrderHdr">Record "Pstd. Phys. Invt. Order Hdr".</param>
     procedure PostBuffer(PstdPhysInvtOrderHdr: Record "Pstd. Phys. Invt. Order Hdr")
     var
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
@@ -30,6 +45,11 @@ codeunit 5079359 "BET FN Cons. Phys. Inv. Mgt."
         ClearBuffer();
     end;
 
+    /// <summary>
+    /// CheckPhysInventory.
+    /// </summary>
+    /// <param name="ItemJnlLine">Record "Item Journal Line".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckPhysInventory(ItemJnlLine: Record "Item Journal Line"): Boolean
     begin
         // a positive phys. inventory adjustment for a consignment item is posted with a purchase receipt

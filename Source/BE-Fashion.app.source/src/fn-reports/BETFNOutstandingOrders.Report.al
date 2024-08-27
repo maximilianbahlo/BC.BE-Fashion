@@ -310,6 +310,11 @@ report 5079360 "BET FN Outstanding Orders"
         Vendor_NameCaptionLbl: Label 'Vendor Name';
         CurrencyText_G: Text[30];
 
+    /// <summary>
+    /// IsDetail.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure IsDetail(var PurchaseLine_PT: Record "Purchase Line"): Boolean
     begin
         TempDetailBuffer_GTT.SetRange("Order Date", PurchaseLine_PT."Order Date");
@@ -329,6 +334,10 @@ report 5079360 "BET FN Outstanding Orders"
         exit(false);
     end;
 
+    /// <summary>
+    /// CalcQuantity.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
     procedure CalcQuantity(var PurchaseLine_PT: Record "Purchase Line")
     var
         PurchaseLine2_LT: Record "Purchase Line";

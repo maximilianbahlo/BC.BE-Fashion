@@ -23,6 +23,10 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
     Permissions = tabledata "Item Ledger Entry" = rm;
 
 
+    /// <summary>
+    /// InitPurchaseHeader_FN.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
     procedure InitPurchaseHeader_FN(var PurchaseHeader_PT: Record "Purchase Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -34,6 +38,10 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
         PurchaseHeader_PT."BET FN Send As EDI" := true;
     end;
 
+    /// <summary>
+    /// GetReceiptHeaders_FN.
+    /// </summary>
+    /// <param name="PurchInvHeader_PT">Record "Purchase Header".</param>
     procedure GetReceiptHeaders_FN(PurchInvHeader_PT: Record "Purchase Header")
     var
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
@@ -59,6 +67,10 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
         GetPurchRcpts_LP.Run();
     end;
 
+    /// <summary>
+    /// CalculateReduce_FN.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
     procedure CalculateReduce_FN(var PurchaseHeader_PT: Record "Purchase Header")
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -100,6 +112,11 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
 
     end;
 
+    /// <summary>
+    /// CalcLeadTime_FN.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="FieldNo_P">Integer.</param>
     procedure CalcLeadTime_FN(var PurchaseHeader_PT: Record "Purchase Header"; FieldNo_P: Integer)
     var
         IsHandled: Boolean;
@@ -137,6 +154,11 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
         end;
     end;
 
+    /// <summary>
+    /// SetExpRecptDateStyle_FN.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure SetExpRecptDateStyle_FN(PurchaseHeader_PT: Record "Purchase Header"): Text
     begin
         // beterna KWE 06.08.2019
@@ -151,6 +173,12 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
 
     end;
 
+    /// <summary>
+    /// RecreateCommissionLines_FN.
+    /// </summary>
+    /// <param name="OldPurchaseLine_PT">Record "Purchase Line".</param>
+    /// <param name="NewLineNo_P">Integer.</param>
+    /// <param name="ToTemp_P">Boolean.</param>
     procedure RecreateCommissionLines_FN(OldPurchaseLine_PT: Record "Purchase Line"; NewLineNo_P: Integer; ToTemp_P: Boolean)
     var
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
@@ -208,6 +236,12 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
                 DueDateCalcStartingDate_L := PurchaseHeader_PT."Document Date";
     end;
 
+    /// <summary>
+    /// OnAfterValidateExpectedReceiptDate_FN.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="xPurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure OnAfterValidateExpectedReceiptDate_FN(var PurchaseHeader_PT: Record "Purchase Header"; var xPurchaseHeader_PT: Record "Purchase Header"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 23.08.2019
@@ -221,6 +255,12 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
 
     end;
 
+    /// <summary>
+    /// OnAfterValidateLeadTimeCalculation_FN.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="xPurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure OnAfterValidateLeadTimeCalculation_FN(var PurchaseHeader_PT: Record "Purchase Header"; var xPurchaseHeader_PT: Record "Purchase Header"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 23.08.2019
@@ -229,6 +269,12 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
             CalcLeadTime_FN(PurchaseHeader_PT, PurchaseHeader_PT.FieldNo(PurchaseHeader_PT."Lead Time Calculation"));
     end;
 
+    /// <summary>
+    /// OnBeforeValidateDocumentDate_FN.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="xPurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure OnBeforeValidateDocumentDate_FN(var PurchaseHeader_PT: Record "Purchase Header"; var xPurchaseHeader_PT: Record "Purchase Header"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 23.08.2019
@@ -237,6 +283,13 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
             PurchaseHeader_PT.Validate(PurchaseHeader_PT."BET FN Value Date Days");
     end;
 
+    /// <summary>
+    /// OnUpdatePurchLinesByChangedFieldName_FN.
+    /// </summary>
+    /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
+    /// <param name="PurchLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="ChangedFieldName_P">Text[100].</param>
+    /// <param name="ChangedFieldNo_P">Integer.</param>
     procedure OnUpdatePurchLinesByChangedFieldName_FN(PurchHeader_PT: Record "Purchase Header"; var PurchLine_PT: Record "Purchase Line"; ChangedFieldName_P: Text[100]; ChangedFieldNo_P: Integer)
     begin
         // beterna KWE 23.08.2019
@@ -272,21 +325,38 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
         end;
     end;
 
+    /// <summary>
+    /// OnBeforeValidateDueDate_FN.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="xPurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure OnBeforeValidateDueDate_FN(var PurchaseHeader_PT: Record "Purchase Header"; var xPurchaseHeader_PT: Record "Purchase Header"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 23.08.2019
         // Übernommen aus TAB38 "Purchase Header" Due Date - OnValidate().
-        PurchaseHeader_PT.UpdatePurchLines(PurchaseHeader_PT.FieldCaption(PurchaseHeader_PT."Due Date"), CurrFieldNo_P <> 0);
+        PurchaseHeader_PT.UpdatePurchLines(CopyStr(PurchaseHeader_PT.FieldCaption(PurchaseHeader_PT."Due Date"), 1, 100), CurrFieldNo_P <> 0);
     end;
 
+    /// <summary>
+    /// OnBeforeValidateVendorOrderNo_FN.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="xPurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure OnBeforeValidateVendorOrderNo_FN(var PurchaseHeader_PT: Record "Purchase Header"; var xPurchaseHeader_PT: Record "Purchase Header"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 23.08.2019
         // Übernommen aus TAB38 "Purchase Header" Vendor Order No. - OnValidate().
         PurchaseHeader_PT.TestField(PurchaseHeader_PT.Status, PurchaseHeader_PT.Status::Open);
-        PurchaseHeader_PT.UpdatePurchLines(PurchaseHeader_PT.FieldCaption(PurchaseHeader_PT."Vendor Order No."), CurrFieldNo_P <> 0);
+        PurchaseHeader_PT.UpdatePurchLines(CopyStr(PurchaseHeader_PT.FieldCaption(PurchaseHeader_PT."Vendor Order No."), 1, 100), CurrFieldNo_P <> 0);
     end;
 
+    /// <summary>
+    /// OnAfterUpdateInboundWhseHandlingTime_FN.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure OnAfterUpdateInboundWhseHandlingTime_FN(var PurchaseHeader_PT: Record "Purchase Header"; CurrFieldNo_P: Integer)
     begin
         //beterna TK 28.03.24
@@ -295,9 +365,16 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
 
         // beterna KWE 23.08.2019
         // Übernommen aus TAB38 "Purchase Header" UpdateInboundWhseTime().
-        PurchaseHeader_PT.UpdatePurchLines(PurchaseHeader_PT.FieldCaption(PurchaseHeader_PT."Location Code"), CurrFieldNo_P <> 0);
+        PurchaseHeader_PT.UpdatePurchLines(CopyStr(PurchaseHeader_PT.FieldCaption(PurchaseHeader_PT."Location Code"), 1, 100), CurrFieldNo_P <> 0);
     end;
 
+    /// <summary>
+    /// OnValidatePaymentTermsCodeOnBeforeValidateDueDate_FN.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="xPurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="CurrentFieldNo_P">Integer.</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure OnValidatePaymentTermsCodeOnBeforeValidateDueDate_FN(var PurchaseHeader_PT: Record "Purchase Header"; var xPurchaseHeader_PT: Record "Purchase Header"; CurrentFieldNo_P: Integer; var IsHandled_P: Boolean)
     var
         DueDateCalcStartingDate_L: Date;
@@ -311,6 +388,14 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
         IsHandled_P := true;
     end;
 
+    /// <summary>
+    /// OnValidatePaymentTermsCodeOnBeforeCalcDueDate_FN.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="xPurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="CalledByFieldNo_P">Integer.</param>
+    /// <param name="CallingFieldNo_P">Integer.</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure OnValidatePaymentTermsCodeOnBeforeCalcDueDate_FN(var PurchaseHeader_PT: Record "Purchase Header"; var xPurchaseHeader_PT: Record "Purchase Header"; CalledByFieldNo_P: Integer; CallingFieldNo_P: Integer; var IsHandled_P: Boolean)
     var
         PaymentTerms_LT: Record "Payment Terms";
@@ -329,6 +414,14 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
         IsHandled_P := true;
     end;
 
+    /// <summary>
+    /// OnValidatePaymentTermsCodeOnBeforeCalcPmtDiscDate_FN.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="xPurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="CalledByFieldNo_P">Integer.</param>
+    /// <param name="CallingFieldNo_P">Integer.</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure OnValidatePaymentTermsCodeOnBeforeCalcPmtDiscDate_FN(var PurchaseHeader_PT: Record "Purchase Header"; var xPurchaseHeader_PT: Record "Purchase Header"; CalledByFieldNo_P: Integer; CallingFieldNo_P: Integer; var IsHandled_P: Boolean)
     var
         PaymentTerms_LT: Record "Payment Terms";
@@ -347,6 +440,13 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
         IsHandled_P := true;
     end;
 
+    /// <summary>
+    /// OnValidatePaymentTermsCodeOnBeforeValidateDueDateWhenBlank_FN.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="xPurchaseHeader_PT">Record "Purchase Header".</param>
+    /// <param name="CurrentFieldNo_P">Integer.</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure OnValidatePaymentTermsCodeOnBeforeValidateDueDateWhenBlank_FN(var PurchaseHeader_PT: Record "Purchase Header"; xPurchaseHeader_PT: Record "Purchase Header"; CurrentFieldNo_P: Integer; var IsHandled_P: Boolean)
     var
         DueDateCalcStartingDate_L: Date;
@@ -360,6 +460,10 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
         IsHandled_P := true;
     end;
 
+    /// <summary>
+    /// SetDeletedManually.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
     procedure SetDeletedManually(var PurchaseHeader_PT: Record "Purchase Header")
     begin
         // beterna SKe 04.09.2019
@@ -368,6 +472,11 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
             PurchaseHeader_PT."BET FN Deleted Manually" := true;
     end;
 
+    /// <summary>
+    /// SetSupplierConditionOnPurchHeader.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="Vendor_PT">Record Vendor.</param>
     procedure SetSupplierConditionOnPurchHeader(var PurchaseHeader_PT: Record "Purchase Header"; Vendor_PT: Record Vendor)
     begin
         // beterna SKe 20.09.2019
@@ -376,6 +485,11 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
             PurchaseHeader_PT.Validate(PurchaseHeader_PT."BET FN Supplier Condition", Vendor_PT."BET FN Def Condition");
     end;
 
+    /// <summary>
+    /// SetDefaultReturnLocation.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure SetDefaultReturnLocation(var PurchaseHeader_PT: Record "Purchase Header"; var IsHandled_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -393,6 +507,13 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
 
     end;
 
+    /// <summary>
+    /// SkipUpdateAmounts.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
+    /// <param name="xPurchaseHeader_PT">Record "Purchase Header".</param>
+    /// <param name="CurrentFieldNo_P">Integer.</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure SkipUpdateAmounts(PurchaseHeader_PT: Record "Purchase Header"; xPurchaseHeader_PT: Record "Purchase Header"; CurrentFieldNo_P: Integer; var IsHandled_P: Boolean)
     begin
         // beterna SKe 30.09.2019
@@ -402,6 +523,10 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
             IsHandled_P := true;
     end;
 
+    /// <summary>
+    /// ChangeInboundWhseHandlingTime.
+    /// </summary>
+    /// <param name="PurchaseHeader">VAR Record "Purchase header".</param>
     procedure ChangeInboundWhseHandlingTime(var PurchaseHeader: Record "Purchase header")
     var
         Location: Record Location;

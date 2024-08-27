@@ -36,7 +36,7 @@ table 5138672 "BET FN Colour Position Matrix"
                         ColAssi_LT.Init();
                         ColAssi_LT."Item No." := "Item No.";
                         ColAssi_LT."Colour Code" := Colour;
-                        ColAssi_LT."Colour Description" := Text;
+                        ColAssi_LT."Colour Description" := CopyStr(Text, 1, MaxStrLen(ColAssi_LT."Colour Description"));
                         ColAssi_LT.Insert();
                     end;
             end;

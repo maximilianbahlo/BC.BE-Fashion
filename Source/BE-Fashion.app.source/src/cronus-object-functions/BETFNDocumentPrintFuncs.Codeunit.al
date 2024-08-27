@@ -6,6 +6,10 @@ codeunit 5079448 "BET FN Document Print Funcs"
 {
 
 
+    /// <summary>
+    /// EmailPurchOrderDirectly.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
     procedure EmailPurchOrderDirectly(PurchaseHeader_PT: Record "Purchase Header")
     begin
         // beterna CLI 10.05.19

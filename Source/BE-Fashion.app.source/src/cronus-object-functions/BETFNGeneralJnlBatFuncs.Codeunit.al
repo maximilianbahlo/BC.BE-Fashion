@@ -6,6 +6,9 @@ codeunit 5138694 "BET FN General Jnl Bat Funcs"
 {
 
 
+    /// <summary>
+    /// SetCommit_FN.
+    /// </summary>
     procedure SetCommit_FN()
     begin
         // beterna KWE 19.07.2019

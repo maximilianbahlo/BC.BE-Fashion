@@ -6,6 +6,11 @@ codeunit 5138710 "BET FN BOM Component Functions"
 {
 
 
+    /// <summary>
+    /// VerifyFashionAttributes_FN.
+    /// </summary>
+    /// <param name="BOMComponent_PT">VAR Record "BOM Component".</param>
+    /// <param name="CalledByFieldNo_P">Integer.</param>
     procedure VerifyFashionAttributes_FN(var BOMComponent_PT: Record "BOM Component"; CalledByFieldNo_P: Integer)
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -90,6 +95,16 @@ codeunit 5138710 "BET FN BOM Component Functions"
         end;
     end;
 
+    /// <summary>
+    /// GetItemVariant_FN.
+    /// </summary>
+    /// <param name="ItemVariant_PT">VAR Record "Item Variant".</param>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="SizeRunCode_P">Code[10].</param>
+    /// <param name="SizeCode_P">Code[10].</param>
+    /// <param name="ColourCode_P">Code[35].</param>
+    /// <param name="ThrowError_P">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetItemVariant_FN(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var
         MultipleVariantsExistErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1 %2 %3 %4 %5 %56 %7 %8';
@@ -118,6 +133,11 @@ codeunit 5138710 "BET FN BOM Component Functions"
                 exit(false);
     end;
 
+    /// <summary>
+    /// SetBOMComponent_FN.
+    /// </summary>
+    /// <param name="BOMComponent_PT">VAR Record "BOM Component".</param>
+    /// <param name="Item_PT">Record Item.</param>
     procedure SetBOMComponent_FN(var BOMComponent_PT: Record "BOM Component"; Item_PT: Record Item)
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

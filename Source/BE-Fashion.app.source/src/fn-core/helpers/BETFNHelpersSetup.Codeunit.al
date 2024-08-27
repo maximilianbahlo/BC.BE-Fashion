@@ -6,6 +6,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
 {
 
 
+    /// <summary>
+    /// EnableLocationMandatory.
+    /// </summary>
     procedure EnableLocationMandatory()
     var
         InventorySetup: Record "Inventory Setup";
@@ -18,6 +21,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         InventorySetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableLocationMandatory.
+    /// </summary>
     procedure DisableLocationMandatory()
     var
         InventorySetup: Record "Inventory Setup";
@@ -30,6 +36,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         InventorySetup.Modify();
     end;
 
+    /// <summary>
+    /// EnableSalesOrderReleaseChecks.
+    /// </summary>
     procedure EnableSalesOrderReleaseChecks()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -42,6 +51,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableSalesOrderReleaseChecks.
+    /// </summary>
     procedure DisableSalesOrderReleaseChecks()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -54,6 +66,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// EnablePurchOrderReleaseChecks.
+    /// </summary>
     procedure EnablePurchOrderReleaseChecks()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -66,6 +81,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisablePurchOrderReleaseChecks.
+    /// </summary>
     procedure DisablePurchOrderReleaseChecks()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -78,6 +96,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// EnableCentralWhseAsDefaultLocationInSalesOrder.
+    /// </summary>
     procedure EnableCentralWhseAsDefaultLocationInSalesOrder()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -89,6 +110,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableCentralWhseAsDefaultLocationInSalesOrder.
+    /// </summary>
     procedure DisableCentralWhseAsDefaultLocationInSalesOrder()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -100,6 +124,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// EnableItemHierarchy.
+    /// </summary>
     procedure EnableItemHierarchy()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -113,6 +140,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableItemHierarchy.
+    /// </summary>
     procedure DisableItemHierarchy()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -126,6 +156,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// EnableFNItemVariant.
+    /// </summary>
     procedure EnableFNItemVariant()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -137,6 +170,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableFNItemVariant.
+    /// </summary>
     procedure DisableFNItemVariant()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -148,6 +184,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// EnableInitQtyToShipInWhseShipment.
+    /// </summary>
     procedure EnableInitQtyToShipInWhseShipment()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -159,6 +198,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableInitQtyToShipInWhseShipment.
+    /// </summary>
     procedure DisableInitQtyToShipInWhseShipment()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -170,6 +212,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// EnableReturnReasonInSalesDocs.
+    /// </summary>
     procedure EnableReturnReasonInSalesDocs()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -181,6 +226,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableReturnReasonInSalesDocs.
+    /// </summary>
     procedure DisableReturnReasonInSalesDocs()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -192,6 +240,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// EnableUnitPriceCheckInSalesDocument.
+    /// </summary>
     procedure EnableUnitPriceCheckInSalesDocument()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -203,6 +254,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableUnitPriceCheckInSalesDocument.
+    /// </summary>
     procedure DisableUnitPriceCheckInSalesDocument()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -214,6 +268,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// EnablePostWithEmptVATBusPosGrAllowed.
+    /// </summary>
     procedure EnablePostWithEmptVATBusPosGrAllowed()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -225,6 +282,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisablePostWithEmptVATBusPosGrAllowed.
+    /// </summary>
     procedure DisablePostWithEmptVATBusPosGrAllowed()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -236,6 +296,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// EnableBrandCheck.
+    /// </summary>
     procedure EnableBrandCheck()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -248,6 +311,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableBrandCheck.
+    /// </summary>
     procedure DisableBrandCheck()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -260,6 +326,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// EnableWarehouseShimentChecks.
+    /// </summary>
     procedure EnableWarehouseShimentChecks()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -273,6 +342,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableWarehouseShimentChecks.
+    /// </summary>
     procedure DisableWarehouseShimentChecks()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -286,6 +358,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DeleteItemJournalLines.
+    /// </summary>
     procedure DeleteItemJournalLines()
     var
         ItemJournalLine: Record "Item Journal Line";
@@ -296,6 +371,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
         ItemJournalLine.DeleteAll();
     end;
 
+    /// <summary>
+    /// SetNoUnitCostAllowedOnLocation.
+    /// </summary>
+    /// <param name="Location">VAR Record Location.</param>
     procedure SetNoUnitCostAllowedOnLocation(var Location: Record Location)
     begin
         // beterna SKe 29.05.2019
@@ -304,6 +383,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         Location.Modify();
     end;
 
+    /// <summary>
+    /// AllowPostingWithoutUnitCostOnAllLocations.
+    /// </summary>
     procedure AllowPostingWithoutUnitCostOnAllLocations()
     var
         Location: Record Location;
@@ -315,6 +397,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         Location.ModifyAll("BET FN No Check Unit Cost Nec", true);
     end;
 
+    /// <summary>
+    /// DisableDefaultBinLength.
+    /// </summary>
     procedure DisableDefaultBinLength()
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
@@ -333,6 +418,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         end;
     end;
 
+    /// <summary>
+    /// EnableExpRecDateInPurchOrder.
+    /// </summary>
     procedure EnableExpRecDateInPurchOrder()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -345,6 +433,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableExpRecDateInPurchOrder.
+    /// </summary>
     procedure DisableExpRecDateInPurchOrder()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -357,6 +448,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// EnableOrderDateInPurchOrder.
+    /// </summary>
     procedure EnableOrderDateInPurchOrder()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -369,6 +463,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableOrderDateInPurchOrder.
+    /// </summary>
     procedure DisableOrderDateInPurchOrder()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -381,6 +478,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// EnableReturnReasonInPurchaseDocs.
+    /// </summary>
     procedure EnableReturnReasonInPurchaseDocs()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -392,6 +492,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableReturnReasonInPurchaseDocs.
+    /// </summary>
     procedure DisableReturnReasonInPurchaseDocs()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -403,6 +506,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// SetDefBinLengthToMax.
+    /// </summary>
     procedure SetDefBinLengthToMax()
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
@@ -421,6 +527,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNBEWarehouseSetup.Modify();
     end;
 
+    /// <summary>
+    /// InitWarehouseSetup.
+    /// </summary>
     procedure InitWarehouseSetup()
     var
         WarehouseSetup: Record "Warehouse Setup";
@@ -434,6 +543,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         WarehouseSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableFashionIC.
+    /// </summary>
     procedure EnableFashionIC()
     var
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
@@ -446,6 +558,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNIntercompanySetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableFashionIC.
+    /// </summary>
     procedure DisableFashionIC()
     var
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
@@ -458,6 +573,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNIntercompanySetup.Modify();
     end;
 
+    /// <summary>
+    /// EnablePostDirectTransferWithFN.
+    /// </summary>
     procedure EnablePostDirectTransferWithFN()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -470,6 +588,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisablePostDirectTransferWithFN.
+    /// </summary>
     procedure DisablePostDirectTransferWithFN()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -482,6 +603,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// EnableArchiveDocuments.
+    /// </summary>
     procedure EnableArchiveDocuments()
     var
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
@@ -497,6 +621,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         SalesReceivablesSetup.Modify();
     end;
 
+    /// <summary>
+    /// EnableSalesPricePerShipmentDate.
+    /// </summary>
     procedure EnableSalesPricePerShipmentDate()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -509,6 +636,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableSalesPricePerShipmentDate.
+    /// </summary>
     procedure DisableSalesPricePerShipmentDate()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -521,6 +651,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// EnableItemVariantMandatoryForBOM.
+    /// </summary>
     procedure EnableItemVariantMandatoryForBOM()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -533,6 +666,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableItemVariantMandatoryForBOM.
+    /// </summary>
     procedure DisableItemVariantMandatoryForBOM()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -545,6 +681,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// EnableNonGrossSalesPricenecess.
+    /// </summary>
     procedure EnableNonGrossSalesPricenecess()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -557,6 +696,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableNonGrossSalesPricenecess.
+    /// </summary>
     procedure DisableNonGrossSalesPricenecess()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -569,6 +711,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableUniqueBinCode.
+    /// </summary>
     procedure DisableUniqueBinCode()
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
@@ -579,6 +724,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNBEWarehouseSetup.Modify();
     end;
 
+    /// <summary>
+    /// EnableUniqueBinCode.
+    /// </summary>
     procedure EnableUniqueBinCode()
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
@@ -589,6 +737,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNBEWarehouseSetup.Modify();
     end;
 
+    /// <summary>
+    /// EnableCompleteWhseShipment.
+    /// </summary>
     procedure EnableCompleteWhseShipment()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -599,6 +750,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableCompleteWhseShipment.
+    /// </summary>
     procedure DisableCompleteWhseShipment()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -609,6 +763,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// EnableCompleteWhseReceipts.
+    /// </summary>
     procedure EnableCompleteWhseReceipts()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -619,6 +776,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableCompleteWhseReceipts.
+    /// </summary>
     procedure DisableCompleteWhseReceipts()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -629,6 +789,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// EnableUseCalendarForSale.
+    /// </summary>
     procedure EnableUseCalendarForSale()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -639,6 +802,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableUseCalendarForSale.
+    /// </summary>
     procedure DisableUseCalendarForSale()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -649,6 +815,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// EnableUseCalendarForPurchase.
+    /// </summary>
     procedure EnableUseCalendarForPurchase()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -659,6 +828,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableUseCalendarForPurchase.
+    /// </summary>
     procedure DisableUseCalendarForPurchase()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -669,6 +841,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// EnableUseVendorColourAsInternal.
+    /// </summary>
     procedure EnableUseVendorColourAsInternal()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -679,6 +854,9 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetup.Modify();
     end;
 
+    /// <summary>
+    /// DisableUseVendorColourAsInternal.
+    /// </summary>
     procedure DisableUseVendorColourAsInternal()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -830,6 +1008,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
             Error(UserIdNotInSetupErr, UserId);
     end;
 
+    /// <summary>
+    /// GetFashionICSetup.
+    /// </summary>
+    /// <param name="BETFNIntercompanySetup">VAR Record "BET FN Intercompany Setup".</param>
     procedure GetFashionICSetup(var BETFNIntercompanySetup: Record "BET FN Intercompany Setup")
     var
         NoSetupFoundErr: Label 'No setup found for BE-terna Fashion IC. Please open Page "BET FN Intercompany Setup" to configure BE-terna Fashion IC.';
@@ -838,6 +1020,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
             Error(NoSetupFoundErr);
     end;
 
+    /// <summary>
+    /// GetEDISetup.
+    /// </summary>
+    /// <param name="BETFNEDISetup">VAR Record "BET FN EDI Setup".</param>
     procedure GetEDISetup(var BETFNEDISetup: Record "BET FN EDI Setup")
     var
         NoSetupFoundErr: Label 'No setup found for BE-terna Fashion EDI. Please open Page "BE-terna Fashion EDI Setup" to configure BE-terna Fashion EDI.';
@@ -846,6 +1032,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
             Error(NoSetupFoundErr);
     end;
 
+    /// <summary>
+    /// GetPlanningSetup.
+    /// </summary>
+    /// <param name="BETFNPlanningSetup">VAR Record "BET FN Planning Setup".</param>
     procedure GetPlanningSetup(var BETFNPlanningSetup: Record "BET FN Planning Setup")
     var
         NoSetupFoundErr: Label 'No setup found for Planning. Please open Page "Planning Setup" to configure Planning.';
@@ -854,6 +1044,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
             Error(NoSetupFoundErr);
     end;
 
+    /// <summary>
+    /// GetPDMSetup.
+    /// </summary>
+    /// <param name="BETFNPDMSetup">VAR Record "BET FN PDM Setup".</param>
     procedure GetPDMSetup(var BETFNPDMSetup: Record "BET FN PDM Setup")
     var
         NoSetupFoundErr: Label 'No setup found for PDM. Please open Page "PDM Setup" to configure PDM.';
@@ -862,6 +1056,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
             Error(NoSetupFoundErr);
     end;
 
+    /// <summary>
+    /// GetCommissionSetup.
+    /// </summary>
+    /// <param name="BETFNCommissionSetup">VAR Record "BET FN Commission Setup".</param>
     procedure GetCommissionSetup(var BETFNCommissionSetup: Record "BET FN Commission Setup")
     var
         NoSetupFoundErr: Label 'No setup found for Commision. Please open Page "Commision Setup" to configure Commision.';
@@ -870,6 +1068,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
             Error(NoSetupFoundErr);
     end;
 
+    /// <summary>
+    /// GetIntercompanySetup.
+    /// </summary>
+    /// <param name="BETFNIntercompanySetup">VAR Record "BET FN Intercompany Setup".</param>
     procedure GetIntercompanySetup(var BETFNIntercompanySetup: Record "BET FN Intercompany Setup")
     var
         NoSetupFoundErr: Label 'No setup found for Intercompany. Please open Page "BE-terna Fashion Intercompany Setup" to configure Intercompany.';
@@ -878,6 +1080,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
             Error(NoSetupFoundErr);
     end;
 
+    /// <summary>
+    /// GetWarehouseSetup.
+    /// </summary>
+    /// <param name="BETFNBEWarehouseSetup">VAR Record "BET FN BE Warehouse Setup".</param>
     procedure GetWarehouseSetup(var BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup")
     var
         NoSetupFoundErr: Label 'No setup found for Warehouse. Please open Page "BE-Warehouse Setup" to configure Warehouse.';
@@ -886,6 +1092,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
             Error(NoSetupFoundErr);
     end;
 
+    /// <summary>
+    /// GetItemRequestSetup.
+    /// </summary>
+    /// <param name="BETFNItemRequestSetup">VAR Record "BET FN Item Request Setup".</param>
     procedure GetItemRequestSetup(var BETFNItemRequestSetup: Record "BET FN Item Request Setup")
     var
         NoSetupFoundErr: Label 'No setup found for Item Request. Please open Page "Item Request Setup" to configure Item Request.';
@@ -894,6 +1104,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
             Error(NoSetupFoundErr);
     end;
 
+    /// <summary>
+    /// GetQualityCheckSetup.
+    /// </summary>
+    /// <param name="BETFNQualityCheckSetup">VAR Record "BET FN Quality Check Setup".</param>
     procedure GetQualityCheckSetup(var BETFNQualityCheckSetup: Record "BET FN Quality Check Setup")
     var
         NoSetupFoundErr: Label 'No setup found for Quality Check. Please open Page "Quality Check Setup" to configure Quality Check.';
@@ -902,6 +1116,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
             Error(NoSetupFoundErr);
     end;
 
+    /// <summary>
+    /// GetProvidingSetup.
+    /// </summary>
+    /// <param name="BETFNProvidingSetup">VAR Record "BET FN Providing Setup".</param>
     procedure GetProvidingSetup(var BETFNProvidingSetup: Record "BET FN Providing Setup")
     var
         NoSetupFoundErr: Label 'No setup found for Providing. Please open Page "Providing Setup" to configure Providing.';
@@ -911,6 +1129,11 @@ codeunit 5079260 "BET FN Helpers - Setup"
     end;
 
     #region error handling
+    /// <summary>
+    /// TestSetupFields.
+    /// </summary>
+    /// <param name="Type">Integer.</param>
+    /// <param name="FieldNo">Integer.</param>
     procedure TestSetupFields(Type: Integer; FieldNo: Integer)
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -1005,6 +1228,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
         Error(ErrorInfo);
     end;
 
+    /// <summary>
+    /// OpenFashionSetup.
+    /// </summary>
+    /// <param name="ReceivedErr">ErrorInfo.</param>
     procedure OpenFashionSetup(ReceivedErr: ErrorInfo)
     var
         BETFNFashionSetupPage: Page "BET FN Fashion Setup";
@@ -1012,6 +1239,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetupPage.Run();
     end;
 
+    /// <summary>
+    /// OpenEDISetup.
+    /// </summary>
+    /// <param name="ReceivedErr">ErrorInfo.</param>
     procedure OpenEDISetup(ReceivedErr: ErrorInfo)
     var
         BETFNEDISetupPage: Page "BET FN EDI Setup";
@@ -1019,6 +1250,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNEDISetupPage.Run();
     end;
 
+    /// <summary>
+    /// OpenPlanningSetup.
+    /// </summary>
+    /// <param name="ReceivedErr">ErrorInfo.</param>
     procedure OpenPlanningSetup(ReceivedErr: ErrorInfo)
     var
         BETFNPlanningSetupPage: Page "BET FN Planning Setup";
@@ -1026,6 +1261,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNPlanningSetupPage.Run();
     end;
 
+    /// <summary>
+    /// OpenCommissionSetup.
+    /// </summary>
+    /// <param name="ReceivedErr">ErrorInfo.</param>
     procedure OpenCommissionSetup(ReceivedErr: ErrorInfo)
     var
         BETFNCommissionSetup: Page "BET FN Commission Setup";
@@ -1033,6 +1272,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNCommissionSetup.Run();
     end;
 
+    /// <summary>
+    /// OpenIntercompanySetup.
+    /// </summary>
+    /// <param name="ReceivedErr">ErrorInfo.</param>
     procedure OpenIntercompanySetup(ReceivedErr: ErrorInfo)
     var
         BETFNIntercompanySetup: Page "BET FN Intercompany Setup FN";
@@ -1040,6 +1283,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNIntercompanySetup.Run();
     end;
 
+    /// <summary>
+    /// OpenWarehouseSetup.
+    /// </summary>
+    /// <param name="ReceivedErr">ErrorInfo.</param>
     procedure OpenWarehouseSetup(ReceivedErr: ErrorInfo)
     var
         BETFNBEWarehouseSetup: Page "BET FN BE Warehouse Setup";
@@ -1047,6 +1294,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNBEWarehouseSetup.Run();
     end;
 
+    /// <summary>
+    /// OpenItemRequestSetup.
+    /// </summary>
+    /// <param name="ReceivedErr">ErrorInfo.</param>
     procedure OpenItemRequestSetup(ReceivedErr: ErrorInfo)
     var
         BETFNItemRequestSetup: Page "BET FN Item Request Setup";
@@ -1054,6 +1305,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNItemRequestSetup.Run();
     end;
 
+    /// <summary>
+    /// OpenQualityCheckSetup.
+    /// </summary>
+    /// <param name="ReceivedErr">ErrorInfo.</param>
     procedure OpenQualityCheckSetup(ReceivedErr: ErrorInfo)
     var
         BETFNQualityCheckSetup: Page "BET FN Quality Check Setup";
@@ -1061,6 +1316,10 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNQualityCheckSetup.Run();
     end;
 
+    /// <summary>
+    /// OpenProvidingSetup.
+    /// </summary>
+    /// <param name="ReceivedErr">ErrorInfo.</param>
     procedure OpenProvidingSetup(ReceivedErr: ErrorInfo)
     var
         BETFNProvidingSetup: Page "BET FN Providing Setup";

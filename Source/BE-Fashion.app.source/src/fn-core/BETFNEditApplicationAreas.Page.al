@@ -1,3 +1,6 @@
+/// <summary>
+/// Page BET FN Edit Application Areas (ID 5232565).
+/// </summary>
 page 5232565 "BET FN Edit Application Areas"
 {
     Caption = 'Edit Application Areas';

@@ -15,6 +15,10 @@ codeunit 5138647 "BET FN Planning Functions"
         PlanningDocumentLevelNotFoundErr: Label 'Planning document level not found.';
         PlanningDocumentNotFoundErr: Label 'Planning document not found.';
 
+    /// <summary>
+    /// CountBufferRecords_obsolete.
+    /// </summary>
+    /// <param name="DocNo_P">Code[20].</param>
     procedure CountBufferRecords_obsolete(DocNo_P: Code[20])
     var
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -74,6 +78,11 @@ codeunit 5138647 "BET FN Planning Functions"
             until PlanDocLevel_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// SetRelatedBufferLines.
+    /// </summary>
+    /// <param name="PlanDocLevelBuffer_PT">Record "BET FN Planning Doc Lvl Buf".</param>
+    /// <param name="Active_P">Boolean.</param>
     procedure SetRelatedBufferLines(PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; Active_P: Boolean)
     var
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -86,7 +95,6 @@ codeunit 5138647 "BET FN Planning Functions"
         RR_L: RecordRef;
         FR_L: FieldRef;
         ChangeBufferElement_L: Boolean;
-        PathEndCode_L: Code[20];
         RelatedCode_L: Code[20];
     begin
         //### 080821
@@ -108,14 +116,6 @@ codeunit 5138647 "BET FN Planning Functions"
         PlanDocLevel_LT.SetFilter("Planning Document Level Index", '>%1', PlanDocLevelBuffer_PT."Planning Document Level");
         if PlanDocLevel_LT.FindSet() then
             repeat
-
-                //### Pfadende suchen:
-                if PlanDocLevel_LT."Path End" then
-                    PathEndCode_L := PlanDocLevel_LT."Index Code"
-                else
-                    //PathEndCode_L := ...???
-                    PathEndCode_L := '';
-
                 if PlanLevel_LT.Get(PlanDocLevel_LT."Index Code") and
                    (PlanLevel_LT."Assigned to Index" <> '') then     //### Zeile mit Zuordnung gefunden
                                                                      //### prüfen, ob die beiden Ebenen eine direkte Verbindung zueinander haben (z.B. Abt. --> Artikel)
@@ -160,6 +160,11 @@ codeunit 5138647 "BET FN Planning Functions"
         //### ...080821
     end;
 
+    /// <summary>
+    /// PlanView_CheckForUnsavedLines.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure PlanView_CheckForUnsavedLines(PlanDoc_PT: Record "BET FN Planning Document"): Boolean
     var
         PlanDocMgt_LC: Codeunit "BET FN Planning Document Mgt";
@@ -174,6 +179,10 @@ codeunit 5138647 "BET FN Planning Functions"
         exit(false);
     end;
 
+    /// <summary>
+    /// FillTablesWithPercentage.
+    /// </summary>
+    /// <param name="DocNo_P">Code[20].</param>
     procedure FillTablesWithPercentage(DocNo_P: Code[20])
     var
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -227,6 +236,9 @@ codeunit 5138647 "BET FN Planning Functions"
         end;
     end;
 
+    /// <summary>
+    /// InitPlanningStatistic.
+    /// </summary>
     procedure InitPlanningStatistic()
     var
         PlanStat_LT: Record "BET FN Planning Statistic";
@@ -237,6 +249,10 @@ codeunit 5138647 "BET FN Planning Functions"
         end;
     end;
 
+    /// <summary>
+    /// CalcInvStockRotation.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     procedure CalcInvStockRotation(var PlanView_RT: Record "BET FN Planning View")
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -361,6 +377,10 @@ codeunit 5138647 "BET FN Planning Functions"
         //PlanView_RT.Modify();
     end;
 
+    /// <summary>
+    /// CalcInvStockRotationVJ.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     procedure CalcInvStockRotationVJ(var PlanView_RT: Record "BET FN Planning View")
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -483,12 +503,21 @@ codeunit 5138647 "BET FN Planning Functions"
             PlanView_RT."Ref. Inv. Turnover" := 0;
     end;
 
+    /// <summary>
+    /// GetMaxNoOfLevels.
+    /// </summary>
+    /// <returns>Return value of type Integer.</returns>
     procedure GetMaxNoOfLevels(): Integer
     begin
         //### 090528
         exit(6);
     end;
 
+    /// <summary>
+    /// InitDescriptionOptions.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
+    /// <param name="DescrOptions_R">VAR array[6] of Option "Code",Description,Both.</param>
     procedure InitDescriptionOptions(PlanDoc_PT: Record "BET FN Planning Document"; var DescrOptions_R: array[6] of Option "Code",Description,Both)
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -508,6 +537,14 @@ codeunit 5138647 "BET FN Planning Functions"
         //### ...BEDAV LINK 110923
     end;
 
+    /// <summary>
+    /// GetDescriptionArray.
+    /// </summary>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
+    /// <param name="DescrArray_R">VAR array[6] of Text[50].</param>
+    /// <param name="DescrOptions_P">array[6] of Option "Code",Description,Both.</param>
+    /// <param name="LineInformation_R">VAR Text.</param>
     procedure GetDescriptionArray(PlanView_PT: Record "BET FN Planning View"; PlanDoc_PT: Record "BET FN Planning Document"; var DescrArray_R: array[6] of Text[50]; DescrOptions_P: array[6] of Option "Code",Description,Both; var LineInformation_R: Text)
     var
         Separator_L: Text;
@@ -525,7 +562,7 @@ codeunit 5138647 "BET FN Planning Functions"
                 DescrOptions_P::Description:
                     DescrArray_R[1] := PlanView_PT."Description 1";
                 DescrOptions_P::Both:
-                    DescrArray_R[1] := PlanView_PT."Index 1" + ' ' + PlanView_PT."Description 1";
+                    DescrArray_R[1] := CopyStr(PlanView_PT."Index 1" + ' ' + PlanView_PT."Description 1", 1, MaxStrLen(DescrArray_R[1]));
             end;
 
         if PlanView_PT."Index 2" <> '' then
@@ -535,7 +572,7 @@ codeunit 5138647 "BET FN Planning Functions"
                 DescrOptions_P::Description:
                     DescrArray_R[2] := PlanView_PT."Description 2";
                 DescrOptions_P::Both:
-                    DescrArray_R[2] := PlanView_PT."Index 2" + ' ' + PlanView_PT."Description 2";
+                    DescrArray_R[2] := CopyStr(PlanView_PT."Index 2" + ' ' + PlanView_PT."Description 2", 1, MaxStrLen(DescrArray_R[2]));
             end;
 
         if PlanView_PT."Index 3" <> '' then
@@ -545,7 +582,7 @@ codeunit 5138647 "BET FN Planning Functions"
                 DescrOptions_P::Description:
                     DescrArray_R[3] := PlanView_PT."Description 3";
                 DescrOptions_P::Both:
-                    DescrArray_R[3] := PlanView_PT."Index 3" + ' ' + PlanView_PT."Description 3";
+                    DescrArray_R[3] := CopyStr(PlanView_PT."Index 3" + ' ' + PlanView_PT."Description 3", 1, MaxStrLen(DescrArray_R[3]));
             end;
 
         if PlanView_PT."Index 4" <> '' then
@@ -555,7 +592,7 @@ codeunit 5138647 "BET FN Planning Functions"
                 DescrOptions_P::Description:
                     DescrArray_R[4] := PlanView_PT."Description 4";
                 DescrOptions_P::Both:
-                    DescrArray_R[4] := PlanView_PT."Index 4" + ' ' + PlanView_PT."Description 4";
+                    DescrArray_R[4] := CopyStr(PlanView_PT."Index 4" + ' ' + PlanView_PT."Description 4", 1, MaxStrLen(DescrArray_R[4]));
             end;
 
         if PlanView_PT."Index 5" <> '' then
@@ -565,7 +602,7 @@ codeunit 5138647 "BET FN Planning Functions"
                 DescrOptions_P::Description:
                     DescrArray_R[5] := PlanView_PT."Description 5";
                 DescrOptions_P::Both:
-                    DescrArray_R[5] := PlanView_PT."Index 5" + ' ' + PlanView_PT."Description 5";
+                    DescrArray_R[5] := CopyStr(PlanView_PT."Index 5" + ' ' + PlanView_PT."Description 5", 1, MaxStrLen(DescrArray_R[5]));
             end;
 
         if PlanView_PT."Index 6" <> '' then
@@ -575,7 +612,7 @@ codeunit 5138647 "BET FN Planning Functions"
                 DescrOptions_P::Description:
                     DescrArray_R[6] := PlanView_PT."Description 6";
                 DescrOptions_P::Both:
-                    DescrArray_R[6] := PlanView_PT."Index 6" + ' ' + PlanView_PT."Description 6";
+                    DescrArray_R[6] := CopyStr(PlanView_PT."Index 6" + ' ' + PlanView_PT."Description 6", 1, MaxStrLen(DescrArray_R[6]));
             end;
         //### ...BEDAV LINK 110923
 
@@ -611,6 +648,10 @@ codeunit 5138647 "BET FN Planning Functions"
         //### ...BEDAV ASH 160122
     end;
 
+    /// <summary>
+    /// SetLinesFixed.
+    /// </summary>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
     procedure SetLinesFixed(PlanView_PT: Record "BET FN Planning View")
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -640,22 +681,22 @@ codeunit 5138647 "BET FN Planning Functions"
                 repeat
                     i_L += 1;
 
-                    MsgText_L := MsgText_L + PlanDocLevel_LT."Index Description" + ': ';
+                    MsgText_L := CopyStr(MsgText_L + PlanDocLevel_LT."Index Description" + ': ', 1, MaxStrLen(MsgText_L));
                     case i_L of
                         1:
-                            MsgText_L := MsgText_L + PlanView_PT."Index 1";
+                            MsgText_L := CopyStr(MsgText_L + PlanView_PT."Index 1", 1, MaxStrLen(MsgText_L));
                         2:
-                            MsgText_L := MsgText_L + PlanView_PT."Index 2";
+                            MsgText_L := CopyStr(MsgText_L + PlanView_PT."Index 2", 1, MaxStrLen(MsgText_L));
                         3:
-                            MsgText_L := MsgText_L + PlanView_PT."Index 3";
+                            MsgText_L := CopyStr(MsgText_L + PlanView_PT."Index 3", 1, MaxStrLen(MsgText_L));
                         4:
-                            MsgText_L := MsgText_L + PlanView_PT."Index 4";
+                            MsgText_L := CopyStr(MsgText_L + PlanView_PT."Index 4", 1, MaxStrLen(MsgText_L));
                         5:
-                            MsgText_L := MsgText_L + PlanView_PT."Index 5";
+                            MsgText_L := CopyStr(MsgText_L + PlanView_PT."Index 5", 1, MaxStrLen(MsgText_L));
                         6:
-                            MsgText_L := MsgText_L + PlanView_PT."Index 6";
+                            MsgText_L := CopyStr(MsgText_L + PlanView_PT."Index 6", 1, MaxStrLen(MsgText_L));
                     end;
-                    MsgText_L := MsgText_L + '\';
+                    MsgText_L := CopyStr(MsgText_L + '\', 1, MaxStrLen(MsgText_L));
                 until PlanDocLevel_LT.Next() = 0;
                 MsgText_L := DelChr(MsgText_L, '>', '\');
             end;
@@ -705,6 +746,10 @@ codeunit 5138647 "BET FN Planning Functions"
         Window_L.Close();
     end;
 
+    /// <summary>
+    /// SetFixedLinesOnUpperLevels.
+    /// </summary>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
     procedure SetFixedLinesOnUpperLevels(PlanView_PT: Record "BET FN Planning View")
     var
         PlanView_LT: Record "BET FN Planning View";
@@ -749,6 +794,12 @@ codeunit 5138647 "BET FN Planning Functions"
         end;
     end;
 
+    /// <summary>
+    /// CheckActualLine.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
+    /// <param name="Date_P">Date.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckActualLine(PlanDoc_PT: Record "BET FN Planning Document"; Date_P: Date): Boolean
     begin
         //### Fkt. liefert für Kontrollbeleg für vergangene Monate true, sonst false
@@ -756,6 +807,12 @@ codeunit 5138647 "BET FN Planning Functions"
               (Date_P < CalcDate('<CM +1D>', WorkDate())));
     end;
 
+    /// <summary>
+    /// CreateStructureTemplate.
+    /// </summary>
+    /// <param name="PlanDoc_RT">VAR Record "BET FN Planning Document".</param>
+    /// <param name="PlanType_P">Code[20].</param>
+    /// <param name="ShowDialog_P">Boolean.</param>
     [Obsolete('Pending removal', '22.4')]
     procedure CreateStructureTemplate(var PlanDoc_RT: Record "BET FN Planning Document"; PlanType_P: Code[20]; ShowDialog_P: Boolean)
     var
@@ -870,6 +927,16 @@ codeunit 5138647 "BET FN Planning Functions"
             Error(CouldNotCreateReceiptLevelErr);
     end;
 
+    /// <summary>
+    /// CreateLevelFromTemplate.
+    /// </summary>
+    /// <param name="DateTime_P">DateTime.</param>
+    /// <param name="IndexCode_P">Code[20].</param>
+    /// <param name="IndexTableNo_P">Integer.</param>
+    /// <param name="IndexDescription_P">Text[100].</param>
+    /// <param name="DocNo_P">Code[20].</param>
+    /// <param name="LevelVert_P">Integer.</param>
+    /// <param name="UseDateLevel_P">Boolean.</param>
     [Obsolete('Pending removal', '22.4')]
     procedure CreateLevelFromTemplate(DateTime_P: DateTime; IndexCode_P: Code[20]; IndexTableNo_P: Integer; IndexDescription_P: Text[100]; DocNo_P: Code[20]; LevelVert_P: Integer; UseDateLevel_P: Boolean)
     var
@@ -891,7 +958,7 @@ codeunit 5138647 "BET FN Planning Functions"
 
             PlanDocLevel_LT."Planning Document Level Index" := LevelVert_P;
             PlanDocLevel_LT."Index Code" := IndexCode_P;
-            PlanDocLevel_LT."Index Description" := IndexDescription_P;
+            PlanDocLevel_LT."Index Description" := CopyStr(IndexDescription_P, 1, MaxStrLen(PlanDocLevel_LT."Index Description"));
             PlanDocLevel_LT."Timestamp Planning Values" := DateTime_P;
             PlanDocLevel_LT."Timestamp Reference Values" := DateTime_P;
             PlanDocLevel_LT."Index Table No." := IndexTableNo_P;
@@ -949,6 +1016,11 @@ codeunit 5138647 "BET FN Planning Functions"
         //### ...091208
     end;
 
+    /// <summary>
+    /// InitCaptionArrayRefValues.
+    /// </summary>
+    /// <param name="CaptionArray_R">VAR array[100] of Text[50].</param>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     procedure InitCaptionArrayRefValues(var CaptionArray_R: array[100] of Text[50]; PlanDoc_PT: Record "BET FN Planning Document")
     begin
         Clear(CaptionArray_R);
@@ -1057,6 +1129,23 @@ codeunit 5138647 "BET FN Planning Functions"
         end;
     end;
 
+    /// <summary>
+    /// ChangeLevel.
+    /// </summary>
+    /// <param name="Direction_P">Integer.</param>
+    /// <param name="CurrentView_PT">VAR Record "BET FN Planning View".</param>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
+    /// <param name="IndexFilter1_R">VAR Text[1024].</param>
+    /// <param name="IndexFilter2_R">VAR Text[1024].</param>
+    /// <param name="IndexFilter3_R">VAR Text[1024].</param>
+    /// <param name="IndexFilter4_R">VAR Text[1024].</param>
+    /// <param name="IndexFilter5_R">VAR Text[1024].</param>
+    /// <param name="IndexFilter6_R">VAR Text[1024].</param>
+    /// <param name="DateFilterActivated_R">VAR Boolean.</param>
+    /// <param name="DateFilter_P">Text[1024].</param>
+    /// <param name="QuickAccess_R">VAR Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure ChangeLevel(Direction_P: Integer; var CurrentView_PT: Record "BET FN Planning View"; var PlanView_RT: Record "BET FN Planning View"; PlanDoc_PT: Record "BET FN Planning Document"; var IndexFilter1_R: Text[1024]; var IndexFilter2_R: Text[1024]; var IndexFilter3_R: Text[1024]; var IndexFilter4_R: Text[1024]; var IndexFilter5_R: Text[1024]; var IndexFilter6_R: Text[1024]; var DateFilterActivated_R: Boolean; DateFilter_P: Text[1024]; var QuickAccess_R: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6): Boolean
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -1280,6 +1369,12 @@ codeunit 5138647 "BET FN Planning Functions"
         exit(true);
     end;
 
+    /// <summary>
+    /// ShowDim.
+    /// </summary>
+    /// <param name="DocNo_P">Code[20].</param>
+    /// <param name="Level_P">Integer.</param>
+    /// <param name="IndexCaption_R">VAR array[6] of Text[50].</param>
     procedure ShowDim(DocNo_P: Code[20]; Level_P: Integer; var IndexCaption_R: array[6] of Text[50])
     begin
         //### dynamische Captions der Indexspalten:
@@ -1291,6 +1386,15 @@ codeunit 5138647 "BET FN Planning Functions"
         IndexCaption_R[6] := '13,' + DocNo_P + ',' + Format(Level_P) + ',6';
     end;
 
+    /// <summary>
+    /// UpdateFilterText.
+    /// </summary>
+    /// <param name="FilterText_R">VAR Text[1024].</param>
+    /// <param name="IndexTextArray_P">array[10] of Text.</param>
+    /// <param name="IndexFilterArray_P">array[10] of Text.</param>
+    /// <param name="DateText_P">Text.</param>
+    /// <param name="DateFilter_P">Text.</param>
+    /// <param name="DateFilterActivated_P">Boolean.</param>
     procedure UpdateFilterText(var FilterText_R: Text[1024]; IndexTextArray_P: array[10] of Text; IndexFilterArray_P: array[10] of Text; DateText_P: Text; DateFilter_P: Text; DateFilterActivated_P: Boolean)
     begin
         //### Anzeige der Filtereinstellungen
@@ -1313,6 +1417,14 @@ codeunit 5138647 "BET FN Planning Functions"
             FilterText_R := CopyStr(FilterText_R + ' ' + DateText_P + ': ' + DateFilter_P + ';', 1, 1024);
     end;
 
+    /// <summary>
+    /// UpdateLevelText.
+    /// </summary>
+    /// <param name="LevelText_R">VAR Text.</param>
+    /// <param name="IndexTextArray_P">array[10] of Text.</param>
+    /// <param name="DateFilterActivated_P">Boolean.</param>
+    /// <param name="QuickAccess_P">Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6.</param>
+    /// <param name="DateText_P">Text.</param>
     procedure UpdateLevelText(var LevelText_R: Text; IndexTextArray_P: array[10] of Text; DateFilterActivated_P: Boolean; QuickAccess_P: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6; DateText_P: Text)
     var
         TotalLbl: Label 'Total';
@@ -1365,6 +1477,13 @@ codeunit 5138647 "BET FN Planning Functions"
         LevelText_R := DelChr(LevelText_R, '>', ';');
     end;
 
+    /// <summary>
+    /// SetCurrentFiltersToRec.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
+    /// <param name="IndexFilterArray_P">array[10] of Text.</param>
+    /// <param name="DateFilterActivated_P">Boolean.</param>
+    /// <param name="DateFilter_P">Text.</param>
     procedure SetCurrentFiltersToRec(var PlanView_RT: Record "BET FN Planning View"; IndexFilterArray_P: array[10] of Text; DateFilterActivated_P: Boolean; DateFilter_P: Text)
     var
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -1432,6 +1551,15 @@ codeunit 5138647 "BET FN Planning Functions"
         PlanView_RT.FilterGroup(0);
     end;
 
+    /// <summary>
+    /// SetQuickAccessFilter.
+    /// </summary>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
+    /// <param name="QuickAccess_P">Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6.</param>
+    /// <param name="Direction_P">Integer.</param>
+    /// <param name="IndexFilterArray_R">VAR array[10] of Text.</param>
+    /// <param name="DateFilter_R">VAR Text.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure SetQuickAccessFilter(PlanView_PT: Record "BET FN Planning View"; QuickAccess_P: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6; Direction_P: Integer; var IndexFilterArray_R: array[10] of Text; var DateFilter_R: Text): Boolean
     var
         PlanView_LT: Record "BET FN Planning View";
@@ -1639,6 +1767,11 @@ codeunit 5138647 "BET FN Planning Functions"
         exit(true);
     end;
 
+    /// <summary>
+    /// CreateDateDescriptions.
+    /// </summary>
+    /// <param name="Date_RTT">Temporary VAR Record Date.</param>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     procedure CreateDateDescriptions(var Date_RTT: Record Date temporary; PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
@@ -1663,13 +1796,17 @@ codeunit 5138647 "BET FN Planning Functions"
                     Date_LT.SetRange("Period Start", PlanDocDateRef_LT.Date);
                     if Date_LT.FindFirst() then begin
                         Date_RTT."Period Name" := CopyStr(Date_LT."Period Name", 1, 3);     //### erste 3 Buchstaben des Monatsnamens
-                        Date_RTT."Period Name" := Date_RTT."Period Name" + ' - ' + Format(Date2DMY(PlanDocDateRef_LT.Date, 3));   //### + Jahreszahl
+                        Date_RTT."Period Name" := CopyStr(Date_RTT."Period Name" + ' - ' + Format(Date2DMY(PlanDocDateRef_LT.Date, 3)), 1, MaxStrLen(Date_RTT."Period Name"));   //### + Jahreszahl
                     end;
                 end;
                 Date_RTT.Insert();
             until PlanDocDateRef_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// DeletePlanningEntries.
+    /// </summary>
+    /// <param name="DocNo_P">Code[20].</param>
     procedure DeletePlanningEntries(DocNo_P: Code[20])
     var
         PlanningEntry_LT: Record "BET FN Planning Entry (DWH)";
@@ -1687,6 +1824,11 @@ codeunit 5138647 "BET FN Planning Functions"
         end;
     end;
 
+    /// <summary>
+    /// CreateTempBufferSelection.
+    /// </summary>
+    /// <param name="PlanView_PT">VAR Record "BET FN Planning View".</param>
+    /// <param name="PlanBuffer_RTT">Temporary VAR Record "BET FN Planning Doc Lvl Buf".</param>
     procedure CreateTempBufferSelection(var PlanView_PT: Record "BET FN Planning View"; var PlanBuffer_RTT: Record "BET FN Planning Doc Lvl Buf" temporary)
     var
         Buffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -1740,6 +1882,14 @@ codeunit 5138647 "BET FN Planning Functions"
             until PlanView_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CopyPlanningValuesWithinDocument.
+    /// </summary>
+    /// <param name="DocNo_P">Code[20].</param>
+    /// <param name="Level_P">Integer.</param>
+    /// <param name="SrcIndex_P">Code[20].</param>
+    /// <param name="DestIndex_P">Code[20].</param>
+    /// <param name="SrcView_PT">Record "BET FN Planning View".</param>
     procedure CopyPlanningValuesWithinDocument(DocNo_P: Code[20]; Level_P: Integer; SrcIndex_P: Code[20]; DestIndex_P: Code[20]; SrcView_PT: Record "BET FN Planning View")
     var
         PlanDoc_LT: Record "BET FN Planning Document";

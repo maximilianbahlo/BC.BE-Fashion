@@ -113,6 +113,10 @@ table 5407690 "BET FN Receipt Difference"
         end;
     end;
 
+    /// <summary>
+    /// GetCostAmountActual.
+    /// </summary>
+    /// <returns>Return value of type Decimal.</returns>
     procedure GetCostAmountActual(): Decimal
     var
         ValueEntry_LT: Record "Value Entry";

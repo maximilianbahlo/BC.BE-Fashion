@@ -132,14 +132,14 @@ report 5079397 "BET FN Transfer Order Fashion"
                         Clear(DimText);
                         Continue := false;
                         repeat
-                            OldDimText := DimText;
+                            OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                             if DimText = '' then
                                 DimText := StrSubstNo('%1 - %2', DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code")
                             else
                                 DimText :=
-                                  StrSubstNo(
+                                  CopyStr(StrSubstNo(
                                     '%1; %2 - %3', DimText,
-                                    DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code");
+                                    DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code"), 1, MaxStrLen(DimText));
                             if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                 DimText := OldDimText;
                                 Continue := true;
@@ -248,14 +248,14 @@ report 5079397 "BET FN Transfer Order Fashion"
                             Clear(DimText);
                             Continue := false;
                             repeat
-                                OldDimText := DimText;
+                                OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                 if DimText = '' then
                                     DimText := StrSubstNo('%1 - %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
                                 else
                                     DimText :=
-                                      StrSubstNo(
+                                      CopyStr(StrSubstNo(
                                         '%1; %2 - %3', DimText,
-                                        DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                        DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code"), 1, MaxStrLen(DimText));
                                 if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                     DimText := OldDimText;
                                     Continue := true;
@@ -333,8 +333,6 @@ report 5079397 "BET FN Transfer Order Fashion"
                                 "BET FN Size" := SizesAssigned_LT."Print Size";
 
                         TotalQuantity_G += "Transfer Line".Quantity;
-                        ReportItemNo_G := GetReportItemNo("Transfer Line"."Item No."); //BEDAV SF 17.04.15
-
                     end;
                 }
                 dataitem(PrintMatrixLoop; "Integer")
@@ -651,14 +649,14 @@ report 5079397 "BET FN Transfer Order Fashion"
                                 Clear(DimText);
                                 Continue := false;
                                 repeat
-                                    OldDimText := DimText;
+                                    OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                     if DimText = '' then
                                         DimText := StrSubstNo('%1 - %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
                                     else
                                         DimText :=
-                                          StrSubstNo(
+                                          CopyStr(StrSubstNo(
                                             '%1; %2 - %3', DimText,
-                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code"), 1, MaxStrLen(DimText));
                                     if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                         DimText := OldDimText;
                                         Continue := true;
@@ -727,9 +725,6 @@ report 5079397 "BET FN Transfer Order Fashion"
                         TempPrintMatrixContainer_GTT.TranslateSizes(TempPrintMatrixContainer_GTT, '');
 
                         TotalQuantity_G += TempPrintMatrixContainer_GTT.Sum;
-
-                        ReportItemNo_G := GetReportItemNo(TempPrintMatrixContainer_GTT."No."); //BEDAV SF 17.04.15
-
                     end;
 
                     trigger OnPreDataItem()
@@ -919,7 +914,6 @@ report 5079397 "BET FN Transfer Order Fashion"
         PrintSecondMatrixLine_G: Boolean;
         PrintThirdMatrixLine_G: Boolean;
         ShowInternalInfo: Boolean;
-        ReportItemNo_G: Code[20];
         // DocNoAsBarcode_G: Text[30];
         // EANAsBarcode_G: Text[30];
         Quantity_G: Decimal;
@@ -943,6 +937,11 @@ report 5079397 "BET FN Transfer Order Fashion"
         OldDimText: Text[75];
         DimText: Text[120];
 
+    /// <summary>
+    /// GetReportItemNo.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <returns>Return value of type Code[20].</returns>
     procedure GetReportItemNo(ItemNo_P: Code[20]): Code[20]
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

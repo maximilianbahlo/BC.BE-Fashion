@@ -5,6 +5,10 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
 {
 
 
+    /// <summary>
+    /// GetDocuments.
+    /// </summary>
+    /// <param name="InvoiceListHeader_PT">Record "BET FN Collective Inv Lt Hdr".</param>
     procedure GetDocuments(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
     var
         InvoiceListLine_LT: Record "BET FN Collective Inv Lt Ln";
@@ -128,6 +132,12 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
             until CustLedgerEntry_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CheckIfDocumentIsInInvoiceList.
+    /// </summary>
+    /// <param name="SourceDocumentType_P">Integer.</param>
+    /// <param name="SourceDocumentNo_P">Code[20].</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckIfDocumentIsInInvoiceList(SourceDocumentType_P: Integer; SourceDocumentNo_P: Code[20]): Boolean
     var
         InvoiceListLine_LT: Record "BET FN Collective Inv Lt Ln";
@@ -140,6 +150,10 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         exit(not InvoiceListLine_LT.IsEmpty());
     end;
 
+    /// <summary>
+    /// PrintInvoiceList.
+    /// </summary>
+    /// <param name="InvoiceListHeader_PT">Record "BET FN Collective Inv Lt Hdr".</param>
     procedure PrintInvoiceList(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
     begin
         InvoiceListHeader_PT.TestField(Status, InvoiceListHeader_PT.Status::Released);
@@ -148,6 +162,10 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         Report.RunModal(Report::"BET FN Collective Invoice List", true, false, InvoiceListHeader_PT);
     end;
 
+    /// <summary>
+    /// SendInvoiceListEMail.
+    /// </summary>
+    /// <param name="InvoiceListHeader_PT">Record "BET FN Collective Inv Lt Hdr".</param>
     procedure SendInvoiceListEMail(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
     var
         Customer_LT: Record Customer;
@@ -186,12 +204,16 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
             '',
             InvoiceListHeader_PT."No.",
             Customer_LT."E-Mail",
-            InvoiceListHeader_PT.TableCaption(),
+            CopyStr(InvoiceListHeader_PT.TableCaption(), 1, 250),
             false,
             0
         );
     end;
 
+    /// <summary>
+    /// PrintAllDocuments.
+    /// </summary>
+    /// <param name="InvoiceListHeader_PT">Record "BET FN Collective Inv Lt Hdr".</param>
     procedure PrintAllDocuments(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
     var
         InvoiceListLine_LT: Record "BET FN Collective Inv Lt Ln";
@@ -341,6 +363,11 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         DownloadFromStream(ZipInStream, '', '', '', ToFile);
     end;
 
+    /// <summary>
+    /// CreateEDIINVOIC.
+    /// </summary>
+    /// <param name="InvoiceListHeader_PT">Record "BET FN Collective Inv Lt Hdr".</param>
+    /// <param name="AskConfirm_P">Boolean.</param>
     procedure CreateEDIINVOIC(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr"; AskConfirm_P: Boolean)
     var
         InvoiceListLine2_LT: Record "BET FN Collective Inv Lt Ln";
@@ -413,6 +440,10 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CheckCreateEDIINVOIC.
+    /// </summary>
+    /// <param name="InvoiceListHeader_PT">Record "BET FN Collective Inv Lt Hdr".</param>
     procedure CheckCreateEDIINVOIC(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
     var
         InvoiceListLine_LT: Record "BET FN Collective Inv Lt Ln";
@@ -442,6 +473,12 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
             until InvoiceListLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CancelInvoiceList.
+    /// </summary>
+    /// <param name="InvoiceListHeader_PT">VAR Record "BET FN Collective Inv Lt Hdr".</param>
+    /// <param name="Cancel_P">Boolean.</param>
+    /// <param name="AskConfirm_P">Boolean.</param>
     procedure CancelInvoiceList(var InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr"; Cancel_P: Boolean; AskConfirm_P: Boolean)
     var
         InvoiceListLine_LT: Record "BET FN Collective Inv Lt Ln";
@@ -493,6 +530,10 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         end;
     end;
 
+    /// <summary>
+    /// ReleaseInvoiceList.
+    /// </summary>
+    /// <param name="InvoiceListHeader_PT">VAR Record "BET FN Collective Inv Lt Hdr".</param>
     procedure ReleaseInvoiceList(var InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
     begin
 
@@ -503,6 +544,10 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         InvoiceListHeader_PT.Modify();
     end;
 
+    /// <summary>
+    /// ReOpenInvoiceList.
+    /// </summary>
+    /// <param name="InvoiceListHeader_PT">VAR Record "BET FN Collective Inv Lt Hdr".</param>
     procedure ReOpenInvoiceList(var InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
     begin
 

@@ -166,17 +166,6 @@ page 5407725 "BET FN MDE Picking Carrg Info"
         end;
     end;
 
-    local procedure ActivateScan(Activate_P: Boolean)
-    begin
-        if Activate_P then begin
-            DeactivateScan_G := not Activate_P;
-            CurrPage.BETFNScanField.Enable();
-        end else begin
-            DeactivateScan_G := Activate_P;
-            CurrPage.BETFNScanField.Disable();
-        end;
-    end;
-
     local procedure InsertPickingCarriageToShow()
     begin
         Rec.Reset();

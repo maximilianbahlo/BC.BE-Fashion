@@ -4,7 +4,7 @@
 /// </summary>
 page 5232632 "BET FN Posted Doc Comm Lns"
 {
-    ApplicationArea = History;
+    ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Posted Document Commission Lines';
     Editable = false;

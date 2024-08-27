@@ -6,6 +6,11 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
 {
 
 
+    /// <summary>
+    /// FindItemVariant.
+    /// </summary>
+    /// <param name="BETFNMobileItemInfScn">VAR Record "BET FN Mobile Item Inf Scn".</param>
+    /// <param name="LocationCode">Code[10].</param>
     procedure FindItemVariant(var BETFNMobileItemInfScn: Record "BET FN Mobile Item Inf Scn"; LocationCode: Code[10])
     var
         BETFNEAN: Record "BET FN EAN";
@@ -15,8 +20,8 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
         EANNotExistNotification: Notification;
         FoundItemVariant: Boolean;
         EANCode: Code[20];
-        EANNotExistLbl: Label 'Barcode %1 doesn''t exist.';
-        ItemVarNotExistErr: Label 'Item %1 has no item variants.';
+        EANNotExistLbl: Label 'Barcode %1 doesn''t exist.', Comment = '%1';
+        ItemVarNotExistErr: Label 'Item %1 has no item variants.', Comment = '%1';
     begin
         if BETFNMobileItemInfScn.Barcode = ' ' then
             exit;
@@ -71,6 +76,12 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
 
     end;
 
+    /// <summary>
+    /// ModelInsert.
+    /// </summary>
+    /// <param name="ItemVariant">Record "Item Variant".</param>
+    /// <param name="LocationCode">Code[10].</param>
+    /// <param name="EANCode">Code[20].</param>
     procedure ModelInsert(ItemVariant: Record "Item Variant"; LocationCode: Code[10]; EANCode: Code[20])
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
@@ -80,10 +91,8 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
         BETFNSeason: Record "BET FN Season";
         BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
         Item: Record Item;
-        BETFNMobileStoremanagerMgt: Codeunit "BET FN Mobile Storemanager Mgt";
         BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
     begin
-        Location := LocationCode;
         Item.Get(ItemVariant."Item No.");
         BETFNColoursAssigned.Get(ItemVariant."Item No.", ItemVariant."BET FN Colour");
         BETFNSizeRunsAssigned.Get(ItemVariant."BET FN Size Run", ItemVariant."Item No.");
@@ -174,6 +183,10 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
         Page.Run(Page::"BET FN Mobile Item Info", BETFNMobileItemInfo);
     end;
 
+    /// <summary>
+    /// ShowItemSizesAndInventory.
+    /// </summary>
+    /// <param name="BETFNMobileItemInfo">Record "BET FN Mobile Item Info".</param>
     procedure ShowItemSizesAndInventory(BETFNMobileItemInfo: Record "BET FN Mobile Item Info")
     var
         BETFNEAN: Record "BET FN EAN";
@@ -225,8 +238,4 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
         ValueEntry.CalcSums("Item Ledger Entry Quantity");
         exit(ValueEntry."Item Ledger Entry Quantity");
     end;
-
-    var
-        Location: Code[10];
-
 }

@@ -1221,6 +1221,10 @@ table 5138643 "BET FN Planning Document Level"
     end;
 
 
+    /// <summary>
+    /// CheckPathEnd.
+    /// </summary>
+    /// <param name="PlanDocLevel_RT">VAR Record "BET FN Planning Document Level".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure CheckPathEnd(var PlanDocLevel_RT: Record "BET FN Planning Document Level")
     var
@@ -1235,6 +1239,10 @@ table 5138643 "BET FN Planning Document Level"
             PlanDocLevel_RT."Path End" := false;
     end;
 
+    /// <summary>
+    /// SetLevelLayoutToGlobal.
+    /// </summary>
+    /// <param name="DocNo_P">Code[20].</param>
     procedure SetLevelLayoutToGlobal(DocNo_P: Code[20])
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -1251,6 +1259,10 @@ table 5138643 "BET FN Planning Document Level"
             until PlanDocLevel_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// UpdateNoOfRecords.
+    /// </summary>
+    /// <param name="PlanDocLevel_RT">VAR Record "BET FN Planning Document Level".</param>
     procedure UpdateNoOfRecords(var PlanDocLevel_RT: Record "BET FN Planning Document Level")
     var
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";

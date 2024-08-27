@@ -123,7 +123,7 @@ page 5232660 "BET FN Warehouse Jnl Bat Inv"
         WarehouseJournalTemplate_LT.SetRange(Type, WarehouseJournalTemplate_LT.Type::"Physical Inventory");
         if WarehouseJournalTemplate_LT.FindSet(false) then
             repeat
-                TemplateFilter_L := TemplateFilter_L + WarehouseJournalTemplate_LT.Name + '|';
+                TemplateFilter_L := CopyStr(TemplateFilter_L + WarehouseJournalTemplate_LT.Name + '|', 1, MaxStrLen(TemplateFilter_L));
 
             until WarehouseJournalTemplate_LT.Next() = 0;
         if StrLen(TemplateFilter_L) > 0 then

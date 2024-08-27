@@ -6,6 +6,12 @@ codeunit 5138681 "BET FN Undo PurchRcpt Ln Funcs"
 {
 
 
+    /// <summary>
+    /// FillFNFieldsInPostItemJnlLine.
+    /// </summary>
+    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
+    /// <param name="PurchRcptHeader_PT">Record "Purch. Rcpt. Header".</param>
+    /// <param name="PurchRcptLine_PT">Record "Purch. Rcpt. Line".</param>
     procedure FillFNFieldsInPostItemJnlLine(var ItemJournalLine_PT: Record "Item Journal Line"; PurchRcptHeader_PT: Record "Purch. Rcpt. Header"; PurchRcptLine_PT: Record "Purch. Rcpt. Line")
     var
         Item_LT: Record Item;
@@ -55,6 +61,11 @@ codeunit 5138681 "BET FN Undo PurchRcpt Ln Funcs"
 
     end;
 
+    /// <summary>
+    /// FillFNFieldsInInsertNewReceiptLine.
+    /// </summary>
+    /// <param name="NewPurchRcptLine_PT">VAR Record "Purch. Rcpt. Line".</param>
+    /// <param name="OldPurchRcptLine_PT">Record "Purch. Rcpt. Line".</param>
     procedure FillFNFieldsInInsertNewReceiptLine(var NewPurchRcptLine_PT: Record "Purch. Rcpt. Line"; OldPurchRcptLine_PT: Record "Purch. Rcpt. Line")
     begin
         // beterna SKe 12.07.2019
@@ -64,6 +75,10 @@ codeunit 5138681 "BET FN Undo PurchRcpt Ln Funcs"
 
     end;
 
+    /// <summary>
+    /// UpdateReceivedNotInvoicedOnWhseRecHeader.
+    /// </summary>
+    /// <param name="PurchRcptLine_PT">VAR Record "Purch. Rcpt. Line".</param>
     procedure UpdateReceivedNotInvoicedOnWhseRecHeader(var PurchRcptLine_PT: Record "Purch. Rcpt. Line")
     var
         TempPurchRcptHeader_LTT: Record "Purch. Rcpt. Header" temporary;
@@ -74,6 +89,11 @@ codeunit 5138681 "BET FN Undo PurchRcpt Ln Funcs"
         ModifyWhseReceiveHeaders(PurchRcptLine_PT, TempPurchRcptHeader_LTT);
     end;
 
+    /// <summary>
+    /// GetCanceledWhseReceiveHeaders.
+    /// </summary>
+    /// <param name="PurchRcptLine_PT">VAR Record "Purch. Rcpt. Line".</param>
+    /// <param name="PurchRcptHeader_PTT">Temporary VAR Record "Purch. Rcpt. Header".</param>
     procedure GetCanceledWhseReceiveHeaders(var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; var PurchRcptHeader_PTT: Record "Purch. Rcpt. Header" temporary)
     var
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
@@ -92,6 +112,11 @@ codeunit 5138681 "BET FN Undo PurchRcpt Ln Funcs"
             until PurchRcptLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// ModifyWhseReceiveHeaders.
+    /// </summary>
+    /// <param name="PurchRcptLine_PT">VAR Record "Purch. Rcpt. Line".</param>
+    /// <param name="PurchRcptHeader_PTT">Temporary VAR Record "Purch. Rcpt. Header".</param>
     procedure ModifyWhseReceiveHeaders(var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; var PurchRcptHeader_PTT: Record "Purch. Rcpt. Header" temporary)
     var
         PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
@@ -114,6 +139,10 @@ codeunit 5138681 "BET FN Undo PurchRcpt Ln Funcs"
             until PurchRcptHeader_PTT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CheckPurchRcptLine_FN.
+    /// </summary>
+    /// <param name="PurchRcptLine_PT">VAR Record "Purch. Rcpt. Line".</param>
     procedure CheckPurchRcptLine_FN(var PurchRcptLine_PT: Record "Purch. Rcpt. Line")
     var
         BETFNEDISetup: Record "BET FN EDI Setup";

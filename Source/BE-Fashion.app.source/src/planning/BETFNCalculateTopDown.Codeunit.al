@@ -14,6 +14,10 @@ codeunit 5138639 "BET FN Calculate Top Down"
         NoOfLines_G: Integer;
         Filtertext_G: Text[1024];
 
+    /// <summary>
+    /// CalcTopDown.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     procedure CalcTopDown(var PlanView_RT: Record "BET FN Planning View")
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -116,6 +120,13 @@ codeunit 5138639 "BET FN Calculate Top Down"
         end;
     end;
 
+    /// <summary>
+    /// BreakTopDown.
+    /// </summary>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
+    /// <param name="datetime_P">DateTime.</param>
+    /// <param name="UseDateLevel_P">Boolean.</param>
     procedure BreakTopDown(PlanView_PT: Record "BET FN Planning View"; PlanDoc_PT: Record "BET FN Planning Document"; datetime_P: DateTime; UseDateLevel_P: Boolean)
     var
         PlanSetup_LT: Record "BET FN Planning Setup";
@@ -177,7 +188,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
         if UseDateLevel_P then begin
             if PlanView_PT.Date = 0D then begin   // auf alle verteilen
                 PlanCube_LT.SetFilter(Date, '<>%1', 0D);
-                FilterText_L := FilterText_L + PlanStat_LT.FieldCaption(DateFilter) + '=FILTER(' + PlanCube_LT.GetFilter(Date) + '),';
+                FilterText_L := CopyStr(FilterText_L + PlanStat_LT.FieldCaption(DateFilter) + '=FILTER(' + PlanCube_LT.GetFilter(Date) + '),', 1, MaxStrLen(FilterText_L));
             end
             else begin                         // nur auf ein Datum
                 PlanCube_LT.SetFilter(Date, Format(PlanView_PT.Date));
@@ -186,7 +197,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
         end
         else begin
             PlanCube_LT.SetRange(Date, 0D);
-            FilterText_L := FilterText_L + PlanStat_LT.FieldCaption(DateFilter) + '=FILTER(' + PlanCube_LT.GetFilter(Date) + '),';
+            FilterText_L := CopyStr(FilterText_L + PlanStat_LT.FieldCaption(DateFilter) + '=FILTER(' + PlanCube_LT.GetFilter(Date) + '),', 1, MaxStrLen(FilterText_L));
         end;
 
         FilterText_L := DelChr(FilterText_L, '>', ',');
@@ -262,6 +273,13 @@ codeunit 5138639 "BET FN Calculate Top Down"
         RR_G.Close();
     end;
 
+    /// <summary>
+    /// CalcTotalsPreviousYear.
+    /// </summary>
+    /// <param name="PlanCube_PT">Record "BET FN Planning Value Cube".</param>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
+    /// <param name="Sum_Array_R">VAR array[30] of Decimal.</param>
     procedure CalcTotalsPreviousYear(PlanCube_PT: Record "BET FN Planning Value Cube"; PlanDoc_PT: Record "BET FN Planning Document"; PlanView_PT: Record "BET FN Planning View"; var Sum_Array_R: array[30] of Decimal)
     var
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
@@ -354,6 +372,16 @@ codeunit 5138639 "BET FN Calculate Top Down"
         Sum_Array_R[13] := FR_G.Value();
     end;
 
+    /// <summary>
+    /// DistributePreviousYear.
+    /// </summary>
+    /// <param name="PlanCube_RT">VAR Record "BET FN Planning Value Cube".</param>
+    /// <param name="RefCube_RT">VAR Record "BET FN Reference Value Cube".</param>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
+    /// <param name="Sum_Array_P">array[30] of Decimal.</param>
+    /// <param name="lines_P">Integer.</param>
+    /// <param name="datetime_P">DateTime.</param>
+    /// <param name="NoOfDateRecords_P">Integer.</param>
     procedure DistributePreviousYear(var PlanCube_RT: Record "BET FN Planning Value Cube"; var RefCube_RT: Record "BET FN Reference Value Cube"; PlanView_PT: Record "BET FN Planning View"; Sum_Array_P: array[30] of Decimal; lines_P: Integer; datetime_P: DateTime; NoOfDateRecords_P: Integer)
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -874,6 +902,13 @@ codeunit 5138639 "BET FN Calculate Top Down"
 #pragma warning restore AL0432
     end;
 
+    /// <summary>
+    /// CalcTotalsPlan.
+    /// </summary>
+    /// <param name="PlanCube_PT">Record "BET FN Planning Value Cube".</param>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
+    /// <param name="Sum_Array_R">VAR array[30] of Decimal.</param>
     procedure CalcTotalsPlan(PlanCube_PT: Record "BET FN Planning Value Cube"; PlanDoc_PT: Record "BET FN Planning Document"; PlanView_PT: Record "BET FN Planning View"; var Sum_Array_R: array[30] of Decimal)
     var
         PlanStat_LT: Record "BET FN Planning Statistic";
@@ -981,6 +1016,13 @@ codeunit 5138639 "BET FN Calculate Top Down"
         //### ...BEDAV ASH 130123
     end;
 
+    /// <summary>
+    /// CalcTotalsPlanFixed.
+    /// </summary>
+    /// <param name="PlanCube_PT">Record "BET FN Planning Value Cube".</param>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
+    /// <param name="SumArray_R">VAR array[30] of Decimal.</param>
     procedure CalcTotalsPlanFixed(PlanCube_PT: Record "BET FN Planning Value Cube"; PlanDoc_PT: Record "BET FN Planning Document"; PlanView_PT: Record "BET FN Planning View"; var SumArray_R: array[30] of Decimal)
     var
         PlanStat_LT: Record "BET FN Planning Statistic";
@@ -1092,6 +1134,14 @@ codeunit 5138639 "BET FN Calculate Top Down"
         //### ...BEDAV ASH 130123
     end;
 
+    /// <summary>
+    /// CalcTotalsDeltaAndDistr.
+    /// </summary>
+    /// <param name="SumArray_P">array[30] of Decimal.</param>
+    /// <param name="SumArrayFixed_P">array[30] of Decimal.</param>
+    /// <param name="SumArrayDelta_R">VAR array[30] of Decimal.</param>
+    /// <param name="SumArrayDistr_R">VAR array[30] of Decimal.</param>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
     procedure CalcTotalsDeltaAndDistr(SumArray_P: array[30] of Decimal; SumArrayFixed_P: array[30] of Decimal; var SumArrayDelta_R: array[30] of Decimal; var SumArrayDistr_R: array[30] of Decimal; PlanView_PT: Record "BET FN Planning View")
     var
         i_L: Integer;
@@ -1188,6 +1238,15 @@ codeunit 5138639 "BET FN Calculate Top Down"
             Error(FixValueLargerThanDistributionValueErr, PlanView_PT.FieldCaption("Plan Purch. Limit 5"));
     end;
 
+    /// <summary>
+    /// DistributePlan.
+    /// </summary>
+    /// <param name="PlanCube_RT">VAR Record "BET FN Planning Value Cube".</param>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
+    /// <param name="Sum_Array_P">array[30] of Decimal.</param>
+    /// <param name="lines_P">Integer.</param>
+    /// <param name="datetime_P">DateTime.</param>
+    /// <param name="NoOfDateRecords_P">Integer.</param>
     procedure DistributePlan(var PlanCube_RT: Record "BET FN Planning Value Cube"; PlanView_PT: Record "BET FN Planning View"; Sum_Array_P: array[30] of Decimal; lines_P: Integer; datetime_P: DateTime; NoOfDateRecords_P: Integer)
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -1458,6 +1517,16 @@ codeunit 5138639 "BET FN Calculate Top Down"
 #pragma warning restore AL0432
     end;
 
+    /// <summary>
+    /// DistributePlanFixed.
+    /// </summary>
+    /// <param name="PlanCube_RT">VAR Record "BET FN Planning Value Cube".</param>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
+    /// <param name="lines_P">Integer.</param>
+    /// <param name="datetime_P">DateTime.</param>
+    /// <param name="NoOfDateRecords_P">Integer.</param>
+    /// <param name="SumArrayDelta_P">array[30] of Decimal.</param>
+    /// <param name="SumArrayDistr_P">array[30] of Decimal.</param>
     procedure DistributePlanFixed(var PlanCube_RT: Record "BET FN Planning Value Cube"; PlanView_PT: Record "BET FN Planning View"; lines_P: Integer; datetime_P: DateTime; NoOfDateRecords_P: Integer; SumArrayDelta_P: array[30] of Decimal; SumArrayDistr_P: array[30] of Decimal)
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -1668,6 +1737,10 @@ codeunit 5138639 "BET FN Calculate Top Down"
 #pragma warning restore AL0432
     end;
 
+    /// <summary>
+    /// CalcInitialTopDown.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     procedure CalcInitialTopDown(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanView_LT: Record "BET FN Planning View";

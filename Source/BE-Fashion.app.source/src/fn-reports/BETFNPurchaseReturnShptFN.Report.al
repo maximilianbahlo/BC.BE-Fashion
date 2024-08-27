@@ -185,14 +185,14 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                         Clear(DimText);
                         Continue := false;
                         repeat
-                            OldDimText := DimText;
+                            OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                             if DimText = '' then
                                 DimText := StrSubstNo('%1 - %2', DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code")
                             else
                                 DimText :=
-                                  StrSubstNo(
+                                  CopyStr(StrSubstNo(
                                     '%1; %2 - %3', DimText,
-                                    DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code");
+                                    DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code"), 1, MaxStrLen(DimText));
                             if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                 DimText := OldDimText;
                                 Continue := true;
@@ -309,14 +309,14 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                             Clear(DimText);
                             Continue := false;
                             repeat
-                                OldDimText := DimText;
+                                OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                 if DimText = '' then
                                     DimText := StrSubstNo('%1 - %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
                                 else
                                     DimText :=
-                                      StrSubstNo(
+                                      CopyStr(StrSubstNo(
                                         '%1; %2 - %3', DimText,
-                                        DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                        DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code"), 1, MaxStrLen(DimText));
                                 if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                     DimText := OldDimText;
                                     Continue := true;
@@ -399,7 +399,7 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                                 end;
 
                             if Vendor_GT."BET FN Use Vendor Colours" then
-                                ReportItemNo_G := Item_GT."Vendor Item No."
+                                ReportItemNo_G := CopyStr(Item_GT."Vendor Item No.", 1, MaxStrLen(ReportItemNo_G))
                             else
                                 ReportItemNo_G := GetReportItemNo("Return Shipment Line"."No.");
 
@@ -774,14 +774,14 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                                 Clear(DimText);
                                 Continue := false;
                                 repeat
-                                    OldDimText := DimText;
+                                    OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                     if DimText = '' then
                                         DimText := StrSubstNo('%1 %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
                                     else
                                         DimText :=
-                                          StrSubstNo(
+                                          CopyStr(StrSubstNo(
                                             '%1, %2 %3', DimText,
-                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code"), 1, MaxStrLen(DimText));
                                     if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                         DimText := OldDimText;
                                         Continue := true;
@@ -913,7 +913,7 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                         end;
 
                         if Vendor_GT."BET FN Use Vendor Colours" then
-                            ReportItemNo_G := Item_GT."Vendor Item No."
+                            ReportItemNo_G := CopyStr(Item_GT."Vendor Item No.", 1, MaxStrLen(ReportItemNo_G))
                         else
                             ReportItemNo_G := GetReportItemNo(TempPrintMatrixContainer_GTT."No.");
 
@@ -946,7 +946,7 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                     begin
                         PayToVendorNo := "Return Shipment Header"."Pay-to Vendor No.";
                         BuyFromVendorNo := "Return Shipment Header"."Buy-from Vendor No.";
-                        PayToCaption := "Return Shipment Header".FieldCaption("Pay-to Vendor No.");
+                        PayToCaption := CopyStr("Return Shipment Header".FieldCaption("Pay-to Vendor No."), 1, MaxStrLen(PayToCaption));
                     end;
 
                     trigger OnPreDataItem()
@@ -1052,7 +1052,7 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                 if "Your Reference" = '' then
                     ReferenceText := ''
                 else
-                    ReferenceText := FieldCaption("Your Reference");
+                    ReferenceText := CopyStr(FieldCaption("Your Reference"), 1, MaxStrLen(ReferenceText));
 
                 FormatAddr.PurchShptBuyFrom(ShipToAddr, "Return Shipment Header");
                 FormatAddr.PurchShptPayTo(VendAddr, "Return Shipment Header");
@@ -1268,6 +1268,13 @@ report 5079407 "BET FN Purchase Return Shpt FN"
         ReferenceText: Text[80];
         DimText: Text[120];
 
+    /// <summary>
+    /// InitializeRequest.
+    /// </summary>
+    /// <param name="NewNoOfCopies">Decimal.</param>
+    /// <param name="NewShowInternalInfo">Boolean.</param>
+    /// <param name="NewShowCorrectionLines">Boolean.</param>
+    /// <param name="NewLogInteraction">Boolean.</param>
     procedure InitializeRequest(NewNoOfCopies: Decimal; NewShowInternalInfo: Boolean; NewShowCorrectionLines: Boolean; NewLogInteraction: Boolean)
     begin
         NoOfCopies := NewNoOfCopies;
@@ -1276,6 +1283,11 @@ report 5079407 "BET FN Purchase Return Shpt FN"
         LogInteraction := NewLogInteraction;
     end;
 
+    /// <summary>
+    /// GetReportItemNo.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <returns>Return value of type Code[20].</returns>
     procedure GetReportItemNo(ItemNo_P: Code[20]): Code[20]
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

@@ -228,6 +228,10 @@ table 5407691 "BET FN Receipt Difference Buf"
     var
         ShowFinished_G: Boolean;
 
+    /// <summary>
+    /// FillTempTable.
+    /// </summary>
+    /// <param name="RcptDiffBuffer_PT">VAR Record "BET FN Receipt Difference Buf".</param>
     procedure FillTempTable(var RcptDiffBuffer_PT: Record "BET FN Receipt Difference Buf")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -482,11 +486,20 @@ table 5407691 "BET FN Receipt Difference Buf"
         end;
     end;
 
+    /// <summary>
+    /// SetShowFinished.
+    /// </summary>
+    /// <param name="Set_P">Boolean.</param>
     procedure SetShowFinished(Set_P: Boolean)
     begin
         ShowFinished_G := Set_P;
     end;
 
+    /// <summary>
+    /// CreateCreditMemoFromRcptDiff.
+    /// </summary>
+    /// <param name="RcptDiffBuffer_PT">VAR Record "BET FN Receipt Difference Buf".</param>
+    /// <param name="PostingDate_P">Date.</param>
     procedure CreateCreditMemoFromRcptDiff(var RcptDiffBuffer_PT: Record "BET FN Receipt Difference Buf"; PostingDate_P: Date)
     var
         RcptDifferences_LT: Record "BET FN Receipt Difference";

@@ -344,7 +344,7 @@ page 5079242 "BET FN Item Category Tree List"
         BETFNMainWaregroup: Record "BET FN Main Waregroup";
         ItemCategory: Record "Item Category";
         JumpToCode: Code[20];
-        Sort: Code[20];
+        Sort: Code[10];
     begin
         if not Rec.IsEmpty() then
             Rec.DeleteAll();
@@ -354,7 +354,7 @@ page 5079242 "BET FN Item Category Tree List"
         BETFNDivision.Reset();
         BETFNDivision.FindSet();
         repeat
-            InsertNode(BETFNDivision.Code, BETFNDivision.Description, '', 0, Sort);
+            InsertNode(BETFNDivision.Code, BETFNDivision.Description, 0, Sort);
             BETFNMainWaregroup.Reset();
             BETFNMainWaregroup.SetCurrentKey(Division);
             BETFNMainWaregroup.SetRange(Division, BETFNDivision.Code);
@@ -363,7 +363,7 @@ page 5079242 "BET FN Item Category Tree List"
             then
                 repeat
                     if BETFNFashionSetup."Main Waregroups used" then
-                        InsertNode(BETFNMainWaregroup.Code, BETFNMainWaregroup.Description, BETFNDivision.Code, 1, Sort);
+                        InsertNode(BETFNMainWaregroup.Code, BETFNMainWaregroup.Description, 1, Sort);
 
                     ItemCategory.Reset();
                     ItemCategory.SetCurrentKey("BET FN Division", "BET FN Main Waregroup");
@@ -375,7 +375,7 @@ page 5079242 "BET FN Item Category Tree List"
 
                     if ItemCategory.FindSet() then
                         repeat
-                            InsertNode(ItemCategory.Code, ItemCategory.Description, BETFNMainWaregroup.Code, 2, Sort);
+                            InsertNode(CopyStr(ItemCategory.Code, 1, 10), ItemCategory.Description, 2, Sort);
                         until ItemCategory.Next() = 0;
                 until BETFNMainWaregroup.Next() = 0;
         until BETFNDivision.Next() = 0;
@@ -396,7 +396,7 @@ page 5079242 "BET FN Item Category Tree List"
             if Rec.FindFirst() then;
     end;
 
-    local procedure InsertNode(Code_P: Code[10]; Desc_P: Text; Parent_P: Code[10]; Indentation_P: Integer; var Sort_P: Code[10])
+    local procedure InsertNode(Code_P: Code[10]; Desc_P: Text; Indentation_P: Integer; var Sort_P: Code[10])
     begin
         if Sort_P = '' then
             Sort_P := '0001'
@@ -407,7 +407,7 @@ page 5079242 "BET FN Item Category Tree List"
         Rec.Code := Sort_P;
         Rec."Parent Category" := Code_P;
         //"Parent Category" := Parent_P;
-        Rec.Description := Desc_P;
+        Rec.Description := CopyStr(Desc_P, 1, MaxStrLen(Rec.Description));
         Rec.Indentation := Indentation_P;
         Evaluate(Rec."Presentation Order", Sort_P);
         Rec.Insert();
@@ -453,6 +453,10 @@ page 5079242 "BET FN Item Category Tree List"
         end;
     end;
 
+    /// <summary>
+    /// SetExtRecord.
+    /// </summary>
+    /// <param name="RecRelatedVariant">Variant.</param>
     procedure SetExtRecord(RecRelatedVariant: Variant)
     var
         DataTypeManagement: Codeunit "Data Type Management";

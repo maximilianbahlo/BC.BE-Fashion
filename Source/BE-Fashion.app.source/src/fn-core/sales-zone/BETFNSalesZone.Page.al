@@ -101,6 +101,7 @@ page 5079388 "BET FN Sales Zone"
                                 SalesArea_GT.DeleteAll();
                                 repeat
                                     if not SalesArea_GT.Get(Rec.Code, Location_GT.Code, WorkDate(), SalesArea_GT.Type::"Sales Zone", Rec.Code) then begin
+                                        SalesArea_GT.Init();
                                         SalesArea_GT."Area Code" := Rec.Code;
                                         SalesArea_GT."Location Code" := Location_GT.Code;
                                         SalesArea_GT."Start Date" := WorkDate();

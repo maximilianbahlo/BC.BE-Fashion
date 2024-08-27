@@ -51,6 +51,9 @@ codeunit 5079200 "BET FN Fashion Initialize"
         StBinCheckTxt: Label 'StBinCheck';
         StocktakTxt: Label 'Stocktak';
 
+    /// <summary>
+    /// CreateItemTracking.
+    /// </summary>
     procedure CreateItemTracking()
     var
         ItemTrackingCode_LT: Record "Item Tracking Code";
@@ -101,6 +104,9 @@ codeunit 5079200 "BET FN Fashion Initialize"
         end;
     end;
 
+    /// <summary>
+    /// CreateNoSeries.
+    /// </summary>
     procedure CreateNoSeries()
     var
         NoSeries_LT: Record "No. Series";

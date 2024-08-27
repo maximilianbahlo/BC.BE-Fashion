@@ -1,3 +1,6 @@
+/// <summary>
+/// Codeunit BET FN Helpers General (ID 5079362).
+/// </summary>
 codeunit 5079362 "BET FN Helpers General"
 {
     /// <summary>
@@ -47,6 +50,10 @@ codeunit 5079362 "BET FN Helpers General"
         exit(WarehouseEmployee."Location Code");
     end;
 
+    /// <summary>
+    /// ReturnUserId.
+    /// </summary>
+    /// <returns>Return value of type Text[50].</returns>
     procedure ReturnUserId(): Text[50]
     var
         User: Record User;

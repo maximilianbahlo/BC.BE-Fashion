@@ -1,3 +1,6 @@
+/// <summary>
+/// Page BET FN Post Consumptions (ID 5407610).
+/// </summary>
 page 5407610 "BET FN Post Consumptions"
 {
     ApplicationArea = All;

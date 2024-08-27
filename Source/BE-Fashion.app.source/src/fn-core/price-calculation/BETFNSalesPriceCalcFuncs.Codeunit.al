@@ -6,6 +6,18 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
 {
 
 
+    /// <summary>
+    /// GetSalesPrice_FN.
+    /// </summary>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    /// <param name="CustomerCode">Code[20].</param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="ItemVariant">Record "Item Variant".</param>
+    /// <param name="UOM">Code[10].</param>
+    /// <param name="CurrencyCode">Code[10].</param>
+    /// <param name="SeasonCode">Code[10].</param>
+    /// <param name="CustomerPriceGroup">Code[10].</param>
+    /// <param name="PriceDate">Date.</param>
     procedure GetSalesPrice_FN(var SalesLine: Record "Sales Line"; CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariant: Record "Item Variant"; UOM: Code[10]; CurrencyCode: Code[10]; SeasonCode: Code[10]; CustomerPriceGroup: Code[10]; PriceDate: Date)
     var
         IsHandled: Boolean;
@@ -24,8 +36,9 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// </summary>
     /// <param name="SalesLine"></param>
     /// <param name="CustomerCode"></param>
-    /// <param name="ItemNo_P"></param>
-    /// <param name="ItemVariant"></param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="ItemVariantCode">Code[10].</param>
+    /// <param name="UOM">Code[10].</param>
     /// <param name="CurrencyCode"></param>
     /// <param name="SeasonCode"></param>
     /// <param name="CustomerPriceGroupCode"></param>
@@ -45,12 +58,14 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// Ermittlung des aktuellen Verkaufspreises für übergebene Parameter.
     /// </summary>
     /// <param name="CustomerCode"></param>
-    /// <param name="ItemNo_P"></param>
-    /// <param name="ItemVariant"></param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="ItemVariantCode">Code[10].</param>
+    /// <param name="UOM">Code[10].</param>
     /// <param name="CurrencyCode"></param>
     /// <param name="SeasonCode"></param>
     /// <param name="CustomerPriceGroupCode"></param>
     /// <param name="PriceDate"></param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure GetSalesPriceV16(CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariantCode: Code[10]; UOM: Code[10]; CurrencyCode: Code[10]; SeasonCode: Code[10]; CustomerPriceGroupCode: Code[10]; PriceDate: Date): Decimal
     var
         SalesLine: Record "Sales Line";
@@ -64,7 +79,6 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// </summary>
     /// <param name="SalesLine"></param>
     /// <param name="CustomerCode"></param>
-    /// <param name="ItemNo_P"></param>
     /// <param name="ItemVariant"></param>
     /// <param name="CurrencyCode"></param>
     /// <param name="SeasonCode"></param>
@@ -101,7 +115,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
         SalesLine.Type := SalesLine.Type::Item;
         SalesLine."No." := ItemNo;
         SalesLine."Variant Code" := ItemVariantCode;
-        SalesLine."BET FN Size Run" := SizeRunCode;
+        SalesLine."BET FN Size Run" := CopyStr(SizeRunCode, 1, MaxStrLen(SalesLine."BET FN Size Run"));
         SalesLine."BET FN Size" := SizeCode;
         SalesLine."BET FN Colour" := ColourCode;
         SalesLine."BET FN Order Season" := SeasonCode;
@@ -293,6 +307,8 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// <summary>
     /// Get Gross Sales Price for Location.
     /// </summary>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    /// <param name="xSalesLine">Record "Sales Line".</param>
     procedure CalcGrossSalesPriceForLocationCode(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
     begin
         if xSalesLine."Location Code" <> SalesLine."Location Code" then
@@ -302,6 +318,8 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// <summary>
     /// Get Gross Sales Price for Shipment Date.
     /// </summary>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    /// <param name="xSalesLine">Record "Sales Line".</param>
     procedure CalcGrossSalesPriceForShipmentDate(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
     begin
         // beterna SKe 10.09.2019
@@ -312,6 +330,8 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// <summary>
     /// Get Gross Sales Price for Variant Code.
     /// </summary>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    /// <param name="xSalesLine">Record "Sales Line".</param>
     procedure CalcGrossSalesPriceForVariantCode(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
     begin
         // beterna SKe 10.09.2019
@@ -322,6 +342,8 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// <summary>
     /// Get Gross Sales Price for standard items without variants.
     /// </summary>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    /// <param name="xSalesLine">Record "Sales Line".</param>
     procedure CalcGrossSalesPriceForItemNo(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
     begin
         // beterna SKe 10.09.2019
@@ -332,6 +354,8 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// <summary>
     /// Get Gross Sales Price for standard items without variants.
     /// </summary>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    /// <param name="xSalesLine">Record "Sales Line".</param>
     procedure CalcGrossSalesPriceForUnitOfMeasureCode(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
     begin
         // beterna SKe 10.09.2019
@@ -342,6 +366,9 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// <summary>
     /// Execute price finding in sales order using shipment date.
     /// </summary>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    /// <param name="xSalesLine">VAR Record "Sales Line".</param>
+    /// <param name="CurrFieldNo">Integer.</param>
     procedure CalcUnitPriceOnChangedShipmentDate(var SalesLine: Record "Sales Line"; var xSalesLine: Record "Sales Line"; CurrFieldNo: Integer)
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -364,7 +391,6 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// Preisfindung im Verkaufsauftrag anhand des Warenausgangsdatums.
     /// </summary>
     /// <param name="DocumentDate"></param>
-    /// <param name="SalesHeader"></param>
     /// <param name="SalesLine"></param>
     procedure FindSalesPriceWithShipmentDateV16(var DocumentDate: Date; SalesLine: Record "Sales Line")
     var
@@ -381,6 +407,9 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// <summary>
     /// Fill "Suggested Retail Price" on sales line.
     /// </summary>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    /// <param name="PriceListLine">Record "Price List Line".</param>
+    /// <param name="AmountType">Enum "Price Amount Type".</param>
     procedure SetSuggestedRetailPriceV16(var SalesLine: Record "Sales Line"; PriceListLine: Record "Price List Line"; AmountType: Enum "Price Amount Type")
     begin
         if (AmountType = AmountType::Price) then
@@ -392,6 +421,11 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
 
     #region itemjournallineprice_eh
 
+    /// <summary>
+    /// SetRetailCustomerPriceGroup.
+    /// </summary>
+    /// <param name="PriceType">Enum "Price Type".</param>
+    /// <param name="PriceSourceList">VAR Codeunit "Price Source List".</param>
     procedure SetRetailCustomerPriceGroup(PriceType: Enum "Price Type"; var PriceSourceList: Codeunit "Price Source List")
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

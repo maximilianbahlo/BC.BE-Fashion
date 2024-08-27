@@ -1,3 +1,6 @@
+/// <summary>
+/// Codeunit BET FN Lib. Inventory (ID 5079289).
+/// </summary>
 codeunit 5079289 "BET FN Lib. Inventory"
 {
     var
@@ -5,6 +8,10 @@ codeunit 5079289 "BET FN Lib. Inventory"
         LibraryUtility: Codeunit "BET FN Lib. Utility";
 
 
+    /// <summary>
+    /// CreateItemWithoutVAT.
+    /// </summary>
+    /// <param name="Item">VAR Record Item.</param>
     procedure CreateItemWithoutVAT(var Item: Record Item)
     var
         GeneralPostingSetup: Record "General Posting Setup";
@@ -46,11 +53,26 @@ codeunit 5079289 "BET FN Lib. Inventory"
         end;
     end;
 
+    /// <summary>
+    /// CreateItemUnitOfMeasure.
+    /// </summary>
+    /// <param name="ItemUnitOfMeasure">VAR Record "Item Unit of Measure".</param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="UnitOfMeasureCode">Code[10].</param>
+    /// <param name="QtyPerUoM">Decimal.</param>
     procedure CreateItemUnitOfMeasure(var ItemUnitOfMeasure: Record "Item Unit of Measure"; ItemNo: Code[20]; UnitOfMeasureCode: Code[10]; QtyPerUoM: Decimal)
     begin
         CreateItemUnitOfMeasure(ItemUnitOfMeasure, ItemNo, UnitOfMeasureCode, QtyPerUoM, 0);
     end;
 
+    /// <summary>
+    /// CreateItemUnitOfMeasure.
+    /// </summary>
+    /// <param name="ItemUnitOfMeasure">VAR Record "Item Unit of Measure".</param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="UnitOfMeasureCode">Code[10].</param>
+    /// <param name="QtyPerUoM">Decimal.</param>
+    /// <param name="QtyRndPrecision">Decimal.</param>
     procedure CreateItemUnitOfMeasure(var ItemUnitOfMeasure: Record "Item Unit of Measure"; ItemNo: Code[20]; UnitOfMeasureCode: Code[10]; QtyPerUoM: Decimal; QtyRndPrecision: Decimal)
     var
         UnitOfMeasure: Record "Unit of Measure";
@@ -74,6 +96,10 @@ codeunit 5079289 "BET FN Lib. Inventory"
         ItemUnitOfMeasure.Insert(true);
     end;
 
+    /// <summary>
+    /// CreateInventoryPostingGroup.
+    /// </summary>
+    /// <param name="InventoryPostingGroup">VAR Record "Inventory Posting Group".</param>
     procedure CreateInventoryPostingGroup(var InventoryPostingGroup: Record "Inventory Posting Group")
     begin
         Clear(InventoryPostingGroup);

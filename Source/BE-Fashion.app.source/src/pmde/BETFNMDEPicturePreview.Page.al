@@ -128,6 +128,10 @@ page 5407688 "BET FN MDE Picture Preview"
         end;
     end;
 
+    /// <summary>
+    /// SetItem.
+    /// </summary>
+    /// <param name="TempItem">Temporary VAR Record Item.</param>
     procedure SetItem(var TempItem: Record Item temporary)
     begin
         Rec := TempItem;

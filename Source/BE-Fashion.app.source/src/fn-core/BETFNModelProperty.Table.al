@@ -231,6 +231,10 @@ table 5138680 "BET FN Model Property"
     end;
 
 
+    /// <summary>
+    /// GetTemplate.
+    /// </summary>
+    /// <param name="ModPropTempl_PT">Record "BET FN Property Template".</param>
     procedure GetTemplate(ModPropTempl_PT: Record "BET FN Property Template")
     var
         ModProp_LT: Record "BET FN Model Property";
@@ -265,6 +269,11 @@ table 5138680 "BET FN Model Property"
         end;
     end;
 
+    /// <summary>
+    /// InsertDescripLines.
+    /// </summary>
+    /// <param name="ModelProp_PT">VAR Record "BET FN Model Property".</param>
+    /// <param name="xModelProp_PT">Record "BET FN Model Property".</param>
     procedure InsertDescripLines(var ModelProp_PT: Record "BET FN Model Property"; xModelProp_PT: Record "BET FN Model Property")
     var
         Acc_LT: Record "BET FN Accessory";

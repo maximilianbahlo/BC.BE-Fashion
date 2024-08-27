@@ -130,6 +130,7 @@ page 5079335 "BET FN Reorganize Stats Tabs"
                             if ItemCatVendorCreate_G then begin
                                 Item_LT.Get(ItemLedgerEntry_GT."Item No.");
                                 if not ItemCatVendor_GT.Get(ItemCatVendor_GT."Item Category Code", Item_LT."Vendor No.") then begin
+                                    ItemCatVendor_GT.Init();
                                     ItemCatVendor_GT."Item Category Code" := ItemLedgerEntry_GT."Item Category Code";
                                     ItemCatVendor_GT."Vendor No." := Item_LT."Vendor No.";
                                     ItemCatVendor_GT.Insert();

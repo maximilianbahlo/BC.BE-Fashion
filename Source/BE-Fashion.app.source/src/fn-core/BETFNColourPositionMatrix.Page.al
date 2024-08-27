@@ -288,7 +288,7 @@ page 5138680 "BET FN Colour Position Matrix"
 
                     trigger OnAction()
                     begin
-                        Rec.CreateColourMatrix(Rec."Item No.");
+                        Rec.CreateColourMatrix(CopyStr(Rec."Item No.", 1, 10));
                     end;
                 }
             }
@@ -334,7 +334,6 @@ page 5138680 "BET FN Colour Position Matrix"
         Editable2_G := true;
         Editable1_G := true;
         TextEditable_G := true;
-        LineTypeEditable_G := true;
         ColourEditable_G := true;
     end;
 
@@ -360,10 +359,15 @@ page 5138680 "BET FN Colour Position Matrix"
         Emphasize8_G: Boolean;
         Emphasize9_G: Boolean;
         Emphasize10_G: Boolean;
-        LineTypeEditable_G: Boolean;
         TextEditable_G: Boolean;
         ColourPosDescArray: array[10] of Text[25];
 
+    /// <summary>
+    /// GetMaterial.
+    /// </summary>
+    /// <param name="PosCode_P">Code[10].</param>
+    /// <param name="OldColour_P">Text[35].</param>
+    /// <returns>Return variable ColourText_L of type Text[30].</returns>
     procedure GetMaterial(PosCode_P: Code[10]; OldColour_P: Text[35]) ColourText_L: Text[30]
     var
         ColourPos_LT: Record "BET FN Colour Position";
@@ -389,9 +393,15 @@ page 5138680 "BET FN Colour Position Matrix"
             end;
         end;
         if ColourText_L = '' then
-            ColourText_L := OldColour_P;
+            ColourText_L := CopyStr(OldColour_P, 1, MaxStrLen(ColourText_L));
     end;
 
+    /// <summary>
+    /// FarbpositionLookup.
+    /// </summary>
+    /// <param name="SourcRec_PT">Record "BET FN Colour Position Matrix".</param>
+    /// <param name="FeldNr">Integer.</param>
+    /// <param name="LP_Lookup">Boolean.</param>
     procedure FarbpositionLookup(SourcRec_PT: Record "BET FN Colour Position Matrix"; FeldNr: Integer; LP_Lookup: Boolean)
     var
         ColourPos_LT: Record "BET FN Colour Position";
@@ -421,7 +431,7 @@ page 5138680 "BET FN Colour Position Matrix"
                             SourcRecRef.GetTable(SourcRec_PT);
                             SourcFieldRef := SourcRecRef.Field(FeldNr);
                             ColourText_L := SourcFieldRef.Value();
-                            SourcFieldRef.Value := GetMaterial(Code_L, ColourText_L);
+                            SourcFieldRef.Value := GetMaterial(CopyStr(Code_L, 1, 10), CopyStr(ColourText_L, 1, 35));
                             SourcRecRef.Modify();
                             CurrPage.Update();
                         end;
@@ -486,7 +496,6 @@ page 5138680 "BET FN Colour Position Matrix"
 
         if Rec."Line Type" = Rec."Line Type"::Position then begin
             ColourEditable_G := false;
-            LineTypeEditable_G := false;
             TextEditable_G := false;
             Editable1_G := false;
             Editable2_G := false;
@@ -500,7 +509,6 @@ page 5138680 "BET FN Colour Position Matrix"
             Editable10_G := false;
         end else begin
             ColourEditable_G := true;
-            LineTypeEditable_G := true;
             TextEditable_G := true;
             Editable1_G := true;
             Editable2_G := true;

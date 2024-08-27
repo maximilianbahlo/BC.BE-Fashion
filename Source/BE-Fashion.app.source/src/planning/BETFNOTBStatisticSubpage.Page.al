@@ -256,6 +256,10 @@ page 5138635 "BET FN OTB Statistic Subpage"
         LevelText_G: array[10] of Text[30];
         FilterText_G: array[10] of Text[250];
 
+    /// <summary>
+    /// TransferLines.
+    /// </summary>
+    /// <param name="NewLine_LT">VAR Record "BET FN OTB Statistic Line".</param>
     procedure TransferLines(var NewLine_LT: Record "BET FN OTB Statistic Line")
     begin
         TempLine_GTT.DeleteAll();
@@ -267,11 +271,18 @@ page 5138635 "BET FN OTB Statistic Subpage"
         CurrPage.Update();
     end;
 
+    /// <summary>
+    /// UpdateForm.
+    /// </summary>
     procedure UpdateForm()
     begin
         CurrPage.Update();
     end;
 
+    /// <summary>
+    /// SetFilterText.
+    /// </summary>
+    /// <param name="FilterText_P">array[10] of Text[250].</param>
     procedure SetFilterText(FilterText_P: array[10] of Text[250])
     var
         i: Integer;
@@ -280,6 +291,10 @@ page 5138635 "BET FN OTB Statistic Subpage"
             FilterText_G[i] := FilterText_P[i];
     end;
 
+    /// <summary>
+    /// SetLevelText.
+    /// </summary>
+    /// <param name="LevelCode_P">array[10] of Code[20].</param>
     procedure SetLevelText(LevelCode_P: array[10] of Code[20])
     var
         i: Integer;
@@ -296,6 +311,11 @@ page 5138635 "BET FN OTB Statistic Subpage"
         CurrPage.Update();
     end;
 
+    /// <summary>
+    /// OpenForm.
+    /// </summary>
+    /// <param name="TableNo_P">Integer.</param>
+    /// <param name="Code_P">Code[20].</param>
     procedure OpenForm(TableNo_P: Integer; Code_P: Code[20])
     var
         Brand_LT: Record "BET FN Brand";
@@ -352,6 +372,10 @@ page 5138635 "BET FN OTB Statistic Subpage"
             ThisOrderSaleAttention_G := false;
     end;
 
+    /// <summary>
+    /// SetPurchaseHeader.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
     procedure SetPurchaseHeader(PurchaseHeader_PT: Record "Purchase Header")
     begin
         PurchaseHeader_GT := PurchaseHeader_PT;

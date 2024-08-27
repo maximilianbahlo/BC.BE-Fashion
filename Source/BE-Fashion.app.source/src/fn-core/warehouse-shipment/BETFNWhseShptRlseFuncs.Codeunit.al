@@ -6,6 +6,10 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
 {
 
 
+    /// <summary>
+    /// CheckCreditLimit_FN.
+    /// </summary>
+    /// <param name="WhseShptHeader_PT">VAR Record "Warehouse Shipment Header".</param>
     procedure CheckCreditLimit_FN(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
     var
         Cust_LT: Record Customer;
@@ -90,6 +94,10 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         end;
     end;
 
+    /// <summary>
+    /// CheckIsBlocked.
+    /// </summary>
+    /// <param name="WhseShptHeader_PT">VAR Record "Warehouse Shipment Header".</param>
     procedure CheckIsBlocked(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
     var
         MyNotification_L: Notification;
@@ -104,6 +112,10 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         end;
     end;
 
+    /// <summary>
+    /// SendEdiOUTDocuments_FN.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">VAR Record "Warehouse Shipment Header".</param>
     procedure SendEdiOUTDocuments_FN(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
@@ -121,6 +133,11 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
                                                     2);
     end;
 
+    /// <summary>
+    /// FillFNFieldsOnRelease.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">VAR Record "Warehouse Shipment Header".</param>
+    /// <param name="WarehouseShipmentLine_PT">VAR Record "Warehouse Shipment Line".</param>
     procedure FillFNFieldsOnRelease(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -137,6 +154,10 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         until WarehouseShipmentLine_PT.Next() = 0;
     end;
 
+    /// <summary>
+    /// FillFNFieldsOnReopen.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">VAR Record "Warehouse Shipment Header".</param>
     procedure FillFNFieldsOnReopen(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
@@ -159,6 +180,10 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         WarehouseShipmentHeader_PT.Modify();
     end;
 
+    /// <summary>
+    /// CheckIfPackagesExists_FN.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">Record "Warehouse Shipment Header".</param>
     procedure CheckIfPackagesExists_FN(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -171,6 +196,11 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
             Error(PackageExistsErr);
     end;
 
+    /// <summary>
+    /// ReleaseWhsShipmInBatch_FN.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">VAR Record "Warehouse Shipment Header".</param>
+    /// <param name="AskConfirm_P">Boolean.</param>
     procedure ReleaseWhsShipmInBatch_FN(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; AskConfirm_P: Boolean)
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
@@ -197,6 +227,11 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         DialogMgt_LC.CloseDialog();
     end;
 
+    /// <summary>
+    /// ReopenWhsShipmInBatch_FN.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">VAR Record "Warehouse Shipment Header".</param>
+    /// <param name="AskConfirm_P">Boolean.</param>
     procedure ReopenWhsShipmInBatch_FN(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; AskConfirm_P: Boolean)
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
@@ -225,6 +260,10 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
 
     #region [pmde]
 
+    /// <summary>
+    /// CheckAndCalculatePickingTypInWhseShipment.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">VAR Record "Warehouse Shipment Header".</param>
     procedure CheckAndCalculatePickingTypInWhseShipment(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         MDEMulitPickWhseMgt_LC: Codeunit "BET FN MDE Multi Pick Whse Mgt";

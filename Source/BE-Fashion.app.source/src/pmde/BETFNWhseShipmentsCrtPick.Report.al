@@ -244,6 +244,10 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
         SingleActivAndWhseShptCreatedMsg: Label '%1 activity no. %2 has been created.\For Warehouse Shipment lines that have existing Pick Worksheet lines, no %3 lines have been created.%4', Comment = '%1=WhseActivHeader.Type;%2=Whse. Activity No.;%3=WhseActivHeader.Type;%4=Concatenates ExpiredItemMessageText';
         SingleActivCreatedMsg: Label '%1 activity no. %2 has been created.%3', Comment = '%1=WhseActivHeader.Type;%2=Whse. Activity No.;%3=Concatenates ExpiredItemMessageText';
 
+    /// <summary>
+    /// GetResultMessage.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetResultMessage(): Boolean
     var
         WhseActivHeader: Record "Warehouse Activity Header";
@@ -278,25 +282,32 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
         exit(EverythingHandled);
     end;
 
+    /// <summary>
+    /// SetHideValidationDialog.
+    /// </summary>
+    /// <param name="NewHideValidationDialog">Boolean.</param>
     procedure SetHideValidationDialog(NewHideValidationDialog: Boolean)
     begin
         HideValidationDialog := NewHideValidationDialog;
     end;
 
+    /// <summary>
+    /// SetHideNothingToHandleError.
+    /// </summary>
+    /// <param name="HideNothingToHandleError">Boolean.</param>
     procedure SetHideNothingToHandleError(HideNothingToHandleError: Boolean)
     begin
         HideNothingToHandleErr := HideNothingToHandleError;
     end;
 
-    local procedure GetLocation(LocationCode: Code[10])
-    begin
-        if Location.Code <> LocationCode then
-            if LocationCode = '' then
-                Clear(Location)
-            else
-                Location.Get(LocationCode);
-    end;
-
+    /// <summary>
+    /// Initialize.
+    /// </summary>
+    /// <param name="AssignedID2">Code[50].</param>
+    /// <param name="SortActivity2">Enum "Whse. Activity Sorting Method".</param>
+    /// <param name="PrintDoc2">Boolean.</param>
+    /// <param name="DoNotFillQtytoHandle2">Boolean.</param>
+    /// <param name="BreakbulkFilter2">Boolean.</param>
     procedure Initialize(AssignedID2: Code[50]; SortActivity2: Enum "Whse. Activity Sorting Method"; PrintDoc2: Boolean; DoNotFillQtytoHandle2: Boolean; BreakbulkFilter2: Boolean)
     begin
         AssignedIDGlobal := AssignedID2;
@@ -306,6 +317,11 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
         BreakbulkFilterGlobal := BreakbulkFilter2;
     end;
 
+    /// <summary>
+    /// OnAfterPostReport.
+    /// </summary>
+    /// <param name="FirstActivityNo_P">VAR Code[20].</param>
+    /// <param name="LastActivityNo_P">VAR Code[20].</param>
     procedure OnAfterPostReport(var FirstActivityNo_P: Code[20]; var LastActivityNo_P: Code[20])
     begin
         FirstActivityNo_P := FirstActivityNo;

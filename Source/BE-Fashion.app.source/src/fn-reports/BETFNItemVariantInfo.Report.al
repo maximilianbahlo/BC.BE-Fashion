@@ -84,7 +84,7 @@ report 5079362 "BET FN Item Variant Info"
 
                 trigger OnAfterGetRecord()
                 begin
-                    DescriptionText := Item.Description;
+                    DescriptionText := CopyStr(Item.Description, 1, MaxStrLen(DescriptionText));
                 end;
             }
 

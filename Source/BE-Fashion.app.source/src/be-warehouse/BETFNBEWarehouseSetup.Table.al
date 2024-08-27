@@ -330,6 +330,10 @@ table 5232650 "BET FN BE Warehouse Setup"
     {
     }
 
+    /// <summary>
+    /// FieldLengthBinLevel.
+    /// </summary>
+    /// <param name="BEWarehouseSetup_PT">Record "BET FN BE Warehouse Setup".</param>
     procedure FieldLengthBinLevel(BEWarehouseSetup_PT: Record "BET FN BE Warehouse Setup")
     var
         Bin_LT: Record Bin;

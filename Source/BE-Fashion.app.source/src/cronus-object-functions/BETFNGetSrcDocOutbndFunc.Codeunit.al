@@ -6,6 +6,11 @@ codeunit 5138704 "BET FN Get Src Doc Outbnd Func"
 {
 
 
+    /// <summary>
+    /// GetSingleOutboundDoc_FN.
+    /// </summary>
+    /// <param name="WhseShptHeader_PT">VAR Record "Warehouse Shipment Header".</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure GetSingleOutboundDoc_FN(var WhseShptHeader_PT: Record "Warehouse Shipment Header"; var IsHandled_P: Boolean)
     var
         WhseRqst_LT: Record "Warehouse Request";

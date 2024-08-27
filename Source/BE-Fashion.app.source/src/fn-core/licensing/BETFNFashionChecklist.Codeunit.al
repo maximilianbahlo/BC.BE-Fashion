@@ -1,3 +1,6 @@
+/// <summary>
+/// Codeunit BET FN Fashion Checklist (ID 5079369).
+/// </summary>
 codeunit 5079369 "BET FN Fashion Checklist"
 {
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"System Initialization", OnAfterLogin, '', false, false)]

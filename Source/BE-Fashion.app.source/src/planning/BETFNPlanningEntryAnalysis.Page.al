@@ -397,6 +397,9 @@ page 5138666 "BET FN Planning Entry Analysis"
         FilterArray_G: array[20] of Text;
         Style_G: Text;
 
+    /// <summary>
+    /// CalculateValues.
+    /// </summary>
     procedure CalculateValues()
     var
         PlanningAnalysisMgt_LC: Codeunit "BET FN Planning Analysis Mgt";
@@ -409,6 +412,10 @@ page 5138666 "BET FN Planning Entry Analysis"
         //### ...BEDAV OL ASH 151221
     end;
 
+    /// <summary>
+    /// UpdatePlanSetup.
+    /// </summary>
+    /// <param name="Level_P">Integer.</param>
     procedure UpdatePlanSetup(Level_P: Integer)
     var
         PlanSetup_LT: Record "BET FN Planning Setup";

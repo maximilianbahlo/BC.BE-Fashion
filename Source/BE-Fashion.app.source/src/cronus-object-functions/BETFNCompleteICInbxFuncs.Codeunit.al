@@ -5,6 +5,10 @@
 codeunit 5138676 "BET FN Complete IC Inbx Funcs"
 {
 
+    /// <summary>
+    /// ProcessICInboxTransaction.
+    /// </summary>
+    /// <param name="ICInboxTransaction_PT">VAR Record "IC Inbox Transaction".</param>
     [Obsolete('#31773 Pending removal - Replaced by ProcessICInboxTransaction(var HandledICInboxTrans; InboxTransaction)', '24.0')]
     procedure ProcessICInboxTransaction(var ICInboxTransaction_PT: Record "IC Inbox Transaction")
     var
@@ -46,6 +50,11 @@ codeunit 5138676 "BET FN Complete IC Inbx Funcs"
           ICInboxTransaction_PT."Transaction Source", ICInboxTransaction_PT."Document Type");
     end;
 
+    /// <summary>
+    /// CopyFieldsInBox2HandledInbox.
+    /// </summary>
+    /// <param name="HandledICInboxTrans">VAR Record "Handled IC Inbox Trans.".</param>
+    /// <param name="InboxTransaction">Record "IC Inbox Transaction".</param>
     procedure CopyFieldsInBox2HandledInbox(var HandledICInboxTrans: Record "Handled IC Inbox Trans."; InboxTransaction: Record "IC Inbox Transaction")
     begin
         // HandledICInboxTrans."BET FN Warehouse Receipt No" := InboxTransaction."BET FN Warehouse Receipt No"; // already filled in HandledICInboxTrans
@@ -57,6 +66,11 @@ codeunit 5138676 "BET FN Complete IC Inbx Funcs"
     end;
 
 
+    /// <summary>
+    /// ProcessICInboxTransaction.
+    /// </summary>
+    /// <param name="HandledICInboxTrans">VAR Record "Handled IC Inbox Trans.".</param>
+    /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
     procedure ProcessICInboxTransaction(var HandledICInboxTrans: Record "Handled IC Inbox Trans."; ICInboxTransaction: Record "IC Inbox Transaction")
     var
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";

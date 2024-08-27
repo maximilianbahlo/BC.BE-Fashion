@@ -101,6 +101,9 @@ page 5138729 "BET FN Collection Ln Item Subp"
         "No.Emphasize": Boolean;
         DimCaption: array[10] of Text[30];
 
+    /// <summary>
+    /// ShowDim.
+    /// </summary>
     procedure ShowDim()
     var
         FashionSetup: Record "BET FN Fashion Setup";
@@ -112,7 +115,7 @@ page 5138729 "BET FN Collection Ln Item Subp"
         if FashionSetup.FDim1 <> '' then begin
             FashionDim_LT.Get(FashionSetup.FDim1);
             if FashionDim_LT.Name <> '' then
-                DimCaption[1] := '12,' + FashionDim_LT.Name + ',1'
+                DimCaption[1] := CopyStr('12,' + FashionDim_LT.Name + ',1', 1, MaxStrLen(DimCaption[1]))
             else
                 DimCaption[1] := '12,' + FashionSetup.FDim1 + ',1'
         end else
@@ -121,7 +124,7 @@ page 5138729 "BET FN Collection Ln Item Subp"
         if FashionSetup.FDim2 <> '' then begin
             FashionDim_LT.Get(FashionSetup.FDim2);
             if FashionDim_LT.Name <> '' then
-                DimCaption[2] := '12,' + FashionDim_LT.Name + ',1'
+                DimCaption[2] := CopyStr('12,' + FashionDim_LT.Name + ',1', 1, MaxStrLen(DimCaption[2]))
             else
                 DimCaption[2] := '12,' + FashionSetup.FDim2 + ',1'
         end else
@@ -130,7 +133,7 @@ page 5138729 "BET FN Collection Ln Item Subp"
         if FashionSetup.FDim3 <> '' then begin
             FashionDim_LT.Get(FashionSetup.FDim3);
             if FashionDim_LT.Name <> '' then
-                DimCaption[3] := '12,' + FashionDim_LT.Name + ',1'
+                DimCaption[3] := CopyStr('12,' + FashionDim_LT.Name + ',1', 1, MaxStrLen(DimCaption[3]))
             else
                 DimCaption[3] := '12,' + FashionSetup.FDim3 + ',1'
         end else
@@ -139,7 +142,7 @@ page 5138729 "BET FN Collection Ln Item Subp"
         if FashionSetup.FDim4 <> '' then begin
             FashionDim_LT.Get(FashionSetup.FDim4);
             if FashionDim_LT.Name <> '' then
-                DimCaption[4] := '12,' + FashionDim_LT.Name + ',1'
+                DimCaption[4] := CopyStr('12,' + FashionDim_LT.Name + ',1', 1, MaxStrLen(DimCaption[4]))
             else
                 DimCaption[4] := '12,' + FashionSetup.FDim4 + ',1'
         end else
@@ -148,7 +151,7 @@ page 5138729 "BET FN Collection Ln Item Subp"
         if FashionSetup.FDim5 <> '' then begin
             FashionDim_LT.Get(FashionSetup.FDim5);
             if FashionDim_LT.Name <> '' then
-                DimCaption[5] := '12,' + FashionDim_LT.Name + ',1'
+                DimCaption[5] := CopyStr('12,' + FashionDim_LT.Name + ',1', 1, MaxStrLen(DimCaption[5]))
             else
                 DimCaption[5] := '12,' + FashionSetup.FDim5 + ',1'
         end else
@@ -157,7 +160,7 @@ page 5138729 "BET FN Collection Ln Item Subp"
         if FashionSetup.FDim6 <> '' then begin
             FashionDim_LT.Get(FashionSetup.FDim6);
             if FashionDim_LT.Name <> '' then
-                DimCaption[6] := '12,' + FashionDim_LT.Name + ',1'
+                DimCaption[6] := CopyStr('12,' + FashionDim_LT.Name + ',1', 1, MaxStrLen(DimCaption[6]))
             else
                 DimCaption[6] := '12,' + FashionSetup.FDim6 + ',1'
         end else
@@ -166,7 +169,7 @@ page 5138729 "BET FN Collection Ln Item Subp"
         if FashionSetup.FDim7 <> '' then begin
             FashionDim_LT.Get(FashionSetup.FDim7);
             if FashionDim_LT.Name <> '' then
-                DimCaption[7] := '12,' + FashionDim_LT.Name + ',1'
+                DimCaption[7] := CopyStr('12,' + FashionDim_LT.Name + ',1', 1, MaxStrLen(DimCaption[7]))
             else
                 DimCaption[7] := '12,' + FashionSetup.FDim7 + ',1'
         end else
@@ -175,7 +178,7 @@ page 5138729 "BET FN Collection Ln Item Subp"
         if FashionSetup.FDim8 <> '' then begin
             FashionDim_LT.Get(FashionSetup.FDim8);
             if FashionDim_LT.Name <> '' then
-                DimCaption[8] := '12,' + FashionDim_LT.Name + ',1'
+                DimCaption[8] := CopyStr('12,' + FashionDim_LT.Name + ',1', 1, MaxStrLen(DimCaption[8]))
             else
                 DimCaption[8] := '12,' + FashionSetup.FDim8 + ',1'
         end else
@@ -184,7 +187,7 @@ page 5138729 "BET FN Collection Ln Item Subp"
         if FashionSetup.FDim9 <> '' then begin
             FashionDim_LT.Get(FashionSetup.FDim9);
             if FashionDim_LT.Name <> '' then
-                DimCaption[9] := '12,' + FashionDim_LT.Name + ',1'
+                DimCaption[9] := CopyStr('12,' + FashionDim_LT.Name + ',1', 1, MaxStrLen(DimCaption[9]))
             else
                 DimCaption[9] := '12,' + FashionSetup.FDim9 + ',1'
         end else
@@ -193,13 +196,16 @@ page 5138729 "BET FN Collection Ln Item Subp"
         if FashionSetup.FDim10 <> '' then begin
             FashionDim_LT.Get(FashionSetup.FDim10);
             if FashionDim_LT.Name <> '' then
-                DimCaption[10] := '12,' + FashionDim_LT.Name + ',1'
+                DimCaption[10] := CopyStr('12,' + FashionDim_LT.Name + ',1', 1, MaxStrLen(DimCaption[10]))
             else
                 DimCaption[10] := '12,' + FashionSetup.FDim10 + ',1'
         end else
             DimCaption[10] := '12,' + 'Dimension 10' + ',1';
     end;
 
+    /// <summary>
+    /// ShowModelForm.
+    /// </summary>
     procedure ShowModelForm()
     var
         Item_LT: Record Item;

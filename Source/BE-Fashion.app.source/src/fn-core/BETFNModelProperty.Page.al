@@ -188,7 +188,6 @@ page 5138708 "BET FN Model Property"
                         Item_LT: Record Item;
                         Window_L: Dialog;
                         a: Integer;
-                        b: Integer;
                         Count1: Integer;
                         NextLine_L: Integer;
                         CopyPropertiesNotAllowedErr: Label 'To copy properties is allowed only from other items.';
@@ -214,7 +213,6 @@ page 5138708 "BET FN Model Property"
                             Count1 := ModProp2_LT.Count();
                             if ModProp2_LT.Find('-') then
                                 repeat
-                                    b := 0;
                                     Window_L.Update(1, ModProp2_LT."Line No.");
                                     a += 1;
                                     Window_L.Update(2, Round(a * 9999 / Count1, 1));

@@ -233,21 +233,6 @@ page 5407726 "BET FN MDE Picking Stats Info"
         end;
     end;
 
-    local procedure ActivateScan(Activate_P: Boolean)
-    begin
-        if Activate_P then begin
-            DeactivateScan_G := not Activate_P;
-            CurrPage.BETFNScanField.Enable();
-        end else begin
-            DeactivateScan_G := Activate_P;
-            CurrPage.BETFNScanField.Disable();
-        end;
-    end;
-
-    local procedure StartNodeQuantityField(Value_P: Text)
-    begin
-    end;
-
     local procedure CalcValues()
     begin
         MDEInformationMgt_GC.CalcValues(WarehouseActivityHeader_GT, WarehouseShipmentHeader_GT, Quantity_G, OutstandingQuantity_G, ToPick_G, Picked_G);

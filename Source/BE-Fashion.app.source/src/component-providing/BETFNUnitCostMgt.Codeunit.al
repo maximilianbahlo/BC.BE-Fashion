@@ -1,5 +1,18 @@
+/// <summary>
+/// Codeunit BET FN Unit Cost Mgt. (ID 5079351).
+/// </summary>
 codeunit 5079351 "BET FN Unit Cost Mgt."
 {
+    /// <summary>
+    /// GetFNUnitCost.
+    /// </summary>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="ColorCode">Code[20].</param>
+    /// <param name="VariantCode">Code[20].</param>
+    /// <param name="Startdate">Date.</param>
+    /// <param name="Season">Code[20].</param>
+    /// <param name="BETFNStandardUnitCost">VAR Record "BET FN Standard Unit Cost".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetFNUnitCost(ItemNo: Code[20]; ColorCode: Code[20]; VariantCode: Code[20]; Startdate: Date; Season: Code[20]; var BETFNStandardUnitCost: Record "BET FN Standard Unit Cost"): Boolean
     var
         BETFNProvidingSetup: Record "BET FN Providing Setup";
@@ -46,6 +59,10 @@ codeunit 5079351 "BET FN Unit Cost Mgt."
         exit(BETFNStandardUnitCost.FindFirst() and (BETFNStandardUnitCost."Unit Cost (LCY)" > 0));
     end;
 
+    /// <summary>
+    /// ExistsFNUnitCosts.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure ExistsFNUnitCosts(): Boolean
     var
         BETFNStandardUnitCost: Record "BET FN Standard Unit Cost";

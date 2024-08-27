@@ -164,6 +164,10 @@ codeunit 5079326 "BET FN Commission Mgt"
         CommCalcLine_PT.Validate("Commission %");   // Werte Berechnen
     end;
 
+    /// <summary>
+    /// RecalculationCommCalcLines.
+    /// </summary>
+    /// <param name="CommCalculationHeader_PT">Record "BET FN Commission Calcu Hdr".</param>
     procedure RecalculationCommCalcLines(CommCalculationHeader_PT: Record "BET FN Commission Calcu Hdr")
     var
         CommCalcLine_LT: Record "BET FN Commission Calcu Ln";
@@ -267,12 +271,21 @@ codeunit 5079326 "BET FN Commission Mgt"
         PostedDocCommissionLine_LT.Insert();
     end;
 
+    /// <summary>
+    /// CallResetCommissionHeaderClosed.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
     procedure CallResetCommissionHeaderClosed(var PurchaseHeader_PT: Record "Purchase Header")
     begin
         if (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice) then
             ResetCommissionHeaderClosed(1, PurchaseHeader_PT."No.");
     end;
 
+    /// <summary>
+    /// ResetCommissionHeaderClosed.
+    /// </summary>
+    /// <param name="AppltoDocType_P">Integer.</param>
+    /// <param name="DocNo_P">Code[20].</param>
     procedure ResetCommissionHeaderClosed(AppltoDocType_P: Integer; DocNo_P: Code[20])
     var
         CommissionHeader_LT: Record "BET FN Commission Calcu Hdr";
@@ -295,6 +308,11 @@ codeunit 5079326 "BET FN Commission Mgt"
         end;
     end;
 
+    /// <summary>
+    /// SetSalesInvoiceCommissionBlocked.
+    /// </summary>
+    /// <param name="SalesInvoiceHeader_PT">VAR Record "Sales Invoice Header".</param>
+    /// <param name="NoCommission_P">Boolean.</param>
     procedure SetSalesInvoiceCommissionBlocked(var SalesInvoiceHeader_PT: Record "Sales Invoice Header"; NoCommission_P: Boolean)
     var
         CommissionEntry_LT: Record "BET FN Commission Entry";
@@ -338,6 +356,10 @@ codeunit 5079326 "BET FN Commission Mgt"
         SalesInvoiceHeader_PT.Modify();
     end;
 
+    /// <summary>
+    /// OpenSourceDoc.
+    /// </summary>
+    /// <param name="CommissionCalculationLine_PT">Record "BET FN Commission Calcu Ln".</param>
     procedure OpenSourceDoc(CommissionCalculationLine_PT: Record "BET FN Commission Calcu Ln")
     var
         SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
@@ -359,14 +381,18 @@ codeunit 5079326 "BET FN Commission Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CreateCommissionsPerAgent.
+    /// </summary>
+    /// <param name="Agent_PT">VAR Record "BET FN Agent".</param>
     procedure CreateCommissionsPerAgent(var Agent_PT: Record "BET FN Agent")
     var
         Agent_LT: Record "BET FN Agent";
         CommissionCalculationHeader_LT: Record "BET FN Commission Calcu Hdr";
         CommissionCalculationLine_LT: Record "BET FN Commission Calcu Ln";
         ReplenishmentLocations_LT: Record "BET FN Replenishment Locations";
-        ConfirmManagement: Codeunit "Confirm Management";
         CommissionCalculation_LR: Report "BET FN Create Commission Calcu";
+        ConfirmManagement: Codeunit "Confirm Management";
         FilterPage_LP: FilterPageBuilder;
         CalculationPeriodTxt: Label 'Calculation Period';
         CancelledByUserErr: Label 'Canceled by User.';
@@ -429,6 +455,10 @@ codeunit 5079326 "BET FN Commission Mgt"
         until Agent_PT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CreateManuallyDocumentCommissionLine.
+    /// </summary>
+    /// <param name="DocumentCommissionLine_PT">Record "BET FN Document Commission Ln".</param>
     procedure CreateManuallyDocumentCommissionLine(DocumentCommissionLine_PT: Record "BET FN Document Commission Ln")
     var
         Agent_LT: Record "BET FN Agent";
@@ -461,6 +491,11 @@ codeunit 5079326 "BET FN Commission Mgt"
         end;
     end;
 
+    /// <summary>
+    /// SetSalesCommissionHeaderPosted.
+    /// </summary>
+    /// <param name="SalesCrMemoHeader_PT">Record "Sales Cr.Memo Header".</param>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
     procedure SetSalesCommissionHeaderPosted(SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; SalesHeader_PT: Record "Sales Header")
     var
         CommissionHeader_LT: Record "BET FN Commission Calcu Hdr";
@@ -494,6 +529,11 @@ codeunit 5079326 "BET FN Commission Mgt"
             until CommissionLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// SetPurchaseCommissionHeaderPosted.
+    /// </summary>
+    /// <param name="PurchInvHeader_PT">Record "Purch. Inv. Header".</param>
+    /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
     procedure SetPurchaseCommissionHeaderPosted(PurchInvHeader_PT: Record "Purch. Inv. Header"; PurchHeader_PT: Record "Purchase Header")
     var
         CommissionHeader_LT: Record "BET FN Commission Calcu Hdr";
@@ -527,6 +567,10 @@ codeunit 5079326 "BET FN Commission Mgt"
             until CommissionLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CreateSalesCommissionLines.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
     procedure CreateSalesCommissionLines(var SalesLine_PT: Record "Sales Line")
     var
         Agent_LT: Record "BET FN Agent";
@@ -585,6 +629,10 @@ codeunit 5079326 "BET FN Commission Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CalculateSalesCommissionLines.
+    /// </summary>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
     procedure CalculateSalesCommissionLines(SalesHeader_PT: Record "Sales Header")
     var
         DocCommissionLine_LT: Record "BET FN Document Commission Ln";
@@ -652,6 +700,11 @@ codeunit 5079326 "BET FN Commission Mgt"
         until SalesLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// UpdateSalesCommissionLines.
+    /// </summary>
+    /// <param name="ChangedFieldName">Text[100].</param>
+    /// <param name="SalesLine_PT">Record "Sales Line".</param>
     procedure UpdateSalesCommissionLines(ChangedFieldName: Text[100]; SalesLine_PT: Record "Sales Line")
     var
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
@@ -676,6 +729,10 @@ codeunit 5079326 "BET FN Commission Mgt"
         end;
     end;
 
+    /// <summary>
+    /// DeleteSalesDocCommissionLines.
+    /// </summary>
+    /// <param name="SalesLine_PT">Record "Sales Line".</param>
     procedure DeleteSalesDocCommissionLines(SalesLine_PT: Record "Sales Line")
     var
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
@@ -690,6 +747,12 @@ codeunit 5079326 "BET FN Commission Mgt"
             DocumentCommissionLine_LT.DeleteAll();
     end;
 
+    /// <summary>
+    /// ArchiveSalesCommissionLines.
+    /// </summary>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="SalesLine_PT">Record "Sales Line".</param>
+    /// <param name="SalesHeaderArchive_PT">Record "Sales Header Archive".</param>
     procedure ArchiveSalesCommissionLines(SalesHeader_PT: Record "Sales Header"; SalesLine_PT: Record "Sales Line"; SalesHeaderArchive_PT: Record "Sales Header Archive")
     var
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
@@ -711,6 +774,10 @@ codeunit 5079326 "BET FN Commission Mgt"
             until DocumentCommissionLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// DeleteArchivedSalesCommissionLines.
+    /// </summary>
+    /// <param name="SalesHeaderArchive_PT">VAR Record "Sales Header Archive".</param>
     procedure DeleteArchivedSalesCommissionLines(var SalesHeaderArchive_PT: Record "Sales Header Archive")
     var
         DocCommissionLineArchiv_LT: Record "BET FN Document Comm Ln Arch";
@@ -725,6 +792,10 @@ codeunit 5079326 "BET FN Commission Mgt"
             DocCommissionLineArchiv_LT.DeleteAll();
     end;
 
+    /// <summary>
+    /// DeleteArchivedSalesCommissionLinesForSalesLine.
+    /// </summary>
+    /// <param name="SalesLineArchive_PT">VAR Record "Sales Line Archive".</param>
     procedure DeleteArchivedSalesCommissionLinesForSalesLine(var SalesLineArchive_PT: Record "Sales Line Archive")
     var
         DocCommissionLineArchiv_LT: Record "BET FN Document Comm Ln Arch";
@@ -739,6 +810,10 @@ codeunit 5079326 "BET FN Commission Mgt"
             DocCommissionLineArchiv_LT.DeleteAll();
     end;
 
+    /// <summary>
+    /// ResetSalesCommissionLines.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
     procedure ResetSalesCommissionLines(var SalesHeader_PT: Record "Sales Header")
     var
         DocCommissionLine_LT: Record "BET FN Document Commission Ln";
@@ -774,6 +849,11 @@ codeunit 5079326 "BET FN Commission Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CopySalesDocCommToDocComm.
+    /// </summary>
+    /// <param name="FromSalesLine_PT">Record "Sales Line".</param>
+    /// <param name="ToSalesLine_PT">Record "Sales Line".</param>
     procedure CopySalesDocCommToDocComm(FromSalesLine_PT: Record "Sales Line"; ToSalesLine_PT: Record "Sales Line")
     var
         DocCommissionLine_LT: Record "BET FN Document Commission Ln";
@@ -798,6 +878,12 @@ codeunit 5079326 "BET FN Commission Mgt"
             until DocCommissionLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CopySalesPstdDocCommToDocComm.
+    /// </summary>
+    /// <param name="FromDocNo_P">Code[20].</param>
+    /// <param name="FromLineNo_P">Integer.</param>
+    /// <param name="ToSalesLine_PT">Record "Sales Line".</param>
     procedure CopySalesPstdDocCommToDocComm(FromDocNo_P: Code[20]; FromLineNo_P: Integer; ToSalesLine_PT: Record "Sales Line")
     var
         NEWDocCommissionLine_LT: Record "BET FN Document Commission Ln";
@@ -821,6 +907,11 @@ codeunit 5079326 "BET FN Commission Mgt"
             until PostedDocCommissionLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// GetCommissionFromPostedInvoice.
+    /// </summary>
+    /// <param name="DocumentCommissionLine_PT">VAR Record "BET FN Document Commission Ln".</param>
+    /// <param name="SalesLine_PT">Record "Sales Line".</param>
     procedure GetCommissionFromPostedInvoice(var DocumentCommissionLine_PT: Record "BET FN Document Commission Ln"; SalesLine_PT: Record "Sales Line")
     var
         PostedDocCommissionLine_LT: Record "BET FN Posted Document Comm Ln";
@@ -848,6 +939,10 @@ codeunit 5079326 "BET FN Commission Mgt"
         // ...BEDAV SF 20.03.15
     end;
 
+    /// <summary>
+    /// CreatePurchaseCommissionLines.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">Record "Purchase Line".</param>
     procedure CreatePurchaseCommissionLines(PurchaseLine_PT: Record "Purchase Line")
     var
         Agent_LT: Record "BET FN Agent";
@@ -894,6 +989,10 @@ codeunit 5079326 "BET FN Commission Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CalculatePurchaseCommissionLines.
+    /// </summary>
+    /// <param name="PurchaseHeader">VAR Record "Purchase Header".</param>
     procedure CalculatePurchaseCommissionLines(var PurchaseHeader: Record "Purchase Header")
     var
         DocCommissionLine_LT: Record "BET FN Document Commission Ln";
@@ -962,6 +1061,11 @@ codeunit 5079326 "BET FN Commission Mgt"
         until PurchaseLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// UpdatePurchaseCommissionLines.
+    /// </summary>
+    /// <param name="ChangedFieldName">Text[100].</param>
+    /// <param name="PurchaseLine_PT">Record "Purchase Line".</param>
     procedure UpdatePurchaseCommissionLines(ChangedFieldName: Text[100]; PurchaseLine_PT: Record "Purchase Line")
     var
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
@@ -982,6 +1086,10 @@ codeunit 5079326 "BET FN Commission Mgt"
             end;
     end;
 
+    /// <summary>
+    /// DeletePurchaseDocCommissionLines.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">Record "Purchase Line".</param>
     procedure DeletePurchaseDocCommissionLines(PurchaseLine_PT: Record "Purchase Line")
     var
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
@@ -996,6 +1104,12 @@ codeunit 5079326 "BET FN Commission Mgt"
             DocumentCommissionLine_LT.DeleteAll();
     end;
 
+    /// <summary>
+    /// ArchivePurchCommissionLines.
+    /// </summary>
+    /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
+    /// <param name="PurchLine_PT">Record "Purchase Line".</param>
+    /// <param name="PurchHeaderArchive_PT">Record "Purchase Header Archive".</param>
     procedure ArchivePurchCommissionLines(PurchHeader_PT: Record "Purchase Header"; PurchLine_PT: Record "Purchase Line"; PurchHeaderArchive_PT: Record "Purchase Header Archive")
     var
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
@@ -1017,6 +1131,10 @@ codeunit 5079326 "BET FN Commission Mgt"
             until DocumentCommissionLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// ResetPurchCommissionLines.
+    /// </summary>
+    /// <param name="PurchaseHeader">VAR Record "Purchase Header".</param>
     procedure ResetPurchCommissionLines(var PurchaseHeader: Record "Purchase Header")
     var
         DocCommissionLine_LT: Record "BET FN Document Commission Ln";
@@ -1052,6 +1170,11 @@ codeunit 5079326 "BET FN Commission Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CopyPurchDocCommToDocComm.
+    /// </summary>
+    /// <param name="FromPurchaseLine_PT">Record "Purchase Line".</param>
+    /// <param name="ToPurchaseLine_PT">Record "Purchase Line".</param>
     procedure CopyPurchDocCommToDocComm(FromPurchaseLine_PT: Record "Purchase Line"; ToPurchaseLine_PT: Record "Purchase Line")
     var
         DocCommissionLine_LT: Record "BET FN Document Commission Ln";
@@ -1076,6 +1199,12 @@ codeunit 5079326 "BET FN Commission Mgt"
             until DocCommissionLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CopyPurchPstdDocCommToDocComm.
+    /// </summary>
+    /// <param name="FromDocNo_P">Code[20].</param>
+    /// <param name="FromLineNo_P">Integer.</param>
+    /// <param name="ToPurchaseLine_PT">Record "Purchase Line".</param>
     procedure CopyPurchPstdDocCommToDocComm(FromDocNo_P: Code[20]; FromLineNo_P: Integer; ToPurchaseLine_PT: Record "Purchase Line")
     var
         NEWDocCommissionLine_LT: Record "BET FN Document Commission Ln";
@@ -1099,6 +1228,12 @@ codeunit 5079326 "BET FN Commission Mgt"
             until PostedDocCommissionLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CreateCommissionEntrySalesInv.
+    /// </summary>
+    /// <param name="SalesInvLine_PT">Record "Sales Invoice Line".</param>
+    /// <param name="SalesInvHeader_PT">Record "Sales Invoice Header".</param>
+    /// <param name="SalesLine_PT">Record "Sales Line".</param>
     procedure CreateCommissionEntrySalesInv(SalesInvLine_PT: Record "Sales Invoice Line"; SalesInvHeader_PT: Record "Sales Invoice Header"; SalesLine_PT: Record "Sales Line")
     var
         CommissionEntry_LT: Record "BET FN Commission Entry";
@@ -1161,7 +1296,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                 // beterna MTH 08.03.18...
                 CommissionEntry_LT."Manual Commission" := DocumentCommissionLine_LT."Manual Commission";
                 CommissionEntry_LT."Original Commission %" := DocumentCommissionLine_LT."Original Commission %";
-                CommissionEntry_LT."Original Commission Code" := DocumentCommissionLine_LT."Original Commission Code";
+                CommissionEntry_LT."Original Commission Code" := CopyStr(DocumentCommissionLine_LT."Original Commission Code", 1, MaxStrLen(CommissionEntry_LT."Original Commission Code"));
                 // ...beterna MTH 08.03.18
                 CommissionEntry_LT."Item No." := SalesInvLine_PT."No.";
                 CommissionEntry_LT."Variant Code" := SalesInvLine_PT."Variant Code";
@@ -1176,6 +1311,12 @@ codeunit 5079326 "BET FN Commission Mgt"
             until DocumentCommissionLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CreateCommissionEntrySalesCrMemo.
+    /// </summary>
+    /// <param name="SalesCrMemoLine_PT">Record "Sales Cr.Memo Line".</param>
+    /// <param name="SalesCrMemoHeader_PT">Record "Sales Cr.Memo Header".</param>
+    /// <param name="SalesLine_PT">Record "Sales Line".</param>
     procedure CreateCommissionEntrySalesCrMemo(SalesCrMemoLine_PT: Record "Sales Cr.Memo Line"; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; SalesLine_PT: Record "Sales Line")
     var
         CommissionEntry_LT: Record "BET FN Commission Entry";
@@ -1240,7 +1381,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                 // beterna MTH 08.03.18...
                 CommissionEntry_LT."Manual Commission" := DocumentCommissionLine_LT."Manual Commission";
                 CommissionEntry_LT."Original Commission %" := DocumentCommissionLine_LT."Original Commission %";
-                CommissionEntry_LT."Original Commission Code" := DocumentCommissionLine_LT."Original Commission Code";
+                CommissionEntry_LT."Original Commission Code" := CopyStr(DocumentCommissionLine_LT."Original Commission Code", 1, MaxStrLen(CommissionEntry_LT."Original Commission Code"));
                 // ...beterna MTH 08.03.18
                 CommissionEntry_LT."Item No." := SalesCrMemoLine_PT."No.";
                 CommissionEntry_LT."Variant Code" := SalesCrMemoLine_PT."Variant Code";
@@ -1255,6 +1396,12 @@ codeunit 5079326 "BET FN Commission Mgt"
             until DocumentCommissionLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CreateCommissionEntryPurchaseInv.
+    /// </summary>
+    /// <param name="PurchInvLine_PT">Record "Purch. Inv. Line".</param>
+    /// <param name="PurchInvHeader_PT">Record "Purch. Inv. Header".</param>
+    /// <param name="PurchLine_PT">Record "Purchase Line".</param>
     procedure CreateCommissionEntryPurchaseInv(PurchInvLine_PT: Record "Purch. Inv. Line"; PurchInvHeader_PT: Record "Purch. Inv. Header"; PurchLine_PT: Record "Purchase Line")
     var
         CommissionEntry_LT: Record "BET FN Commission Entry";
@@ -1317,7 +1464,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                 // beterna MTH 08.03.18...
                 CommissionEntry_LT."Manual Commission" := DocumentCommissionLine_LT."Manual Commission";
                 CommissionEntry_LT."Original Commission %" := DocumentCommissionLine_LT."Original Commission %";
-                CommissionEntry_LT."Original Commission Code" := DocumentCommissionLine_LT."Original Commission Code";
+                CommissionEntry_LT."Original Commission Code" := CopyStr(DocumentCommissionLine_LT."Original Commission Code", 1, MaxStrLen(CommissionEntry_LT."Original Commission Code"));
                 // ...beterna MTH 08.03.18
                 CommissionEntry_LT."Item No." := PurchInvLine_PT."No.";
                 CommissionEntry_LT."Variant Code" := PurchInvLine_PT."Variant Code";
@@ -1332,6 +1479,12 @@ codeunit 5079326 "BET FN Commission Mgt"
             until DocumentCommissionLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CreateCommissionEntryPurchaseCrMemo.
+    /// </summary>
+    /// <param name="PurchCrMemoLine_PT">Record "Purch. Cr. Memo Line".</param>
+    /// <param name="PurchCrMemoHdr_PT">Record "Purch. Cr. Memo Hdr.".</param>
+    /// <param name="PurchLine_PT">Record "Purchase Line".</param>
     procedure CreateCommissionEntryPurchaseCrMemo(PurchCrMemoLine_PT: Record "Purch. Cr. Memo Line"; PurchCrMemoHdr_PT: Record "Purch. Cr. Memo Hdr."; PurchLine_PT: Record "Purchase Line")
     var
         CommissionEntry_LT: Record "BET FN Commission Entry";
@@ -1395,7 +1548,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                 // beterna MTH 08.03.18...
                 CommissionEntry_LT."Manual Commission" := DocumentCommissionLine_LT."Manual Commission";
                 CommissionEntry_LT."Original Commission %" := DocumentCommissionLine_LT."Original Commission %";
-                CommissionEntry_LT."Original Commission Code" := DocumentCommissionLine_LT."Original Commission Code";
+                CommissionEntry_LT."Original Commission Code" := CopyStr(DocumentCommissionLine_LT."Original Commission Code", 1, MaxStrLen(CommissionEntry_LT."Original Commission Code"));
                 // ...beterna MTH 08.03.18
                 CommissionEntry_LT."Item No." := PurchCrMemoLine_PT."No.";
                 CommissionEntry_LT."Variant Code" := PurchCrMemoLine_PT."Variant Code";
@@ -1410,6 +1563,10 @@ codeunit 5079326 "BET FN Commission Mgt"
             until DocumentCommissionLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CreateSalesCrMemoFromComDoc.
+    /// </summary>
+    /// <param name="CommCalculationHeader_PT">VAR Record "BET FN Commission Calcu Hdr".</param>
     procedure CreateSalesCrMemoFromComDoc(var CommCalculationHeader_PT: Record "BET FN Commission Calcu Hdr")
     var
         Agent_LT: Record "BET FN Agent";
@@ -1505,6 +1662,10 @@ codeunit 5079326 "BET FN Commission Mgt"
         SalesCreditMemo_LP.Run();
     end;
 
+    /// <summary>
+    /// CreatePurchInvFromComDoc.
+    /// </summary>
+    /// <param name="CommCalculationHeader_PT">VAR Record "BET FN Commission Calcu Hdr".</param>
     procedure CreatePurchInvFromComDoc(var CommCalculationHeader_PT: Record "BET FN Commission Calcu Hdr")
     var
         Agent_LT: Record "BET FN Agent";
@@ -1605,6 +1766,10 @@ codeunit 5079326 "BET FN Commission Mgt"
         FashionPurchaseInvoice_LP.Run();
     end;
 
+    /// <summary>
+    /// CheckCommissionHeader.
+    /// </summary>
+    /// <param name="CommissionHeader_PT">Record "BET FN Commission Calcu Hdr".</param>
     procedure CheckCommissionHeader(CommissionHeader_PT: Record "BET FN Commission Calcu Hdr")
     var
         Agent_LT: Record "BET FN Agent";
@@ -1660,6 +1825,10 @@ codeunit 5079326 "BET FN Commission Mgt"
             Error(NoCommissionLinesCapturedErr);
     end;
 
+    /// <summary>
+    /// TestPayments.
+    /// </summary>
+    /// <param name="CommissionHeader_PT">VAR Record "BET FN Commission Calcu Hdr".</param>
     procedure TestPayments(var CommissionHeader_PT: Record "BET FN Commission Calcu Hdr")
     var
         Agent_LT: Record "BET FN Agent";
@@ -1718,6 +1887,10 @@ codeunit 5079326 "BET FN Commission Mgt"
         CommissionHeader_PT.Modify();
     end;
 
+    /// <summary>
+    /// DeleteUnpaidCommissionLines.
+    /// </summary>
+    /// <param name="CommissionCalculationHeader_PT">VAR Record "BET FN Commission Calcu Hdr".</param>
     procedure DeleteUnpaidCommissionLines(var CommissionCalculationHeader_PT: Record "BET FN Commission Calcu Hdr")
     var
         CommissionCalculationLine_LT: Record "BET FN Commission Calcu Ln";
@@ -1737,6 +1910,10 @@ codeunit 5079326 "BET FN Commission Mgt"
         CommissionCalculationHeader_PT.Modify();
     end;
 
+    /// <summary>
+    /// SaveSalesLineCommissionLinesInBuffer.
+    /// </summary>
+    /// <param name="OldSalesLine_PT">Record "Sales Line".</param>
     procedure SaveSalesLineCommissionLinesInBuffer(OldSalesLine_PT: Record "Sales Line")
     var
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
@@ -1754,6 +1931,11 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocumentCommissionLine_LT.DeleteAll();
     end;
 
+    /// <summary>
+    /// RewriteSalesLineCommissionLinesFromBuffer.
+    /// </summary>
+    /// <param name="OldSalesLine_PT">Record "Sales Line".</param>
+    /// <param name="NewSalesLine_PT">Record "Sales Line".</param>
     procedure RewriteSalesLineCommissionLinesFromBuffer(OldSalesLine_PT: Record "Sales Line"; NewSalesLine_PT: Record "Sales Line")
     var
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
@@ -1773,6 +1955,10 @@ codeunit 5079326 "BET FN Commission Mgt"
             until TempDocumentCommissionLine_LTT.Next() = 0;
     end;
 
+    /// <summary>
+    /// SavePurchLineCommissionLinesInBuffer.
+    /// </summary>
+    /// <param name="OldPurchaseLine_PT">Record "Purchase Line".</param>
     procedure SavePurchLineCommissionLinesInBuffer(OldPurchaseLine_PT: Record "Purchase Line")
     var
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
@@ -1790,6 +1976,11 @@ codeunit 5079326 "BET FN Commission Mgt"
         DocumentCommissionLine_LT.DeleteAll();
     end;
 
+    /// <summary>
+    /// RewritePurchLineCommissionLinesFromBuffer.
+    /// </summary>
+    /// <param name="OldPurchaseLine_PT">Record "Purchase Line".</param>
+    /// <param name="NewPurchaseLine_PT">Record "Purchase Line".</param>
     procedure RewritePurchLineCommissionLinesFromBuffer(OldPurchaseLine_PT: Record "Purchase Line"; NewPurchaseLine_PT: Record "Purchase Line")
     var
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
@@ -1809,6 +2000,11 @@ codeunit 5079326 "BET FN Commission Mgt"
             until TempDocumentCommissionLine_LTT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CreatePurchaseCommissionLinesForNo.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">Record "Purchase Line".</param>
+    /// <param name="xPurchaseLine_PT">Record "Purchase Line".</param>
     procedure CreatePurchaseCommissionLinesForNo(PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line")
     begin
         // Calc Commission for Purchase Line No.

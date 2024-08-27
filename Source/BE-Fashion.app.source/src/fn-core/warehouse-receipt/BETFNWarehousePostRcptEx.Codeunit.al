@@ -25,32 +25,58 @@ codeunit 5079322 "BET FN Warehouse Post Rcpt Ex"
         WhsePostReceipt: Codeunit "Whse.-Post Receipt";
         CreateInvoice: Boolean;
 
+    /// <summary>
+    /// GetResultMessage.
+    /// </summary>
     procedure GetResultMessage()
     var
     begin
         WhsePostReceipt.GetResultMessage();
     end;
 
+    /// <summary>
+    /// GetFirstPutAwayDocument.
+    /// </summary>
+    /// <param name="WhseActivHeader">VAR Record "Warehouse Activity Header".</param>
+    /// <returns>Return variable Result of type Boolean.</returns>
     procedure GetFirstPutAwayDocument(var WhseActivHeader: Record "Warehouse Activity Header") Result: Boolean
     begin
         exit(WhsePostReceipt.GetFirstPutAwayDocument(WhseActivHeader));
     end;
 
+    /// <summary>
+    /// GetNextPutAwayDocument.
+    /// </summary>
+    /// <param name="WhseActivHeader">VAR Record "Warehouse Activity Header".</param>
+    /// <returns>Return variable Result of type Boolean.</returns>
     procedure GetNextPutAwayDocument(var WhseActivHeader: Record "Warehouse Activity Header") Result: Boolean
     begin
         exit(WhsePostReceipt.GetNextPutAwayDocument(WhseActivHeader));
     end;
 
+    /// <summary>
+    /// SetHideValidationDialog.
+    /// </summary>
+    /// <param name="NewHideValidationDialog">Boolean.</param>
     procedure SetHideValidationDialog(NewHideValidationDialog: Boolean)
     begin
         WhsePostReceipt.SetHideValidationDialog(NewHideValidationDialog);
     end;
 
+    /// <summary>
+    /// SetCreateInvoice_FN.
+    /// </summary>
+    /// <param name="NewCreateInvoice">Boolean.</param>
     procedure SetCreateInvoice_FN(NewCreateInvoice: Boolean)
     begin
         CreateInvoice := NewCreateInvoice;
     end;
 
+    /// <summary>
+    /// BETFNCreateInvoiceFromPstdWhseRcpt.
+    /// </summary>
+    /// <param name="PostedWhseRcptHeader_PT">Record "Posted Whse. Receipt Header".</param>
+    /// <param name="OpenForm_P">Boolean.</param>
     procedure BETFNCreateInvoiceFromPstdWhseRcpt(PostedWhseRcptHeader_PT: Record "Posted Whse. Receipt Header"; OpenForm_P: Boolean)
     var
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
@@ -268,33 +294,6 @@ codeunit 5079322 "BET FN Warehouse Post Rcpt Ex"
             until PostedWhsRecLine_LT.Next() = 0;
             Dialog_L.Close();
         end;
-    end;
-
-    /// <summary>
-    /// QS-Beleg erstellen
-    /// [quality-check]
-    /// </summary>
-    /// <param name="PostedWhsRecNo_P"></param>
-    local procedure BETFNCreateQSDocument(PostedWhsRecNo_P: Code[20])
-    var
-        PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
-        WhseReceiptQualityMgt_LC: Codeunit "BET FN Warehouse Rcpt Qlty Mgt";
-    begin
-        if not PostedWhseReceiptHeader_LT.Get(PostedWhsRecNo_P) then
-            exit;
-
-        Clear(WhseReceiptQualityMgt_LC);
-        WhseReceiptQualityMgt_LC.CreateQualityCheckDocumentFromPostedWhseReceipt(PostedWhseReceiptHeader_LT);
-    end;
-
-    /// <summary>
-    /// Option wird durch FN nicht unterstützt
-    /// </summary>
-    local procedure BETFNShowErrorForWhseSetup()
-    var
-        BETFNWhsePostRcptFuncs: Codeunit "BET FN Whse Post Rcpt Funcs";
-    begin
-        BETFNWhsePostRcptFuncs.BETFNShowErrorForWhseSetup();
     end;
 }
 

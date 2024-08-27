@@ -161,6 +161,9 @@ report 5138634 "BET FN Planning Fin Yr 12 Mths"
         SalesAmountArray_G: array[20] of Decimal;
         ReportCaption_G: Text;
 
+    /// <summary>
+    /// CalcAmounts.
+    /// </summary>
     procedure CalcAmounts()
     var
         DateRef_LT: Record "BET FN Planning Document D Ref";
@@ -190,6 +193,10 @@ report 5138634 "BET FN Planning Fin Yr 12 Mths"
         end;
     end;
 
+    /// <summary>
+    /// SetDocumentNo.
+    /// </summary>
+    /// <param name="DocNo_P">Code[20].</param>
     procedure SetDocumentNo(DocNo_P: Code[20])
     var
         PlanDoc_LT: Record "BET FN Planning Document";

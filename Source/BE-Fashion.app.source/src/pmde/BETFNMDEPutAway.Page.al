@@ -55,7 +55,7 @@ page 5407676 "BET FN MDE Put Away"
 
                 trigger OnValidate(Value: Boolean)
                 begin
-                    ValidateToggleSwitch(Value);
+                    ValidateToggleSwitch();
                 end;
             }
             field(Location; WarehouseEmployee."Location Code")
@@ -241,8 +241,7 @@ page 5407676 "BET FN MDE Put Away"
     /// <summary>
     /// Validates the ToggleSwitch controladdin.
     /// </summary>
-    /// <param name="Value">The new value of the ToggleSwitch.</param>
-    local procedure ValidateToggleSwitch(Value: Boolean)
+    local procedure ValidateToggleSwitch()
     begin
         // bei deaktiviertem Scanner kein Event
         if DeactivateScan then
@@ -275,21 +274,6 @@ page 5407676 "BET FN MDE Put Away"
         if Message <> '' then begin
             DeactivateScan := true;
             DeactivateScan := not BETFNMDEGeneralMgt.ShowErrorText(Message);
-        end;
-    end;
-
-    /// <summary>
-    /// Enables or disables scan field during scan processing
-    /// </summary>
-    /// <param name="Activate">Activate Scanfield</param>
-    local procedure ActivateScan(Activate: Boolean)
-    begin
-        if Activate then begin
-            DeactivateScan := not Activate;
-            CurrPage.BETFNScanField.Enable();
-        end else begin
-            DeactivateScan := Activate;
-            CurrPage.BETFNScanField.Disable();
         end;
     end;
 

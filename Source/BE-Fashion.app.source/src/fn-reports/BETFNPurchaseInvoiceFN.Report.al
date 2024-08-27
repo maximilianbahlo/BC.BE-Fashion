@@ -227,14 +227,14 @@ report 5079405 "BET FN Purchase Invoice FN"
                             Clear(DimText_G);
                             Continue_G := false;
                             repeat
-                                OldDimText_G := DimText_G;
+                                OldDimText_G := CopyStr(DimText_G, 1, MaxStrLen(OldDimText_G));
                                 if DimText_G = '' then
                                     DimText_G := StrSubstNo('%1 %2', DimSetEntry1_GT."Dimension Code", DimSetEntry1_GT."Dimension Value Code")
                                 else
                                     DimText_G :=
-                                      StrSubstNo(
+                                      CopyStr(StrSubstNo(
                                         '%1, %2 %3', DimText_G,
-                                        DimSetEntry1_GT."Dimension Code", DimSetEntry1_GT."Dimension Value Code");
+                                        DimSetEntry1_GT."Dimension Code", DimSetEntry1_GT."Dimension Value Code"), 1, MaxStrLen(DimText_G));
                                 if StrLen(DimText_G) > MaxStrLen(OldDimText_G) then begin
                                     DimText_G := OldDimText_G;
                                     Continue_G := true;
@@ -480,14 +480,14 @@ report 5079405 "BET FN Purchase Invoice FN"
                                 Clear(DimText_G);
                                 Continue_G := false;
                                 repeat
-                                    OldDimText_G := DimText_G;
+                                    OldDimText_G := CopyStr(DimText_G, 1, MaxStrLen(OldDimText_G));
                                     if DimText_G = '' then
                                         DimText_G := StrSubstNo('%1 %2', DimSetEntry2_GT."Dimension Code", DimSetEntry2_GT."Dimension Value Code")
                                     else
                                         DimText_G :=
-                                          StrSubstNo(
+                                          CopyStr(StrSubstNo(
                                             '%1, %2 %3', DimText_G,
-                                            DimSetEntry2_GT."Dimension Code", DimSetEntry2_GT."Dimension Value Code");
+                                            DimSetEntry2_GT."Dimension Code", DimSetEntry2_GT."Dimension Value Code"), 1, MaxStrLen(DimText_G));
                                     if StrLen(DimText_G) > MaxStrLen(OldDimText_G) then begin
                                         DimText_G := OldDimText_G;
                                         Continue_G := true;
@@ -534,7 +534,6 @@ report 5079405 "BET FN Purchase Invoice FN"
                             TotalAmountInclVAT_G := TotalAmountInclVAT_G + "Amount Including VAT";
                             TotalPaymentDiscountOnVAT_G := TotalPaymentDiscountOnVAT_G - ("Line Amount" - "Inv. Discount Amount" - "Amount Including VAT");
 
-                            ReportItemNo_G := GetReportItemNo("Purch. Inv. Line"."No."); //BEDAV SF 17.04.15
                         end;
 
                         trigger OnPreDataItem()
@@ -560,7 +559,7 @@ report 5079405 "BET FN Purchase Invoice FN"
                             VATAmountText_G := '';
                             if PurchInvLine_LT.Find('-') then begin
                                 VATAmountText_G := StrSubstNo(VatTxt, PurchInvLine_LT."VAT %");
-                                VATIdentifier_L := PurchInvLine_LT."VAT Identifier";
+                                VATIdentifier_L := CopyStr(PurchInvLine_LT."VAT Identifier", 1, MaxStrLen(VATIdentifier_L));
                                 repeat
                                     if (PurchInvLine_LT."VAT Identifier" <> VATIdentifier_L) and (PurchInvLine_LT.Quantity <> 0) then
                                         VATAmountText_G := VatAmountTxt;
@@ -971,7 +970,7 @@ report 5079405 "BET FN Purchase Invoice FN"
                 if "Order No." = '' then
                     OrderNoText_G := ''
                 else
-                    OrderNoText_G := FieldCaption("Order No.");
+                    OrderNoText_G := CopyStr(FieldCaption("Order No."), 1, MaxStrLen(OrderNoText_G));
                 if "Purchaser Code" = '' then begin
                     Clear(SalesPurchPerson_GT);
                     PurchaserText_G := '';
@@ -982,16 +981,16 @@ report 5079405 "BET FN Purchase Invoice FN"
                 if "Your Reference" = '' then
                     ReferenceText_G := ''
                 else
-                    ReferenceText_G := FieldCaption("Your Reference");
+                    ReferenceText_G := CopyStr(FieldCaption("Your Reference"), 1, MaxStrLen(ReferenceText_G));
                 if "VAT Registration No." = '' then
                     VATNoText_G := ''
                 else
-                    VATNoText_G := FieldCaption("VAT Registration No.");
+                    VATNoText_G := CopyStr(FieldCaption("VAT Registration No."), 1, MaxStrLen(VATNoText_G));
                 // dach0001.begin
                 if "Registration No." = '' then
                     RegNoText_G := ''
                 else
-                    RegNoText_G := FieldCaption("Registration No.");
+                    RegNoText_G := CopyStr(FieldCaption("Registration No."), 1, MaxStrLen(RegNoText_G));
                 // dach0001.end
                 if "Currency Code" = '' then begin
                     GLSetup_GT.TestField("LCY Code");
@@ -1114,7 +1113,6 @@ report 5079405 "BET FN Purchase Invoice FN"
         MoreLines_G: Boolean;
         PrintReferenceSize_G: Boolean;
         ShowInternalInfo_G: Boolean;
-        ReportItemNo_G: Code[20];
         CalculatedExchRate_G: Decimal;
         TotalAmount_G: Decimal;
         TotalAmountInclVAT_G: Decimal;
@@ -1188,6 +1186,12 @@ report 5079405 "BET FN Purchase Invoice FN"
         exit(PurchInvoiceTxt);
     end;
 
+    /// <summary>
+    /// InitializeRequest.
+    /// </summary>
+    /// <param name="NewNoOfCopies_P">Integer.</param>
+    /// <param name="NewShowInternalInfo_P">Boolean.</param>
+    /// <param name="NewLogInteraction_P">Boolean.</param>
     procedure InitializeRequest(NewNoOfCopies_P: Integer; NewShowInternalInfo_P: Boolean; NewLogInteraction_P: Boolean)
     begin
         NoOfCopies_G := NewNoOfCopies_P;
@@ -1195,6 +1199,11 @@ report 5079405 "BET FN Purchase Invoice FN"
         LogInteraction_G := NewLogInteraction_P;
     end;
 
+    /// <summary>
+    /// GetReportItemNo.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <returns>Return value of type Code[20].</returns>
     procedure GetReportItemNo(ItemNo_P: Code[20]): Code[20]
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

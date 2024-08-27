@@ -6,6 +6,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
 {
 
 
+    /// <summary>
+    /// GetSelectionFilterForBrand_FN.
+    /// </summary>
+    /// <param name="Brand_PT">VAR Record "BET FN Brand".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForBrand_FN(var Brand_PT: Record "BET FN Brand"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -16,6 +21,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, Brand_PT.FieldNo(Code)));
     end;
 
+    /// <summary>
+    /// GetSelectionFilterForItemCategory_FN.
+    /// </summary>
+    /// <param name="ItemCategory_PT">VAR Record "Item Category".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForItemCategory_FN(var ItemCategory_PT: Record "Item Category"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -26,6 +36,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, ItemCategory_PT.FieldNo(Code)));
     end;
 
+    /// <summary>
+    /// GetSelectionFilterForMainWaregroup_FN.
+    /// </summary>
+    /// <param name="MainWaregroup_PT">VAR Record "BET FN Main Waregroup".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForMainWaregroup_FN(var MainWaregroup_PT: Record "BET FN Main Waregroup"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -36,6 +51,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, MainWaregroup_PT.FieldNo(Code)));
     end;
 
+    /// <summary>
+    /// GetSelectionFilterForDivision_FN.
+    /// </summary>
+    /// <param name="Division_PT">VAR Record "BET FN Division".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForDivision_FN(var Division_PT: Record "BET FN Division"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -46,6 +66,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, Division_PT.FieldNo(Code)));
     end;
 
+    /// <summary>
+    /// GetSelectionFilterForColour_FN.
+    /// </summary>
+    /// <param name="BETFNColour">VAR Record "BET FN Colour".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForColour_FN(var BETFNColour: Record "BET FN Colour"): Text
     var
         SelectionFilterManagement: Codeunit SelectionFilterManagement;
@@ -55,6 +80,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement.GetSelectionFilter(RecordRef, BETFNColour.FieldNo(Code)));
     end;
 
+    /// <summary>
+    /// GetSelectionFilterForColoursAssigned_FN.
+    /// </summary>
+    /// <param name="BETFNColoursAssigned">VAR Record "BET FN Colours Assigned".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForColoursAssigned_FN(var BETFNColoursAssigned: Record "BET FN Colours Assigned"): Text
     var
         SelectionFilterManagement: Codeunit SelectionFilterManagement;
@@ -64,6 +94,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement.GetSelectionFilter(RecordRef, BETFNColoursAssigned.FieldNo("Colour Code")));
     end;
 
+    /// <summary>
+    /// GetSelectionFilterForSizeRun_FN.
+    /// </summary>
+    /// <param name="SizeRunsTotal">VAR Record "BET FN Size Runs Total".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForSizeRun_FN(var SizeRunsTotal: Record "BET FN Size Runs Total"): Text
     var
         SelectionFilterManagement: Codeunit SelectionFilterManagement;
@@ -74,6 +109,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement.GetSelectionFilter(RecordRef, SizeRunsTotal.FieldNo(Code)));
     end;
 
+    /// <summary>
+    /// GetSelectionFilterForSizeRunsAssigned_FN.
+    /// </summary>
+    /// <param name="BETFNSizeRunsAssigned">VAR Record "BET FN Size Runs Assigned".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForSizeRunsAssigned_FN(var BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned"): Text
     var
         SelectionFilterManagement: Codeunit SelectionFilterManagement;
@@ -83,6 +123,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement.GetSelectionFilter(RecordRef, BETFNSizeRunsAssigned.FieldNo("Size Run")));
     end;
 
+    /// <summary>
+    /// GetSelectionFilterForSize_FN.
+    /// </summary>
+    /// <param name="SizesTotal_PT">VAR Record "BET FN Sizes Total".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForSize_FN(var SizesTotal_PT: Record "BET FN Sizes Total"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -93,6 +138,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, SizesTotal_PT.FieldNo(Code)));
     end;
 
+    /// <summary>
+    /// GetSelectionFilterForPurchHeader_FN.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForPurchHeader_FN(var PurchaseHeader_PT: Record "Purchase Header"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -103,6 +153,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, PurchaseHeader_PT.FieldNo("No.")));
     end;
 
+    /// <summary>
+    /// GetSelectionFilterForSalesHeader_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForSalesHeader_FN(var SalesHeader_PT: Record "Sales Header"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -112,6 +167,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, SalesHeader_PT.FieldNo("No.")));
     end;
 
+    /// <summary>
+    /// GetSelectionFilterForItemNo2_FN.
+    /// </summary>
+    /// <param name="Item">VAR Record Item.</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForItemNo2_FN(var Item: Record Item): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -121,6 +181,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, Item.FieldNo("No. 2")));
     end;
 
+    /// <summary>
+    /// GetSelectionFilterForSeason_FN.
+    /// </summary>
+    /// <param name="Season_PT">VAR Record "BET FN Season".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForSeason_FN(var Season_PT: Record "BET FN Season"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -131,6 +196,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, Season_PT.FieldNo(Code)));
     end;
 
+    /// <summary>
+    /// GetSelectionFilterForCollection_FN.
+    /// </summary>
+    /// <param name="Collection_PT">VAR Record "BET FN Collection Header".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForCollection_FN(var Collection_PT: Record "BET FN Collection Header"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -140,6 +210,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, Collection_PT.FieldNo("No.")));
     end;
 
+    /// <summary>
+    /// GetSelectionFilterForAgent_FN.
+    /// </summary>
+    /// <param name="Agent_PT">VAR Record "BET FN Agent".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForAgent_FN(var Agent_PT: Record "BET FN Agent"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -150,6 +225,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, Agent_PT.FieldNo(Code)));
     end;
 
+    /// <summary>
+    /// GetSelectionFilterForPostCode_FN.
+    /// </summary>
+    /// <param name="PostCode_PT">VAR Record "Post Code".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForPostCode_FN(var PostCode_PT: Record "Post Code"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -160,6 +240,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, PostCode_PT.FieldNo(Code)));
     end;
 
+    /// <summary>
+    /// GetSelectionFilterForCity_FN.
+    /// </summary>
+    /// <param name="PostCode_PT">VAR Record "Post Code".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForCity_FN(var PostCode_PT: Record "Post Code"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -170,6 +255,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, PostCode_PT.FieldNo(City)));
     end;
 
+    /// <summary>
+    /// GetSelectionFilterForCountryRegionCode_FN.
+    /// </summary>
+    /// <param name="CountryRegion_PT">VAR Record "Country/Region".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForCountryRegionCode_FN(var CountryRegion_PT: Record "Country/Region"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -180,6 +270,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, CountryRegion_PT.FieldNo(Code)));
     end;
 
+    /// <summary>
+    /// GetSelectionFilterForVendorItemNo_FN.
+    /// </summary>
+    /// <param name="Item">VAR Record Item.</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForVendorItemNo_FN(var Item: Record Item): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -189,6 +284,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, Item.FieldNo("Vendor Item No.")));
     end;
 
+    /// <summary>
+    /// GetSelectionFilterForOrderType_FN.
+    /// </summary>
+    /// <param name="OrderType_LT">VAR Record "BET FN Order Type".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForOrderType_FN(var OrderType_LT: Record "BET FN Order Type"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -199,6 +299,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef, OrderType_LT.FieldNo(OrderType_LT.Code)));
     end;
 
+    /// <summary>
+    /// GetSelectionFilterForArea_FN.
+    /// </summary>
+    /// <param name="Area_PT">VAR Record "Area".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForArea_FN(var Area_PT: Record "Area"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -209,6 +314,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef_L, Area_PT.FieldNo(Code)));
     end;
 
+    /// <summary>
+    /// GetSelectionFilterForLocationGroup_FN.
+    /// </summary>
+    /// <param name="LocationGroup_PT">VAR Record "BET FN Location Group".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForLocationGroup_FN(var LocationGroup_PT: Record "BET FN Location Group"): Text
     var
         SelectionFilterManagement_LC: Codeunit SelectionFilterManagement;
@@ -219,6 +329,11 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef_L, LocationGroup_PT.FieldNo(Code)));
     end;
 
+    /// <summary>
+    /// GetSelectionFilterForItemNoFromItemSearch.
+    /// </summary>
+    /// <param name="BETFNItemSearch">VAR Record "BET FN Item Search".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilterForItemNoFromItemSearch(var BETFNItemSearch: Record "BET FN Item Search"): Text
     var
         SelectionFilterManagement: Codeunit SelectionFilterManagement;

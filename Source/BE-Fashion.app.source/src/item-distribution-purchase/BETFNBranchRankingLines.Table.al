@@ -93,6 +93,9 @@ table 5079278 "BET FN Branch Ranking Lines"
     {
     }
 
+    /// <summary>
+    /// CalculatePercent.
+    /// </summary>
     procedure CalculatePercent()
     var
         BranchRankingLines_LT: Record "BET FN Branch Ranking Lines";

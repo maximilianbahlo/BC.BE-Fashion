@@ -6,6 +6,11 @@ codeunit 5138686 "BET FN Req Wksh Make Ord Funcs"
 {
 
 
+    /// <summary>
+    /// FillFNFieldsInInitPurchOrderLine.
+    /// </summary>
+    /// <param name="PurchOrderLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="RequisitionLine_PT">Record "Requisition Line".</param>
     procedure FillFNFieldsInInitPurchOrderLine(var PurchOrderLine_PT: Record "Purchase Line"; RequisitionLine_PT: Record "Requisition Line")
     begin
         // beterna KWE 15.07.2019

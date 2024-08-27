@@ -121,7 +121,7 @@ table 5407833 "BET FN Component Providing Ln"
                     ItemVariant_LT.Get("Item No.", "Variant Code");
                     ColoursAssigned_LT.Get("Item No.", ItemVariant_LT."BET FN Colour");
                     Colour := ItemVariant_LT."BET FN Colour";
-                    "Colour Description" := ColoursAssigned_LT."Colour Description";
+                    "Colour Description" := CopyStr(ColoursAssigned_LT."Colour Description", 1, MaxStrLen("Colour Description"));
                     "Size Run" := ItemVariant_LT."BET FN Size Run";
                     Size := ItemVariant_LT."BET FN Size";
                     if CurrFieldNo <> 0 then begin
@@ -167,7 +167,7 @@ table 5407833 "BET FN Component Providing Ln"
                 ColoursAssigned_LT: Record "BET FN Colours Assigned";
             begin
                 if ColoursAssigned_LT.Get("Item No.", Colour) then
-                    "Colour Description" := ColoursAssigned_LT."Colour Description";
+                    "Colour Description" := CopyStr(ColoursAssigned_LT."Colour Description", 1, MaxStrLen("Colour Description"));
 
                 if Colour <> xRec.Colour then
                     VerfiyFashionAttributes();
@@ -372,7 +372,7 @@ table 5407833 "BET FN Component Providing Ln"
     var
         ItemVariant_LT: Record "Item Variant";
     begin
-        if CheckItemVariantExists(ItemVariant_LT, "Item No.", Colour, "Size Run", Size, true) then
+        if CheckItemVariantExists(ItemVariant_LT, "Item No.", CopyStr(Colour, 1, 10), "Size Run", Size, true) then
             Validate("Variant Code", ItemVariant_LT.Code)
         else
             if "Variant Code" <> '' then begin
@@ -381,6 +381,16 @@ table 5407833 "BET FN Component Providing Ln"
             end;
     end;
 
+    /// <summary>
+    /// CheckItemVariantExists.
+    /// </summary>
+    /// <param name="ItemVariant_PT">VAR Record "Item Variant".</param>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="SizeRunCode_P">Code[10].</param>
+    /// <param name="SizeCode_P">Code[10].</param>
+    /// <param name="ColourCode_P">Code[35].</param>
+    /// <param name="ThrowError_P">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckItemVariantExists(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var
         MultipleVariantsErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1, %2, %3, %4, %5, %6, %7, %8';

@@ -7,6 +7,10 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
 
 
 
+    /// <summary>
+    /// InitMDEWarehouseCorrection.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
     procedure InitMDEWarehouseCorrection(var MDEProcess_PT: Record "BET FN MDE Process")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -26,6 +30,11 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
     end;
 
 
+    /// <summary>
+    /// SelectLocation.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure SelectLocation(var MDEProcess_PT: Record "BET FN MDE Process"): Boolean
     var
         Location_LT: Record Location;
@@ -65,6 +74,10 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
     end;
 
 
+    /// <summary>
+    /// SelectReasonCode.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
     procedure SelectReasonCode(var MDEProcess_PT: Record "BET FN MDE Process")
     var
         ReasonCode_LT: Record "Reason Code";
@@ -77,6 +90,13 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
     end;
 
 
+    /// <summary>
+    /// BinCodeIsValid.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
+    /// <param name="Value_P">Text.</param>
+    /// <param name="ErrorMessage_P">VAR Text.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure BinCodeIsValid(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text; var ErrorMessage_P: Text): Boolean
     var
         Bin_LT: Record Bin;
@@ -94,6 +114,15 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
     end;
 
 
+    /// <summary>
+    /// ScannedItemCodeIsValid.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
+    /// <param name="MDEProcess2_PT">VAR Record "BET FN MDE Process".</param>
+    /// <param name="Value_P">Text.</param>
+    /// <param name="ErrorMessage_P">VAR Text.</param>
+    /// <param name="Cancel_P">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure ScannedItemCodeIsValid(var MDEProcess_PT: Record "BET FN MDE Process"; var MDEProcess2_PT: Record "BET FN MDE Process"; Value_P: Text; var ErrorMessage_P: Text; Cancel_P: Boolean): Boolean
     var
         EAN_LT: Record "BET FN EAN";
@@ -118,6 +147,13 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
     end;
 
 
+    /// <summary>
+    /// LocationCodeIsValid.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
+    /// <param name="Value_P">Text.</param>
+    /// <param name="ErrorMessage_P">VAR Text.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure LocationCodeIsValid(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text; var ErrorMessage_P: Text): Boolean
     var
         Location_LT: Record Location;
@@ -135,12 +171,20 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
             exit(false);
         end;
 
-        MDEProcess_PT."Location Code" := Value_P;
+        MDEProcess_PT."Location Code" := CopyStr(Value_P, 1, MaxStrLen(MDEProcess_PT."Location Code"));
         MDEProcess_PT.Modify();
         exit(true);
     end;
 
 
+    /// <summary>
+    /// CreateAndPostWhseCorrection.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
+    /// <param name="MDEProcess2_PT">VAR Record "BET FN MDE Process".</param>
+    /// <param name="ErrorMessage_P">VAR Text.</param>
+    /// <param name="NegAdjustment_P">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CreateAndPostWhseCorrection(var MDEProcess_PT: Record "BET FN MDE Process"; var MDEProcess2_PT: Record "BET FN MDE Process"; var ErrorMessage_P: Text; NegAdjustment_P: Boolean): Boolean
     var
         LogisticCorrectionHeader_LT: Record "BET FN Logistic Correction Hdr";
@@ -178,7 +222,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         MDEProcess2_PT.SetCurrentKey("Item No.", "Variant Code", "Lot No.", "Serial No.");  // Sortierung
         if MDEProcess2_PT.FindSet() then begin
             Clear(NextLineNo_L);
-            LogisticCorrectionMgt_LC.CreateLogisticCorrectionHeader(LogisticCorrectionHeader_LT, MDEProcess_PT."Location Code", EntryType_L, WorkDate(), MDEProcess_PT."Reason Code", '', Database::"BET FN MDE Process", 0, '');
+            LogisticCorrectionMgt_LC.CreateLogisticCorrectionHeader(LogisticCorrectionHeader_LT, CopyStr(MDEProcess_PT."Location Code", 1, 10), EntryType_L, WorkDate(), MDEProcess_PT."Reason Code", '', Database::"BET FN MDE Process", 0, '');
             repeat
                 LogisticCorrectionLine_LT.Reset();
                 LogisticCorrectionLine_LT.SetRange("Document No.", LogisticCorrectionHeader_LT."No.");
@@ -189,7 +233,7 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
                 LogisticCorrectionLine_LT.SetRange("Entry Type", EntryType_L);
                 if not LogisticCorrectionLine_LT.FindFirst() then begin
                     LogisticCorrectionLine_LT.Reset();
-                    LogisticCorrectionMgt_LC.CreateLogisticCorrectionLine(LogisticCorrectionHeader_LT, LogisticCorrectionLine_LT, NextLineNo_L, MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code", EntryType_L,
+                    LogisticCorrectionMgt_LC.CreateLogisticCorrectionLine(LogisticCorrectionHeader_LT, LogisticCorrectionLine_LT, NextLineNo_L, CopyStr(MDEProcess_PT."Location Code", 1, 10), MDEProcess_PT."Bin Code", EntryType_L,
                                                                           MDEProcess_PT."Reason Code", '', MDEProcess2_PT."Item No.", MDEProcess2_PT."Variant Code", MDEProcess2_PT.Quantity, Database::"BET FN MDE Process", 0, '', 0);
                 end else begin
                     LogisticCorrectionLine_LT.Validate(Quantity, LogisticCorrectionLine_LT.Quantity + MDEProcess2_PT.Quantity);

@@ -328,6 +328,9 @@ page 5079329 "BET FN Commission Calcu Subp"
         FontBold_G: Boolean;
         LinesEditable_G: Boolean;
 
+    /// <summary>
+    /// ControlOnFormat.
+    /// </summary>
     procedure ControlOnFormat()
     var
         ComCalculationHeader_LT: Record "BET FN Commission Calcu Hdr";

@@ -179,7 +179,7 @@ report 5138644 "BET FN Cost Of BOM"
                                     Clear(BomComponent[NextLevel]);
                                     NoList[NextLevel] := CompItem."No.";
                                     VersionCode[NextLevel] :=
-                                      VersionMgt.GetBOMVersion(CompItem."Production BOM No.", "Calc.Date", false);
+                                      CopyStr(VersionMgt.GetBOMVersion(CompItem."Production BOM No.", "Calc.Date", false), 1, 10);
                                     BomComponent[NextLevel].SetRange("Production BOM No.", CompItem."Production BOM No.");
                                     BomComponent[NextLevel].SetRange("Version Code", VersionCode[NextLevel]);
                                     BomComponent[NextLevel].SetFilter("Starting Date", '%1|..%2', 0D, "Calc.Date");
@@ -216,7 +216,7 @@ report 5138644 "BET FN Cost Of BOM"
                                 Clear(BomComponent[NextLevel]);
                                 NoListType[NextLevel] := NoListType[NextLevel] ::"Production BOM";
                                 NoList[NextLevel] := ProdBOM."No.";
-                                VersionCode[NextLevel] := VersionMgt.GetBOMVersion(ProdBOM."No.", "Calc.Date", false);
+                                VersionCode[NextLevel] := CopyStr(VersionMgt.GetBOMVersion(ProdBOM."No.", "Calc.Date", false), 1, MaxStrLen(VersionCode[NextLevel]));
                                 BomComponent[NextLevel].SetRange("Production BOM No.", NoList[NextLevel]);
                                 BomComponent[NextLevel].SetRange("Version Code", VersionCode[NextLevel]);
                                 BomComponent[NextLevel].SetFilter("Starting Date", '%1|..%2', 0D, "Calc.Date");
@@ -236,7 +236,7 @@ report 5138644 "BET FN Cost Of BOM"
 
                     ProdBOM.Get(Item."Production BOM No.");
 
-                    VersionCode[Level] := VersionMgt.GetBOMVersion(Item."Production BOM No.", "Calc.Date", false);
+                    VersionCode[Level] := CopyStr(VersionMgt.GetBOMVersion(Item."Production BOM No.", "Calc.Date", false), 1, MaxStrLen(VersionCode[Level]));
                     Clear(BomComponent);
                     BomComponent[Level]."Production BOM No." := Item."Production BOM No.";
                     BomComponent[Level].SetRange("Production BOM No.", Item."Production BOM No.");
@@ -262,7 +262,7 @@ report 5138644 "BET FN Cost Of BOM"
             var
                 Item_LT: Record Item;
             begin
-                ItemFilter := Item.GetFilters();
+                ItemFilter := CopyStr(Item.GetFilters(), 1, MaxStrLen(ItemFilter));
 
                 SetRange("No.", ItemNo_G);
                 ModelVariant_GT.Reset();

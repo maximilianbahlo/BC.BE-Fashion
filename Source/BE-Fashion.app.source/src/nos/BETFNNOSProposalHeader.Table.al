@@ -163,7 +163,7 @@ table 5079374 "BET FN NOS Proposal Header"
             if NoSeries.AreRelated(FashionSetup_GT."NOS Proposal", xRec."No. Series") then
                 "No. Series" := xRec."No. Series"
             else
-                "No. Series" := FashionSetup_GT."NOS Proposal";
+                "No. Series" := CopyStr(FashionSetup_GT."NOS Proposal", 1, MaxStrLen("No. Series"));
             "No." := NoSeries.GetNextNo("No. Series", WorkDate());
         end;
         "Start Date" := WorkDate();
@@ -187,6 +187,11 @@ table 5079374 "BET FN NOS Proposal Header"
         PrListLine_GT: Record "BET FN NOS Proposal Line";
         NoSeries: Codeunit "No. Series";
 
+    /// <summary>
+    /// AssistEdit.
+    /// </summary>
+    /// <param name="OldDoc_PT">Record "BET FN NOS Proposal Header".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure AssistEdit(OldDoc_PT: Record "BET FN NOS Proposal Header"): Boolean
     begin
         NOSHeader_GT := Rec;

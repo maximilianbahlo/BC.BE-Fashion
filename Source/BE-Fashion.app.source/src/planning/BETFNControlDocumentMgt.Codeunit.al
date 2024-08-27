@@ -22,6 +22,10 @@ codeunit 5138635 "BET FN Control Document Mgt"
     var
         ImportingPlanningDataLbl: Label 'Importing planning data\@1@@@@@@@@@@@@@@@@@@';
 
+    /// <summary>
+    /// CreateControlDocumentManual.
+    /// </summary>
+    /// <param name="DocNo_P">Code[20].</param>
     procedure CreateControlDocumentManual(DocNo_P: Code[20])
     var
         ControlDoc_LT: Record "BET FN Planning Document";
@@ -75,6 +79,11 @@ codeunit 5138635 "BET FN Control Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CreateControlDocument.
+    /// </summary>
+    /// <param name="OldDocNo_P">Code[20].</param>
+    /// <param name="NewDocNo_P">Code[20].</param>
     procedure CreateControlDocument(OldDocNo_P: Code[20]; NewDocNo_P: Code[20])
     var
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -286,6 +295,11 @@ codeunit 5138635 "BET FN Control Document Mgt"
         Window_L.Close();
     end;
 
+    /// <summary>
+    /// ImportFromPlanningEntries.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
+    /// <param name="FirstImport_P">Boolean.</param>
     procedure ImportFromPlanningEntries(PlanDoc_PT: Record "BET FN Planning Document"; FirstImport_P: Boolean)
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -728,6 +742,11 @@ codeunit 5138635 "BET FN Control Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// GetFilterNo.
+    /// </summary>
+    /// <param name="PlanLevel_PT">Record "BET FN Planning Level".</param>
+    /// <returns>Return value of type Integer.</returns>
     procedure GetFilterNo(PlanLevel_PT: Record "BET FN Planning Level"): Integer
     begin
         //### Funktion gibt für eine Planungsebene (allgemein, nicht belegbezogen)
@@ -759,6 +778,10 @@ codeunit 5138635 "BET FN Control Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// GetDescriptionOTB.
+    /// </summary>
+    /// <returns>Return value of type Text.</returns>
     procedure GetDescriptionOTB(): Text
     var
         ControlDocumentLbl: Label 'Control Document';
@@ -767,6 +790,10 @@ codeunit 5138635 "BET FN Control Document Mgt"
         exit(ControlDocumentLbl);
     end;
 
+    /// <summary>
+    /// UpdateControlDocComplete.
+    /// </summary>
+    /// <param name="PlanDoc_RT">VAR Record "BET FN Planning Document".</param>
     procedure UpdateControlDocComplete(var PlanDoc_RT: Record "BET FN Planning Document")
     var
         PurchaseStatisticMgmt_LC: Codeunit "BET FN Purch Stats Entrs Mgt";
@@ -803,6 +830,11 @@ codeunit 5138635 "BET FN Control Document Mgt"
         PlanDoc_RT.Modify();
     end;
 
+    /// <summary>
+    /// CalcActualValues.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
+    /// <param name="UpdateView_P">Boolean.</param>
     procedure CalcActualValues(PlanDoc_PT: Record "BET FN Planning Document"; UpdateView_P: Boolean)
     var
         DateRef_LT: Record "BET FN Planning Document D Ref";
@@ -816,10 +848,6 @@ codeunit 5138635 "BET FN Control Document Mgt"
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
         IndexFilterCode_L: Code[20];
-        EndDate_L: Date;
-        EndDateRef_L: Date;
-        StartDate_L: Date;
-        StartDateRef_L: Date;
         Window_L: Dialog;
         i_L: Integer;
         total_L: Integer;
@@ -856,11 +884,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
         TempDateRef_LTT.Reset();
         TempDateRef_LTT.SetRange("Planning Document No.", PlanDoc_PT."No.");
         TempDateRef_LTT.FindFirst();
-        StartDateRef_L := TempDateRef_LTT."Reference Date";
-        StartDate_L := TempDateRef_LTT.Date;
         TempDateRef_LTT.FindLast();
-        EndDateRef_L := TempDateRef_LTT."Reference Date";
-        EndDate_L := TempDateRef_LTT.Date;
 
 
         RefCube_LT.Reset();
@@ -1171,6 +1195,10 @@ codeunit 5138635 "BET FN Control Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// UpdatePlanningValueCubeComplete.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     procedure UpdatePlanningValueCubeComplete(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanCube_LT: Record "BET FN Planning Value Cube";
@@ -1307,6 +1335,10 @@ codeunit 5138635 "BET FN Control Document Mgt"
             until PlanCube_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// UpdatePlanningViewComplete.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     procedure UpdatePlanningViewComplete(PlanDoc_PT: Record "BET FN Planning Document")
     var
         DateRef_LT: Record "BET FN Planning Document D Ref";
@@ -1446,6 +1478,14 @@ codeunit 5138635 "BET FN Control Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CreateStatisticLines.
+    /// </summary>
+    /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
+    /// <param name="Filtertext_P">array[10] of Text[250].</param>
+    /// <param name="LevelCode_P">array[10] of Code[10].</param>
+    /// <param name="OTBStatLine_RTT">Temporary VAR Record "BET FN OTB Statistic Line".</param>
+    /// <param name="UntilReceiptDate_P">Boolean.</param>
     procedure CreateStatisticLines(PurchHeader_PT: Record "Purchase Header"; Filtertext_P: array[10] of Text[250]; LevelCode_P: array[10] of Code[10]; var OTBStatLine_RTT: Record "BET FN OTB Statistic Line" temporary; UntilReceiptDate_P: Boolean)
     var
         PlanLevel_LT: Record "BET FN Planning Level";
@@ -1660,6 +1700,11 @@ codeunit 5138635 "BET FN Control Document Mgt"
 
     end;
 
+    /// <summary>
+    /// OpenSourceTableForm.
+    /// </summary>
+    /// <param name="TableNo_P">Integer.</param>
+    /// <param name="Code_P">Code[10].</param>
     procedure OpenSourceTableForm(TableNo_P: Integer; Code_P: Code[10])
     var
         Brand_LT: Record "BET FN Brand";

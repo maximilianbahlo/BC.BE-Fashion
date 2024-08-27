@@ -56,6 +56,10 @@ page 5079370 "BET FN Order Types"
         CurrPage.Editable(not CurrPage.LookupMode());
     end;
 
+    /// <summary>
+    /// GetSelectionFilter_FN.
+    /// </summary>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilter_FN(): Text
     var
         OrderType_LT: Record "BET FN Order Type";

@@ -159,7 +159,7 @@ page 5407569 "BET FN Mobile Item Dtl. FactB"
         LocationFilter: Code[250];
     begin
         Rec.FilterGroup(4);
-        LocationFilter := Rec.GetFilter(Rec."Location Filter");
+        LocationFilter := CopyStr(Rec.GetFilter(Rec."Location Filter"), 1, MaxStrLen(LocationFilter));
         Rec.FilterGroup(0);
         exit(LocationFilter);
     end;

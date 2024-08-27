@@ -1,3 +1,6 @@
+/// <summary>
+/// Interface BET FN Consignment Calculation.
+/// </summary>
 interface "BET FN Consignment Calculation"
 {
     /// <summary>
@@ -6,7 +9,7 @@ interface "BET FN Consignment Calculation"
     /// <param name="Vendor No."></param>
     /// <param name="Item No."></param>
     /// <param name="Date"></param>
-    /// <param name="Vendor Consignment Condition">Var paramater, will be returned.</param>
+    /// <param name="BETFNVendorConsgtCondition">VAR Record "BET FN Vendor Consgt Condition".</param>
     procedure CalcVendorConsignmentCondition("Vendor No.": Code[20]; "Item No.": Code[20]; Date: Date; var BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition");
 
     /// <summary>

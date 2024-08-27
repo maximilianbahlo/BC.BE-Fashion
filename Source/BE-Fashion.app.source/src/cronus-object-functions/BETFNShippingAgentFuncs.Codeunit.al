@@ -6,6 +6,10 @@ codeunit 5232547 "BET FN Shipping Agent Funcs"
 {
 
 
+    /// <summary>
+    /// CheckIfDeletionIsAllowed.
+    /// </summary>
+    /// <param name="ShippingAgent_PT">VAR Record "Shipping Agent".</param>
     procedure CheckIfDeletionIsAllowed(var ShippingAgent_PT: Record "Shipping Agent")
     var
         FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";

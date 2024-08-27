@@ -9,6 +9,10 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
 
+    /// <summary>
+    /// CheckDirectTransferWithFN.
+    /// </summary>
+    /// <param name="TransferHeader_PT">Record "Transfer Header".</param>
     [Obsolete('moved to codeunit "BET FN Trans Ord Post Shpt Fct"', '22.0')]
     procedure CheckDirectTransferWithFN(TransferHeader_PT: Record "Transfer Header")
     var
@@ -26,6 +30,10 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
             Error(DirectTransferErr);
     end;
 
+    /// <summary>
+    /// FillFNFieldsOnInitRecord.
+    /// </summary>
+    /// <param name="TransferHeader_PT">VAR Record "Transfer Header".</param>
     procedure FillFNFieldsOnInitRecord(var TransferHeader_PT: Record "Transfer Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -42,6 +50,10 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         TransferHeader_PT."BET FN General Bus Post Gr" := FashionSetup_LT."Gen. Bus. Posting Group Tr."; // BEDAV CZ 22.04.15
     end;
 
+    /// <summary>
+    /// CheckDirectTransfer.
+    /// </summary>
+    /// <param name="TransferHeader_PT">VAR Record "Transfer Header".</param>
     procedure CheckDirectTransfer(var TransferHeader_PT: Record "Transfer Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -82,6 +94,10 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
             TransferHeader_PT.Validate("Direct Transfer", true);
     end;
 
+    /// <summary>
+    /// DisableDirectTransfer.
+    /// </summary>
+    /// <param name="TransferHeader_PT">VAR Record "Transfer Header".</param>
     procedure DisableDirectTransfer(var TransferHeader_PT: Record "Transfer Header")
     begin
         // beterna SKe 25.07.2019
@@ -90,6 +106,12 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
             TransferHeader_PT.Validate("Direct Transfer", false);
     end;
 
+    /// <summary>
+    /// UpdateGenBusPostingGroupInLines.
+    /// </summary>
+    /// <param name="TransferLine_PT">VAR Record "Transfer Line".</param>
+    /// <param name="TransferHeader_PT">Record "Transfer Header".</param>
+    /// <param name="FieldID_P">Integer.</param>
     procedure UpdateGenBusPostingGroupInLines(var TransferLine_PT: Record "Transfer Line"; TransferHeader_PT: Record "Transfer Header"; FieldID_P: Integer)
     begin
         // beterna SKe 26.07.2019
@@ -101,6 +123,11 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         end;
     end;
 
+    /// <summary>
+    /// CopyFromTransHeaderToTransShipHeader.
+    /// </summary>
+    /// <param name="TransferShipmentHeader">VAR Record "Transfer Shipment Header".</param>
+    /// <param name="TransferHeader">Record "Transfer Header".</param>
     procedure CopyFromTransHeaderToTransShipHeader(var TransferShipmentHeader: Record "Transfer Shipment Header"; TransferHeader: Record "Transfer Header")
     begin
         TransferShipmentHeader."BET FN Source Type" := TransferHeader."BET FN Source Type";
@@ -115,6 +142,11 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         TransferShipmentHeader."BET FN Return Reason Code" := TransferHeader."BET FN Return Reason Code";
     end;
 
+    /// <summary>
+    /// CopyFromTransHeaderToTransRecHeader.
+    /// </summary>
+    /// <param name="TransferReceiptHeader">VAR Record "Transfer Receipt Header".</param>
+    /// <param name="TransferHeader">Record "Transfer Header".</param>
     procedure CopyFromTransHeaderToTransRecHeader(var TransferReceiptHeader: Record "Transfer Receipt Header"; TransferHeader: Record "Transfer Header")
     begin
         TransferReceiptHeader."BET FN Source Type" := TransferHeader."BET FN Source Type";
@@ -130,6 +162,19 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
 
     end;
 
+    /// <summary>
+    /// GetLastScannInformation_FN.
+    /// </summary>
+    /// <param name="TransferHeader_PT">Record "Transfer Header".</param>
+    /// <param name="EAN_P">Code[20].</param>
+    /// <param name="LastScanItemNo_P">VAR Code[20].</param>
+    /// <param name="LastScanItemDescription_P">VAR Text[50].</param>
+    /// <param name="LastScanSize_P">VAR Code[10].</param>
+    /// <param name="LastScanColour_P">VAR Code[35].</param>
+    /// <param name="LastScanColourText_P">VAR Text[50].</param>
+    /// <param name="LastEAN_P">VAR Code[20].</param>
+    /// <param name="QtyScannedLastSKU_P">VAR Decimal.</param>
+    /// <param name="QtyTotalScanned_P">VAR Decimal.</param>
     procedure GetLastScannInformation_FN(TransferHeader_PT: Record "Transfer Header"; EAN_P: Code[20]; var LastScanItemNo_P: Code[20]; var LastScanItemDescription_P: Text[50]; var LastScanSize_P: Code[10]; var LastScanColour_P: Code[35]; var LastScanColourText_P: Text[50]; var LastEAN_P: Code[20]; var QtyScannedLastSKU_P: Decimal; var QtyTotalScanned_P: Decimal)
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -154,7 +199,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
                 begin
                     EAN_LT.Get(EAN_P);
                     LastScanItemNo_P := EAN_LT."Item No.";
-                    LastScanItemDescription_P := EAN_LT.Description;
+                    LastScanItemDescription_P := CopyStr(EAN_LT.Description, 1, MaxStrLen(LastScanItemDescription_P));
                     LastScanSize_P := EAN_LT.Size;
                     LastScanColour_P := EAN_LT."Colour Code";  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
                     LastEAN_P := EAN_LT.Code;
@@ -163,7 +208,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
                 begin
                     IdentCard_LT.Get(EAN_P);
                     LastScanItemNo_P := IdentCard_LT."Item No.";
-                    LastScanItemDescription_P := IdentCard_LT.Description;
+                    LastScanItemDescription_P := CopyStr(IdentCard_LT.Description, 1, MaxStrLen(LastScanItemDescription_P));
                     LastScanSize_P := IdentCard_LT.Size;
                     LastScanColour_P := IdentCard_LT.Colour;  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
                     LastEAN_P := IdentCard_LT."No.";
@@ -186,6 +231,11 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         QtyTotalScanned_P := TransferLine_LT.Quantity;
     end;
 
+    /// <summary>
+    /// GetCompletlyInventory_FN.
+    /// </summary>
+    /// <param name="TransferHeader_PT">Record "Transfer Header".</param>
+    /// <param name="Confirm_P">Boolean.</param>
     procedure GetCompletlyInventory_FN(TransferHeader_PT: Record "Transfer Header"; Confirm_P: Boolean)
     var
         Item_LT: Record Item;
@@ -247,6 +297,10 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
             Message(FinishedMsg);
     end;
 
+    /// <summary>
+    /// GetAvailableQuantityWithItemFilter_FN.
+    /// </summary>
+    /// <param name="TransferHeader_PT">Record "Transfer Header".</param>
     procedure GetAvailableQuantityWithItemFilter_FN(TransferHeader_PT: Record "Transfer Header")
     var
         Item_LT: Record Item;
@@ -315,6 +369,13 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         Message(FinishedMsg);
     end;
 
+    /// <summary>
+    /// InsertTransferLineFromItemNo2_FN.
+    /// </summary>
+    /// <param name="ItemNo2_P">Code[20].</param>
+    /// <param name="TransferHeader_PT">Record "Transfer Header".</param>
+    /// <param name="OpenMatrix_P">Boolean.</param>
+    /// <param name="ItemNo_P">Code[20].</param>
     procedure InsertTransferLineFromItemNo2_FN(var ItemNo2_P: Code[20]; TransferHeader_PT: Record "Transfer Header"; OpenMatrix_P: Boolean; ItemNo_P: Code[20])
     var
         Item_LT: Record Item;
@@ -374,6 +435,12 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         end;
     end;
 
+    /// <summary>
+    /// CheckIfShouldDeleteTransferOrder.
+    /// </summary>
+    /// <param name="TransferLine">VAR Record "Transfer Line".</param>
+    /// <param name="ShouldDelete">VAR Boolean.</param>
+    /// <param name="IsHandled">VAR Boolean.</param>
     procedure CheckIfShouldDeleteTransferOrder(var TransferLine: Record "Transfer Line"; var ShouldDelete: Boolean; var IsHandled: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -406,6 +473,11 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         ShouldDelete := true;
     end;
 
+    /// <summary>
+    /// DrillDownSourceNo.
+    /// </summary>
+    /// <param name="SourceNo">Code[20].</param>
+    /// <param name="SourceType">Enum "BET FN Trans Order Source Type".</param>
     procedure DrillDownSourceNo(SourceNo: Code[20]; SourceType: Enum "BET FN Trans Order Source Type")
     var
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
@@ -428,6 +500,10 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
     end;
 
     #region error handling
+    /// <summary>
+    /// OpenTransferRoutes.
+    /// </summary>
+    /// <param name="ReceivedErr">ErrorInfo.</param>
     procedure OpenTransferRoutes(ReceivedErr: ErrorInfo)
     var
         TransferRoutes: Page "Transfer Routes";

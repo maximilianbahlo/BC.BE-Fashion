@@ -1,3 +1,6 @@
+/// <summary>
+/// Codeunit BET FN Init Planning Setup (ID 5079353).
+/// </summary>
 codeunit 5079353 "BET FN Init Planning Setup"
 {
     trigger OnRun()

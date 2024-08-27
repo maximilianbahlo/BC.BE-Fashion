@@ -35,7 +35,7 @@ table 5079237 "BET FN Agents Assigned"
                     Agent_LT.TestField("No. of Sub Agents", 0);
                     if "Main Agent No." = "Sub Agent No." then
                         Error(NoCannotBeTheSameErr, FieldCaption("Main Agent No."), FieldCaption("Sub Agent No."));
-                    "Commission Code (Sub Agent)" := Agent_LT."Commission Code";
+                    "Commission Code (Sub Agent)" := CopyStr(Agent_LT."Commission Code", 1, MaxStrLen("Commission Code (Sub Agent)"));
                     "Commission % (Sub Agent)" := Agent_LT."Commission %";
                 end else begin
                     "Commission Code (Sub Agent)" := '';

@@ -158,6 +158,9 @@ page 5079305 "BET FN Product Planning"
         "Product Group CodeEditable": Boolean;
         "Vendor No.Editable": Boolean;
 
+    /// <summary>
+    /// SetPlanTypeEditable.
+    /// </summary>
     procedure SetPlanTypeEditable()
     begin
         case Rec."Plan Type" of
@@ -218,6 +221,9 @@ page 5079305 "BET FN Product Planning"
         end;
     end;
 
+    /// <summary>
+    /// SetDeliverytypeEditable.
+    /// </summary>
     procedure SetDeliverytypeEditable()
     begin
         if Rec."Delivery Type" = Rec."Delivery Type"::Date then begin

@@ -6,6 +6,11 @@ codeunit 5232553 "BET FN Job Queue Entry Funcs"
 {
 
 
+    /// <summary>
+    /// FillFNFieldsInInsertLogEntry.
+    /// </summary>
+    /// <param name="JobQueueLogEntry_PT">VAR Record "Job Queue Log Entry".</param>
+    /// <param name="JobQueueEntry_PT">VAR Record "Job Queue Entry".</param>
     procedure FillFNFieldsInInsertLogEntry(var JobQueueLogEntry_PT: Record "Job Queue Log Entry"; var JobQueueEntry_PT: Record "Job Queue Entry")
     begin
         // beterna KWE 15.08.2019

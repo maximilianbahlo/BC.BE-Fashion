@@ -92,6 +92,14 @@ codeunit 5407732 "BET FN Register Component Prov"
         OnAfterRegisterDocument(ComponentProvidingHeader_PT);
     end;
 
+    /// <summary>
+    /// GetTransferHeader.
+    /// </summary>
+    /// <param name="ComponentProvidingHeader_PT">Record "BET FN Component Providing Hdr".</param>
+    /// <param name="ComponentProvidingLine_PT">Record "BET FN Component Providing Ln".</param>
+    /// <param name="TransferHeader_PT">VAR Record "Transfer Header".</param>
+    /// <param name="NextLineNo_P">VAR Integer.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetTransferHeader(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr"; ComponentProvidingLine_PT: Record "BET FN Component Providing Ln"; var TransferHeader_PT: Record "Transfer Header"; var NextLineNo_P: Integer): Boolean
     var
         TransferLine_LT: Record "Transfer Line";
@@ -116,6 +124,12 @@ codeunit 5407732 "BET FN Register Component Prov"
         exit(false);
     end;
 
+    /// <summary>
+    /// InsertTransferHeader.
+    /// </summary>
+    /// <param name="ComponentProvidingHeader_PT">Record "BET FN Component Providing Hdr".</param>
+    /// <param name="ComponentProvidingLine_PT">Record "BET FN Component Providing Ln".</param>
+    /// <param name="TransferHeader_PT">VAR Record "Transfer Header".</param>
     procedure InsertTransferHeader(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr"; ComponentProvidingLine_PT: Record "BET FN Component Providing Ln"; var TransferHeader_PT: Record "Transfer Header")
     var
         BETFNProvidingSetup: Record "BET FN Providing Setup";
@@ -140,6 +154,13 @@ codeunit 5407732 "BET FN Register Component Prov"
         TransferHeader_PT.Modify();
     end;
 
+    /// <summary>
+    /// InsertTransferLine.
+    /// </summary>
+    /// <param name="ComponentProvidingHeader_PT">Record "BET FN Component Providing Hdr".</param>
+    /// <param name="ComponentProvidingLine_PT">Record "BET FN Component Providing Ln".</param>
+    /// <param name="TransferHeader_PT">Record "Transfer Header".</param>
+    /// <param name="NextLineNo_P">VAR Integer.</param>
     procedure InsertTransferLine(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr"; ComponentProvidingLine_PT: Record "BET FN Component Providing Ln"; TransferHeader_PT: Record "Transfer Header"; var NextLineNo_P: Integer)
     var
         TransferLine_LT: Record "Transfer Line";
@@ -211,6 +232,11 @@ codeunit 5407732 "BET FN Register Component Prov"
         OnAfterUpdateComponentLines(ComponentProvidingLine_PT);
     end;
 
+    /// <summary>
+    /// UndoRegistration.
+    /// </summary>
+    /// <param name="ComponentProvidingHeader_PT">Record "BET FN Component Providing Hdr".</param>
+    /// <param name="AskConfirm_P">Boolean.</param>
     procedure UndoRegistration(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr"; AskConfirm_P: Boolean)
     var
         CompProvidingDetailLine_LT: Record "BET FN Component Prov Dtl Ln";

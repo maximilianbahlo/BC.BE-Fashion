@@ -20,11 +20,20 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         PurchPost.Run(PurchaseHeader);
     end;
 
+    /// <summary>
+    /// SetSupressCommitPurchPost.
+    /// </summary>
+    /// <param name="PurchPost">VAR Codeunit "Purch.-Post".</param>
     procedure SetSupressCommitPurchPost(var PurchPost: Codeunit "Purch.-Post")
     begin
         PurchPost.SetSuppressCommit(true);
     end;
 
+    /// <summary>
+    /// FilterEmptyPurchaseLines.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
     procedure FilterEmptyPurchaseLines(var PurchaseLine_PT: Record "Purchase Line"; PurchaseHeader_PT: Record "Purchase Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -42,6 +51,11 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
             PurchaseLine_PT.SetFilter("Qty. to Receive", '<>%1', 0);
     end;
 
+    /// <summary>
+    /// TextLinesExisting_FN.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure TextLinesExisting_FN(PurchaseHeader_PT: Record "Purchase Header"): Boolean
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -55,6 +69,10 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         exit(not PurchaseLine_LT.IsEmpty());
     end;
 
+    /// <summary>
+    /// CheckPurchaseType.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
     procedure CheckPurchaseType(PurchaseHeader_PT: Record "Purchase Header")
     begin
         // beterna SKe 06.05.2019
@@ -64,6 +82,11 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
                 PurchaseHeader_PT.TestField("BET FN Purchase Type", PurchaseHeader_PT."BET FN Purchase Type"::Default);
     end;
 
+    /// <summary>
+    /// ArchivePurchaseDocumentOnDelete.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
+    /// <param name="SkipDelete_P">Boolean.</param>
     procedure ArchivePurchaseDocumentOnDelete(PurchaseHeader_PT: Record "Purchase Header"; var SkipDelete_P: Boolean)
     var
         ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
@@ -94,6 +117,10 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
 
     end;
 
+    /// <summary>
+    /// CreateAndPostCrMemo_FN.
+    /// </summary>
+    /// <param name="PurchInvHeaderNo_P">Code[20].</param>
     procedure CreateAndPostCrMemo_FN(PurchInvHeaderNo_P: Code[20])
     var
         GLAccount_LT: Record "G/L Account";
@@ -128,7 +155,7 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
                         PurchaseHeader_LT.Insert(true);
 
                         PurchaseHeader_LT.Validate("Buy-from Vendor No.", PurchInvHeader_LT."Buy-from Vendor No.");
-                        PurchaseHeader_LT."Vendor Cr. Memo No." := 'K-' + PurchInvHeader_LT."Vendor Invoice No.";
+                        PurchaseHeader_LT."Vendor Cr. Memo No." := CopyStr('K-' + PurchInvHeader_LT."Vendor Invoice No.", 1, MaxStrLen(PurchaseHeader_LT."Vendor Cr. Memo No."));
                         PurchaseHeader_LT."BET FN Source Type" := Database::"Purch. Inv. Header";
                         PurchaseHeader_LT."BET FN Source Subtype" := 0;
                         PurchaseHeader_LT."BET FN Source No" := PurchInvHeader_LT."No.";
@@ -158,6 +185,10 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         // PurchPostPrint_LC.Run(PurchaseHeader_LT);
     end;
 
+    /// <summary>
+    /// UpdateReceivedNotInvoicedOnPurchRcptHeader.
+    /// </summary>
+    /// <param name="PurchRcptLine_PT">Record "Purch. Rcpt. Line".</param>
     procedure UpdateReceivedNotInvoicedOnPurchRcptHeader(PurchRcptLine_PT: Record "Purch. Rcpt. Line")
     var
         PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
@@ -174,6 +205,11 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         end;
     end;
 
+    /// <summary>
+    /// FillFNFieldsInInsertReceiptHeader.
+    /// </summary>
+    /// <param name="PurchRcptHeader_PT">VAR Record "Purch. Rcpt. Header".</param>
+    /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
     procedure FillFNFieldsInInsertReceiptHeader(var PurchRcptHeader_PT: Record "Purch. Rcpt. Header"; PurchaseHeader_PT: Record "Purchase Header")
     begin
         // beterna SKe 07.05.2019
@@ -182,6 +218,10 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         PurchRcptHeader_PT."BET FN Received Not Invoiced" := true;
     end;
 
+    /// <summary>
+    /// SetReceivedtNotInvoicedOnPurchRcptHeader.
+    /// </summary>
+    /// <param name="PurchInvHeaderNo_P">Code[20].</param>
     procedure SetReceivedtNotInvoicedOnPurchRcptHeader(PurchInvHeaderNo_P: Code[20])
     var
         PurchInvHeader_LT: Record "Purch. Inv. Header";
@@ -235,6 +275,11 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
             until PurchRcptHeader_PTT.Next() = 0;
     end;
 
+    /// <summary>
+    /// FillFNPurchInvLineFieldsInPostPurchLine.
+    /// </summary>
+    /// <param name="PurchInvLine_PT">VAR Record "Purch. Inv. Line".</param>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
     procedure FillFNPurchInvLineFieldsInPostPurchLine(var PurchInvLine_PT: Record "Purch. Inv. Line"; var PurchaseLine_PT: Record "Purchase Line")
     var
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
@@ -257,6 +302,11 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
             end;
     end;
 
+    /// <summary>
+    /// FillFNPurchCrMemoLineFieldsInPostPurchLine.
+    /// </summary>
+    /// <param name="PurchCrMemoLine_PT">VAR Record "Purch. Cr. Memo Line".</param>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
     procedure FillFNPurchCrMemoLineFieldsInPostPurchLine(var PurchCrMemoLine_PT: Record "Purch. Cr. Memo Line"; var PurchaseLine_PT: Record "Purchase Line")
     var
         ReturnShptLine_LT: Record "Return Shipment Line";
@@ -303,6 +353,13 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         end;
     end;
 
+    /// <summary>
+    /// FillFNFieldsInInitAssocItemJnlLine.
+    /// </summary>
+    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="SalesLine_PT">Record "Sales Line".</param>
+    /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
     procedure FillFNFieldsInInitAssocItemJnlLine(var ItemJournalLine_PT: Record "Item Journal Line"; SalesHeader_PT: Record "Sales Header"; SalesLine_PT: Record "Sales Line"; PurchaseHeader_PT: Record "Purchase Header")
     begin
         // beterna SKe 08.05.2019
@@ -331,6 +388,11 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
 
     end;
 
+    /// <summary>
+    /// SetQtyInvoicedOnTransferCustomerSalesOrder.
+    /// </summary>
+    /// <param name="SalesOrderLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="TempDropShptPostBuffer_PT">Temporary VAR Record "Drop Shpt. Post. Buffer".</param>
     procedure SetQtyInvoicedOnTransferCustomerSalesOrder(var SalesOrderLine_PT: Record "Sales Line"; var TempDropShptPostBuffer_PT: Record "Drop Shpt. Post. Buffer" temporary)
     var
         SalesOrderHeader_LT: Record "Sales Header";
@@ -344,6 +406,10 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         end;
     end;
 
+    /// <summary>
+    /// DeleteDropShipmentLinksOnAssocSalesLine.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
     procedure DeleteDropShipmentLinksOnAssocSalesLine(var PurchaseLine_PT: Record "Purchase Line")
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -378,6 +444,13 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
             until PurchaseLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// FillFNFieldsInInsertReceiptLine.
+    /// </summary>
+    /// <param name="PurchRcptLine_PT">VAR Record "Purch. Rcpt. Line".</param>
+    /// <param name="PurchRcptHeader">VAR Record "Purch. Rcpt. Header".</param>
+    /// <param name="PurchLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="PostedWhseRcptLine">Record "Posted Whse. Receipt Line".</param>
     procedure FillFNFieldsInInsertReceiptLine(var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; var PurchRcptHeader: Record "Purch. Rcpt. Header"; var PurchLine_PT: Record "Purchase Line"; PostedWhseRcptLine: Record "Posted Whse. Receipt Line")
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -410,6 +483,12 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         PurchRcptLine_PT."BET FN Amount" := CalcAmountPurchReceiptLine_FN(PurchaseLine_LT, PurchRcptLine_PT);
     end;
 
+    /// <summary>
+    /// CalcAmountLCYPurchReceiptLine_FN.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">Record "Purchase Line".</param>
+    /// <param name="PurchRcptLine_PT">Record "Purch. Rcpt. Line".</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure CalcAmountLCYPurchReceiptLine_FN(PurchaseLine_PT: Record "Purchase Line"; PurchRcptLine_PT: Record "Purch. Rcpt. Line"): Decimal
     var
         UnitPriceLCY_L: Decimal;
@@ -422,6 +501,12 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         exit(Round(UnitPriceLCY_L * PurchRcptLine_PT.Quantity));
     end;
 
+    /// <summary>
+    /// CalcAmountPurchReceiptLine_FN.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">Record "Purchase Line".</param>
+    /// <param name="PurchRcptLine_PT">Record "Purch. Rcpt. Line".</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure CalcAmountPurchReceiptLine_FN(PurchaseLine_PT: Record "Purchase Line"; PurchRcptLine_PT: Record "Purch. Rcpt. Line"): Decimal
     var
         UnitPriceLCY_L: Decimal;
@@ -434,6 +519,11 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         exit(Round(UnitPriceLCY_L * PurchRcptLine_PT.Quantity));
     end;
 
+    /// <summary>
+    /// FillFNFieldsInInsertSalesShptHeader.
+    /// </summary>
+    /// <param name="SalesShptHeader_PT">VAR Record "Sales Shipment Header".</param>
+    /// <param name="SalesOrderHeader_PT">Record "Sales Header".</param>
     procedure FillFNFieldsInInsertSalesShptHeader(var SalesShptHeader_PT: Record "Sales Shipment Header"; SalesOrderHeader_PT: Record "Sales Header")
     begin
         // beterna SKe 09.05.2019
@@ -444,6 +534,12 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
 
     end;
 
+    /// <summary>
+    /// FillFNFieldsInsertSalesShptLine.
+    /// </summary>
+    /// <param name="SalesShptLine_PT">VAR Record "Sales Shipment Line".</param>
+    /// <param name="SalesShptHeader_PT">Record "Sales Shipment Header".</param>
+    /// <param name="SalesLine_PT">Record "Sales Line".</param>
     procedure FillFNFieldsInsertSalesShptLine(var SalesShptLine_PT: Record "Sales Shipment Line"; SalesShptHeader_PT: Record "Sales Shipment Header"; SalesLine_PT: Record "Sales Line")
     var
         SalesPostFunctions_LC: Codeunit "BET FN Sales Posting Functions";
@@ -458,6 +554,13 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
 
     end;
 
+    /// <summary>
+    /// FillFNFieldsInPostUpdateOrderLine.
+    /// </summary>
+    /// <param name="TempPurchaseLine_PTT">Temporary VAR Record "Purchase Line".</param>
+    /// <param name="WhseShip_P">Boolean.</param>
+    /// <param name="WhseReceive_P">Boolean.</param>
+    /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
     [Obsolete('#30848 Pending removal - field will be replaced with field Over-Receipt Quantity.')]
     procedure FillFNFieldsInPostUpdateOrderLine(var TempPurchaseLine_PTT: Record "Purchase Line" temporary; WhseShip_P: Boolean; WhseReceive_P: Boolean; PurchHeader_PT: Record "Purchase Header")
     begin
@@ -469,6 +572,10 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         end;
     end;
 
+    /// <summary>
+    /// OvershipQtyCorrection_FN.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
     [Obsolete('#30848 Pending removal - field will be replaced with field Over-Receipt Quantity.')]
     procedure OvershipQtyCorrection_FN(var PurchaseHeader_PT: Record "Purchase Header")
     var
@@ -535,6 +642,10 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         end;
     end;
 
+    /// <summary>
+    /// CheckReturnReason_FN.
+    /// </summary>
+    /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
     procedure CheckReturnReason_FN(PurchHeader_PT: Record "Purchase Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -563,6 +674,11 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
             Error(ItemLinesExistingWithoutReturnCodeErr);
     end;
 
+    /// <summary>
+    /// FillFNFieldsInInsertReturnShipmentHeader.
+    /// </summary>
+    /// <param name="ReturnShptHeader_PT">VAR Record "Return Shipment Header".</param>
+    /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
     procedure FillFNFieldsInInsertReturnShipmentHeader(var ReturnShptHeader_PT: Record "Return Shipment Header"; PurchHeader_PT: Record "Purchase Header")
     begin
         // beterna CLI 15.10.2018 - aus C90
@@ -571,6 +687,10 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         ReturnShptHeader_PT."BET FN Vendor Invoice No" := PurchHeader_PT."Vendor Invoice No.";
     end;
 
+    /// <summary>
+    /// CheckPurchaseInvoiceOrCRMemoItemWithoutShipment_FN.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
     procedure CheckPurchaseInvoiceOrCRMemoItemWithoutShipment_FN(PurchaseHeader_PT: Record "Purchase Header")
     var
         Item_LT: Record Item;
@@ -620,11 +740,20 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         // ...beterna CLI 17.10.2018
     end;
 
+    /// <summary>
+    /// FillFNFieldsInInsertReturnShipmentLine.
+    /// </summary>
+    /// <param name="ReturnShptLine_PT">VAR Record "Return Shipment Line".</param>
+    /// <param name="ReturnShptHeader_PT">Record "Return Shipment Header".</param>
     procedure FillFNFieldsInInsertReturnShipmentLine(var ReturnShptLine_PT: Record "Return Shipment Line"; ReturnShptHeader_PT: Record "Return Shipment Header")
     begin
         ReturnShptLine_PT."BET FN Currency Code Normal" := ReturnShptHeader_PT."Currency Code";  // beterna USC 02.02.2018
     end;
 
+    /// <summary>
+    /// ShowNoSuppressCommitError.
+    /// </summary>
+    /// <param name="SuppressCommit">Boolean.</param>
     procedure ShowNoSuppressCommitError(SuppressCommit: Boolean)
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

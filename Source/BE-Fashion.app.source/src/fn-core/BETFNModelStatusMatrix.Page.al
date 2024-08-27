@@ -1031,17 +1031,30 @@ page 5138690 "BET FN Model Status Matrix"
         MATRIX_PKFirstRecInCurrSet: Text[100];
         MATRIX_ColumnCaption: array[32] of Text[250];
 
+    /// <summary>
+    /// DefModel.
+    /// </summary>
+    /// <param name="TemplateFilter_P">Code[50].</param>
+    /// <param name="ModelFilter_P">Code[50].</param>
     procedure DefModel(TemplateFilter_P: Code[50]; ModelFilter_P: Code[50])
     begin
         TemplateFilter_G := TemplateFilter_P;
         ModelFilter_G := ModelFilter_P;
     end;
 
+    /// <summary>
+    /// DefCollection.
+    /// </summary>
+    /// <param name="Collection_P">Code[20].</param>
     procedure DefCollection(Collection_P: Code[20])
     begin
         CollectionFilter_G := Collection_P;
     end;
 
+    /// <summary>
+    /// SetColumns.
+    /// </summary>
+    /// <param name="SetWanted_P">Option Initial,Previous,Same,Next,PreviousColumn,NextColumn.</param>
     procedure SetColumns(SetWanted_P: Option Initial,Previous,Same,Next,PreviousColumn,NextColumn)
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
@@ -1069,6 +1082,11 @@ page 5138690 "BET FN Model Status Matrix"
         end;
     end;
 
+    /// <summary>
+    /// GetColumnCaption.
+    /// </summary>
+    /// <param name="ColumnID_P">Integer.</param>
+    /// <returns>Return value of type Text[100].</returns>
     procedure GetColumnCaption(ColumnID_P: Integer): Text[100]
     begin
         if MATRIX_ColumnCaption[ColumnID_P] = '' then
@@ -1103,6 +1121,9 @@ page 5138690 "BET FN Model Status Matrix"
         // SetVisible();  USC funktioniert nur bei Subform
     end;
 
+    /// <summary>
+    /// SetVisible.
+    /// </summary>
     procedure SetVisible()
     begin
         Field1Visible := MATRIX_CurrSetLength > 0;
@@ -1139,6 +1160,10 @@ page 5138690 "BET FN Model Status Matrix"
         Field32Visible := MATRIX_CurrSetLength > 31;
     end;
 
+    /// <summary>
+    /// MATRIX_OnLookUp.
+    /// </summary>
+    /// <param name="ColumnID_P">Integer.</param>
     procedure MATRIX_OnLookUp(ColumnID_P: Integer)
     var
         ModProcLine_LT: Record "BET FN Model Procedure Line";
@@ -1155,6 +1180,11 @@ page 5138690 "BET FN Model Status Matrix"
             ModProcLine_LF.GetRecord(ModProcLine_LT);
     end;
 
+    /// <summary>
+    /// CopyStatusColour.
+    /// </summary>
+    /// <param name="ColumnID_P">VAR Integer.</param>
+    /// <param name="Status_P">Option "Not used",Open,Finished,Delayed,Canceled.</param>
     procedure CopyStatusColour(var ColumnID_P: Integer; Status_P: Option "Not used",Open,Finished,Delayed,Canceled)
     var
         StatusColours_LT: Record "BET FN Status Colours";

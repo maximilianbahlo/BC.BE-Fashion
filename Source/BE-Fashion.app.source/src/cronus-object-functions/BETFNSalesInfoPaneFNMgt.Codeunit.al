@@ -6,6 +6,12 @@ codeunit 5232562 "BET FN Sales Info Pane FN Mgt"
 {
 
 
+    /// <summary>
+    /// GetItem.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="Item_PT">VAR Record Item.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetItem(var SalesLine_PT: Record "Sales Line"; var Item_PT: Record Item): Boolean
     begin
         // beterna KWE 22.07.2019
@@ -20,6 +26,12 @@ codeunit 5232562 "BET FN Sales Info Pane FN Mgt"
 
     end;
 
+    /// <summary>
+    /// LookupItem_FN.
+    /// </summary>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    /// <param name="Item">Record Item.</param>
+    /// <param name="IsHandled">VAR Boolean.</param>
     procedure LookupItem_FN(var SalesLine: Record "Sales Line"; Item: Record Item; var IsHandled: Boolean)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";

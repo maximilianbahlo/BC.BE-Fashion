@@ -6,6 +6,11 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 {
 
 
+    /// <summary>
+    /// FillFNFieldsInItemJrnlLineFromSalesLine.
+    /// </summary>
+    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
+    /// <param name="SalesLine_PT">Record "Sales Line".</param>
     procedure FillFNFieldsInItemJrnlLineFromSalesLine(var ItemJournalLine_PT: Record "Item Journal Line"; SalesLine_PT: Record "Sales Line")
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
@@ -79,6 +84,11 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."BET FN Ship-to Code" := SalesLine_PT."BET FN Ship To Code";
     end;
 
+    /// <summary>
+    /// FillFNFieldsInItemJrnlLineFromPurchLine.
+    /// </summary>
+    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
+    /// <param name="PurchLine_PT">Record "Purchase Line".</param>
     procedure FillFNFieldsInItemJrnlLineFromPurchLine(var ItemJournalLine_PT: Record "Item Journal Line"; PurchLine_PT: Record "Purchase Line")
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
@@ -158,6 +168,11 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         end;
     end;
 
+    /// <summary>
+    /// CopyFromOrigValueEntryToItemJnlLine_FN.
+    /// </summary>
+    /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
+    /// <param name="ValueEntry_PT">Record "Value Entry".</param>
     procedure CopyFromOrigValueEntryToItemJnlLine_FN(var ItemJnlLine_PT: Record "Item Journal Line"; ValueEntry_PT: Record "Value Entry")
     var
         Item_LT: Record Item;
@@ -205,6 +220,11 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJnlLine_PT."BET FN Ship-to Code" := ValueEntry_PT."BET FN Ship-to Code";
     end;
 
+    /// <summary>
+    /// FillFNFieldsInItemJnlLineFromSalesHeader.
+    /// </summary>
+    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
     procedure FillFNFieldsInItemJnlLineFromSalesHeader(var ItemJournalLine_PT: Record "Item Journal Line"; SalesHeader_PT: Record "Sales Header")
     begin
         // beterna SKe 24.04.2019
@@ -225,6 +245,11 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         //...Fashion BEDAV TJ 13.02.17
     end;
 
+    /// <summary>
+    /// FillFNFieldsInItemJnlLineFromPurchHeader.
+    /// </summary>
+    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
+    /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
     procedure FillFNFieldsInItemJnlLineFromPurchHeader(var ItemJournalLine_PT: Record "Item Journal Line"; PurchHeader_PT: Record "Purchase Header")
     begin
         // beterna KWE 05.08.2019
@@ -238,6 +263,10 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     end;
 
+    /// <summary>
+    /// InitFields_FN.
+    /// </summary>
+    /// <param name="ItemJournalLine_PT">Record "Item Journal Line".</param>
     procedure InitFields_FN(ItemJournalLine_PT: Record "Item Journal Line")
     begin
         // beterna KWE 05.08.2019
@@ -272,6 +301,10 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     end;
 
+    /// <summary>
+    /// GetVariant_FN.
+    /// </summary>
+    /// <param name="JournalLine_PT">VAR Record "Item Journal Line".</param>
     procedure GetVariant_FN(var JournalLine_PT: Record "Item Journal Line")
     var
         Variant_LT: Record "Item Variant";
@@ -322,6 +355,11 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
                 end;
     end;
 
+    /// <summary>
+    /// GetEANValues_FN.
+    /// </summary>
+    /// <param name="EANNo_P">Code[20].</param>
+    /// <param name="JournalLine_PT">VAR Record "Item Journal Line".</param>
     procedure GetEANValues_FN(EANNo_P: Code[20]; var JournalLine_PT: Record "Item Journal Line")
     var
         EAN_LT: Record "BET FN EAN";
@@ -338,6 +376,11 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         end;
     end;
 
+    /// <summary>
+    /// GetEAN_FN.
+    /// </summary>
+    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetEAN_FN(var ItemJournalLine_PT: Record "Item Journal Line"): Boolean
     var
         EAN_LT: Record "BET FN EAN";
@@ -352,6 +395,10 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     end;
 
+    /// <summary>
+    /// ShowNewDimensions_FN.
+    /// </summary>
+    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
     procedure ShowNewDimensions_FN(var ItemJournalLine_PT: Record "Item Journal Line")
     var
         DimensionManagement_LC: Codeunit DimensionManagement;
@@ -365,6 +412,10 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             ItemJournalLine_PT."New Shortcut Dimension 1 Code", ItemJournalLine_PT."New Shortcut Dimension 2 Code");
     end;
 
+    /// <summary>
+    /// CalcGrossSalesPrices_FN.
+    /// </summary>
+    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
     procedure CalcGrossSalesPrices_FN(var ItemJournalLine_PT: Record "Item Journal Line")
     var
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
@@ -381,6 +432,18 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             ItemJournalLine_PT.Validate(ItemJournalLine_PT."BET FN New Gross Sales Pr LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code", ItemJournalLine_PT."New Location Code", ItemJournalLine_PT."Unit of Measure Code", ItemJournalLine_PT."Posting Date"));
     end;
 
+    /// <summary>
+    /// CreateNewDim_FN.
+    /// </summary>
+    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
+    /// <param name="Type1">Integer.</param>
+    /// <param name="No1">Code[20].</param>
+    /// <param name="Type2">Integer.</param>
+    /// <param name="No2">Code[20].</param>
+    /// <param name="Type3">Integer.</param>
+    /// <param name="No3">Code[20].</param>
+    /// <param name="Type4">Integer.</param>
+    /// <param name="No4">Code[20].</param>
     [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
     procedure CreateNewDim_FN(var ItemJournalLine_PT: Record "Item Journal Line"; Type1: Integer; No1: Code[20]; Type2: Integer; No2: Code[20]; Type3: Integer; No3: Code[20]; Type4: Integer; No4: Code[20])
     var
@@ -408,12 +471,21 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     end;
 
+    /// <summary>
+    /// ValidateVariantCode.
+    /// </summary>
+    /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
     procedure ValidateVariantCode(var ItemJnlLine_PT: Record "Item Journal Line");
     begin
         // beterna CLI 30.10.19
         ItemJnlLine_PT.Validate("Variant Code");
     end;
 
+    /// <summary>
+    /// FillFNFieldsInItemJnlLineFromItem.
+    /// </summary>
+    /// <param name="ItemJournalLine">VAR Record "Item Journal Line".</param>
+    /// <param name="Item">Record Item.</param>
     procedure FillFNFieldsInItemJnlLineFromItem(var ItemJournalLine: Record "Item Journal Line"; Item: Record Item);
     var
         SalesReceivablesSetup_LT: Record "Sales & Receivables Setup";
@@ -458,6 +530,11 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine."BET FN FDim10" := Item."BET FN FDim10";
     end;
 
+    /// <summary>
+    /// FillFNFieldsInItemJnlLineFromItemVariant.
+    /// </summary>
+    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
+    /// <param name="xItemJournalLine_PT">VAR Record "Item Journal Line".</param>
     procedure FillFNFieldsInItemJnlLineFromItemVariant(var ItemJournalLine_PT: Record "Item Journal Line"; var xItemJournalLine_PT: Record "Item Journal Line");
     var
         ColourAssi_LT: Record "BET FN Colours Assigned";
@@ -484,6 +561,10 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         end;
     end;
 
+    /// <summary>
+    /// CreateFNDimForItemNo.
+    /// </summary>
+    /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
     [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
     procedure CreateFNDimForItemNo(var ItemJnlLine_PT: Record "Item Journal Line");
     begin
@@ -512,6 +593,10 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 #pragma warning restore AL0432
     end;
 
+    /// <summary>
+    /// FillGenBusPostingGroup.
+    /// </summary>
+    /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
     procedure FillGenBusPostingGroup(var ItemJnlLine_PT: Record "Item Journal Line");
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -524,6 +609,11 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         end;
     end;
 
+    /// <summary>
+    /// CalcGrossSalesPricesForPostingDate.
+    /// </summary>
+    /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
+    /// <param name="xItemJnlLine_PT">VAR Record "Item Journal Line".</param>
     procedure CalcGrossSalesPricesForPostingDate(var ItemJnlLine_PT: Record "Item Journal Line"; var xItemJnlLine_PT: Record "Item Journal Line");
     begin
         // beterna SKe 28.01.2020
@@ -531,6 +621,11 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             CalcGrossSalesPrices_FN(ItemJnlLine_PT);
     end;
 
+    /// <summary>
+    /// CalcGrossSalesPricesForLocationCode.
+    /// </summary>
+    /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
+    /// <param name="xItemJnlLine_PT">VAR Record "Item Journal Line".</param>
     procedure CalcGrossSalesPricesForLocationCode(var ItemJnlLine_PT: Record "Item Journal Line"; var xItemJnlLine_PT: Record "Item Journal Line");
     begin
         // beterna SKe 28.01.2020
@@ -538,6 +633,11 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             CalcGrossSalesPrices_FN(ItemJnlLine_PT);
     end;
 
+    /// <summary>
+    /// CalcGrossSalesPricesForNewLocationCode.
+    /// </summary>
+    /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
+    /// <param name="xItemJnlLine_PT">VAR Record "Item Journal Line".</param>
     procedure CalcGrossSalesPricesForNewLocationCode(var ItemJnlLine_PT: Record "Item Journal Line"; var xItemJnlLine_PT: Record "Item Journal Line");
     begin
         // beterna SKe 28.01.2020
@@ -545,12 +645,22 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             CalcGrossSalesPrices_FN(ItemJnlLine_PT);
     end;
 
+    /// <summary>
+    /// CalcGrossSalesPricesForUnitOfMeasureCode.
+    /// </summary>
+    /// <param name="ItemJournalLine">VAR Record "Item Journal Line".</param>
+    /// <param name="xItemJournalLine">VAR Record "Item Journal Line".</param>
     procedure CalcGrossSalesPricesForUnitOfMeasureCode(var ItemJournalLine: Record "Item Journal Line"; var xItemJournalLine: Record "Item Journal Line");
     begin
         if xItemJournalLine."Unit Of Measure Code" <> ItemJournalLine."Unit Of Measure Code" then
             CalcGrossSalesPrices_FN(ItemJournalLine);
     end;
 
+    /// <summary>
+    /// CalcUnitCostConsignment.
+    /// </summary>
+    /// <param name="ItemJnlLine">VAR Record "Item Journal Line".</param>
+    /// <param name="IsHandled">VAR Boolean.</param>
     procedure CalcUnitCostConsignment(var ItemJnlLine: Record "Item Journal Line"; var IsHandled: Boolean)
     begin
         // [consignment]
@@ -559,14 +669,17 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             IsHandled := true;
     end;
 
+    /// <summary>
+    /// CalcUnitCostConsignment.
+    /// </summary>
+    /// <param name="ItemJnlLine">VAR Record "Item Journal Line".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CalcUnitCostConsignment(var ItemJnlLine: Record "Item Journal Line"): Boolean
     var
         BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition";
-        GeneralLedgerSetup: Record "General Ledger Setup";
         Item: Record Item;
-        VATPostingSetup: Record "VAT Posting Setup";
         BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
-        RealizedItemJnlLineAmount, UnitCost : Decimal;
+        UnitCost: Decimal;
     begin
         // [consignment]
         if (ItemJnlLine."Entry Type" <> ItemJnlLine."Entry Type"::Sale) then
@@ -591,6 +704,10 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             exit(false);
     end;
 
+    /// <summary>
+    /// ClearDiscountAmountGross.
+    /// </summary>
+    /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
     procedure ClearDiscountAmountGross(var ItemJnlLine_PT: Record "Item Journal Line");
     begin
         // beterna SKe 28.01.2020
@@ -600,6 +717,10 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             ItemJnlLine_PT."BET FN Discount Amount Gs LCY" := 0;
     end;
 
+    /// <summary>
+    /// CreateDimensionsForLocation.
+    /// </summary>
+    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
     [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
     procedure CreateDimensionsForLocation(var ItemJournalLine_PT: Record "Item Journal Line")
     var
@@ -620,6 +741,10 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 #pragma warning restore AL0432
     end;
 
+    /// <summary>
+    /// CreateDimensionsForSalespersPurchCode.
+    /// </summary>
+    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
     [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
     procedure CreateDimensionsForSalespersPurchCode(var ItemJournalLine_PT: Record "Item Journal Line")
     begin
@@ -634,6 +759,10 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 #pragma warning restore AL0432
     end;
 
+    /// <summary>
+    /// CreateDimensionsForNewLocation.
+    /// </summary>
+    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
     [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
     procedure CreateDimensionsForNewLocation(var ItemJournalLine_PT: Record "Item Journal Line")
     var
@@ -655,6 +784,10 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 #pragma warning restore AL0432
     end;
 
+    /// <summary>
+    /// CheckIfVariantBlockedForPurchase.
+    /// </summary>
+    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
     procedure CheckIfVariantBlockedForPurchase(var ItemJournalLine_PT: Record "Item Journal Line")
     var
         ItemVariant_LT: Record "Item Variant";
@@ -671,6 +804,10 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         end;
     end;
 
+    /// <summary>
+    /// GetZoneCodeForBin.
+    /// </summary>
+    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
     procedure GetZoneCodeForBin(var ItemJournalLine_PT: Record "Item Journal Line")
     var
         Bin_LT: Record Bin;
@@ -682,6 +819,10 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             ItemJournalLine_PT."BET FN Zone Code" := '';
     end;
 
+    /// <summary>
+    /// GetNewZoneCodeForNewBin.
+    /// </summary>
+    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
     procedure GetNewZoneCodeForNewBin(var ItemJournalLine_PT: Record "Item Journal Line")
     var
         Bin_LT: Record Bin;
@@ -693,6 +834,10 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
             ItemJournalLine_PT."BET FN New Zone Code" := '';
     end;
 
+    /// <summary>
+    /// CreateDimensionsForNo.
+    /// </summary>
+    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
     [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
     procedure CreateDimensionsForNo(var ItemJournalLine_PT: Record "Item Journal Line")
     begin
@@ -717,6 +862,12 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 #pragma warning restore AL0432
     end;
 
+    /// <summary>
+    /// SetUnitCostforSerialNoAndLotNo.
+    /// </summary>
+    /// <param name="ItemJournalLine">VAR Record "Item Journal Line".</param>
+    /// <param name="UnitCost">VAR Decimal.</param>
+    /// <param name="IsHandled">VAR Boolean.</param>
     procedure SetUnitCostforSerialNoAndLotNo(var ItemJournalLine: Record "Item Journal Line"; var UnitCost: Decimal; var IsHandled: Boolean)
     begin
         if (ItemJournalLine."Serial No." <> '') or (ItemJournalLine."Lot No." <> '') then begin
@@ -725,6 +876,11 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         end;
     end;
 
+    /// <summary>
+    /// SkipGetUnitAmountForSerialNoAndLotNo.
+    /// </summary>
+    /// <param name="ItemJournalLine">VAR Record "Item Journal Line".</param>
+    /// <param name="IsHandled">VAR Boolean.</param>
     procedure SkipGetUnitAmountForSerialNoAndLotNo(var ItemJournalLine: Record "Item Journal Line"; var IsHandled: Boolean)
     begin
         if (ItemJournalLine."Serial No." <> '') or (ItemJournalLine."Lot No." <> '') then
@@ -771,6 +927,11 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         end;
     end;
 
+    /// <summary>
+    /// UseVendorCurrency.
+    /// </summary>
+    /// <param name="PriceCalculationBuffer">VAR Record "Price Calculation Buffer".</param>
+    /// <param name="ItemJournalLine">Record "Item Journal Line".</param>
     procedure UseVendorCurrency(var PriceCalculationBuffer: Record "Price Calculation Buffer"; ItemJournalLine: Record "Item Journal Line")
     var
         Item: Record Item;
@@ -794,6 +955,12 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         DimensionManagement.AddDimSource(DefaultDimSource, Database::Location, LocationCode, true);
     end;
 
+    /// <summary>
+    /// AddLocation2DefDimSourceItmJnlLine.
+    /// </summary>
+    /// <param name="ItemJournalLine">VAR Record "Item Journal Line".</param>
+    /// <param name="DefaultDimSource">VAR List of [Dictionary of [Integer, Code[20]]].</param>
+    /// <param name="FieldNo">Integer.</param>
     procedure AddLocation2DefDimSourceItmJnlLine(var ItemJournalLine: Record "Item Journal Line"; var DefaultDimSource: List of [Dictionary of [Integer, Code[20]]]; FieldNo: Integer)
     var
         DimensionManagement: Codeunit DimensionManagement;

@@ -6,6 +6,13 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
 {
 
 
+    /// <summary>
+    /// GetAverageUnitCostReturnOrders.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="CalledByFieldNo_P">Integer.</param>
+    /// <param name="UnitCost_P">VAR Decimal.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetAverageUnitCostReturnOrders(var SalesLine_PT: Record "Sales Line"; CalledByFieldNo_P: Integer; var UnitCost_P: Decimal): Boolean
     var
         Item: Record Item;
@@ -33,7 +40,6 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
         UnitCost_P := CalculateAvarageUnitCost(SalesLine_PT."No.",
                                                SalesLine_PT."Variant Code",
                                                SalesLine_PT."Location Code",
-                                               '',
                                                true); //Last positiv Unit Cost
 
 
@@ -58,6 +64,13 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
         exit(true);
     end;
 
+    /// <summary>
+    /// GetAverageUnitCostForItemJnlLine.
+    /// </summary>
+    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
+    /// <param name="CalledByFieldNo_P">Integer.</param>
+    /// <param name="UnitCost_P">VAR Decimal.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetAverageUnitCostForItemJnlLine(var ItemJournalLine_PT: Record "Item Journal Line"; CalledByFieldNo_P: Integer; var UnitCost_P: Decimal): Boolean
     var
         DecimalBuffer_L: Decimal;
@@ -80,7 +93,6 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
         UnitCost_P := CalculateAvarageUnitCost(ItemJournalLine_PT."Item No.",
                                                ItemJournalLine_PT."Variant Code",
                                                ItemJournalLine_PT."Location Code",
-                                               '',
                                                true);//Last positiv Unit Cost
 
         if UnitCost_P <= 0 then begin
@@ -94,6 +106,16 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
     end;
 
 
+    /// <summary>
+    /// GetAverageUnitCostFromExternal.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="VariantCode_P">Code[10].</param>
+    /// <param name="Location_P">Code[10].</param>
+    /// <param name="DateFilter_P">Text[50].</param>
+    /// <param name="LastUnitCost_P">Boolean.</param>
+    /// <param name="UnitCost_P">VAR Decimal.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetAverageUnitCostFromExternal(ItemNo_P: Code[20]; VariantCode_P: Code[10]; Location_P: Code[10]; DateFilter_P: Text[50]; LastUnitCost_P: Boolean; var UnitCost_P: Decimal): Boolean
     begin
 
@@ -109,14 +131,13 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
         UnitCost_P := CalculateAvarageUnitCost(ItemNo_P,
                                                VariantCode_P,
                                                Location_P,
-                                               DateFilter_P,
                                                true); //Last positiv Unit Cost
 
 
         exit(true)
     end;
 
-    local procedure CalculateAvarageUnitCost(ItemNo_P: Code[20]; VariantCode_P: Code[10]; Location_P: Code[10]; DateFilter_P: Text[50]; LastUnitCost_P: Boolean): Decimal
+    local procedure CalculateAvarageUnitCost(ItemNo_P: Code[20]; VariantCode_P: Code[10]; Location_P: Code[10]; LastUnitCost_P: Boolean): Decimal
     var
         LocationGroup_LT: Record "BET FN Location Group";
         Item_LT: Record Item;

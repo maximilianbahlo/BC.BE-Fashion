@@ -6,6 +6,10 @@ codeunit 5138711 "BET FN Currency Functions"
 {
 
 
+    /// <summary>
+    /// CheckCurrency_FN.
+    /// </summary>
+    /// <param name="Currency_PT">Record Currency.</param>
     procedure CheckCurrency_FN(Currency_PT: Record Currency)
     var
         GeneralLedgerSetup_LT: Record "General Ledger Setup";
@@ -20,6 +24,11 @@ codeunit 5138711 "BET FN Currency Functions"
                     Error(IsCompanyCurrencyErr, Currency_PT.Code);
     end;
 
+    /// <summary>
+    /// ValidateISOCode_FN.
+    /// </summary>
+    /// <param name="Currency_PT">VAR Record Currency.</param>
+    /// <param name="CurrFieldNo">Integer.</param>
     procedure ValidateISOCode_FN(var Currency_PT: Record Currency; CurrFieldNo: Integer)
     var
         Currency_LT: Record Currency;

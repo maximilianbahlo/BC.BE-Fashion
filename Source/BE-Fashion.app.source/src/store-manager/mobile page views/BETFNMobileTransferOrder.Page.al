@@ -39,7 +39,6 @@ page 5407574 "BET FN Mobile Transfer Order"
 
                     trigger OnValidate()
                     begin
-                        IsTransferLinesEditable := Rec.TransferLinesEditable();
                         CurrPage.Update();
 
                     end;
@@ -53,7 +52,6 @@ page 5407574 "BET FN Mobile Transfer Order"
 
                     trigger OnValidate()
                     begin
-                        IsTransferLinesEditable := Rec.TransferLinesEditable();
                         CurrPage.Update();
                     end;
                 }
@@ -66,7 +64,6 @@ page 5407574 "BET FN Mobile Transfer Order"
 
                     trigger OnValidate()
                     begin
-                        IsTransferLinesEditable := Rec.TransferLinesEditable();
                         CurrPage.Update();
                     end;
                 }
@@ -707,7 +704,6 @@ page 5407574 "BET FN Mobile Transfer Order"
     begin
         SetDocNoVisible();
         EnableTransferFields := not IsPartiallyShipped();
-        ActivateFields();
 
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
@@ -729,15 +725,10 @@ page 5407574 "BET FN Mobile Transfer Order"
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        FormatAddress: Codeunit "Format Address";
 
         //Added from page extension
         Cancel_G: Boolean;
         DocNoVisible: Boolean;
-        IsFromCountyVisible: Boolean;
-        IsToCountyVisible: Boolean;
-        IsTransferLinesEditable: Boolean;
-        RejectItemRequestTransferOrderVisible: Boolean;
         UseAssignedColours: Boolean;
         LastScanSize_G: Code[10];
         ItemNo2_G: Code[20];
@@ -746,60 +737,11 @@ page 5407574 "BET FN Mobile Transfer Order"
         LastScanColour_G: Code[35];
         QtyScannedLastSKU_G: Decimal;
         QtyTotalScanned_G: Decimal;
-
-        Text000: Label 'Do you want to change %1 in all related records in the warehouse?';
         LastScanColourText_G: Text[50];
         LastScanItemDescription_G: Text[50];
 
     protected var
         EnableTransferFields: Boolean;
-
-    local procedure ActivateFields()
-    begin
-        IsFromCountyVisible := FormatAddress.UseCounty(Rec."Trsf.-from Country/Region Code");
-        IsToCountyVisible := FormatAddress.UseCounty(Rec."Trsf.-to Country/Region Code");
-        IsTransferLinesEditable := Rec.TransferLinesEditable();
-    end;
-
-    local procedure PostingDateOnAfterValidate()
-    begin
-        CurrPage.TransferLines.Page.UpdateForm(true);
-    end;
-
-    local procedure ShipmentDateOnAfterValidate()
-    begin
-        CurrPage.TransferLines.Page.UpdateForm(false);
-    end;
-
-    local procedure ShippingAgentServiceCodeOnAfte()
-    begin
-        CurrPage.TransferLines.Page.UpdateForm(false);
-    end;
-
-    local procedure ShippingAgentCodeOnAfterValida()
-    begin
-        CurrPage.TransferLines.Page.UpdateForm(false);
-    end;
-
-    local procedure ShippingTimeOnAfterValidate()
-    begin
-        CurrPage.TransferLines.Page.UpdateForm(false);
-    end;
-
-    local procedure OutboundWhseHandlingTimeOnAfte()
-    begin
-        CurrPage.TransferLines.Page.UpdateForm(false);
-    end;
-
-    local procedure ReceiptDateOnAfterValidate()
-    begin
-        CurrPage.TransferLines.Page.UpdateForm(false);
-    end;
-
-    local procedure InboundWhseHandlingTimeOnAfter()
-    begin
-        CurrPage.TransferLines.Page.UpdateForm(false);
-    end;
 
     local procedure SetDocNoVisible()
     var

@@ -756,11 +756,17 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
         FieldsEditable_G: Boolean;
         GlobalLayout_G: Boolean;
 
+    /// <summary>
+    /// SetControlsEditable.
+    /// </summary>
     procedure SetControlsEditable()
     begin
         FieldsEditable_G := not GlobalLayout_G;
     end;
 
+    /// <summary>
+    /// SetGlobalLayout.
+    /// </summary>
     procedure SetGlobalLayout()
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -783,6 +789,9 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
         RR_Doc.Modify();
     end;
 
+    /// <summary>
+    /// GetGlobalLayout.
+    /// </summary>
     procedure GetGlobalLayout()
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -805,6 +814,10 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
         RR_Level.Modify();
     end;
 
+    /// <summary>
+    /// AllControlsEmpty.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure AllControlsEmpty(): Boolean
     begin
         if not

@@ -13,6 +13,10 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     // Start Avis erstellen
 
+    /// <summary>
+    /// CreateAdvDocFromPostedWhseRcpt.
+    /// </summary>
+    /// <param name="PostedWhseRcptNo_P">Code[20].</param>
     procedure CreateAdvDocFromPostedWhseRcpt(PostedWhseRcptNo_P: Code[20])
     var
         AdviceHeader_LT: Record "BET FN Advice Header";
@@ -236,6 +240,11 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     end;
 
+    /// <summary>
+    /// CreateWhseRequest.
+    /// </summary>
+    /// <param name="AdviceHeader_PT">Record "BET FN Advice Header".</param>
+    /// <param name="Manuelle_P">Boolean.</param>
     procedure CreateWhseRequest(AdviceHeader_PT: Record "BET FN Advice Header"; Manuelle_P: Boolean)
     var
         WhseRequest_LT: Record "Warehouse Request";
@@ -273,6 +282,10 @@ codeunit 5079203 "BET FN Advice Mgt"
     // Ende Avis erstellen
     // Start Avis buchen (UA)
 
+    /// <summary>
+    /// PostReceiveTransfer.
+    /// </summary>
+    /// <param name="AdviceHeaderNo_P">Code[20].</param>
     procedure PostReceiveTransfer(AdviceHeaderNo_P: Code[20])
     var
         AdviceHeader_LT: Record "BET FN Advice Header";
@@ -457,6 +470,13 @@ codeunit 5079203 "BET FN Advice Mgt"
         //BEDAV FD 21.03.16
     end;
 
+    /// <summary>
+    /// CreateItemJnlLineTransfer.
+    /// </summary>
+    /// <param name="AdviceHeader_PT">Record "BET FN Advice Header".</param>
+    /// <param name="AdviceLine_PT">Record "BET FN Advice Line".</param>
+    /// <param name="ItemJnlIne_PT">VAR Record "Item Journal Line".</param>
+    /// <param name="DocumentNo_P">Code[20].</param>
     procedure CreateItemJnlLineTransfer(AdviceHeader_PT: Record "BET FN Advice Header"; AdviceLine_PT: Record "BET FN Advice Line"; var ItemJnlIne_PT: Record "Item Journal Line"; DocumentNo_P: Code[20])
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -513,6 +533,13 @@ codeunit 5079203 "BET FN Advice Mgt"
         OnAfterCreateItemJnlLineTransfer(ItemJnlIne_PT, AdviceLine_PT);
     end;
 
+    /// <summary>
+    /// CreateItemJnlLineTransferQM.
+    /// </summary>
+    /// <param name="AdviceHeader_PT">Record "BET FN Advice Header".</param>
+    /// <param name="AdviceLine_PT">Record "BET FN Advice Line".</param>
+    /// <param name="ItemJnlIne_PT">VAR Record "Item Journal Line".</param>
+    /// <param name="DocumentNo_P">Code[20].</param>
     procedure CreateItemJnlLineTransferQM(AdviceHeader_PT: Record "BET FN Advice Header"; AdviceLine_PT: Record "BET FN Advice Line"; var ItemJnlIne_PT: Record "Item Journal Line"; DocumentNo_P: Code[20])
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -581,6 +608,11 @@ codeunit 5079203 "BET FN Advice Mgt"
     // Ende Avis buchen (UA)
     // Start Avis buchen (Differenzen)
 
+    /// <summary>
+    /// PostNegAdj.
+    /// </summary>
+    /// <param name="AdviceHeader_PT">Record "BET FN Advice Header".</param>
+    /// <param name="SkipCheckQtyToReceive_P">Boolean.</param>
     procedure PostNegAdj(AdviceHeader_PT: Record "BET FN Advice Header"; SkipCheckQtyToReceive_P: Boolean)
     var
         AdviceLine_LT: Record "BET FN Advice Line";
@@ -634,6 +666,16 @@ codeunit 5079203 "BET FN Advice Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CreateItemJnlLinePosAdj.
+    /// </summary>
+    /// <param name="AdviceLine_PT">Record "BET FN Advice Line".</param>
+    /// <param name="ItemJnlIne_PT">VAR Record "Item Journal Line".</param>
+    /// <param name="ReasonCode_P">Code[10].</param>
+    /// <param name="UnitCostLCY_P">Decimal.</param>
+    /// <param name="Quantity_P">Decimal.</param>
+    /// <param name="GenBusPostingGroup_P">Code[20].</param>
+    /// <param name="DocumentNo_P">Code[20].</param>
     procedure CreateItemJnlLinePosAdj(AdviceLine_PT: Record "BET FN Advice Line"; var ItemJnlIne_PT: Record "Item Journal Line"; ReasonCode_P: Code[10]; UnitCostLCY_P: Decimal; Quantity_P: Decimal; GenBusPostingGroup_P: Code[20]; DocumentNo_P: Code[20])
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -705,6 +747,15 @@ codeunit 5079203 "BET FN Advice Mgt"
         OnAfterCreateItemJnlLinePosAdj(ItemJnlIne_PT, AdviceLine_PT);
     end;
 
+    /// <summary>
+    /// CreateItemJnlLineNegAdj.
+    /// </summary>
+    /// <param name="AdviceLine_PT">Record "BET FN Advice Line".</param>
+    /// <param name="ItemJnlIne_PT">VAR Record "Item Journal Line".</param>
+    /// <param name="ReasonCode_P">Code[10].</param>
+    /// <param name="Quantity_P">Decimal.</param>
+    /// <param name="GenBusPostingGroup_P">Code[20].</param>
+    /// <param name="DocumentNo_P">Code[20].</param>
     procedure CreateItemJnlLineNegAdj(AdviceLine_PT: Record "BET FN Advice Line"; var ItemJnlIne_PT: Record "Item Journal Line"; ReasonCode_P: Code[10]; Quantity_P: Decimal; GenBusPostingGroup_P: Code[20]; DocumentNo_P: Code[20])
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -779,6 +830,10 @@ codeunit 5079203 "BET FN Advice Mgt"
     // Ende Avis buchen (Differenzen)
     // Start Storno Lieferung
 
+    /// <summary>
+    /// UndoReceiptFromAdvice.
+    /// </summary>
+    /// <param name="AdviceHeader_PT">Record "BET FN Advice Header".</param>
     procedure UndoReceiptFromAdvice(AdviceHeader_PT: Record "BET FN Advice Header")
     var
         PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
@@ -855,6 +910,10 @@ codeunit 5079203 "BET FN Advice Mgt"
             Message(NothingToUndoMsg);
     end;
 
+    /// <summary>
+    /// CancelAdvice.
+    /// </summary>
+    /// <param name="AdviceNo_P">Code[20].</param>
     procedure CancelAdvice(AdviceNo_P: Code[20])
     var
         AdviceHeader_LT: Record "BET FN Advice Header";
@@ -893,6 +952,10 @@ codeunit 5079203 "BET FN Advice Mgt"
         OnAfterCancelAdvice(AdviceLine_LT);
     end;
 
+    /// <summary>
+    /// DeleteWhseRequest.
+    /// </summary>
+    /// <param name="AdviceHeader_PT">Record "BET FN Advice Header".</param>
     procedure DeleteWhseRequest(AdviceHeader_PT: Record "BET FN Advice Header")
     var
         WhseRequest_LT: Record "Warehouse Request";
@@ -909,6 +972,11 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     // Ende Storno Lieferung
 
+    /// <summary>
+    /// CreatePostedDocument.
+    /// </summary>
+    /// <param name="AdviceHeader">Record "BET FN Advice Header".</param>
+    /// <param name="Finish">Boolean.</param>
     procedure CreatePostedDocument(AdviceHeader: Record "BET FN Advice Header"; Finish: Boolean)
     var
         BETFNAdviceLine: Record "BET FN Advice Line";
@@ -980,6 +1048,11 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     end;
 
+    /// <summary>
+    /// FinishAdvice.
+    /// </summary>
+    /// <param name="AdviceHeader_PT">VAR Record "BET FN Advice Header".</param>
+    /// <param name="SkipCheckQtyToReceive_P">Boolean.</param>
     procedure FinishAdvice(var
                                AdviceHeader_PT: Record "BET FN Advice Header";
                                SkipCheckQtyToReceive_P: Boolean)
@@ -1049,6 +1122,11 @@ codeunit 5079203 "BET FN Advice Mgt"
         OnAfterFinishAdvice(AdviceHeader_PT);
     end;
 
+    /// <summary>
+    /// CreateWhsReceiptFromAdviceOrder.
+    /// </summary>
+    /// <param name="AdviceHeader_PT">Record "BET FN Advice Header".</param>
+    /// <param name="AskConfirm_P">Boolean.</param>
     procedure CreateWhsReceiptFromAdviceOrder(AdviceHeader_PT: Record "BET FN Advice Header"; AskConfirm_P: Boolean)
     var
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
@@ -1084,6 +1162,13 @@ codeunit 5079203 "BET FN Advice Mgt"
         end;
     end;
 
+    /// <summary>
+    /// GetUnitCostLCY.
+    /// </summary>
+    /// <param name="Orderno_P">Code[20].</param>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="VariantCode_P">Code[10].</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure GetUnitCostLCY(Orderno_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]): Decimal
     var
         ItemVariant_LT: Record "Item Variant";
@@ -1131,6 +1216,10 @@ codeunit 5079203 "BET FN Advice Mgt"
         exit(UnitCostLCY_L);
     end;
 
+    /// <summary>
+    /// FinishAdviceAfterPostingWhsReceipt.
+    /// </summary>
+    /// <param name="PostedWhseReceiptHeader_PT">Record "Posted Whse. Receipt Header".</param>
     procedure FinishAdviceAfterPostingWhsReceipt(PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header")
     var
         AdviceHeader_LT: Record "BET FN Advice Header";
@@ -1157,6 +1246,10 @@ codeunit 5079203 "BET FN Advice Mgt"
         PostedAdvPerPostedWhsRecNo_LQ.Close();
     end;
 
+    /// <summary>
+    /// UpdateOrderTypeAdvHeader.
+    /// </summary>
+    /// <param name="AdvHeader_PT">VAR Record "BET FN Advice Header".</param>
     procedure UpdateOrderTypeAdvHeader(var AdvHeader_PT: Record "BET FN Advice Header")
     var
         AdvLine_LT: Record "BET FN Advice Line";
@@ -1190,6 +1283,11 @@ codeunit 5079203 "BET FN Advice Mgt"
         AdvHeader_PT.Modify();
     end;
 
+    /// <summary>
+    /// Navigate.
+    /// </summary>
+    /// <param name="PostingDate_P">Date.</param>
+    /// <param name="DocumentNo_P">Code[20].</param>
     procedure Navigate(PostingDate_P: Date; DocumentNo_P: Code[20])
     var
         NavigateForm: Page Navigate;
@@ -1198,6 +1296,10 @@ codeunit 5079203 "BET FN Advice Mgt"
         NavigateForm.Run();
     end;
 
+    /// <summary>
+    /// CheckIfDeleteOrderLine.
+    /// </summary>
+    /// <param name="PurchLine_PT">Record "Purchase Line".</param>
     procedure CheckIfDeleteOrderLine(PurchLine_PT: Record "Purchase Line")
     var
         AdviceLine_LT: Record "BET FN Advice Line";
@@ -1218,12 +1320,20 @@ codeunit 5079203 "BET FN Advice Mgt"
             Error(AdviceLineExistsErr, AdviceLine_LT."Document No.", AdviceLine_LT."Line No.");
     end;
 
+    /// <summary>
+    /// SetWhseReceiptHeader.
+    /// </summary>
+    /// <param name="WhseReceiptHeader_PT">Record "Warehouse Receipt Header".</param>
     procedure SetWhseReceiptHeader(WhseReceiptHeader_PT: Record "Warehouse Receipt Header")
     begin
         WhseReceiptHeader_GT := WhseReceiptHeader_PT;
         IsCalledFromWhseRcptPosting_G := true;
     end;
 
+    /// <summary>
+    /// UpdateStatisticTables.
+    /// </summary>
+    /// <param name="ItemLedgerEntry_PT">Record "Item Ledger Entry".</param>
     procedure UpdateStatisticTables(ItemLedgerEntry_PT: Record "Item Ledger Entry")
     var
         ReceiptDifferences_LT: Record "BET FN Receipt Difference";
@@ -1247,6 +1357,13 @@ codeunit 5079203 "BET FN Advice Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CheckIfUncanceledAdviceExists.
+    /// </summary>
+    /// <param name="PurchRcptLine_PT">VAR Record "Purch. Rcpt. Line".</param>
+    /// <param name="PostedWhseReceiptLine_PT">Record "Posted Whse. Receipt Line".</param>
+    /// <param name="PostedWhseRcptLineFound_P">VAR Boolean.</param>
+    /// <param name="DocLineNo_P">Integer.</param>
     [Obsolete('#32237 Pending removal - var parameter not needed', '24.2')]
     procedure CheckIfUncanceledAdviceExists(var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line"; var PostedWhseRcptLineFound_P: Boolean; DocLineNo_P: Integer)
     var
@@ -1258,6 +1375,13 @@ codeunit 5079203 "BET FN Advice Mgt"
                 Error(ReceiptBelongsToAdviceErr, PurchRcptLine_PT."Document No.");
     end;
 
+    /// <summary>
+    /// CheckForUncanceledAdvice.
+    /// </summary>
+    /// <param name="PurchRcptLine_PT">VAR Record "Purch. Rcpt. Line".</param>
+    /// <param name="PostedWhseReceiptLine_PT">Record "Posted Whse. Receipt Line".</param>
+    /// <param name="PostedWhseRcptLineFound_P">Boolean.</param>
+    /// <param name="DocLineNo_P">Integer.</param>
     procedure CheckForUncanceledAdvice(var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line"; PostedWhseRcptLineFound_P: Boolean; DocLineNo_P: Integer)
     var
         ReceiptBelongsToAdviceErr: Label 'For Receipt %1 belongs to an Advice. Please use the Cancel function at Advice.', Comment = '%1';
@@ -1284,6 +1408,14 @@ codeunit 5079203 "BET FN Advice Mgt"
         exit(false);
     end;
 
+    /// <summary>
+    /// RunAdviceLinesLookup.
+    /// </summary>
+    /// <param name="SourceType_P">Integer.</param>
+    /// <param name="SourceSubType_P">Option.</param>
+    /// <param name="SourceNo_P">Code[20].</param>
+    /// <param name="SourceLineNo_P">Integer.</param>
+    /// <param name="SourceSubLineNo_P">Integer.</param>
     procedure RunAdviceLinesLookup(SourceType_P: Integer; SourceSubType_P: Option; SourceNo_P: Code[20]; SourceLineNo_P: Integer; SourceSubLineNo_P: Integer)
     var
         AdviceLine_LT: Record "BET FN Advice Line";
@@ -1304,7 +1436,8 @@ codeunit 5079203 "BET FN Advice Mgt"
     /// <summary>
     /// Sets the "Create Advice" flag after location code validation on a warehouse receipt header.
     /// </summary>
-    /// <param name="WarehouseReceiptHeader_PT">The record that will be modified</param>
+    /// <param name="WarehouseReceiptHeader">VAR Record "Warehouse Receipt Header".</param>
+    /// <param name="xWarehouseReceiptHeader">VAR Record "Warehouse Receipt Header".</param>
     procedure SetCreateAdviceFlagOnValidate(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var xWarehouseReceiptHeader: Record "Warehouse Receipt Header")
     begin
         if (WarehouseReceiptHeader."Location Code" <> xWarehouseReceiptHeader."Location Code")
@@ -1315,7 +1448,7 @@ codeunit 5079203 "BET FN Advice Mgt"
     /// <summary>
     /// Sets the "Create Advice" flag on a warehouse receipt header.
     /// </summary>
-    /// <param name="WarehouseReceiptHeader_PT">The record that will be modified</param>
+    /// <param name="WarehouseReceiptHeader">VAR Record "Warehouse Receipt Header".</param>
     procedure SetCreateAdviceFlag(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     var
         Location: Record Location;
@@ -1334,7 +1467,7 @@ codeunit 5079203 "BET FN Advice Mgt"
     /// <summary>
     /// Creates a notification if the location is an advice location.
     /// </summary>
-    /// <param name="WarehouseReceiptHeader_PT">The record that will be modified</param>
+    /// <param name="WarehouseReceiptHeader">VAR Record "Warehouse Receipt Header".</param>
     procedure CreateNotificationIfAdviceLocAssigned(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     var
         Location: Record Location;

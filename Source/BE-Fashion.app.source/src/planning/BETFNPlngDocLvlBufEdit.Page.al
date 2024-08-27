@@ -98,11 +98,6 @@ page 5138647 "BET FN Plng Doc Lvl Buf Edit"
             Message(OneElementMustbeActivatedMsg);
     end;
 
-    trigger OnInit()
-    begin
-        WeightEditable_G := true;
-    end;
-
     trigger OnOpenPage()
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -133,8 +128,10 @@ page 5138647 "BET FN Plng Doc Lvl Buf Edit"
 
     var
         AllActive_G: Boolean;
-        WeightEditable_G: Boolean;
 
+    /// <summary>
+    /// SetActive.
+    /// </summary>
     procedure SetActive()
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -155,6 +152,9 @@ page 5138647 "BET FN Plng Doc Lvl Buf Edit"
         CurrPage.Update();
     end;
 
+    /// <summary>
+    /// SetAllActive.
+    /// </summary>
     procedure SetAllActive()
     var
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";

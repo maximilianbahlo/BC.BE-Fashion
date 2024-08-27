@@ -82,12 +82,20 @@ page 5407695 "BET FN MDE Package Stats Dtl"
         TempPackageLine_GTT: Record "BET FN Package Line" temporary;
 
 
+    /// <summary>
+    /// SetPackageHeader.
+    /// </summary>
+    /// <param name="PackageHeader_PT">Record "BET FN Package Header".</param>
     procedure SetPackageHeader(PackageHeader_PT: Record "BET FN Package Header")
     begin
         PackageHeader_GT := PackageHeader_PT;
     end;
 
 
+    /// <summary>
+    /// CreateLines.
+    /// </summary>
+    /// <param name="PackageHeader_PT">Record "BET FN Package Header".</param>
     procedure CreateLines(PackageHeader_PT: Record "BET FN Package Header")
     var
         PackageLine_LT: Record "BET FN Package Line";

@@ -160,6 +160,18 @@ table 5079305 "BET FN Product Planning"
         NoSeries: Codeunit "No. Series";
         CompanyName_G: Text[30];
 
+    /// <summary>
+    /// FindPlan.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="ColourCode_P">Code[35].</param>
+    /// <param name="VendorNo_P">Code[20].</param>
+    /// <param name="DivisCode_P">Code[10].</param>
+    /// <param name="ItemCatCode_P">Code[20].</param>
+    /// <param name="SeasCode_P">Code[10].</param>
+    /// <param name="FirstDeliveryDate_P">Date.</param>
+    /// <param name="PlanningCode_P">VAR Code[10].</param>
+    /// <returns>Return variable FullAvailabDate of type Date.</returns>
     [Obsolete('#32253 Pending removal - PlanningCode_P length 10-> 20. ', '24.2')]
     procedure FindPlan(ItemNo_P: Code[20]; ColourCode_P: Code[35]; VendorNo_P: Code[20]; DivisCode_P: Code[10]; ItemCatCode_P: Code[20]; SeasCode_P: Code[10]; FirstDeliveryDate_P: Date; var PlanningCode_P: Code[10]) FullAvailabDate: Date
     var
@@ -285,18 +297,30 @@ table 5079305 "BET FN Product Planning"
         end;
     end;
 
+    /// <summary>
+    /// FindProductPlan.
+    /// </summary>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="ColourCode">Code[35].</param>
+    /// <param name="VendorNo">Code[20].</param>
+    /// <param name="DivisCode">Code[10].</param>
+    /// <param name="ItemCatCode">Code[20].</param>
+    /// <param name="SeasCode">Code[10].</param>
+    /// <param name="FirstDeliveryDate">Date.</param>
+    /// <param name="PlanningCode">VAR Code[20].</param>
+    /// <returns>Return variable FullAvailabDate of type Date.</returns>
     procedure FindProductPlan(ItemNo: Code[20]; ColourCode: Code[35]; VendorNo: Code[20]; DivisCode: Code[10]; ItemCatCode: Code[20]; SeasCode: Code[10]; FirstDeliveryDate: Date; var PlanningCode: Code[20]) FullAvailabDate: Date
     var
         Divis: Record "BET FN Division";
         Plan: Record "BET FN Product Planning";
-        Season: Record "BET FN Season";
+        BETFNSeason: Record "BET FN Season";
         Item: Record Item;
         ItemCat: Record "Item Category";
         Vendor: Record Vendor;
         Found: Boolean;
     begin
         Found := false;
-        if not Season.Get(SeasCode) then begin
+        if not BETFNSeason.Get(SeasCode) then begin
             FullAvailabDate := 0D;
             PlanningCode := '';
             exit;
@@ -385,6 +409,11 @@ table 5079305 "BET FN Product Planning"
         end;
     end;
 
+    /// <summary>
+    /// AssistEdit.
+    /// </summary>
+    /// <param name="OldPlanning_PT">Record "BET FN Product Planning".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure AssistEdit(OldPlanning_PT: Record "BET FN Product Planning"): Boolean
     var
         ProdPlanning_LT: Record "BET FN Product Planning";
@@ -400,11 +429,21 @@ table 5079305 "BET FN Product Planning"
 
     end;
 
+    /// <summary>
+    /// SetCompanyName.
+    /// </summary>
+    /// <param name="CompanyName_P">Text[30].</param>
     procedure SetCompanyName(CompanyName_P: Text[30])
     begin
         CompanyName_G := CompanyName_P;
     end;
 
+    /// <summary>
+    /// PlanExistsForItem.
+    /// </summary>
+    /// <param name="Item_PT">Record Item.</param>
+    /// <param name="ProdPlanning_PT">VAR Record "BET FN Product Planning".</param>
+    /// <returns>Return variable Found of type Boolean.</returns>
     procedure PlanExistsForItem(Item_PT: Record Item; var ProdPlanning_PT: Record "BET FN Product Planning") Found: Boolean
     var
         ColourAssi_LT: Record "BET FN Colours Assigned";
@@ -420,7 +459,7 @@ table 5079305 "BET FN Product Planning"
         ColourAssi_LT.SetRange("Item No.", Item_PT."No.");
         if ColourAssi_LT.Find('-') then
             repeat
-                Colours_L := Colours_L + ColourAssi_LT."Colour Code" + '|';
+                Colours_L := CopyStr(Colours_L + ColourAssi_LT."Colour Code" + '|', 1, MaxStrLen(Colours_L));
             until ColourAssi_LT.Next() = 0;
         Colours_L := DelChr(Colours_L, '>', '|');
 

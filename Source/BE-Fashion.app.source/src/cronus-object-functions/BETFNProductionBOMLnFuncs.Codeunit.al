@@ -6,6 +6,11 @@ codeunit 5232585 "BET FN Production BOM Ln Funcs"
 {
 
 
+    /// <summary>
+    /// DeleteAssignedData.
+    /// </summary>
+    /// <param name="Rec">VAR Record "Production BOM Line".</param>
+    /// <param name="RunTrigger">Boolean.</param>
     procedure DeleteAssignedData(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
     var
         ProdBOMColour_LT: Record "BET FN Prod BOM Colour Mtx";
@@ -17,7 +22,7 @@ codeunit 5232585 "BET FN Production BOM Ln Funcs"
         BETFNFashionSetup.Get();
         if not BETFNFashionSetup."Use FN Production Handling" then
             exit;
-            
+
         // beterna KWE 03.01.2020
         // Übernommen aus TAB99000772 "Production BOM Line" - OnDelete()).
         ProdBOMSize_LT.Reset();
@@ -52,6 +57,11 @@ codeunit 5232585 "BET FN Production BOM Ln Funcs"
 
     end;
 
+    /// <summary>
+    /// CheckProductionBOMNo.
+    /// </summary>
+    /// <param name="Rec">VAR Record "Production BOM Line".</param>
+    /// <param name="RunTrigger">Boolean.</param>
     procedure CheckProductionBOMNo(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -59,12 +69,17 @@ codeunit 5232585 "BET FN Production BOM Ln Funcs"
         BETFNFashionSetup.Get();
         if not BETFNFashionSetup."Use FN Production Handling" then
             exit;
-        
+
         // beterna KWE 03.01.2020
         // Übernommen aus TAB99000772 "Production BOM Line" - OnInsert().
         Rec.TestField(Rec."Production BOM No.");    // beterna MTH 25.07.18
     end;
 
+    /// <summary>
+    /// OnAfterInsert_FN.
+    /// </summary>
+    /// <param name="Rec">VAR Record "Production BOM Line".</param>
+    /// <param name="RunTrigger">Boolean.</param>
     procedure OnAfterInsert_FN(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
     var
         ProdBOMHeader_LT: Record "Production BOM Header";
@@ -89,6 +104,10 @@ codeunit 5232585 "BET FN Production BOM Ln Funcs"
         // ...beterna MTH 25.07.18
     end;
 
+    /// <summary>
+    /// OnBeforeValidateNo_FN.
+    /// </summary>
+    /// <param name="Rec">VAR Record "Production BOM Line".</param>
     procedure OnBeforeValidateNo_FN(var Rec: Record "Production BOM Line")
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -123,6 +142,11 @@ codeunit 5232585 "BET FN Production BOM Ln Funcs"
 
     end;
 
+    /// <summary>
+    /// OnValidateNoOnAfterAssignItemFields_FN.
+    /// </summary>
+    /// <param name="ProductionBOMLine">VAR Record "Production BOM Line".</param>
+    /// <param name="Item">Record Item.</param>
     procedure OnValidateNoOnAfterAssignItemFields_FN(var ProductionBOMLine: Record "Production BOM Line"; Item: Record Item)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -141,7 +165,7 @@ codeunit 5232585 "BET FN Production BOM Ln Funcs"
         ProductionBOMLine."BET FN Item Category Code" := Item."Item Category Code";
         //"Product Group"      := Item."Product Group Code";  // beterna CLI 09.12.2018
         ProductionBOMLine."BET FN Ingredient Vendor No" := Item."Vendor No.";
-        ProductionBOMLine."BET FN Ingredient Vend Item No" := Item."Vendor Item No.";
+        ProductionBOMLine."BET FN Ingredient Vend Item No" := CopyStr(Item."Vendor Item No.", 1, MaxStrLen(ProductionBOMLine."BET FN Ingredient Vend Item No"));
         ProductionBOMLine."BET FN Description 2" := Item."Description 2";
         ProductionBOMLine."BET FN Description 3" := Item."BET FN Description 3";
         ProductionBOMLine."BET FN No 2" := Item."No. 2";
@@ -149,6 +173,10 @@ codeunit 5232585 "BET FN Production BOM Ln Funcs"
 
     end;
 
+    /// <summary>
+    /// CopyExternalTextLines_FN.
+    /// </summary>
+    /// <param name="ProductionBOMLine_PT">Record "Production BOM Line".</param>
     procedure CopyExternalTextLines_FN(ProductionBOMLine_PT: Record "Production BOM Line")
     var
         ExtendedTextLine_LT: Record "Extended Text Line";
@@ -184,11 +212,15 @@ codeunit 5232585 "BET FN Production BOM Ln Funcs"
                 ProductionBOMCommentLine_LT."Version Code" := ProductionBOMLine_PT."Version Code";
                 ProductionBOMCommentLine_LT."Line No." := NextCounter_L;
                 NextCounter_L += 10000;
-                ProductionBOMCommentLine_LT.Comment := ExtendedTextLine_LT.Text;
+                ProductionBOMCommentLine_LT.Comment := CopyStr(ExtendedTextLine_LT.Text, 1, MaxStrLen(ProductionBOMCommentLine_LT.Comment));
                 ProductionBOMCommentLine_LT.Insert();
             until ExtendedTextLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CalculateAmounts_FN.
+    /// </summary>
+    /// <param name="Rec">VAR Record "Production BOM Line".</param>
     procedure CalculateAmounts_FN(var Rec: Record "Production BOM Line")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

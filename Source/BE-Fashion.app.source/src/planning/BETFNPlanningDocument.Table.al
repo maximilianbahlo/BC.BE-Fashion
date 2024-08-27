@@ -85,7 +85,6 @@ table 5138642 "BET FN Planning Document"
                 PlanDocLevel_LT: Record "BET FN Planning Document Level";
                 PlanType_LT: Record "BET FN Planning Type";
                 BETFNPlanningDocumentMgt: Codeunit "BET FN Planning Document Mgt";
-                PLFunctions_LC: Codeunit "BET FN Planning Functions";
             // InsertPlanningPeriodFirstErr: Label 'Please insert planning period first.';
             begin
                 if "Planning Document Created" <> 0DT then
@@ -1724,6 +1723,12 @@ table 5138642 "BET FN Planning Document"
         "Auto Filter On Level Changing" := PlanSetup_LT."Auto Filter On Level Changing";    //### autom. Filterung bei Ebenenwechsel
     end;
 
+    /// <summary>
+    /// CountDateRecords.
+    /// </summary>
+    /// <param name="StartDate_P">Date.</param>
+    /// <param name="EndDate_P">Date.</param>
+    /// <returns>Return value of type Integer.</returns>
     procedure CountDateRecords(StartDate_P: Date; EndDate_P: Date): Integer
     var
         Date_LT: Record Date;
@@ -1737,6 +1742,11 @@ table 5138642 "BET FN Planning Document"
             exit(Date_LT.Count());
     end;
 
+    /// <summary>
+    /// AssistEdit.
+    /// </summary>
+    /// <param name="OldDoc_PT">Record "BET FN Planning Document".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure AssistEdit(OldDoc_PT: Record "BET FN Planning Document"): Boolean
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -1766,6 +1776,12 @@ table 5138642 "BET FN Planning Document"
 
     end;
 
+    /// <summary>
+    /// GetIndexField.
+    /// </summary>
+    /// <param name="PlanDocNo_P">Code[20].</param>
+    /// <param name="IndexCode_P">Code[20].</param>
+    /// <returns>Return value of type Integer.</returns>
     procedure GetIndexField(PlanDocNo_P: Code[20]; IndexCode_P: Code[20]): Integer
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -1789,48 +1805,81 @@ table 5138642 "BET FN Planning Document"
         end;
     end;
 
+    /// <summary>
+    /// QuantityAndSalesValueFixed.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     [Obsolete('Pending removal', '22.3')]
     procedure QuantityAndSalesValueFixed(): Boolean
     begin
         exit(false);
     end;
 
+    /// <summary>
+    /// QuantityAndSalesValueCostFixed.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     [Obsolete('Pending removal', '22.3')]
     procedure QuantityAndSalesValueCostFixed(): Boolean
     begin
         exit(false);
     end;
 
+    /// <summary>
+    /// QuantityAndMarginFixed.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     [Obsolete('Pending removal', '22.3')]
     procedure QuantityAndMarginFixed(): Boolean
     begin
         exit(false);
     end;
 
+    /// <summary>
+    /// PricesFixed.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     [Obsolete('Pending removal', '22.3')]
     procedure PricesFixed(): Boolean
     begin
         exit(false);
     end;
 
+    /// <summary>
+    /// ValuesFixed.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     [Obsolete('Pending removal', '22.3')]
     procedure ValuesFixed(): Boolean
     begin
         exit(false);
     end;
 
+    /// <summary>
+    /// SetChanged.
+    /// </summary>
     procedure SetChanged()
     begin
         "User ID" := BETFNHelpersGeneral.ReturnUserId();
         "Last Alteration" := CurrentDateTime();
     end;
 
+    /// <summary>
+    /// CopyLayoutFromTemplate.
+    /// </summary>
+    /// <param name="PlanDocLevel_RT">VAR Record "BET FN Planning Document Level".</param>
+    /// <param name="Layout_P">Code[20].</param>
     [Obsolete('Pending removal', '22.3')]
     procedure CopyLayoutFromTemplate(var PlanDocLevel_RT: Record "BET FN Planning Document Level"; Layout_P: Code[20])
     var
     begin
     end;
 
+    /// <summary>
+    /// CheckStartEndDate.
+    /// </summary>
+    /// <param name="StartDate_P">Date.</param>
+    /// <param name="EndDate_P">Date.</param>
     procedure CheckStartEndDate(StartDate_P: Date; EndDate_P: Date)
     var
         EndDateMustBeLaterThanStartDateErr: Label 'End Date must be later than Start Date.';

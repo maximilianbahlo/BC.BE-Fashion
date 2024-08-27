@@ -150,7 +150,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
             exit(false);
 
 
-        TempBETFNMDEProcess."Scan Input" := Value;
+        TempBETFNMDEProcess."Scan Input" := CopyStr(Value, 1, MaxStrLen(TempBETFNMDEProcess."Scan Input"));
         if not BETFNMDEPostDocuments.Run(TempBETFNMDEProcess) then begin
             ErrorText := GetLastErrorText();
             exit(false);
@@ -309,7 +309,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                 exit(false);
             end;
 
-            TempBETFNMDEProcess."Curr. Package to Pick in" := CreatePackageForWhseShipment(WarehouseActivityLine."Whse. Document No.", WarehouseActivityLine."No.", Value, '');
+            TempBETFNMDEProcess."Curr. Package to Pick in" := CreatePackageForWhseShipment(WarehouseActivityLine."Whse. Document No.", WarehouseActivityLine."No.", CopyStr(Value, 1, 20), '');
             exit(true);
         end else
             exit(false);
@@ -389,7 +389,6 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     /// Write bin proposal on warehouse activity document
     /// </summary>
     /// <param name="TempBETFNMDEProcess"></param>
-    /// <param name="WarehouseActivityLine_PTT"></param>
     /// <param name="Location"></param>
     local procedure WriteBinProposalToWarehouseActivityLine(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary; Location: Record Location)
     var
@@ -664,9 +663,8 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     /// <summary>
     /// Sets quantity to handle to zero 
     /// </summary>
-    /// <param name="WarehouseActivityHeader"></param>
-    /// <param name="TempBETFNMDEProcess"></param>
-    local procedure ResetQuantityToHandleInPickingDocument(WarehouseActivityHeader: Record "Warehouse Activity Header"; TempBETFNMDEProcess: Record "BET FN MDE Process" temporary)
+    /// <param name="WarehouseActivityHeader"></param>    
+    local procedure ResetQuantityToHandleInPickingDocument(WarehouseActivityHeader: Record "Warehouse Activity Header")
     var
         WarehouseActivityLine: Record "Warehouse Activity Line";
     begin
@@ -691,7 +689,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     /// Fill quantity to handle in a warehouse activity document
     /// </summary>
     /// <param name="WarehouseActivityHeader"></param>
-    /// <param name="MDEProcess_PTT"></param>
+    /// <param name="TempBETFNMDEProcess">Temporary VAR Record "BET FN MDE Process".</param>
     /// <param name="CheckMDEProcess"></param>
     procedure FillQuantityToHandleOnWhseActivityDoc(WarehouseActivityHeader: Record "Warehouse Activity Header"; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; CheckMDEProcess: Boolean)
     var
@@ -701,7 +699,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         if CheckMDEProcess then
             BETFNMDEGeneralMgt.CheckMDEProcessContainer(TempBETFNMDEProcess);
 
-        ResetQuantityToHandleInPickingDocument(WarehouseActivityHeader, TempBETFNMDEProcess);
+        ResetQuantityToHandleInPickingDocument(WarehouseActivityHeader);
 
         //Menge zu verarbeiten f. Entnahme setzen
         SetQuantityToHandle(WarehouseActivityHeader, TempBETFNMDEProcess, WarehouseActionType::Take);
@@ -714,8 +712,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     /// Set Qty. to handle on warehouse activity line
     /// </summary>
     /// <param name="WarehouseActivityHeader"></param>
-    /// <param name="TempBETFNMDEProcess"></param>
-    /// <param name="Type_P"></param>
+    /// <param name="TempBETFNMDEProcess"></param>    
     local procedure SetQuantityToHandle(WarehouseActivityHeader: Record "Warehouse Activity Header"; TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; WarehouseActionType: Enum "Warehouse Action Type")
     var
         TakeWarehouseActivityLine: Record "Warehouse Activity Line";
@@ -857,7 +854,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     /// Fill Next Picking Fields from currenty warehouse activity line
     /// </summary>
     /// <param name="TempBETFNMDEProcess"></param>
-    /// <param name="WarehouseActivityLine_PTT"></param>
+    /// <param name="TempWarehouseActivityLine">Temporary Record "Warehouse Activity Line".</param>
     procedure FillNextForPickFieldsMDEProcessFromWhseActivityLine(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary)
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";

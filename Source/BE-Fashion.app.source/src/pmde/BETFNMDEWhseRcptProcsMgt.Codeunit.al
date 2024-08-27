@@ -6,6 +6,10 @@ codeunit 5407667 "BET FN MDE Whse Rcpt Procs Mgt"
 {
 
 
+    /// <summary>
+    /// InitMDEProcessForReceipt.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
     procedure InitMDEProcessForReceipt(var MDEProcess_PT: Record "BET FN MDE Process")
     begin
         //Steuerung TEMP extern
@@ -14,6 +18,10 @@ codeunit 5407667 "BET FN MDE Whse Rcpt Procs Mgt"
     end;
 
 
+    /// <summary>
+    /// ShowWhsereceiptStatistic.
+    /// </summary>
+    /// <param name="MDEProcess_PTT">Temporary VAR Record "BET FN MDE Process".</param>
     procedure ShowWhsereceiptStatistic(var MDEProcess_PTT: Record "BET FN MDE Process" temporary)
     var
         ScanCheckHeader_LT: Record "BET FN Scan Check Header";
@@ -47,6 +55,10 @@ codeunit 5407667 "BET FN MDE Whse Rcpt Procs Mgt"
 
     end;
 
+    /// <summary>
+    /// GetWhseReceiptCaption.
+    /// </summary>
+    /// <returns>Return value of type Text.</returns>
     procedure GetWhseReceiptCaption(): Text
     var
         WhseRecTxt: Label 'Whse. Receipt';

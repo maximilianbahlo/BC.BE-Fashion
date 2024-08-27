@@ -383,6 +383,10 @@ table 5079216 "BET FN Colours Assigned"
         FashCheckMgt_GC: Codeunit "BET FN Fashion Check Mgt";
         RecRefToCheck_GTR: RecordRef;
 
+    /// <summary>
+    /// ValidateColour.
+    /// </summary>
+    /// <param name="Color_P">Integer.</param>
     procedure ValidateColour(Color_P: Integer)
     // var
     //     OutStream_L: OutStream;

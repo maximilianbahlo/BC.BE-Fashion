@@ -10,6 +10,10 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
 
     #region Picking Carriage
 
+    /// <summary>
+    /// DeletePickingCarriageLines.
+    /// </summary>
+    /// <param name="PickingCarriageHeader_PT">Record "BET FN Picking Carriage Header".</param>
     procedure DeletePickingCarriageLines(PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header")
     var
         PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
@@ -20,6 +24,10 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
             PickingCarriageLine_LT.DeleteAll(true);
     end;
 
+    /// <summary>
+    /// ClearUserOnPickingCarriage.
+    /// </summary>
+    /// <param name="PickingCarriageHeader_PT">VAR Record "BET FN Picking Carriage Header".</param>
     procedure ClearUserOnPickingCarriage(var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header")
     var
         ConfirmManagement: Codeunit "Confirm Management";
@@ -31,6 +39,11 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
         PickingCarriageHeader_PT.Modify();
     end;
 
+    /// <summary>
+    /// CheckDocumentIsOpen.
+    /// </summary>
+    /// <param name="DocumentNo_P">Code[10].</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckDocumentIsOpen(DocumentNo_P: Code[10]): Boolean
     var
         PickingCarriageHeader_LT: Record "BET FN Picking Carriage Header";
@@ -39,6 +52,11 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
         exit(PickingCarriageHeader_LT.Status = PickingCarriageHeader_LT.Status::Open);
     end;
 
+    /// <summary>
+    /// CheckTypeOnPickingCarriage.
+    /// </summary>
+    /// <param name="PickingCarriageHeader_PT">Record "BET FN Picking Carriage Header".</param>
+    /// <param name="XPickingCarriageHeader_PT">Record "BET FN Picking Carriage Header".</param>
     procedure CheckTypeOnPickingCarriage(PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"; XPickingCarriageHeader_PT: Record "BET FN Picking Carriage Header")
     begin
         if PickingCarriageHeader_PT.Type = XPickingCarriageHeader_PT.Type then
@@ -59,6 +77,12 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
 
     #region Picking Carriage Line
 
+    /// <summary>
+    /// CheckBeforeDeleteLine.
+    /// </summary>
+    /// <param name="PickingCarriageLine_PT">Record "BET FN Picking Carriage Line".</param>
+    /// <param name="WithError_P">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckBeforeDeleteLine(PickingCarriageLine_PT: Record "BET FN Picking Carriage Line"; WithError_P: Boolean): Boolean
     var
         CantDeleteLineErr: Label 'Line cannot be deleted, because the documents status is not open!';
@@ -72,6 +96,10 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
         exit(true);
     end;
 
+    /// <summary>
+    /// CheckBarcodeOnPickingCarriageLine.
+    /// </summary>
+    /// <param name="PickingCarriageLine_PT">VAR Record "BET FN Picking Carriage Line".</param>
     procedure CheckBarcodeOnPickingCarriageLine(var PickingCarriageLine_PT: Record "BET FN Picking Carriage Line")
     var
         PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
@@ -84,10 +112,14 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
         PickingCarriageLine_LT.SetFilter("Document No.", '<>%1', PickingCarriageLine_PT."Document No.");
         PickingCarriageLine_LT.SetFilter("Container No.", '<>%1', PickingCarriageLine_PT."Container No.");
         PickingCarriageLine_LT.SetRange(Barcode, PickingCarriageLine_PT.Barcode);
-        if PickingCarriageLine_LT.FindSet() then
+        if PickingCarriageLine_LT.FindFirst() then
             Error(BarcodeInUseErr, PickingCarriageLine_PT.Barcode, PickingCarriageLine_LT."Document No.", PickingCarriageLine_LT."Container No.");
     end;
 
+    /// <summary>
+    /// CheckContainerNoOnPickingCarriageLine.
+    /// </summary>
+    /// <param name="PickingCarriageLine_PT">VAR Record "BET FN Picking Carriage Line".</param>
     procedure CheckContainerNoOnPickingCarriageLine(var PickingCarriageLine_PT: Record "BET FN Picking Carriage Line")
     var
         PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
@@ -100,12 +132,16 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
         PickingCarriageLine_LT.SetCurrentKey("Container No.");
         PickingCarriageLine_LT.SetFilter("Document No.", '<>%1', PickingCarriageLine_PT."Document No.");
         PickingCarriageLine_LT.SetRange("Container No.", PickingCarriageLine_PT."Container No.");
-        if PickingCarriageLine_LT.FindSet() then
+        if PickingCarriageLine_LT.FindFirst() then
             Error(ContInUseErr, PickingCarriageLine_PT."Container No.", PickingCarriageLine_LT."Document No.");
 
         CheckNoOfLinePerType(PickingCarriageLine_PT);
     end;
 
+    /// <summary>
+    /// CheckNoOfLinePerType.
+    /// </summary>
+    /// <param name="PickingCarriageLine_PT">Record "BET FN Picking Carriage Line".</param>
     procedure CheckNoOfLinePerType(PickingCarriageLine_PT: Record "BET FN Picking Carriage Line")
     var
         PickingCarriageHeader_LT: Record "BET FN Picking Carriage Header";
@@ -124,6 +160,10 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
 
     #endregion Picking Carriage Line
 
+    /// <summary>
+    /// ReOpenPickingCarriage.
+    /// </summary>
+    /// <param name="PickingCarriageHeader_PT">VAR Record "BET FN Picking Carriage Header".</param>
     procedure ReOpenPickingCarriage(var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header")
     begin
         PickingCarriageHeader_PT.Status := PickingCarriageHeader_PT.Status::Open;
@@ -136,6 +176,11 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
         PickingCarriageHeader_PT.Modify();
     end;
 
+    /// <summary>
+    /// CheckReOpenPickingCarriage.
+    /// </summary>
+    /// <param name="PickingCarriageHeader_PT">VAR Record "BET FN Picking Carriage Header".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckReOpenPickingCarriage(var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"): Boolean
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -151,6 +196,10 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
         exit(true);
     end;
 
+    /// <summary>
+    /// HandoverPackPickingCarriage.
+    /// </summary>
+    /// <param name="PickingCarriageHeader_PT">VAR Record "BET FN Picking Carriage Header".</param>
     procedure HandoverPackPickingCarriage(var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header")
     begin
         PickingCarriageHeader_PT.TestField(Status, PickingCarriageHeader_PT.Status::"Picking Complete");

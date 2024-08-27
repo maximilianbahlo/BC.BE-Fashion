@@ -258,14 +258,14 @@ report 5079320 "BET FN Purchase Order Fashion"
                         Clear(DimText);
                         Continue := false;
                         repeat
-                            OldDimText := DimText;
+                            OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                             if DimText = '' then
                                 DimText := StrSubstNo('%1 %2', DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code")
                             else
                                 DimText :=
-                                  StrSubstNo(
+                                  CopyStr(StrSubstNo(
                                     '%1, %2 %3', DimText,
-                                    DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code");
+                                    DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code"), 1, MaxStrLen(DimText));
                             if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                 DimText := OldDimText;
                                 Continue := true;
@@ -481,14 +481,14 @@ report 5079320 "BET FN Purchase Order Fashion"
                             Clear(DimText);
                             Continue := false;
                             repeat
-                                OldDimText := DimText;
+                                OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                 if DimText = '' then
                                     DimText := StrSubstNo('%1 %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
                                 else
                                     DimText :=
-                                      StrSubstNo(
+                                      CopyStr(StrSubstNo(
                                         '%1, %2 %3', DimText,
-                                        DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                        DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code"), 1, MaxStrLen(DimText));
                                 if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                     DimText := OldDimText;
                                     Continue := true;
@@ -565,7 +565,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                         // ... FN TB 12.08.14
 
                         //beterna LS 22.06.2018...
-                        ItemReferenceNoCaption_G := FormatDocument.SetText("Purchase Line"."Item Reference No." <> '', ItemReferenceNoLbl);
+                        ItemReferenceNoCaption_G := CopyStr(FormatDocument.SetText("Purchase Line"."Item Reference No." <> '', ItemReferenceNoLbl), 1, MaxStrLen(ItemReferenceNoCaption_G));
                         //...beterna LS 22.06.2018 statt:
                         // FN TB 22.05.14 ...
                         // if "Purchase Line"."Cross-Reference No." = '' then
@@ -598,7 +598,7 @@ report 5079320 "BET FN Purchase Order Fashion"
 
                         //FN CLI 13.11.17 ...
                         if Vendor_GT."BET FN Use Vendor Colours" then
-                            ReportItemNo_G := Item_GT."Vendor Item No."
+                            ReportItemNo_G := CopyStr(Item_GT."Vendor Item No.", 1, MaxStrLen(ReportItemNo_G))
                         else
                             ReportItemNo_G := FashionLayoutMgt_GC.GetItemNo("Purchase Line"."No."); //BEDAV SF 17.04.15
                         //... FN CLI 13.11.17
@@ -1190,15 +1190,15 @@ report 5079320 "BET FN Purchase Order Fashion"
                                 Clear(DimText);
                                 Continue := false;
                                 repeat
-                                    OldDimText := DimText;
+                                    OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                     if DimText = '' then
                                         DimText := StrSubstNo(
                                           '%1 %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
                                     else
                                         DimText :=
-                                          StrSubstNo(
+                                          CopyStr(StrSubstNo(
                                             '%1, %2 %3', DimText,
-                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code"), 1, MaxStrLen(DimText));
                                     if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                         DimText := OldDimText;
                                         Continue := true;
@@ -1397,7 +1397,7 @@ report 5079320 "BET FN Purchase Order Fashion"
                         //statt:
                         //ReportItemNo_G := GetReportItemNo(TempPrintMatrixContainer_GTT."No."); //BEDAV SF 17.04.15
                         if Vendor_GT."BET FN Use Vendor Colours" then
-                            ReportItemNo_G := Item_GT."Vendor Item No."
+                            ReportItemNo_G := CopyStr(Item_GT."Vendor Item No.", 1, MaxStrLen(ReportItemNo_G))
                         else
                             ReportItemNo_G := FashionLayoutMgt_GC.GetItemNo(TempPrintMatrixContainer_GTT."No."); //BEDAV SF 17.04.15
                         //... FN CLI 13.11.17
@@ -1756,14 +1756,14 @@ report 5079320 "BET FN Purchase Order Fashion"
                             Clear(DimText);
                             Continue := false;
                             repeat
-                                OldDimText := DimText;
+                                OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                 if DimText = '' then
                                     DimText := StrSubstNo('%1 %2', PrepmtDimSetEntry."Dimension Code", PrepmtDimSetEntry."Dimension Value Code")
                                 else
                                     DimText :=
-                                      StrSubstNo(
+                                      CopyStr(StrSubstNo(
                                         '%1, %2 %3', DimText,
-                                        PrepmtDimSetEntry."Dimension Code", PrepmtDimSetEntry."Dimension Value Code");
+                                        PrepmtDimSetEntry."Dimension Code", PrepmtDimSetEntry."Dimension Value Code"), 1, MaxStrLen(DimText));
                                 if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                     DimText := OldDimText;
                                     Continue := true;
@@ -2392,6 +2392,13 @@ report 5079320 "BET FN Purchase Order Fashion"
         VATNoText: Text[80];
         DimText: Text[120];
 
+    /// <summary>
+    /// InitializeRequest.
+    /// </summary>
+    /// <param name="NewNoOfCopies">Integer.</param>
+    /// <param name="NewShowInternalInfo">Boolean.</param>
+    /// <param name="NewArchiveDocument">Boolean.</param>
+    /// <param name="NewLogInteraction">Boolean.</param>
     procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewArchiveDocument: Boolean; NewLogInteraction: Boolean)
     begin
         NoOfCopies := NewNoOfCopies;
@@ -2420,7 +2427,7 @@ report 5079320 "BET FN Purchase Order Fashion"
         FashionLayoutMgt_GC.SetTotalLabels(PurchaseHeader."Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
         FashionLayoutMgt_GC.SetPurchaser(SalesPurchPerson, PurchaseHeader."Purchaser Code", CurrPurchPersText);
         PurchaserText := CopyStr(CurrPurchPersText, 1, maxstrlen(PurchaserText));
-        
+
         FashionLayoutMgt_GC.GetDocumentFooterAsArrayOrPicture(CurrReportNo, PurchaseHeader."Language Code", PurchaseHeader."Buy-from Country/Region Code", FooterArray_G, TempTenantMediaFooter_GTT);
 
         FormatDocument.SetPaymentTerms(PaymentTerms, PurchaseHeader."Payment Terms Code", PurchaseHeader."Language Code");

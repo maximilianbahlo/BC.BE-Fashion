@@ -66,6 +66,11 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
 
     end;
 
+    /// <summary>
+    /// PostOnlyInternalWarehouse_FN.
+    /// </summary>
+    /// <param name="ItemJnlLine_PT">Record "Item Journal Line".</param>
+    /// <param name="WhseDocumentType_P">Option Shipment,Receipt.</param>
     procedure PostOnlyInternalWarehouse_FN(ItemJnlLine_PT: Record "Item Journal Line"; WhseDocumentType_P: Option Shipment,Receipt)
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
@@ -206,6 +211,11 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
 
     end;
 
+    /// <summary>
+    /// CreateWarehouseLine_FN.
+    /// </summary>
+    /// <param name="ItemLedgEntryNo_P">Integer.</param>
+    /// <param name="ItemJnlLine_PT">Record "Item Journal Line".</param>
     procedure CreateWarehouseLine_FN(ItemLedgEntryNo_P: Integer; ItemJnlLine_PT: Record "Item Journal Line")
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";

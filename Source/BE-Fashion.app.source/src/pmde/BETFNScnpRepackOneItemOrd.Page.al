@@ -246,13 +246,11 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         GeneralScanMgt_GC: Codeunit "BET FN General Scan Mgt";
         MDEMultiPickWhseMgt_GC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         ModeWeight_G: Boolean;
-        MultiplierEditable_G: Boolean;
         ShowCustShipComments_G: Boolean;
         OpenPackage_G: Code[20];
         OpenShipment_G: Code[20];
         QtyEanPacked_G: Decimal;
         QtyEanTotal_G: Decimal;
-        QtyTotal_G: Decimal;
         QtyTotalPacked_G: Decimal;
         QtyTotalToPack_G: Decimal;
         Multiplier_G: Integer;
@@ -290,7 +288,6 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         ScanSequenceLbl: Label '1. Scan Container / 2. Scan EAN / 3. Scan Shipping Unit / 4. Scan Weight';
         ShippingAgendMustbeFilledErr: Label 'Shipping Agend must be filled in Whse. Shipment %1.', Comment = '%1';
         SkipChoosePackageErr: Label 'Manual Package Choice aborted';
-        TwoPlaceHolderErr: Label '%1 / %2', Comment = '%1 %2';
         WeightMsg: Label 'Enter the weight';
         WeightNotNegativeErr: Label 'The weight must not be negative';
         ErrorMsg_G: Text;
@@ -311,7 +308,6 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         if BEWarehouseSetup_GT."Scan Code Weight" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_GT.FieldNo("Scan Code Weight"));
 
-        MultiplierEditable_G := true;
         Multiplier_G := 1;
 
         if OpenShipment_G <> '' then begin
@@ -332,6 +328,9 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     end;
 
 
+    /// <summary>
+    /// EvaluateInput.
+    /// </summary>
     procedure EvaluateInput()
     var
         EAN_LT: Record "BET FN EAN";
@@ -350,7 +349,6 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         //3. Pakettyp
         //4. Gewicht --> WA direkt buchen
 
-        MultiplierEditable_G := false;
         ErrorMsg_G := '';
         Hint_G := '';
         if Input_G = '' then
@@ -402,7 +400,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                         ClearValues(2);
                         exit;
                     end;
-                    if not GetColour(EAN_LT."Colour Code") then begin
+                    if not GetColour(CopyStr(EAN_LT."Colour Code", 1, 20)) then begin
                         ClearValues(2);
                         exit;
                     end;
@@ -536,6 +534,10 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     end;
 
 
+    /// <summary>
+    /// PackageLookUp.
+    /// </summary>
+    /// <param name="OpenThisPackage_P">Code[20].</param>
     procedure PackageLookUp(OpenThisPackage_P: Code[20])
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -601,6 +603,12 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     end;
 
 
+    /// <summary>
+    /// CheckStep.
+    /// </summary>
+    /// <param name="Step_P">Integer.</param>
+    /// <param name="Input_P">Text.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckStep(Step_P: Integer; Input_P: Text): Boolean
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -666,6 +674,11 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     end;
 
 
+    /// <summary>
+    /// CheckWeight.
+    /// </summary>
+    /// <param name="Weight_P">Decimal.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckWeight(Weight_P: Decimal): Boolean
     begin
         if Weight_P < 0 then begin
@@ -680,6 +693,10 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     end;
 
 
+    /// <summary>
+    /// CheckWhseShipment.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckWhseShipment(): Boolean
     begin
         if WarehouseShipmentHeader_GT."No." = '' then begin
@@ -700,6 +717,11 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     end;
 
 
+    /// <summary>
+    /// CheckWhseShipAddr.
+    /// </summary>
+    /// <param name="WhseShipHeader_PT">VAR Record "Warehouse Shipment Header".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckWhseShipAddr(var WhseShipHeader_PT: Record "Warehouse Shipment Header"): Boolean
     begin
         // Adressprüfung
@@ -728,6 +750,10 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     end;
 
 
+    /// <summary>
+    /// CheckPackageType.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckPackageType(): Boolean
     begin
         if ShippingUnit_GT.Code = '' then begin
@@ -738,6 +764,10 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     end;
 
 
+    /// <summary>
+    /// CheckPackage.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckPackage(): Boolean
     begin
         if PackageHeader_GT."No." = '' then begin
@@ -766,15 +796,9 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         exit(true);
     end;
 
-    local procedure CheckAndUpdateClosePage()
-    begin
-        // beterna SFI 11.05.20
-        //Wenn Kommissionierung beendet wird (und es noch Zeile gibt den Hinweise geben)
-        //Bei Multi und Ein Aufträge muss auf dem Wagen "kommissionierung abgeschlossen" weren
-        //Was passiert mit den KOmmissionierzeilen? Die werden bei WA buchung, wenn WA gelöscht wird, auch gelöscht
-    end;
-
-
+    /// <summary>
+    /// GetCustomer.
+    /// </summary>
     procedure GetCustomer()
     var
         CommentLine_LT: Record "Comment Line";
@@ -800,6 +824,11 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     end;
 
 
+    /// <summary>
+    /// GetItem.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetItem(ItemNo_P: Code[20]): Boolean
     begin
         if not Item_GT.Get(ItemNo_P) then begin
@@ -811,6 +840,11 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     end;
 
 
+    /// <summary>
+    /// GetColour.
+    /// </summary>
+    /// <param name="Colour_P">Code[20].</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetColour(Colour_P: Code[20]): Boolean
     begin
         if not Colour_GT.Get(Colour_P) then begin
@@ -822,6 +856,11 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     end;
 
 
+    /// <summary>
+    /// GetSize.
+    /// </summary>
+    /// <param name="Size_P">Code[20].</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetSize(Size_P: Code[20]): Boolean
     begin
         if not Size_GT.Get(Size_P) then begin
@@ -856,22 +895,6 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         exit(true);
     end;
 
-    local procedure GetTextEanQtyRemOfTotal(): Text
-    begin
-        if (QtyEanPacked_G + QtyEanTotal_G) = 0 then
-            exit('')
-        else
-            exit(StrSubstNo(TwoPlaceHolderErr, QtyEanPacked_G, QtyEanTotal_G));
-    end;
-
-    local procedure GetTextQtyRemOfTotal(): Text
-    begin
-        if (QtyTotalPacked_G + QtyTotal_G) = 0 then
-            exit('')
-        else
-            exit(StrSubstNo(TwoPlaceHolderErr, QtyTotalPacked_G, QtyTotal_G));
-    end;
-
     local procedure ClearValues(Step_P: Integer)
     begin
         case Step_P of
@@ -891,7 +914,6 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                     ModeWeight_G := false;
                     QtyTotalToPack_G := 0;
                     QtyTotalPacked_G := 0;
-                    QtyTotal_G := 0;
                 end;
             1: // Warenausgang
                 begin
@@ -913,8 +935,6 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                     Clear(Size_GT);
                     //Multiplier_G := 1;
                     ModeWeight_G := false;
-                    QtyEanPacked_G := 0;
-                    QtyEanTotal_G := 0;
                 end;
             3: // EAN oder Gewicht-Barcode
                 begin
@@ -933,8 +953,6 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                     Clear(Size_GT);
                     //Multiplier_G := 1;
                     ModeWeight_G := false;
-                    QtyEanPacked_G := 0;
-                    QtyEanTotal_G := 0;
                 end;
             5: // ungültiger Wert
                 SetError(StrSubstNo(InvalidValueOnePlaceHolderErr, Input_G));
@@ -948,15 +966,11 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         PackageLine_LT: Record "BET FN Package Line";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
     begin
-        QtyEanPacked_G := 0;
-        QtyEanTotal_G := 0;
         QtyTotalToPack_G := 0;
-        QtyTotal_G := 0;
         QtyTotalPacked_G := 0;
 
         if WarehouseShipmentHeader_GT."No." <> '' then begin
             WarehouseShipmentHeader_GT.CalcFields("BET FN Total Quantity Outstd");
-            QtyTotal_G := WarehouseShipmentHeader_GT."BET FN Total Quantity Outstd";
 
             PackageLine_LT.Reset();
             PackageLine_LT.SetCurrentKey("Shipment No.", "Shipment Line No.");
@@ -978,8 +992,6 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
             if WarehouseShipmentLine_LT.FindSet() then
                 repeat
                     WarehouseShipmentLine_LT.CalcFields("BET FN Quantity In Package");
-                    QtyEanPacked_G += WarehouseShipmentLine_LT."BET FN Quantity In Package";
-                    QtyEanTotal_G += WarehouseShipmentLine_LT."Qty. Outstanding";
                 until WarehouseShipmentLine_LT.Next() = 0;
         end;
 
@@ -988,6 +1000,9 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     end;
 
 
+    /// <summary>
+    /// DirectShipmentPosting.
+    /// </summary>
     procedure DirectShipmentPosting()
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -1052,6 +1067,11 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     end;
 
 
+    /// <summary>
+    /// CheckBeforePosting.
+    /// </summary>
+    /// <param name="ShowError_P">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckBeforePosting(ShowError_P: Boolean): Boolean
     var
         PackageHeader_LT: Record "BET FN Package Header";

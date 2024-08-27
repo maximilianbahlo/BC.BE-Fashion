@@ -6,6 +6,9 @@ codeunit 5138692 "BET FN Whse Jnl Reg Print Func"
 {
 
 
+    /// <summary>
+    /// SetCommit.
+    /// </summary>
     procedure SetCommit()
     begin
         // beterna KWE 22.07.2019

@@ -306,15 +306,15 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                         Clear(DimText);
                         Continue := false;
                         repeat
-                            OldDimText := DimText;
+                            OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                             if DimText = '' then
                                 DimText := StrSubstNo(
                                   '%1 %2', DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code")
                             else
                                 DimText :=
-                                  StrSubstNo(
+                                  CopyStr(StrSubstNo(
                                     '%1, %2 %3', DimText,
-                                    DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code");
+                                    DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code"), 1, MaxStrLen(DimText));
                             if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                 DimText := OldDimText;
                                 Continue := true;
@@ -656,15 +656,15 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                             Clear(DimText);
                             Continue := false;
                             repeat
-                                OldDimText := DimText;
+                                OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                 if DimText = '' then
                                     DimText := StrSubstNo(
                                       '%1 %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
                                 else
                                     DimText :=
-                                      StrSubstNo(
+                                      CopyStr(StrSubstNo(
                                         '%1, %2 %3', DimText,
-                                        DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                        DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code"), 1, MaxStrLen(DimText));
                                 if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                     DimText := OldDimText;
                                     Continue := true;
@@ -796,7 +796,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                         // ... FN TB 12.08.14
 
                         // FN TB 22.05.14 ...
-                        ItemReferenceNoCaption_G := FormatDocument.SetText("Sales Line"."Item Reference No." = '', ItemReferenceNoLbl); //beterna LS 07.06.2018
+                        ItemReferenceNoCaption_G := CopyStr(FormatDocument.SetText("Sales Line"."Item Reference No." = '', ItemReferenceNoLbl), 1, MaxStrLen(ItemReferenceNoCaption_G)); //beterna LS 07.06.2018
 
                         if not SizesAssigned_LT.Get("Sales Line"."BET FN Size Run", "Sales Line"."BET FN Size") then
                             Clear(SizesAssigned_LT);
@@ -1407,15 +1407,15 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                                 Clear(DimText);
                                 Continue := false;
                                 repeat
-                                    OldDimText := DimText;
+                                    OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                     if DimText = '' then
                                         DimText := StrSubstNo(
                                           '%1 %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
                                     else
                                         DimText :=
-                                          StrSubstNo(
+                                          CopyStr(StrSubstNo(
                                             '%1, %2 %3', DimText,
-                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code"), 1, MaxStrLen(DimText));
                                     if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                         DimText := OldDimText;
                                         Continue := true;
@@ -1954,15 +1954,15 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                             Clear(DimText);
                             Continue := false;
                             repeat
-                                OldDimText := DimText;
+                                OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                 if DimText = '' then
                                     DimText := StrSubstNo(
                                       '%1 %2', TempPrepmtDimSetEntry."Dimension Code", TempPrepmtDimSetEntry."Dimension Value Code")
                                 else
                                     DimText :=
-                                      StrSubstNo(
+                                      CopyStr(StrSubstNo(
                                         '%1, %2 %3', DimText,
-                                        TempPrepmtDimSetEntry."Dimension Code", TempPrepmtDimSetEntry."Dimension Value Code");
+                                        TempPrepmtDimSetEntry."Dimension Code", TempPrepmtDimSetEntry."Dimension Value Code"), 1, MaxStrLen(DimText));
                                 if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                     DimText := OldDimText;
                                     Continue := true;
@@ -2737,6 +2737,15 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
         VATNoText: Text[80];
         DimText: Text[120];
 
+    /// <summary>
+    /// InitializeRequest.
+    /// </summary>
+    /// <param name="NoOfCopiesFrom">Integer.</param>
+    /// <param name="ShowInternalInfoFrom">Boolean.</param>
+    /// <param name="ArchiveDocumentFrom">Boolean.</param>
+    /// <param name="LogInteractionFrom">Boolean.</param>
+    /// <param name="PrintFrom">Boolean.</param>
+    /// <param name="DisplayAsmInfo">Boolean.</param>
     procedure InitializeRequest(NoOfCopiesFrom: Integer; ShowInternalInfoFrom: Boolean; ArchiveDocumentFrom: Boolean; LogInteractionFrom: Boolean; PrintFrom: Boolean; DisplayAsmInfo: Boolean)
     begin
         NoOfCopies := NoOfCopiesFrom;
@@ -2772,7 +2781,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
         FormatDocument.SetPaymentTerms(PaymentTerms, SalesHeader."Payment Terms Code", SalesHeader."Language Code");
         FormatDocument.SetPaymentTerms(PrepmtPaymentTerms, SalesHeader."Prepmt. Payment Terms Code", SalesHeader."Language Code");
         FormatDocument.SetShipmentMethod(ShipmentMethod, SalesHeader."Shipment Method Code", SalesHeader."Language Code");
-        
+
         FashionLayoutMgt_GC.GetDocumentFooterAsArrayOrPicture(CurrReportNo, SalesHeader."Language Code", SalesHeader."Sell-to Country/Region Code", FooterArray_G, TempTenantMediaFooter_GTT);
 
         VATNoText := FormatDocument.SetText(SalesHeader."VAT Registration No." <> '', VatRegistrationNoLbl);
@@ -2793,15 +2802,24 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
         SalesPurchPersonEMail := Salesperson."E-Mail";
     end;
 
+    /// <summary>
+    /// GetUnitOfMeasureDescr.
+    /// </summary>
+    /// <param name="UOMCode">Code[10].</param>
+    /// <returns>Return value of type Text[10].</returns>
     procedure GetUnitOfMeasureDescr(UOMCode: Code[10]): Text[10]
     var
         UnitOfMeasure: Record "Unit of Measure";
     begin
         if not UnitOfMeasure.Get(UOMCode) then
             exit(UOMCode);
-        exit(UnitOfMeasure.Description);
+        exit(CopyStr(UnitOfMeasure.Description, 1, 10));
     end;
 
+    /// <summary>
+    /// BlanksForIndent.
+    /// </summary>
+    /// <returns>Return value of type Text[10].</returns>
     procedure BlanksForIndent(): Text[10]
     begin
         exit(PadStr('', 2, ' '));

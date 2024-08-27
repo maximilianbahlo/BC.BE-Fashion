@@ -6,6 +6,9 @@ codeunit 5079398 "BET FN Whse Post Shpt Flags"
 {
     SingleInstance = true;
 
+    /// <summary>
+    /// ClearBufferAndFlags.
+    /// </summary>
     procedure ClearBufferAndFlags()
     begin
         Clear(CreateInvoice);
@@ -14,6 +17,9 @@ codeunit 5079398 "BET FN Whse Post Shpt Flags"
         TempSalesHeaderInvoice.DeleteAll();
     end;
 
+    /// <summary>
+    /// DeletePostedBuffers.
+    /// </summary>
     procedure DeletePostedBuffers()
     begin
         TempPostedWhseShipmentHeader.Reset();
@@ -22,11 +28,19 @@ codeunit 5079398 "BET FN Whse Post Shpt Flags"
         TempSalesInvoiceHeader.DeleteAll();
     end;
 
+    /// <summary>
+    /// SetCreateInvoice.
+    /// </summary>
+    /// <param name="CreateInvoice_P">Boolean.</param>
     procedure SetCreateInvoice(CreateInvoice_P: Boolean)
     begin
         CreateInvoice := CreateInvoice_P;
     end;
 
+    /// <summary>
+    /// GetCreateInvoice.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetCreateInvoice(): Boolean
     begin
         exit(CreateInvoice);
@@ -42,21 +56,37 @@ codeunit 5079398 "BET FN Whse Post Shpt Flags"
         PrintDocuments := PrintDocuments_P;
     end;
 
+    /// <summary>
+    /// GetPrintDocuments.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetPrintDocuments(): Boolean
     begin
         exit(PrintDocuments);
     end;
 
+    /// <summary>
+    /// SetExternalDocumentNo.
+    /// </summary>
+    /// <param name="ExternalDocumentNo_P">Code[35].</param>
     procedure SetExternalDocumentNo(ExternalDocumentNo_P: Code[35])
     begin
         ExternalDocumentNo := ExternalDocumentNo_P;
     end;
 
+    /// <summary>
+    /// GetExternalDocumentNo.
+    /// </summary>
+    /// <returns>Return value of type Code[35].</returns>
     procedure GetExternalDocumentNo(): Code[35]
     begin
         exit(ExternalDocumentNo);
     end;
 
+    /// <summary>
+    /// SetSalesInvoiceToPost.
+    /// </summary>
+    /// <param name="TempSalesHeaderCreated">Temporary Record "Sales Header".</param>
     procedure SetSalesInvoiceToPost(TempSalesHeaderCreated: Record "Sales Header" temporary)
     var
         BETFNDocumentSendingMgt: Codeunit "BET FN Document Sending Mgt";
@@ -73,6 +103,10 @@ codeunit 5079398 "BET FN Whse Post Shpt Flags"
             until TempSalesHeaderCreated.Next() = 0;
     end;
 
+    /// <summary>
+    /// GetSalesInvoiceToPost.
+    /// </summary>
+    /// <param name="TempSalesHeaderInvoice_P">Temporary VAR Record "Sales Header".</param>
     procedure GetSalesInvoiceToPost(var TempSalesHeaderInvoice_P: Record "Sales Header" temporary)
     begin
         TempSalesHeaderInvoice.Reset();
@@ -83,6 +117,10 @@ codeunit 5079398 "BET FN Whse Post Shpt Flags"
             until TempSalesHeaderInvoice.Next() = 0;
     end;
 
+    /// <summary>
+    /// SetPostedWhseShipmentHeader.
+    /// </summary>
+    /// <param name="ShippingNo">Code[20].</param>
     procedure SetPostedWhseShipmentHeader(ShippingNo: Code[20])
     begin
         if not TempPostedWhseShipmentHeader.Get(ShippingNo) then begin
@@ -91,6 +129,10 @@ codeunit 5079398 "BET FN Whse Post Shpt Flags"
         end;
     end;
 
+    /// <summary>
+    /// SetSalesInvoiceHeader.
+    /// </summary>
+    /// <param name="LastPostingNo">Code[20].</param>
     procedure SetSalesInvoiceHeader(LastPostingNo: Code[20])
     begin
         if not TempSalesInvoiceHeader.Get(LastPostingNo) then begin

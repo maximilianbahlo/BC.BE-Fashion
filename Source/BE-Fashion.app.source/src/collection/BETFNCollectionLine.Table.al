@@ -529,6 +529,10 @@ table 5138709 "BET FN Collection Line"
     var
         NotFoundErr: Label '%1 %2 not found', Comment = '%1 %2';
 
+    /// <summary>
+    /// CreateItemDummies.
+    /// </summary>
+    /// <param name="CollLine_PT">Record "BET FN Collection Line".</param>
     procedure CreateItemDummies(CollLine_PT: Record "BET FN Collection Line")
     var
         CollHead_LT: Record "BET FN Collection Header";
@@ -568,7 +572,7 @@ table 5138709 "BET FN Collection Line"
                             Div_LT.Get(CollLine_PT."Source Code");
                             Item_LT."BET FN Division" := Div_LT.Code;
                             Div_LT.TestField("Def. No. Series");
-                            NoSeries_L := Div_LT."Def. No. Series";
+                            NoSeries_L := CopyStr(Div_LT."Def. No. Series", 1, MaxStrLen(NoSeries_L));
                         end;
                     CollLine_PT."Source Typ"::Haupwarengruppe:
                         begin
@@ -576,7 +580,7 @@ table 5138709 "BET FN Collection Line"
                             Item_LT."BET FN Division" := MWG_LT.Division;
                             Item_LT."BET FN Main Waregroup" := MWG_LT.Code;
                             MWG_LT.TestField("Def. No. Series");
-                            NoSeries_L := MWG_LT."Def. No. Series";
+                            NoSeries_L := CopyStr(MWG_LT."Def. No. Series", 1, MaxStrLen(NoSeries_L));
                         end;
                     CollLine_PT."Source Typ"::Warengruppe:
                         begin
@@ -591,7 +595,7 @@ table 5138709 "BET FN Collection Line"
                             Item_LT."VAT Prod. Posting Group" := ItemCat_LT."BET FN Def VAT Prod Post Gr";
 
                             ItemCat_LT.TestField("BET FN Def No Series");
-                            NoSeries_L := ItemCat_LT."BET FN Def No Series";
+                            NoSeries_L := CopyStr(ItemCat_LT."BET FN Def No Series", 1, MaxStrLen(NoSeries_L));
                         end;
                 end;
                 Item_LT."No." := NoSeries.GetNextNo(NoSeries_L, WorkDate(), true);
@@ -620,6 +624,12 @@ table 5138709 "BET FN Collection Line"
             end;
     end;
 
+    /// <summary>
+    /// CalcCreatedItems.
+    /// </summary>
+    /// <param name="CollLine_PT">Record "BET FN Collection Line".</param>
+    /// <param name="NosCreated_P">VAR Integer.</param>
+    /// <param name="NosReleased_P">VAR Integer.</param>
     procedure CalcCreatedItems(CollLine_PT: Record "BET FN Collection Line"; var NosCreated_P: Integer; var NosReleased_P: Integer)
     var
         Item_LT: Record Item;

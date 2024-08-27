@@ -6,6 +6,11 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
 {
 
 
+    /// <summary>
+    /// OnItemJnlLineBeforeItemNetChange_FN.
+    /// </summary>
+    /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure OnItemJnlLineBeforeItemNetChange_FN(var ItemJnlLine_PT: Record "Item Journal Line"; var IsHandled_P: Boolean)
     var
         ItemJnlBatch_LT: Record "Item Journal Batch";
@@ -15,6 +20,12 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
             IsHandled_P := true;
     end;
 
+    /// <summary>
+    /// CheckAvailabilityAfterItemNetChange.
+    /// </summary>
+    /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
+    /// <param name="ItemNetChange_P">Decimal.</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure CheckAvailabilityAfterItemNetChange(var ItemJnlLine_PT: Record "Item Journal Line"; var ItemNetChange_P: Decimal; var IsHandled_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -54,6 +65,12 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
         CheckSalesLineAvailability_FN(SalesLine_LT, SalesLine_LT, true);
     end;
 
+    /// <summary>
+    /// CheckSalesLineAvailability_FN.
+    /// </summary>
+    /// <param name="SalesLine_PT">Record "Sales Line".</param>
+    /// <param name="OldSalesLine_PT">Record "Sales Line".</param>
+    /// <param name="SetSalesHeader_P">Boolean.</param>
     procedure CheckSalesLineAvailability_FN(SalesLine_PT: Record "Sales Line"; OldSalesLine_PT: Record "Sales Line"; SetSalesHeader_P: Boolean)
     var
         TempMatrixBuffer_LTT: Record "BET FN Matrix Buffer" temporary;
@@ -124,6 +141,11 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
         end;
     end;
 
+    /// <summary>
+    /// OnBeforePostItemJournalLine_FN.
+    /// </summary>
+    /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
+    /// <param name="TransferLine_PT">Record "Transfer Line".</param>
     procedure OnBeforePostItemJournalLine_FN(var ItemJnlLine_PT: Record "Item Journal Line"; TransferLine_PT: Record "Transfer Line")
     var
         Item_LT: Record Item;
@@ -151,6 +173,12 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
         ItemJnlLine_PT."BET FN Retail Consignment Type" := TransferLine_PT."BET FN Retail Consignment Type";  // BEDAV CZ 12.02.16
     end;
 
+    /// <summary>
+    /// OnAfterCreateItemJnlLine_FN.
+    /// </summary>
+    /// <param name="ItemJournalLine_PT">VAR Record "Item Journal Line".</param>
+    /// <param name="TransferLine_PT">Record "Transfer Line".</param>
+    /// <param name="TransferShipmentLine_PT">Record "Transfer Shipment Line".</param>
     procedure OnAfterCreateItemJnlLine_FN(var ItemJournalLine_PT: Record "Item Journal Line"; TransferLine_PT: Record "Transfer Line"; TransferShipmentLine_PT: Record "Transfer Shipment Line")
     begin
         // beterna CLI 28.06.19
@@ -163,6 +191,12 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
         ItemJournalLine_PT."BET FN New Valuation Price" := ItemJournalLine_PT."BET FN New Gross Sales Pr LCY";
     end;
 
+    /// <summary>
+    /// InsertFashionFieldsForTransferRcpt_FN.
+    /// </summary>
+    /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
+    /// <param name="TransferLine_PT">Record "Transfer Line".</param>
+    /// <param name="TransferReceiptLine_PT">Record "Transfer Receipt Line".</param>
     procedure InsertFashionFieldsForTransferRcpt_FN(var ItemJnlLine_PT: Record "Item Journal Line"; TransferLine_PT: Record "Transfer Line"; TransferReceiptLine_PT: Record "Transfer Receipt Line")
     var
         Item_LT: Record Item;

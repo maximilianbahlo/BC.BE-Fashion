@@ -99,7 +99,7 @@ report 5079284 "BET FN NOS Proposal Fillment"
                 begin
                     NOPropLine_LT.Reset();
                     NOPropLine_LT.SetRange("Document No.", "NOS Proposal Header"."No.");
-                    if NOPropLine_LT.Find('+') then begin
+                    if NOPropLine_LT.FindLast() then begin
                         LineNo_G := NOPropLine_LT."Line No." + 10000;
                         PosNo_G := NOPropLine_LT."Pos.";
                     end else begin

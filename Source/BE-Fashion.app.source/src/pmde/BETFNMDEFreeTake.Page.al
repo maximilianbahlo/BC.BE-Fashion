@@ -283,18 +283,5 @@ page 5407677 "BET FN MDE Free Take"
         DeactivateScan := false;
         UpdateXpansionControls();
     end;
-
-    #region Scan
-
-    /// <summary>
-    /// Sets the scan quantity.
-    /// </summary>
-    /// <param name="Value">The new quantity.</param>
-    local procedure ScanQuantity(Value: Text)
-    begin
-        Evaluate(TempBETFNMDEProcess.Quantity, Value);
-    end;
-
-    #endregion Scan
 }
 

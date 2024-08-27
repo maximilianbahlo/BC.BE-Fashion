@@ -374,12 +374,10 @@ page 5407525 "BET FN Document Search Fashion"
 
     trigger OnAfterGetRecord()
     begin
-        DescriptionIndent := 0;
         TempDocumentSearchBuffer_GTT.Reset();
 
         CurrPage.Caption(DocumentSearchLbl);
 
-        DescriptionOnFormat();
         SourceNoOnFormat();
         DestinationNoOnFormat();
         DestinationNameOnFormat();
@@ -426,7 +424,6 @@ page 5407525 "BET FN Document Search Fashion"
         RespectTallSmall_G: Boolean;
         ShowOnlyOriginallyRoot_G: Boolean;
         ParaTallSmall_G: Code[10];
-        DescriptionIndent: Integer;
         MaxNoOfEntries_G: Integer;
         NoOfDocuments_G: Integer;
         DocumentSearchLbl: Label 'Document Search';
@@ -665,46 +662,80 @@ page 5407525 "BET FN Document Search Fashion"
         end;
     end;
 
+    /// <summary>
+    /// SetCalledFromExternal.
+    /// </summary>
     procedure SetCalledFromExternal()
     begin
         CalledFromExternal_G := true;
     end;
 
+    /// <summary>
+    /// SetItemFilter.
+    /// </summary>
+    /// <param name="ItemFilter_P">Text[1024].</param>
     procedure SetItemFilter(ItemFilter_P: Text[1024])
     begin
         ItemFilter_G := ItemFilter_P;
     end;
 
+    /// <summary>
+    /// SetCustFilter.
+    /// </summary>
+    /// <param name="CustFilter_P">Text[1024].</param>
     procedure SetCustFilter(CustFilter_P: Text[1024])
     begin
         CustFilter_G := CustFilter_P;
     end;
 
+    /// <summary>
+    /// SetVendFilter.
+    /// </summary>
+    /// <param name="VendFilter_P">Text[1024].</param>
     procedure SetVendFilter(VendFilter_P: Text[1024])
     begin
         VendFilter_G := VendFilter_P
     end;
 
+    /// <summary>
+    /// SetSeasonFilter.
+    /// </summary>
+    /// <param name="SeasonFilter_P">Text[1024].</param>
     procedure SetSeasonFilter(SeasonFilter_P: Text[1024])
     begin
         SeasonFilter_G := SeasonFilter_P;
     end;
 
+    /// <summary>
+    /// SetLocationFilter.
+    /// </summary>
+    /// <param name="LocationFilter_P">Text[1024].</param>
     procedure SetLocationFilter(LocationFilter_P: Text[1024])
     begin
         LocationFilter_G := LocationFilter_P;
     end;
 
+    /// <summary>
+    /// SetDocNoFilter.
+    /// </summary>
+    /// <param name="DocNoFilter_P">Text[1024].</param>
     procedure SetDocNoFilter(DocNoFilter_P: Text[1024])
     begin
         DocNoFilter_G := DocNoFilter_P;
     end;
 
+    /// <summary>
+    /// SetSearchArea.
+    /// </summary>
+    /// <param name="SearchArea_P">Option Sales,Purchases.</param>
     procedure SetSearchArea(SearchArea_P: Option Sales,Purchases)
     begin
         SearchArea_G := SearchArea_P;
     end;
 
+    /// <summary>
+    /// FillTempTable.
+    /// </summary>
     procedure FillTempTable()
     begin
         TempDocumentSearchBuffer_GTT.Reset();
@@ -718,12 +749,6 @@ page 5407525 "BET FN Document Search Fashion"
             until Rec.Next() = 0;
 
         if Rec.FindFirst() then;
-    end;
-
-    local procedure DescriptionOnFormat()
-    begin
-        DescriptionIndent := Rec.Indentation;
-        //CurrPage.Description.UPDATEFORECOLOR(GetForeColor());
     end;
 
     local procedure SourceNoOnFormat()
@@ -741,6 +766,11 @@ page 5407525 "BET FN Document Search Fashion"
         //CurrPage."Destination Name".UPDATEFORECOLOR(GetForeColor());
     end;
 
+    /// <summary>
+    /// SetFlowFilters.
+    /// </summary>
+    /// <param name="FieldNo_P">Integer.</param>
+    /// <param name="FilterText_P">Text.</param>
     procedure SetFlowFilters(FieldNo_P: Integer; FilterText_P: Text)
     var
         RecRef_LRR: RecordRef;

@@ -87,7 +87,7 @@ table 5079310 "BET FN Distribution Line Purch"
                 DistribLine_LT.SetRange("Distribution No.", "Distribution No.");
                 DistribLine_LT.SetRange("Line Type", DistribLine_LT."Line Type"::Lot);
                 DistribLine_LT.SetRange("Attached to", "Attached to");
-                if DistribLine_LT.Find('-') and (DistribLine_LT."Packing Units" = 0) then begin
+                if DistribLine_LT.FindFirst() and (DistribLine_LT."Packing Units" = 0) then begin
                     DistribHeader_GT.Get("Allocation Type", "Distribution No.");
 
                     Clear(ItemDistributionMgt_GC);
@@ -1011,6 +1011,11 @@ table 5079310 "BET FN Distribution Line Purch"
         exit(not QtyPurposeLine_LT.IsEmpty());
     end;
 
+    /// <summary>
+    /// FormatValue.
+    /// </summary>
+    /// <param name="Value_P">VAR Code[30].</param>
+    /// <param name="IsQuantity_P">Boolean.</param>
     procedure FormatValue(var Value_P: Code[30]; IsQuantity_P: Boolean)
     var
         DecimalBuffer_L: Decimal;

@@ -8,6 +8,13 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
     var
 
+    /// <summary>
+    /// EnterFromViewTable.
+    /// </summary>
+    /// <param name="BETFNPlanningView">VAR Record "BET FN Planning View".</param>
+    /// <param name="FieldNo_P">Integer.</param>
+    /// <param name="CurrFieldNo">Integer.</param>
+    /// <param name="xBETFNPlanningView">Record "BET FN Planning View".</param>
     procedure EnterFromViewTable(var BETFNPlanningView: Record "BET FN Planning View"; FieldNo_P: Integer; CurrFieldNo: Integer; xBETFNPlanningView: Record "BET FN Planning View")
     var
         BETFNPlanningDocument: Record "BET FN Planning Document";
@@ -58,6 +65,13 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         end;
     end;
 
+    /// <summary>
+    /// StartCalculationPurchasePlan.
+    /// </summary>
+    /// <param name="BETFNPlanningDocument">Record "BET FN Planning Document".</param>
+    /// <param name="BETFNPlanningView">VAR Record "BET FN Planning View".</param>
+    /// <param name="xBETFNPlanningView">Record "BET FN Planning View".</param>
+    /// <param name="CurrFieldNo">Integer.</param>
     procedure StartCalculationPurchasePlan(BETFNPlanningDocument: Record "BET FN Planning Document"; var BETFNPlanningView: Record "BET FN Planning View"; xBETFNPlanningView: Record "BET FN Planning View"; CurrFieldNo: Integer)
     var
         BETFNPlanningViewTotal: Record "BET FN Planning View";
@@ -148,6 +162,10 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
     end;
 
+    /// <summary>
+    /// CalculateClosingInventory.
+    /// </summary>
+    /// <param name="BETFNPlanningView">VAR Record "BET FN Planning View".</param>
     procedure CalculateClosingInventory(var BETFNPlanningView: Record "BET FN Planning View")
     begin
         // VK:
@@ -161,6 +179,10 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
                                                         - BETFNPlanningView."Plan Cost of Sales";
     end;
 
+    /// <summary>
+    /// CalcSingleLimitValues.
+    /// </summary>
+    /// <param name="BETFNPlanningView">VAR Record "BET FN Planning View".</param>
     procedure CalcSingleLimitValues(var BETFNPlanningView: Record "BET FN Planning View")
     begin
         // Rest ausrechnen (entspr. Spalten 'Nettolimit...'):
@@ -180,6 +202,13 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         BETFNPlanningView."Plan Purch. Limit 5" := BETFNPlanningView."Plan Cost Am. Purchase" * BETFNPlanningView."Plan Limit 5 %" / 100;
     end;
 
+    /// <summary>
+    /// StartCalculationSalesPlan.
+    /// </summary>
+    /// <param name="BETFNPlanningDocument">Record "BET FN Planning Document".</param>
+    /// <param name="BETFNPlanningView">VAR Record "BET FN Planning View".</param>
+    /// <param name="xBETFNPlanningView">Record "BET FN Planning View".</param>
+    /// <param name="CurrFieldNo">Integer.</param>
     procedure StartCalculationSalesPlan(BETFNPlanningDocument: Record "BET FN Planning Document"; var BETFNPlanningView: Record "BET FN Planning View"; xBETFNPlanningView: Record "BET FN Planning View"; CurrFieldNo: Integer)
     var
         BETFNPlanningViewTotal: Record "BET FN Planning View";
@@ -194,6 +223,12 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         end;
     end;
 
+    /// <summary>
+    /// CalcTotalAmounts.
+    /// </summary>
+    /// <param name="BETFNPlanningView">Record "BET FN Planning View".</param>
+    /// <param name="BETFNPlanningViewTotal">VAR Record "BET FN Planning View".</param>
+    /// <param name="FieldNo">Integer.</param>
     procedure CalcTotalAmounts(BETFNPlanningView: Record "BET FN Planning View"; var BETFNPlanningViewTotal: Record "BET FN Planning View"; FieldNo: Integer)
     var
         BETFNPlanningValueCube: Record "BET FN Planning Value Cube";
@@ -226,6 +261,10 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         end;
     end;
 
+    /// <summary>
+    /// CheckTotalLimitPercentage.
+    /// </summary>
+    /// <param name="BETFNPlanningView">Record "BET FN Planning View".</param>
     procedure CheckTotalLimitPercentage(BETFNPlanningView: Record "BET FN Planning View")
     var
         ErrorLbl: Label 'Total percentage must be less or equal 100 percent';
@@ -234,6 +273,12 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
             Error(ErrorLbl);
     end;
 
+    /// <summary>
+    /// CalcLinePercentage.
+    /// </summary>
+    /// <param name="BETFNPlanningView">VAR Record "BET FN Planning View".</param>
+    /// <param name="BETFNPlanningDocument">Record "BET FN Planning Document".</param>
+    /// <param name="UpdatePercentage_P">Boolean.</param>
     procedure CalcLinePercentage(var BETFNPlanningView: Record "BET FN Planning View"; BETFNPlanningDocument: Record "BET FN Planning Document"; UpdatePercentage_P: Boolean)
     var
         BETFNPlanningType: Record "BET FN Planning Type";
@@ -279,6 +324,13 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
     end;
 
 
+    /// <summary>
+    /// StartCalculation.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
+    /// <param name="FieldNo_P">Integer.</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
+    /// <param name="PlanView_xRec_VP">Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure StartCalculation(var PlanView_RT: Record "BET FN Planning View"; FieldNo_P: Integer; CurrFieldNo_P: Integer; PlanView_xRec_VP: Record "BET FN Planning View")
     var
@@ -286,72 +338,132 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
     end;
 
+    /// <summary>
+    /// StartCalculationControlDoc.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
+    /// <param name="FieldNo_P">Integer.</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
+    /// <param name="PlanView_xRec_VP">Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure StartCalculationControlDoc(var PlanView_RT: Record "BET FN Planning View"; FieldNo_P: Integer; CurrFieldNo_P: Integer; PlanView_xRec_VP: Record "BET FN Planning View")
     begin
 
     end;
 
+    /// <summary>
+    /// BerechneVK.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
+    /// <param name="CalcClosingInv_P">Boolean.</param>
+    /// <param name="FieldNo_P">Integer.</param>
     [Obsolete('Pending removal', '22.4')]
     procedure BerechneVK(var PlanView_RT: Record "BET FN Planning View"; CalcClosingInv_P: Boolean; FieldNo_P: Integer)
     begin
 
     end;
 
+    /// <summary>
+    /// BerechneEK.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
+    /// <param name="CalcClosingInv_P">Boolean.</param>
     [Obsolete('Pending removal', '22.4')]
     procedure BerechneEK(var PlanView_RT: Record "BET FN Planning View"; CalcClosingInv_P: Boolean)
     begin
 
     end;
 
+    /// <summary>
+    /// BerechneMengen.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
+    /// <param name="CalcClosingInv_P">Boolean.</param>
     [Obsolete('Pending removal', '22.4')]
     procedure BerechneMengen(var PlanView_RT: Record "BET FN Planning View"; CalcClosingInv_P: Boolean)
     begin
 
     end;
 
+    /// <summary>
+    /// BerechneSpannen.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure BerechneSpannen(var PlanView_RT: Record "BET FN Planning View")
     begin
 
     end;
 
+    /// <summary>
+    /// BerechnePreise.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure BerechnePreise(var PlanView_RT: Record "BET FN Planning View")
     begin
 
     end;
 
+    /// <summary>
+    /// Berechne_PÄ_int.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
+    /// <param name="FieldNo_P">Integer.</param>
     [Obsolete('Pending removal', '22.4')]
     procedure "Berechne_PÄ_int"(var PlanView_RT: Record "BET FN Planning View"; FieldNo_P: Integer)
     begin
 
     end;
 
+    /// <summary>
+    /// Berechne_VK_int.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure Berechne_VK_int(var PlanView_RT: Record "BET FN Planning View")
     begin
 
     end;
 
+    /// <summary>
+    /// Berechne_EK_int.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
+    /// <param name="PlanView_xRec_VP">Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure Berechne_EK_int(var PlanView_RT: Record "BET FN Planning View"; PlanView_xRec_VP: Record "BET FN Planning View")
     begin
 
     end;
 
+    /// <summary>
+    /// Berechne_Mengen_int.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
+    /// <param name="PlanView_xRec_VP">Record "BET FN Planning View".</param>
+    /// <param name="FieldNo_P">Integer.</param>
     [Obsolete('Pending removal', '22.4')]
     procedure Berechne_Mengen_int(var PlanView_RT: Record "BET FN Planning View"; PlanView_xRec_VP: Record "BET FN Planning View"; FieldNo_P: Integer)
     begin
 
     end;
 
+    /// <summary>
+    /// SetzeEndbeständeNull.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
+    /// <param name="PlanView_xRec_VP">Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure "SetzeEndbeständeNull"(var PlanView_RT: Record "BET FN Planning View"; PlanView_xRec_VP: Record "BET FN Planning View")
     begin
 
     end;
 
+    /// <summary>
+    /// VKBerechneAusUmsatz.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure VKBerechneAusUmsatz(var PlanView_RT: Record "BET FN Planning View")
     begin
@@ -359,6 +471,10 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
     end;
 
 
+    /// <summary>
+    /// VKBerechneAusWE.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure VKBerechneAusWE(var PlanView_RT: Record "BET FN Planning View")
     begin
@@ -366,30 +482,50 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
     end;
 
 
+    /// <summary>
+    /// EKBerechneAusWE.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure EKBerechneAusWE(var PlanView_RT: Record "BET FN Planning View")
     begin
 
     end;
 
+    /// <summary>
+    /// MengeBerechneAusWE.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure MengeBerechneAusWE(var PlanView_RT: Record "BET FN Planning View")
     begin
 
     end;
 
+    /// <summary>
+    /// PlanKorrekturVK.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure PlanKorrekturVK(var PlanView_RT: Record "BET FN Planning View")
     begin
 
     end;
 
+    /// <summary>
+    /// PlanKorrekturMenge.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure PlanKorrekturMenge(var PlanView_RT: Record "BET FN Planning View")
     begin
 
     end;
 
+    /// <summary>
+    /// PlanPÄVKausWert.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure "PlanPÄVKausWert"(var PlanView_RT: Record "BET FN Planning View")
     begin
@@ -404,95 +540,169 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
     [Obsolete('Pending removal', '22.4')]
 
+    /// <summary>
+    /// PlanSpanneerzUmsatz.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     procedure PlanSpanneerzUmsatz(var PlanView_RT: Record "BET FN Planning View")
     begin
 
     end;
 
+    /// <summary>
+    /// PlanSpannegeplUmsatz.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure PlanSpannegeplUmsatz(var PlanView_RT: Record "BET FN Planning View")
     begin
 
     end;
 
+    /// <summary>
+    /// PlanSpanneLimit.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure PlanSpanneLimit(var PlanView_RT: Record "BET FN Planning View")
     begin
 
     end;
 
+    /// <summary>
+    /// PlanSpanneBestand.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure PlanSpanneBestand(var PlanView_RT: Record "BET FN Planning View")
     begin
 
     end;
 
+    /// <summary>
+    /// PlanSpanneEndbestand.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure PlanSpanneEndbestand(var PlanView_RT: Record "BET FN Planning View")
     begin
 
     end;
 
+    /// <summary>
+    /// BerechneLUG.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure BerechneLUG(var PlanView_RT: Record "BET FN Planning View")
     begin
 
     end;
 
+    /// <summary>
+    /// VJBerechneAlles.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure VJBerechneAlles(var PlanView_RT: Record "BET FN Planning View")
     begin
 
     end;
 
+    /// <summary>
+    /// BerechneSonstigePreise.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure BerechneSonstigePreise(var PlanView_RT: Record "BET FN Planning View")
     begin
 
     end;
 
+    /// <summary>
+    /// RecReset.
+    /// </summary>
+    /// <param name="RecView_RT">VAR Record "BET FN Planning View".</param>
+    /// <param name="xRecView_PT">Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure RecReset(var RecView_RT: Record "BET FN Planning View"; xRecView_PT: Record "BET FN Planning View")
     begin
 
     end;
 
+    /// <summary>
+    /// Berechne_WE_Kalk.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure Berechne_WE_Kalk(var PlanView_RT: Record "BET FN Planning View")
     begin
 
     end;
 
+    /// <summary>
+    /// CheckValidityEK.
+    /// </summary>
+    /// <param name="PlanView_PT">VAR Record "BET FN Planning View".</param>
+    /// <param name="PlanView_xRec_PT">Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure CheckValidityEK(var PlanView_PT: Record "BET FN Planning View"; PlanView_xRec_PT: Record "BET FN Planning View")
     begin
 
     end;
 
+    /// <summary>
+    /// BerechneEKausVKundSP.
+    /// </summary>
+    /// <param name="EK_R">VAR Decimal.</param>
+    /// <param name="VK_P">Decimal.</param>
+    /// <param name="SP_P">Decimal.</param>
     [Obsolete('Pending removal', '22.4')]
     procedure BerechneEKausVKundSP(var EK_R: Decimal; VK_P: Decimal; SP_P: Decimal)
     begin
 
     end;
 
+    /// <summary>
+    /// BerechneVKausEKundSP.
+    /// </summary>
+    /// <param name="VK_R">VAR Decimal.</param>
+    /// <param name="EK_P">Decimal.</param>
+    /// <param name="SP_P">Decimal.</param>
     [Obsolete('Pending removal', '22.4')]
     procedure BerechneVKausEKundSP(var VK_R: Decimal; EK_P: Decimal; SP_P: Decimal)
     begin
 
     end;
 
+    /// <summary>
+    /// BerechneSPausVKundEK.
+    /// </summary>
+    /// <param name="SP_R">VAR Decimal.</param>
+    /// <param name="VK_P">Decimal.</param>
+    /// <param name="EK_P">Decimal.</param>
     [Obsolete('Pending removal', '22.4')]
     procedure BerechneSPausVKundEK(var SP_R: Decimal; VK_P: Decimal; EK_P: Decimal)
     begin
 
     end;
 
+    /// <summary>
+    /// SetPlanDoc.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure SetPlanDoc(PlanDoc_PT: Record "BET FN Planning Document")
     begin
 
     end;
 
+    /// <summary>
+    /// CalcTotalPlanSalesAmount.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
+    /// <param name="UpdatePercentage_P">Boolean.</param>
+    /// <returns>Return value of type Decimal.</returns>
     [Obsolete('Pending removal', '22.4')]
     procedure CalcTotalPlanSalesAmount(var PlanView_RT: Record "BET FN Planning View"; UpdatePercentage_P: Boolean): Decimal
     var
@@ -500,6 +710,10 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
     end;
 
+    /// <summary>
+    /// CalcClosingInventory.
+    /// </summary>
+    /// <param name="PlanView_RT">VAR Record "BET FN Planning View".</param>
     [Obsolete('Pending removal', '22.4')]
     procedure CalcClosingInventory(var PlanView_RT: Record "BET FN Planning View")
     begin

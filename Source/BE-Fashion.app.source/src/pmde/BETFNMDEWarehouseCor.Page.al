@@ -157,7 +157,7 @@ page 5407716 "BET FN MDE Warehouse Cor"
 
                 trigger OnAction()
                 begin
-                    ShowScanResult(Rec);
+                    ShowScanResult();
                 end;
             }
             action("Bin Content")
@@ -452,7 +452,7 @@ page 5407716 "BET FN MDE Warehouse Cor"
         CurrPage.BETFNScanField.Value('');
     end;
 
-    local procedure ShowScanResult(var MDEProcess_PT: Record "BET FN MDE Process")
+    local procedure ShowScanResult()
     var
         MDEPhysInventoryMgt_LC: Codeunit "BET FN MDE Phys Inventory Mgt";
     begin

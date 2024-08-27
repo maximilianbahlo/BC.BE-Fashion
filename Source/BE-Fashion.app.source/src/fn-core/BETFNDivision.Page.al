@@ -166,6 +166,10 @@ page 5079243 "BET FN Division"
             CurrPage.Editable(false);
     end;
 
+    /// <summary>
+    /// GetSelectionFilter.
+    /// </summary>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilter(): Text
     var
         Division_LT: Record "BET FN Division";
@@ -177,6 +181,10 @@ page 5079243 "BET FN Division"
         // ..BEDAV USC 22.07.14
     end;
 
+    /// <summary>
+    /// SetSelection.
+    /// </summary>
+    /// <param name="Division_PT">VAR Record "BET FN Division".</param>
     procedure SetSelection(var Division_PT: Record "BET FN Division")
     begin
         // BEDAV USC 22.07.14

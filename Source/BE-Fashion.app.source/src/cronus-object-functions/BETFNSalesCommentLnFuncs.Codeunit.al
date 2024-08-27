@@ -6,6 +6,13 @@ codeunit 5138708 "BET FN Sales Comment Ln Funcs"
 {
 
 
+    /// <summary>
+    /// CopyDiffDocsCommentLines_FN.
+    /// </summary>
+    /// <param name="FromDocumentType_P">Enum "Sales Comment Document Type".</param>
+    /// <param name="ToDocumentType_P">Enum "Sales Comment Document Type".</param>
+    /// <param name="FromNo_P">Code[20].</param>
+    /// <param name="ToNo_P">Code[20].</param>
     procedure CopyDiffDocsCommentLines_FN(FromDocumentType_P: Enum "Sales Comment Document Type"; ToDocumentType_P: Enum "Sales Comment Document Type"; FromNo_P: Code[20]; ToNo_P: Code[20])
     var
         NewSalesCommentLine_LT: Record "Sales Comment Line";
@@ -50,6 +57,15 @@ codeunit 5138708 "BET FN Sales Comment Ln Funcs"
         end;
     end;
 
+    /// <summary>
+    /// CopyExtCommentLines_FN.
+    /// </summary>
+    /// <param name="FromDocumentType_P">Enum "Sales Comment Document Type".</param>
+    /// <param name="ToDocumentType_P">Enum "Sales Comment Document Type".</param>
+    /// <param name="FromNo_P">Code[20].</param>
+    /// <param name="ToNo_P">Code[20].</param>
+    /// <param name="FromLineNo_P">Integer.</param>
+    /// <param name="ToLineNo_P">Integer.</param>
     procedure CopyExtCommentLines_FN(FromDocumentType_P: Enum "Sales Comment Document Type"; ToDocumentType_P: Enum "Sales Comment Document Type"; FromNo_P: Code[20]; ToNo_P: Code[20]; FromLineNo_P: Integer; ToLineNo_P: Integer)
     var
         NewSalesCommentLine_LT: Record "Sales Comment Line";
@@ -72,6 +88,10 @@ codeunit 5138708 "BET FN Sales Comment Ln Funcs"
             until SalesCommentLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// OnInsert_FN.
+    /// </summary>
+    /// <param name="SalesCommentLine_PT">VAR Record "Sales Comment Line".</param>
     procedure OnInsert_FN(var SalesCommentLine_PT: Record "Sales Comment Line")
     var
         IsHandled: Boolean;

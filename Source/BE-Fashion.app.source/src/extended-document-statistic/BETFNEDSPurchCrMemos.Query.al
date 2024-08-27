@@ -1,3 +1,6 @@
+/// <summary>
+/// Query BET FN EDS Purch. Cr. Memos (ID 5594137).
+/// </summary>
 query 5594137 "BET FN EDS Purch. Cr. Memos"
 {
     // version FN,EDS

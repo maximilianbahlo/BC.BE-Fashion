@@ -26,6 +26,12 @@ codeunit 5079270 "BET FN Item Desc Sync Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CopyDescription2ToItemVariant.
+    /// </summary>
+    /// <param name="Item">Record Item.</param>
+    /// <param name="xItem">Record Item.</param>
+    /// <param name="CurrFieldNo">Integer.</param>
     procedure CopyDescription2ToItemVariant(Item: Record Item; xItem: Record Item; CurrFieldNo: Integer)
     var
         ItemVariant: Record "Item Variant";
@@ -46,18 +52,34 @@ codeunit 5079270 "BET FN Item Desc Sync Mgt"
 
     #region page
 
+    /// <summary>
+    /// SetManualDescriptionFlag.
+    /// </summary>
+    /// <param name="ItemVariant">VAR Record "Item Variant".</param>
+    /// <param name="xItemVariant">Record "Item Variant".</param>
+    /// <param name="CurrFieldNo">Integer.</param>
     procedure SetManualDescriptionFlag(var ItemVariant: Record "Item Variant"; xItemVariant: Record "Item Variant"; CurrFieldNo: Integer)
     begin
         if (ItemVariant.Description <> xItemVariant.Description) and (CurrFieldNo = ItemVariant.FieldNo(Description)) then
             ItemVariant."BET FN Manual Description" := true;
     end;
 
+    /// <summary>
+    /// SetManualDescription2Flag.
+    /// </summary>
+    /// <param name="ItemVariant">VAR Record "Item Variant".</param>
+    /// <param name="xItemVariant">Record "Item Variant".</param>
+    /// <param name="CurrFieldNo">Integer.</param>
     procedure SetManualDescription2Flag(var ItemVariant: Record "Item Variant"; xItemVariant: Record "Item Variant"; CurrFieldNo: Integer)
     begin
         if (ItemVariant."Description 2" <> xItemVariant."Description 2") and (CurrFieldNo = ItemVariant.FieldNo("Description 2")) then
             ItemVariant."BET FN Manual Description 2" := true;
     end;
 
+    /// <summary>
+    /// ResetManualDescription.
+    /// </summary>
+    /// <param name="ItemVariant">VAR Record "Item Variant".</param>
     procedure ResetManualDescription(var ItemVariant: Record "Item Variant")
     var
         ConfirmManagement: Codeunit "Confirm Management";
@@ -73,6 +95,10 @@ codeunit 5079270 "BET FN Item Desc Sync Mgt"
         end;
     end;
 
+    /// <summary>
+    /// ResetManualDescription2.
+    /// </summary>
+    /// <param name="ItemVariant">VAR Record "Item Variant".</param>
     procedure ResetManualDescription2(var ItemVariant: Record "Item Variant")
     var
         ConfirmManagement: Codeunit "Confirm Management";
@@ -88,6 +114,11 @@ codeunit 5079270 "BET FN Item Desc Sync Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CopyItemDescriptionsToItemVariant.
+    /// </summary>
+    /// <param name="ItemVariant">VAR Record "Item Variant".</param>
+    /// <param name="DescriptionFieldID">Integer.</param>
     procedure CopyItemDescriptionsToItemVariant(var ItemVariant: Record "Item Variant"; DescriptionFieldID: Integer)
     var
         Item: Record Item;

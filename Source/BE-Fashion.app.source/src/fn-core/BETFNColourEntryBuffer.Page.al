@@ -145,7 +145,6 @@ page 5232544 "BET FN Colour Entry Buffer"
         PurchaseLine_GT: Record "Purchase Line";
         VendorColourVisible_G: Boolean;
         ItemNo_G: Code[20];
-        OrderNo_G: Code[20];
 
     trigger OnAfterGetRecord()
     var
@@ -158,6 +157,10 @@ page 5232544 "BET FN Colour Entry Buffer"
         SetVisibility(Rec); // BEDAV THK 30.12.15
     end;
 
+    /// <summary>
+    /// SetColours.
+    /// </summary>
+    /// <param name="ColourEntryBuffer_PT">VAR Record "BET FN Colour Entry Buffer".</param>
     procedure SetColours(var ColourEntryBuffer_PT: Record "BET FN Colour Entry Buffer")
     begin
         Rec.Reset();
@@ -174,6 +177,10 @@ page 5232544 "BET FN Colour Entry Buffer"
         CurrPage.Update(false);
     end;
 
+    /// <summary>
+    /// GetColours.
+    /// </summary>
+    /// <param name="ColourEntryBuffer_PT">VAR Record "BET FN Colour Entry Buffer".</param>
     procedure GetColours(var ColourEntryBuffer_PT: Record "BET FN Colour Entry Buffer")
     begin
         ColourEntryBuffer_PT.Reset();
@@ -188,14 +195,23 @@ page 5232544 "BET FN Colour Entry Buffer"
             until Rec.Next() = 0;
     end;
 
+    /// <summary>
+    /// SetItem.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
     procedure SetItem(ItemNo_P: Code[20])
     begin
         ItemNo_G := ItemNo_P;
     end;
 
+    /// <summary>
+    /// SetOrderNo.
+    /// </summary>
+    /// <param name="OrderNo_P">Code[20].</param>
+    [Obsolete('#33100 Pending removal - procedure will be removed in future', '24.4')]
     procedure SetOrderNo(OrderNo_P: Code[20])
     begin
-        OrderNo_G := OrderNo_P;
+        //OrderNo_G := OrderNo_P;
     end;
 
     local procedure SetVisibility(ColourEntryBuffer_PT: Record "BET FN Colour Entry Buffer")
@@ -207,6 +223,10 @@ page 5232544 "BET FN Colour Entry Buffer"
             VendorColourVisible_G := Vendor_LT."BET FN Use Vendor Colours";
     end;
 
+    /// <summary>
+    /// SetPurchline.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">Record "Purchase Line".</param>
     procedure SetPurchline(PurchaseLine_PT: Record "Purchase Line")
     begin
         PurchaseLine_GT := PurchaseLine_PT;

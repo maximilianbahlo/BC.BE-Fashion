@@ -6,6 +6,11 @@ codeunit 5138725 "BET FN Whse Activ Hdr Func"
 {
 
 
+    /// <summary>
+    /// UpdateLines_FN.
+    /// </summary>
+    /// <param name="WarehouseActivityHeader_PT">Record "Warehouse Activity Header".</param>
+    /// <param name="FieldNo_P">Integer.</param>
     procedure UpdateLines_FN(WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; FieldNo_P: Integer)
     var
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";

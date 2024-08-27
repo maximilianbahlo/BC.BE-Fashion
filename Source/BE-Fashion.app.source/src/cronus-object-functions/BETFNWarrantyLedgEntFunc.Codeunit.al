@@ -6,6 +6,10 @@ codeunit 5232559 "BET FN Warranty Ledg Ent Func"
 {
 
 
+    /// <summary>
+    /// SetVendorItemNoToUppercase.
+    /// </summary>
+    /// <param name="WarrantyLedgerEntry_PT">VAR Record "Warranty Ledger Entry".</param>
     [Obsolete('#30470', '23.4')]
     procedure SetVendorItemNoToUppercase(var WarrantyLedgerEntry_PT: Record "Warranty Ledger Entry")
     begin

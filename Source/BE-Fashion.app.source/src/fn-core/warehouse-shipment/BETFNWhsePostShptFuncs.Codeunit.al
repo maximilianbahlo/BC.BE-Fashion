@@ -8,6 +8,10 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     var
         BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags";
 
+    /// <summary>
+    /// CheckBeforePosting.
+    /// </summary>
+    /// <param name="WarehouseShipmentLine_PT">VAR Record "Warehouse Shipment Line".</param>
     procedure CheckBeforePosting(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -208,6 +212,10 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         PostedWhseShipmentHeader_PT."BET FN In-house Collection" := WhseShptHeader_PT."BET FN In-house Collection";
     end;
 
+    /// <summary>
+    /// AfterPostWhseShipment_FN.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">VAR Record "Warehouse Shipment Header".</param>
     procedure AfterPostWhseShipment_FN(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         PostedWhseShpmtHeader_LT: Record "Posted Whse. Shipment Header";
@@ -317,6 +325,11 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         OnAfterCheckPackageQuantityIsQtyToShip(WarehouseShipmentLine);
     end;
 
+    /// <summary>
+    /// FillFNFieldsInPostedWhseShptLine.
+    /// </summary>
+    /// <param name="PostedWhseShptLine_PT">VAR Record "Posted Whse. Shipment Line".</param>
+    /// <param name="WhseShptLine_PT">Record "Warehouse Shipment Line".</param>
     procedure FillFNFieldsInPostedWhseShptLine(var PostedWhseShptLine_PT: Record "Posted Whse. Shipment Line"; WhseShptLine_PT: Record "Warehouse Shipment Line")
     begin
         // beterna SKe 12.05.2020
@@ -366,6 +379,10 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
             DeleteWhseShptLine_P := true;
     end;
 
+    /// <summary>
+    /// FillWhseShpmtLineFields.
+    /// </summary>
+    /// <param name="WarehouseShipmentLine_PT">VAR Record "Warehouse Shipment Line".</param>
     procedure FillWhseShpmtLineFields(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line")
     var
         SalesLine_LT: Record "Sales Line";
@@ -433,6 +450,9 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
             BETFNWarehouseJnlLnBuf.FashionWhsePostingForWhseShipment_FN(PostedWhseShipmentLine, TempTrackingSpecification, IsHandled);
     end;
 
+    /// <summary>
+    /// ShowErrorForWrongPostingCodeunit.
+    /// </summary>
     procedure ShowErrorForWrongPostingCodeunit()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -552,6 +572,9 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
             BETFNWhsePostShptFlags.SetSalesInvoiceToPost(TempSalesHeaderCreated);
     end;
 
+    /// <summary>
+    /// PostSalesInvoice.
+    /// </summary>
     procedure PostSalesInvoice()
     var
         TempSalesHeaderInvoice: Record "Sales Header" temporary;
@@ -611,6 +634,10 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         end;
     end;
 
+    /// <summary>
+    /// OverwriteExternalDocNo.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
     procedure OverwriteExternalDocNo(var SalesHeader: Record "Sales Header")
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -621,6 +648,10 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
             SalesHeader."External Document No." := BETFNWhsePostShptFlags.GetExternalDocumentNo();
     end;
 
+    /// <summary>
+    /// CheckNumberOfWhseShipmentLines.
+    /// </summary>
+    /// <param name="WarehouseShipmentLine">VAR Record "Warehouse Shipment Line".</param>
     procedure CheckNumberOfWhseShipmentLines(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
     var
         SalesLine: Record "Sales Line";

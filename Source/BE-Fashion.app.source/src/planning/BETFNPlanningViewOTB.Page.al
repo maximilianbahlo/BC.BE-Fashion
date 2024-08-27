@@ -44,6 +44,7 @@ page 5138669 "BET FN Planning View OTB"
                 {
                     ToolTip = 'Specifies the Fixed Block.';
                     Caption = 'Calculate';
+                    OptionCaption = 'Wertplanung (VK fix),Wertplanung (EK fix),Wertplanung (Kalk. fix),Mengenplanung (Werte fix),Mengenplanung (Preise fix)';
 
                     trigger OnValidate()
                     begin
@@ -1374,8 +1375,6 @@ page 5138669 "BET FN Planning View OTB"
 
     trigger OnModifyRecord(): Boolean
     begin
-        UndoEnable_G := true;
-        RedoEnable_G := false;
         Rec.Changed := true;
     end;
 
@@ -1385,8 +1384,6 @@ page 5138669 "BET FN Planning View OTB"
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
         ConfirmManagement: Codeunit "Confirm Management";
-        time1_L: DateTime;
-        time2_L: DateTime;
         // msg_L: Text[250];
         UpdateDocumentQst: Label 'Document still not updated.\Update document now?';
     begin
@@ -1420,9 +1417,6 @@ page 5138669 "BET FN Planning View OTB"
             CurrPage.Caption(CurrPage.Caption() + ' - ' + PlanDoc_LT."Purchaser Name");
         end;
 
-
-        time1_L := CurrentDateTime();
-
         //### beim Öffnen fragen, ob der Beleg komplett aktualisiert werden soll
         //### wenn ja: alles durchlaufen...
         //###   - Vorjahreszahlen holen
@@ -1442,10 +1436,8 @@ page 5138669 "BET FN Planning View OTB"
         end;
         */
         if PlanDoc_LT."Last Update Control Doc." = 0DT then
-            if ConfirmManagement.GetResponse(StrSubstNo(UpdateDocumentQst, PlanDoc_LT."Last Update Control Doc."), false) then
+            if ConfirmManagement.GetResponse(UpdateDocumentQst, false) then
                 UpdateOTB();
-
-        time2_L := CurrentDateTime();
 
         //Message('Dauer Aktualisierung Kontrollbeleg: %1', time2_L - time1_L);    // TEST
 
@@ -1473,6 +1465,7 @@ page 5138669 "BET FN Planning View OTB"
         PlanDocFilterMgmt_GC: Codeunit "BET FN Planning Doc Fltr Mgt";
         DateFilterActivated_G: Boolean;
         DocHasDateLevel_G: Boolean;
+
         Editable001_G: Boolean;
         Editable002_G: Boolean;
         Editable003_G: Boolean;
@@ -1515,8 +1508,6 @@ page 5138669 "BET FN Planning View OTB"
         Editable040_G: Boolean;
         Editable041_G: Boolean;
         Editable042_G: Boolean;
-        FixedEditable_G: Boolean;
-        // Visible320_G: Boolean;
         I1Visible_G: Boolean;
         I2Visible_G: Boolean;
         I3Visible_G: Boolean;
@@ -1526,10 +1517,8 @@ page 5138669 "BET FN Planning View OTB"
         LevelDownEnable_G: Boolean;
         LevelUpEnable_G: Boolean;
         PrevNextEnabled_G: Boolean;
-        RedoEnable_G: Boolean;
         ShowDate_G: Boolean;
         ShowDateDescription_G: Boolean;
-        UndoEnable_G: Boolean;
         Visible001_G: Boolean;
         Visible002_G: Boolean;
         Visible003_G: Boolean;
@@ -1646,12 +1635,11 @@ page 5138669 "BET FN Planning View OTB"
         Visible317_G: Boolean;
         Visible318_G: Boolean;
         Visible319_G: Boolean;
-        IndexLevel_G: Integer;
         QuickAccess_G: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6;
         DescrOptions_G: array[6] of Option "Code",Description,Both;
         FixedBlock_G: Option "Wertplanung (VK fix)","Wertplanung (EK fix)","Wertplanung (Kalk. fix)","Mengenplanung (Werte fix)","Mengenplanung (Preise fix)";
         DateDescription_G: Text;
-        DateFilter_G: Text;
+        DateFilter_G: Text[1024];
         DescrArray_G: array[6] of Text;
         FilterText_G: Text;
         IndexFilterArray_G: array[10] of Text;
@@ -1662,6 +1650,10 @@ page 5138669 "BET FN Planning View OTB"
         CaptionArray_G: array[50] of Text[50];
         IndexCaption_G: array[6] of Text[50];
 
+    /// <summary>
+    /// UpdateLayout.
+    /// </summary>
+    /// <param name="PlanDocLevel_PT">Record "BET FN Planning Document Level".</param>
     procedure UpdateLayout(PlanDocLevel_PT: Record "BET FN Planning Document Level")
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -1986,6 +1978,9 @@ page 5138669 "BET FN Planning View OTB"
         CurrPage.TotalSubform.Page.SetLayout(PlanDocLevel_PT, PlanDoc_LT);
     end;
 
+    /// <summary>
+    /// ShowDim.
+    /// </summary>
     procedure ShowDim()
     var
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
@@ -1993,6 +1988,9 @@ page 5138669 "BET FN Planning View OTB"
         PlanFunctions_LC.ShowDim(Rec."Planning Document No.", Rec."Planning Document Level", IndexCaption_G);
     end;
 
+    /// <summary>
+    /// UpdateFiltertext.
+    /// </summary>
     procedure UpdateFiltertext()
     var
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
@@ -2000,6 +1998,9 @@ page 5138669 "BET FN Planning View OTB"
         PlanFunctions_LC.UpdateFilterText(FilterText_G, IndexTextArray_G, IndexFilterArray_G, Rec.FieldCaption(Date), DateFilter_G, DateFilterActivated_G);
     end;
 
+    /// <summary>
+    /// UpdateLeveltext.
+    /// </summary>
     procedure UpdateLeveltext()
     var
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
@@ -2007,6 +2008,9 @@ page 5138669 "BET FN Planning View OTB"
         PlanFunctions_LC.UpdateLevelText(LevelText_G, IndexTextArray_G, DateFilterActivated_G, QuickAccess_G, Rec.FieldCaption(Date));
     end;
 
+    /// <summary>
+    /// GetIndexText.
+    /// </summary>
     procedure GetIndexText()
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -2023,9 +2027,12 @@ page 5138669 "BET FN Planning View OTB"
         IndexTextArray_G[4] := PlanDocLevel_LT."Index Code 4";
         IndexTextArray_G[5] := PlanDocLevel_LT."Index Code 5";
         IndexTextArray_G[6] := PlanDocLevel_LT."Index Code 6";
-        IndexLevel_G := PlanDocLevel_LT."Planning Document Level Index";
     end;
 
+    /// <summary>
+    /// ChangeLevel.
+    /// </summary>
+    /// <param name="Direction_P">Integer.</param>
     procedure ChangeLevel(Direction_P: Integer)
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -2051,6 +2058,9 @@ page 5138669 "BET FN Planning View OTB"
         end;
     end;
 
+    /// <summary>
+    /// LockFilters.
+    /// </summary>
     procedure LockFilters()
     var
         Int_L: Integer;
@@ -2069,6 +2079,11 @@ page 5138669 "BET FN Planning View OTB"
         Rec.SetRange("Planning Document Level");
     end;
 
+    /// <summary>
+    /// CheckLevelExist.
+    /// </summary>
+    /// <param name="Direction_P">Integer.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckLevelExist(Direction_P: Integer): Boolean
     var
         PlanDocMgt_LC: Codeunit "BET FN Planning Document Mgt";
@@ -2076,14 +2091,20 @@ page 5138669 "BET FN Planning View OTB"
         exit(PlanDocMgt_LC.CheckLevelExist(Rec, Direction_P));
     end;
 
+    /// <summary>
+    /// SetfilterValues.
+    /// </summary>
     procedure SetfilterValues()
     begin
         PlanDocFilterMgmt_GC.SetFilterValues(IndexFilterArray_G,
                                              DateFilterActivated_G,
-                                             DateFilter_G,
+                                            DateFilter_G,
                                              QuickAccess_G);
     end;
 
+    /// <summary>
+    /// GetfilterValues.
+    /// </summary>
     procedure GetfilterValues()
     var
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
@@ -2097,6 +2118,9 @@ page 5138669 "BET FN Planning View OTB"
         PlanFunctions_LC.SetCurrentFiltersToRec(Rec, IndexFilterArray_G, DateFilterActivated_G, DateFilter_G);
     end;
 
+    /// <summary>
+    /// EditFilters.
+    /// </summary>
     procedure EditFilters()
     begin
         Rec.FilterGroup(2);
@@ -2115,6 +2139,10 @@ page 5138669 "BET FN Planning View OTB"
         SetLevelButtons();
     end;
 
+    /// <summary>
+    /// QuickAccessFilter.
+    /// </summary>
+    /// <param name="Direction_P">Integer.</param>
     procedure QuickAccessFilter(Direction_P: Integer)
     var
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
@@ -2133,6 +2161,9 @@ page 5138669 "BET FN Planning View OTB"
         end;
     end;
 
+    /// <summary>
+    /// CalcTopDown.
+    /// </summary>
     procedure CalcTopDown()
     var
         PlanView_LT: Record "BET FN Planning View";
@@ -2158,6 +2189,10 @@ page 5138669 "BET FN Planning View OTB"
         end;
     end;
 
+    /// <summary>
+    /// CalculateSummary.
+    /// </summary>
+    /// <param name="PlanView_PT">Record "BET FN Planning View".</param>
     procedure CalculateSummary(PlanView_PT: Record "BET FN Planning View")
     var
         TempPlanView_LTT: Record "BET FN Planning View" temporary;
@@ -2171,6 +2206,9 @@ page 5138669 "BET FN Planning View OTB"
         CurrPage.TotalSubform.Page.SetTempTable(TempPlanView_LTT);
     end;
 
+    /// <summary>
+    /// UpdateLines.
+    /// </summary>
     procedure UpdateLines()
     var
         PlanView_LT: Record "BET FN Planning View";
@@ -2184,6 +2222,9 @@ page 5138669 "BET FN Planning View OTB"
         PlanDocMgmt_LC.UpdateViewData(PlanView_LT);
     end;
 
+    /// <summary>
+    /// SetLevelButtons.
+    /// </summary>
     procedure SetLevelButtons()
     begin
         //### Ebenen-Buttons aktualisieren
@@ -2198,6 +2239,9 @@ page 5138669 "BET FN Planning View OTB"
             LevelUpEnable_G := true;
     end;
 
+    /// <summary>
+    /// GetReferenceValues.
+    /// </summary>
     procedure GetReferenceValues()
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -2214,6 +2258,9 @@ page 5138669 "BET FN Planning View OTB"
                     CalcRefValue_LC.CalcReferenceValueCube(PlanDoc_LT);
     end;
 
+    /// <summary>
+    /// SetFixed.
+    /// </summary>
     procedure SetFixed()
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -2246,9 +2293,9 @@ page 5138669 "BET FN Planning View OTB"
             1: // FixedBlock::"Menge und EK" :
                 begin
                     SetQuantityEditable(false);
-                    SetCostValueEditable(false);
-                    SetUnitPriceEditable(false);
+                    SetSalesValueEditable(false);
                     SetSalesPriceEditable(false);
+                    SetUnitPriceEditable(false);
                     PlanDoc_LT.Margin := PlanDoc_LT.Margin::"Sales Value";
                     PlanDoc_LT."Sales Value" := PlanDoc_LT."Sales Value"::"Sales Price";
                     PlanDoc_LT."Sales Price" := PlanDoc_LT."Sales Price"::"Sales Value";
@@ -2292,6 +2339,9 @@ page 5138669 "BET FN Planning View OTB"
         PlanDoc_LT.Modify();
     end;
 
+    /// <summary>
+    /// GetFixed.
+    /// </summary>
     procedure GetFixed()
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -2345,6 +2395,11 @@ page 5138669 "BET FN Planning View OTB"
         end;
     end;
 
+    /// <summary>
+    /// SetQuantityEditable.
+    /// </summary>
+    /// <param name="Editable_P">Boolean.</param>
+    [Obsolete('#32685 Pending removal - procedure will be removed in future', '24.4')]
     procedure SetQuantityEditable(Editable_P: Boolean)
     begin
         Editable001_G := Editable_P;    //"PlanMengeUmsatzEntw%
@@ -2357,6 +2412,11 @@ page 5138669 "BET FN Planning View OTB"
         Editable008_G := Editable_P;    //"Plan Menge DS-Bestand
     end;
 
+    /// <summary>
+    /// SetSalesPriceEditable.
+    /// </summary>
+    /// <param name="Editable_P">Boolean.</param>
+    [Obsolete('#32685 Pending removal - procedure will be removed in future', '24.4')]
     procedure SetSalesPriceEditable(Editable_P: Boolean)
     begin
         Editable009_G := Editable_P;    //"Plan d.VKP Umsatz
@@ -2366,6 +2426,11 @@ page 5138669 "BET FN Planning View OTB"
         Editable013_G := Editable_P;    //"Plan d.VKP Endbestand
     end;
 
+    /// <summary>
+    /// SetUnitPriceEditable.
+    /// </summary>
+    /// <param name="Editable_P">Boolean.</param>
+    [Obsolete('#32685 Pending removal - procedure will be removed in future', '24.4')]
     procedure SetUnitPriceEditable(Editable_P: Boolean)
     begin
         Editable014_G := Editable_P;    //PlandEKPAnfangsbestand
@@ -2374,6 +2439,11 @@ page 5138669 "BET FN Planning View OTB"
         Editable017_G := Editable_P;    //"Plan d.EKP Umsatz
     end;
 
+    /// <summary>
+    /// SetSalesValueEditable.
+    /// </summary>
+    /// <param name="Editable_P">Boolean.</param>
+    [Obsolete('#32685 Pending removal - procedure will be removed in future', '24.4')]
     procedure SetSalesValueEditable(Editable_P: Boolean)
     begin
         Editable018_G := Editable_P;    //"Plan VK Lageränderung
@@ -2389,6 +2459,11 @@ page 5138669 "BET FN Planning View OTB"
         Editable028_G := Editable_P;    //"Plan VK DS-Bestand
     end;
 
+    /// <summary>
+    /// SetCostValueEditable.
+    /// </summary>
+    /// <param name="Editable_P">Boolean.</param>
+    [Obsolete('#32685 Pending removal - procedure will be removed in future', '24.4')]
     procedure SetCostValueEditable(Editable_P: Boolean)
     begin
         Editable029_G := Editable_P;    //"Plan EK Anfangsbestand
@@ -2400,6 +2475,11 @@ page 5138669 "BET FN Planning View OTB"
         Editable035_G := Editable_P;    //"Plan EK DS-Bestand
     end;
 
+    /// <summary>
+    /// SetMarginEditable.
+    /// </summary>
+    /// <param name="Editable_P">Boolean.</param>
+    [Obsolete('#32685 Pending removal - procedure will be removed in future', '24.4')]
     procedure SetMarginEditable(Editable_P: Boolean)
     begin
         Editable036_G := Editable_P;    //"Plan Sp% Umsatz mit PÄ
@@ -2411,6 +2491,9 @@ page 5138669 "BET FN Planning View OTB"
         Editable042_G := Editable_P;    //"Plan Sp% Umsatz Abw.
     end;
 
+    /// <summary>
+    /// SetRefCaptions.
+    /// </summary>
     procedure SetRefCaptions()
     var
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
@@ -2467,6 +2550,9 @@ page 5138669 "BET FN Planning View OTB"
 
     end;
 
+    /// <summary>
+    /// ChangeDateLevel.
+    /// </summary>
     procedure ChangeDateLevel()
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -2510,8 +2596,6 @@ page 5138669 "BET FN Planning View OTB"
                         Clear(IndexFilterArray_G[6]);
                 end;
 
-        FixedEditable_G := (not DateFilterActivated_G);
-
         SetfilterValues();
         GetfilterValues();
         GetIndexText();
@@ -2522,6 +2606,9 @@ page 5138669 "BET FN Planning View OTB"
         CurrPage.Update(false);
     end;
 
+    /// <summary>
+    /// ChangeLayout.
+    /// </summary>
     procedure ChangeLayout()
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -2543,6 +2630,9 @@ page 5138669 "BET FN Planning View OTB"
         end;
     end;
 
+    /// <summary>
+    /// UpdateLineColour.
+    /// </summary>
     procedure UpdateLineColour()
     begin
         //### Umschalten zwischen rot und blau, wenn Zeile geändert wurde:
@@ -2552,6 +2642,9 @@ page 5138669 "BET FN Planning View OTB"
             LineChangedStyle_G := 'StandardAccent';
     end;
 
+    /// <summary>
+    /// ShowDateColumns.
+    /// </summary>
     procedure ShowDateColumns()
     begin
         //### entweder normales Datum oder alternativen Datumstext anzeigen:
@@ -2564,6 +2657,9 @@ page 5138669 "BET FN Planning View OTB"
         end;
     end;
 
+    /// <summary>
+    /// SetLineFixed.
+    /// </summary>
     procedure SetLineFixed()
     var
         PLFunctions_LC: Codeunit "BET FN Planning Functions";
@@ -2573,6 +2669,9 @@ page 5138669 "BET FN Planning View OTB"
         CurrPage.Update(false);
     end;
 
+    /// <summary>
+    /// CheckValidateActualLine.
+    /// </summary>
     procedure CheckValidateActualLine()
     var
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
@@ -2585,6 +2684,9 @@ page 5138669 "BET FN Planning View OTB"
         CurrPage.Update();
     end;
 
+    /// <summary>
+    /// UpdateOTB.
+    /// </summary>
     procedure UpdateOTB()
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -2603,6 +2705,9 @@ page 5138669 "BET FN Planning View OTB"
         CurrPage.Update();
     end;
 
+    /// <summary>
+    /// CalcPlanningValues.
+    /// </summary>
     procedure CalcPlanningValues()
     var
         PlanDoc_LT: Record "BET FN Planning Document";

@@ -220,6 +220,10 @@ page 5407832 "BET FN Get Purchase Comp Lns"
             DocumentNoHideValue_G := true;
     end;
 
+    /// <summary>
+    /// GetTemporayTable.
+    /// </summary>
+    /// <param name="TEMPPurchaseCompLine_PTT">Temporary VAR Record "BET FN Purchase Component Line".</param>
     procedure GetTemporayTable(var TEMPPurchaseCompLine_PTT: Record "BET FN Purchase Component Line" temporary)
     begin
 

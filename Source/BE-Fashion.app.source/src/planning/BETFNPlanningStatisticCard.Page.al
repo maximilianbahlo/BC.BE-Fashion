@@ -330,6 +330,9 @@ page 5138664 "BET FN Planning Statistic Card"
         MainWGFilter_G: Text;
         SeasonFilter_G: Text;
 
+    /// <summary>
+    /// UpdateValues.
+    /// </summary>
     procedure UpdateValues()
     begin
         TempPlanStat_GTT.Reset();

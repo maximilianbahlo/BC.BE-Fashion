@@ -5,6 +5,12 @@
 codeunit 5232588 "BET FN Return Shpt Ln Funcs"
 {
 
+    /// <summary>
+    /// SetVendorItemNoToUppercase.
+    /// </summary>
+    /// <param name="ReturnShipmentLine_PT">VAR Record "Return Shipment Line".</param>
+    /// <param name="xReturnShipmentLine_PT">VAR Record "Return Shipment Line".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     [Obsolete('#30470', '23.4')]
     procedure SetVendorItemNoToUppercase(var ReturnShipmentLine_PT: Record "Return Shipment Line"; var xReturnShipmentLine_PT: Record "Return Shipment Line"; CurrFieldNo_P: Integer)
     begin
@@ -13,6 +19,11 @@ codeunit 5232588 "BET FN Return Shpt Ln Funcs"
         ReturnShipmentLine_PT."Vendor Item No." := UpperCase(ReturnShipmentLine_PT."Vendor Item No.");
     end;
 
+    /// <summary>
+    /// FillFNFieldsFromReturnShipmentLine.
+    /// </summary>
+    /// <param name="ReturnShipmentLine_PT">VAR Record "Return Shipment Line".</param>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
     procedure FillFNFieldsFromReturnShipmentLine(var ReturnShipmentLine_PT: Record "Return Shipment Line"; var PurchaseLine_PT: Record "Purchase Line")
     var
         PurchaseHeader_LT: Record "Purchase Header";

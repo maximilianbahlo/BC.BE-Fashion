@@ -6,6 +6,12 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
 {
 
 
+    /// <summary>
+    /// ChartDescription_FN.
+    /// </summary>
+    /// <param name="ChartDefinition_PT">Record "Chart Definition".</param>
+    /// <param name="ChartDescription_P">VAR Text.</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure ChartDescription_FN(ChartDefinition_PT: Record "Chart Definition"; var ChartDescription_P: Text; var IsHandled_P: Boolean)
     var
         AvgPicksPerPeriodDescriptionTxt_Lbl: Label 'This chart shows the average count of picks in the selected period.';
@@ -56,6 +62,12 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         end;
     end;
 
+    /// <summary>
+    /// DataPointClicked_FN.
+    /// </summary>
+    /// <param name="BusinessChartBuffer_PT">VAR Record "Business Chart Buffer".</param>
+    /// <param name="ChartDefinition_PT">VAR Record "Chart Definition".</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure DataPointClicked_FN(var BusinessChartBuffer_PT: Record "Business Chart Buffer"; var ChartDefinition_PT: Record "Chart Definition"; var IsHandled_P: Boolean)
     var
         AdvicedBoxesChartMgt_LC: Codeunit "BET FN Adviced Boxes Chart Mgt";
@@ -106,6 +118,9 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         end;
     end;
 
+    /// <summary>
+    /// PopulateChartDefinitionTable_FN.
+    /// </summary>
     procedure PopulateChartDefinitionTable_FN()
     var
         AvgPicksPerPeriodNameTxt_Lbl: Label 'Avg. Picks by Period';
@@ -127,6 +142,12 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         InsertChartDefinition_FN(Codeunit::"BET FN Avg. Pick Chart Mgt.", AvgPicksPerPeriodNameTxt_Lbl);
     end;
 
+    /// <summary>
+    /// SetPeriodLength_FN.
+    /// </summary>
+    /// <param name="ChartDefinition_PT">Record "Chart Definition".</param>
+    /// <param name="PeriodLength_P">Option.</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure SetPeriodLength_FN(ChartDefinition_PT: Record "Chart Definition"; PeriodLength_P: Option; var IsHandled_P: Boolean)
     var
         UserChartPeriodSetup_LT: Record "BET FN User Chart Period Setup";
@@ -161,6 +182,13 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         end;
     end;
 
+    /// <summary>
+    /// UpdateChart_FN.
+    /// </summary>
+    /// <param name="ChartDefinition_PT">VAR Record "Chart Definition".</param>
+    /// <param name="BusinessChartBuffer_PT">VAR Record "Business Chart Buffer".</param>
+    /// <param name="Period_P">Option.</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure UpdateChart_FN(var ChartDefinition_PT: Record "Chart Definition"; var BusinessChartBuffer_PT: Record "Business Chart Buffer"; Period_P: Option; var IsHandled_P: Boolean)
     var
         UserChartPeriodSetup_LT: Record "BET FN User Chart Period Setup";
@@ -224,6 +252,12 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         end;
     end;
 
+    /// <summary>
+    /// UpdateNextPrevious_FN.
+    /// </summary>
+    /// <param name="ChartDefinition_PT">VAR Record "Chart Definition".</param>
+    /// <param name="UpdateNextPrevious_P">VAR Boolean.</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure UpdateNextPrevious_FN(var ChartDefinition_PT: Record "Chart Definition"; var UpdateNextPrevious_P: Boolean; var IsHandled_P: Boolean)
     begin
         // beterna CLI 20.05.19
@@ -240,6 +274,13 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         end;
     end;
 
+    /// <summary>
+    /// UpdateStatusText_FN.
+    /// </summary>
+    /// <param name="ChartDefinition_PT">VAR Record "Chart Definition".</param>
+    /// <param name="BusinessChartBuffer_PT">VAR Record "Business Chart Buffer".</param>
+    /// <param name="StatusText_P">VAR Text.</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure UpdateStatusText_FN(var ChartDefinition_PT: Record "Chart Definition"; var BusinessChartBuffer_PT: Record "Business Chart Buffer"; var StatusText_P: Text; var IsHandled_P: Boolean)
     var
         MediumStatusTxt: Label '%1 | View by %2', Comment = '%1 Account Schedule Chart Setup Name, %2 Period Length, %3 Current time';
@@ -289,6 +330,13 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         end;
     end;
 
+    /// <summary>
+    /// GetJsonTokenFromJsonObjectPoint.
+    /// </summary>
+    /// <param name="JsonObject_P">JsonObject.</param>
+    /// <param name="MeasureName_P">VAR Text[249].</param>
+    /// <param name="XValueString_P">VAR Text[249].</param>
+    /// <param name="YValue_P">VAR Decimal.</param>
     procedure GetJsonTokenFromJsonObjectPoint(JsonObject_P: JsonObject; var MeasureName_P: Text[249]; var XValueString_P: Text[249]; var YValue_P: Decimal)
     var
         YValue_L: Decimal;
@@ -315,6 +363,10 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
         end;
     end;
 
+    /// <summary>
+    /// DeleteChars.
+    /// </summary>
+    /// <param name="String_P">VAR Text.</param>
     procedure DeleteChars(var String_P: Text)
     begin
         if String_P <> '' then begin

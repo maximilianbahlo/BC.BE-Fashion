@@ -1,3 +1,6 @@
+/// <summary>
+/// Query BET FN Plan. Dim. Assign. (ID 5138635).
+/// </summary>
 query 5138635 "BET FN Plan. Dim. Assign."
 {
     Caption = 'Planning Dimension Assignment';

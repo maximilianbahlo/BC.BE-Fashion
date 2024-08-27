@@ -6,6 +6,11 @@ codeunit 5232557 "BET FN Item Ledger Entry Funcs"
 {
 
 
+    /// <summary>
+    /// CheckIfItemVariantHasInventory.
+    /// </summary>
+    /// <param name="ItemLedgerEntry_PT">VAR Record "Item Ledger Entry".</param>
+    /// <param name="IsHandled_P">Boolean.</param>
     procedure CheckIfItemVariantHasInventory(var ItemLedgerEntry_PT: Record "Item Ledger Entry"; IsHandled_P: Boolean)
     var
         Item_LT: Record Item;

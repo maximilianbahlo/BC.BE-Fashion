@@ -84,6 +84,9 @@ page 5079271 "BET FN MDE Bin Ctnt Info Card"
     var
         PhysicalInventory_G: Decimal;
 
+    /// <summary>
+    /// CalcValues.
+    /// </summary>
     procedure CalcValues()
     var
         CalcWHSKeydataMgt_LC: Codeunit "BET FN Calc Whse Keydata Mgt";

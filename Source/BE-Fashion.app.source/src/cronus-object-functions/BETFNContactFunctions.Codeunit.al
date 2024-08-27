@@ -6,6 +6,11 @@ codeunit 5138729 "BET FN Contact Functions"
 {
 
 
+    /// <summary>
+    /// SetCustNoOnContact.
+    /// </summary>
+    /// <param name="Customer">VAR Record Customer.</param>
+    /// <param name="Contact">Record Contact.</param>
     procedure SetCustNoOnContact(var Customer: Record Customer; Contact: Record Contact)
     var
         Contact2_LT: Record Contact;

@@ -75,7 +75,7 @@ page 5138642 "BET FN Planning Document D Ref"
             Error(PlanDocNotFoundErr);
 
         // ### Filter dürfen nicht aufgehoben werden:
-        FilterText_L := Rec.GetView();
+        FilterText_L := CopyStr(Rec.GetView(), 1, MaxStrLen(FilterText_L));
         Rec.FilterGroup(2);
         Rec.SetView(FilterText_L);
         Rec.FilterGroup(0);

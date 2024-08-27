@@ -11,6 +11,7 @@ page 5079411 "BET FN Advc Imp Info Filter"
     ModifyAllowed = false;
     PageType = Card;
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {
@@ -63,6 +64,12 @@ page 5079411 "BET FN Advc Imp Info Filter"
         ExpectedReceiptDateFilter_G: Text;
         LocationFilter_G: Text;
 
+    /// <summary>
+    /// SetFiltersInPage.
+    /// </summary>
+    /// <param name="LocationFilter_P">Text.</param>
+    /// <param name="ExpectedReceiptDateFilter_P">Text.</param>
+    /// <param name="BuyFromVendorNoFilter_P">Text.</param>
     procedure SetFiltersInPage(LocationFilter_P: Text; ExpectedReceiptDateFilter_P: Text; BuyFromVendorNoFilter_P: Text)
     begin
         LocationFilter_G := LocationFilter_P;
@@ -70,6 +77,12 @@ page 5079411 "BET FN Advc Imp Info Filter"
         BuyFromVendorNoFilter_G := BuyFromVendorNoFilter_P;
     end;
 
+    /// <summary>
+    /// GetFiltersFormPage.
+    /// </summary>
+    /// <param name="LocationFilter_P">VAR Text.</param>
+    /// <param name="ExpectedReceiptDateFilter_P">VAR Text.</param>
+    /// <param name="BuyFromVendorNoFilter_P">VAR Text.</param>
     procedure GetFiltersFormPage(var LocationFilter_P: Text; var ExpectedReceiptDateFilter_P: Text; var BuyFromVendorNoFilter_P: Text)
     begin
         LocationFilter_P := LocationFilter_G;

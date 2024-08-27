@@ -301,12 +301,12 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
 
         //left dependency side //adding Number series to list //Set default code for fields, left side.
         CreateNoSeriesCode(NoSeries, 'G-IDNR', 'Nummernserie Gruppenidentnummern', true, false, '1000000', '');
-        BETFNFashionSetup."Tracking Code Group Ident" := NoSeries.Code;
+        BETFNFashionSetup."Tracking Code Group Ident" := CopyStr(NoSeries.Code, 1, MaxStrLen(BETFNFashionSetup."Tracking Code Group Ident"));
         BETFNFashionSetup."Group Ident Nos." := NoSeries.Code;
 
         Clear(NoSeries);
         CreateNoSeriesCode(NoSeries, 'E-IDNR', 'Nummernserie Einzelidentnummern', true, false, '20000000', '');
-        BETFNFashionSetup."Tracking Code Single Ident" := NoSeries.Code;
+        BETFNFashionSetup."Tracking Code Single Ident" := CopyStr(NoSeries.Code, 1, MaxStrLen(BETFNFashionSetup."Tracking Code Single Ident"));
         BETFNFashionSetup."Single Ident Nos." := NoSeries.Code;
 
         Clear(NoSeries);

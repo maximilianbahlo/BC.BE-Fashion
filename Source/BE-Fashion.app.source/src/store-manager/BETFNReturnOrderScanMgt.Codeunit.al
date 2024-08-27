@@ -1,3 +1,6 @@
+/// <summary>
+/// Codeunit BET FN Return Order Scan Mgt (ID 5079339).
+/// </summary>
 codeunit 5079339 "BET FN Return Order Scan Mgt"
 {
     ObsoleteState = Pending;
@@ -19,6 +22,12 @@ codeunit 5079339 "BET FN Return Order Scan Mgt"
         DeleteInvoiceQtyOnPurchLines(PurchaseHeaderGlobal);
     end;
 
+    /// <summary>
+    /// SetParameters.
+    /// </summary>
+    /// <param name="Barcode2">Code[20].</param>
+    /// <param name="PurchaseHeader2">Record "Purchase Header".</param>
+    /// <param name="Cancel2">Boolean.</param>
     procedure SetParameters(Barcode2: Code[20]; PurchaseHeader2: Record "Purchase Header"; Cancel2: Boolean)
     begin
         Barcode := Barcode2;

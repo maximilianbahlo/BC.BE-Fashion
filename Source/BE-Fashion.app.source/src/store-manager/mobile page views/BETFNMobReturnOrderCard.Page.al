@@ -36,7 +36,7 @@ page 5407572 "BET FN Mob Return Order Card"
                             DeactivateScan := true;
                             ClearLastError();
 
-                            BETFNReturnOrderScanMgt.SetParameters(Value, Rec, Cancel);
+                            BETFNReturnOrderScanMgt.SetParameters(CopyStr(Value, 1, 20), Rec, Cancel);
 
                             if BETFNReturnOrderScanMgt.Run() then
                                 PlaySound(Enum::"BET ADD AudioType"::Success, '')
@@ -57,6 +57,7 @@ page 5407572 "BET FN Mob Return Order Card"
                 field(Cancel; Cancel)
                 {
                     Caption = 'Cancel';
+                    ToolTip = 'Cancel.';
                     trigger OnValidate()
                     begin
                         CurrPage.BETFNScanField.Focus();
@@ -174,11 +175,8 @@ page 5407572 "BET FN Mob Return Order Card"
         AllowPrintShippingLabel: Boolean;
         Cancel: Boolean;
         DeactivateScan: Boolean;
-        ReturnReason: Code[10];
 
     trigger OnOpenPage()
-    var
-        BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
     begin
         // BETFNMobStoremanagerSetup.Get();
         //AllowPrintShippingLabel := BETFNMobStoremanagerSetup."Allow Pr. Ship. Lbl Pb./Rest.";

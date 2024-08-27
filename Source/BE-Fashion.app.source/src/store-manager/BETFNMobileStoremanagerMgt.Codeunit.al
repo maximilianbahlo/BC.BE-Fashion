@@ -4,6 +4,11 @@
 codeunit 5594150 "BET FN Mobile Storemanager Mgt"
 {
     #region general storemanager logic
+    /// <summary>
+    /// GetStore.
+    /// </summary>
+    /// <param name="ShowError">Boolean.</param>
+    /// <returns>Return value of type Code[10].</returns>
     procedure GetStore(ShowError: Boolean): Code[10]
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
@@ -11,6 +16,10 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
         exit(BETFNHelpersGeneral.GetDefaultLocation(CopyStr(UserId(), 1, 50), ShowError));
     end;
 
+    /// <summary>
+    /// CheckTabletClient.
+    /// </summary>
+    /// <returns>Return variable IsTabletClient of type Boolean.</returns>
     procedure CheckTabletClient() IsTabletClient: Boolean
     var
         ClientTypeManagement: Codeunit "Client Type Management";
@@ -23,6 +32,15 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
     #endregion general storemanager logic
 
     #region ContactStatisticMgt
+    /// <summary>
+    /// GetContactSalesValues.
+    /// </summary>
+    /// <param name="SourceType">Enum "BET FN Cont Stat Source Type".</param>
+    /// <param name="ContactNo">Code[20].</param>
+    /// <param name="Qty">VAR Decimal.</param>
+    /// <param name="Amount">VAR Decimal.</param>
+    /// <param name="DateFrom">Date.</param>
+    /// <param name="DateTo">Date.</param>
     procedure GetContactSalesValues(SourceType: Enum "BET FN Cont Stat Source Type"; ContactNo: Code[20]; var Qty: Decimal; var Amount: Decimal; DateFrom: Date; DateTo: Date)
     var
         ValueEntry: Record "Value Entry";
@@ -39,6 +57,14 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
         end;
     end;
 
+    /// <summary>
+    /// GetContactStatistic.
+    /// </summary>
+    /// <param name="SourceType">Enum "BET FN Cont Stat Source Type".</param>
+    /// <param name="ContactNo">Code[20].</param>
+    /// <param name="BETFNContactStatisticView">VAR Record "BET FN Contact Statistic View".</param>
+    /// <param name="DateFrom">Date.</param>
+    /// <param name="DateTo">Date.</param>
     procedure GetContactStatistic(SourceType: Enum "BET FN Cont Stat Source Type"; ContactNo: Code[20]; var BETFNContactStatisticView: Record "BET FN Contact Statistic View"; DateFrom: Date; DateTo: Date)
     var
         ColoursAssigned: Record "BET FN Colours Assigned";
@@ -154,6 +180,12 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
             until ValueEntry.Next() = 0;
     end;
 
+    /// <summary>
+    /// GetNoOfStoreStatisticEntries.
+    /// </summary>
+    /// <param name="BETFNContactStatisticView">VAR Record "BET FN Contact Statistic View".</param>
+    /// <param name="SourceTable">Integer.</param>
+    /// <returns>Return value of type Integer.</returns>
     procedure GetNoOfStoreStatisticEntries(var BETFNContactStatisticView: Record "BET FN Contact Statistic View"; SourceTable: Integer): Integer
     begin
         BETFNContactStatisticView.Reset();
@@ -161,6 +193,11 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
         exit(BETFNContactStatisticView.Count);
     end;
 
+    /// <summary>
+    /// GetSalesperson.
+    /// </summary>
+    /// <param name="ShowError">Boolean.</param>
+    /// <returns>Return value of type Code[20].</returns>
     procedure GetSalesperson(ShowError: Boolean): Code[20]
     var
         SalespersonPurchaser: Record "Salesperson/Purchaser";
@@ -214,6 +251,12 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
         BETFNMobileInventoryMatrix.Run();
     end;
 
+    /// <summary>
+    /// ShowStoreStatisticEntries.
+    /// </summary>
+    /// <param name="BETFNContactStatisticView">VAR Record "BET FN Contact Statistic View".</param>
+    /// <param name="SourceTable">Integer.</param>
+    /// <param name="Contact">Code[20].</param>
     procedure ShowStoreStatisticEntries(var BETFNContactStatisticView: Record "BET FN Contact Statistic View"; SourceTable: Integer; Contact: Code[20])
     var
         BETFNContactStatisticViewPage: Page "BET FN Contact Statistic View";
@@ -314,6 +357,11 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
         end;
     end;
 
+    /// <summary>
+    /// GetInventorySelectionLoc.
+    /// </summary>
+    /// <param name="Item">VAR Record Item.</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure GetInventorySelectionLoc(var Item: Record Item): Decimal
     var
         SelectionLocationFilter: Code[250];
@@ -333,6 +381,16 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
         exit(Item.Inventory);
     end;
 
+    /// <summary>
+    /// GetInventoryForLocation.
+    /// </summary>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="LocationCode">Code[10].</param>
+    /// <param name="VariantCode">Code[10].</param>
+    /// <param name="ColourCode">Code[35].</param>
+    /// <param name="SizeRunCode">Code[10].</param>
+    /// <param name="SizeCode">Code[10].</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure GetInventoryForLocation(ItemNo: Code[20]; LocationCode: Code[10]; VariantCode: Code[10]; ColourCode: Code[35]; SizeRunCode: Code[10]; SizeCode: Code[10]): Decimal
     var
         Item: Record Item;
@@ -355,6 +413,10 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
         exit(Item.Inventory);
     end;
 
+    /// <summary>
+    /// GetSelectionLocation.
+    /// </summary>
+    /// <returns>Return value of type Code[10].</returns>
     procedure GetSelectionLocation(): Code[10]
     var
     // CashRegisterSetup_LT: Record 80021;
@@ -365,6 +427,10 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
         //     exit(CashRegisterSetup_LT."Selection Slip Inventory");
     end;
 
+    /// <summary>
+    /// GetCentralLocation.
+    /// </summary>
+    /// <returns>Return value of type Code[250].</returns>
     procedure GetCentralLocation(): Code[250]
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -373,6 +439,11 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
         exit(BETFNFashionSetup."Central Warehouse Retail");
     end;
 
+    /// <summary>
+    /// GetInventoryCentralLoc.
+    /// </summary>
+    /// <param name="Item">VAR Record Item.</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure GetInventoryCentralLoc(var Item: Record Item): Decimal
     var
         CentralLocationFilter: Code[250];
@@ -384,6 +455,10 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
             exit(0);
     end;
 
+    /// <summary>
+    /// ShowItemVariants.
+    /// </summary>
+    /// <param name="ItemNo">Code[20].</param>
     procedure ShowItemVariants(ItemNo: Code[20])
     var
         ItemVariant: Record "Item Variant";
@@ -393,6 +468,10 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
         Page.RunModal(Page::"BET FN Item Search Mob. Vrnts.", ItemVariant);
     end;
 
+    /// <summary>
+    /// ShowItemColours.
+    /// </summary>
+    /// <param name="ItemNo">Code[20].</param>
     procedure ShowItemColours(ItemNo: Code[20])
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
@@ -406,6 +485,14 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
         BETFNMobileAssignedColours.RunModal();
     end;
 
+    /// <summary>
+    /// OpenMatrix.
+    /// </summary>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="LocationFilter">Code[250].</param>
+    /// <param name="ShowInventory">Boolean.</param>
+    /// <param name="ShowSales">Boolean.</param>
+    /// <param name="ShowPurchOrder">Boolean.</param>
     procedure OpenMatrix(ItemNo: Code[20]; LocationFilter: Code[250]; ShowInventory: Boolean; ShowSales: Boolean; ShowPurchOrder: Boolean)
     var
         Item: Record Item;
@@ -421,6 +508,12 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
     #endregion ContactStatisticMgt
 
 
+    /// <summary>
+    /// CreateLabelPrintJob.
+    /// </summary>
+    /// <param name="SourceType">Integer.</param>
+    /// <param name="SourceSubType">Integer.</param>
+    /// <param name="SourceNo">Code[20].</param>
     procedure CreateLabelPrintJob(SourceType: Integer; SourceSubType: Integer; SourceNo: Code[20])
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

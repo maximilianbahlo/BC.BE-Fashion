@@ -384,13 +384,9 @@ page 5232708 "BET FN Mobile Inventory Matrix"
 
     trigger OnOpenPage()
     var
-        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         isHandled: Boolean;
     begin
-        MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Inventory Matrix"); // TODO Not used yet
-        DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Inventory Matrix"); // TODO not used yet
-
         SetItemFilter(CopyStr(Rec.GetFilter("Item No. Filter"), 1, 20));
 
         if Rec.GetFilter("Colour Filter") <> '' then
@@ -460,9 +456,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        DivisionVisible: Boolean;
         ItemsWithInventoryOnly_G: Boolean;
-        MainWaregroupVisible: Boolean;
         ScanVisible: Boolean;
         SetFilter_G: Boolean;
         ShowInventory_G: Boolean;
@@ -487,6 +481,9 @@ page 5232708 "BET FN Mobile Inventory Matrix"
         DateFilterSales_G: Text[30];
         DateFilterSalesOrder_G: Text[30];
 
+    /// <summary>
+    /// StartCalcualtion.
+    /// </summary>
     procedure StartCalcualtion()
     var
         BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
@@ -501,11 +498,19 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                                                           ShowPurchaseOrder_G, ShowKeepInStockQty_G, ShowWhsShipment_G); //BEDAV SF 22.02.16 ShowWhsShipment_G
     end;
 
+    /// <summary>
+    /// GetSubform.
+    /// </summary>
+    /// <returns>Return value of type Page "BET FN Mobile Inv Matrix Subp".</returns>
     procedure GetSubform(): Page "BET FN Mobile Inv Matrix Subp"
     begin
         exit(CurrPage.SubForm.Page);
     end;
 
+    /// <summary>
+    /// SetItemFilter.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[250].</param>
     procedure SetItemFilter(ItemNo_P: Code[250])
     begin
         if ItemNo_P <> '' then begin
@@ -514,6 +519,10 @@ page 5232708 "BET FN Mobile Inventory Matrix"
         end;
     end;
 
+    /// <summary>
+    /// SetItemNoFilter.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
     [Obsolete('#27083 replaced by SetItemFilter', '22.4.')]
     procedure SetItemNoFilter(ItemNo_P: Code[20])
     begin
@@ -523,6 +532,10 @@ page 5232708 "BET FN Mobile Inventory Matrix"
         end;
     end;
 
+    /// <summary>
+    /// SetColourFilter.
+    /// </summary>
+    /// <param name="Colour_P">Code[250].</param>
     procedure SetColourFilter(Colour_P: Code[250])
     begin
         // BEDAV USC 04.11.15 Colour_P Code10=>Code35
@@ -532,6 +545,10 @@ page 5232708 "BET FN Mobile Inventory Matrix"
         end;
     end;
 
+    /// <summary>
+    /// SetLocationFilter.
+    /// </summary>
+    /// <param name="Location_P">Code[250].</param>
     procedure SetLocationFilter(Location_P: Code[250])
     begin
         if Location_P <> '' then begin
@@ -540,6 +557,10 @@ page 5232708 "BET FN Mobile Inventory Matrix"
         end;
     end;
 
+    /// <summary>
+    /// SetSizeRunFilter.
+    /// </summary>
+    /// <param name="SizeRun_P">Code[250].</param>
     procedure SetSizeRunFilter(SizeRun_P: Code[250])
     begin
         if SizeRun_P <> '' then begin
@@ -548,11 +569,19 @@ page 5232708 "BET FN Mobile Inventory Matrix"
         end;
     end;
 
+    /// <summary>
+    /// SetSkipSales.
+    /// </summary>
+    /// <param name="SkipSales_P">Boolean.</param>
     procedure SetSkipSales(SkipSales_P: Boolean)
     begin
         SkipSales_G := SkipSales_P;
     end;
 
+    /// <summary>
+    /// SetSkipPurchases.
+    /// </summary>
+    /// <param name="SkipPurchases_P">Boolean.</param>
     procedure SetSkipPurchases(SkipPurchases_P: Boolean)
     begin
         SkipPurchases_G := SkipPurchases_P;
@@ -567,7 +596,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
 
     local procedure ItemNo2FilterGOnAfterValidate()
     var
-        Item: Record Item;
+        Item_LT: Record Item;
         SelectionFilterManagement: Codeunit SelectionFilterManagement;
     begin
         ShowOnPush();
@@ -576,9 +605,9 @@ page 5232708 "BET FN Mobile Inventory Matrix"
 
         if ItemNo2Filter_G <> '' then begin
             ItemNo2Filter_G := CopyStr(Rec.GetFilter("Item No. 2 Filter"), 1, 250);
-            Item.Reset();
-            Item.SetFilter("No. 2", ItemNo2Filter_G);
-            SetItemFilter(CopyStr(SelectionFilterManagement.GetSelectionFilterForItem(Item), 1, 250));
+            Item_LT.Reset();
+            Item_LT.SetFilter("No. 2", ItemNo2Filter_G);
+            SetItemFilter(CopyStr(SelectionFilterManagement.GetSelectionFilterForItem(Item_LT), 1, 250));
         end;
     end;
 
@@ -680,6 +709,10 @@ page 5232708 "BET FN Mobile Inventory Matrix"
     //     Rec.SetFilter("Date Filter Purchase Order", DateFilterPurchaseOrder_G);
     // end;
 
+    /// <summary>
+    /// SetOnlyItemWithInv.
+    /// </summary>
+    /// <param name="ItemWithInventory_P">Boolean.</param>
     procedure SetOnlyItemWithInv(ItemWithInventory_P: Boolean)
     begin
         ItemsWithInventoryOnly_G := ItemWithInventory_P;

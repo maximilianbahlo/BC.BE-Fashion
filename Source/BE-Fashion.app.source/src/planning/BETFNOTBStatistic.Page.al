@@ -272,6 +272,9 @@ page 5138634 "BET FN OTB Statistic"
         PrevNo_G: Code[20];
         FiltertextArray_G: array[10] of Text[250];
 
+    /// <summary>
+    /// UpdateStatisticLines.
+    /// </summary>
     procedure UpdateStatisticLines()
     begin
         CreateStatisticLines(Rec);
@@ -282,6 +285,10 @@ page 5138634 "BET FN OTB Statistic"
             until TempOTBStatLine_GTT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CreateStatisticLines.
+    /// </summary>
+    /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
     procedure CreateStatisticLines(PurchHeader_PT: Record "Purchase Header")
     var
         PlanLevel_LT: Record "BET FN Planning Level";
@@ -494,16 +501,26 @@ page 5138634 "BET FN OTB Statistic"
 
     end;
 
+    /// <summary>
+    /// UpdateSubform.
+    /// </summary>
     procedure UpdateSubform()
     begin
         CurrPage.SubPage.Page.UpdateForm();
     end;
 
+    /// <summary>
+    /// SetSubFormLevels.
+    /// </summary>
     procedure SetSubFormLevels()
     begin
         CurrPage.SubPage.Page.SetLevelText(LevelCodeArray_G);
     end;
 
+    /// <summary>
+    /// RunLevelForm.
+    /// </summary>
+    /// <param name="LevelCode_VP">VAR Code[20].</param>
     procedure RunLevelForm(var LevelCode_VP: Code[20])
     var
         PlanLevel_LT: Record "BET FN Planning Level";
@@ -514,6 +531,11 @@ page 5138634 "BET FN OTB Statistic"
             LevelCode_VP := PlanLevel_LT."Index Code";
     end;
 
+    /// <summary>
+    /// OpenLevelForm.
+    /// </summary>
+    /// <param name="LevelCode_P">Code[20].</param>
+    /// <param name="FilterText_VP">VAR Text[30].</param>
     procedure OpenLevelForm(LevelCode_P: Code[20]; var FilterText_VP: Text[30])
     var
         Brands_LT: Record "BET FN Brand";

@@ -66,6 +66,11 @@ table 5079314 "BET FN Shop Class Assgd"
     {
     }
 
+    /// <summary>
+    /// CalcTurnoverDistribution.
+    /// </summary>
+    /// <param name="LocFilter_P">Text.</param>
+    /// <param name="CatFilter_P">Text.</param>
     procedure CalcTurnoverDistribution(LocFilter_P: Text; CatFilter_P: Text)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -158,7 +163,7 @@ table 5079314 "BET FN Shop Class Assgd"
 
             if FashionSetup_LT."Calculation Type Shop Class" = FashionSetup_LT."Calculation Type Shop Class"::"Turnover Distribution %" then
                 if TempItemCat_L <> ShopClassesAssigned_LT."Item Category Code" then begin
-                    TempItemCat_L := ShopClassesAssigned_LT."Item Category Code";
+                    TempItemCat_L := CopyStr(ShopClassesAssigned_LT."Item Category Code", 1, MaxStrLen(TempItemCat_L));
 
                     ValueEntry_LT.Reset();
                     ValueEntry_LT.SetCurrentKey("Item No.", "Posting Date", "Item Ledger Entry Type");

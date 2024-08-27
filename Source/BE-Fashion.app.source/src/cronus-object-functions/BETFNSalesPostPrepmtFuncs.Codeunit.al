@@ -6,6 +6,12 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
 {
 
 
+    /// <summary>
+    /// FillFNFieldsInLineBuffer.
+    /// </summary>
+    /// <param name="PrepmtInvLineBuf_PT">VAR Record "Prepayment Inv. Line Buffer".</param>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="SalesLine_PT">Record "Sales Line".</param>
     procedure FillFNFieldsInLineBuffer(var PrepmtInvLineBuf_PT: Record "Prepayment Inv. Line Buffer"; SalesHeader_PT: Record "Sales Header"; SalesLine_PT: Record "Sales Line")
     begin
         // beterna CLI 16.05.19
@@ -16,6 +22,10 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
         end;
     end;
 
+    /// <summary>
+    /// ShowNoSuppressCommitError.
+    /// </summary>
+    /// <param name="SuppressCommit">Boolean.</param>
     procedure ShowNoSuppressCommitError(SuppressCommit: Boolean)
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -29,6 +39,11 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
             Error(NoSuppressCommitErr);
     end;
 
+    /// <summary>
+    /// CallSalesPostPrepaymentsForInvoiceWithSuppressCommit.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
+    /// <param name="Handled">VAR Boolean.</param>
     [Obsolete('replaced with CallSalesPostPrepaymentsForInvoiceWithSuppressCommit without Handled param', '22.0')]
     procedure CallSalesPostPrepaymentsForInvoiceWithSuppressCommit(var SalesHeader: Record "Sales Header"; var Handled: Boolean)
     var
@@ -40,6 +55,11 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
         Handled := true;
     end;
 
+    /// <summary>
+    /// CallSalesPostPrepaymentsForCrMemoWithSuppressCommit.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
+    /// <param name="Handled">VAR Boolean.</param>
     [Obsolete('replaced with CallSalesPostPrepaymentsForCrMemoWithSuppressCommit without Handled param', '22.0')]
     procedure CallSalesPostPrepaymentsForCrMemoWithSuppressCommit(var SalesHeader: Record "Sales Header"; var Handled: Boolean)
     var
@@ -51,6 +71,10 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
         Handled := true;
     end;
 
+    /// <summary>
+    /// CallSalesPostPrepaymentsForInvoiceWithSuppressCommit.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
     procedure CallSalesPostPrepaymentsForInvoiceWithSuppressCommit(var SalesHeader: Record "Sales Header")
     var
         SalesPostPrepayments: Codeunit "Sales-Post Prepayments";
@@ -59,6 +83,10 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
         SalesPostPrepayments.Invoice(SalesHeader);
     end;
 
+    /// <summary>
+    /// CallSalesPostPrepaymentsForCrMemoWithSuppressCommit.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
     procedure CallSalesPostPrepaymentsForCrMemoWithSuppressCommit(var SalesHeader: Record "Sales Header")
     var
         SalesPostPrepayments: Codeunit "Sales-Post Prepayments";
@@ -67,6 +95,11 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
         SalesPostPrepayments.CreditMemo(SalesHeader);
     end;
 
+    /// <summary>
+    /// FillFNFieldsInSalesInvLine.
+    /// </summary>
+    /// <param name="SalesInvLine_PT">VAR Record "Sales Invoice Line".</param>
+    /// <param name="PrepmtInvLineBuffer_PT">Record "Prepayment Inv. Line Buffer".</param>
     procedure FillFNFieldsInSalesInvLine(var SalesInvLine_PT: Record "Sales Invoice Line"; PrepmtInvLineBuffer_PT: Record "Prepayment Inv. Line Buffer")
     var
         SalesLine_LT: Record "Sales Line";
@@ -92,6 +125,11 @@ codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
         end;
     end;
 
+    /// <summary>
+    /// FillFNFieldsInSalesCrMemoLine.
+    /// </summary>
+    /// <param name="SalesCrMemoLine_PT">VAR Record "Sales Cr.Memo Line".</param>
+    /// <param name="PrepmtInvLineBuffer_PT">Record "Prepayment Inv. Line Buffer".</param>
     procedure FillFNFieldsInSalesCrMemoLine(var SalesCrMemoLine_PT: Record "Sales Cr.Memo Line"; PrepmtInvLineBuffer_PT: Record "Prepayment Inv. Line Buffer")
     var
         SalesLine_LT: Record "Sales Line";

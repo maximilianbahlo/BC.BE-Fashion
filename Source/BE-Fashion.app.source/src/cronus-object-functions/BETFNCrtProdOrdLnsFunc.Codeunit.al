@@ -33,6 +33,14 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
         SalesLineIsSet: Boolean;
         NextProdOrderLineNo: Integer;
 
+    /// <summary>
+    /// CheckStructure.
+    /// </summary>
+    /// <param name="Status">Option.</param>
+    /// <param name="ProdOrderNo">Code[20].</param>
+    /// <param name="Direction">Option Forward,Backward.</param>
+    /// <param name="MultiLevel">Boolean.</param>
+    /// <param name="LetDueDateDecrease">Boolean.</param>
     procedure CheckStructure(Status: Option; ProdOrderNo: Code[20]; Direction: Option Forward,Backward; MultiLevel: Boolean; LetDueDateDecrease: Boolean)
     begin
         ProdOrder.Get(Status, ProdOrderNo);
@@ -46,6 +54,16 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
         CheckMultiLevelStructure(Direction, MultiLevel, LetDueDateDecrease);
     end;
 
+    /// <summary>
+    /// Copy.
+    /// </summary>
+    /// <param name="ProdOrder2_PT">VAR Record "Production Order".</param>
+    /// <param name="Direction_P">Option Forward,Backward.</param>
+    /// <param name="VariantCode_P">Code[10].</param>
+    /// <param name="LetDueDateDecrease_P">Boolean.</param>
+    /// <param name="ErrorOccured_P">VAR Boolean.</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
     [Obsolete('#28057 procedure will be removed in future updates', '23.0.')]
     procedure Copy(var ProdOrder2_PT: Record "Production Order"; Direction_P: Option Forward,Backward; VariantCode_P: Code[10]; LetDueDateDecrease_P: Boolean; var ErrorOccured_P: Boolean; var IsHandled_P: Boolean): Boolean
     var
@@ -126,6 +144,15 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
         // ...beterna CLI 26.07.19
     end;
 
+    /// <summary>
+    /// CopyLine.
+    /// </summary>
+    /// <param name="ProdOrder2">Record "Production Order".</param>
+    /// <param name="Direction">Option Forward,Backward.</param>
+    /// <param name="VariantCode">Code[10].</param>
+    /// <param name="LetDueDateDecrease">Boolean.</param>
+    /// <param name="ErrorOccured">VAR Boolean.</param>
+    /// <param name="IsHandled">VAR Boolean.</param>
     procedure CopyLine(ProdOrder2: Record "Production Order"; Direction: Option Forward,Backward; VariantCode: Code[10]; LetDueDateDecrease: Boolean; var ErrorOccured: Boolean; var IsHandled: Boolean)
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -583,6 +610,11 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
             until ProdOrderComp3.Next(-1) = 0;
     end;
 
+    /// <summary>
+    /// CopyDimFromSalesLine.
+    /// </summary>
+    /// <param name="SalesLineLocal">Record "Sales Line".</param>
+    /// <param name="ProdOrderLineLocal">VAR Record "Prod. Order Line".</param>
     procedure CopyDimFromSalesLine(SalesLineLocal: Record "Sales Line"; var ProdOrderLineLocal: Record "Prod. Order Line")
     begin
         ProdOrderLineLocal."Shortcut Dimension 1 Code" := SalesLineLocal."Shortcut Dimension 1 Code";
@@ -590,6 +622,10 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
         ProdOrderLineLocal."Dimension Set ID" := SalesLineLocal."Dimension Set ID";
     end;
 
+    /// <summary>
+    /// SetSalesLine.
+    /// </summary>
+    /// <param name="SalesLine2">Record "Sales Line".</param>
     procedure SetSalesLine(SalesLine2: Record "Sales Line")
     begin
         SalesLine := SalesLine2;

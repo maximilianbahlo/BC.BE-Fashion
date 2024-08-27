@@ -143,6 +143,10 @@ page 5232688 "BET FN In Season Subpage"
     {
     }
 
+    /// <summary>
+    /// GetCurrRec.
+    /// </summary>
+    /// <param name="ControllingMatrix_PT">VAR Record "BET FN In Season Ctrlg Mtx".</param>
     procedure GetCurrRec(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx")
     begin
         Rec.Reset();
@@ -152,6 +156,10 @@ page 5232688 "BET FN In Season Subpage"
         if not Rec.FindFirst() then;
     end;
 
+    /// <summary>
+    /// SetTemporaryRecord.
+    /// </summary>
+    /// <param name="BETFNInSeasonCtrlgMtx">Temporary VAR Record "BET FN In Season Ctrlg Mtx".</param>
     procedure SetTemporaryRecord(var BETFNInSeasonCtrlgMtx: Record "BET FN In Season Ctrlg Mtx" temporary)
     begin
         if not Rec.Get(BETFNInSeasonCtrlgMtx."Entry No.") then begin

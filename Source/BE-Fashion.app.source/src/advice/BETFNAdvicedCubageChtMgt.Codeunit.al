@@ -11,11 +11,18 @@ codeunit 5407514 "BET FN Adviced Cubage Cht Mgt"
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         TotalCubageTxt: Label 'Total Cubage';
 
+    /// <summary>
+    /// OnInitPage.
+    /// </summary>
     procedure OnInitPage()
     begin
         GetChartSetupForCurrentUser();
     end;
 
+    /// <summary>
+    /// UpdateChart.
+    /// </summary>
+    /// <param name="BusChartBuf_PT">VAR Record "Business Chart Buffer".</param>
     procedure UpdateChart(var BusChartBuf_PT: Record "Business Chart Buffer")
     var
         NoOfPeriods_L: Integer;
@@ -32,6 +39,10 @@ codeunit 5407514 "BET FN Adviced Cubage Cht Mgt"
 
     end;
 
+    /// <summary>
+    /// DrillDown.
+    /// </summary>
+    /// <param name="BusChartBuf_PT">VAR Record "Business Chart Buffer".</param>
     procedure DrillDown(var BusChartBuf_PT: Record "Business Chart Buffer")
     var
         AdviceHeader_LT: Record "BET FN Advice Header";
@@ -67,7 +78,6 @@ codeunit 5407514 "BET FN Adviced Cubage Cht Mgt"
 
         AddAdviceMeasure(BusChartBuf_PT, TotalCubageTxt, '', BusChartBuf_PT."Chart Type"::Line.AsInteger());
 
-        AdviceHeader_LT.SetCurrentKey("Transport Method");
         if AdviceHeader_LT.IsEmpty() then begin
             BusChartBuf_PT.SetXAxis('Empty', BusChartBuf_PT."Data Type"::String);
             exit;

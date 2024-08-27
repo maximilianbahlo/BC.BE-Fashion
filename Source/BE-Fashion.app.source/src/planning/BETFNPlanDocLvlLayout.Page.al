@@ -97,6 +97,10 @@ page 5407584 "BET FN Plan Doc Lvl Layout"
         PlanDoc_LT.Modify();
     end;
 
+    /// <summary>
+    /// SetDocumentNo.
+    /// </summary>
+    /// <param name="DocNo_P">Code[20].</param>
     procedure SetDocumentNo(DocNo_P: Code[20])
     begin
         PlanDoc_GT.Get(DocNo_P);

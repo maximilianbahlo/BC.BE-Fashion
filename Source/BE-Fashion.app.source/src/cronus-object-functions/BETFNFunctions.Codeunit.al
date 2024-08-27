@@ -16,6 +16,10 @@ codeunit 5079431 "BET FN Functions"
     var
         PostConfirmQst: Label 'Do you want to post the %1?', Comment = '%1 = Document Type';
 
+    /// <summary>
+    /// CallPurchPostWithSupressedCommit.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
     [Obsolete('moved to codeunit "BET FN Purchase Posting Funcs"', '22.0')]
     procedure CallPurchPostWithSupressedCommit(var PurchaseHeader_PT: Record "Purchase Header")
     var
@@ -26,6 +30,12 @@ codeunit 5079431 "BET FN Functions"
         BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader_PT);
     end;
 
+    /// <summary>
+    /// ConfirmPostICPurchase.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="HideDialog_P">VAR Boolean.</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     [Obsolete('#18569', '20.4')]
     procedure ConfirmPostICPurchase(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean; var IsHandled_P: Boolean)
     var

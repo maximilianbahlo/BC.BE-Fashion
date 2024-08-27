@@ -1,3 +1,6 @@
+/// <summary>
+/// Table BET FN Ext. Doc. Stat. Buffer (ID 5594135).
+/// </summary>
 table 5594135 "BET FN Ext. Doc. Stat. Buffer"
 {
     Caption = 'Extended Document Statistics';
@@ -168,6 +171,13 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
     var
         DialogMgt_GC: Codeunit "BET FN Dialog Mgt";
 
+    /// <summary>
+    /// FillTempTable.
+    /// </summary>
+    /// <param name="SumBuffer_PTT">Temporary VAR Record "BET FN Ext. Doc. Stat. Buffer".</param>
+    /// <param name="EDS_Buffer_PTT">Temporary VAR Record "BET FN Ext. Doc. Stat. Buffer".</param>
+    /// <param name="Grouping_P">VAR array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand.</param>
+    /// <param name="ShowDialog_P">Boolean.</param>
     procedure FillTempTable(var SumBuffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; var EDS_Buffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; var Grouping_P: array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand; ShowDialog_P: Boolean)
     var
         SaveFilters_LT: Record "BET FN Ext. Doc. Stat. Buffer";
@@ -204,6 +214,13 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
 
     // SalesOrder
 
+    /// <summary>
+    /// Query_SalesOrder.
+    /// </summary>
+    /// <param name="SumBuffer_PTT">Temporary VAR Record "BET FN Ext. Doc. Stat. Buffer".</param>
+    /// <param name="EDS_Buffer_PTT">Temporary VAR Record "BET FN Ext. Doc. Stat. Buffer".</param>
+    /// <param name="Grouping_P">VAR array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand.</param>
+    /// <param name="ShowDialog_P">Boolean.</param>
     procedure Query_SalesOrder(var SumBuffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; var EDS_Buffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; var Grouping_P: array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand; ShowDialog_P: Boolean)
     var
         EDS_SalesOrder_LQ: Query "BET FN EDS Sales Orders";
@@ -223,7 +240,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 if EDS_SalesOrder_LQ.Type = EDS_SalesOrder_LQ.Type::Item then
                     WriteEntry_SalesOrder(EDS_SalesOrder_LQ, EDS_Buffer_PTT, Grouping_P, SumBuffer_PTT)
                 else
-                    AddSumBufferOther(SumBuffer_PTT, EDS_SalesOrder_LQ.Quantity, EDS_SalesOrder_LQ.Line_Amount, EDS_SalesOrder_LQ.Amount_Including_VAT, EDS_SalesOrder_LQ.Quantity_Base);
+                    AddSumBufferOther(SumBuffer_PTT, EDS_SalesOrder_LQ.Quantity, EDS_SalesOrder_LQ.Line_Amount, EDS_SalesOrder_LQ.Amount_Including_VAT);
             end;
 
             if ShowDialog_P then
@@ -263,23 +280,23 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::" ":
                     Groups_L[Loop_L] := '';
                 Grouping_P::Document:
-                    Groups_L[Loop_L] := GetEmpty(DocNo_L);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(DocNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Location:
-                    Groups_L[Loop_L] := GetEmpty(Location_LT.Code);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(Location_LT.Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Division:
-                    Groups_L[Loop_L] := GetEmpty(EDS_SalesOrder_PQ.Division);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_SalesOrder_PQ.Division), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::"Main Waregroup":
-                    Groups_L[Loop_L] := GetEmpty(EDS_SalesOrder_PQ.Main_Waregroup);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_SalesOrder_PQ.Main_Waregroup), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::"Item Category":
-                    Groups_L[Loop_L] := GetEmpty(EDS_SalesOrder_PQ.Item_Category_Code);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_SalesOrder_PQ.Item_Category_Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Item:
-                    Groups_L[Loop_L] := GetEmpty(ItemNo_L);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(ItemNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Colour:
-                    Groups_L[Loop_L] := GetEmpty(EDS_SalesOrder_PQ.Colour);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_SalesOrder_PQ.Colour), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Date:
-                    Groups_L[Loop_L] := GetEmpty(Format(EDS_SalesOrder_PQ.Shipment_Date));
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(Format(EDS_SalesOrder_PQ.Shipment_Date)), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Brand:
-                    Groups_L[Loop_L] := GetEmpty(EDS_SalesOrder_PQ.Brand);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_SalesOrder_PQ.Brand), 1, MaxStrLen(Groups_L[Loop_L]));
             end;
 
         // create descriptions
@@ -328,7 +345,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
             Buffer_PTT."Group 5" := Groups_P[5];
             Buffer_PTT."Group 6" := Groups_P[6];
             Buffer_PTT.Indentation := Indentation_P;
-            Buffer_PTT.Leveltext := Description_P;
+            Buffer_PTT.Leveltext := CopyStr(Description_P, 1, MaxStrLen(Buffer_PTT.Leveltext));
 
             Buffer_PTT."Location Code" := Location_PT.Code;
             Buffer_PTT."Global Dimension 1 Code" := Location_PT."BET FN Global Dim 1 Code";
@@ -348,10 +365,17 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         end;
 
         if Indentation_P = 1 then
-            AddSumBufferItem(SumBuffer_PTT, EDS_SalesOrder_PQ.Quantity, EDS_SalesOrder_PQ.Line_Amount, EDS_SalesOrder_PQ.Amount_Including_VAT, EDS_SalesOrder_PQ.Quantity_Base);
+            AddSumBufferItem(SumBuffer_PTT, EDS_SalesOrder_PQ.Quantity, EDS_SalesOrder_PQ.Line_Amount, EDS_SalesOrder_PQ.Amount_Including_VAT);
     end;
 
     // SalesCreditMemo
+    /// <summary>
+    /// Query_SalesCrM.
+    /// </summary>
+    /// <param name="SumBuffer_PTT">Temporary VAR Record "BET FN Ext. Doc. Stat. Buffer".</param>
+    /// <param name="EDS_Buffer_PTT">Temporary VAR Record "BET FN Ext. Doc. Stat. Buffer".</param>
+    /// <param name="Grouping_P">VAR array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand.</param>
+    /// <param name="ShowDialog_P">Boolean.</param>
     procedure Query_SalesCrM(var SumBuffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; var EDS_Buffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; var Grouping_P: array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand; ShowDialog_P: Boolean)
     var
         EDS_SalesCrM_LQ: Query "BET FN EDS Sales Cr. Memos";
@@ -371,7 +395,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 if EDS_SalesCrM_LQ.Type = EDS_SalesCrM_LQ.Type::Item then
                     WriteEntry_SalesCrM(EDS_SalesCrM_LQ, EDS_Buffer_PTT, Grouping_P, SumBuffer_PTT)
                 else
-                    AddSumBufferOther(SumBuffer_PTT, EDS_SalesCrM_LQ.Quantity, EDS_SalesCrM_LQ.Line_Amount, EDS_SalesCrM_LQ.Amount_Including_VAT, EDS_SalesCrM_LQ.Quantity_Base);
+                    AddSumBufferOther(SumBuffer_PTT, EDS_SalesCrM_LQ.Quantity, EDS_SalesCrM_LQ.Line_Amount, EDS_SalesCrM_LQ.Amount_Including_VAT);
             end;
 
             if ShowDialog_P then
@@ -411,23 +435,23 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::" ":
                     Groups_L[Loop_L] := '';
                 Grouping_P::Document:
-                    Groups_L[Loop_L] := GetEmpty(DocNo_L);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(DocNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Location:
-                    Groups_L[Loop_L] := GetEmpty(Location_LT.Code);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(Location_LT.Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Division:
-                    Groups_L[Loop_L] := GetEmpty(EDS_SalesCrM_PQ.Division);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_SalesCrM_PQ.Division), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::"Main Waregroup":
-                    Groups_L[Loop_L] := GetEmpty(EDS_SalesCrM_PQ.Main_Waregroup);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_SalesCrM_PQ.Main_Waregroup), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::"Item Category":
-                    Groups_L[Loop_L] := GetEmpty(EDS_SalesCrM_PQ.Item_Category_Code);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_SalesCrM_PQ.Item_Category_Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Item:
-                    Groups_L[Loop_L] := GetEmpty(ItemNo_L);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(ItemNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Colour:
-                    Groups_L[Loop_L] := GetEmpty(EDS_SalesCrM_PQ.Colour);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_SalesCrM_PQ.Colour), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Date:
-                    Groups_L[Loop_L] := GetEmpty(Format(EDS_SalesCrM_PQ.Due_Date));
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(Format(EDS_SalesCrM_PQ.Due_Date)), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Brand:
-                    Groups_L[Loop_L] := GetEmpty(EDS_SalesCrM_PQ.Brand);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_SalesCrM_PQ.Brand), 1, MaxStrLen(Groups_L[Loop_L]));
             end;
 
         // create descriptions
@@ -476,7 +500,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
             Buffer_PTT."Group 5" := Groups_P[5];
             Buffer_PTT."Group 6" := Groups_P[6];
             Buffer_PTT.Indentation := Indentation_P;
-            Buffer_PTT.Leveltext := Description_P;
+            Buffer_PTT.Leveltext := CopyStr(Description_P, 1, MaxStrLen(Buffer_PTT.Leveltext));
 
             Buffer_PTT."Location Code" := Location_PT.Code;
             Buffer_PTT."Global Dimension 1 Code" := Location_PT."BET FN Global Dim 1 Code";
@@ -496,10 +520,17 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         end;
 
         if Indentation_P = 1 then
-            AddSumBufferItem(SumBuffer_PTT, EDS_SalesCrM_PQ.Quantity, EDS_SalesCrM_PQ.Line_Amount, EDS_SalesCrM_PQ.Amount_Including_VAT, EDS_SalesCrM_PQ.Quantity_Base);
+            AddSumBufferItem(SumBuffer_PTT, EDS_SalesCrM_PQ.Quantity, EDS_SalesCrM_PQ.Line_Amount, EDS_SalesCrM_PQ.Amount_Including_VAT);
     end;
 
     // SalesInvoice
+    /// <summary>
+    /// Query_SalesInv.
+    /// </summary>
+    /// <param name="SumBuffer_PTT">Temporary VAR Record "BET FN Ext. Doc. Stat. Buffer".</param>
+    /// <param name="EDS_Buffer_PTT">Temporary VAR Record "BET FN Ext. Doc. Stat. Buffer".</param>
+    /// <param name="Grouping_P">VAR array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand.</param>
+    /// <param name="ShowDialog_P">Boolean.</param>
     procedure Query_SalesInv(var SumBuffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; var EDS_Buffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; var Grouping_P: array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand; ShowDialog_P: Boolean)
     var
         EDS_SalesInv_LQ: Query "BET FN EDS Sales Invoices";
@@ -519,7 +550,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 if EDS_SalesInv_LQ.Type = EDS_SalesInv_LQ.Type::Item then
                     WriteEntry_SalesInv(EDS_SalesInv_LQ, EDS_Buffer_PTT, Grouping_P, SumBuffer_PTT)
                 else
-                    AddSumBufferOther(SumBuffer_PTT, EDS_SalesInv_LQ.Quantity, EDS_SalesInv_LQ.Line_Amount, EDS_SalesInv_LQ.Amount_Including_VAT, EDS_SalesInv_LQ.Quantity_Base);
+                    AddSumBufferOther(SumBuffer_PTT, EDS_SalesInv_LQ.Quantity, EDS_SalesInv_LQ.Line_Amount, EDS_SalesInv_LQ.Amount_Including_VAT);
             end;
 
             if ShowDialog_P then
@@ -559,23 +590,23 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::" ":
                     Groups_L[Loop_L] := '';
                 Grouping_P::Document:
-                    Groups_L[Loop_L] := GetEmpty(DocNo_L);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(DocNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Location:
-                    Groups_L[Loop_L] := GetEmpty(Location_LT.Code);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(Location_LT.Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Division:
-                    Groups_L[Loop_L] := GetEmpty(EDS_SalesInv_PQ.Division);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_SalesInv_PQ.Division), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::"Main Waregroup":
-                    Groups_L[Loop_L] := GetEmpty(EDS_SalesInv_PQ.Main_Waregroup);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_SalesInv_PQ.Main_Waregroup), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::"Item Category":
-                    Groups_L[Loop_L] := GetEmpty(EDS_SalesInv_PQ.Item_Category_Code);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_SalesInv_PQ.Item_Category_Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Item:
-                    Groups_L[Loop_L] := GetEmpty(ItemNo_L);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(ItemNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Colour:
-                    Groups_L[Loop_L] := GetEmpty(EDS_SalesInv_PQ.Colour);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_SalesInv_PQ.Colour), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Date:
-                    Groups_L[Loop_L] := GetEmpty(Format(EDS_SalesInv_PQ.Due_Date));
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(Format(EDS_SalesInv_PQ.Due_Date)), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Brand:
-                    Groups_L[Loop_L] := GetEmpty(EDS_SalesInv_PQ.Brand);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_SalesInv_PQ.Brand), 1, MaxStrLen(Groups_L[Loop_L]));
             end;
 
         // create descriptions
@@ -624,7 +655,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
             Buffer_PTT."Group 5" := Groups_P[5];
             Buffer_PTT."Group 6" := Groups_P[6];
             Buffer_PTT.Indentation := Indentation_P;
-            Buffer_PTT.Leveltext := Description_P;
+            Buffer_PTT.Leveltext := CopyStr(Description_P, 1, MaxStrLen(Buffer_PTT.Leveltext));
 
             Buffer_PTT."Location Code" := Location_PT.Code;
             Buffer_PTT."Global Dimension 1 Code" := Location_PT."BET FN Global Dim 1 Code";
@@ -644,10 +675,17 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         end;
 
         if Indentation_P = 1 then
-            AddSumBufferItem(SumBuffer_PTT, EDS_SalesInv_PQ.Quantity, EDS_SalesInv_PQ.Line_Amount, EDS_SalesInv_PQ.Amount_Including_VAT, EDS_SalesInv_PQ.Quantity_Base);
+            AddSumBufferItem(SumBuffer_PTT, EDS_SalesInv_PQ.Quantity, EDS_SalesInv_PQ.Line_Amount, EDS_SalesInv_PQ.Amount_Including_VAT);
     end;
 
     // PurchOrder
+    /// <summary>
+    /// Query_PurchOrder.
+    /// </summary>
+    /// <param name="SumBuffer_PTT">Temporary VAR Record "BET FN Ext. Doc. Stat. Buffer".</param>
+    /// <param name="EDS_Buffer_PTT">Temporary VAR Record "BET FN Ext. Doc. Stat. Buffer".</param>
+    /// <param name="Grouping_P">VAR array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand.</param>
+    /// <param name="ShowDialog_P">Boolean.</param>
     procedure Query_PurchOrder(var SumBuffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; var EDS_Buffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; var Grouping_P: array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand; ShowDialog_P: Boolean)
     var
         EDS_PurchOrder_LQ: Query "BET FN EDS Purch. Orders";
@@ -667,7 +705,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 if EDS_PurchOrder_LQ.Type = EDS_PurchOrder_LQ.Type::Item then
                     WriteEntry_PurchOrder(EDS_PurchOrder_LQ, EDS_Buffer_PTT, Grouping_P, SumBuffer_PTT)
                 else
-                    AddSumBufferOther(SumBuffer_PTT, EDS_PurchOrder_LQ.Quantity, EDS_PurchOrder_LQ.Line_Amount, EDS_PurchOrder_LQ.Amount_Including_VAT, EDS_PurchOrder_LQ.Quantity_Base);
+                    AddSumBufferOther(SumBuffer_PTT, EDS_PurchOrder_LQ.Quantity, EDS_PurchOrder_LQ.Line_Amount, EDS_PurchOrder_LQ.Amount_Including_VAT);
             end;
 
             if ShowDialog_P then
@@ -707,23 +745,23 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::" ":
                     Groups_L[Loop_L] := '';
                 Grouping_P::Document:
-                    Groups_L[Loop_L] := GetEmpty(DocNo_L);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(DocNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Location:
-                    Groups_L[Loop_L] := GetEmpty(Location_LT.Code);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(Location_LT.Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Division:
-                    Groups_L[Loop_L] := GetEmpty(EDS_PurchOrder_PQ.Division);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_PurchOrder_PQ.Division), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::"Main Waregroup":
-                    Groups_L[Loop_L] := GetEmpty(EDS_PurchOrder_PQ.Main_Waregroup);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_PurchOrder_PQ.Main_Waregroup), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::"Item Category":
-                    Groups_L[Loop_L] := GetEmpty(EDS_PurchOrder_PQ.Item_Category_Code);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_PurchOrder_PQ.Item_Category_Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Item:
-                    Groups_L[Loop_L] := GetEmpty(ItemNo_L);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(ItemNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Colour:
-                    Groups_L[Loop_L] := GetEmpty(EDS_PurchOrder_PQ.Colour);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_PurchOrder_PQ.Colour), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Date:
-                    Groups_L[Loop_L] := GetEmpty(Format(EDS_PurchOrder_PQ.Shipping_Date));
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(Format(EDS_PurchOrder_PQ.Shipping_Date)), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Brand:
-                    Groups_L[Loop_L] := GetEmpty(EDS_PurchOrder_PQ.Brand);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_PurchOrder_PQ.Brand), 1, MaxStrLen(Groups_L[Loop_L]));
             end;
 
         // create descriptions
@@ -772,7 +810,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
             Buffer_PTT."Group 5" := Groups_P[5];
             Buffer_PTT."Group 6" := Groups_P[6];
             Buffer_PTT.Indentation := Indentation_P;
-            Buffer_PTT.Leveltext := Description_P;
+            Buffer_PTT.Leveltext := CopyStr(Description_P, 1, MaxStrLen(Buffer_PTT.Leveltext));
 
             Buffer_PTT."Location Code" := Location_PT.Code;
             Buffer_PTT."Global Dimension 1 Code" := Location_PT."BET FN Global Dim 1 Code";
@@ -792,10 +830,17 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         end;
 
         if Indentation_P = 1 then
-            AddSumBufferItem(SumBuffer_PTT, EDS_PurchOrder_PQ.Quantity, EDS_PurchOrder_PQ.Line_Amount, EDS_PurchOrder_PQ.Amount_Including_VAT, EDS_PurchOrder_PQ.Quantity_Base);
+            AddSumBufferItem(SumBuffer_PTT, EDS_PurchOrder_PQ.Quantity, EDS_PurchOrder_PQ.Line_Amount, EDS_PurchOrder_PQ.Amount_Including_VAT);
     end;
 
     // PurchCreditMemo
+    /// <summary>
+    /// Query_PurchCrM.
+    /// </summary>
+    /// <param name="SumBuffer_PTT">Temporary VAR Record "BET FN Ext. Doc. Stat. Buffer".</param>
+    /// <param name="EDS_Buffer_PTT">Temporary VAR Record "BET FN Ext. Doc. Stat. Buffer".</param>
+    /// <param name="Grouping_P">VAR array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand.</param>
+    /// <param name="ShowDialog_P">Boolean.</param>
     procedure Query_PurchCrM(var SumBuffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; var EDS_Buffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; var Grouping_P: array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand; ShowDialog_P: Boolean)
     var
         EDS_PurchCrM_LQ: Query "BET FN EDS Purch. Cr. Memos";
@@ -815,7 +860,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 if EDS_PurchCrM_LQ.Type = EDS_PurchCrM_LQ.Type::Item then
                     WriteEntry_PurchCrMemo(EDS_PurchCrM_LQ, EDS_Buffer_PTT, Grouping_P, SumBuffer_PTT)
                 else
-                    AddSumBufferOther(SumBuffer_PTT, EDS_PurchCrM_LQ.Quantity, EDS_PurchCrM_LQ.Line_Amount, EDS_PurchCrM_LQ.Amount_Including_VAT, EDS_PurchCrM_LQ.Quantity_Base);
+                    AddSumBufferOther(SumBuffer_PTT, EDS_PurchCrM_LQ.Quantity, EDS_PurchCrM_LQ.Line_Amount, EDS_PurchCrM_LQ.Amount_Including_VAT);
             end;
 
             if ShowDialog_P then
@@ -855,23 +900,23 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::" ":
                     Groups_L[Loop_L] := '';
                 Grouping_P::Document:
-                    Groups_L[Loop_L] := GetEmpty(DocNo_L);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(DocNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Location:
-                    Groups_L[Loop_L] := GetEmpty(Location_LT.Code);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(Location_LT.Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Division:
-                    Groups_L[Loop_L] := GetEmpty(EDS_PurchCrM_PQ.Division);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_PurchCrM_PQ.Division), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::"Main Waregroup":
-                    Groups_L[Loop_L] := GetEmpty(EDS_PurchCrM_PQ.Main_Waregroup);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_PurchCrM_PQ.Main_Waregroup), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::"Item Category":
-                    Groups_L[Loop_L] := GetEmpty(EDS_PurchCrM_PQ.Item_Category_Code);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_PurchCrM_PQ.Item_Category_Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Item:
-                    Groups_L[Loop_L] := GetEmpty(ItemNo_L);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(ItemNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Colour:
-                    Groups_L[Loop_L] := GetEmpty(EDS_PurchCrM_PQ.Colour);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_PurchCrM_PQ.Colour), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Date:
-                    Groups_L[Loop_L] := GetEmpty(Format(EDS_PurchCrM_PQ.Due_Date));
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(Format(EDS_PurchCrM_PQ.Due_Date)), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Brand:
-                    Groups_L[Loop_L] := GetEmpty(EDS_PurchCrM_PQ.Brand);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_PurchCrM_PQ.Brand), 1, MaxStrLen(Groups_L[Loop_L]));
             end;
 
         // create descriptions
@@ -920,7 +965,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
             Buffer_PTT."Group 5" := Groups_P[5];
             Buffer_PTT."Group 6" := Groups_P[6];
             Buffer_PTT.Indentation := Indentation_P;
-            Buffer_PTT.Leveltext := Description_P;
+            Buffer_PTT.Leveltext := CopyStr(Description_P, 1, MaxStrLen(Buffer_PTT.Leveltext));
 
             Buffer_PTT."Location Code" := Location_PT.Code;
             Buffer_PTT."Global Dimension 1 Code" := Location_PT."BET FN Global Dim 1 Code";
@@ -940,10 +985,17 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         end;
 
         if Indentation_P = 1 then
-            AddSumBufferItem(SumBuffer_PTT, EDS_PurchCrM_PQ.Quantity, EDS_PurchCrM_PQ.Line_Amount, EDS_PurchCrM_PQ.Amount_Including_VAT, EDS_PurchCrM_PQ.Quantity_Base);
+            AddSumBufferItem(SumBuffer_PTT, EDS_PurchCrM_PQ.Quantity, EDS_PurchCrM_PQ.Line_Amount, EDS_PurchCrM_PQ.Amount_Including_VAT);
     end;
 
     // PurchInvoice
+    /// <summary>
+    /// Query_PurchInv.
+    /// </summary>
+    /// <param name="SumBuffer_PTT">Temporary VAR Record "BET FN Ext. Doc. Stat. Buffer".</param>
+    /// <param name="EDS_Buffer_PTT">Temporary VAR Record "BET FN Ext. Doc. Stat. Buffer".</param>
+    /// <param name="Grouping_P">VAR array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand.</param>
+    /// <param name="ShowDialog_P">Boolean.</param>
     procedure Query_PurchInv(var SumBuffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; var EDS_Buffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; var Grouping_P: array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand; ShowDialog_P: Boolean)
     var
         EDS_PurchInv_LQ: Query "BET FN EDS Purch. Invoices";
@@ -963,7 +1015,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 if EDS_PurchInv_LQ.Type = EDS_PurchInv_LQ.Type::Item then
                     WriteEntry_PurchInv(EDS_PurchInv_LQ, EDS_Buffer_PTT, Grouping_P, SumBuffer_PTT)
                 else
-                    AddSumBufferOther(SumBuffer_PTT, EDS_PurchInv_LQ.Quantity, EDS_PurchInv_LQ.Line_Amount, EDS_PurchInv_LQ.Amount_Including_VAT, EDS_PurchInv_LQ.Quantity_Base);
+                    AddSumBufferOther(SumBuffer_PTT, EDS_PurchInv_LQ.Quantity, EDS_PurchInv_LQ.Line_Amount, EDS_PurchInv_LQ.Amount_Including_VAT);
             end;
 
             if ShowDialog_P then
@@ -1003,23 +1055,23 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
                 Grouping_P::" ":
                     Groups_L[Loop_L] := '';
                 Grouping_P::Document:
-                    Groups_L[Loop_L] := GetEmpty(DocNo_L);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(DocNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Location:
-                    Groups_L[Loop_L] := GetEmpty(Location_LT.Code);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(Location_LT.Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Division:
-                    Groups_L[Loop_L] := GetEmpty(EDS_PurchInv_PQ.Division);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_PurchInv_PQ.Division), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::"Main Waregroup":
-                    Groups_L[Loop_L] := GetEmpty(EDS_PurchInv_PQ.Main_Waregroup);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_PurchInv_PQ.Main_Waregroup), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::"Item Category":
-                    Groups_L[Loop_L] := GetEmpty(EDS_PurchInv_PQ.Item_Category_Code);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_PurchInv_PQ.Item_Category_Code), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Item:
-                    Groups_L[Loop_L] := GetEmpty(ItemNo_L);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(ItemNo_L), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Colour:
-                    Groups_L[Loop_L] := GetEmpty(EDS_PurchInv_PQ.Colour);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_PurchInv_PQ.Colour), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Date:
-                    Groups_L[Loop_L] := GetEmpty(Format(EDS_PurchInv_PQ.Due_Date));
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(Format(EDS_PurchInv_PQ.Due_Date)), 1, MaxStrLen(Groups_L[Loop_L]));
                 Grouping_P::Brand:
-                    Groups_L[Loop_L] := GetEmpty(EDS_PurchInv_PQ.Brand);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(EDS_PurchInv_PQ.Brand), 1, MaxStrLen(Groups_L[Loop_L]));
             end;
 
         // create descriptions
@@ -1068,7 +1120,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
             Buffer_PTT."Group 5" := Groups_P[5];
             Buffer_PTT."Group 6" := Groups_P[6];
             Buffer_PTT.Indentation := Indentation_P;
-            Buffer_PTT.Leveltext := Description_P;
+            Buffer_PTT.Leveltext := CopyStr(Description_P, 1, MaxStrLen(Buffer_PTT.Leveltext));
 
             Buffer_PTT."Location Code" := Location_PT.Code;
             Buffer_PTT."Global Dimension 1 Code" := Location_PT."BET FN Global Dim 1 Code";
@@ -1088,7 +1140,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         end;
 
         if Indentation_P = 1 then
-            AddSumBufferItem(SumBuffer_PTT, EDS_PurchInv_PQ.Quantity, EDS_PurchInv_PQ.Line_Amount, EDS_PurchInv_PQ.Amount_Including_VAT, EDS_PurchInv_PQ.Quantity_Base);
+            AddSumBufferItem(SumBuffer_PTT, EDS_PurchInv_PQ.Quantity, EDS_PurchInv_PQ.Line_Amount, EDS_PurchInv_PQ.Amount_Including_VAT);
     end;
 
     // Misc
@@ -1102,6 +1154,10 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
             exit(Input_P);
     end;
 
+    /// <summary>
+    /// CheckGrouping.
+    /// </summary>
+    /// <param name="Grouping_P">VAR array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand.</param>
     procedure CheckGrouping(var Grouping_P: array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand)
     var
         x: Integer;
@@ -1116,6 +1172,11 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
             GetDefaultGrouping(Grouping_P);
     end;
 
+    /// <summary>
+    /// CompressGrouping.
+    /// </summary>
+    /// <param name="Grouping_P">VAR array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand.</param>
+    /// <returns>Return variable return of type Integer.</returns>
     procedure CompressGrouping(var Grouping_P: array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand) return: Integer
     var
         Loop_L: Integer;
@@ -1141,6 +1202,10 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         Grouping_P[Level_P] := Grouping_P::" ";
     end;
 
+    /// <summary>
+    /// GetDefaultGrouping.
+    /// </summary>
+    /// <param name="Grouping_P">VAR array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand.</param>
     procedure GetDefaultGrouping(var Grouping_P: array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand)
     begin
         Clear(Grouping_P);
@@ -1152,6 +1217,10 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         Grouping_P[6] := Grouping_P::" ";
     end;
 
+    /// <summary>
+    /// ClearSumBuffer.
+    /// </summary>
+    /// <param name="SumBuffer_PTT">Temporary VAR Record "BET FN Ext. Doc. Stat. Buffer".</param>
     procedure ClearSumBuffer(var SumBuffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary)
     begin
         SumBuffer_PTT."Total Qty. Item" := 0;
@@ -1165,7 +1234,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         SumBuffer_PTT."Total Amt. VAT Doc." := 0;
     end;
 
-    local procedure AddSumBufferItem(var SumBuffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; Quantity_P: Decimal; Amount_P: Decimal; AmountInclVat_P: Decimal; QuantitySingle_P: Decimal)
+    local procedure AddSumBufferItem(var SumBuffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; Quantity_P: Decimal; Amount_P: Decimal; AmountInclVat_P: Decimal)
     begin
         SumBuffer_PTT."Total Qty. Item" += Quantity_P;
         SumBuffer_PTT."Total Amt. Item" += Amount_P;
@@ -1175,7 +1244,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         SumBuffer_PTT."Total Amt. VAT Doc." += AmountInclVat_P;
     end;
 
-    local procedure AddSumBufferOther(var SumBuffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; Quantity_P: Decimal; Amount_P: Decimal; AmountInclVat_P: Decimal; QuantitySingle_P: Decimal)
+    local procedure AddSumBufferOther(var SumBuffer_PTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary; Quantity_P: Decimal; Amount_P: Decimal; AmountInclVat_P: Decimal)
     begin
         SumBuffer_PTT."Total Qty. other" += Quantity_P;
         SumBuffer_PTT."Total Amt. other" += Amount_P;

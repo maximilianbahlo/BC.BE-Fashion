@@ -6,6 +6,10 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
 {
 
 
+    /// <summary>
+    /// InsertRegistWhseActivityRequest.
+    /// </summary>
+    /// <param name="WhseActivityHeader_PT">VAR Record "Warehouse Activity Header".</param>
     procedure InsertRegistWhseActivityRequest(var WhseActivityHeader_PT: Record "Warehouse Activity Header")
     var
         RegistWhseActivityRequest_LT: Record "BET FN Regd Whse Activ Rqst";
@@ -28,24 +32,46 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
     end;
 
     #region [pmde]
+    /// <summary>
+    /// OnBeforeCreateRegActivHeader.
+    /// </summary>
+    /// <param name="WhseActivityHeader_PT">VAR Record "Warehouse Activity Header".</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
+    /// <param name="RegisteredWhseActivityHdr_PT">VAR Record "Registered Whse. Activity Hdr.".</param>
+    /// <param name="RegisteredInvtMovementHdr_PT">VAR Record "Registered Invt. Movement Hdr.".</param>
     procedure OnBeforeCreateRegActivHeader(var WhseActivityHeader_PT: Record "Warehouse Activity Header"; var IsHandled_P: Boolean; var RegisteredWhseActivityHdr_PT: Record "Registered Whse. Activity Hdr."; var RegisteredInvtMovementHdr_PT: Record "Registered Invt. Movement Hdr.")
     begin
         // beterna SFI 16.04.20
         ExistsRegisteredDocument(WhseActivityHeader_PT, IsHandled_P, RegisteredWhseActivityHdr_PT, RegisteredInvtMovementHdr_PT);
     end;
 
+    /// <summary>
+    /// OnAfterInitRegActLine.
+    /// </summary>
+    /// <param name="WarehouseActivityLine_PT">VAR Record "Warehouse Activity Line".</param>
+    /// <param name="RegisteredWhseActivityLine_PT">VAR Record "Registered Whse. Activity Line".</param>
     procedure OnAfterInitRegActLine(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var RegisteredWhseActivityLine_PT: Record "Registered Whse. Activity Line")
     begin
         // beterna SFI 16.04.20
-        FindLastRegisteredActLine(WarehouseActivityLine_PT, RegisteredWhseActivityLine_PT);
+        FindLastRegisteredActLine(RegisteredWhseActivityLine_PT);
     end;
 
+    /// <summary>
+    /// OnAfterInitRegInvtMovementLine.
+    /// </summary>
+    /// <param name="WarehouseActivityLine_PT">VAR Record "Warehouse Activity Line".</param>
+    /// <param name="RegisteredInvtMovementLine_PT">VAR Record "Registered Invt. Movement Line".</param>
     procedure OnAfterInitRegInvtMovementLine(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var RegisteredInvtMovementLine_PT: Record "Registered Invt. Movement Line")
     begin
         // beterna SFI 16.04.20
-        FindLastRegisteredInvtMovementLine(WarehouseActivityLine_PT, RegisteredInvtMovementLine_PT);
+        FindLastRegisteredInvtMovementLine(RegisteredInvtMovementLine_PT);
     end;
 
+    /// <summary>
+    /// OnBeforeCheckLines.
+    /// </summary>
+    /// <param name="WarehouseActivityHeader_PT">VAR Record "Warehouse Activity Header".</param>
+    /// <param name="WarehouseActivityLine_PT">VAR Record "Warehouse Activity Line".</param>
     procedure OnBeforeCheckLines(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; var WarehouseActivityLine_PT: Record "Warehouse Activity Line")
     begin
         // beterna SFI 16.04.20
@@ -76,7 +102,7 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
         IsHandled_P := not InsertNewHeader_L;
     end;
 
-    local procedure FindLastRegisteredActLine(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var RegisteredWhseActivityLine_PT: Record "Registered Whse. Activity Line")
+    local procedure FindLastRegisteredActLine(var RegisteredWhseActivityLine_PT: Record "Registered Whse. Activity Line")
     var
         RegisteredWhseActivityLine_LT: Record "Registered Whse. Activity Line";
         LineNo_L: Integer;
@@ -90,7 +116,7 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
         RegisteredWhseActivityLine_PT."Line No." := LineNo_L;
     end;
 
-    local procedure FindLastRegisteredInvtMovementLine(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; var RegisteredInvtMovementLine_PT: Record "Registered Invt. Movement Line")
+    local procedure FindLastRegisteredInvtMovementLine(var RegisteredInvtMovementLine_PT: Record "Registered Invt. Movement Line")
     var
         RegisteredInvtMovementLine_LT: Record "Registered Invt. Movement Line";
         LineNo_L: Integer;

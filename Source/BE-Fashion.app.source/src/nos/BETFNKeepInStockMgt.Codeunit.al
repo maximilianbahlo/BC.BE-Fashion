@@ -21,6 +21,11 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
             KeepInStockQuantities_LT.DeleteAll();
     end;
 
+    /// <summary>
+    /// CreateKeepInStockQtyFromPurchOrder.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
+    /// <param name="DoNotDeleteExistingKeepInStockQty_P">Boolean.</param>
     procedure CreateKeepInStockQtyFromPurchOrder(var PurchaseHeader_PT: Record "Purchase Header"; DoNotDeleteExistingKeepInStockQty_P: Boolean)
     var
         KeepinStockQuantities_LT: Record "BET FN Keep In Stock Qties";
@@ -65,6 +70,11 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CreateKeepInStockQtyFromSalesOrder.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
+    /// <param name="DoNotDeleteExistingKeepInStockQty_P">Boolean.</param>
     procedure CreateKeepInStockQtyFromSalesOrder(var SalesHeader_PT: Record "Sales Header"; DoNotDeleteExistingKeepInStockQty_P: Boolean)
     var
         KeepinStockQuantities_LT: Record "BET FN Keep In Stock Qties";
@@ -113,6 +123,11 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CreateKeepInStockQtyFromDistribPurchaseFromDocument.
+    /// </summary>
+    /// <param name="DistributionHeaderPurchase_PT">VAR Record "BET FN Distribution Hdr Purch".</param>
+    /// <param name="AskQuestion_P">Boolean.</param>
     procedure CreateKeepInStockQtyFromDistribPurchaseFromDocument(var DistributionHeaderPurchase_PT: Record "BET FN Distribution Hdr Purch"; AskQuestion_P: Boolean)
     var
         ConfirmManagement: Codeunit "Confirm Management";
@@ -150,6 +165,12 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
         CreateKeepInStockQtyFromDistribPurchase(DistributionHeaderPurchase_PT, StartDate_L, not DoNotDeleteExistingKeepInStockQty_L);
     end;
 
+    /// <summary>
+    /// CreateKeepInStockQtyFromDistribPurchase.
+    /// </summary>
+    /// <param name="DistributionHeaderPurchase_PT">VAR Record "BET FN Distribution Hdr Purch".</param>
+    /// <param name="StartDate_P">Date.</param>
+    /// <param name="DoNotDeleteExistingKeepInStockQty_P">Boolean.</param>
     procedure CreateKeepInStockQtyFromDistribPurchase(var DistributionHeaderPurchase_PT: Record "BET FN Distribution Hdr Purch"; StartDate_P: Date; DoNotDeleteExistingKeepInStockQty_P: Boolean)
     var
         DistributionLinePurchase_LT: Record "BET FN Distribution Line Purch";
@@ -232,6 +253,11 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
         end;
     end;
 
+    /// <summary>
+    /// GetSizesFromDistribPurchase.
+    /// </summary>
+    /// <param name="DistributionHeaderPurchase_PT">VAR Record "BET FN Distribution Hdr Purch".</param>
+    /// <param name="Sizes_P">VAR array[30] of Code[10].</param>
     procedure GetSizesFromDistribPurchase(var DistributionHeaderPurchase_PT: Record "BET FN Distribution Hdr Purch"; var Sizes_P: array[30] of Code[10])
     var
         DistributionLinePurchase_LT: Record "BET FN Distribution Line Purch";

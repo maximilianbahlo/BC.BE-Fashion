@@ -498,6 +498,11 @@ table 5079407 "BET FN Advice Line"
         end;
     end;
 
+    /// <summary>
+    /// VerifyFashionAttributes.
+    /// </summary>
+    /// <param name="AdviceLine_PT">VAR Record "BET FN Advice Line".</param>
+    /// <param name="CalledByFieldNo_P">Integer.</param>
     procedure VerifyFashionAttributes(var AdviceLine_PT: Record "BET FN Advice Line"; CalledByFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -536,6 +541,16 @@ table 5079407 "BET FN Advice Line"
         end;
     end;
 
+    /// <summary>
+    /// GetItemVariant.
+    /// </summary>
+    /// <param name="ItemVariant_PT">VAR Record "Item Variant".</param>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="SizeRunCode_P">Code[10].</param>
+    /// <param name="SizeCode_P">Code[10].</param>
+    /// <param name="ColourCode_P">Code[35].</param>
+    /// <param name="ThrowError_P">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetItemVariant(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var
         MultipleVariantsErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1, %2, %3, %4, %5, %6, %7, %8';
@@ -561,6 +576,10 @@ table 5079407 "BET FN Advice Line"
                 exit(false);
     end;
 
+    /// <summary>
+    /// GetSingleFashionAttributes.
+    /// </summary>
+    /// <param name="AdviceLine_PT">VAR Record "BET FN Advice Line".</param>
     procedure GetSingleFashionAttributes(var AdviceLine_PT: Record "BET FN Advice Line")
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -594,6 +613,10 @@ table 5079407 "BET FN Advice Line"
         end;
     end;
 
+    /// <summary>
+    /// CheckQuantites.
+    /// </summary>
+    /// <param name="AdviceLine_PT">Record "BET FN Advice Line".</param>
     procedure CheckQuantites(AdviceLine_PT: Record "BET FN Advice Line")
     var
         CannotBeLargerThanErr: Label '%1 cannot be larger than %2.', Comment = '%1, %2';
@@ -603,6 +626,10 @@ table 5079407 "BET FN Advice Line"
                             AdviceLine_PT.FieldCaption("Qty. to Receive Total"));
     end;
 
+    /// <summary>
+    /// LookUpModelCard.
+    /// </summary>
+    /// <param name="AdviceLine_PT">Record "BET FN Advice Line".</param>
     procedure LookUpModelCard(AdviceLine_PT: Record "BET FN Advice Line")
     var
         Item_LT: Record Item;
@@ -615,6 +642,11 @@ table 5079407 "BET FN Advice Line"
         ModelCard_LP.RunModal();
     end;
 
+    /// <summary>
+    /// ValidateShortcutDimCode.
+    /// </summary>
+    /// <param name="FieldNumber">Integer.</param>
+    /// <param name="ShortcutDimCode">VAR Code[20].</param>
     procedure ValidateShortcutDimCode(FieldNumber: Integer; var ShortcutDimCode: Code[20])
     var
         DimMgt_LC: Codeunit DimensionManagement;
@@ -622,6 +654,11 @@ table 5079407 "BET FN Advice Line"
         DimMgt_LC.ValidateShortcutDimValues(FieldNumber, ShortcutDimCode, "Dimension Set ID");
     end;
 
+    /// <summary>
+    /// LookupShortcutDimCode.
+    /// </summary>
+    /// <param name="FieldNumber">Integer.</param>
+    /// <param name="ShortcutDimCode">VAR Code[20].</param>
     procedure LookupShortcutDimCode(FieldNumber: Integer; var ShortcutDimCode: Code[20])
     var
         DimMgt_LC: Codeunit DimensionManagement;
@@ -630,6 +667,10 @@ table 5079407 "BET FN Advice Line"
         ValidateShortcutDimCode(FieldNumber, ShortcutDimCode);
     end;
 
+    /// <summary>
+    /// ShowShortcutDimCode.
+    /// </summary>
+    /// <param name="ShortcutDimCode">VAR array[8] of Code[20].</param>
     procedure ShowShortcutDimCode(var ShortcutDimCode: array[8] of Code[20])
     var
         DimMgt_LC: Codeunit DimensionManagement;
@@ -637,6 +678,9 @@ table 5079407 "BET FN Advice Line"
         DimMgt_LC.GetShortcutDimensions("Dimension Set ID", ShortcutDimCode);
     end;
 
+    /// <summary>
+    /// ShowDimensions.
+    /// </summary>
     procedure ShowDimensions()
     var
         DimMgt_LC: Codeunit DimensionManagement;
@@ -654,6 +698,9 @@ table 5079407 "BET FN Advice Line"
         exit(Round(Qty * "Qty. per Unit of Measure", 0.00001));
     end;
 
+    /// <summary>
+    /// InitOutstandingQtys.
+    /// </summary>
     procedure InitOutstandingQtys()
     begin
         Validate("Outstanding Quantity", Quantity - "Quantity Received Total");

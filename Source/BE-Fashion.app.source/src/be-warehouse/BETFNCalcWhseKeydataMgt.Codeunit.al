@@ -6,6 +6,15 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
 {
 
 
+    /// <summary>
+    /// CalcValues.
+    /// </summary>
+    /// <param name="BinContent_PT">Record "Bin Content".</param>
+    /// <param name="NegativeWhseActLine_P">VAR Decimal.</param>
+    /// <param name="NegatveTransferiLine_P">VAR Decimal.</param>
+    /// <param name="PositiveWhseActLine_P">VAR Decimal.</param>
+    /// <param name="PositiveTransferiLine_P">VAR Decimal.</param>
+    /// <param name="PhysicalInventory_P">VAR Decimal.</param>
     procedure CalcValues(BinContent_PT: Record "Bin Content"; var NegativeWhseActLine_P: Decimal; var NegatveTransferiLine_P: Decimal; var PositiveWhseActLine_P: Decimal; var PositiveTransferiLine_P: Decimal; var PhysicalInventory_P: Decimal)
     begin
         // beterna KWE 25.07.2019
@@ -57,6 +66,16 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         // ...Fashion WHS
     end;
 
+    /// <summary>
+    /// CalcPhysicalInventory.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="VariantCode_P">Code[10].</param>
+    /// <param name="LocationCode_P">Code[10].</param>
+    /// <param name="ZoneCode_P">Code[10].</param>
+    /// <param name="BinCode_P">Code[20].</param>
+    /// <param name="ShowOnlyLines_P">Boolean.</param>
+    /// <returns>Return variable PhysicalInventory_RP of type Decimal.</returns>
     procedure CalcPhysicalInventory(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; ZoneCode_P: Code[10]; BinCode_P: Code[20]; ShowOnlyLines_P: Boolean) PhysicalInventory_RP: Decimal
     var
         WarehouseEntry_LT: Record "Warehouse Entry";
@@ -98,6 +117,20 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         PhysicalInventory_RP := InventoryQty_L - NegativeWhseActLine_L - NegatveTransferiLine_L;
     end;
 
+    /// <summary>
+    /// CalcQtyWhseActivityLine.
+    /// </summary>
+    /// <param name="ActivityTypeFilter_P">Option " ","Put-away",Pick,Movement,"Invt. Put-away","Invt. Pick",,,,,,,,,,All.</param>
+    /// <param name="ActionType_P">Option " ",Take,Place,,,,,,,,,,,,,All.</param>
+    /// <param name="ProcessType_P">Option Storage,"Whse. Replenishment",,,,,,,,,,,,,,All.</param>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="VariantCode_P">Code[10].</param>
+    /// <param name="LocationCode_P">Code[10].</param>
+    /// <param name="ZoneCode_P">Code[10].</param>
+    /// <param name="BinCode_P">Code[20].</param>
+    /// <param name="QuantityType_P">Option Quantity,"Qty. Outstanding".</param>
+    /// <param name="ShowOnlyLines_P">Boolean.</param>
+    /// <returns>Return variable OutputQty_RP of type Decimal.</returns>
     procedure CalcQtyWhseActivityLine(ActivityTypeFilter_P: Option " ","Put-away",Pick,Movement,"Invt. Put-away","Invt. Pick",,,,,,,,,,All; ActionType_P: Option " ",Take,Place,,,,,,,,,,,,,All; ProcessType_P: Option Storage,"Whse. Replenishment",,,,,,,,,,,,,,All; ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; ZoneCode_P: Code[10]; BinCode_P: Code[20]; QuantityType_P: Option Quantity,"Qty. Outstanding"; ShowOnlyLines_P: Boolean) OutputQty_RP: Decimal
     var
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
@@ -143,6 +176,17 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
             end;
     end;
 
+    /// <summary>
+    /// -GetPositiveWhseActLine.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="VariantCode_P">Code[10].</param>
+    /// <param name="LocationCode_P">Code[10].</param>
+    /// <param name="ZoneCode_P">Code[10].</param>
+    /// <param name="BinCode_P">Code[20].</param>
+    /// <param name="QuantityType_P">Option Quantity,"Qty. Outstanding".</param>
+    /// <param name="ShowOnlyLines_P">Boolean.</param>
+    /// <returns>Return variable OutputQty_RP of type Decimal.</returns>
     procedure "-GetPositiveWhseActLine"(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; ZoneCode_P: Code[10]; BinCode_P: Code[20]; QuantityType_P: Option Quantity,"Qty. Outstanding"; ShowOnlyLines_P: Boolean) OutputQty_RP: Decimal
     begin
         OutputQty_RP := CalcQtyWhseActivityLine(3,                     // - Movement
@@ -157,6 +201,17 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
                                                 ShowOnlyLines_P);
     end;
 
+    /// <summary>
+    /// -GetNegativWhseActLine.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="VariantCode_P">Code[10].</param>
+    /// <param name="LocationCode_P">Code[10].</param>
+    /// <param name="ZoneCode_P">Code[10].</param>
+    /// <param name="BinCode_P">Code[20].</param>
+    /// <param name="QuantityType_P">Option Quantity,"Qty. Outstanding".</param>
+    /// <param name="ShowOnlyLines_P">Boolean.</param>
+    /// <returns>Return variable OutputQty_RP of type Decimal.</returns>
     procedure "-GetNegativWhseActLine"(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; ZoneCode_P: Code[10]; BinCode_P: Code[20]; QuantityType_P: Option Quantity,"Qty. Outstanding"; ShowOnlyLines_P: Boolean) OutputQty_RP: Decimal
     begin
         OutputQty_RP := CalcQtyWhseActivityLine(3,                     // - Movement
@@ -171,6 +226,20 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
                                                 ShowOnlyLines_P);
     end;
 
+    /// <summary>
+    /// CalcQtyTransferline.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="VariantCode_P">Code[10].</param>
+    /// <param name="FromLocationCode_P">Code[10].</param>
+    /// <param name="FromZoneCode_P">Code[10].</param>
+    /// <param name="FromBinCode_P">Code[20].</param>
+    /// <param name="ToLocationCode_P">Code[10].</param>
+    /// <param name="ToZoneCode_P">Code[10].</param>
+    /// <param name="ToBinCode_P">Code[20].</param>
+    /// <param name="QuantityType_P">Option Quantity,"Qty. Outstanding".</param>
+    /// <param name="ShowOnlyLines_P">Boolean.</param>
+    /// <returns>Return variable OutputQty_RP of type Decimal.</returns>
     procedure CalcQtyTransferline(ItemNo_P: Code[20]; VariantCode_P: Code[10]; FromLocationCode_P: Code[10]; FromZoneCode_P: Code[10]; FromBinCode_P: Code[20]; ToLocationCode_P: Code[10]; ToZoneCode_P: Code[10]; ToBinCode_P: Code[20]; QuantityType_P: Option Quantity,"Qty. Outstanding"; ShowOnlyLines_P: Boolean) OutputQty_RP: Decimal
     var
         TransferLine_LT: Record "Transfer Line";
@@ -209,6 +278,17 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
             end;
     end;
 
+    /// <summary>
+    /// -GetPositiveTransferLine.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="VariantCode_P">Code[10].</param>
+    /// <param name="LocationCode_P">Code[10].</param>
+    /// <param name="ZoneCode_P">Code[10].</param>
+    /// <param name="BinCode_P">Code[20].</param>
+    /// <param name="QuantityType_P">Option Quantity,"Qty. Outstanding".</param>
+    /// <param name="ShowOnlyLines_P">Boolean.</param>
+    /// <returns>Return variable OutputQty_RP of type Decimal.</returns>
     procedure "-GetPositiveTransferLine"(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; ZoneCode_P: Code[10]; BinCode_P: Code[20]; QuantityType_P: Option Quantity,"Qty. Outstanding"; ShowOnlyLines_P: Boolean) OutputQty_RP: Decimal
     begin
         OutputQty_RP := CalcQtyTransferline(ItemNo_P,
@@ -223,6 +303,17 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
                                            ShowOnlyLines_P);
     end;
 
+    /// <summary>
+    /// -GetNegativTransferLine.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="VariantCode_P">Code[10].</param>
+    /// <param name="LocationCode_P">Code[10].</param>
+    /// <param name="ZoneCode_P">Code[10].</param>
+    /// <param name="BinCode_P">Code[20].</param>
+    /// <param name="QuantityType_P">Option Quantity,"Qty. Outstanding".</param>
+    /// <param name="ShowOnlyLines_P">Boolean.</param>
+    /// <returns>Return variable OutputQty_RP of type Decimal.</returns>
     procedure "-GetNegativTransferLine"(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; ZoneCode_P: Code[10]; BinCode_P: Code[20]; QuantityType_P: Option Quantity,"Qty. Outstanding"; ShowOnlyLines_P: Boolean) OutputQty_RP: Decimal
     begin
         OutputQty_RP := CalcQtyTransferline(ItemNo_P,
@@ -237,6 +328,14 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
                                            ShowOnlyLines_P);
     end;
 
+    /// <summary>
+    /// CalcFreeAvailQtyForItemVariant.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="ItemVariant_P">Code[10].</param>
+    /// <param name="LocationCode_P">Code[10].</param>
+    /// <param name="ZoneCode_P">Code[10].</param>
+    /// <returns>Return variable QtyInZone_RP of type Decimal.</returns>
     procedure CalcFreeAvailQtyForItemVariant(ItemNo_P: Code[20]; ItemVariant_P: Code[10]; LocationCode_P: Code[10]; ZoneCode_P: Code[10]) QtyInZone_RP: Decimal
     var
         BinContent_LT: Record "Bin Content";
@@ -284,6 +383,13 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         QtyInZone_RP := PhysicalInventory_L - WhseQuantity_L;
     end;
 
+    /// <summary>
+    /// CalcOutstQtyToPickForWhseShptL.
+    /// </summary>
+    /// <param name="WhseShipmentDocumentNo_P">Code[20].</param>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="VariantCode_P">Code[10].</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure CalcOutstQtyToPickForWhseShptL(WhseShipmentDocumentNo_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]): Decimal
     var
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
@@ -298,6 +404,13 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         exit(WarehouseShipmentLine_LT."Qty. Outstanding");
     end;
 
+    /// <summary>
+    /// CalcQtyPickedForWhseShptLine.
+    /// </summary>
+    /// <param name="WhseShipmentDocumentNo_P">Code[20].</param>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="VariantCode_P">Code[10].</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure CalcQtyPickedForWhseShptLine(WhseShipmentDocumentNo_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]): Decimal
     var
         PackageLine_LT: Record "BET FN Package Line";
@@ -320,6 +433,13 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         exit(WarehouseShipmentLine_LT."Qty. Outstanding" - PackageLine_LT.Quantity);
     end;
 
+    /// <summary>
+    /// CalcPickedQtyForWhseShptL.
+    /// </summary>
+    /// <param name="WhseShipmentDocumentNo_P">Code[20].</param>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="VariantCode_P">Code[10].</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure CalcPickedQtyForWhseShptL(WhseShipmentDocumentNo_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]): Decimal
     var
         PackageLine_LT: Record "BET FN Package Line";
@@ -334,11 +454,23 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         exit(PackageLine_LT.Quantity);
     end;
 
+    /// <summary>
+    /// CalcPackageLineQty.
+    /// </summary>
+    /// <param name="PackageLine_PT">VAR Record "BET FN Package Line".</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure CalcPackageLineQty(var PackageLine_PT: Record "BET FN Package Line"): Decimal
     begin
         exit(PackageLine_PT.Quantity);
     end;
 
+    /// <summary>
+    /// CalcPackageLineItemFilterQty.
+    /// </summary>
+    /// <param name="PackageHeaderNo_P">VAR Code[20].</param>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="ItemVariant_P">Code[10].</param>
+    /// <returns>Return value of type Decimal.</returns>
     [Obsolete('Use CalcPackageLineItemFilterQty2 instead', '24.1')]
     procedure CalcPackageLineItemFilterQty(var PackageHeaderNo_P: Code[20]; ItemNo_P: Code[20]; ItemVariant_P: Code[10]): Decimal
     var
@@ -355,6 +487,13 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         exit(PackageLine_LT.Quantity);
     end;
 
+    /// <summary>
+    /// CalcPackageLineItemFilterQty2.
+    /// </summary>
+    /// <param name="PackageHeaderNo_P">Code[20].</param>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="ItemVariant_P">Code[10].</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure CalcPackageLineItemFilterQty2(PackageHeaderNo_P: Code[20]; ItemNo_P: Code[20]; ItemVariant_P: Code[10]): Decimal
     var
         PackageLine_LT: Record "BET FN Package Line";
@@ -369,6 +508,11 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         exit(PackageLine_LT.Quantity);
     end;
 
+    /// <summary>
+    /// NoOfWhsePickingNotStarted.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">VAR Record "Warehouse Shipment Header".</param>
+    /// <param name="BEWarehouseSetup_GT">VAR Record "BET FN BE Warehouse Setup".</param>
     procedure NoOfWhsePickingNotStarted(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; var BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup")
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -394,6 +538,11 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         DialogMgt_LC.CloseDialog();
     end;
 
+    /// <summary>
+    /// NoOfWhsePickingStarted.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">VAR Record "Warehouse Shipment Header".</param>
+    /// <param name="BEWarehouseSetup_GT">VAR Record "BET FN BE Warehouse Setup".</param>
     procedure NoOfWhsePickingStarted(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; var BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup")
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -419,6 +568,11 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         DialogMgt_LC.CloseDialog();
     end;
 
+    /// <summary>
+    /// NoOfWhseSetReadyNotReady.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">VAR Record "Warehouse Shipment Header".</param>
+    /// <param name="BEWarehouseSetup_GT">VAR Record "BET FN BE Warehouse Setup".</param>
     procedure NoOfWhseSetReadyNotReady(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; var BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup")
     var
         PackageLine_LT: Record "BET FN Package Line";
@@ -445,6 +599,12 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
         DialogMgt_LC.CloseDialog();
     end;
 
+    /// <summary>
+    /// WhseDayStatistic.
+    /// </summary>
+    /// <param name="PostedWhseShipmentHeader_PT">VAR Record "Posted Whse. Shipment Header".</param>
+    /// <param name="PackageHeader_PT">VAR Record "BET FN Package Header".</param>
+    /// <param name="BEWarehouseSetup_GT">VAR Record "BET FN BE Warehouse Setup".</param>
     procedure WhseDayStatistic(var PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; var PackageHeader_PT: Record "BET FN Package Header"; var BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup")
     var
         PackageHeader_LT: Record "BET FN Package Header";

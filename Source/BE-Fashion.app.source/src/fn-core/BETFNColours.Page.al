@@ -140,6 +140,10 @@ page 5079215 "BET FN Colours"
         CheckLicence();
     end;
 
+    /// <summary>
+    /// GetSelectionFilter.
+    /// </summary>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilter(): Text
     var
         Colour_LT: Record "BET FN Colour";
@@ -151,6 +155,10 @@ page 5079215 "BET FN Colours"
         // ..BEDAV USC 23.07.14
     end;
 
+    /// <summary>
+    /// SetSelection.
+    /// </summary>
+    /// <param name="Colour_PT">VAR Record "BET FN Colour".</param>
     procedure SetSelection(var Colour_PT: Record "BET FN Colour")
     begin
         // BEDAV USC 23.07.14

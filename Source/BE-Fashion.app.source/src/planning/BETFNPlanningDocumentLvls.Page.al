@@ -269,6 +269,9 @@ page 5138644 "BET FN Planning Document Lvls"
         WarningStyle_G: Text;
         WarningStyleDate_G: Text;
 
+    /// <summary>
+    /// CreateNewLine.
+    /// </summary>
     procedure CreateNewLine()
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -282,6 +285,9 @@ page 5138644 "BET FN Planning Document Lvls"
         PlanDocMgmt_LC.CreateNewLevelLine(PlanDocLevel_LT);
     end;
 
+    /// <summary>
+    /// DeleteLine.
+    /// </summary>
     procedure DeleteLine()
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -298,6 +304,11 @@ page 5138644 "BET FN Planning Document Lvls"
         CurrPage.Update(false);
     end;
 
+    /// <summary>
+    /// ShowSourceRecords.
+    /// </summary>
+    /// <param name="PlanDocLevel_PT">Record "BET FN Planning Document Level".</param>
+    /// <param name="EditYN_P">Boolean.</param>
     procedure ShowSourceRecords(PlanDocLevel_PT: Record "BET FN Planning Document Level"; EditYN_P: Boolean)
     var
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -317,6 +328,9 @@ page 5138644 "BET FN Planning Document Lvls"
         CurrPage.Update();
     end;
 
+    /// <summary>
+    /// OpenLevelForm.
+    /// </summary>
     procedure OpenLevelForm()
     var
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -329,6 +343,9 @@ page 5138644 "BET FN Planning Document Lvls"
         Page.RunModal(Page::"BET FN Planning Type", LevelBuffer_LT);
     end;
 
+    /// <summary>
+    /// CopyLevelsFromPlanningDocument.
+    /// </summary>
     procedure CopyLevelsFromPlanningDocument()
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -340,6 +357,9 @@ page 5138644 "BET FN Planning Document Lvls"
             Error(ChangingLevelsNotAllowedErr);
     end;
 
+    /// <summary>
+    /// CalcBufferElements.
+    /// </summary>
     procedure CalcBufferElements()
     var
         PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
@@ -347,6 +367,10 @@ page 5138644 "BET FN Planning Document Lvls"
         PlanDocMgmt_LC.CountBufferPerLevel(PlanDoc_GT."No.");
     end;
 
+    /// <summary>
+    /// OpenPlanningView.
+    /// </summary>
+    /// <param name="PlanDocLevel_PT">Record "BET FN Planning Document Level".</param>
     procedure OpenPlanningView(PlanDocLevel_PT: Record "BET FN Planning Document Level")
     var
         PlanView_LT: Record "BET FN Planning View";

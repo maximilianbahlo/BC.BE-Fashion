@@ -264,14 +264,14 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
     local procedure InitSourceDocumentHeader()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         PurchRelease: Codeunit "Release Purchase Document";
         SalesRelease: Codeunit "Release Sales Document";
         ReleaseServiceDocument: Codeunit "Release Service Document";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         IsHandled: Boolean;
         ModifyHeader: Boolean;
         // BE-terna Fashion ...done
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         ReRelease_L: Boolean;
         ValidatePostingDate: Boolean;
     // ... BE-terna Fashion
@@ -817,6 +817,10 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         OnAfterPostSourceTransferDocument(CounterSourceDocOK, TransferPostShipment, TransHeader);
     end;
 
+    /// <summary>
+    /// SetPrint.
+    /// </summary>
+    /// <param name="Print2">Boolean.</param>
     procedure SetPrint(Print2: Boolean)
     begin
         Print := Print2;
@@ -829,6 +833,9 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         PreviewMode := NewPreviewMode;
     end;
 
+    /// <summary>
+    /// GetResultMessage.
+    /// </summary>
     procedure GetResultMessage()
     var
         IsHandled: Boolean;
@@ -836,15 +843,19 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     begin
         MessageText := NoOfSourceDocsPostedMsg;
         if CounterSourceDocOK > 0 then
-            MessageText := MessageText + '\\' + ShipLinesPostedMsg;
+            MessageText := CopyStr(MessageText + '\\' + ShipLinesPostedMsg, 1, MaxStrLen(MessageText));
         if CounterSourceDocOK < CounterSourceDocTotal then
-            MessageText := MessageText + '\\' + ShipLinesRemainMsg;
+            MessageText := CopyStr(MessageText + '\\' + ShipLinesRemainMsg, 1, MaxStrLen(MessageText));
         IsHandled := false;
         OnGetResultMessageOnBeforeShowMessage(CounterSourceDocOK, CounterSourceDocTotal, IsHandled);
         if not IsHandled then
             Message(MessageText, CounterSourceDocOK, CounterSourceDocTotal);
     end;
 
+    /// <summary>
+    /// SetPostingSettings.
+    /// </summary>
+    /// <param name="PostInvoice">Boolean.</param>
     procedure SetPostingSettings(PostInvoice: Boolean)
     begin
         Invoice := PostInvoice;
@@ -1240,21 +1251,37 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
             until ServLine.Next() = 0;
     end;
 
+    /// <summary>
+    /// SetWhseJnlRegisterCU.
+    /// </summary>
+    /// <param name="NewWhseJnlRegisterLine">VAR Codeunit "Whse. Jnl.-Register Line".</param>
     procedure SetWhseJnlRegisterCU(var NewWhseJnlRegisterLine: Codeunit "Whse. Jnl.-Register Line")
     begin
         WhseJnlRegisterLine := NewWhseJnlRegisterLine;
     end;
 
+    /// <summary>
+    /// SetSuppressCommit.
+    /// </summary>
+    /// <param name="NewSuppressCommit">Boolean.</param>
     procedure SetSuppressCommit(NewSuppressCommit: Boolean)
     begin
         SuppressCommit := NewSuppressCommit;
     end;
 
+    /// <summary>
+    /// GetCounterSourceDocTotal.
+    /// </summary>
+    /// <returns>Return value of type Integer.</returns>
     procedure GetCounterSourceDocTotal(): Integer;
     begin
         exit(CounterSourceDocTotal);
     end;
 
+    /// <summary>
+    /// GetCounterSourceDocOK.
+    /// </summary>
+    /// <returns>Return value of type Integer.</returns>
     procedure GetCounterSourceDocOK(): Integer;
     begin
         exit(CounterSourceDocOK);
@@ -1726,11 +1753,19 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
     #region BE-terna Fashion
 
+    /// <summary>
+    /// BETFNSetCreateInvoice.
+    /// </summary>
+    /// <param name="CreateInvoice_P">Boolean.</param>
     procedure BETFNSetCreateInvoice(CreateInvoice_P: Boolean)
     begin
         CreateInvoice_G := CreateInvoice_P;
     end;
 
+    /// <summary>
+    /// BETFNCreateInvoiceFromPstdWhseSh.
+    /// </summary>
+    /// <param name="PostedWhseShpmtHeader_PT">Record "Posted Whse. Shipment Header".</param>
     procedure BETFNCreateInvoiceFromPstdWhseSh(PostedWhseShpmtHeader_PT: Record "Posted Whse. Shipment Header")
     var
         SalesHeader_LT: Record "Sales Header";

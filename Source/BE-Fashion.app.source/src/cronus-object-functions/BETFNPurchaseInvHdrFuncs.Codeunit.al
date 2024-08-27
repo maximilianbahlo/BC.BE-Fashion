@@ -6,6 +6,11 @@ codeunit 5232551 "BET FN Purchase Inv Hdr Funcs"
 {
 
 
+    /// <summary>
+    /// OnAfterDelete_FN.
+    /// </summary>
+    /// <param name="PurchInvHeader_PT">VAR Record "Purch. Inv. Header".</param>
+    /// <param name="RunTrigger_P">Boolean.</param>
     procedure OnAfterDelete_FN(var PurchInvHeader_PT: Record "Purch. Inv. Header"; RunTrigger_P: Boolean)
     var
         FashionConsigInvEntry_LT: Record "BET FN Consignment Invoice Ent";

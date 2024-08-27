@@ -2001,15 +2001,6 @@ page 5138671 "BET FN Model Card"
 
     trigger OnInit()
     begin
-        IncludeInventoryEnable := true;
-        OrderMultipleEnable := true;
-        MaximumOrderQtyEnable := true;
-        MinimumOrderQtyEnable := true;
-        MaximumInventoryEnable := true;
-        ReorderQtyEnable := true;
-        ReorderPointEnable := true;
-        SafetyStockQtyEnable := true;
-        SafetyLeadTimeEnable := true;
         FDim10Editable := true;
         FDim9Editable := true;
         FDim8Editable := true;
@@ -2036,16 +2027,12 @@ page 5138671 "BET FN Model Card"
         AdmScaleDesignVisible: Boolean;
         AdmScaleMonitoringNewVisible: Boolean;
         AdmScaleMonitoringVisible: Boolean;
-        BOMNewVisible: Boolean;
-        BOMVisible: Boolean;
         CalcNewVisible: Boolean;
         CalcVisible: Boolean;
         ColourMatrixNewVisible: Boolean;
         ColourMatrixVisible: Boolean;
         ColourPosNewVisible: Boolean;
         ColourPosVisible: Boolean;
-        DampenerPeriodEnable: Boolean;
-        DampenerQtyEnable: Boolean;
         DivisionVisible: Boolean;
         ExtDocsNewVisible: Boolean;
         ExtDocsVisible: Boolean;
@@ -2059,28 +2046,13 @@ page 5138671 "BET FN Model Card"
         FDim8Editable: Boolean;
         FDim9Editable: Boolean;
         FDim10Editable: Boolean;
-        IncludeInventoryEnable: Boolean;
-        LotAccumulationPeriodEnable: Boolean;
         MainWaregroupVisible: Boolean;
         MaterialNewVisible: Boolean;
         MaterialVisible: Boolean;
-        MaximumInventoryEnable: Boolean;
-        MaximumOrderQtyEnable: Boolean;
-        MinimumOrderQtyEnable: Boolean;
-        OrderMultipleEnable: Boolean;
-        OverflowLevelEnable: Boolean;
         ProcessChainNewVisible: Boolean;
         ProcessChainVisible: Boolean;
         PropertiesNewVisible: Boolean;
         PropertiesVisible: Boolean;
-        ReorderPointEnable: Boolean;
-        ReorderQtyEnable: Boolean;
-        ReschedulingPeriodEnable: Boolean;
-        RoutingNewVisible: Boolean;
-        RoutingVisible: Boolean;
-        SafetyLeadTimeEnable: Boolean;
-        SafetyStockQtyEnable: Boolean;
-        TimeBucketEnable: Boolean;
         AverageCostACY: Decimal;
         AverageCostLCY: Decimal;
         CreateNewTxt: Label 'Create New...';
@@ -2100,6 +2072,9 @@ page 5138671 "BET FN Model Card"
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Model Card");
     end;
 
+    /// <summary>
+    /// EnablePlanningControls.
+    /// </summary>
     procedure EnablePlanningControls()
     var
         PlanningParameters: Record "Planning Parameters";
@@ -2136,24 +2111,11 @@ page 5138671 "BET FN Model Card"
         PlanningParameters."Dampener Period Enabled" := DampenerPeriodEnabled;
         PlanningParameters."Dampener Quantity Enabled" := DampenerQtyEnabled;
         PlanningParameters."Overflow Level Enabled" := OverflowLevelEnabled;
-
-        TimeBucketEnable := TimeBucketEnabled;
-        SafetyLeadTimeEnable := SafetyLeadTimeEnabled;
-        SafetyStockQtyEnable := SafetyStockQtyEnabled;
-        ReorderPointEnable := ReorderPointEnabled;
-        ReorderQtyEnable := ReorderQtyEnabled;
-        MaximumInventoryEnable := MaximumInventoryEnabled;
-        MinimumOrderQtyEnable := MinimumOrderQtyEnabled;
-        MaximumOrderQtyEnable := MaximumOrderQtyEnabled;
-        OrderMultipleEnable := OrderMultipleEnabled;
-        IncludeInventoryEnable := IncludeInventoryEnabled;
-        ReschedulingPeriodEnable := ReschedulingPeriodEnabled;
-        LotAccumulationPeriodEnable := LotAccumulationPeriodEnabled;
-        DampenerPeriodEnable := DampenerPeriodEnabled;
-        DampenerQtyEnable := DampenerQtyEnabled;
-        OverflowLevelEnable := OverflowLevelEnabled;
     end;
 
+    /// <summary>
+    /// ShowDim.
+    /// </summary>
     procedure ShowDim()
     var
         BETFNFashionDefaultDim: Record "BET FN Fashion Default Dim";
@@ -2174,6 +2136,10 @@ page 5138671 "BET FN Model Card"
         FDim10Editable := DimEdit[10];
     end;
 
+    /// <summary>
+    /// SetActionsVisible.
+    /// </summary>
+    /// <param name="Item">Record Item.</param>
     procedure SetActionsVisible(Item: Record Item)
     var
         BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt";
@@ -2285,24 +2251,6 @@ page 5138671 "BET FN Model Card"
         end else begin
             CalcNewVisible := false;
             CalcVisible := true;
-        end;
-
-        // Arbeitsplan
-        if Item."Routing No." = '' then begin
-            RoutingNewVisible := true;
-            RoutingVisible := false;
-        end else begin
-            RoutingNewVisible := false;
-            RoutingVisible := true;
-        end;
-
-        // Stückliste
-        if Item."Production BOM No." = '' then begin
-            BOMNewVisible := true;
-            BOMVisible := false;
-        end else begin
-            BOMNewVisible := false;
-            BOMVisible := true;
         end;
     end;
 

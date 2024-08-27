@@ -1,3 +1,6 @@
+/// <summary>
+/// Page BET FN Temp Item List (ID 5407568).
+/// </summary>
 page 5407568 "BET FN Temp Item List"
 {
     Caption = 'Item List';
@@ -214,48 +217,53 @@ page 5407568 "BET FN Temp Item List"
     //     BEStoreManagement_LC.OpenItemPage("No.");
     // end;
 
+    /// <summary>
+    /// SetItemsFromFilteredItems.
+    /// </summary>
+    /// <param name="ItemParam">VAR Record Item.</param>
     procedure SetItemsFromFilteredItems(var ItemParam: Record Item)
     var
-        Item: Record Item;
+        Item_LT: Record Item;
     begin
         Rec.Reset();
         Rec.DeleteAll();
 
-        if ItemParam.FindSet() then begin
+        if ItemParam.FindSet() then
             repeat
-                Item.Get(Item."No.");
-                Rec := Item;
+                Item_LT.Get(Item_LT."No.");
+                Rec := Item_LT;
                 Rec.Insert();
-            until Item.Next() = 0;
-        end;
+            until ItemParam.Next() = 0;
     end;
 
+    /// <summary>
+    /// SetItemsFromStatisticView.
+    /// </summary>
+    /// <param name="BEStoreStatisticView">VAR Record "BET FN Contact Statistic View".</param>
     procedure SetItemsFromStatisticView(var BEStoreStatisticView: Record "BET FN Contact Statistic View")
     var
-        Item: Record Item;
+        Item_LT: Record Item;
     begin
         Rec.Reset();
         Rec.DeleteAll();
         BEStoreStatisticView.SetRange("Source Table", Database::Item);
-        if BEStoreStatisticView.FindSet() then begin
+        if BEStoreStatisticView.FindSet() then
             repeat
-                Item.Get(BEStoreStatisticView."Source No.");
-                Rec := Item;
+                Item_LT.Get(BEStoreStatisticView."Source No.");
+                Rec := Item_LT;
                 Rec.Insert();
             until BEStoreStatisticView.Next() = 0;
-        end;
     end;
 
     local procedure OpenMatrix(LocationFilter: Code[250]; ShowInventory: Boolean; ShowSales: Boolean; ShowPurchOrder: Boolean)
     var
-        Item: Record Item;
-        BETFNMobileStoremanagerMgt: Codeunit "BET FN Mobile Storemanager Mgt";
+        Item_LT: Record Item;
     begin
-        Item.Get(Rec."No.");
+        Item_LT.Get(Rec."No.");
         if LocationFilter <> '' then
-            Item.SetFilter("Location Filter", LocationFilter);
+            Item_LT.SetFilter("Location Filter", LocationFilter);
 
-        BETFNMobileStoremanagerMgt.OpenItemInfoMatrix(Item, ShowInventory, ShowSales, ShowPurchOrder);
+        BETFNMobileStoremanagerMgt.OpenItemInfoMatrix(Item_LT, ShowInventory, ShowSales, ShowPurchOrder);
     end;
 }
 

@@ -213,11 +213,19 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
         CurrPage.Close();
     end;
 
+    /// <summary>
+    /// Confirmed.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure Confirmed(): Boolean
     begin
         exit(TermsAndConditionsAccepted and TrialWizardCompleted);
     end;
 
+    /// <summary>
+    /// CreateDemoData.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CreateDemoData(): Boolean
     begin
         exit(Confirmed() and CreateDemoDataCheckBoxValue);

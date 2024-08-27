@@ -4,6 +4,10 @@
 /// </summary>
 codeunit 5138727 "BET FN Production Ord Ln Funcs"
 {
+    /// <summary>
+    /// GetVariant_FN.
+    /// </summary>
+    /// <param name="ProdLine_PT">VAR Record "Prod. Order Line".</param>
     procedure GetVariant_FN(var ProdLine_PT: Record "Prod. Order Line")
     var
         ItemVariant_LT: Record "Item Variant";
@@ -36,10 +40,15 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
                         end;
     end;
 
+    /// <summary>
+    /// CheckChangeOK_FN.
+    /// </summary>
+    /// <param name="ProdLine_PT">VAR Record "Prod. Order Line".</param>
+    /// <param name="xProdLine_PT">Record "Prod. Order Line".</param>
     procedure CheckChangeOK_FN(var ProdLine_PT: Record "Prod. Order Line"; xProdLine_PT: Record "Prod. Order Line")
     var
-        AttributeChangeNotAllowedErr: Label 'Changing Attributes not allowed.';
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        AttributeChangeNotAllowedErr: Label 'Changing Attributes not allowed.';
     begin
         BETFNFashionSetup.Get();
         if not BETFNFashionSetup."Use FN Production Handling" then
@@ -52,6 +61,11 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
                 Error(AttributeChangeNotAllowedErr);
     end;
 
+    /// <summary>
+    /// GetEANValues_FN.
+    /// </summary>
+    /// <param name="EANNoCode_P">Code[20].</param>
+    /// <param name="ProdLine_PT">VAR Record "Prod. Order Line".</param>
     procedure GetEANValues_FN(EANNoCode_P: Code[20]; var ProdLine_PT: Record "Prod. Order Line")
     var
         EAN_LT: Record "BET FN EAN";
@@ -78,6 +92,12 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
         end;
     end;
 
+    /// <summary>
+    /// OnAfterValidateQuantity_FN.
+    /// </summary>
+    /// <param name="ProdOrderLine_PT">VAR Record "Prod. Order Line".</param>
+    /// <param name="xProdOrderLine_PT">VAR Record "Prod. Order Line".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure OnAfterValidateQuantity_FN(var ProdOrderLine_PT: Record "Prod. Order Line"; var xProdOrderLine_PT: Record "Prod. Order Line"; CurrFieldNo_P: Integer)
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -91,6 +111,12 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
         ProdOrderLine_PT.Validate(ProdOrderLine_PT."BET FN Quantity To Produce", ProdOrderLine_PT.Quantity);
     end;
 
+    /// <summary>
+    /// SetFNItemVariantAttributes.
+    /// </summary>
+    /// <param name="ProdOrderLine_PT">VAR Record "Prod. Order Line".</param>
+    /// <param name="xProdOrderLine_PT">VAR Record "Prod. Order Line".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure SetFNItemVariantAttributes(var ProdOrderLine_PT: Record "Prod. Order Line"; var xProdOrderLine_PT: Record "Prod. Order Line"; CurrFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -110,6 +136,12 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
         end;
     end;
 
+    /// <summary>
+    /// OnAfterCopyFromItem_FN.
+    /// </summary>
+    /// <param name="ProdOrderLine_PT">VAR Record "Prod. Order Line".</param>
+    /// <param name="Item_PT">VAR Record Item.</param>
+    /// <param name="xProdOrderLine_PT">VAR Record "Prod. Order Line".</param>
     procedure OnAfterCopyFromItem_FN(var ProdOrderLine_PT: Record "Prod. Order Line"; var Item_PT: Record Item; var xProdOrderLine_PT: Record "Prod. Order Line")
     var
         ColourAssi_LT: Record "BET FN Colours Assigned";

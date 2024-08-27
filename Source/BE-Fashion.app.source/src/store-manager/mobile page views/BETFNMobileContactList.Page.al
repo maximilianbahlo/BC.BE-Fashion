@@ -371,7 +371,6 @@ page 5407563 "BET FN Mobile Contact List"
                         trigger OnAction()
                         var
                             Contact: Record Contact;
-                            CRMCouplingManagement: Codeunit "CRM Coupling Management";
                             RecRef: RecordRef;
                         begin
                             CurrPage.SetSelectionFilter(Contact);
@@ -1197,7 +1196,6 @@ page 5407563 "BET FN Mobile Contact List"
     begin
         CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled();
         CDSIntegrationEnabled := CRMIntegrationManagement.IsCDSIntegrationEnabled();
-        ExtendedPriceEnabled := PriceCalculationMgt.IsExtendedPriceCalculationEnabled();
 
         UpdateContactBusinessRelationOnContacts();
     end;
@@ -1229,14 +1227,12 @@ page 5407563 "BET FN Mobile Contact List"
 
     var
         CRMCouplingManagement: Codeunit "CRM Coupling Management";
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
         CanSendEmail: Boolean;
         CDSIntegrationEnabled: Boolean;
         CompanyGroupEnabled: Boolean;
         CRMIntegrationEnabled: Boolean;
         CRMIsCoupledToRecord: Boolean;
         ExportContactEnabled: Boolean;
-        ExtendedPriceEnabled: Boolean;
         PersonGroupEnabled: Boolean;
         RelatedBankEnabled: Boolean;
         RelatedCustomerEnabled: Boolean;
@@ -1256,6 +1252,10 @@ page 5407563 "BET FN Mobile Contact List"
         Rec.HasBusinessRelations(RelatedCustomerEnabled, RelatedVendorEnabled, RelatedBankEnabled, RelatedEmployeeEnabled)
     end;
 
+    /// <summary>
+    /// GetSelectionFilter.
+    /// </summary>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilter(): Text
     var
         Contact: Record Contact;
@@ -1265,6 +1265,10 @@ page 5407563 "BET FN Mobile Contact List"
         exit(SelectionFilterManagement.GetSelectionFilterForContact(Contact));
     end;
 
+    /// <summary>
+    /// SetSelection.
+    /// </summary>
+    /// <param name="Contact">VAR Record Contact.</param>
     procedure SetSelection(var Contact: Record Contact)
     begin
         CurrPage.SetSelectionFilter(Contact);

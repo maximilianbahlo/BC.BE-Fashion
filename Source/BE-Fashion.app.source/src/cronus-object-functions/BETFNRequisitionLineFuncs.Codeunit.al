@@ -6,6 +6,10 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
 {
 
 
+    /// <summary>
+    /// GetVariant_FN.
+    /// </summary>
+    /// <param name="ReqLine_PT">VAR Record "Requisition Line".</param>
     procedure GetVariant_FN(var ReqLine_PT: Record "Requisition Line")
     var
         Variant_LT: Record "Item Variant";
@@ -33,6 +37,11 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
                         end;
     end;
 
+    /// <summary>
+    /// CheckChangeOK_FN.
+    /// </summary>
+    /// <param name="RequisitionLine_PT">Record "Requisition Line".</param>
+    /// <param name="xRequisitionLine_PT">Record "Requisition Line".</param>
     procedure CheckChangeOK_FN(RequisitionLine_PT: Record "Requisition Line"; xRequisitionLine_PT: Record "Requisition Line")
     var
         AttributeChangeNotAllowedErr: Label 'Changing Attributes not allowed.';
@@ -44,6 +53,11 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
                 Error(AttributeChangeNotAllowedErr);
     end;
 
+    /// <summary>
+    /// GetEANValues_FN.
+    /// </summary>
+    /// <param name="EANNo_P">Code[20].</param>
+    /// <param name="ReqLine_PT">VAR Record "Requisition Line".</param>
     procedure GetEANValues_FN(EANNo_P: Code[20]; var ReqLine_PT: Record "Requisition Line")
     var
         EANCard_LT: Record "BET FN EAN";
@@ -64,6 +78,10 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
         end;
     end;
 
+    /// <summary>
+    /// GetEANCode_FN.
+    /// </summary>
+    /// <param name="RequisitionLine_PT">VAR Record "Requisition Line".</param>
     procedure GetEANCode_FN(var RequisitionLine_PT: Record "Requisition Line")
     var
         EAN_LT: Record "BET FN EAN";
@@ -80,6 +98,11 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
             RequisitionLine_PT."BET FN EAN Code" := EAN_LT.Code;
     end;
 
+    /// <summary>
+    /// FillFNFieldsOnRequLineFromItem.
+    /// </summary>
+    /// <param name="RequisitionLine_PT">VAR Record "Requisition Line".</param>
+    /// <param name="Item_PT">Record Item.</param>
     procedure FillFNFieldsOnRequLineFromItem(var RequisitionLine_PT: Record "Requisition Line"; Item_PT: Record Item)
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -100,6 +123,10 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
             RequisitionLine_PT.Validate("BET FN Colour", ColoursAssigned_LT."Colour Code");
     end;
 
+    /// <summary>
+    /// SetVendorItemNoToUppercase.
+    /// </summary>
+    /// <param name="RequisitionLine_PT">VAR Record "Requisition Line".</param>
     [Obsolete('#30470', '23.4')]
     procedure SetVendorItemNoToUppercase(var RequisitionLine_PT: Record "Requisition Line")
     begin
@@ -108,6 +135,12 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
         RequisitionLine_PT."Vendor Item No." := UpperCase(RequisitionLine_PT."Vendor Item No.");
     end;
 
+    /// <summary>
+    /// SetFNAttributesFromItemVariant.
+    /// </summary>
+    /// <param name="RequisitionLine_PT">VAR Record "Requisition Line".</param>
+    /// <param name="xRequisitionLine_PT">VAR Record "Requisition Line".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure SetFNAttributesFromItemVariant(var RequisitionLine_PT: Record "Requisition Line"; var xRequisitionLine_PT: Record "Requisition Line"; CurrFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";

@@ -72,7 +72,7 @@ page 5407690 "BET FN MDE Warehouse Picks"
                 var
                     MDEPickWhseMgt_GC: Codeunit "BET FN MDE Pick Whse Mgt";
                 begin
-                    MDEPickWhseMgt_GC.AssignWarehousePick(Rec, UserId);
+                    MDEPickWhseMgt_GC.AssignWarehousePick(Rec, CopyStr(UserId, 1, 50));
                 end;
             }
             action(Unsign)
@@ -86,7 +86,7 @@ page 5407690 "BET FN MDE Warehouse Picks"
 
                 trigger OnAction()
                 begin
-                    MDEPickWhseMgt_GC.UnsignWarehousePick(Rec, UserId);
+                    MDEPickWhseMgt_GC.UnsignWarehousePick(Rec, CopyStr(UserId, 1, 50));
                 end;
             }
             action(Process)
@@ -100,7 +100,7 @@ page 5407690 "BET FN MDE Warehouse Picks"
 
                 trigger OnAction()
                 begin
-                    MDEPickWhseMgt_GC.OpenMDEWarehousePick(Rec."Location Code", UserId(), Rec."No.");
+                    MDEPickWhseMgt_GC.OpenMDEWarehousePick(Rec."Location Code", CopyStr(UserId(), 1, 50), Rec."No.");
                     CurrPage.Close();
                 end;
             }
@@ -135,12 +135,20 @@ page 5407690 "BET FN MDE Warehouse Picks"
         StyleMeAssigned_G: Text;
 
 
+    /// <summary>
+    /// SetParameters.
+    /// </summary>
+    /// <param name="Assign_P">Boolean.</param>
     procedure SetParameters(Assign_P: Boolean)
     begin
         Assign_G := Assign_P;
     end;
 
 
+    /// <summary>
+    /// SetRecords.
+    /// </summary>
+    /// <param name="WarehouseActivityHeader_PTT">Temporary VAR Record "Warehouse Activity Header".</param>
     procedure SetRecords(var WarehouseActivityHeader_PTT: Record "Warehouse Activity Header" temporary)
     begin
         Rec.Copy(WarehouseActivityHeader_PTT, true);

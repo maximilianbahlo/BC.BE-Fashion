@@ -254,6 +254,10 @@ page 5138659 "BET FN Planning View Subpage"
         SalesInitInvVisible_G: Boolean;
         ColourStyle_G: Text;
 
+    /// <summary>
+    /// SetTempTable.
+    /// </summary>
+    /// <param name="PlanView_PTT">Temporary VAR Record "BET FN Planning View".</param>
     procedure SetTempTable(var PlanView_PTT: Record "BET FN Planning View" temporary)
     begin
         Rec.Reset();
@@ -269,6 +273,11 @@ page 5138659 "BET FN Planning View Subpage"
         CurrPage.Update(false);
     end;
 
+    /// <summary>
+    /// SetLayout.
+    /// </summary>
+    /// <param name="PlanDocLevel_PT">Record "BET FN Planning Document Level".</param>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     procedure SetLayout(PlanDocLevel_PT: Record "BET FN Planning Document Level"; PlanDoc_PT: Record "BET FN Planning Document")
     begin
         //### Layout von Ebene oder von Beleg übernehmen:

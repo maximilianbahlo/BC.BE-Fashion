@@ -562,6 +562,9 @@ page 5138640 "BET FN Planning Document"
         PlanningDocumentMsg: Label 'Planning Document';
         NoOfMonthStyle_G: Text;
 
+    /// <summary>
+    /// ShowPlanningLevels.
+    /// </summary>
     procedure ShowPlanningLevels()
     var
         PlanDocMgt_LC: Codeunit "BET FN Planning Document Mgt";
@@ -569,6 +572,9 @@ page 5138640 "BET FN Planning Document"
         PlanDocMgt_LC.ShowPlanDocLevels(Rec);
     end;
 
+    /// <summary>
+    /// OpenPlanningView.
+    /// </summary>
     procedure OpenPlanningView()
     var
         PlanDocMgt_LC: Codeunit "BET FN Planning Document Mgt";
@@ -576,6 +582,9 @@ page 5138640 "BET FN Planning Document"
         PlanDocMgt_LC.OpenPlanningView(Rec);
     end;
 
+    /// <summary>
+    /// CopyPlanningDocument.
+    /// </summary>
     procedure CopyPlanningDocument()
     var
         PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
@@ -585,12 +594,18 @@ page 5138640 "BET FN Planning Document"
 #pragma warning restore AL0432
     end;
 
+    /// <summary>
+    /// CreateControlDocument.
+    /// </summary>
     [Obsolete('Pending removal', '22.3')]
     procedure CreateControlDocument()
     var
     begin
     end;
 
+    /// <summary>
+    /// CreatePlanningDocument.
+    /// </summary>
     procedure CreatePlanningDocument()
     var
         PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
@@ -598,6 +613,9 @@ page 5138640 "BET FN Planning Document"
         PlanDocMgmt_LC.CreatePlanningDocumentLevels(Rec, true);
     end;
 
+    /// <summary>
+    /// GetReferenceValues.
+    /// </summary>
     procedure GetReferenceValues()
     var
         CalcRefValue_LC: Codeunit "BET FN Reference Value Mgt";
@@ -610,16 +628,22 @@ page 5138640 "BET FN Planning Document"
             CalcRefValue_LC.CalcReferenceValueCube(Rec);
     end;
 
+    /// <summary>
+    /// ResetPlanningDocument.
+    /// </summary>
     procedure ResetPlanningDocument()
     var
         PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
         ConfirmManagement: Codeunit "Confirm Management";
-        DeleteLevelsForPlanDocQst: Label 'Delete Levels for Planning Document ?';
+        DeleteLevelsForPlanDocQst: Label 'Delete Levels for %1?', Comment = '%1';
     begin
         if ConfirmManagement.GetResponse(StrSubstNo(DeleteLevelsForPlanDocQst, PlanningDocumentMsg), false) then
             PlanDocMgmt_LC.ResetPlanningDocument(Rec);
     end;
 
+    /// <summary>
+    /// ReleaseDocument.
+    /// </summary>
     procedure ReleaseDocument()
     var
         PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
@@ -627,6 +651,9 @@ page 5138640 "BET FN Planning Document"
         PlanDocMgmt_LC.ReleasePlanDoc(Rec, true);
     end;
 
+    /// <summary>
+    /// ReopenPlanDoc.
+    /// </summary>
     procedure ReopenPlanDoc()
     var
         PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
@@ -634,6 +661,9 @@ page 5138640 "BET FN Planning Document"
         PlanDocMgmt_LC.ReopenPlanDoc(Rec, true);
     end;
 
+    /// <summary>
+    /// GetValuesFromPlanningEntries.
+    /// </summary>
     procedure GetValuesFromPlanningEntries()
     var
         PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
@@ -641,6 +671,9 @@ page 5138640 "BET FN Planning Document"
         PlanDocMgmt_LC.ImportPlanningValues(Rec);
     end;
 
+    /// <summary>
+    /// UpdateDescriptions.
+    /// </summary>
     procedure UpdateDescriptions()
     var
         PlanDocMgt_LC: Codeunit "BET FN Planning Document Mgt";
@@ -653,6 +686,9 @@ page 5138640 "BET FN Planning Document"
         PlanDocMgt_LC.UpdateDescriptions(Rec."No.");
     end;
 
+    /// <summary>
+    /// PrintDoc.
+    /// </summary>
     procedure PrintDoc()
     var
         PrintPlanDoc_LR: Report "BET FN Planning Fin Yr 12 Mths";

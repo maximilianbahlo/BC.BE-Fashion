@@ -6,6 +6,10 @@ codeunit 5138714 "BET FN Crt Prod Ord Frm Func"
 {
 
 
+    /// <summary>
+    /// FillTimeStampsOnProductionOrder.
+    /// </summary>
+    /// <param name="ProductionOrder_PT">VAR Record "Production Order".</param>
     procedure FillTimeStampsOnProductionOrder(var ProductionOrder_PT: Record "Production Order")
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -13,7 +17,7 @@ codeunit 5138714 "BET FN Crt Prod Ord Frm Func"
         BETFNFashionSetup.Get();
         if not BETFNFashionSetup."Use FN Production Handling" then
             exit;
-    
+
         // beterna CLI 29.07.19 aus COD 99000792 Fkt. CreateProdOrder
         ProductionOrder_PT."Starting Date-Time" := System.CurrentDateTime();
         ProductionOrder_PT.UpdateDatetime();

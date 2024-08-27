@@ -401,6 +401,9 @@ page 5407710 "BET FN Receipt Difference"
         TempRcptDiffBuffer_GTT: Record "BET FN Receipt Difference Buf" temporary;
         RcptDiffBufferFilter_GT: Record "BET FN Receipt Difference Buf";
 
+    /// <summary>
+    /// ControlOnFormat.
+    /// </summary>
     procedure ControlOnFormat()
     begin
         FontBold_G := Rec.Indentation = 0;
@@ -412,6 +415,9 @@ page 5407710 "BET FN Receipt Difference"
         InvoicedHide_G := Rec."Item No." = '';
     end;
 
+    /// <summary>
+    /// CallTempTableCreation.
+    /// </summary>
     procedure CallTempTableCreation()
     begin
         Rec.SetShowFinished(ShowFinished_G);
@@ -421,6 +427,11 @@ page 5407710 "BET FN Receipt Difference"
         CurrPage.Update(false);
     end;
 
+    /// <summary>
+    /// SetFlowFilters.
+    /// </summary>
+    /// <param name="FieldNo_P">Integer.</param>
+    /// <param name="FilterText_P">Text.</param>
     procedure SetFlowFilters(FieldNo_P: Integer; FilterText_P: Text)
     var
         RecRef_LRR: RecordRef;

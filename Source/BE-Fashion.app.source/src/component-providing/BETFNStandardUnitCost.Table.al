@@ -1,3 +1,6 @@
+/// <summary>
+/// Table BET FN Standard Unit Cost (ID 5079356).
+/// </summary>
 table 5079356 "BET FN Standard Unit Cost"
 {
     Caption = 'Standard Unit Cost';
@@ -114,7 +117,7 @@ table 5079356 "BET FN Standard Unit Cost"
                     ItemVariant_LT.TestField("BET FN Blocked For Purchase", false);
                     "Size Run Code" := ItemVariant_LT."BET FN Size Run";
                     "Size Code" := ItemVariant_LT."BET FN Size";
-                    "Colour Code" := ItemVariant_LT."BET FN Colour";
+                    "Colour Code" := CopyStr(ItemVariant_LT."BET FN Colour", 1, MaxStrLen("Colour Code"));
                 end else begin
                     Validate("Size Run Code", '');
                     Validate("Size Code", '');
@@ -127,7 +130,7 @@ table 5079356 "BET FN Standard Unit Cost"
                     ("Size Code" <> '') and
                     ("Colour Code" <> '')
                 then begin
-                    CheckItemVariantExists(ItemVariant_LT, "Item No.", "Size Run Code", "Size Code", "Colour Code", true);
+                    CheckItemVariantExists(ItemVariant_LT, "Item No.", CopyStr("Size Run Code", 1, 10), CopyStr("Size Code", 1, 10), "Colour Code", true);
 
                     if ItemVariant_LT.Code <> "Variant Code" then
                         ItemVariant_LT.TestField("BET FN Blocked For Purchase", false);

@@ -1,3 +1,6 @@
+/// <summary>
+/// Codeunit BET FN Planning Create Stat. (ID 5079352).
+/// </summary>
 codeunit 5079352 "BET FN Planning Create Stat."
 {
     trigger OnRun()
@@ -6,6 +9,10 @@ codeunit 5079352 "BET FN Planning Create Stat."
     end;
 
 
+    /// <summary>
+    /// CreateStatistics.
+    /// </summary>
+    /// <param name="ShowDialog">Boolean.</param>
     procedure CreateStatistics(ShowDialog: Boolean)
     var
         BETFNPlanningSetup: Record "BET FN Planning Setup";

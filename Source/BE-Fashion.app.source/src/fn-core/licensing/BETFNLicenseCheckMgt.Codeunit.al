@@ -35,7 +35,7 @@ codeunit 5079286 "BET FN License Check Mgt"
     /// </summary>
     procedure CheckLicense()
     begin
-        if not ShouldShowTermsAndConditions(CopyStr(CompanyName, 1, 30)) then
+        if not ShouldShowTermsAndConditions() then
             exit;
 
         IsModuleEnabled(true, false, true);
@@ -75,25 +75,6 @@ codeunit 5079286 "BET FN License Check Mgt"
     //     IsModuleEnabled(true, false, true);
     // end;
 
-    #region license agreement
-
-    // is not fully implemented in BC
-    local procedure ShowLicenseAgreement()
-    var
-        LicenseAgreement: Record "License Agreement";
-    begin
-        if GuiAllowed then
-            if LicenseAgreement.Get() then
-                if LicenseAgreement.GetActive() and not LicenseAgreement.Accepted then begin
-                    Page.RunModal(Page::"Additional Customer Terms");
-                    LicenseAgreement.Get();
-                    if not LicenseAgreement.Accepted then
-                        Error(PartnerAgreementNotAcceptedErr)
-                end;
-    end;
-
-    #endregion license agreement
-
     #region notification
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Role Center Notification Mgt.", OnBeforeShowNotifications, '', false, false)]
@@ -102,25 +83,7 @@ codeunit 5079286 "BET FN License Check Mgt"
         ShowEvaluationNotification();
     end;
 
-    local procedure ShowThirtyDayTrialDialog(): Boolean
-    var
-        BETFNThirtyDayTrialDialog: Page "BET FN Thirty Day Trial Dialog";
-    begin
-        BETFNThirtyDayTrialDialog.RunModal();
-
-        if not BETFNThirtyDayTrialDialog.Confirmed() then begin
-            if IsEvaluationNotificationClicked() then
-                ShowEvaluationNotification();
-            // Just to be sure that we do not save the Trial License State on the server side
-            Error('');
-        end else begin
-            if BETFNThirtyDayTrialDialog.CreateDemoData() then
-                ;
-            exit(true);
-        end;
-    end;
-
-    local procedure ShouldShowTermsAndConditions(NewCompanyName: Text[30]): Boolean
+    local procedure ShouldShowTermsAndConditions(): Boolean
     var
         EnvironmentInfo: Codeunit "Environment Information";
     begin
@@ -136,13 +99,6 @@ codeunit 5079286 "BET FN License Check Mgt"
         Commit();
 
         exit(true);
-    end;
-
-    local procedure IsEvaluationNotificationClicked(): Boolean
-    var
-        RoleCenterNotifications: Record "Role Center Notifications";
-    begin
-        exit(RoleCenterNotifications.GetEvaluationNotificationState() = RoleCenterNotifications."Evaluation Notification State"::Clicked);
     end;
 
     local procedure ShowEvaluationNotification(): Boolean
@@ -211,9 +167,7 @@ codeunit 5079286 "BET FN License Check Mgt"
     local procedure CreateAndSendEvaluationNotification()
     var
         EvaluationNotification: Notification;
-        TrialTotalDays: Integer;
     begin
-        TrialTotalDays := GetTrialTotalDays();
         EvaluationNotification.Id := GetEvaluationNotificationId();
         //EvaluationNotification.Message := StrSubstNo(EvaluationNotificationMsg, TrialTotalDays);
         EvaluationNotification.Message := EvaluationNotificationMsg; // current message is not meant to reference the trial duration
@@ -224,6 +178,10 @@ codeunit 5079286 "BET FN License Check Mgt"
         EvaluationNotification.Send();
     end;
 
+    /// <summary>
+    /// GetTrialTotalDays.
+    /// </summary>
+    /// <returns>Return value of type Integer.</returns>
     procedure GetTrialTotalDays(): Integer
     var
         TrialTotalDays: Integer;
@@ -232,6 +190,10 @@ codeunit 5079286 "BET FN License Check Mgt"
         exit(TrialTotalDays);
     end;
 
+    /// <summary>
+    /// GetEvaluationNotificationId.
+    /// </summary>
+    /// <returns>Return value of type Guid.</returns>
     procedure GetEvaluationNotificationId(): Guid
     var
         EvaluationNotificationId: Guid;
@@ -240,6 +202,10 @@ codeunit 5079286 "BET FN License Check Mgt"
         exit(EvaluationNotificationId);
     end;
 
+    /// <summary>
+    /// EvaluationNotificationAction.
+    /// </summary>
+    /// <param name="EvaluationNotification">Notification.</param>
     procedure EvaluationNotificationAction(EvaluationNotification: Notification)
     begin
         StartTrialFromCronusRC();
@@ -277,6 +243,9 @@ codeunit 5079286 "BET FN License Check Mgt"
         SetEvaluationNotificationState(RoleCenterNotifications."BET FN Evaluation Notif State"::Clicked);
     end;
 
+    /// <summary>
+    /// DisableEvaluationNotification.
+    /// </summary>
     procedure DisableEvaluationNotification()
     var
         RoleCenterNotifications: Record "Role Center Notifications";
@@ -307,6 +276,10 @@ codeunit 5079286 "BET FN License Check Mgt"
         end;
     end;
 
+    /// <summary>
+    /// SetEvaluationNotificationState.
+    /// </summary>
+    /// <param name="NewState">Option.</param>
     procedure SetEvaluationNotificationState(NewState: Option)
     var
         RoleCenterNotifications: Record "Role Center Notifications";
@@ -333,5 +306,4 @@ codeunit 5079286 "BET FN License Check Mgt"
         EvaluationNotificationLinkTxt: Label 'Set up a BE-terna Fashion company';
         // NoPermissionToEnterTrialErr: Label 'In order to open %1, your company must start a BE-terna Fashion trial. You must be an administrator to enter the trial period.', Comment = '%1 = Company Name';
         EvaluationNotificationMsg: Label 'Ready to try BE-terna Fashion for Business Central with your own company data? We’ll walk you through the setup.';
-        PartnerAgreementNotAcceptedErr: Label 'Partner Agreement has not been accepted.';
 }

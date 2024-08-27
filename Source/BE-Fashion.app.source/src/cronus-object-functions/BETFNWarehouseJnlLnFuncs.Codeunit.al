@@ -6,6 +6,11 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
 {
 
 
+    /// <summary>
+    /// InsertFashionAttributes_FN.
+    /// </summary>
+    /// <param name="WhseJnlLine_PT">VAR Record "Warehouse Journal Line".</param>
+    /// <param name="WarehouseActivityLine_PT">Record "Warehouse Activity Line".</param>
     procedure InsertFashionAttributes_FN(var WhseJnlLine_PT: Record "Warehouse Journal Line"; WarehouseActivityLine_PT: Record "Warehouse Activity Line")
     var
         Item_LT: Record Item;
@@ -26,6 +31,11 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
         end;
     end;
 
+    /// <summary>
+    /// InsertFNFieldsFromItemJnlLine.
+    /// </summary>
+    /// <param name="WarehouseJournalLine_PT">VAR Record "Warehouse Journal Line".</param>
+    /// <param name="ItemJnlLine_PT">Record "Item Journal Line".</param>
     procedure InsertFNFieldsFromItemJnlLine(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; ItemJnlLine_PT: Record "Item Journal Line")
     begin
         // beterna CLI 20.03.19
@@ -44,6 +54,11 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
 
     end;
 
+    /// <summary>
+    /// OnBeforeWhseJnlRegisterLine_FN.
+    /// </summary>
+    /// <param name="WarehouseJournalLine_PT">VAR Record "Warehouse Journal Line".</param>
+    /// <param name="WarehouseActivityLine_PT">Record "Warehouse Activity Line".</param>
     procedure OnBeforeWhseJnlRegisterLine_FN(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; WarehouseActivityLine_PT: Record "Warehouse Activity Line")
     var
         Item_LT: Record Item;
@@ -63,6 +78,11 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
         WarehouseJournalLine_PT."BET FN Item Category Code" := Item_LT."Item Category Code";
     end;
 
+    /// <summary>
+    /// VerifyFashionAttributes_FN.
+    /// </summary>
+    /// <param name="WarehouseJournalLine_PT">VAR Record "Warehouse Journal Line".</param>
+    /// <param name="CalledByFieldNo_P">Integer.</param>
     procedure VerifyFashionAttributes_FN(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; CalledByFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -74,9 +94,9 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
 
         case true of
             CalledByFieldNo_P in [WarehouseJournalLine_PT.FieldNo("Variant Code")]:
-                if WarehouseJournalLine_PT."Variant Code" <> '' then begin
-                    FillVariantFieldsOnWhseJnlLine(WarehouseJournalLine_PT, ItemVariant_LT);
-                end else begin
+                if WarehouseJournalLine_PT."Variant Code" <> '' then
+                    FillVariantFieldsOnWhseJnlLine(WarehouseJournalLine_PT, ItemVariant_LT)
+                else begin
                     WarehouseJournalLine_PT.Validate("BET FN Size Run", '');
                     WarehouseJournalLine_PT.Validate("BET FN Size", '');
                     WarehouseJournalLine_PT.Validate("BET FN Colour", '');
@@ -97,6 +117,16 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
         end;
     end;
 
+    /// <summary>
+    /// GetItemVariant_FN.
+    /// </summary>
+    /// <param name="ItemVariant_PT">VAR Record "Item Variant".</param>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="SizeRunCode_P">Code[10].</param>
+    /// <param name="SizeCode_P">Code[10].</param>
+    /// <param name="ColourCode_P">Code[35].</param>
+    /// <param name="ThrowError_P">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetItemVariant_FN(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var
         MultipleVariantsExistErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1 %2 %3 %4 %5 %6 %7 %8';
@@ -124,6 +154,12 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
                 exit(false);
     end;
 
+    /// <summary>
+    /// OnBeforeValidateWhseDocumentType_FN.
+    /// </summary>
+    /// <param name="WarehouseJournalLine_PT">VAR Record "Warehouse Journal Line".</param>
+    /// <param name="xWarehouseJournalLine_PT">VAR Record "Warehouse Journal Line".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure OnBeforeValidateWhseDocumentType_FN(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; var xWarehouseJournalLine_PT: Record "Warehouse Journal Line"; CurrFieldNo_P: Integer)
     var
         Location_LT: Record Location;
@@ -152,6 +188,13 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
 
     end;
 
+    /// <summary>
+    /// FillFNFieldsOnWhseJnlLineFromItem.
+    /// </summary>
+    /// <param name="WarehouseJournalLine">VAR Record "Warehouse Journal Line".</param>
+    /// <param name="xWarehouseJournalLine">VAR Record "Warehouse Journal Line".</param>
+    /// <param name="CurrFieldNo">Integer.</param>
+    /// <param name="Item">Record Item.</param>
     procedure FillFNFieldsOnWhseJnlLineFromItem(var WarehouseJournalLine: Record "Warehouse Journal Line"; var xWarehouseJournalLine: Record "Warehouse Journal Line"; CurrFieldNo: Integer; Item: Record Item)
     begin
         if WarehouseJournalLine."Item No." <> '' then begin
@@ -163,12 +206,24 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
         end;
     end;
 
+    /// <summary>
+    /// GetItem.
+    /// </summary>
+    /// <param name="Item">VAR Record Item.</param>
+    /// <param name="WarehouseJournalLine">VAR Record "Warehouse Journal Line".</param>
+    /// <param name="xWarehouseJournalLine">VAR Record "Warehouse Journal Line".</param>
+    /// <param name="CurrFieldNo">Integer.</param>
     procedure GetItem(var Item: Record Item; var WarehouseJournalLine: Record "Warehouse Journal Line"; var xWarehouseJournalLine: Record "Warehouse Journal Line"; CurrFieldNo: Integer)
     begin
         if (WarehouseJournalLine."Item No." <> '') then
             Item.Get(WarehouseJournalLine."Item No.");
     end;
 
+    /// <summary>
+    /// FillVariantFieldsOnWhseJnlLine.
+    /// </summary>
+    /// <param name="WarehouseJournalLine_PT">VAR Record "Warehouse Journal Line".</param>
+    /// <param name="ItemVariant_LT">VAR Record "Item Variant".</param>
     procedure FillVariantFieldsOnWhseJnlLine(var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; var ItemVariant_LT: Record "Item Variant")
     begin
         ItemVariant_LT.Get(WarehouseJournalLine_PT."Item No.", WarehouseJournalLine_PT."Variant Code");

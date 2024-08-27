@@ -650,6 +650,10 @@ page 5079311 "BET FN Item Distribution Lines"
         SizeCaption_G: array[30] of Code[30];
         Descr_G: Text[80];
 
+    /// <summary>
+    /// SetColumnVisible.
+    /// </summary>
+    /// <param name="TypeOfDistribution_P">Option Proposal,"Packing Unit",Ranking,"Shop Class".</param>
     procedure SetColumnVisible(TypeOfDistribution_P: Option Proposal,"Packing Unit",Ranking,"Shop Class")
     begin
         case TypeOfDistribution_P of
@@ -692,6 +696,10 @@ page 5079311 "BET FN Item Distribution Lines"
         end;
     end;
 
+    /// <summary>
+    /// ShowSize.
+    /// </summary>
+    /// <param name="SizeRunLine_PT">Record "BET FN Distribution Line Purch".</param>
     procedure ShowSize(SizeRunLine_PT: Record "BET FN Distribution Line Purch")
     begin
         Clear(SizeCaption_G);
@@ -801,11 +809,19 @@ page 5079311 "BET FN Item Distribution Lines"
             FieldEmphasize_G := false;
     end;
 
+    /// <summary>
+    /// FieldsOnAfterValidate.
+    /// </summary>
     procedure FieldsOnAfterValidate()
     begin
         CurrPage.Update(true);
     end;
 
+    /// <summary>
+    /// GetCaptionClassValue.
+    /// </summary>
+    /// <param name="FieldNo_P">Integer.</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetCaptionClassValue(FieldNo_P: Integer): Text
     begin
         if SizeCaption_G[FieldNo_P] = '' then
@@ -846,6 +862,9 @@ page 5079311 "BET FN Item Distribution Lines"
         end;
     end;
 
+    /// <summary>
+    /// DisplaySizes.
+    /// </summary>
     procedure DisplaySizes()
     var
         IntegerBuffer_L: Integer;

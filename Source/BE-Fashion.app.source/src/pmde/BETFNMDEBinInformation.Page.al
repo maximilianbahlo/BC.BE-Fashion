@@ -182,16 +182,5 @@ page 5407721 "BET FN MDE Bin Information"
             DeactivateScan_G := not MDEGeneralMgt_GC.ShowErrorText(Message_P);
         end;
     end;
-
-    local procedure ActivateScan(Activate_P: Boolean)
-    begin
-        if Activate_P then begin
-            DeactivateScan_G := not Activate_P;
-            CurrPage.BETFNScanField.Enable();
-        end else begin
-            DeactivateScan_G := Activate_P;
-            CurrPage.BETFNScanField.Disable();
-        end;
-    end;
 }
 

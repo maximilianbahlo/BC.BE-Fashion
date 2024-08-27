@@ -6,6 +6,11 @@ codeunit 5079423 "BET FN Undo Ret Shpt Ln Funcs"
 {
 
 
+    /// <summary>
+    /// FillFNFieldsInPostItemJnlLine.
+    /// </summary>
+    /// <param name="ReturnShptLine_PT">Record "Return Shipment Line".</param>
+    /// <param name="ItemJnlLine_PT">VAR Record "Item Journal Line".</param>
     procedure FillFNFieldsInPostItemJnlLine(ReturnShptLine_PT: Record "Return Shipment Line"; var ItemJnlLine_PT: Record "Item Journal Line")
     begin
         // beterna SKe 21.06.2019

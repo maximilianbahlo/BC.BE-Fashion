@@ -151,6 +151,11 @@ table 5138708 "BET FN Collection Header"
         PDMSetup_GT: Record "BET FN PDM Setup";
         NoSeries: Codeunit "No. Series";
 
+    /// <summary>
+    /// AssistEdit.
+    /// </summary>
+    /// <param name="OldColl_PT">Record "BET FN Collection Header".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure AssistEdit(OldColl_PT: Record "BET FN Collection Header"): Boolean
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -172,6 +177,10 @@ table 5138708 "BET FN Collection Header"
 
     end;
 
+    /// <summary>
+    /// UpdateItem.
+    /// </summary>
+    /// <param name="Item_LP">VAR Record Item.</param>
     procedure UpdateItem(var Item_LP: Record Item)
     var
         CollectionLine_LT: Record "BET FN Collection Line";

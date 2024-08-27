@@ -534,7 +534,7 @@ report 5079409 "BET FN Picking Document FN"
                         begin
                             GetWarehouseCommentLines_Line(WarehouseShipmentLine_GT);  // ... BEDAV BSF 18.12.2014 ...
                             SetRange(Number, 1, TempWhseCommentLine_GTT.Count());
-                            SizeFromComment_G := StrSubstNo('%1 %2', SizeLbl, WarehouseShipmentLine_GT."BET FN Size");
+                            SizeFromComment_G := CopyStr(StrSubstNo('%1 %2', SizeLbl, WarehouseShipmentLine_GT."BET FN Size"), 1, MaxStrLen(SizeFromComment_G));
                         end;
                     }
 

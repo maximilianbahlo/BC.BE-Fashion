@@ -40,7 +40,7 @@ table 5138641 "BET FN Planning Level"
                         Error(IndexAlreadyInUseErr);
                 if not Object_LT.Get(Object_LT."Object Type"::Table, "Index Table No.") then
                     Error(IndexTableNotFoundErr);
-                "Index Description" := Object_LT."Object Caption";
+                "Index Description" := CopyStr(Object_LT."Object Caption", 1, MaxStrLen("Index Description"));
             end;
         }
         field(4; "Assigned to Index"; Code[20])
@@ -212,6 +212,11 @@ table 5138641 "BET FN Planning Level"
         IndexTableNotFoundErr: Label 'Index table not found.';
         RenameNotAllowedErr: Label 'Rename not possible. Please delete and create new.';
 
+    /// <summary>
+    /// CheckUsed.
+    /// </summary>
+    /// <param name="PlanLevel_P">Record "BET FN Planning Level".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckUsed(PlanLevel_P: Record "BET FN Planning Level"): Boolean
     // var
     //     PlanDocLevel_LT: Record "Planning Document Level";

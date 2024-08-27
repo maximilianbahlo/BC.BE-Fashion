@@ -259,16 +259,12 @@ page 5407704 "BET FN Scnp Repack Multi Order"
         WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
         GeneralScanMgt_GC: Codeunit "BET FN General Scan Mgt";
         MDEMultiPickWhseMgt_GC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
-        MultiplierEditable_G: Boolean;
         ShowCustShipComments_G: Boolean;
         OpenPackage_G: Code[20];
         OpenShipment_G: Code[20];
-        QtyEanPacked_G: Decimal;
-        QtyEanTotal_G: Decimal;
         QtyTotal_G: Decimal;
         QtyTotalPacked_G: Decimal;
         QtyTotalToPack_G: Decimal;
-        Multiplier_G: Integer;
         PackageCount_G: Integer;
         CanceldChooseManPackageErr: Label 'Manual Package Choice aborted';
         ContainerNoErr: Label 'Please, scan Containerno. ';
@@ -305,9 +301,6 @@ page 5407704 "BET FN Scnp Repack Multi Order"
         if BEWarehouseSetup_GT."Scan Code Weight" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_GT.FieldNo("Scan Code Weight"));
 
-        MultiplierEditable_G := true;
-        Multiplier_G := 1;
-
         if OpenShipment_G <> '' then begin
             Input_G := OpenShipment_G;
             EvaluateInput();
@@ -321,6 +314,9 @@ page 5407704 "BET FN Scnp Repack Multi Order"
     end;
 
 
+    /// <summary>
+    /// EvaluateInput.
+    /// </summary>
     procedure EvaluateInput()
     var
         PickingCarriageHeader_LT: Record "BET FN Picking Carriage Header";
@@ -332,7 +328,6 @@ page 5407704 "BET FN Scnp Repack Multi Order"
         ScanpageControlScanning_LP: Page "BET FN Scanpage Control Scng";
         NewPackageNo_L: Code[20];
     begin
-        MultiplierEditable_G := false;
         ErrorMsg_G := '';
         Hint_G := '';
         if Input_G = '' then
@@ -389,6 +384,10 @@ page 5407704 "BET FN Scnp Repack Multi Order"
     end;
 
 
+    /// <summary>
+    /// PackageLookUp.
+    /// </summary>
+    /// <param name="OpenThisPackage_P">Code[20].</param>
     procedure PackageLookUp(OpenThisPackage_P: Code[20])
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -445,6 +444,9 @@ page 5407704 "BET FN Scnp Repack Multi Order"
     end;
 
 
+    /// <summary>
+    /// GetCustomer.
+    /// </summary>
     procedure GetCustomer()
     var
         CommentLine_LT: Record "Comment Line";
@@ -479,8 +481,6 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                     Clear(ShippingUnit_GT);
                     Clear(PackageHeader_GT);
                     Clear(PickingCarriageLine_GT);
-                    QtyEanPacked_G := 0;
-                    QtyEanTotal_G := 0;
                     QtyTotalToPack_G := 0;
                     QtyTotal_G := 0;
                     QtyTotalPacked_G := 0;
@@ -521,6 +521,12 @@ page 5407704 "BET FN Scnp Repack Multi Order"
     end;
 
 
+    /// <summary>
+    /// CheckStep.
+    /// </summary>
+    /// <param name="Step_P">Integer.</param>
+    /// <param name="Input_P">Text.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckStep(Step_P: Integer; Input_P: Text): Boolean
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -579,8 +585,6 @@ page 5407704 "BET FN Scnp Repack Multi Order"
         PackageLine_LT: Record "BET FN Package Line";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
     begin
-        QtyEanPacked_G := 0;
-        QtyEanTotal_G := 0;
         QtyTotalToPack_G := 0;
         QtyTotal_G := 0;
         QtyTotalPacked_G := 0;
@@ -609,8 +613,6 @@ page 5407704 "BET FN Scnp Repack Multi Order"
             if WarehouseShipmentLine_LT.FindSet() then
                 repeat
                     WarehouseShipmentLine_LT.CalcFields("BET FN Quantity In Package");
-                    QtyEanPacked_G += WarehouseShipmentLine_LT."BET FN Quantity In Package";
-                    QtyEanTotal_G += WarehouseShipmentLine_LT."Qty. Outstanding";
                 until WarehouseShipmentLine_LT.Next() = 0;
         end;
 
@@ -619,6 +621,10 @@ page 5407704 "BET FN Scnp Repack Multi Order"
     end;
 
 
+    /// <summary>
+    /// CheckWhseShipment.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckWhseShipment(): Boolean
     begin
         if WarehouseShipmentHeader_GT."No." = '' then begin
@@ -639,6 +645,11 @@ page 5407704 "BET FN Scnp Repack Multi Order"
     end;
 
 
+    /// <summary>
+    /// CheckWhseShipAddr.
+    /// </summary>
+    /// <param name="WhseShipHeader_PT">VAR Record "Warehouse Shipment Header".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckWhseShipAddr(var WhseShipHeader_PT: Record "Warehouse Shipment Header"): Boolean
     begin
         // Adressprüfung
@@ -667,6 +678,10 @@ page 5407704 "BET FN Scnp Repack Multi Order"
     end;
 
 
+    /// <summary>
+    /// CheckPackageType.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckPackageType(): Boolean
     begin
         if ShippingUnit_GT.Code = '' then begin
@@ -677,6 +692,10 @@ page 5407704 "BET FN Scnp Repack Multi Order"
     end;
 
 
+    /// <summary>
+    /// CheckPackage.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckPackage(): Boolean
     begin
         if PackageHeader_GT."No." = '' then begin
@@ -690,14 +709,6 @@ page 5407704 "BET FN Scnp Repack Multi Order"
         end else
             PackageHeader_GT.CalcFields(Quantity);
         exit(true);
-    end;
-
-    local procedure GetTextEanQtyRemOfTotal(): Text
-    begin
-        if (QtyEanPacked_G + QtyEanTotal_G) = 0 then
-            exit('')
-        else
-            exit(StrSubstNo(TwoPlaceHolderLbl, QtyEanPacked_G, QtyEanTotal_G));
     end;
 
     local procedure GetTextQtyRemOfTotal(): Text

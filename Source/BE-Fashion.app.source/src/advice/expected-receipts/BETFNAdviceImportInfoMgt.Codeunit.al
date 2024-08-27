@@ -10,6 +10,11 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
     end;
 
 
+    /// <summary>
+    /// CreateAndShowBufferForPurchaseOrdersAndAdvicesReturn.
+    /// </summary>
+    /// <param name="AdviceInformationBufferMDE_PT">Temporary VAR Record "BET FN Advc Info Buffer MDE".</param>
+    /// <param name="ShowFilterPage_P">Boolean.</param>
     procedure CreateAndShowBufferForPurchaseOrdersAndAdvicesReturn(var AdviceInformationBufferMDE_PT: Record "BET FN Advc Info Buffer MDE" temporary; ShowFilterPage_P: Boolean)
     var
         AdviceImpInformationsFilter_LP: Page "BET FN Advc Imp Info Filter";
@@ -45,6 +50,10 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
         Page.Run(Page::"BET FN Advc Imp Info Buffer", AdviceInformationBufferMDE_PT);
     end;
 
+    /// <summary>
+    /// OpenDocument.
+    /// </summary>
+    /// <param name="BETFNAdvcInfoBufferMDE">Temporary VAR Record "BET FN Advc Info Buffer MDE".</param>
     procedure OpenDocument(var BETFNAdvcInfoBufferMDE: Record "BET FN Advc Info Buffer MDE" temporary)
     var
         AdviceHeader_LT: Record "BET FN Advice Header";

@@ -18,6 +18,10 @@ codeunit 5079437 "BET FN Sales Posting Functions"
                     tabledata "Return Receipt Line" = r;
 
 
+    /// <summary>
+    /// CallSalesPostWithSupressedCommit.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
     procedure CallSalesPostWithSupressedCommit(var SalesHeader: Record "Sales Header")
     var
         SalesPost: Codeunit "Sales-Post";
@@ -28,11 +32,20 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         SalesPost.Run(SalesHeader);
     end;
 
+    /// <summary>
+    /// SetSupressCommitSalesPost.
+    /// </summary>
+    /// <param name="SalesPost">VAR Codeunit "Sales-Post".</param>
     procedure SetSupressCommitSalesPost(var SalesPost: Codeunit "Sales-Post")
     begin
         SalesPost.SetSuppressCommit(true);
     end;
 
+    /// <summary>
+    /// FilterEmptySalesLines.
+    /// </summary>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    /// <param name="SalesHeader">Record "Sales Header".</param>
     procedure FilterEmptySalesLines(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
     var
         FashionSetup: Record "BET FN Fashion Setup";
@@ -53,6 +66,11 @@ codeunit 5079437 "BET FN Sales Posting Functions"
             SalesLine.SetFilter("Qty. to Ship", '<>%1', 0);
     end;
 
+    /// <summary>
+    /// TextLinesExisting_FN.
+    /// </summary>
+    /// <param name="SalesHeader">Record "Sales Header".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure TextLinesExisting_FN(SalesHeader: Record "Sales Header"): Boolean
     var
         SalesLine: Record "Sales Line";
@@ -66,6 +84,11 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         exit(not SalesLine.IsEmpty());
     end;
 
+    /// <summary>
+    /// BeforeInsertShptHeaderFromSalesHeader_FN.
+    /// </summary>
+    /// <param name="SalesShptHeader">VAR Record "Sales Shipment Header".</param>
+    /// <param name="SalesHeader">Record "Sales Header".</param>
     procedure BeforeInsertShptHeaderFromSalesHeader_FN(var SalesShptHeader: Record "Sales Shipment Header"; SalesHeader: Record "Sales Header")
     begin
         // beterna USC 01.02.2018
@@ -76,6 +99,11 @@ codeunit 5079437 "BET FN Sales Posting Functions"
             SalesShptHeader."BET FN Shipped Not Invoiced" := true;
     end;
 
+    /// <summary>
+    /// FillFNFieldsInPostItemJnlLine_FN.
+    /// </summary>
+    /// <param name="ItemJournalLine">VAR Record "Item Journal Line".</param>
+    /// <param name="SalesLine">Record "Sales Line".</param>
     procedure FillFNFieldsInPostItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line"; SalesLine: Record "Sales Line")
     begin
         // beterna SKe 24.04.2019
@@ -92,6 +120,12 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         end;
     end;
 
+    /// <summary>
+    /// FillFNFieldsInInsertPurchRcptLine_FN.
+    /// </summary>
+    /// <param name="PurchRcptHeader">Record "Purch. Rcpt. Header".</param>
+    /// <param name="PurchOrderLine">Record "Purchase Line".</param>
+    /// <param name="PurchRcptLine">VAR Record "Purch. Rcpt. Line".</param>
     procedure FillFNFieldsInInsertPurchRcptLine_FN(PurchRcptHeader: Record "Purch. Rcpt. Header"; PurchOrderLine: Record "Purchase Line"; var PurchRcptLine: Record "Purch. Rcpt. Line")
     begin
         // beterna SKe 24.04.2019
@@ -102,6 +136,12 @@ codeunit 5079437 "BET FN Sales Posting Functions"
 
     end;
 
+    /// <summary>
+    /// FillFNFieldsInInsertPurchRcptHeader_FN.
+    /// </summary>
+    /// <param name="PurchaseHeader">Record "Purchase Header".</param>
+    /// <param name="SalesHeader">Record "Sales Header".</param>
+    /// <param name="PurchRcptHeader">VAR Record "Purch. Rcpt. Header".</param>
     procedure FillFNFieldsInInsertPurchRcptHeader_FN(PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header"; var PurchRcptHeader: Record "Purch. Rcpt. Header")
     begin
         // beterna SKe 24.04.2019
@@ -109,6 +149,12 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         PurchRcptHeader."BET FN Received Not Invoiced" := true;
     end;
 
+    /// <summary>
+    /// FillFNFieldsInInsertReturnReceiptLine_FN.
+    /// </summary>
+    /// <param name="ReturnRcptLine">VAR Record "Return Receipt Line".</param>
+    /// <param name="ReturnRcptHeader">Record "Return Receipt Header".</param>
+    /// <param name="SalesLine">Record "Sales Line".</param>
     procedure FillFNFieldsInInsertReturnReceiptLine_FN(var ReturnRcptLine: Record "Return Receipt Line"; ReturnRcptHeader: Record "Return Receipt Header"; SalesLine: Record "Sales Line")
     begin
         // beterna SKe 24.04.2019
@@ -116,6 +162,13 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         ReturnRcptLine."BET FN Currency Code Normal" := ReturnRcptHeader."Currency Code";
     end;
 
+    /// <summary>
+    /// FillFNFieldsInInsertShipmentLine_FN.
+    /// </summary>
+    /// <param name="SalesShipmentLine">VAR Record "Sales Shipment Line".</param>
+    /// <param name="SalesShipmentHeader">Record "Sales Shipment Header".</param>
+    /// <param name="SalesLine">Record "Sales Line".</param>
+    /// <param name="PostedWhseShipmentLine">Record "Posted Whse. Shipment Line".</param>
     procedure FillFNFieldsInInsertShipmentLine_FN(var SalesShipmentLine: Record "Sales Shipment Line"; SalesShipmentHeader: Record "Sales Shipment Header"; SalesLine: Record "Sales Line"; PostedWhseShipmentLine: Record "Posted Whse. Shipment Line")
     var
         SalesLine2: Record "Sales Line";
@@ -133,6 +186,12 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         SalesShipmentLine."BET FN Posted Whse Shpt Ln No" := PostedWhseShipmentLine."Line No.";
     end;
 
+    /// <summary>
+    /// CalcAmountLCYSalesShptLine_FN.
+    /// </summary>
+    /// <param name="SalesLine">Record "Sales Line".</param>
+    /// <param name="SalesShipmentLine">Record "Sales Shipment Line".</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure CalcAmountLCYSalesShptLine_FN(SalesLine: Record "Sales Line"; SalesShipmentLine: Record "Sales Shipment Line"): Decimal
     var
         UnitPriceLCY: Decimal;
@@ -146,6 +205,12 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         exit(Round(UnitPriceLCY * SalesShipmentLine.Quantity));
     end;
 
+    /// <summary>
+    /// CalcAmountSalesShptLine_FN.
+    /// </summary>
+    /// <param name="SalesLine">Record "Sales Line".</param>
+    /// <param name="SalesShipmentLine">Record "Sales Shipment Line".</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure CalcAmountSalesShptLine_FN(SalesLine: Record "Sales Line"; SalesShipmentLine: Record "Sales Shipment Line"): Decimal
     var
         UnitPriceLCY: Decimal;
@@ -159,6 +224,12 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         exit(Round(UnitPriceLCY * SalesShipmentLine.Quantity));
     end;
 
+    /// <summary>
+    /// FillFNFieldsInCreatePrepaymentLines_FN.
+    /// </summary>
+    /// <param name="TempPrepmtSalesLine">Temporary VAR Record "Sales Line".</param>
+    /// <param name="TempSalesLine">Temporary VAR Record "Sales Line".</param>
+    /// <param name="SalesHeader">Record "Sales Header".</param>
     procedure FillFNFieldsInCreatePrepaymentLines_FN(var TempPrepmtSalesLine: Record "Sales Line" temporary; var TempSalesLine: Record "Sales Line" temporary; SalesHeader: Record "Sales Header")
     begin
         // beterna SKe 25.04.2019
@@ -175,6 +246,12 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         end;
     end;
 
+    /// <summary>
+    /// InsertPrepaymentInfoSalesLine.
+    /// </summary>
+    /// <param name="TempPrepmtSalesLine">Temporary VAR Record "Sales Line".</param>
+    /// <param name="TempSalesLine">Temporary VAR Record "Sales Line".</param>
+    /// <param name="SalesHeader">Record "Sales Header".</param>
     procedure InsertPrepaymentInfoSalesLine(var TempPrepmtSalesLine: Record "Sales Line" temporary; var TempSalesLine: Record "Sales Line" temporary; SalesHeader: Record "Sales Header")
     var
         PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
@@ -243,6 +320,12 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         end;
     end;
 
+    /// <summary>
+    /// FillFNFieldsInInitAssocItemJnlLine_FN.
+    /// </summary>
+    /// <param name="ItemJournalLine">VAR Record "Item Journal Line".</param>
+    /// <param name="PurchaseHeader">Record "Purchase Header".</param>
+    /// <param name="PurchaseLine">Record "Purchase Line".</param>
     procedure FillFNFieldsInInitAssocItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line"; PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line")
     begin
         // beterna SKe 25.04.2019
@@ -289,6 +372,11 @@ codeunit 5079437 "BET FN Sales Posting Functions"
 
     end;
 
+    /// <summary>
+    /// CheckSalesCrMemoCreation.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
+    /// <param name="ReturnReceiptHeader">VAR Record "Return Receipt Header".</param>
     procedure CheckSalesCrMemoCreation(var SalesHeader: Record "Sales Header"; var ReturnReceiptHeader: Record "Return Receipt Header")
     begin
         // beterna SKe 25.04.2019
@@ -300,6 +388,10 @@ codeunit 5079437 "BET FN Sales Posting Functions"
             CreateSalesCrMemo_FN(ReturnReceiptHeader);
     end;
 
+    /// <summary>
+    /// CreateSalesCrMemo_FN.
+    /// </summary>
+    /// <param name="ReturnRecHeader">Record "Return Receipt Header".</param>
     procedure CreateSalesCrMemo_FN(ReturnRecHeader: Record "Return Receipt Header")
     var
         ReturnRecLine: Record "Return Receipt Line";
@@ -361,6 +453,11 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         end;
     end;
 
+    /// <summary>
+    /// ArchiveSalesDocumentOnDelete.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
+    /// <param name="SkipDelete">Boolean.</param>
     procedure ArchiveSalesDocumentOnDelete(var SalesHeader: Record "Sales Header"; var SkipDelete: Boolean)
     var
         SalesSetup: Record "Sales & Receivables Setup";
@@ -379,6 +476,10 @@ codeunit 5079437 "BET FN Sales Posting Functions"
             ArchiveManagement.StoreSalesDocument(SalesHeader, false);
     end;
 
+    /// <summary>
+    /// SetEverythingInvoicedBeforeFinalizePosting.
+    /// </summary>
+    /// <param name="EverythingInvoiced">VAR Boolean.</param>
     procedure SetEverythingInvoicedBeforeFinalizePosting(var EverythingInvoiced: Boolean)
     begin
         // beterna SKe 29.04.2019
@@ -386,6 +487,11 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         EverythingInvoiced := false;
     end;
 
+    /// <summary>
+    /// FillFNFieldsInCopyFromSalesLine.
+    /// </summary>
+    /// <param name="ItemJnlLine">VAR Record "Item Journal Line".</param>
+    /// <param name="SalesLine">Record "Sales Line".</param>
     procedure FillFNFieldsInCopyFromSalesLine(var ItemJnlLine: Record "Item Journal Line"; SalesLine: Record "Sales Line")
     var
         BEWarehouseSetup: Record "BET FN BE Warehouse Setup";
@@ -412,6 +518,10 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         end;
     end;
 
+    /// <summary>
+    /// CheckBeforeSalesPost_FN.
+    /// </summary>
+    /// <param name="SalesHeader">Record "Sales Header".</param>
     procedure CheckBeforeSalesPost_FN(SalesHeader: Record "Sales Header")
     var
         SalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
@@ -430,6 +540,10 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         SalesHeaderFunctions.CheckSalesInvoiceOrCRMemoItemWithoutShipment_FN(SalesHeader);  // BEDAV FL 23.02.16
     end;
 
+    /// <summary>
+    /// CheckAgent_FN.
+    /// </summary>
+    /// <param name="SalesHeader">Record "Sales Header".</param>
     procedure CheckAgent_FN(SalesHeader: Record "Sales Header")
     // var
     //     SalesLine: Record "Sales Line";
@@ -450,6 +564,10 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         // end;
     end;
 
+    /// <summary>
+    /// CheckReturnReason_FN.
+    /// </summary>
+    /// <param name="SalesHeader">Record "Sales Header".</param>
     procedure CheckReturnReason_FN(SalesHeader: Record "Sales Header")
     var
         FashionSetup: Record "BET FN Fashion Setup";
@@ -481,6 +599,12 @@ codeunit 5079437 "BET FN Sales Posting Functions"
             Error(LinesExistWithoutReturnReasonCodeErr);
     end;
 
+    /// <summary>
+    /// BeforeInsertInvLineFromSalesLine_FN.
+    /// </summary>
+    /// <param name="SalesInvLine">VAR Record "Sales Invoice Line".</param>
+    /// <param name="SalesInvHeader">Record "Sales Invoice Header".</param>
+    /// <param name="SalesLine">Record "Sales Line".</param>
     procedure BeforeInsertInvLineFromSalesLine_FN(var SalesInvLine: Record "Sales Invoice Line"; SalesInvHeader: Record "Sales Invoice Header"; SalesLine: Record "Sales Line")
     var
         SalesShptLine_LT: Record "Sales Shipment Line";
@@ -523,6 +647,12 @@ codeunit 5079437 "BET FN Sales Posting Functions"
 
     end;
 
+    /// <summary>
+    /// BeforeInsertCrMemoLineFromSalesLine_FN.
+    /// </summary>
+    /// <param name="SalesCrMemoLine">VAR Record "Sales Cr.Memo Line".</param>
+    /// <param name="SalesCrMemoHeader">Record "Sales Cr.Memo Header".</param>
+    /// <param name="SalesLine">Record "Sales Line".</param>
     procedure BeforeInsertCrMemoLineFromSalesLine_FN(var SalesCrMemoLine: Record "Sales Cr.Memo Line"; SalesCrMemoHeader: Record "Sales Cr.Memo Header"; SalesLine: Record "Sales Line")
     var
         ReturnRcptLine: Record "Return Receipt Line";
@@ -540,6 +670,11 @@ codeunit 5079437 "BET FN Sales Posting Functions"
             end;
     end;
 
+    /// <summary>
+    /// SetShippedNotInvoicedOnSalesShptHeader.
+    /// </summary>
+    /// <param name="SalesShptHdrNo">Code[20].</param>
+    /// <param name="SalesInvHdrNo">Code[20].</param>
     procedure SetShippedNotInvoicedOnSalesShptHeader(SalesShptHdrNo: Code[20]; SalesInvHdrNo: Code[20])
     var
         SalesInvoiceLine: Record "Sales Invoice Line";
@@ -590,6 +725,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     /// Sets "Shipped Not Invoiced" on a Sales Shipment Header.
     /// </summary>
     /// <param name="SalesShptHdrNo"></param>
+    /// <param name="ShippedNotInvoiced">Boolean.</param>
     procedure SetShippedNotInvoicedOnSalesShpmtHeader(SalesShptHdrNo: Code[20]; ShippedNotInvoiced: Boolean)
     var
         // SalesShptLine_LT: Record "Sales Shipment Line"; Not needed
@@ -691,6 +827,11 @@ codeunit 5079437 "BET FN Sales Posting Functions"
             until TempReturnReceiptHeader.Next() = 0;
     end;
 
+    /// <summary>
+    /// SetReturnedNotCredited.
+    /// </summary>
+    /// <param name="ReturnReceiptHeaderNo">Code[20].</param>
+    /// <param name="ReturnedNotCredited">Boolean.</param>
     procedure SetReturnedNotCredited(ReturnReceiptHeaderNo: Code[20]; ReturnedNotCredited: Boolean);
     var
         ReturnReceiptHeader: Record "Return Receipt Header";
@@ -703,17 +844,30 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     end;
 
 
+    /// <summary>
+    /// SetReturnedNotCreditedNotInsertedYet.
+    /// </summary>
+    /// <param name="ReturnReceiptHeader">VAR Record "Return Receipt Header".</param>
+    /// <param name="ReturnedNotCredited">Boolean.</param>
     procedure SetReturnedNotCreditedNotInsertedYet(var ReturnReceiptHeader: Record "Return Receipt Header"; ReturnedNotCredited: Boolean);
     begin
         // beterna JK OW 12.04.2022 - #4770
         ReturnReceiptHeader."BET FN Returned Not Credited" := ReturnedNotCredited;
     end;
 
+    /// <summary>
+    /// SetSkipCheckReleaseRestrictions.
+    /// </summary>
+    /// <param name="SkipCheckReleaseRestrictionsParam">Boolean.</param>
     procedure SetSkipCheckReleaseRestrictions(SkipCheckReleaseRestrictionsParam: Boolean)
     begin
         SkipCheckReleaseRestrictions := SkipCheckReleaseRestrictionsParam;
     end;
 
+    /// <summary>
+    /// ShowNoSuppressCommitError.
+    /// </summary>
+    /// <param name="SuppressCommit">Boolean.</param>
     procedure ShowNoSuppressCommitError(SuppressCommit: Boolean)
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

@@ -87,7 +87,7 @@ table 5079292 "BET FN Distribution Line Sale"
                 DistribLineLoc.SetRange("Distribution No.", "Distribution No.");
                 DistribLineLoc.SetRange("Line Type", DistribLineLoc."Line Type"::Lot);
                 DistribLineLoc.SetRange("Attached to", "Attached to");
-                if DistribLineLoc.Find('-') and (DistribLineLoc."Packing Units" = 0) then begin
+                if DistribLineLoc.FindFirst() and (DistribLineLoc."Packing Units" = 0) then begin
                     DistribHeaderLoc.Get("Allocation Type", "Distribution No.");
                     CalculateLotQty(DistribHeaderLoc);
                 end;
@@ -767,6 +767,11 @@ table 5079292 "BET FN Distribution Line Sale"
         LineNo_G: Integer;
         NotEnoughInventoryErr: Label 'Not enough inventory.';
 
+    /// <summary>
+    /// CalculateBranchLineLotQty.
+    /// </summary>
+    /// <param name="BranchLine_PT">Record "BET FN Distribution Line Sale".</param>
+    /// <param name="ToChange_P">Boolean.</param>
     procedure CalculateBranchLineLotQty(BranchLine_PT: Record "BET FN Distribution Line Sale"; ToChange_P: Boolean)
     var
         LotLine_LT: Record "BET FN Distribution Line Sale";
@@ -777,7 +782,7 @@ table 5079292 "BET FN Distribution Line Sale"
         LotLine_LT.SetRange("Distribution No.", BranchLine_PT."Distribution No.");
         LotLine_LT.SetRange("Line Type", LotLine_LT."Line Type"::Lot);
         LotLine_LT.SetRange("Attached to", BranchLine_PT."Attached to");
-        if LotLine_LT.Find('-') then begin
+        if LotLine_LT.FindFirst() then begin
             if Evaluate(LM_L, LotLine_LT."Field 1") then
                 BranchLine_PT."Field 1" := Format(LM_L * BranchLine_PT."Packing Units")
             else
@@ -1203,6 +1208,10 @@ table 5079292 "BET FN Distribution Line Sale"
         end;
     end;
 
+    /// <summary>
+    /// CalculateLotQty.
+    /// </summary>
+    /// <param name="DistributionHeader_PT">Record "BET FN Distribution Hdr Sale".</param>
     procedure CalculateLotQty(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
         DistributedLine_LT: Record "BET FN Distribution Line Sale";
@@ -1552,6 +1561,10 @@ table 5079292 "BET FN Distribution Line Sale"
             until InventoryLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CalculateQtyProposal.
+    /// </summary>
+    /// <param name="DistributionLine_PT">Record "BET FN Distribution Line Sale".</param>
     procedure CalculateQtyProposal(DistributionLine_PT: Record "BET FN Distribution Line Sale")
     var
         QtyPurposeLine_LT: Record "BET FN Distribution Line Sale";
@@ -1568,7 +1581,7 @@ table 5079292 "BET FN Distribution Line Sale"
         SizeLine_LT.SetRange("Distribution No.", DistributionLine_PT."Distribution No.");
         SizeLine_LT.SetRange("Line Type", SizeLine_LT."Line Type"::Size);
         SizeLine_LT.SetRange("Attached to", DistributionLine_PT."Attached to");
-        SizeLine_LT.Find('-');
+        SizeLine_LT.FindFirst();
 
         if DistributionLine_PT."Qty. Proposal" = 0 then
             QtyPurposeLine_LT.Init()
@@ -1579,7 +1592,7 @@ table 5079292 "BET FN Distribution Line Sale"
             QtyPurposeLine_LT.SetRange("Line Type", QtyPurposeLine_LT."Line Type"::Proposal);
             QtyPurposeLine_LT.SetRange("Attached to", DistributionLine_PT."Attached to");
             QtyPurposeLine_LT.SetRange("Qty. Proposal", DistributionLine_PT."Qty. Proposal");
-            QtyPurposeLine_LT.Find('-');
+            QtyPurposeLine_LT.FindFirst();
         end;
 
         if (SizeLine_LT."Field 1" <> '') and (Evaluate(MV_L, QtyPurposeLine_LT."Field 1")) then
@@ -1797,6 +1810,10 @@ table 5079292 "BET FN Distribution Line Sale"
         CalculateRestLine(xLine_LT, DistributionLine_PT);
     end;
 
+    /// <summary>
+    /// CalculateRankingPercent.
+    /// </summary>
+    /// <param name="DistributionHeader_PT">Record "BET FN Distribution Hdr Sale".</param>
     procedure CalculateRankingPercent(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
         DistribLine1_LT: Record "BET FN Distribution Line Sale";
@@ -1841,6 +1858,10 @@ table 5079292 "BET FN Distribution Line Sale"
         RankingSummary_L := 0;
     end;
 
+    /// <summary>
+    /// CalculateRest.
+    /// </summary>
+    /// <param name="DistributionHeader_PT">Record "BET FN Distribution Hdr Sale".</param>
     procedure CalculateRest(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
         BranchLine_LT: Record "BET FN Distribution Line Sale";
@@ -1866,22 +1887,22 @@ table 5079292 "BET FN Distribution Line Sale"
                 InventorLine_LT.SetRange("Distribution No.", DistributionHeader_PT."No.");
                 InventorLine_LT.SetRange("Line Type", InventorLine_LT."Line Type"::Inventory);
                 InventorLine_LT.SetRange("Attached to", RestLine_LT."Attached to");
-                InventorLine_LT.Find('-');
+                InventorLine_LT.FindFirst();
                 DistributedLine_LT.SetRange("Allocation Type", DistributionHeader_PT."Allocation Type");
                 DistributedLine_LT.SetRange("Distribution No.", DistributionHeader_PT."No.");
                 DistributedLine_LT.SetRange("Line Type", DistributedLine_LT."Line Type"::Hold);
                 DistributedLine_LT.SetRange("Attached to", RestLine_LT."Attached to");
-                DistributedLine_LT.Find('-');
+                DistributedLine_LT.FindFirst();
                 LotLine_LT.SetRange("Allocation Type", DistributionHeader_PT."Allocation Type");
                 LotLine_LT.SetRange("Distribution No.", DistributionHeader_PT."No.");
                 LotLine_LT.SetRange("Line Type", InventorLine_LT."Line Type"::Lot);
                 LotLine_LT.SetRange("Attached to", RestLine_LT."Attached to");
-                if LotLine_LT.Find('-') then begin
+                if LotLine_LT.FindFirst() then begin
                     ToDistributeLine_LT.SetRange("Allocation Type", DistributionHeader_PT."Allocation Type");
                     ToDistributeLine_LT.SetRange("Distribution No.", DistributionHeader_PT."No.");
                     ToDistributeLine_LT.SetRange("Line Type", DistributedLine_LT."Line Type"::Distribute);
                     ToDistributeLine_LT.SetRange("Attached to", RestLine_LT."Attached to");
-                    ToDistributeLine_LT.Find('-');
+                    ToDistributeLine_LT.FindFirst();
                     DistributedLine_LT."Packing Units" := LotLine_LT."Packing Units" - ToDistributeLine_LT."Packing Units";
                     DistributedLine_LT.Modify();
                     RestLine_LT."Packing Units" := LotLine_LT."Packing Units" - DistributedLine_LT."Packing Units";
@@ -1890,7 +1911,7 @@ table 5079292 "BET FN Distribution Line Sale"
                 BranchLine_LT.SetRange("Distribution No.", DistributionHeader_PT."No.");
                 BranchLine_LT.SetRange("Line Type", BranchLine_LT."Line Type"::Branch);
                 BranchLine_LT.SetRange("Attached to", RestLine_LT."Attached to");
-                if BranchLine_LT.Find('-') then begin
+                if BranchLine_LT.FindSet() then begin
                     repeat
                         RestLine_LT."Packing Units" := RestLine_LT."Packing Units" - BranchLine_LT."Packing Units";
                         if Evaluate(Qty_L[1], BranchLine_LT."Field 1") then
@@ -2289,6 +2310,11 @@ table 5079292 "BET FN Distribution Line Sale"
             until RestLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CalculateRestLine.
+    /// </summary>
+    /// <param name="OldLine_PT">Record "BET FN Distribution Line Sale".</param>
+    /// <param name="NewLine_PT">Record "BET FN Distribution Line Sale".</param>
     procedure CalculateRestLine(OldLine_PT: Record "BET FN Distribution Line Sale"; NewLine_PT: Record "BET FN Distribution Line Sale")
     var
         RestLine_LT: Record "BET FN Distribution Line Sale";
@@ -2639,6 +2665,11 @@ table 5079292 "BET FN Distribution Line Sale"
         RestLine_LT.Modify();
     end;
 
+    /// <summary>
+    /// CheckQtyProposal.
+    /// </summary>
+    /// <param name="DistributionLine_PT">Record "BET FN Distribution Line Sale".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckQtyProposal(DistributionLine_PT: Record "BET FN Distribution Line Sale"): Boolean
     var
         QtyPurposeLine_LT: Record "BET FN Distribution Line Sale";
@@ -2652,6 +2683,10 @@ table 5079292 "BET FN Distribution Line Sale"
         exit(not QtyPurposeLine_LT.IsEmpty());
     end;
 
+    /// <summary>
+    /// CreateInventoryLine.
+    /// </summary>
+    /// <param name="DistributionHeader_PT">Record "BET FN Distribution Hdr Sale".</param>
     procedure CreateInventoryLine(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
         DistribLine2_LT: Record "BET FN Distribution Line Sale";
@@ -2764,7 +2799,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     DistribLine2_LT.SetRange("Distribution No.", DistributionHeader_PT."No.");
                     DistribLine2_LT.SetRange("Line Type", DistribLine2_LT."Line Type"::Size);
                     DistribLine2_LT.SetRange("Attached to", BelongsTo_G);
-                    DistribLine2_LT.Find('-');
+                    DistribLine2_LT.FindFirst();
                     LineNo_G += 100;
                     DistributionLine_LT.Init();
                     DistributionLine_LT."Allocation Type" := DistributionHeader_PT."Allocation Type";
@@ -3042,6 +3077,10 @@ table 5079292 "BET FN Distribution Line Sale"
         CalculateRest(DistributionHeader_PT);
     end;
 
+    /// <summary>
+    /// Distribute1LotByRanking.
+    /// </summary>
+    /// <param name="DistributionHeader_PT">Record "BET FN Distribution Hdr Sale".</param>
     procedure Distribute1LotByRanking(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
         BranchLine_LT: Record "BET FN Distribution Line Sale";
@@ -3080,6 +3119,10 @@ table 5079292 "BET FN Distribution Line Sale"
         CalculateRest(DistributionHeader_PT);
     end;
 
+    /// <summary>
+    /// Distribute1PieceByRanking.
+    /// </summary>
+    /// <param name="DistributionHeader_PT">Record "BET FN Distribution Hdr Sale".</param>
     procedure Distribute1PieceByRanking(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
         BranchLine_LT: Record "BET FN Distribution Line Sale";
@@ -3288,6 +3331,10 @@ table 5079292 "BET FN Distribution Line Sale"
             until RestLine_LT.Next() = 0;   // RestLine
     end;
 
+    /// <summary>
+    /// DistributeLots.
+    /// </summary>
+    /// <param name="DistributionHeader_PT">Record "BET FN Distribution Hdr Sale".</param>
     procedure DistributeLots(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
         BranchLine_LT: Record "BET FN Distribution Line Sale";
@@ -3329,6 +3376,10 @@ table 5079292 "BET FN Distribution Line Sale"
         CalculateRest(DistributionHeader_PT);
     end;
 
+    /// <summary>
+    /// DistributeQty.
+    /// </summary>
+    /// <param name="DistributionHeader_PT">Record "BET FN Distribution Hdr Sale".</param>
     procedure DistributeQty(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
         BranchLine_LT: Record "BET FN Distribution Line Sale";
@@ -3604,6 +3655,11 @@ table 5079292 "BET FN Distribution Line Sale"
             until RestLine_LT.Next() = 0;   // Restline
     end;
 
+    /// <summary>
+    /// CalcRestQty.
+    /// </summary>
+    /// <param name="ChangedFieldNo_P">Integer.</param>
+    /// <param name="Value_P">Code[10].</param>
     procedure CalcRestQty(ChangedFieldNo_P: Integer; Value_P: Code[10])
     var
         DistribHeader_LT: Record "BET FN Distribution Hdr Sale";
@@ -3711,6 +3767,11 @@ table 5079292 "BET FN Distribution Line Sale"
         end;
     end;
 
+    /// <summary>
+    /// ControlDistribQty.
+    /// </summary>
+    /// <param name="FieldNo_P">Integer.</param>
+    /// <param name="Value_P">Decimal.</param>
     procedure ControlDistribQty(FieldNo_P: Integer; Value_P: Decimal)
     var
         DistribHeader_LT: Record "BET FN Distribution Hdr Sale";
@@ -3749,6 +3810,10 @@ table 5079292 "BET FN Distribution Line Sale"
         end;
     end;
 
+    /// <summary>
+    /// LotsDistribution.
+    /// </summary>
+    /// <param name="DistributionLine_PT">Record "BET FN Distribution Line Sale".</param>
     procedure LotsDistribution(DistributionLine_PT: Record "BET FN Distribution Line Sale")
     var
         DistribLine1_LT: Record "BET FN Distribution Line Sale";
@@ -3873,6 +3938,11 @@ table 5079292 "BET FN Distribution Line Sale"
         DistributionLine_PT.Get(DistributionLine_PT."Distribution No.", DistributionLine_PT."Line No.");
     end;
 
+    /// <summary>
+    /// FormatValue.
+    /// </summary>
+    /// <param name="Value_P">VAR Code[30].</param>
+    /// <param name="IsQuantity_P">Boolean.</param>
     procedure FormatValue(var Value_P: Code[30]; IsQuantity_P: Boolean)
     var
         DecimalBuffer_L: Decimal;

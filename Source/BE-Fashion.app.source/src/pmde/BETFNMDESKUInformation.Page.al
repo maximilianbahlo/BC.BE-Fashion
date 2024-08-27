@@ -181,7 +181,7 @@ page 5407720 "BET FN MDE SKU Information"
             if Value <> '' then begin
                 HasError_L := StrLen(Value) > 20;
                 if not HasError_L then
-                    BETFNMDEScannedValue := MDEGeneralMgt_GC.WhatIsScanned(Value);
+                    BETFNMDEScannedValue := MDEGeneralMgt_GC.WhatIsScanned(CopyStr(Value, 1, 50));
 
                 if not (BETFNMDEScannedValue in [BETFNMDEScannedValue::EAN, BETFNMDEScannedValue::Location]) then begin
                     HasError_L := true;
@@ -232,17 +232,6 @@ page 5407720 "BET FN MDE SKU Information"
         end;
     end;
 
-    local procedure ActivateScan(Activate_P: Boolean)
-    begin
-        if Activate_P then begin
-            DeactivateScan_G := not Activate_P;
-            CurrPage.BETFNScanField.Enable();
-        end else begin
-            DeactivateScan_G := Activate_P;
-            CurrPage.BETFNScanField.Disable();
-        end;
-    end;
-
     local procedure UpdatePutBox()
     begin
         CurrPage.BETFNScanField.Value('Scanne/Erfasse Barcode');
@@ -258,7 +247,7 @@ page 5407720 "BET FN MDE SKU Information"
             ErrorOption_G := ErrorOption_G::Lagerort;
             HasError_P := true;
         end else begin
-            LocationCode_G := Value_P;
+            LocationCode_G := CopyStr(Value_P, 1, MaxStrLen(LocationCode_G));
             ClearItemFields();
             UpdatePutBox();
         end;
@@ -267,7 +256,7 @@ page 5407720 "BET FN MDE SKU Information"
     local procedure ScanEAN(Value_P: Text; var HasError_P: Boolean)
     begin
         if not HasError_P then
-            if not MDEGeneralMgt_GC.GetItemVariantFromItemReferenceBarcode(Value_P, ItemVariant_GT) then begin
+            if not MDEGeneralMgt_GC.GetItemVariantFromItemReferenceBarcode(CopyStr(Value_P, 1, 20), ItemVariant_GT) then begin
                 HasError_P := true;
                 Clear(Item_GT);
                 Clear(ScannedValue_G);
@@ -276,7 +265,7 @@ page 5407720 "BET FN MDE SKU Information"
                 Item_GT.SetFilter("Location Filter", LocationCode_G);
                 Item_GT.SetFilter("Variant Filter", ItemVariant_GT.Code);
                 Item_GT.CalcFields(Inventory);
-                ScannedValue_G := Value_P;
+                ScannedValue_G := CopyStr(Value_P, 1, MaxStrLen(ScannedValue_G));
             end;
     end;
 

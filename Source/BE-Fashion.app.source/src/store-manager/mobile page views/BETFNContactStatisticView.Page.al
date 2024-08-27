@@ -120,17 +120,22 @@ page 5407567 "BET FN Contact Statistic View"
         Source2Caption: Text;
         SourceCaption: Text;
 
+    /// <summary>
+    /// SetParam.
+    /// </summary>
+    /// <param name="BETFNContactStatisticView">Temporary VAR Record "BET FN Contact Statistic View".</param>
+    /// <param name="SourceTable">Integer.</param>
+    /// <param name="Contact">Code[20].</param>
     procedure SetParam(var BETFNContactStatisticView: Record "BET FN Contact Statistic View" temporary; SourceTable: Integer; Contact: Code[20])
     var
         BETFNSizesAssigned: Record "BET FN Sizes Assigned";
         ContactTable: Record Contact;
         ItemCategory: Record "Item Category";
         Location: Record Location;
-        Text001: Label 'Sizes';
-        Text002: Label 'Item Categories';
-        Text003: Label 'Sales Channels';
-        Text004: Label 'Sales';
-        Text005: Label 'Sales Details';
+        Text001Lbl: Label 'Sizes';
+        Text002Lbl: Label 'Item Categories';
+        Text003Lbl: Label 'Sales Channels';
+        Text005Lbl: Label 'Sales Details';
     begin
         Rec.Copy(BETFNContactStatisticView, true);
         Rec.Reset();
@@ -153,18 +158,18 @@ page 5407567 "BET FN Contact Statistic View"
                 begin
                     ShowSource2 := true;
                     ShowDescription := false;
-                    PageCaptionG := Text001;
+                    PageCaptionG := Text001Lbl;
                     SourceCaption := BETFNSizesAssigned.FieldCaption("Size Run");
                     Source2Caption := BETFNSizesAssigned.FieldCaption(Size);
                 end;
             Database::"Item Category":
                 begin
-                    PageCaptionG := Text002;
+                    PageCaptionG := Text002Lbl;
                     SourceCaption := ItemCategory.TableCaption;
                 end;
             Database::Location:
                 begin
-                    PageCaptionG := Text003;
+                    PageCaptionG := Text003Lbl;
                     SourceCaption := Location.TableCaption;
                 end;
             // Database::"POS Receipt":
@@ -182,7 +187,7 @@ page 5407567 "BET FN Contact Statistic View"
                     ShowLocation := true;
                     ShowPostingDate := true;
                     ShowDescription := false;
-                    PageCaptionG := Text005;
+                    PageCaptionG := Text005Lbl;
                 end;
         end;
 

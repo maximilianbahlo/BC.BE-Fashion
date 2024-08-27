@@ -10,6 +10,7 @@ page 5407696 "BET FN Picking Carriages"
     PageType = List;
     SourceTable = "BET FN Picking Carriage Header";
     UsageCategory = Lists;
+    ApplicationArea = All;
 
     layout
     {

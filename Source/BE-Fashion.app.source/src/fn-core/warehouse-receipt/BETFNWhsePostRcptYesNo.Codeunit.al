@@ -22,7 +22,6 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
         WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt Ex";
         ConfirmManagement: Codeunit "Confirm Management";
         CreateInvoice_L: Boolean;
-        Receive_L: Boolean;
         Selection_L: Integer;
         LostVendorInvNoQst: Label 'Vendor Invoice No. will be lost if you post the Warehouse Receipt without creating an invoice. Do you want to continue anyway?';
         PostReceiptQst: Label 'Do you want to post the receipt?';
@@ -55,7 +54,6 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
                     if not HideDialog_P and (WarehouseReceiptHeader_LT."BET FN Vendor Invoice No" <> '') then
                         if not ConfirmManagement.GetResponse(LostVendorInvNoQst, false) then
                             exit;
-                Receive_L := Selection_L in [1, 2];
                 CreateInvoice_L := Selection_L in [2];
             end;
 
@@ -71,6 +69,10 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
             WhsePostReceiptFN_LC.GetResultMessage();
     end;
 
+    /// <summary>
+    /// SetIsAutomaticPosting_FN.
+    /// </summary>
+    /// <param name="IsAutomaticPosting_P">Boolean.</param>
     procedure SetIsAutomaticPosting_FN(IsAutomaticPosting_P: Boolean)
     begin
         // [intercompany]

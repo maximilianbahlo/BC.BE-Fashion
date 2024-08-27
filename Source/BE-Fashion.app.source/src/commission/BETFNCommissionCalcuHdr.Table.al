@@ -362,6 +362,11 @@ table 5079327 "BET FN Commission Calcu Hdr"
         TestField(Status, Status::open);
     end;
 
+    /// <summary>
+    /// AssistEdit.
+    /// </summary>
+    /// <param name="CommisionHeader_PT">Record "BET FN Commission Calcu Hdr".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure AssistEdit(CommisionHeader_PT: Record "BET FN Commission Calcu Hdr"): Boolean
     var
         CommissionSetup_LT: Record "BET FN Commission Setup";

@@ -5,6 +5,14 @@
 codeunit 5079238 "BET FN Purch Price Calc Funcs"
 {
 
+    /// <summary>
+    /// SkipPurchPriceCalculation.
+    /// </summary>
+    /// <param name="PurchaseHeader">Record "Purchase Header".</param>
+    /// <param name="PurchaseLine">VAR Record "Purchase Line".</param>
+    /// <param name="CalledByFieldNo">Integer.</param>
+    /// <param name="CallingFieldNo">Integer.</param>
+    /// <param name="IsHandled">VAR Boolean.</param>
     procedure SkipPurchPriceCalculation(PurchaseHeader: Record "Purchase Header"; var PurchaseLine: Record "Purchase Line"; CalledByFieldNo: Integer; CallingFieldNo: Integer; var IsHandled: Boolean)
     var
         BETFNPurchaseLineFlags: Codeunit "BET FN Purchase Line Flags";

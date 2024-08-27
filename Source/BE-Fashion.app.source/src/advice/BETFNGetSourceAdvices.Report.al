@@ -175,11 +175,19 @@ report 5079201 "BET FN Get Source Advices"
         ActivitiesCreated: Integer;
         RequestType: Option Receive,Ship;
 
+    /// <summary>
+    /// SetHideDialog.
+    /// </summary>
+    /// <param name="NewHideDialog">Boolean.</param>
     procedure SetHideDialog(NewHideDialog: Boolean)
     begin
         HideDialog := NewHideDialog;
     end;
 
+    /// <summary>
+    /// SetOneCreatedReceiptHeader.
+    /// </summary>
+    /// <param name="WhseReceiptHeader2">Record "Warehouse Receipt Header".</param>
     procedure SetOneCreatedReceiptHeader(WhseReceiptHeader2: Record "Warehouse Receipt Header")
     begin
         RequestType := RequestType::Receive;
@@ -188,17 +196,28 @@ report 5079201 "BET FN Get Source Advices"
             OneHeaderCreated := true;
     end;
 
+    /// <summary>
+    /// SetDoNotFillQtytoHandle.
+    /// </summary>
+    /// <param name="DoNotFillQtytoHandle2">Boolean.</param>
     procedure SetDoNotFillQtytoHandle(DoNotFillQtytoHandle2: Boolean)
     begin
         DoNotFillQtytoHandle := DoNotFillQtytoHandle2;
     end;
 
+    /// <summary>
+    /// GetLastReceiptHeader.
+    /// </summary>
+    /// <param name="WhseReceiptHeader2">VAR Record "Warehouse Receipt Header".</param>
     procedure GetLastReceiptHeader(var WhseReceiptHeader2: Record "Warehouse Receipt Header")
     begin
         RequestType := RequestType::Receive;
         WhseReceiptHeader2 := WhseReceiptHeader;
     end;
 
+    /// <summary>
+    /// ShowReceiptDialog.
+    /// </summary>
     procedure ShowReceiptDialog()
     var
         ActivitiesCreatedMsg: Label '%1 %2 has been created.', Comment = '%1 %2';
@@ -226,6 +245,10 @@ report 5079201 "BET FN Get Source Advices"
     begin
     end;
 
+    /// <summary>
+    /// SetSuppressCommit.
+    /// </summary>
+    /// <param name="NewSuppressCommit">Boolean.</param>
     [Obsolete('#32237 Pending removal - will be removed in future', '24.2')]
     procedure SetSuppressCommit(NewSuppressCommit: Boolean)
     begin

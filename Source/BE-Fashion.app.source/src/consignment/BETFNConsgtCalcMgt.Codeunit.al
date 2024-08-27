@@ -1,6 +1,16 @@
+/// <summary>
+/// Codeunit BET FN Consgt Calc Mgt (ID 5079325) implements Interface BET FN Consignment Calculation.
+/// </summary>
 codeunit 5079325 "BET FN Consgt Calc Mgt" implements "BET FN Consignment Calculation"
 {
 
+    /// <summary>
+    /// CalcVendorConsignmentCondition.
+    /// </summary>
+    /// <param name="Vendor No.">Code[20].</param>
+    /// <param name="Item No.">Code[20].</param>
+    /// <param name="Date">Date.</param>
+    /// <param name="BETFNVendorConsgtCondition">VAR Record "BET FN Vendor Consgt Condition".</param>
     procedure CalcVendorConsignmentCondition("Vendor No.": Code[20]; "Item No.": Code[20]; Date: Date; var BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition");
     var
         Vendor: Record Vendor;
@@ -28,6 +38,13 @@ codeunit 5079325 "BET FN Consgt Calc Mgt" implements "BET FN Consignment Calcula
             Error(NoConsgtCondForDateErr);
     end;
 
+    /// <summary>
+    /// CalcProcessEndCustomerReturns.
+    /// </summary>
+    /// <param name="Vendor No.">Code[20].</param>
+    /// <param name="Item No.">Code[20].</param>
+    /// <param name="Date">Date.</param>
+    /// <returns>Return value of type Enum "BET FN Procs End Cust Rets as".</returns>
     procedure CalcProcessEndCustomerReturns("Vendor No.": Code[20]; "Item No.": Code[20]; Date: Date): Enum "BET FN Procs End Cust Rets as";
     var
         BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition";
@@ -42,6 +59,17 @@ codeunit 5079325 "BET FN Consgt Calc Mgt" implements "BET FN Consignment Calcula
 
     end;
 
+    /// <summary>
+    /// CalcPurchasePriceFromSalesPriceInclVAT.
+    /// </summary>
+    /// <param name="Vendor No.">Code[20].</param>
+    /// <param name="Item No.">Code[20].</param>
+    /// <param name="Date">Date.</param>
+    /// <param name="VAT Bus. Posting Gr. (Price)">Code[20].</param>
+    /// <param name="VAT Prod. Posting Group">Code[20].</param>
+    /// <param name="Sales Price incl. VAT (LCY)">Decimal.</param>
+    /// <param name="Realized Sales Price incl. VAT (LCY)">Decimal.</param>
+    /// <returns>Return variable Purchase Price of type Decimal.</returns>
     procedure CalcPurchasePriceFromSalesPriceInclVAT("Vendor No.": Code[20]; "Item No.": Code[20]; Date: Date; "VAT Bus. Posting Gr. (Price)": Code[20]; "VAT Prod. Posting Group": Code[20]; "Sales Price incl. VAT (LCY)": Decimal; "Realized Sales Price incl. VAT (LCY)": Decimal) "Purchase Price": Decimal;
     var
         BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition";
@@ -63,6 +91,12 @@ codeunit 5079325 "BET FN Consgt Calc Mgt" implements "BET FN Consignment Calcula
         exit(SalesPrice / 100 * (100 - BETFNVendorConsgtCondition."Margin  %"));
     end;
 
+    /// <summary>
+    /// ConvertAmountByTax.
+    /// </summary>
+    /// <param name="VAT Bus. Posting Gr. (Price)">Code[20].</param>
+    /// <param name="VAT Prod. Posting Group">Code[20].</param>
+    /// <param name="Amount">VAR Decimal.</param>
     procedure ConvertAmountByTax("VAT Bus. Posting Gr. (Price)": Code[20]; "VAT Prod. Posting Group": Code[20]; var Amount: Decimal)
     var
         GeneralLedgerSetup: Record "General Ledger Setup";

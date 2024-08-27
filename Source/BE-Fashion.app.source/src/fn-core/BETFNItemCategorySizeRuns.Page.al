@@ -59,7 +59,7 @@ page 5079210 "BET FN Item Category Size Runs"
         SizesAssigned_GT.SetRange("Size Run", Rec."Size Run");
         if SizesAssigned_GT.Find('-') then
             repeat
-                AllSizes_G := AllSizes_G + SizesAssigned_GT.Size + '  ';
+                AllSizes_G := CopyStr(AllSizes_G + SizesAssigned_GT.Size + '  ', 1, MaxStrLen(AllSizes_G));
             until SizesAssigned_GT.Next() = 0;
         AllSizes_G := DelChr(AllSizes_G, '>', ' ');
     end;

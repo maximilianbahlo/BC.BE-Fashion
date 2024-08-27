@@ -16,6 +16,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                   tabledata "Return Shipment Line" = rm;
 
 
+    /// <summary>
+    /// BeforeUpdateDirectUnitCost_FN.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
     procedure BeforeUpdateDirectUnitCost_FN(var PurchaseLine_PT: Record "Purchase Line")
     begin
         if not CheckItemExists_FN(PurchaseLine_PT) then begin // beterna CLI 06.08.2019
@@ -25,6 +29,13 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
+    /// <summary>
+    /// AfterUpdateDirectUnitCost_FN.
+    /// </summary>
+    /// <param name="PurchLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="xPurchLine_PT">Record "Purchase Line".</param>
+    /// <param name="CalledByFieldNo_P">Integer.</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure AfterUpdateDirectUnitCost_FN(var PurchLine_PT: Record "Purchase Line"; xPurchLine_PT: Record "Purchase Line"; CalledByFieldNo_P: Integer; CurrFieldNo_P: Integer)
     begin
         //beterna MTH 15.05.18 #1134
@@ -35,6 +46,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
+    /// <summary>
+    /// ShowUnpostedInvoiceLines.
+    /// </summary>
+    /// <param name="PurchRcptLine_PT">Record "Purch. Rcpt. Line".</param>
     procedure ShowUnpostedInvoiceLines(PurchRcptLine_PT: Record "Purch. Rcpt. Line")
     var
         PurchLine_LT: Record "Purchase Line";
@@ -49,6 +64,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         Page.RunModal(0, PurchRcptLine_PT);
     end;
 
+    /// <summary>
+    /// InitRecord_FN.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
     procedure InitRecord_FN(var PurchaseLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header")
     var
         BrandsAssi_LT: Record "BET FN Brands Assigned";
@@ -94,6 +114,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         OnAfterInitRecord_FN(PurchaseLine_PT, PurchHeader_PT);
     end;
 
+    /// <summary>
+    /// CheckItemExists_FN.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">Record "Purchase Line".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckItemExists_FN(PurchaseLine_PT: Record "Purchase Line"): Boolean
     var
         Item_LT: Record Item;
@@ -105,12 +130,23 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             exit(false);
     end;
 
+    /// <summary>
+    /// CalcGrossSalesPriceForUnitofMeasureCode.
+    /// </summary>
+    /// <param name="PurchaseLine">VAR Record "Purchase Line".</param>
+    /// <param name="xPurchaseLine">Record "Purchase Line".</param>
+    /// <param name="CurrFieldNo">Integer.</param>
     procedure CalcGrossSalesPriceForUnitofMeasureCode(var PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line"; CurrFieldNo: Integer)
     begin
         if (xPurchaseLine."Unit of Measure Code" <> PurchaseLine."Unit of Measure Code") and (PurchaseLine.Type = PurchaseLine.Type::Item) then
             CalcGrossSalesPrice_FN(PurchaseLine);
     end;
 
+    /// <summary>
+    /// CalcGrossSalesPriceForDirectUnitCost.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="CurrFieldNo">Integer.</param>
     procedure CalcGrossSalesPriceForDirectUnitCost(var PurchaseLine_PT: Record "Purchase Line"; CurrFieldNo: Integer)
     begin
         // beterna SKe 16.01.2020
@@ -119,6 +155,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             CalcGrossSalesPrice_FN(PurchaseLine_PT);
     end;
 
+    /// <summary>
+    /// CalcGrossSalesPriceForVariantCode.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="xPurchaseLine_PT">Record "Purchase Line".</param>
     procedure CalcGrossSalesPriceForVariantCode(var PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line")
     var
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
@@ -128,6 +169,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             PurchaseLine_PT.Validate(PurchaseLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(PurchaseLine_PT.Type, PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", PurchaseLine_PT."Location Code", PurchaseLine_PT."Unit of Measure Code", PurchaseLine_PT."Expected Receipt Date"));
     end;
 
+    /// <summary>
+    /// CalcGrossSalesPrice_FN.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
     procedure CalcGrossSalesPrice_FN(var PurchaseLine_PT: Record "Purchase Line")
     var
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
@@ -143,6 +188,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                                                                                                                        PurchaseLine_PT."Expected Receipt Date"));
     end;
 
+    /// <summary>
+    /// CalculateProfitForNo.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
     procedure CalculateProfitForNo(var PurchaseLine_PT: Record "Purchase Line")
     begin
         // beterna SKe 16.01.2020
@@ -151,6 +200,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             CalculateProfit_FN(PurchaseLine_PT);
     end;
 
+    /// <summary>
+    /// CalculateProfit_FN.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
     procedure CalculateProfit_FN(var PurchaseLine_PT: Record "Purchase Line")
     begin
         // beterna CLI 06.08.2019 aus TAB39 Purchase Line
@@ -161,6 +214,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             PurchaseLine_PT."BET FN Gross Sales Profit Pctg" := Round((PurchaseLine_PT."BET FN Gross Sales Price LCY" - PurchaseLine_PT."Unit Cost (LCY)") / PurchaseLine_PT."BET FN Gross Sales Price LCY" * 100, 0.1);
     end;
 
+    /// <summary>
+    /// VendorOversizeSurcharge_FN.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
     [Obsolete('Replaced by V16 Price Calculation.', '17.0')]
     procedure VendorOversizeSurcharge_FN(var PurchaseLine_PT: Record "Purchase Line"; PurchaseHeader_PT: Record "Purchase Header")
     var
@@ -178,6 +236,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
+    /// <summary>
+    /// CheckChangeConsiInvLine_FN.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">Record "Purchase Line".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure CheckChangeConsiInvLine_FN(PurchaseLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
     var
         ConsiInvEntries_LT: Record "BET FN Consignment Invoice Ent";
@@ -197,6 +260,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     end;
 
+    /// <summary>
+    /// ExplodeLot_FN.
+    /// </summary>
+    /// <param name="PurchLine_PT">VAR Record "Purchase Line".</param>
     procedure ExplodeLot_FN(var PurchLine_PT: Record "Purchase Line")
     var
         LotDetailLine_LT: Record "BET FN Lot Detail Line";
@@ -249,6 +316,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
+    /// <summary>
+    /// RemoveLotCode_FN.
+    /// </summary>
+    /// <param name="PurchLine_PT">VAR Record "Purchase Line".</param>
     procedure RemoveLotCode_FN(var PurchLine_PT: Record "Purchase Line")
     var
         PurchLine2_LT: Record "Purchase Line";
@@ -273,6 +344,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             until PurchLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// UpdateLotQuantity_FN.
+    /// </summary>
+    /// <param name="PurchLine_PT">VAR Record "Purchase Line".</param>
     procedure UpdateLotQuantity_FN(var PurchLine_PT: Record "Purchase Line")
     var
         PurchLine_LT: Record "Purchase Line";
@@ -302,6 +377,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     end;
 
 
+    /// <summary>
+    /// DeleteReservEntryLine_FN.
+    /// </summary>
+    /// <param name="PurchLine_PT">Record "Purchase Line".</param>
     procedure DeleteReservEntryLine_FN(PurchLine_PT: Record "Purchase Line")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -324,6 +403,16 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             ReservLine_LT.DeleteAll();
     end;
 
+    /// <summary>
+    /// CheckItemVariantExists_FN.
+    /// </summary>
+    /// <param name="ItemVariant_PT">VAR Record "Item Variant".</param>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="SizeRunCode_P">Code[10].</param>
+    /// <param name="SizeCode_P">Code[10].</param>
+    /// <param name="ColourCode_P">Code[35].</param>
+    /// <param name="ThrowError_P">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckItemVariantExists_FN(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var
         ItemVariantNotExistErr: Label 'Item Variant %1 %2 %3 %4 not existing.', Comment = '%1 %2 %3 %4';
@@ -353,6 +442,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     end;
 
+    /// <summary>
+    /// GetEAN_FN.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetEAN_FN(var PurchaseLine_PT: Record "Purchase Line"): Boolean
     var
         EAN_LT: Record "BET FN EAN";
@@ -366,6 +460,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     end;
 
+    /// <summary>
+    /// GetSingleFashionAttributes_FN.
+    /// </summary>
+    /// <param name="PurchLine_PT">VAR Record "Purchase Line".</param>
     procedure GetSingleFashionAttributes_FN(var PurchLine_PT: Record "Purchase Line")
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -403,6 +501,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
+    /// <summary>
+    /// ColourMgmt_FN.
+    /// </summary>
+    /// <param name="PurchLine_PT">VAR Record "Purchase Line".</param>
     procedure ColourMgmt_FN(var PurchLine_PT: Record "Purchase Line")
     var
         Colours_LT: Record "BET FN Colour";
@@ -517,6 +619,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
+    /// <summary>
+    /// VendorColourMgmt_FN.
+    /// </summary>
+    /// <param name="PurchLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="CurrFieldNo_P">VAR Integer.</param>
     procedure VendorColourMgmt_FN(var PurchLine_PT: Record "Purchase Line"; var CurrFieldNo_P: Integer)
     var
         Colours_LT: Record "BET FN Colour";
@@ -630,6 +737,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
+    /// <summary>
+    /// SetNOSInHeader_FN.
+    /// </summary>
+    /// <param name="PurchLine_PT">Record "Purchase Line".</param>
     procedure SetNOSInHeader_FN(PurchLine_PT: Record "Purchase Line")
     var
         ColourAssi_LT: Record "BET FN Colours Assigned";
@@ -657,6 +768,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
+    /// <summary>
+    /// GetWeights_FN.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
     procedure GetWeights_FN(var PurchaseLine_PT: Record "Purchase Line")
     var
         ItemVariant_LT: Record "Item Variant";
@@ -677,6 +792,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     end;
 
+    /// <summary>
+    /// GetVendorColourFields_FN.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
     procedure GetVendorColourFields_FN(var PurchaseLine_PT: Record "Purchase Line")
     var
         VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
@@ -701,6 +820,12 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     end;
 
+    /// <summary>
+    /// VerifyFashionAttributes_FN.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
+    /// <param name="CalledByFieldNo_P">Integer.</param>
     procedure VerifyFashionAttributes_FN(var PurchaseLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header"; CalledByFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -769,6 +894,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         OnAfterVerifyFashionAttributes_FN(PurchaseLine_PT, CalledByFieldNo_P);
     end;
 
+    /// <summary>
+    /// CheckLotCode.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">Record "Purchase Line".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure CheckLotCode(PurchaseLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
     begin
         // beterna SKe 01.10.2019
@@ -777,6 +907,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             PurchaseLine_PT.TestField(PurchaseLine_PT."BET FN Lot Code", '');
     end;
 
+    /// <summary>
+    /// ResetAmountLCY.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">Record "Purchase Line".</param>
     procedure ResetAmountLCY(PurchaseLine_PT: Record "Purchase Line")
     begin
         // beterna SKe 01.10.2019
@@ -785,6 +919,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             PurchaseLine_PT."BET FN Amount LCY" := 0;
     end;
 
+    /// <summary>
+    /// SetQtyToOneForGLAccAndRessource.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure SetQtyToOneForGLAccAndRessource(var PurchaseLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
     begin
         // beterna SKe 01.10.2019
@@ -796,6 +935,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             PurchaseLine_PT.Validate(PurchaseLine_PT.Quantity, 1);
     end;
 
+    /// <summary>
+    /// InitHeaderDefaults_FN.
+    /// </summary>
+    /// <param name="PurchLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
     procedure InitHeaderDefaults_FN(var PurchLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header")
     begin
         // beterna SKe 16.01.2020
@@ -813,6 +957,12 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         OnAfterInitHeaderDefaults_FN(PurchLine_PT, PurchHeader_PT);
     end;
 
+    /// <summary>
+    /// CheckItemNo.
+    /// </summary>
+    /// <param name="PurchLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="xPurchLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="CurrentFieldNo_P">Integer.</param>
     procedure CheckItemNo(var PurchLine_PT: Record "Purchase Line"; var xPurchLine_PT: Record "Purchase Line"; CurrentFieldNo_P: Integer)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -840,6 +990,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     end;
 
+    /// <summary>
+    /// CalcGrossSalesPriceForExpectedReceiptDate.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="xPurchaseLine_PT">Record "Purchase Line".</param>
     procedure CalcGrossSalesPriceForExpectedReceiptDate(var PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line")
     var
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
@@ -850,6 +1005,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             PurchaseLine_PT.Validate(PurchaseLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(PurchaseLine_PT.Type, PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", PurchaseLine_PT."Location Code", PurchaseLine_PT."Unit of Measure Code", PurchaseLine_PT."Expected Receipt Date"));
     end;
 
+    /// <summary>
+    /// CalcGrossSalesPrice.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="xPurchaseLine_PT">Record "Purchase Line".</param>
     procedure CalcGrossSalesPrice(var PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line")
     var
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
@@ -859,6 +1019,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         PurchaseLine_PT.Validate(PurchaseLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(PurchaseLine_PT.Type, PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", PurchaseLine_PT."Location Code", PurchaseLine_PT."Unit of Measure Code", PurchaseLine_PT."Expected Receipt Date"));
     end;
 
+    /// <summary>
+    /// CalcGrossSalesPriceForLocationCode.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="xPurchaseLine_PT">Record "Purchase Line".</param>
     procedure CalcGrossSalesPriceForLocationCode(var PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line")
     var
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
@@ -870,6 +1035,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             PurchaseLine_PT.Validate(PurchaseLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(PurchaseLine_PT.Type, PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", PurchaseLine_PT."Location Code", PurchaseLine_PT."Unit of Measure Code", PurchaseLine_PT."Expected Receipt Date"));
     end;
 
+    /// <summary>
+    /// CopyFromItem_FN.
+    /// </summary>
+    /// <param name="PurchLine">VAR Record "Purchase Line".</param>
+    /// <param name="Item">Record Item.</param>
     procedure CopyFromItem_FN(var PurchLine: Record "Purchase Line"; Item: Record Item)
     begin
         // beterna SKe 17.01.2020
@@ -910,6 +1080,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     end;
 
+    /// <summary>
+    /// ValidateVariant_FN.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="xPurchaseLine_PT">Record "Purchase Line".</param>
     procedure ValidateVariant_FN(var PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line")
     var
         PurchHeader_LT: Record "Purchase Header"; // empty record
@@ -929,6 +1104,12 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     end;
 
+    /// <summary>
+    /// ValidateItemCategoryCode_FN.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="xPurchaseLine_PT">Record "Purchase Line".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure ValidateItemCategoryCode_FN(var PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
     var
         FashSetup_LT: Record "BET FN Fashion Setup";
@@ -1010,6 +1191,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
+    /// <summary>
+    /// SetGLQty.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
     procedure SetGLQty(var PurchaseLine_PT: Record "Purchase Line")
     begin
         // beterna SKe 20.01.2020 
@@ -1017,6 +1202,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         PurchaseLine_PT.Validate(Quantity, 1);
     end;
 
+    /// <summary>
+    /// CalcAmountLCY.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
     procedure CalcAmountLCY(var PurchaseLine_PT: Record "Purchase Line")
     var
         Currency_LT: Record Currency;
@@ -1035,6 +1224,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     end;
 
+    /// <summary>
+    /// GetVariant_FN.
+    /// </summary>
+    /// <param name="OrderLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure GetVariant_FN(var OrderLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
     var
         Variant_LT: Record "Item Variant";
@@ -1082,6 +1276,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             end;
     end;
 
+    /// <summary>
+    /// CalcCanceledAmountLCY_FN.
+    /// </summary>
+    /// <param name="PurchaseLineSave_PT">Record "Purchase Line".</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure CalcCanceledAmountLCY_FN(PurchaseLineSave_PT: Record "Purchase Line"): Decimal
     var
         Currency_LT: Record Currency;
@@ -1102,6 +1301,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             exit(0);
     end;
 
+    /// <summary>
+    /// UpdCanceledAmountLCY_FN.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure UpdCanceledAmountLCY_FN(var PurchaseLine_PT: Record "Purchase Line"): Decimal
     var
         Currency_LT: Record Currency;
@@ -1129,6 +1333,12 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             PurchaseLine_PT."BET FN Canceled Amount LCY" := Round(LineAmount_L, Currency_LT."Amount Rounding Precision");
     end;
 
+    /// <summary>
+    /// InitOutstandingAmount_FN.
+    /// </summary>
+    /// <param name="PurchLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
+    /// <param name="Currency_PT">Record Currency.</param>
     procedure InitOutstandingAmount_FN(var PurchLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header"; Currency_PT: Record Currency)
     var
         AmountExclVAT_L: Decimal;
@@ -1159,6 +1369,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
+    /// <summary>
+    /// CalcQtyToOvership.
+    /// </summary>
+    /// <param name="PurchaseLine">VAR Record "Purchase Line".</param>
+    /// <param name="CallingFieldNo">Integer.</param>
     [Obsolete('#30848 Pending removal - field will be replaced wih field Over-Receipt Quantity.')]
     procedure CalcQtyToOvership(var PurchaseLine: Record "Purchase Line"; CallingFieldNo: Integer)
     var
@@ -1179,6 +1394,13 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             end;
     end;
 
+    /// <summary>
+    /// SkipQtyVerification.
+    /// </summary>
+    /// <param name="NewRecRef">RecordRef.</param>
+    /// <param name="OldRecRef">RecordRef.</param>
+    /// <param name="FieldNumber">Integer.</param>
+    /// <param name="IsHandled">VAR Boolean.</param>
     procedure SkipQtyVerification(NewRecRef: RecordRef; OldRecRef: RecordRef; FieldNumber: Integer; var IsHandled: Boolean)
     var
         PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";
@@ -1189,6 +1411,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     end;
 
 
+    /// <summary>
+    /// FillBETFNVendorItemNo.
+    /// </summary>
+    /// <param name="PurchaseLine">VAR Record "Purchase Line".</param>
     [Obsolete('#25694 Pending removal - procedure will be removed in future updates.')]
     procedure FillBETFNVendorItemNo(var PurchaseLine: Record "Purchase Line")
     begin
@@ -1214,6 +1440,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
+    /// <summary>
+    /// SetIsHandledOnOnValidateLineDiscountPercentOnAfterTestStatusOpen.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="IsHandled">VAR Boolean.</param>
     procedure SetIsHandledOnOnValidateLineDiscountPercentOnAfterTestStatusOpen(var PurchaseLine_PT: Record "Purchase Line"; var IsHandled: Boolean)
     var
         CurrExchangeRate_LT: Record "Currency Exchange Rate";
@@ -1254,6 +1485,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     end;
 
+    /// <summary>
+    /// CalcUnitCostConsignment.
+    /// </summary>
+    /// <param name="PurchaseLine">VAR Record "Purchase Line".</param>
     procedure CalcUnitCostConsignment(var PurchaseLine: Record "Purchase Line")
     var
         Currency: Record Currency;
@@ -1286,6 +1521,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
+    /// <summary>
+    /// CalcSalesPriceForDefCalculation.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
     procedure CalcSalesPriceForDefCalculation(var PurchaseLine_PT: Record "Purchase Line")
     var
         ItemCat_LT: Record "Item Category";
@@ -1300,6 +1539,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     end;
 
+    /// <summary>
+    /// ChangeInboundWhseHandlingTime.
+    /// </summary>
+    /// <param name="PurchaseLine">VAR Record "Purchase Line".</param>
+    /// <param name="xPurchaseLine">VAR Record "Purchase Line".</param>
     procedure ChangeInboundWhseHandlingTime(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line")
     var
         Location: Record Location;

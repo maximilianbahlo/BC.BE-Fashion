@@ -283,6 +283,9 @@ report 5079335 "BET FN Create Consignment Inv"
         LastEntryNo_G: Integer;
         RetOrdLineNo_G: Integer;
 
+    /// <summary>
+    /// CreateInvoiceHeader.
+    /// </summary>
     procedure CreateInvoiceHeader()
     begin
         InvHead_GT.SetRange("Document Type", InvHead_GT."Document Type"::Invoice);
@@ -305,6 +308,11 @@ report 5079335 "BET FN Create Consignment Inv"
         end;
     end;
 
+    /// <summary>
+    /// CopyHandledItemTrkgToInvLine_G.
+    /// </summary>
+    /// <param name="ToPurchInvLine_GT_PT">Record "Purchase Line".</param>
+    /// <param name="SalesEntryLine_PT">Record "Item Ledger Entry".</param>
     procedure CopyHandledItemTrkgToInvLine_G(ToPurchInvLine_GT_PT: Record "Purchase Line"; SalesEntryLine_PT: Record "Item Ledger Entry")
     var
         TrackingSpecification_LT: Record "Tracking Specification";
@@ -364,6 +372,9 @@ report 5079335 "BET FN Create Consignment Inv"
         end;
     end;
 
+    /// <summary>
+    /// CreateReturnOrderHeader.
+    /// </summary>
     procedure CreateReturnOrderHeader()
     begin
         if RetOrdHead_GT."No." = '' then begin
@@ -383,6 +394,10 @@ report 5079335 "BET FN Create Consignment Inv"
         end;
     end;
 
+    /// <summary>
+    /// FindOpenEntries.
+    /// </summary>
+    /// <param name="OrdLine_GT_PT">Record "Purchase Line".</param>
     procedure FindOpenEntries(OrdLine_GT_PT: Record "Purchase Line")
     var
         Item_LT: Record Item;

@@ -94,17 +94,6 @@ report 5079378 "BET FN Test ID No Invt"
             column(Item_Ledger_Entry_Entry_No_; "Entry No.")
             {
             }
-
-            trigger OnAfterGetRecord()
-            begin
-                Print_G := false;
-                if SerialNoInformation_GT.Get("Item No.", "Variant Code", "Serial No.") then begin
-                    SerialNoInformation_GT.SetFilter("Location Filter", "Location Code");
-                    SerialNoInformation_GT.CalcFields(Inventory);
-                    if (SerialNoInformation_GT.Inventory > 1) or (SerialNoInformation_GT.Inventory < 0) then
-                        Print_G := true;
-                end;
-            end;
         }
     }
 
@@ -126,7 +115,6 @@ report 5079378 "BET FN Test ID No Invt"
 
     var
         SerialNoInformation_GT: Record "Serial No. Information";
-        Print_G: Boolean;
         CurrReport_PAGENOCaptionLbl: Label 'Page';
         DateCaptionLbl: Label 'Date';
         DescriptionCaptionLbl: Label 'Description';

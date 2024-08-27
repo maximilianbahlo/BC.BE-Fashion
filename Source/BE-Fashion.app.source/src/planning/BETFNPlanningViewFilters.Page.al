@@ -309,18 +309,6 @@ page 5138650 "BET FN Planning View Filters"
 
     trigger OnInit()
     begin
-        QA6Enable_G := true;
-        QA5Enable_G := true;
-        QA4Enable_G := true;
-        QA3Enable_G := true;
-        QA2Enable_G := true;
-        QA1Enable_G := true;
-        IFC6Enable_G := true;
-        IFC5Enable_G := true;
-        IFC4Enable_G := true;
-        IFC3Enable_G := true;
-        IFC2Enable_G := true;
-        IFC1Enable_G := true;
         IF6Enable_G := true;
         IF5Enable_G := true;
         IF4Enable_G := true;
@@ -328,7 +316,6 @@ page 5138650 "BET FN Planning View Filters"
         IF2Enable_G := true;
         IF1Enable_G := true;
         Control_DateFilterEnable_G := true;
-        QADateEnable_G := true;
     end;
 
     trigger OnOpenPage()
@@ -398,27 +385,16 @@ page 5138650 "BET FN Planning View Filters"
         IF5Visible_G: Boolean;
         IF6Enable_G: Boolean;
         IF6Visible_G: Boolean;
-        IFC1Enable_G: Boolean;
-        IFC2Enable_G: Boolean;
-        IFC3Enable_G: Boolean;
-        IFC4Enable_G: Boolean;
-        IFC5Enable_G: Boolean;
-        IFC6Enable_G: Boolean;
-        QA1Enable_G: Boolean;
-        QA2Enable_G: Boolean;
-        QA3Enable_G: Boolean;
-        QA4Enable_G: Boolean;
-        QA5Enable_G: Boolean;
-        QA6Enable_G: Boolean;
-        QADateEnable_G: Boolean;
         QuickAccessArray_G: array[8] of Boolean;
-        NotAValidSectionErr: Label '%1 is not a valid selection.', Comment = '%1';
         QuickAccess_G: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6;
         IndexFilterArray_G: array[10] of Text;
         IndexCaption_G: array[6] of Text[50];
         QACaption_G: array[6] of Text[50];
         DateFilter_G: Text[1024];
 
+    /// <summary>
+    /// GetIndex.
+    /// </summary>
     procedure GetIndex()
     var
         QuickAccessLbl: Label 'Quick access ';
@@ -469,23 +445,12 @@ page 5138650 "BET FN Planning View Filters"
         IF5Enable_G := PlanDocLevel_GT."Index Code 5" <> '';
         IF6Enable_G := PlanDocLevel_GT."Index Code 6" <> '';
 
-        IFC1Enable_G := PlanDocLevel_GT."Index Code 1" <> '';
-        IFC2Enable_G := PlanDocLevel_GT."Index Code 2" <> '';
-        IFC3Enable_G := PlanDocLevel_GT."Index Code 3" <> '';
-        IFC4Enable_G := PlanDocLevel_GT."Index Code 4" <> '';
-        IFC5Enable_G := PlanDocLevel_GT."Index Code 5" <> '';
-        IFC6Enable_G := PlanDocLevel_GT."Index Code 6" <> '';
-
         IF1Visible_G := IndexCaption_G[1] <> '';
-
-        QA1Enable_G := PlanDocLevel_GT."Index Code 1" <> '';
-        QA2Enable_G := PlanDocLevel_GT."Index Code 2" <> '';
-        QA3Enable_G := PlanDocLevel_GT."Index Code 3" <> '';
-        QA4Enable_G := PlanDocLevel_GT."Index Code 4" <> '';
-        QA5Enable_G := PlanDocLevel_GT."Index Code 5" <> '';
-        QA6Enable_G := PlanDocLevel_GT."Index Code 6" <> '';
     end;
 
+    /// <summary>
+    /// SetFilters.
+    /// </summary>
     procedure SetFilters()
     begin
         PlanDocFilterMgmt_GC.SetFilterValues(IndexFilterArray_G,
@@ -500,111 +465,15 @@ page 5138650 "BET FN Planning View Filters"
     local procedure DateFilterActivatedOnAfterVali()
     begin
         SetFilters();
-        QADateEnable_G := DateFilterActivated_G;
         if (QuickAccess_G = QuickAccess_G::Date) and
            (not DateFilterActivated_G) then
             QuickAccess_G := QuickAccess_G::" ";
     end;
 
-    local procedure Index1QuickAccessOnAfterValida()
-    begin
-        SetFilters();
-    end;
-
-    local procedure Index5QuickAccessOnAfterValida()
-    begin
-        SetFilters();
-    end;
-
-    local procedure Index4QuickAccessOnAfterValida()
-    begin
-        SetFilters();
-    end;
-
-    local procedure Index3QuickAccessOnAfterValida()
-    begin
-        SetFilters();
-    end;
-
-    local procedure Index2QuickAccessOnAfterValida()
-    begin
-        SetFilters();
-    end;
-
-    local procedure DateQuickAccessOnAfterValidate()
-    begin
-        SetFilters();
-    end;
-
-    local procedure QuickAccessOnAfterValidate()
-    begin
-        SetFilters();
-    end;
-
-    local procedure IndexFilter6OnAfterValidate()
-    begin
-        SetFilters();
-    end;
-
-    local procedure Index6QuickAccessOnAfterValida()
-    begin
-        SetFilters();
-    end;
-
-    local procedure Index1QuickAccessOnValidate()
-    begin
-        if not (QA1Enable_G) then
-            Error(NotAValidSectionErr, QuickAccess_G);
-        Index1QuickAccessOnAfterValida();
-    end;
-
-    local procedure Index2QuickAccessOnValidate()
-    begin
-        if not (QA2Enable_G) then
-            Error(NotAValidSectionErr, QuickAccess_G);
-        Index2QuickAccessOnAfterValida();
-    end;
-
-    local procedure Index3QuickAccessOnValidate()
-    begin
-        if not (QA3Enable_G) then
-            Error(NotAValidSectionErr, QuickAccess_G);
-        Index3QuickAccessOnAfterValida();
-    end;
-
-    local procedure Index4QuickAccessOnValidate()
-    begin
-        if not (QA4Enable_G) then
-            Error(NotAValidSectionErr, QuickAccess_G);
-        Index4QuickAccessOnAfterValida();
-    end;
-
-    local procedure Index5QuickAccessOnValidate()
-    begin
-        if not (QA5Enable_G) then
-            Error(NotAValidSectionErr, QuickAccess_G);
-        Index5QuickAccessOnAfterValida();
-    end;
-
-    local procedure Index6QuickAccessOnValidate()
-    begin
-        if not (QA6Enable_G) then
-            Error(NotAValidSectionErr, QuickAccess_G);
-        Index6QuickAccessOnAfterValida();
-    end;
-
-    local procedure QuickAccessOnValidate()
-    begin
-        QuickAccessOnAfterValidate();
-    end;
-
-    local procedure DateQuickAccessOnValidate()
-    begin
-        if not (QADateEnable_G) then
-            Error(NotAValidSectionErr, QuickAccess_G);
-        DateQuickAccessOnAfterValidate();
-    end;
-
+    /// <summary>
+    /// SetQuickAccess.
+    /// </summary>
+    /// <param name="QAOption_P">Integer.</param>
     procedure SetQuickAccess(QAOption_P: Integer)
     begin
         Clear(QuickAccessArray_G);
@@ -633,6 +502,9 @@ page 5138650 "BET FN Planning View Filters"
         SetFilters();
     end;
 
+    /// <summary>
+    /// ResetFilters.
+    /// </summary>
     procedure ResetFilters()
     begin
         Clear(QuickAccessArray_G);

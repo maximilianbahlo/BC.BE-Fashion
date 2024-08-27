@@ -173,6 +173,10 @@ page 5079239 "BET FN Agent List"
         CheckLicence();
     end;
 
+    /// <summary>
+    /// GetSelectionFilter_FN.
+    /// </summary>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilter_FN(): Text
     var
         Agent: Record "BET FN Agent";

@@ -6,6 +6,10 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
 {
 
 
+    /// <summary>
+    /// GetOrderLines_FN.
+    /// </summary>
+    /// <param name="WhseReceiptHeader_PT">Record "Warehouse Receipt Header".</param>
     procedure GetOrderLines_FN(WhseReceiptHeader_PT: Record "Warehouse Receipt Header")
     var
         PurchLinSel_LP: Page "BET FN Purchase Lines Selctn";
@@ -18,6 +22,11 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
         PurchLinSel_LP.RunModal();
     end;
 
+    /// <summary>
+    /// LookUpPurchOrder_FN.
+    /// </summary>
+    /// <param name="WarehouseReceiptHeader_PT">VAR Record "Warehouse Receipt Header".</param>
+    /// <param name="PurchOrder_P">VAR Code[20].</param>
     procedure LookUpPurchOrder_FN(var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; var PurchOrder_P: Code[20])
     var
         WarehouseRequest_LT: Record "Warehouse Request";
@@ -41,6 +50,12 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
             PurchOrder_P := WarehouseRequest_LT."Source No.";
     end;
 
+    /// <summary>
+    /// ValidatePurchOrderNo.
+    /// </summary>
+    /// <param name="WarehouseReceiptHeader_PT">VAR Record "Warehouse Receipt Header".</param>
+    /// <param name="WarehouseRequest_PT">VAR Record "Warehouse Request".</param>
+    /// <param name="PurchOrder_P">VAR Code[20].</param>
     procedure ValidatePurchOrderNo(var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; var WarehouseRequest_PT: Record "Warehouse Request"; var PurchOrder_P: Code[20])
     var
         IsHandled: Boolean;
@@ -71,12 +86,17 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
         end;
     end;
 
+    /// <summary>
+    /// GetSourceDocument_FN.
+    /// </summary>
+    /// <param name="WarehouseReceiptHeader_PT">VAR Record "Warehouse Receipt Header".</param>
+    /// <param name="PurchOrder_P">VAR Code[20].</param>
     procedure GetSourceDocument_FN(var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; var PurchOrder_P: Code[20])
     var
         WarehouseRequest_LT: Record "Warehouse Request";
-        ConfirmManagement: Codeunit "Confirm Management";
         GetSourceAdvices_LR: Report "BET FN Get Source Advices";
         GetSourceDocuments_LR: Report "Get Source Documents";
+        ConfirmManagement: Codeunit "Confirm Management";
         Notification_LN: Notification;
         GetPurchaseOrderToWarehouseReceiptQst: Label 'Would you like to get the purchase order or advice %1 to the warehouse receipt?', Comment = '%1';
         NoLinesFoundMsg: Label 'No lines where found for %1.', Comment = '%1';
@@ -120,6 +140,10 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
             Message(NoLinesFoundMsg, PurchOrder_P);
     end;
 
+    /// <summary>
+    /// ShowAvailability_FN.
+    /// </summary>
+    /// <param name="WarehouseReceiptLine_PT">VAR Record "Warehouse Receipt Line".</param>
     procedure ShowAvailability_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line")
     var
         Matrix_LT: Record "BET FN Warehouse Rcpt Ln Mtx";
@@ -141,6 +165,10 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
         Matrix_LP.RunModal();
     end;
 
+    /// <summary>
+    /// CallEnterMatrix_FN.
+    /// </summary>
+    /// <param name="WarehouseReceiptLine_PT">VAR Record "Warehouse Receipt Line".</param>
     procedure CallEnterMatrix_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line")
     begin
         // beterna KWE 25.07.2019
@@ -154,6 +182,10 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
         ShowAvailability_FN(WarehouseReceiptLine_PT);
     end;
 
+    /// <summary>
+    /// GetOrderLinesFromReceiptLine_FN.
+    /// </summary>
+    /// <param name="WarehouseReceiptLine_PT">VAR Record "Warehouse Receipt Line".</param>
     procedure GetOrderLinesFromReceiptLine_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line")
     var
         PurchLinSel_LP: Page "BET FN Purchase Lines Selctn";
@@ -166,6 +198,10 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
         PurchLinSel_LP.RunModal();
     end;
 
+    /// <summary>
+    /// CallEnterNewSize_FN.
+    /// </summary>
+    /// <param name="WarehouseReceiptLine_PT">VAR Record "Warehouse Receipt Line".</param>
     procedure CallEnterNewSize_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line")
     var
         WhsRecInsNotOrderedPos_LR: Report "BET FN Whse Rcpt Not Ordrd Pos";

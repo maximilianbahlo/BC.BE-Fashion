@@ -6,6 +6,10 @@ codeunit 5138716 "BET FN Warehouse Rcpt Hdr Func"
 {
 
 
+    /// <summary>
+    /// CheckIfLinesExists_FN.
+    /// </summary>
+    /// <param name="WhsRecHeader_PT">Record "Warehouse Receipt Header".</param>
     procedure CheckIfLinesExists_FN(WhsRecHeader_PT: Record "Warehouse Receipt Header")
     var
         WhsRecLine_LT: Record "Warehouse Receipt Line";

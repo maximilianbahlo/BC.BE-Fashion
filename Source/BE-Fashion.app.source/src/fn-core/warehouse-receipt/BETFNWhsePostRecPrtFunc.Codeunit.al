@@ -19,7 +19,6 @@ codeunit 5138665 "BET FN Whse Post Rec Prt Func"
         WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt Ex";
         ConfirmManagement: Codeunit "Confirm Management";
         CreateInvoice_L: Boolean;
-        Ship_L: Boolean;
         PrintedDocuments_L: Integer;
         Selection_L: Integer;
         NumberOfPutawayActivitiesPrintedLbl: Label 'Number of put-away activities printed: %1.', Comment = '%1';
@@ -46,7 +45,6 @@ codeunit 5138665 "BET FN Whse Post Rec Prt Func"
 
             if Selection_L = 0 then
                 exit;
-            Ship_L := Selection_L in [1, 2];
             CreateInvoice_L := Selection_L in [2];
         end;
 

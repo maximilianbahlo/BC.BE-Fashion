@@ -11,13 +11,6 @@ codeunit 5407683 "BET FN Test Functions"
     ObsoleteReason = 'replaced with demo data module.';
     ObsoleteTag = '22.0';
 
-
-    var
-        Datenart: Integer;
-        "Länge": Integer;
-        MyStyleVar: Integer;
-        StyleText: Text;
-
     local procedure CheckTestDatabase()
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -25,56 +18,10 @@ codeunit 5407683 "BET FN Test Functions"
         FashionSetup_LT.IsTestDatabase(true);
     end;
 
-    local procedure SetMinMaxValuesForBinContents(LocationFilter_P: Text; ZoneFilter_P: Text; ItemNoFilter_P: Text; SetMinQuantity_P: Boolean; SetMaxQuantity_P: Boolean; AskQuestion_P: Boolean)
-    var
-        BinContent_LT: Record "Bin Content";
-        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        ConfirmManagement: Codeunit "Confirm Management";
-        MaxQuantity_L: Decimal;
-        MinQuantity_L: Decimal;
-        SetMinMaxValuesForBinContentsQst: Label 'Set min/max values for the selected Bin Contents. Continue?';
-    begin
-        // BEDAV FL 18.03.16...
-        CheckTestDatabase();
-
-        if AskQuestion_P then
-            if not ConfirmManagement.GetResponse(SetMinMaxValuesForBinContentsQst, false) then
-                exit;
-
-        if (not SetMinQuantity_P) and (not SetMaxQuantity_P) then
-            exit;
-
-        BinContent_LT.Reset();
-        BinContent_LT.SetFilter("Location Code", LocationFilter_P);
-        BinContent_LT.SetFilter("Zone Code", ZoneFilter_P);
-        BinContent_LT.SetFilter("Item No.", ItemNoFilter_P);
-        DialogMgt_LC.OpenDialog(BinContent_LT.Count(), '');
-        if BinContent_LT.FindSet(true) then
-            repeat
-                DialogMgt_LC.UpdateDialog(10);
-
-                MinQuantity_L := 0;
-                if SetMinQuantity_P then
-                    Evaluate(MinQuantity_L, GetRandomValue(2, 'N'));
-
-                MaxQuantity_L := 0;
-                if SetMaxQuantity_P then
-                    Evaluate(MaxQuantity_L, GetRandomValue(2, 'N'));
-
-                if SetMinQuantity_P and SetMaxQuantity_P and (MaxQuantity_L < MinQuantity_L) then begin
-                    BinContent_LT."Min. Qty." := MaxQuantity_L;
-                    BinContent_LT."Max. Qty." := MinQuantity_L;
-                end else begin
-                    BinContent_LT."Min. Qty." := MinQuantity_L;
-                    BinContent_LT."Max. Qty." := MaxQuantity_L;
-                end;
-                BinContent_LT.Modify();
-
-            until BinContent_LT.Next() = 0;
-        DialogMgt_LC.CloseDialog();
-        // ...BEDAV FL 18.03.16
-    end;
-
+    /// <summary>
+    /// Post_Random_WithRequestPage.
+    /// </summary>
+    /// <param name="AskQuestion_P">Boolean.</param>
     [Obsolete('replaced with demo data module', '22.0')]
     procedure Post_Random_WithRequestPage(AskQuestion_P: Boolean)
     var
@@ -145,6 +92,16 @@ codeunit 5407683 "BET FN Test Functions"
 #pragma warning restore AL0432
     end;
 
+    /// <summary>
+    /// Post_Random.
+    /// </summary>
+    /// <param name="EntryType_P">Enum "Item Ledger Entry Type".</param>
+    /// <param name="Item_PT">VAR Record Item.</param>
+    /// <param name="LocationCode_P">Code[10].</param>
+    /// <param name="MaxNoOfItemVariants_P">Integer.</param>
+    /// <param name="MaxNoOfPostsPerItemVariant_P">Integer.</param>
+    /// <param name="MaxInventorQuantityPerPosting_P">Integer.</param>
+    /// <param name="ShowDialog_P">Boolean.</param>
     [Obsolete('replaced with demo data module', '22.0')]
     procedure Post_Random(EntryType_P: Enum "Item Ledger Entry Type"; var Item_PT: Record Item; LocationCode_P: Code[10]; MaxNoOfItemVariants_P: Integer; MaxNoOfPostsPerItemVariant_P: Integer; MaxInventorQuantityPerPosting_P: Integer; ShowDialog_P: Boolean)
     var
@@ -216,6 +173,17 @@ codeunit 5407683 "BET FN Test Functions"
             Message(ProcessFinishedMsg);
     end;
 
+    /// <summary>
+    /// PurchOrder_Random.
+    /// </summary>
+    /// <param name="Versuch_P">Text.</param>
+    /// <param name="NoOfDocuments_P">Integer.</param>
+    /// <param name="NoOfLines_P">Integer.</param>
+    /// <param name="MaxRandomQtyPerLine_P">Decimal.</param>
+    /// <param name="LocationCode_P">Code[10].</param>
+    /// <param name="OrderTypeVariable_P">Code[10].</param>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="PostPurch_P">Boolean.</param>
     [Obsolete('replaced with demo data module', '22.0')]
     procedure PurchOrder_Random(Versuch_P: Text; NoOfDocuments_P: Integer; NoOfLines_P: Integer; MaxRandomQtyPerLine_P: Decimal; LocationCode_P: Code[10]; OrderTypeVariable_P: Code[10]; ItemNo_P: Code[20]; PostPurch_P: Boolean)
     var
@@ -271,7 +239,7 @@ codeunit 5407683 "BET FN Test Functions"
                 ItemVariant_LT.SetRange("Item No.", ItemNo_P);
 
                 GetItemVariant_L := Random(ItemVariant_LT.Count());
-                ItemVariant_LT.FindFirst();
+                ItemVariant_LT.FindSet();
                 ItemVariant_LT.Next(GetItemVariant_L);
                 NextLineNo_L := NextLineNo_L + 10000;
 
@@ -327,6 +295,19 @@ codeunit 5407683 "BET FN Test Functions"
         Commit();
     end;
 
+    /// <summary>
+    /// SalesOrder_Random.
+    /// </summary>
+    /// <param name="Versuch_P">Text.</param>
+    /// <param name="NoOfDocuments_P">Integer.</param>
+    /// <param name="NoOfLines_P">Integer.</param>
+    /// <param name="MaxRandomQtyPerLine_P">Decimal.</param>
+    /// <param name="CustomerNo_P">Code[20].</param>
+    /// <param name="LocationCode_P">Code[10].</param>
+    /// <param name="OrderTypeVariable_P">Code[10].</param>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="CreateWhseShpt_P">Boolean.</param>
+    /// <param name="PostSale_P">Boolean.</param>
     [Obsolete('replaced with demo data module', '22.0')]
     procedure SalesOrder_Random(Versuch_P: Text; NoOfDocuments_P: Integer; NoOfLines_P: Integer; MaxRandomQtyPerLine_P: Decimal; CustomerNo_P: Code[20]; LocationCode_P: Code[10]; OrderTypeVariable_P: Code[10]; ItemNo_P: Code[20]; CreateWhseShpt_P: Boolean; PostSale_P: Boolean)
     var
@@ -380,7 +361,7 @@ codeunit 5407683 "BET FN Test Functions"
             else begin
                 FindCustomer_L := Random(5);
                 Customer_LT.Reset();
-                Customer_LT.FindFirst();
+                Customer_LT.FindSet();
                 Customer_LT.Next(FinCustomer_L);
             end;
             SalesHeader_LT.Validate("Sell-to Customer No.", Customer_LT."No.");
@@ -399,7 +380,7 @@ codeunit 5407683 "BET FN Test Functions"
                 ItemVariant_LT.SetRange("Item No.", ItemNo_P);
 
                 GetItemVariant_L := Random(ItemVariant_LT.Count());
-                ItemVariant_LT.FindFirst();
+                ItemVariant_LT.FindSet();
                 ItemVariant_LT.Next(GetItemVariant_L);
                 NextLineNo_L := NextLineNo_L + 10000;
 
@@ -465,6 +446,10 @@ codeunit 5407683 "BET FN Test Functions"
         Commit();
     end;
 
+    /// <summary>
+    /// PostedSales_Random.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
     [Obsolete('replaced with demo data module', '22.0')]
     procedure PostedSales_Random(ItemNo_P: Code[20])
     var
@@ -500,68 +485,6 @@ codeunit 5407683 "BET FN Test Functions"
 
             until ItemVariant_LT.Next() = 0;
         end;
-    end;
-
-    local procedure GetRandomValue(Length_P: Integer; DataType_P: Code[1]) Return_L: Text
-    begin
-        if Length_P <= 0 then
-            exit;
-        if Length_P > 1000 then
-            Length_P := 1000;
-        while StrLen(Return_L) < Length_P do
-            case DataType_P of
-                'A':
-                    Return_L := Return_L + DelChr(CreateGuid(), '=', '{} -');                              // alphanumerisch (Zahlen und ABCDEF)
-                'N':
-                    Return_L := Return_L + DelChr(CreateGuid(), '=', '{} -ABCDEF');                        // numerisch
-                'C':
-                    Return_L := Return_L + ConvertGuidToChar();                                          // alphanumerisch nur Buchstaben
-                else
-                    Return_L := Return_L + Format(CreateGuid());
-            end;
-        Return_L := CopyStr(Return_L, 1, Length_P);
-        StyleText := Format(MyStyleVar);
-    end;
-
-    local procedure ConvertGuidToChar() Return_L: Text
-    var
-        ThisChar_L: Char;
-        i_L: Integer;
-        Int_L: Integer;
-        GuidText_L: Text;
-    begin
-        GuidText_L := DelChr(CreateGuid(), '=', '{} -');
-        for i_L := 1 to StrLen(GuidText_L) do
-            if Evaluate(Int_L, Format(GuidText_L[i_L])) then begin
-                Randomize();
-                case Random(2) of
-                    1:
-                        ThisChar_L := 65 + Int_L + Random(16);
-                    2:
-                        ThisChar_L := 97 + Int_L + Random(16);
-                end;
-                Return_L := Return_L + Format(ThisChar_L);
-            end else begin
-                Randomize();
-                case Random(2) of
-                    1:
-                        Return_L := Return_L + Format(GuidText_L[i_L]);
-                    2:
-                        Return_L := Return_L + LowerCase(Format(GuidText_L[i_L]));
-                end;
-            end;
-    end;
-
-    local procedure "Würfeln"(var Zufallswert_P: Text)
-    begin
-        Randomize();
-        MyStyleVar := Random(10) - 1;
-        Randomize();
-        Länge := Random(50);
-        Randomize();
-        Datenart := Random(3) - 1;
-
-        Zufallswert_P := GetRandomValue(Länge, Format(Datenart));
     end;
 }
 

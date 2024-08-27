@@ -66,6 +66,9 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
 
     end;
 
+    /// <summary>
+    /// 00-ScanLogistiktSetupEinricht.
+    /// </summary>
     procedure "00-ScanLogistiktSetupEinricht"()
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
@@ -94,6 +97,9 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         Message('Einrichtung ScanLogistikSetup fertig.');
     end;
 
+    /// <summary>
+    /// 02-NrSerienAnlegen.
+    /// </summary>
     procedure "02-NrSerienAnlegen"()
     // var
     //     FashionSetup_LT: Record "Fashion Setup";
@@ -146,6 +152,9 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
 
     end;
 
+    /// <summary>
+    /// 03-FashionSetupEinrichtung.
+    /// </summary>
     procedure "03-FashionSetupEinrichtung"()
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -164,6 +173,9 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         Message('Einrichtung FashionSetup fertig.');
     end;
 
+    /// <summary>
+    /// 04-BenutzerEinrichtung.
+    /// </summary>
     procedure "04-BenutzerEinrichtung"()
     // var
     //     UserSetup_LT: Record "User Setup";
@@ -176,6 +188,9 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         // end;
     end;
 
+    /// <summary>
+    /// 10-LagerplatzartenErrichten.
+    /// </summary>
     procedure "10-LagerplatzartenErrichten"()
     var
         BinType_LT: Record "Bin Type";
@@ -220,6 +235,9 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         Message('Errichte Lagerplatzarten fertig.');
     end;
 
+    /// <summary>
+    /// 20-LagerklassenErrichten.
+    /// </summary>
     procedure "20-LagerklassenErrichten"()
     // var
     //     WarehouseClass_LT: Record "Warehouse Class";
@@ -236,6 +254,9 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         //     WarehouseClass_LT.Modify();
     end;
 
+    /// <summary>
+    /// 22-Einlagerungsvorschläge.
+    /// </summary>
     procedure "22-Einlagerungsvorschläge"()
     var
         PutawayTemplateHeader_LT: Record "Put-away Template Header";
@@ -269,6 +290,9 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         end;
     end;
 
+    /// <summary>
+    /// 30-LagerorteErrichten.
+    /// </summary>
     procedure "30-LagerorteErrichten"()
     var
         Location_LT: Record Location;
@@ -410,6 +434,10 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         Message('Errichte Lagerorte fertig.');
     end;
 
+    /// <summary>
+    /// 30a-Lagerbuchungsgruppenanleg.
+    /// </summary>
+    /// <param name="Location_PT">VAR Record Location.</param>
     procedure "30a-Lagerbuchungsgruppenanleg"(var Location_PT: Record Location)
     var
         InventoryPostingGroup_LT: Record "Inventory Posting Group";
@@ -428,6 +456,9 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
             until InventoryPostingGroup_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// 33-LagermitarbeiterEinrichten.
+    /// </summary>
     procedure "33-LagermitarbeiterEinrichten"()
     var
         Location_LT: Record Location;
@@ -454,6 +485,9 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         end;
     end;
 
+    /// <summary>
+    /// 40-ZonenFürLagerortErrichten.
+    /// </summary>
     procedure "40-ZonenFürLagerortErrichten"()
     var
         Location_LT: Record Location;
@@ -513,6 +547,21 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         Message('Errichte Zonen fertig.');
     end;
 
+    /// <summary>
+    /// Zonenanlegen.
+    /// </summary>
+    /// <param name="LocationCode_P">Code[10].</param>
+    /// <param name="ZoneCode_P">Code[10].</param>
+    /// <param name="ZoneDescription_P">Text[30].</param>
+    /// <param name="BinTypeCode_P">Code[10].</param>
+    /// <param name="WarehouseClassCode_P">Code[10].</param>
+    /// <param name="ZoneRanking_P">Integer.</param>
+    /// <param name="CrossDockBinZone_P">Boolean.</param>
+    /// <param name="Fixed_P">Boolean.</param>
+    /// <param name="Spezialkunde_P">Boolean.</param>
+    /// <param name="Kommissionierzone_P">Boolean.</param>
+    /// <param name="Reservezone_P">Boolean.</param>
+    /// <param name="MaxAnzahlBehälter_P">Integer.</param>
     procedure Zonenanlegen(LocationCode_P: Code[10]; ZoneCode_P: Code[10]; ZoneDescription_P: Text[30]; BinTypeCode_P: Code[10]; WarehouseClassCode_P: Code[10]; ZoneRanking_P: Integer; CrossDockBinZone_P: Boolean; Fixed_P: Boolean; Spezialkunde_P: Boolean; Kommissionierzone_P: Boolean; Reservezone_P: Boolean; "MaxAnzahlBehälter_P": Integer)
     var
         Zone_LT: Record Zone;
@@ -532,6 +581,9 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
             Zone_LT.Modify();
     end;
 
+    /// <summary>
+    /// 50-StellplätzeErrichten.
+    /// </summary>
     procedure "50-StellplätzeErrichten"()
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
@@ -735,6 +787,9 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         Message('Errichte Stellplätze fertig.');
     end;
 
+    /// <summary>
+    /// 51-StellplätzeErrichtenWAWEAU.
+    /// </summary>
     procedure "51-StellplätzeErrichtenWAWEAU"()
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
@@ -813,6 +868,15 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         Message('Errichte Stellplätze fertig.');
     end;
 
+    /// <summary>
+    /// StellplatzAnlegen.
+    /// </summary>
+    /// <param name="LocationCode_P">Code[10].</param>
+    /// <param name="BinCode_P">Code[10].</param>
+    /// <param name="Zone_P">Code[10].</param>
+    /// <param name="LoadingBoxNecessary_P">Boolean.</param>
+    /// <param name="BinClassification_P">Code[10].</param>
+    /// <param name="SeasonType_P">Option.</param>
     procedure StellplatzAnlegen(LocationCode_P: Code[10]; BinCode_P: Code[10]; Zone_P: Code[10]; LoadingBoxNecessary_P: Boolean; BinClassification_P: Code[10]; SeasonType_P: Option)
     var
         Bin_LT: Record Bin;
@@ -830,6 +894,9 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         end;
     end;
 
+    /// <summary>
+    /// 90-ZonenGruppenVerfügBestand.
+    /// </summary>
     procedure "90-ZonenGruppenVerfügBestand"()
     var
         ZoneAssigned_LT: Record "BET FN Zone Assigned";
@@ -898,6 +965,9 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         Location_LT.Modify();
     end;
 
+    /// <summary>
+    /// 100-ZonenGruppeZuteilung.
+    /// </summary>
     procedure "100-ZonenGruppeZuteilung"()
     var
         ZoneAssigned_LT: Record "BET FN Zone Assigned";
@@ -973,26 +1043,50 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         Location_LT.Modify();
     end;
 
+    /// <summary>
+    /// ZentrallagerHolen.
+    /// </summary>
+    /// <param name="Location_PT">VAR Record Location.</param>
     procedure ZentrallagerHolen(var Location_PT: Record Location)
     begin
         Location_PT.Get('03');     //ZL Stellplatzgeführt
     end;
 
+    /// <summary>
+    /// ZentrallagerMusterHolen.
+    /// </summary>
+    /// <param name="Location_PT">VAR Record Location.</param>
     procedure ZentrallagerMusterHolen(var Location_PT: Record Location)
     begin
         Location_PT.Get('04');     //ZL Muster
     end;
 
+    /// <summary>
+    /// Zentrallager2WahlHolen.
+    /// </summary>
+    /// <param name="Location_PT">VAR Record Location.</param>
     procedure Zentrallager2WahlHolen(var Location_PT: Record Location)
     begin
         Location_PT.Get('05');    //ZL2. Wahl
     end;
 
+    /// <summary>
+    /// ZentrallagerRetourenlagerHolen.
+    /// </summary>
+    /// <param name="Location_PT">VAR Record Location.</param>
     procedure ZentrallagerRetourenlagerHolen(var Location_PT: Record Location)
     begin
         Location_PT.Get('06');    //ZL Retourenlager
     end;
 
+    /// <summary>
+    /// CreateNoSeriesCode.
+    /// </summary>
+    /// <param name="NoSeries_PT">VAR Record "No. Series".</param>
+    /// <param name="NoSeriesCode_P">Code[10].</param>
+    /// <param name="Description_P">Text[30].</param>
+    /// <param name="DefaultNos_P">Boolean.</param>
+    /// <param name="ManualNos_P">Boolean.</param>
     procedure CreateNoSeriesCode(var NoSeries_PT: Record "No. Series"; NoSeriesCode_P: Code[10]; Description_P: Text[30]; DefaultNos_P: Boolean; ManualNos_P: Boolean)
     begin
 
@@ -1007,6 +1101,11 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
         NoSeries_PT.Insert(true);
     end;
 
+    /// <summary>
+    /// CreateNoSeriensLine.
+    /// </summary>
+    /// <param name="NoSeries_PT">Record "No. Series".</param>
+    /// <param name="StartNo_P">Code[20].</param>
     procedure CreateNoSeriensLine(NoSeries_PT: Record "No. Series"; StartNo_P: Code[20])
     var
         NoSeriesLine_LT: Record "No. Series Line";

@@ -601,10 +601,9 @@ page 5079439 "BET FN Employees To Do List"
         MATRIX_CurrSetLength: Integer;
         MATRIX_SetWanted: Option Initial,Previous,Same,Next,PreviousColumn,NextColumn;
         QtyType_G: Option "Net Change","Balance at Date";
-        RoundingFactor_G: Option None,"1","1000","1000000";
-        MATRIX_CaptionRange: Text[100];
+        MATRIX_CaptionRange: Text;
         MATRIX_CaptionSet: array[32] of Text[100];
-        MATRIX_PKFirstRecInCurrSet: Text[100];
+        MATRIX_PKFirstRecInCurrSet: Text;
 
     local procedure SetDateFilter(ColumnID_P: Integer)
     begin
@@ -617,38 +616,16 @@ page 5079439 "BET FN Employees To Do List"
             PurchPerson_GT.SetRange("Date Filter", 0D, MatrixRecords_GT[ColumnID_P]."Period End");
     end;
 
-    local procedure FormatAmount(var Text: Text[250])
-    var
-        Amount_L: Decimal;
-    begin
-        if (Text = '') or (RoundingFactor_G = RoundingFactor_G::None) then
-            exit;
-        Evaluate(Amount_L, Text);
-        case RoundingFactor_G of
-            RoundingFactor_G::"1":
-                Amount_L := Round(Amount_L, 1);
-            RoundingFactor_G::"1000":
-                Amount_L := Round(Amount_L / 1000, 0.1);
-            RoundingFactor_G::"1000000":
-                Amount_L := Round(Amount_L / 1000000, 0.1);
-        end;
-        if Amount_L = 0 then
-            Text := ''
-        else
-            case RoundingFactor_G of
-                RoundingFactor_G::"1":
-                    Text := Format(Amount_L);
-                RoundingFactor_G::"1000", RoundingFactor_G::"1000000":
-                    Text := Format(Amount_L, 0, '<Sign><Integer Thousand><Decimals,2>');
-            end;
-    end;
-
+    /// <summary>
+    /// SetColumns.
+    /// </summary>
+    /// <param name="SetWanted_P">Option Initial,Previous,Same,Next,PreviousColumn,NextColumn.</param>
     procedure SetColumns(SetWanted_P: Option Initial,Previous,Same,Next,PreviousColumn,NextColumn)
     var
         MatrixMgt_LC: Codeunit "Matrix Management";
     begin
         MatrixMgt_LC.GeneratePeriodMatrixData(SetWanted_P, 32, false, AnalysisPeriodType, '',
-          MATRIX_PKFirstRecInCurrSet, MATRIX_CaptionSet, MATRIX_CaptionRange, MATRIX_CurrSetLength, MatrixRecords_GT);
+        MATRIX_PKFirstRecInCurrSet, MATRIX_CaptionSet, MATRIX_CaptionRange, MATRIX_CurrSetLength, MatrixRecords_GT);
     end;
 
     local procedure MATRIX_OnAfterGetRecord(ColumnID_P: Integer)

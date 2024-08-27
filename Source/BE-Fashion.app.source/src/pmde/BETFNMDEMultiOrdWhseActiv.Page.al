@@ -44,7 +44,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
 
                 trigger OnValidate(Value: Text)
                 begin
-                    ValidateScanField(Value);
+                    ValidateScanField(CopyStr(Value, 1, 50));
                 end;
             }
             field("MDEProcess_GTT.Quantity"; TempBETFNMDEProcess.Quantity)
@@ -305,7 +305,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
         BETFNMDEMultiPickWhseMgt: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
         DeactivateScan_G: Boolean;
-        FromExternal_G: Boolean;
         ScanQty_G: Decimal;
         TotalQty_G: Decimal;
         LastLineLbl: Label '%1 | %2 (%3 | %4)', Comment = '%1 %2 %3 %4';
@@ -343,7 +342,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
         CurrPage.BETFNScanField.Create();
     end;
 
-    local procedure ValidateScanField(Value: Text)
+    local procedure ValidateScanField(Value: Text[50])
     var
         ErrorText: Text;
     begin
@@ -391,9 +390,15 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
         DeactivateScan_G := false;
     end;
 
+    /// <summary>
+    /// SetParameters.
+    /// </summary>
+    /// <param name="LocationCode_P">Code[10].</param>
+    /// <param name="UserID_P">Code[50].</param>
+    /// <param name="WhseActivityNo_P">Code[20].</param>
+    /// <param name="FromExternal_P">Boolean.</param>
     procedure SetParameters(LocationCode_P: Code[10]; UserID_P: Code[50]; WhseActivityNo_P: Code[20]; FromExternal_P: Boolean)
     begin
-        FromExternal_G := FromExternal_P;
         WarehouseActivityHeader.Get(WarehouseActivityHeader.Type::Pick, WhseActivityNo_P);
         if WarehouseActivityHeader."BET FN Picking Carriage No" <> '' then
             BETFNPickingCarriageHeader.Get(WarehouseActivityHeader."BET FN Picking Carriage No");

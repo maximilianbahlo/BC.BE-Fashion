@@ -1,3 +1,6 @@
+/// <summary>
+/// Codeunit BET FN Lib. Utility (ID 5079249).
+/// </summary>
 codeunit 5079249 "BET FN Lib. Utility"
 {
 
@@ -7,6 +10,12 @@ codeunit 5079249 "BET FN Lib. Utility"
 
     // Dependencies of BETFNLibERM.Codeunit.al
 
+    /// <summary>
+    /// GenerateRandomCode.
+    /// </summary>
+    /// <param name="FieldNo">Integer.</param>
+    /// <param name="TableNo">Integer.</param>
+    /// <returns>Return value of type Code[10].</returns>
     procedure GenerateRandomCode(FieldNo: Integer; TableNo: Integer): Code[10]
     var
         RecRef: RecordRef;
@@ -24,9 +33,13 @@ codeunit 5079249 "BET FN Lib. Utility"
                 FieldRef.SetRange(GenerateGUID());
         until RecRef.IsEmpty();
 
-        exit(FieldRef.GetFilter)
+        exit(CopyStr(FieldRef.GetFilter, 1, 10))
     end;
 
+    /// <summary>
+    /// GenerateGUID.
+    /// </summary>
+    /// <returns>Return value of type Code[10].</returns>
     procedure GenerateGUID(): Code[10]
     var
         NoSeries: Record "No. Series";
@@ -43,9 +56,13 @@ codeunit 5079249 "BET FN Lib. Utility"
             CreateNoSeriesLine(NoSeriesLine, NoSeries.Code, '', '');
         end;
 
-        exit(NoSeries_LC.GetNextNo(NoSeries.Code, WorkDate(), true));
+        exit(CopyStr(NoSeries_LC.GetNextNo(NoSeries.Code, WorkDate(), true), 1, 10));
     end;
 
+    /// <summary>
+    /// GetEmptyGuid.
+    /// </summary>
+    /// <returns>Return value of type Guid.</returns>
     procedure GetEmptyGuid(): Guid
     var
         EmptyGuid: Guid;
@@ -53,6 +70,13 @@ codeunit 5079249 "BET FN Lib. Utility"
         exit(EmptyGuid);
     end;
 
+    /// <summary>
+    /// CreateNoSeriesLine.
+    /// </summary>
+    /// <param name="NoSeriesLine">VAR Record "No. Series Line".</param>
+    /// <param name="SeriesCode">Code[20].</param>
+    /// <param name="StartingNo">Code[20].</param>
+    /// <param name="EndingNo">Code[20].</param>
     procedure CreateNoSeriesLine(var NoSeriesLine: Record "No. Series Line"; SeriesCode: Code[20]; StartingNo: Code[20]; EndingNo: Code[20])
     var
         RecRef: RecordRef;
@@ -75,6 +99,12 @@ codeunit 5079249 "BET FN Lib. Utility"
         NoSeriesLine.Insert(true)
     end;
 
+    /// <summary>
+    /// GetNewLineNo.
+    /// </summary>
+    /// <param name="RecRef">RecordRef.</param>
+    /// <param name="FieldNo">Integer.</param>
+    /// <returns>Return value of type Integer.</returns>
     procedure GetNewLineNo(RecRef: RecordRef; FieldNo: Integer): Integer
     var
         RecRef2: RecordRef;
@@ -110,6 +140,12 @@ codeunit 5079249 "BET FN Lib. Utility"
         exit(FieldCount + 10000);  // Add 10000 to the last Line No.
     end;
 
+    /// <summary>
+    /// GetFieldLength.
+    /// </summary>
+    /// <param name="TableNo">Integer.</param>
+    /// <param name="FieldNo">Integer.</param>
+    /// <returns>Return value of type Integer.</returns>
     procedure GetFieldLength(TableNo: Integer; FieldNo: Integer): Integer
     var
         RecRef: RecordRef;
@@ -122,6 +158,10 @@ codeunit 5079249 "BET FN Lib. Utility"
 
     // Dependencies of BETFNLibInventory.Codeunit.al
 
+    /// <summary>
+    /// GetGlobalNoSeriesCode.
+    /// </summary>
+    /// <returns>Return value of type Code[20].</returns>
     procedure GetGlobalNoSeriesCode(): Code[20]
     var
         NoSeries: Record "No. Series";

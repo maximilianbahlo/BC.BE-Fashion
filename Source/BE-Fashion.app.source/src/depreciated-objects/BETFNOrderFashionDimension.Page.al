@@ -624,6 +624,11 @@ page 5079360 "BET FN Order Fashion Dimension"
         DimNo_G: array[10] of Integer;
         FashDimName_G: array[10] of Text[30];
 
+    /// <summary>
+    /// DefFashDim.
+    /// </summary>
+    /// <param name="PurchLine_PT">Record "Purchase Line".</param>
+    /// <returns>Return variable DimExists_P of type Boolean.</returns>
     procedure DefFashDim(PurchLine_PT: Record "Purchase Line") DimExists_P: Boolean
     var
         DefaultDimCat_LT: Record "BET FN Fashion Default Dim";
@@ -671,7 +676,7 @@ page 5079360 "BET FN Order Fashion Dimension"
             for i_L := 1 to 10 do
                 if FashDimCode_G[i_L] <> '' then begin
                     DefaultDimCat_LT.SetRange("Dimension Code", FashDimCode_G[i_L]);
-                    if not DefaultDimCat_LT.Find('-') then begin
+                    if not DefaultDimCat_LT.FindFirst() then begin
                         FashDimCode_G[i_L] := '';
                         FashDimName_G[i_L] := '';
                         FashDimValue_G[i_L] := '';
@@ -797,6 +802,9 @@ page 5079360 "BET FN Order Fashion Dimension"
         end;
     end;
 
+    /// <summary>
+    /// ValidFashDim.
+    /// </summary>
     procedure ValidFashDim()
     begin
         Rec."BET FN FDim1" := FashDimValue_G[1];

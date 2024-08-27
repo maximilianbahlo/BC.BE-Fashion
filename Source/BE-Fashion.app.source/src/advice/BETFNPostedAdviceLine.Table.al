@@ -245,6 +245,9 @@ table 5079420 "BET FN Posted Advice Line"
     {
     }
 
+    /// <summary>
+    /// ShowDimensions.
+    /// </summary>
     procedure ShowDimensions()
     var
         DimMgt_LC: Codeunit DimensionManagement;

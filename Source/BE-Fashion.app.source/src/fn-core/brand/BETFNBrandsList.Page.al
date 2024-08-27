@@ -124,6 +124,10 @@ page 5079226 "BET FN Brands List"
         CheckLicence();
     end;
 
+    /// <summary>
+    /// GetSelectionFilter.
+    /// </summary>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilter(): Text
     var
         Brand_LT: Record "BET FN Brand";
@@ -133,6 +137,10 @@ page 5079226 "BET FN Brands List"
         exit(SelectionFilterManagement_LC.GetSelectionFilterForBrand_FN(Brand_LT));
     end;
 
+    /// <summary>
+    /// SetSelection.
+    /// </summary>
+    /// <param name="Brand_PT">VAR Record "BET FN Brand".</param>
     procedure SetSelection(var Brand_PT: Record "BET FN Brand")
     begin
         CurrPage.SetSelectionFilter(Brand_PT);

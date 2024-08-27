@@ -6,6 +6,13 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
 {
 
 
+    /// <summary>
+    /// CreateTempPlanningEntryTable.
+    /// </summary>
+    /// <param name="PlanEntryInfoTemp_RTT">Temporary VAR Record "BET FN Planning Ent Info Temp".</param>
+    /// <param name="FilterArray_P">array[100] of Text.</param>
+    /// <param name="HideEmptyLines_P">Boolean.</param>
+    /// <param name="CreateByQuery_P">Boolean.</param>
     procedure CreateTempPlanningEntryTable(var PlanEntryInfoTemp_RTT: Record "BET FN Planning Ent Info Temp" temporary; FilterArray_P: array[100] of Text; HideEmptyLines_P: Boolean; CreateByQuery_P: Boolean)
     var
         TempPlanEntryInfo_LTT: Record "BET FN Planning Ent Info Temp" temporary;
@@ -101,6 +108,14 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
         //### ...BEDAV OL ASH 151221
     end;
 
+    /// <summary>
+    /// FillDetailTableByQuery.
+    /// </summary>
+    /// <param name="PlanEntryInfoTemp_RTT">Temporary VAR Record "BET FN Planning Ent Info Temp".</param>
+    /// <param name="TempValueTable_RTT">Temporary VAR Record "BET FN Planning Ent Info Temp".</param>
+    /// <param name="FilterArray_P">array[100] of Text.</param>
+    /// <param name="LineNo_R">VAR Integer.</param>
+    /// <param name="HideEmptyLines_P">Boolean.</param>
     procedure FillDetailTableByQuery(var PlanEntryInfoTemp_RTT: Record "BET FN Planning Ent Info Temp" temporary; var TempValueTable_RTT: Record "BET FN Planning Ent Info Temp" temporary; FilterArray_P: array[100] of Text; var LineNo_R: Integer; HideEmptyLines_P: Boolean)
     var
         ItemCat_LT: Record "Item Category";
@@ -140,10 +155,10 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
             //### FN (Demo): Filiale + Warengruppe
             PlanEntryInfoTemp_RTT.Level1 := PlanningEntry_LQ.Location_Code;
             if Location_LT.Get(PlanningEntry_LQ.Location_Code) then
-                PlanEntryInfoTemp_RTT."Level 1 Description" := Location_LT.Name;
+                PlanEntryInfoTemp_RTT."Level 1 Description" := CopyStr(Location_LT.Name, 1, MaxStrLen(PlanEntryInfoTemp_RTT."Level 1 Description"));
             PlanEntryInfoTemp_RTT.Level2 := PlanningEntry_LQ.Item_Category;
             if ItemCat_LT.Get(PlanningEntry_LQ.Item_Category) then
-                PlanEntryInfoTemp_RTT."Level 2 Description" := ItemCat_LT.Description;
+                PlanEntryInfoTemp_RTT."Level 2 Description" := CopyStr(ItemCat_LT.Description, 1, MaxStrLen(PlanEntryInfoTemp_RTT."Level 2 Description"));
 
             /*
             //### OL:
@@ -179,6 +194,14 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
 
     end;
 
+    /// <summary>
+    /// FillDetailTableCustomized.
+    /// </summary>
+    /// <param name="PlanEntryInfoTemp_RTT">Temporary VAR Record "BET FN Planning Ent Info Temp".</param>
+    /// <param name="TempValueTable_RTT">Temporary VAR Record "BET FN Planning Ent Info Temp".</param>
+    /// <param name="FilterArray_P">array[100] of Text.</param>
+    /// <param name="LineNo_R">VAR Integer.</param>
+    /// <param name="HideEmptyLines_P">Boolean.</param>
     procedure FillDetailTableCustomized(var PlanEntryInfoTemp_RTT: Record "BET FN Planning Ent Info Temp" temporary; var TempValueTable_RTT: Record "BET FN Planning Ent Info Temp" temporary; FilterArray_P: array[100] of Text; var LineNo_R: Integer; HideEmptyLines_P: Boolean)
     var
         PlanEntry_LT: Record "BET FN Planning Entry (DWH)";
@@ -291,6 +314,13 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
             until PlanEntryInfoTemp_RTT.Next() = 0;
     end;
 
+    /// <summary>
+    /// GetLevelCode.
+    /// </summary>
+    /// <param name="PlanEntry_PT">Record "BET FN Planning Entry (DWH)".</param>
+    /// <param name="LevelCode_P">Code[20].</param>
+    /// <param name="Description_R">VAR Text.</param>
+    /// <returns>Return value of type Code[20].</returns>
     procedure GetLevelCode(PlanEntry_PT: Record "BET FN Planning Entry (DWH)"; LevelCode_P: Code[20]; var Description_R: Text): Code[20]
     var
         PlanLevel_LT: Record "BET FN Planning Level";
@@ -332,6 +362,11 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
             exit('');
     end;
 
+    /// <summary>
+    /// CreateDescription.
+    /// </summary>
+    /// <param name="PlanningEntryInfoTemp_RTT">Temporary VAR Record "BET FN Planning Ent Info Temp".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure CreateDescription(var PlanningEntryInfoTemp_RTT: Record "BET FN Planning Ent Info Temp" temporary): Text
     var
         IndentationSpace_L: Text;
@@ -364,6 +399,10 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
         end;
     end;
 
+    /// <summary>
+    /// InvertTempTable.
+    /// </summary>
+    /// <param name="PlanEntryInfoTemp_RTT">Temporary VAR Record "BET FN Planning Ent Info Temp".</param>
     procedure InvertTempTable(var PlanEntryInfoTemp_RTT: Record "BET FN Planning Ent Info Temp" temporary)
     var
         TempLine_LTT: Record "BET FN Planning Ent Info Temp" temporary;
@@ -400,6 +439,13 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
         //### ...BEDAV OL ASH 151222
     end;
 
+    /// <summary>
+    /// CheckAddTotalLinesRecursive.
+    /// </summary>
+    /// <param name="PlanEntryInfoTemp_PTT">Temporary Record "BET FN Planning Ent Info Temp".</param>
+    /// <param name="TotalLines_RTT">Temporary VAR Record "BET FN Planning Ent Info Temp".</param>
+    /// <param name="TempValueTable_PTT">Temporary VAR Record "BET FN Planning Ent Info Temp".</param>
+    /// <param name="LineNo_R">VAR Integer.</param>
     procedure CheckAddTotalLinesRecursive(PlanEntryInfoTemp_PTT: Record "BET FN Planning Ent Info Temp" temporary; var TotalLines_RTT: Record "BET FN Planning Ent Info Temp" temporary; var TempValueTable_PTT: Record "BET FN Planning Ent Info Temp" temporary; var LineNo_R: Integer)
     begin
         //### Abbruchbedingung: oberste Ebene erreicht
@@ -464,6 +510,11 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
         end;
     end;
 
+    /// <summary>
+    /// GetIndentation.
+    /// </summary>
+    /// <param name="PlanEntryInfoTemp_PTT">Temporary VAR Record "BET FN Planning Ent Info Temp".</param>
+    /// <returns>Return value of type Integer.</returns>
     procedure GetIndentation(var PlanEntryInfoTemp_PTT: Record "BET FN Planning Ent Info Temp" temporary): Integer
     var
         Indentation_L: Integer;
@@ -487,6 +538,12 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
         exit(Indentation_L);
     end;
 
+    /// <summary>
+    /// MergeTempTables.
+    /// </summary>
+    /// <param name="TargetTable_RTT">Temporary VAR Record "BET FN Planning Ent Info Temp".</param>
+    /// <param name="BaseTable_PTT">Temporary VAR Record "BET FN Planning Ent Info Temp".</param>
+    /// <param name="TotalsTable_PTT">Temporary VAR Record "BET FN Planning Ent Info Temp".</param>
     procedure MergeTempTables(var TargetTable_RTT: Record "BET FN Planning Ent Info Temp" temporary; var BaseTable_PTT: Record "BET FN Planning Ent Info Temp" temporary; var TotalsTable_PTT: Record "BET FN Planning Ent Info Temp" temporary)
     begin
         //### Zieltabelle aus beiden Quelltabellen befüllen:

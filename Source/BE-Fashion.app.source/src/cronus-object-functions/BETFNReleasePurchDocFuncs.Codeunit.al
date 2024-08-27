@@ -6,6 +6,10 @@ codeunit 5079421 "BET FN Release Purch Doc Funcs"
 {
 
 
+    /// <summary>
+    /// SetStatusOnPurchLinesOnReopen_FN.
+    /// </summary>
+    /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
     procedure SetStatusOnPurchLinesOnReopen_FN(PurchHeader_PT: Record "Purchase Header")
     var
         PurchLine_LT: Record "Purchase Line";
@@ -19,6 +23,11 @@ codeunit 5079421 "BET FN Release Purch Doc Funcs"
         PurchLine_LT.ModifyAll("BET FN Status", PurchHeader_PT.Status);
     end;
 
+    /// <summary>
+    /// SetStatusOnPurchLinesOnRelease_FN.
+    /// </summary>
+    /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
+    /// <param name="LinesWereModified_P">VAR Boolean.</param>
     procedure SetStatusOnPurchLinesOnRelease_FN(PurchHeader_PT: Record "Purchase Header"; var LinesWereModified_P: Boolean)
     var
         PurchLine_LT: Record "Purchase Line";

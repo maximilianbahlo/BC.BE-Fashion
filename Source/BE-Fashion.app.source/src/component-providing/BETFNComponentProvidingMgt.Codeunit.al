@@ -9,16 +9,28 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         TEMPPurchaseComponentLine_GTT: Record "BET FN Purchase Component Line" temporary;
         SkipDefaultProcessing_G: Boolean;
 
+    /// <summary>
+    /// SetSkipDefaultProcessing.
+    /// </summary>
+    /// <param name="SkipDefaultProcessing_P">Boolean.</param>
     procedure SetSkipDefaultProcessing(SkipDefaultProcessing_P: Boolean)
     begin
         SkipDefaultProcessing_G := SkipDefaultProcessing_P;
     end;
 
+    /// <summary>
+    /// SetTempPurchaseComponentLine.
+    /// </summary>
+    /// <param name="TEMPPurchaseComponentLine_PTT">Temporary VAR Record "BET FN Purchase Component Line".</param>
     procedure SetTempPurchaseComponentLine(var TEMPPurchaseComponentLine_PTT: Record "BET FN Purchase Component Line" temporary)
     begin
         TEMPPurchaseComponentLine_GTT.Copy(TEMPPurchaseComponentLine_PTT, true);
     end;
 
+    /// <summary>
+    /// CreateComponentProvidingLinesFromPurchaseOrder.
+    /// </summary>
+    /// <param name="ComponentProvidingHeader_PT">Record "BET FN Component Providing Hdr".</param>
     procedure CreateComponentProvidingLinesFromPurchaseOrder(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr")
     var
         CompProvidingDetailLine_LT: Record "BET FN Component Prov Dtl Ln";
@@ -158,6 +170,12 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         UpdateInventory(ComponentProvidingHeader_PT, false, false);
     end;
 
+    /// <summary>
+    /// UpdateInventory.
+    /// </summary>
+    /// <param name="ComponentProvidingHeader_PT">Record "BET FN Component Providing Hdr".</param>
+    /// <param name="ShowDialog_P">Boolean.</param>
+    /// <param name="ConfirmIfCalcQuantity_P">Boolean.</param>
     procedure UpdateInventory(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr"; ShowDialog_P: Boolean; ConfirmIfCalcQuantity_P: Boolean)
     var
         ComponentProvidingLine_LT: Record "BET FN Component Providing Ln";
@@ -200,6 +218,12 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         end;
     end;
 
+    /// <summary>
+    /// UpdateInventoryForOneLine.
+    /// </summary>
+    /// <param name="ComponentProvidingHeader_PT">Record "BET FN Component Providing Hdr".</param>
+    /// <param name="ComponentProvidingLine_PT">VAR Record "BET FN Component Providing Ln".</param>
+    /// <param name="CalcQuantity_P">Boolean.</param>
     procedure UpdateInventoryForOneLine(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr"; var ComponentProvidingLine_PT: Record "BET FN Component Providing Ln"; CalcQuantity_P: Boolean)
     var
         Inventory_L: Decimal;
@@ -374,6 +398,10 @@ codeunit 5407731 "BET FN Component Providing Mgt"
             exit(0);
     end;
 
+    /// <summary>
+    /// GetPurchaseOrders.
+    /// </summary>
+    /// <param name="ComponentProvidingHeader_PT">Record "BET FN Component Providing Hdr".</param>
     procedure GetPurchaseOrders(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr")
     var
         CompProvidingDetailLine_LT: Record "BET FN Component Prov Dtl Ln";
@@ -403,6 +431,11 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         Page.RunModal(0, PurchaseHeader_LT);
     end;
 
+    /// <summary>
+    /// CallRegisterComponentProviding.
+    /// </summary>
+    /// <param name="ComponentProvidingHeader_PT">VAR Record "BET FN Component Providing Hdr".</param>
+    /// <param name="AskConfirm_P">Boolean.</param>
     procedure CallRegisterComponentProviding(var ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr"; AskConfirm_P: Boolean)
     var
         ComponentProvidingLine_LT: Record "BET FN Component Providing Ln";
@@ -438,6 +471,12 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         RegisterCompProvidingMgt_LC.Run(ComponentProvidingHeader_PT);
     end;
 
+    /// <summary>
+    /// CheckAvailableInventory.
+    /// </summary>
+    /// <param name="ComponentProvidingLine_PT">Record "BET FN Component Providing Ln".</param>
+    /// <param name="ThrowError_P">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckAvailableInventory(ComponentProvidingLine_PT: Record "BET FN Component Providing Ln"; ThrowError_P: Boolean): Boolean
     var
         CompLocInventory_L: Decimal;

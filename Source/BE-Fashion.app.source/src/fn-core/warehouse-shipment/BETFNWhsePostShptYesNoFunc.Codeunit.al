@@ -6,6 +6,13 @@ codeunit 5138660 "BET FN WhsePostShpt YesNo Func"
 {
 
 
+    /// <summary>
+    /// WhsePostShipmentYesNo_FN.
+    /// </summary>
+    /// <param name="WhseShptLine_PT">VAR Record "Warehouse Shipment Line".</param>
+    /// <param name="HideDialog_P">VAR Boolean.</param>
+    /// <param name="Invoice_P">VAR Boolean.</param>
+    /// <param name="IsPosted_P">VAR Boolean.</param>
     procedure WhsePostShipmentYesNo_FN(var WhseShptLine_PT: Record "Warehouse Shipment Line"; var HideDialog_P: Boolean; var Invoice_P: Boolean; var IsPosted_P: Boolean)
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
@@ -71,6 +78,11 @@ codeunit 5138660 "BET FN WhsePostShpt YesNo Func"
         end;
     end;
 
+    /// <summary>
+    /// IfCombineShipment_FN.
+    /// </summary>
+    /// <param name="WarehouseShipmentLine_PT">Record "Warehouse Shipment Line".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure IfCombineShipment_FN(WarehouseShipmentLine_PT: Record "Warehouse Shipment Line"): Boolean
     var
         SalesHeader_LT: Record "Sales Header";
@@ -81,6 +93,11 @@ codeunit 5138660 "BET FN WhsePostShpt YesNo Func"
         exit(SalesHeader_LT."Combine Shipments");
     end;
 
+    /// <summary>
+    /// IfTransferCustomer_FN.
+    /// </summary>
+    /// <param name="WarehouseShipmentLine_PT">Record "Warehouse Shipment Line".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure IfTransferCustomer_FN(WarehouseShipmentLine_PT: Record "Warehouse Shipment Line"): Boolean
     var
         SalesHeader_LT: Record "Sales Header";

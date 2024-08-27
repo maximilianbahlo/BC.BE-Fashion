@@ -1,3 +1,6 @@
+/// <summary>
+/// Page BET FN Keep In Stock Qty FactB (ID 5407556).
+/// </summary>
 page 5407556 "BET FN Keep In Stock Qty FactB"
 {
     Caption = 'Keep In Stock Qty';

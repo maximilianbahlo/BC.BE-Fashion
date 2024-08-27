@@ -43,7 +43,7 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
         if not BETFNMDEGeneralMgt.CheckScanValueFormat(Value, ErrorText) then
             exit(false);
 
-        BETFNMDEScannedValue := BETFNMDEGeneralMgt.WhatIsScanned(Value);
+        BETFNMDEScannedValue := BETFNMDEGeneralMgt.WhatIsScanned(CopyStr(Value, 1, 50));
         if not (BETFNMDEScannedValue in [BETFNMDEScannedValue::Bin, BETFNMDEScannedValue::EAN,
             BETFNMDEScannedValue::Location]) then begin
 
@@ -96,7 +96,7 @@ codeunit 5407668 "BET FN MDE Put Away Mgt"
         if not BETFNMDEGeneralMgt.CheckLocationMDEBuffer(TempBETFNMDEProcess, ErrorText) then
             exit(false);
 
-        TempBETFNMDEProcess."Scan Input" := Value;
+        TempBETFNMDEProcess."Scan Input" := CopyStr(Value, 1, MaxStrLen(TempBETFNMDEProcess."Scan Input"));
         if not BETFNMDEPostDocuments.Run(TempBETFNMDEProcess) then begin
             ErrorText := GetLastErrorText();
             exit(false);

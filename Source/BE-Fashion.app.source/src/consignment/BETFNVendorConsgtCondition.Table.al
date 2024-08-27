@@ -1,3 +1,6 @@
+/// <summary>
+/// Table BET FN Vendor Consgt Condition (ID 5079318).
+/// </summary>
 table 5079318 "BET FN Vendor Consgt Condition"
 {
     Caption = 'Vendor Consignment Condition';

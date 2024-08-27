@@ -125,6 +125,7 @@ page 5407557 "BET FN Mobile Whse Receipts"
             action("Scan Documents")
             {
                 Caption = 'Scan Documents';
+                ToolTip = 'Scan Documents.';
                 Image = ShowList;
                 RunObject = page "BET FN Scan Check List";
                 RunPageLink = "Source No." = field("No.");

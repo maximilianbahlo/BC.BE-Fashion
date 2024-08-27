@@ -28,7 +28,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         IsHandled: Boolean;
         DecimalBuffer: Decimal;
     begin
-        OnBeforeWhatIsScanned(Value, BETFNMDEScannedValue, IsHandled);
+        OnBeforeWhatIsScanned(CopyStr(Value, 1, 20), BETFNMDEScannedValue, IsHandled);
         if IsHandled then
             exit(BETFNMDEScannedValue);
 
@@ -101,7 +101,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
             Clear(BETFNPickingCarriageLine);
             BETFNPickingCarriageLine.SetCurrentKey(Barcode);
             BETFNPickingCarriageLine.SetRange(Barcode, Value);
-            if BETFNPickingCarriageLine.FindSet() then
+            if BETFNPickingCarriageLine.IsEmpty() then
                 exit(Enum::"BET FN MDE Scanned Value"::Container);
         end;
 
@@ -148,7 +148,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         ItemReference.SetCurrentKey("Reference Type", "Reference No.");
         ItemReference.SetRange("Reference Type", ItemReference."Reference Type"::"Bar Code");
         ItemReference.SetRange("Reference No.", Barcode);
-        if ItemReference.FindFirst() and (ItemReference.Next() = 0) then begin //gescannter Barcode muss eindeutig sein
+        if ItemReference.FindSet() and (ItemReference.Next() = 0) then begin //gescannter Barcode muss eindeutig sein
             ItemVariant2.Get(ItemReference."Item No.", ItemReference."Variant Code");
             exit(true);
         end;
@@ -157,10 +157,11 @@ codeunit 5407666 "BET FN MDE General Mgt"
 
     /// <summary>
     /// Get barcode from item variant
+    /// GetBarcodeFromItemVariant.
     /// </summary>
-    /// <param name="ItemVariant_PT"></param>
-    /// <param name="BarCode_P"></param>
-    /// <param name="BarcodeType_P"></param>
+    /// <param name="ItemVariant">VAR Record "Item Variant".</param>
+    /// <param name="Barcode">VAR Code[20].</param>
+    /// <param name="BarcodeType">VAR Option " ",EAN,"Barcode Cross Reference".</param>
     [Obsolete('Replaced by GetBarcodeFromItemVariant2().', '17.0')]
     procedure GetBarcodeFromItemVariant(var ItemVariant: Record "Item Variant"; var Barcode: Code[20]; var BarcodeType: Option " ",EAN,"Barcode Cross Reference")
     var
@@ -182,7 +183,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
             ItemReference.SetRange("Variant Code", ItemVariant.Code);
             ItemReference.SetRange("Reference Type", ItemReference."Reference Type"::"Bar Code");
             if ItemReference.FindLast() then begin
-                Barcode := ItemReference."Reference No.";
+                Barcode := CopyStr(ItemReference."Reference No.", 1, MaxStrLen(Barcode));
                 BarcodeType := BarcodeType::"Barcode Cross Reference";
                 exit;
             end;
@@ -220,7 +221,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
             ItemReference.SetRange("Variant Code", ItemVariant.Code);
             ItemReference.SetRange("Reference Type", ItemReference."Reference Type"::"Bar Code");
             if ItemReference.FindLast() then begin
-                Barcode := ItemReference."Reference No.";
+                Barcode := CopyStr(ItemReference."Reference No.", 1, MaxStrLen(Barcode));
                 BarcodeType := BarcodeType::"Barcode Item Reference";
                 exit;
             end;
@@ -872,7 +873,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     begin
         Clear(Session);
         Session.SetRange("My Session", true);
-        Session.FindSet();
+        Session.FindFirst();
         Clear(BETFNMDESessionInformation);
         BETFNMDESessionInformation.RunModal();
     end;
@@ -880,8 +881,8 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="ItemNo_P"></param>
-    /// <param name="VariantCode_P"></param>
+    /// <param name="ItemNo2">Code[20].</param>
+    /// <param name="VariantCode">Code[10].</param>
     /// <returns></returns>
     [TryFunction]
 
@@ -898,8 +899,8 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <summary>
     /// Show SKUs assigned to a bin
     /// </summary>
-    /// <param name="Location_P"></param>
-    /// <param name="Bin_P"></param>
+    /// <param name="Location"></param>
+    /// <param name="Bin"></param>
     /// <returns></returns>
     [TryFunction]
 
@@ -1211,6 +1212,10 @@ codeunit 5407666 "BET FN MDE General Mgt"
             Bin.Get(TempBETFNMDEProcess."Location Code", TempBETFNMDEProcess."Bin Code");
     end;
 
+    /// <summary>
+    /// PlaySound.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure PlaySound(): Boolean;
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";

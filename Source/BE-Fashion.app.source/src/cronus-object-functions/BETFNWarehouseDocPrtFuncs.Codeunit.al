@@ -6,6 +6,11 @@ codeunit 5079450 "BET FN Warehouse Doc Prt Funcs"
 {
 
 
+    /// <summary>
+    /// PrintRcptHeader_FN.
+    /// </summary>
+    /// <param name="WarehouseReceiptHeader_PT">VAR Record "Warehouse Receipt Header".</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure PrintRcptHeader_FN(var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; var IsHandled_P: Boolean)
     begin
         // beterna CLI 10.05.19
@@ -14,6 +19,11 @@ codeunit 5079450 "BET FN Warehouse Doc Prt Funcs"
         IsHandled_P := true;
     end;
 
+    /// <summary>
+    /// PrintPostedRcptHeader_FN.
+    /// </summary>
+    /// <param name="PostedWhseReceiptHeader_PT">VAR Record "Posted Whse. Receipt Header".</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure PrintPostedRcptHeader_FN(var PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header"; var IsHandled_P: Boolean)
     begin
         // beterna CLI 10.05.19
@@ -22,6 +32,11 @@ codeunit 5079450 "BET FN Warehouse Doc Prt Funcs"
         IsHandled_P := true;
     end;
 
+    /// <summary>
+    /// PrintPostedShptHeader_FN.
+    /// </summary>
+    /// <param name="PostedWhseShipmentHeader_PT">VAR Record "Posted Whse. Shipment Header".</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure PrintPostedShptHeader_FN(var PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; var IsHandled_P: Boolean)
     begin
         // beterna CLI 10.05.19

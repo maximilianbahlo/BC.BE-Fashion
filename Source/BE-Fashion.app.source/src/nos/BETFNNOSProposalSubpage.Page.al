@@ -252,10 +252,6 @@ page 5079375 "BET FN NOS Proposal Subpage"
 
     trigger OnAfterGetRecord()
     begin
-        Item_GT := '';
-        if Rec."Line Type" = Rec."Line Type"::Size then
-            Item_GT := Rec."Item No.";
-
         // if IsServiceTier then
         SetFieldsEditable();
         Field1OnFormat();
@@ -345,8 +341,13 @@ page 5079375 "BET FN NOS Proposal Subpage"
         "Field 19Emphasize": Boolean;
         "Field 20Editable": Boolean;
         "Field 20Emphasize": Boolean;
-        Item_GT: Code[20];
 
+    /// <summary>
+    /// CheckVariantExists.
+    /// </summary>
+    /// <param name="LotLine_PT">Record "BET FN NOS Proposal Line".</param>
+    /// <param name="FieldNo_P">Integer.</param>
+    /// <returns>Return variable ItemVarFound of type Boolean.</returns>
     procedure CheckVariantExists(LotLine_PT: Record "BET FN NOS Proposal Line"; FieldNo_P: Integer) ItemVarFound: Boolean
     var
         LotSizeLine_LT: Record "BET FN NOS Proposal Line";

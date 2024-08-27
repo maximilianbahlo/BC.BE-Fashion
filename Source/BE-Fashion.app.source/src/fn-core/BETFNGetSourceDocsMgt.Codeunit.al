@@ -23,8 +23,8 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
     /// <summary>
     /// Sort warehouse shipment.
     /// </summary>
-    /// <param name="WarehouseRequest_PT">source warehouse request</param>
     /// <param name="WarehouseShipmentHeader_PT">target warehouse shipment header that will be sorted</param>
+    /// <param name="WarehouseRequest">Record "Warehouse Request".</param>
     procedure SortWhseDoc(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; WarehouseRequest: Record "Warehouse Request")
     begin
         case WarehouseRequest.Type of
@@ -228,6 +228,11 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
         WarehouseShipmentHeader.Modify();
     end;
 
+    /// <summary>
+    /// OnAfterAddWhseRcptHeaderFieldsFromAdvHeader.
+    /// </summary>
+    /// <param name="BETFNAdviceHeader">Record "BET FN Advice Header".</param>
+    /// <param name="WarehouseReceiptHeader">VAR Record "Warehouse Receipt Header".</param>
     [IntegrationEvent(false, false)]
     procedure OnAfterAddWhseRcptHeaderFieldsFromAdvHeader(BETFNAdviceHeader: Record "BET FN Advice Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     begin

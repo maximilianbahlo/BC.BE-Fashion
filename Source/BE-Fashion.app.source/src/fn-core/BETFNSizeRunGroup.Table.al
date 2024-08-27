@@ -37,6 +37,11 @@ table 5079213 "BET FN Size Run Group"
     var
         CalledBySizeRun_G: Code[10];
 
+    /// <summary>
+    /// CheckSizeRunGroup.
+    /// </summary>
+    /// <param name="SizeRunGroup_PT">Record "BET FN Size Run Group".</param>
+    /// <param name="SizesAssignedTemp_PT">VAR Record "BET FN Sizes Assigned".</param>
     procedure CheckSizeRunGroup(SizeRunGroup_PT: Record "BET FN Size Run Group"; var SizesAssignedTemp_PT: Record "BET FN Sizes Assigned")
     var
         SizeRunsTotal_LT: Record "BET FN Size Runs Total";
@@ -72,6 +77,11 @@ table 5079213 "BET FN Size Run Group"
             until SizeRunsTotal_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CreateSizesAssignedComp.
+    /// </summary>
+    /// <param name="SizesAssignedTemp_PT">VAR Record "BET FN Sizes Assigned".</param>
+    /// <param name="SizeRunCode_P">Code[10].</param>
     procedure CreateSizesAssignedComp(var SizesAssignedTemp_PT: Record "BET FN Sizes Assigned"; SizeRunCode_P: Code[10])
     var
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
@@ -86,6 +96,12 @@ table 5079213 "BET FN Size Run Group"
             until SizesAssigned_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// AlterSizesAssignedComp.
+    /// </summary>
+    /// <param name="SizesAssignedTemp_PT">VAR Record "BET FN Sizes Assigned".</param>
+    /// <param name="CurrentSizesAssigned_PT">Record "BET FN Sizes Assigned".</param>
+    /// <param name="AlterationType_P">Option insert,modify,delete.</param>
     procedure AlterSizesAssignedComp(var SizesAssignedTemp_PT: Record "BET FN Sizes Assigned"; CurrentSizesAssigned_PT: Record "BET FN Sizes Assigned"; AlterationType_P: Option insert,modify,delete)
     begin
         case AlterationType_P of
@@ -109,6 +125,10 @@ table 5079213 "BET FN Size Run Group"
         end;
     end;
 
+    /// <summary>
+    /// SetCalledBySizeRun.
+    /// </summary>
+    /// <param name="SizeRunCode_P">Code[10].</param>
     procedure SetCalledBySizeRun(SizeRunCode_P: Code[10])
     begin
         CalledBySizeRun_G := SizeRunCode_P;

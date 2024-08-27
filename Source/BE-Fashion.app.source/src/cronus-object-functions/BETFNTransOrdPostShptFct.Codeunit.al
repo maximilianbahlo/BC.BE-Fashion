@@ -17,6 +17,10 @@ codeunit 5079340 "BET FN Trans Ord Post Shpt Fct"
         TransferOrderPostShipment.Run(TransferHeader);
     end;
 
+    /// <summary>
+    /// SetSupressCommitTransferShipment.
+    /// </summary>
+    /// <param name="TransferOrderPostShipment">VAR Codeunit "TransferOrder-Post Shipment".</param>
     procedure SetSupressCommitTransferShipment(var TransferOrderPostShipment: Codeunit "TransferOrder-Post Shipment")
     begin
         TransferOrderPostShipment.SetSuppressCommit(true);

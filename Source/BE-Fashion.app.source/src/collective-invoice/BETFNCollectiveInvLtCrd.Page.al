@@ -252,6 +252,9 @@ page 5407840 "BET FN Collective Inv Lt Crd"
     var
         InvoiceListMgt_GC: Codeunit "BET FN Collective Inv Lt Mgt";
 
+    /// <summary>
+    /// CallCreateEDIINVOIC.
+    /// </summary>
     procedure CallCreateEDIINVOIC()
     begin
         Clear(InvoiceListMgt_GC);

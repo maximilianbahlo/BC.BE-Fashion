@@ -111,10 +111,14 @@ page 5079319 "BET FN Sales Orders By Date"
         OnlyMoved_G: Option All,Moved;
         MATRIX_SetWanted: Option Initial,Previous,Same,Next;
         DateOption_G: Option "Shipping Date","Order Date";
-        MATRIX_CaptionRange: Text[100];
-        MATRIX_PKFirstRecInCurrSet: Text[100];
+        MATRIX_CaptionRange: Text;
+        MATRIX_PKFirstRecInCurrSet: Text;
         MATRIX_CaptionSet: array[32] of Text[1024];
 
+    /// <summary>
+    /// SetColumns.
+    /// </summary>
+    /// <param name="SetWanted">Option Initial,Previous,Same,Next.</param>
     procedure SetColumns(SetWanted: Option Initial,Previous,Same,Next)
     var
         MatrixMgt: Codeunit "Matrix Management";

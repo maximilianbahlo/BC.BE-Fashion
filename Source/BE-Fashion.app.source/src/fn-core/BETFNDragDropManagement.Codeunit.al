@@ -7,7 +7,6 @@ codeunit 5079266 "BET FN DragDrop Management"
 
 
     var
-        FileDropInProgress: Boolean;
         CurrentFileName: Text;
         DataString: TextBuilder;
 
@@ -18,7 +17,6 @@ codeunit 5079266 "BET FN DragDrop Management"
     procedure InitializeTransfer(FileName: Text)
     begin
         DataString.Clear();
-        FileDropInProgress := true;
         CurrentFileName := FileName;
     end;
 
@@ -38,14 +36,13 @@ codeunit 5079266 "BET FN DragDrop Management"
     /// Handles saving of the file.
     /// </summary>
     /// <param name="BETFNDragDropArea">The DragDrop area to use.</param>
-    /// <param name="RecRec">The record reference of the source document.</param>
+    /// <param name="RecRef">The record reference of the source document.</param>
     procedure FinalizeTransfer(BETFNDragDropArea: Enum "BET FN DragDrop Area"; RecRef: RecordRef)
     var
         BETFNDragDrop: Interface "BET ADD DragDrop";
     begin
         BETFNDragDrop := BETFNDragDropArea;
         BETFNDragDrop.FinalizeTransfer(RecRef, GetData(), GetCurrentFileName());
-        FileDropInProgress := false;
     end;
 
     /// <summary>

@@ -1,3 +1,6 @@
+/// <summary>
+/// Codeunit BET FN Post Consumptions NAS (ID 5079391).
+/// </summary>
 codeunit 5079391 "BET FN Post Consumptions NAS"
 {
     var
@@ -37,11 +40,19 @@ codeunit 5079391 "BET FN Post Consumptions NAS"
             until BETFNPostConsumptions.Next() = 0;
     end;
 
+    /// <summary>
+    /// SetReceiptNo.
+    /// </summary>
+    /// <param name="ReceiptNo">Code[20].</param>
     procedure SetReceiptNo(ReceiptNo: Code[20])
     begin
         ReceiptNoGlobal := ReceiptNo;
     end;
 
+    /// <summary>
+    /// ResetErrorsPostConsumptionEntry.
+    /// </summary>
+    /// <param name="BETFNPostConsumptions">Record "BET FN Post Consumptions".</param>
     procedure ResetErrorsPostConsumptionEntry(BETFNPostConsumptions: Record "BET FN Post Consumptions")
     begin
         BETFNPostConsumptions.TestField(Posted, false);

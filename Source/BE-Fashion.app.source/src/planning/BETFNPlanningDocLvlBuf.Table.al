@@ -82,6 +82,10 @@ table 5138645 "BET FN Planning Doc Lvl Buf"
         TestField("Index Code");
     end;
 
+    /// <summary>
+    /// CheckPercentage.
+    /// </summary>
+    /// <param name="UseRecWeight_P">Boolean.</param>
     [Obsolete('Pending removal', '22.3')]
     procedure CheckPercentage(UseRecWeight_P: Boolean)
     var

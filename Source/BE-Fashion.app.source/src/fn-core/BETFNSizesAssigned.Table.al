@@ -131,6 +131,11 @@ table 5079208 "BET FN Sizes Assigned"
         Error(RenameNotAllowedErr);
     end;
 
+    /// <summary>
+    /// CheckForSizeRunGroup.
+    /// </summary>
+    /// <param name="SizesAssigned_PT">Record "BET FN Sizes Assigned".</param>
+    /// <param name="AlterationType_P">Option Insert,Modify,Delete.</param>
     procedure CheckForSizeRunGroup(SizesAssigned_PT: Record "BET FN Sizes Assigned"; AlterationType_P: Option Insert,Modify,Delete)
     var
         SizeRunGroup_LT: Record "BET FN Size Run Group";
@@ -164,6 +169,11 @@ table 5079208 "BET FN Sizes Assigned"
         // ...FN ROP 07.06.18
     end;
 
+    /// <summary>
+    /// UpdateSizesAssignedByGroup.
+    /// </summary>
+    /// <param name="SizesAssigned_PT">VAR Record "BET FN Sizes Assigned".</param>
+    /// <param name="FieldNo_P">Integer.</param>
     procedure UpdateSizesAssignedByGroup(var SizesAssigned_PT: Record "BET FN Sizes Assigned"; FieldNo_P: Integer)
     var
         SizesAssigned_LT: Record "BET FN Sizes Assigned";

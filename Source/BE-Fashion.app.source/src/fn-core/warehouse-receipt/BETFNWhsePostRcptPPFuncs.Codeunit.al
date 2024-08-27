@@ -19,7 +19,6 @@ codeunit 5138668 "BET FN WhsePostRcpt PP Funcs"
         WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt Ex";
         ConfirmManagement: Codeunit "Confirm Management";
         CreateInvoice_L: Boolean;
-        Ship_L: Boolean;
         Selection_L: Integer;
         NoOfPostedWhseReceiptsPrintedTxt: Label 'Number of posted whse. receipts printed: 1.';
         PostAndPrintReceiptQst: Label 'Do you want to post and print the receipt?';
@@ -45,7 +44,6 @@ codeunit 5138668 "BET FN WhsePostRcpt PP Funcs"
 
             if Selection_L = 0 then
                 exit;
-            Ship_L := Selection_L in [1, 2];
             CreateInvoice_L := Selection_L in [2];
         end;
 

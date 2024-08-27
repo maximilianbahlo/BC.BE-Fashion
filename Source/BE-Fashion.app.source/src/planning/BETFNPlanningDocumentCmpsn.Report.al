@@ -316,7 +316,7 @@ report 5138632 "BET FN Planning Document Cmpsn"
                                 PlanDocLevel_LT.Reset();
                                 PlanDocLevel_LT.SetRange("Planning Document No.", PlanDocNo);
                                 if Page.RunModal(Page::"BET FN Planning Document Lvls", PlanDocLevel_LT) = Action::LookupOK then begin
-                                    PlanDocLevelCode_G := PlanDocLevel_LT."Index Code";
+                                    PlanDocLevelCode_G := CopyStr(PlanDocLevel_LT."Index Code", 1, MaxStrLen(PlanDocLevelCode_G));
                                     DateControlEnable := PlanDocLevel_LT."Activate Date Level";
                                 end;
                             end;
@@ -454,6 +454,12 @@ report 5138632 "BET FN Planning Document Cmpsn"
         SeasonFilter_G: Text[100];
         VendorFilter_G: Text[100];
 
+    /// <summary>
+    /// CheckLevelParity.
+    /// </summary>
+    /// <param name="PlanDocNo1_P">Code[20].</param>
+    /// <param name="PlanDocNo2_P">Code[20].</param>
+    /// <returns>Return value of type Code[20].</returns>
     procedure CheckLevelParity(PlanDocNo1_P: Code[20]; PlanDocNo2_P: Code[20]): Code[20]
     var
         DestLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";

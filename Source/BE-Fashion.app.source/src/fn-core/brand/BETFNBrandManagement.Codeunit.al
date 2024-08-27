@@ -7,6 +7,10 @@ codeunit 5079276 "BET FN Brand Management"
 {
 
 
+    /// <summary>
+    /// DownloadBrandPictures.
+    /// </summary>
+    /// <param name="BETFNBrand">Record "BET FN Brand".</param>
     procedure DownloadBrandPictures(BETFNBrand: Record "BET FN Brand")
     var
         TenantMedia: Record "Tenant Media";
@@ -41,6 +45,7 @@ codeunit 5079276 "BET FN Brand Management"
     /// <summary>
     /// Uploads an image to the brand table.
     /// </summary>
+    /// <param name="BETFNBrand">Record "BET FN Brand".</param>
     procedure UploadBrandPicture(BETFNBrand: Record "BET FN Brand")
     var
         FileInStream: InStream;

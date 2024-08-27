@@ -377,6 +377,11 @@ table 5079311 "BET FN Distribution Hdr Purch"
         FashionSetup_GT: Record "BET FN Fashion Setup";
         NoSeries: Codeunit "No. Series";
 
+    /// <summary>
+    /// AssistEdit.
+    /// </summary>
+    /// <param name="OldDistributionHeader_PT">Record "BET FN Distribution Hdr Purch".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure AssistEdit(OldDistributionHeader_PT: Record "BET FN Distribution Hdr Purch"): Boolean
     begin
         DistributionHeader_GT := Rec;

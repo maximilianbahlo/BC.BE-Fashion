@@ -20,17 +20,29 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         PickedWrongMinQtyErr: Label 'The quantity in the line is below the minimum quantity of the picked price list line.';
         TempTableErr: Label 'The table passed as a parameter must be temporary.';
 
+    /// <summary>
+    /// GetLine.
+    /// </summary>
+    /// <param name="Line">VAR Variant.</param>
     procedure GetLine(var Line: Variant)
     begin
         CurrLineWithPrice.GetLine(Line);
     end;
 
+    /// <summary>
+    /// Init.
+    /// </summary>
+    /// <param name="NewLineWithPrice">Interface "Line With Price".</param>
+    /// <param name="PriceCalculationSetup">Record "Price Calculation Setup".</param>
     procedure Init(NewLineWithPrice: Interface "Line With Price"; PriceCalculationSetup: Record "Price Calculation Setup")
     begin
         CurrLineWithPrice := NewLineWithPrice;
         CurrPriceCalculationSetup := PriceCalculationSetup;
     end;
 
+    /// <summary>
+    /// ApplyDiscount.
+    /// </summary>
     procedure ApplyDiscount()
     var
         TempPriceListLine: Record "Price List Line" temporary;
@@ -64,6 +76,10 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         CurrLineWithPrice.SetPrice(AmountType::Discount, TempPriceListLine);
     end;
 
+    /// <summary>
+    /// ApplyPrice.
+    /// </summary>
+    /// <param name="CalledByFieldNo">Integer.</param>
     procedure ApplyPrice(CalledByFieldNo: Integer)
     var
         TempPriceListLine: Record "Price List Line" temporary;
@@ -94,6 +110,11 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         CurrLineWithPrice.Update(AmountType::Price);
     end;
 
+    /// <summary>
+    /// CountDiscount.
+    /// </summary>
+    /// <param name="ShowAll">Boolean.</param>
+    /// <returns>Return variable Result of type Integer.</returns>
     procedure CountDiscount(ShowAll: Boolean) Result: Integer;
     var
         TempPriceListLine: Record "Price List Line" temporary;
@@ -103,6 +124,11 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
             Result := TempPriceListLine.Count()
     end;
 
+    /// <summary>
+    /// CountPrice.
+    /// </summary>
+    /// <param name="ShowAll">Boolean.</param>
+    /// <returns>Return variable Result of type Integer.</returns>
     procedure CountPrice(ShowAll: Boolean) Result: Integer;
     var
         TempPriceListLine: Record "Price List Line" temporary;
@@ -120,6 +146,12 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
             exit(FindLines(AmountType, TempPriceListLine, PriceCalculationBufferMgt, ShowAll));
     end;
 
+    /// <summary>
+    /// FindDiscount.
+    /// </summary>
+    /// <param name="TempPriceListLine">VAR Record "Price List Line".</param>
+    /// <param name="ShowAll">Boolean.</param>
+    /// <returns>Return variable Found of type Boolean.</returns>
     procedure FindDiscount(var TempPriceListLine: Record "Price List Line"; ShowAll: Boolean) Found: Boolean;
     var
         AmountType: Enum "Price Amount Type";
@@ -127,6 +159,12 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         Found := FindPriceLines(AmountType::Discount, ShowAll, TempPriceListLine);
     end;
 
+    /// <summary>
+    /// FindPrice.
+    /// </summary>
+    /// <param name="TempPriceListLine">VAR Record "Price List Line".</param>
+    /// <param name="ShowAll">Boolean.</param>
+    /// <returns>Return variable Found of type Boolean.</returns>
     procedure FindPrice(var TempPriceListLine: Record "Price List Line"; ShowAll: Boolean) Found: Boolean;
     var
         AmountType: Enum "Price Amount Type";
@@ -160,6 +198,11 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         exit(true);
     end;
 
+    /// <summary>
+    /// \
+    /// </summary>
+    /// <param name="ShowAll">Boolean.</param>
+    /// <returns>Return variable Result of type Boolean.</returns>
     procedure IsDiscountExists(ShowAll: Boolean) Result: Boolean;
     var
         TempPriceListLine: Record "Price List Line" temporary;
@@ -167,6 +210,11 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         Result := FindDiscount(TempPriceListLine, ShowAll);
     end;
 
+    /// <summary>
+    /// IsPriceExists.
+    /// </summary>
+    /// <param name="ShowAll">Boolean.</param>
+    /// <returns>Return variable Result of type Boolean.</returns>
     procedure IsPriceExists(ShowAll: Boolean) Result: Boolean;
     var
         TempPriceListLine: Record "Price List Line" temporary;
@@ -174,6 +222,9 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         Result := FindPrice(TempPriceListLine, ShowAll);
     end;
 
+    /// <summary>
+    /// PickDiscount.
+    /// </summary>
     procedure PickDiscount()
     var
         AmountType: Enum "Price Amount Type";
@@ -181,6 +232,9 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         Pick(AmountType::Discount, true);
     end;
 
+    /// <summary>
+    /// PickPrice.
+    /// </summary>
     procedure PickPrice()
     var
         AmountType: Enum "Price Amount Type";
@@ -217,6 +271,10 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         end;
     end;
 
+    /// <summary>
+    /// ShowPrices.
+    /// </summary>
+    /// <param name="TempPriceListLine">VAR Record "Price List Line".</param>
     procedure ShowPrices(var TempPriceListLine: Record "Price List Line")
     var
         GetPriceLine: Page "Get Price Line";
@@ -287,6 +345,13 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         exit((BestLineValue = '') and (LineValue <> ''));
     end;
 
+    /// <summary>
+    /// IsBetterLine.
+    /// </summary>
+    /// <param name="PriceListLine">VAR Record "Price List Line".</param>
+    /// <param name="AmountType">Enum "Price Amount Type".</param>
+    /// <param name="BestPriceListLine">Record "Price List Line".</param>
+    /// <returns>Return variable Result of type Boolean.</returns>
     procedure IsBetterLine(var PriceListLine: Record "Price List Line"; AmountType: Enum "Price Amount Type"; BestPriceListLine: Record "Price List Line") Result: Boolean;
     begin
         if AmountType = AmountType::Discount then
@@ -309,6 +374,11 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         exit(PriceListLine."Line Amount" < BestPriceListLine."Line Amount");
     end;
 
+    /// <summary>
+    /// AmountTypeFromPriceType.
+    /// </summary>
+    /// <param name="PriceType">Enum "Price Type".</param>
+    /// <returns>Return variable AmountType of type Enum "Price Amount Type".</returns>
     [Obsolete('AmountType::Cost is replaced by the combination of AmountType::Price with PriceType::Purchase.', '17.0')]
     procedure AmountTypeFromPriceType(PriceType: Enum "Price Type") AmountType: Enum "Price Amount Type";
     begin
@@ -320,6 +390,14 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         end;
     end;
 
+    /// <summary>
+    /// FindLines.
+    /// </summary>
+    /// <param name="AmountType">Enum "Price Amount Type".</param>
+    /// <param name="TempPriceListLine">Temporary VAR Record "Price List Line".</param>
+    /// <param name="PriceCalculationBufferMgt">VAR Codeunit "Price Calculation Buffer Mgt.".</param>
+    /// <param name="ShowAll">Boolean.</param>
+    /// <returns>Return variable FoundLines of type Boolean.</returns>
     procedure FindLines(
         AmountType: Enum "Price Amount Type";
         var TempPriceListLine: Record "Price List Line" temporary;
@@ -357,6 +435,14 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         exit(not TempPriceListLine.IsEmpty());
     end;
 
+    /// <summary>
+    /// CopyLinesBySource.
+    /// </summary>
+    /// <param name="PriceListLine">VAR Record "Price List Line".</param>
+    /// <param name="PriceSource">Record "Price Source".</param>
+    /// <param name="PriceAssetList">VAR Codeunit "Price Asset List".</param>
+    /// <param name="TempPriceListLine">Temporary VAR Record "Price List Line".</param>
+    /// <returns>Return variable FoundLines of type Boolean.</returns>
     procedure CopyLinesBySource(
         var PriceListLine: Record "Price List Line";
         PriceSource: Record "Price Source";
@@ -377,6 +463,14 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
                     until not PriceAssetList.Next(PriceAsset);
     end;
 
+    /// <summary>
+    /// CopyLinesBySource.
+    /// </summary>
+    /// <param name="PriceListLine">VAR Record "Price List Line".</param>
+    /// <param name="PriceSource">Record "Price Source".</param>
+    /// <param name="PriceAsset">Record "Price Asset".</param>
+    /// <param name="TempPriceListLine">Temporary VAR Record "Price List Line".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CopyLinesBySource(
         var PriceListLine: Record "Price List Line";
         PriceSource: Record "Price Source";
@@ -388,6 +482,13 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         exit(PriceListLine.CopyFilteredLinesToTemporaryBuffer(TempPriceListLine));
     end;
 
+    /// <summary>
+    /// CalcBestAmount.
+    /// </summary>
+    /// <param name="AmountType">Enum "Price Amount Type".</param>
+    /// <param name="PriceCalculationBufferMgt">VAR Codeunit "Price Calculation Buffer Mgt.".</param>
+    /// <param name="PriceListLine">VAR Record "Price List Line".</param>
+    /// <returns>Return variable FoundBestPrice of type Boolean.</returns>
     procedure CalcBestAmount(AmountType: Enum "Price Amount Type"; var PriceCalculationBufferMgt: Codeunit "Price Calculation Buffer Mgt."; var PriceListLine: Record "Price List Line") FoundBestPrice: Boolean;
     var
         BestPriceListLine: Record "Price List Line";

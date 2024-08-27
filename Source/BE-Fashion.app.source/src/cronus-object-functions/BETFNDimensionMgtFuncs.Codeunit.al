@@ -6,6 +6,10 @@ codeunit 5079409 "BET FN Dimension Mgt Funcs"
 {
 
 
+    /// <summary>
+    /// SetupObjectNoList_FN.
+    /// </summary>
+    /// <param name="TempAllObjWithCaption_PTT">Temporary VAR Record AllObjWithCaption.</param>
     procedure SetupObjectNoList_FN(var TempAllObjWithCaption_PTT: Record AllObjWithCaption temporary)
     var
         DimensionManagement_LC: Codeunit DimensionManagement;
@@ -17,6 +21,12 @@ codeunit 5079409 "BET FN Dimension Mgt Funcs"
         DimensionManagement_LC.InsertObject(TempAllObjWithCaption_PTT, Database::"BET FN Sales Channel");
     end;
 
+    /// <summary>
+    /// CheckDimValuePostingForTransferOrderPost_FN.
+    /// </summary>
+    /// <param name="TransferHeader_PT">Record "Transfer Header".</param>
+    /// <param name="TransferLine_PT">Record "Transfer Line".</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure CheckDimValuePostingForTransferOrderPost_FN(TransferHeader_PT: Record "Transfer Header"; TransferLine_PT: Record "Transfer Line"; var IsHandled_P: Boolean)
     var
         DimMgt_LC: Codeunit DimensionManagement;
@@ -103,6 +113,10 @@ codeunit 5079409 "BET FN Dimension Mgt Funcs"
 
     end;
 
+    /// <summary>
+    /// CreatePurchaseLineDimForLocation.
+    /// </summary>
+    /// <param name="PurchLine_PT">VAR Record "Purchase Line".</param>
     [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
     procedure CreatePurchaseLineDimForLocation(var PurchLine_PT: Record "Purchase Line")
     var

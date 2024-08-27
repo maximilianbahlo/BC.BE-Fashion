@@ -204,6 +204,9 @@ table 5138648 "BET FN Planning Type"
         LevelAlreadyInUseErr: Label 'Level %1 is already in use.', Comment = '%1';
         LevelNotAvailableErr: Label 'Level %1 is not available.', Comment = '%1';
 
+    /// <summary>
+    /// CheckLevel1.
+    /// </summary>
     procedure CheckLevel1()
     begin
         if (Level1 = Level2) or
@@ -214,6 +217,9 @@ table 5138648 "BET FN Planning Type"
             Error(LevelAlreadyInUseErr, Level1);
     end;
 
+    /// <summary>
+    /// CheckLevel2.
+    /// </summary>
     procedure CheckLevel2()
     begin
         if (Level2 = Level1) or
@@ -227,6 +233,9 @@ table 5138648 "BET FN Planning Type"
             Error(InsertLevelErr);
     end;
 
+    /// <summary>
+    /// CheckLevel3.
+    /// </summary>
     procedure CheckLevel3()
     begin
         if (Level3 = Level1) or
@@ -241,6 +250,9 @@ table 5138648 "BET FN Planning Type"
             Error(InsertLevelErr);
     end;
 
+    /// <summary>
+    /// CheckLevel4.
+    /// </summary>
     procedure CheckLevel4()
     begin
         if (Level4 = Level1) or
@@ -256,6 +268,9 @@ table 5138648 "BET FN Planning Type"
             Error(InsertLevelErr);
     end;
 
+    /// <summary>
+    /// CheckLevel5.
+    /// </summary>
     procedure CheckLevel5()
     begin
         if (Level5 = Level1) or
@@ -272,6 +287,9 @@ table 5138648 "BET FN Planning Type"
             Error(InsertLevelErr);
     end;
 
+    /// <summary>
+    /// CheckLevel6.
+    /// </summary>
     procedure CheckLevel6()
     begin
         if (Level6 = Level1) or
@@ -289,6 +307,9 @@ table 5138648 "BET FN Planning Type"
             Error(InsertLevelErr);
     end;
 
+    /// <summary>
+    /// CheckStartingLevel.
+    /// </summary>
     procedure CheckStartingLevel()
     var
         LevelHasNotBeenDefinedErr: Label 'Level %1 has not been defined.', Comment = '%1';

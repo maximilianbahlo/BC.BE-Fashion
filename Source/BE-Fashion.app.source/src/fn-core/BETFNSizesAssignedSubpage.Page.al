@@ -212,26 +212,6 @@ page 5079209 "BET FN Sizes Assigned Subpage"
         SizeTranslationArray_G: array[10] of Code[10];
         Descrip_G: Text[250];
 
-    local procedure RefreshVisibility()
-    begin
-        ResetVisibility();
-        SetVisibility();
-    end;
-
-    local procedure ResetVisibility()
-    begin
-        FieldCaptionVisible1_G := false;
-        FieldCaptionVisible2_G := false;
-        FieldCaptionVisible3_G := false;
-        FieldCaptionVisible4_G := false;
-        FieldCaptionVisible5_G := false;
-        FieldCaptionVisible6_G := false;
-        FieldCaptionVisible7_G := false;
-        FieldCaptionVisible8_G := false;
-        FieldCaptionVisible9_G := false;
-        FieldCaptionVisible10_G := false;
-    end;
-
     local procedure SetVisibility()
     begin
         if CountryArray_G[1] <> '' then

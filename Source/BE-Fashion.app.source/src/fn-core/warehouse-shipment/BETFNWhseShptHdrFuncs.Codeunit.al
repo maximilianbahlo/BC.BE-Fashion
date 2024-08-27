@@ -6,6 +6,10 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
 {
 
 
+    /// <summary>
+    /// FindAndSetWhsShipFromCustLedgerEntry.
+    /// </summary>
+    /// <param name="DtldCustLedgEntry_PT">VAR Record "Detailed Cust. Ledg. Entry".</param>
     procedure FindAndSetWhsShipFromCustLedgerEntry(var DtldCustLedgEntry_PT: Record "Detailed Cust. Ledg. Entry")
     var
         PrepaymentFNMgt_LC: Codeunit "BET FN Prepayment Fashion Mgt";
@@ -14,6 +18,11 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         PrepaymentFNMgt_LC.FindAndSetWhsShipFromCustLedgerEntry(DtldCustLedgEntry_PT."Cust. Ledger Entry No.");  // Fashion BEDAV SF 16.03.16
     end;
 
+    /// <summary>
+    /// FillWhseShpmtHeaderFields_FN.
+    /// </summary>
+    /// <param name="WhseShpmtHeader_PT">VAR Record "Warehouse Shipment Header".</param>
+    /// <param name="SalesLine_PT">Record "Sales Line".</param>
     procedure FillWhseShpmtHeaderFields_FN(var WhseShpmtHeader_PT: Record "Warehouse Shipment Header"; SalesLine_PT: Record "Sales Line")
     var
         BETFNSalesChannel: Record "BET FN Sales Channel";
@@ -82,6 +91,10 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         OnAfterFillWhseShpmtHeaderFields_FN(WhseShpmtHeader_PT, SalesLine_PT, SalesHeader_LT);
     end;
 
+    /// <summary>
+    /// DeletePackages_FN.
+    /// </summary>
+    /// <param name="WhseShpmtHeader_PT">Record "Warehouse Shipment Header".</param>
     procedure DeletePackages_FN(WhseShpmtHeader_PT: Record "Warehouse Shipment Header")
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -94,6 +107,15 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
             PackageHeader_LT.DeleteAll(true);
     end;
 
+    /// <summary>
+    /// CalcDeliveryStatus_FN.
+    /// </summary>
+    /// <param name="WhseShipmentHeader_PT">Record "Warehouse Shipment Header".</param>
+    /// <param name="TotalOrderAmtLCY_P">VAR Decimal.</param>
+    /// <param name="TotalOrderAmtWorkdateLCY_P">VAR Decimal.</param>
+    /// <param name="OtherAllocatedAmtLCY_P">VAR Decimal.</param>
+    /// <param name="NotAllocOrdersDueLCY_P">VAR Decimal.</param>
+    /// <returns>Return variable DeliveryStatus_R of type Decimal.</returns>
     procedure CalcDeliveryStatus_FN(WhseShipmentHeader_PT: Record "Warehouse Shipment Header"; var TotalOrderAmtLCY_P: Decimal; var TotalOrderAmtWorkdateLCY_P: Decimal; var OtherAllocatedAmtLCY_P: Decimal; var NotAllocOrdersDueLCY_P: Decimal) DeliveryStatus_R: Decimal
     var
         SalesLine_LT: Record "Sales Line";
@@ -150,6 +172,11 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
                 DeliveryStatus_R := 1;
     end;
 
+    /// <summary>
+    /// FillWhseShpmtHeaderFieldsTrans_FN.
+    /// </summary>
+    /// <param name="WhseShpmtHeader_PT">VAR Record "Warehouse Shipment Header".</param>
+    /// <param name="TransferLine_PT">Record "Transfer Line".</param>
     procedure FillWhseShpmtHeaderFieldsTrans_FN(var WhseShpmtHeader_PT: Record "Warehouse Shipment Header"; TransferLine_PT: Record "Transfer Line")
     var
         TransferHeader_LT: Record "Transfer Header";
@@ -180,6 +207,11 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         WhseShpmtHeader_PT."BET FN Ship To Cntry Rgn Code" := TransferHeader_LT."Trsf.-to Country/Region Code";
     end;
 
+    /// <summary>
+    /// UpdateWhsShptLines_FN.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">Record "Warehouse Shipment Header".</param>
+    /// <param name="FieldNo_P">Integer.</param>
     procedure UpdateWhsShptLines_FN(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; FieldNo_P: Integer)
     var
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
@@ -200,6 +232,10 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         // ...Fashion WHs
     end;
 
+    /// <summary>
+    /// DeleteWhseShipFreightCost_FN.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">Record "Warehouse Shipment Header".</param>
     procedure DeleteWhseShipFreightCost_FN(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         WhseShipFreightCost_LT: Record "BET FN Warehouse Add Cst";
@@ -213,6 +249,10 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
             WhseShipFreightCost_LT.DeleteAll(true);
     end;
 
+    /// <summary>
+    /// GetPickingZone_FN.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">VAR Record "Warehouse Shipment Header".</param>
     procedure GetPickingZone_FN(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         Zone_LT: Record Zone;
@@ -229,6 +269,12 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         // ...Fashion WHS 14.03.16
     end;
 
+    /// <summary>
+    /// OnBeforeValidateShippingAgentServiceCode_FN.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">VAR Record "Warehouse Shipment Header".</param>
+    /// <param name="xWarehouseShipmentHeader_PT">VAR Record "Warehouse Shipment Header".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure OnBeforeValidateShippingAgentServiceCode_FN(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; var xWarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; CurrFieldNo_P: Integer)
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -240,6 +286,13 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         // ... FASHION BEDAV FL 26.04.16
     end;
 
+    /// <summary>
+    /// FillFNFieldsInWhseShptHeader.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader">VAR Record "Warehouse Shipment Header".</param>
+    /// <param name="WarehouseRequest">VAR Record "Warehouse Request".</param>
+    /// <param name="SalesLine">Record "Sales Line".</param>
+    /// <param name="TransferLine">Record "Transfer Line".</param>
     procedure FillFNFieldsInWhseShptHeader(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseRequest: Record "Warehouse Request"; SalesLine: Record "Sales Line"; TransferLine: Record "Transfer Line")
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
@@ -259,6 +312,10 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
     end;
 
     #region [pmde]
+    /// <summary>
+    /// DeleteWarehouseActivityHeaders.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">Record "Warehouse Shipment Header".</param>
     procedure DeleteWarehouseActivityHeaders(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         TempWarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
@@ -301,10 +358,16 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         end;
     end;
 
+    /// <summary>
+    /// OnAfterValidatePickingType_FN.
+    /// </summary>
+    /// <param name="Rec">VAR Record "Warehouse Shipment Header".</param>
+    /// <param name="xRec">VAR Record "Warehouse Shipment Header".</param>
+    /// <param name="CurrFieldNo">Integer.</param>
     procedure OnAfterValidatePickingType_FN(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
     var
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
-        PickingDocumentAlreadyExistsErr: Label 'Value cannot be changed because there already exists an picking document.';
+        PickingDocumentAlreadyExistsErr: Label 'Value cannot be changed because picking document %1 already exists', Comment = '%1';
     begin
         //beterna SFI 09.04.20
         WarehouseActivityLine_LT.Reset();
@@ -315,6 +378,11 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
     end;
     #endregion [pmde]
 
+    /// <summary>
+    /// UpdateWarehouseShipmentAddress.
+    /// </summary>
+    /// <param name="SalesHeader">Record "Sales Header".</param>
+    /// <param name="FieldNumber">Integer.</param>
     procedure UpdateWarehouseShipmentAddress(SalesHeader: Record "Sales Header"; FieldNumber: Integer)
     var
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";

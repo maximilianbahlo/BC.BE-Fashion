@@ -117,34 +117,6 @@ codeunit 5079258 "BET FN Install"
             until Company.Next() = 0;
     end;
 
-
-    local procedure InsertJobQueues()
-    var
-        Company: Record Company;
-        JobQueueEntry: Record "Job Queue Entry";
-    begin
-        Company.Reset();
-        if Company.FindSet() then
-            repeat
-                if JobQueueEntry.ChangeCompany(Company.Name) then begin
-                    // [item-request]
-                    if not JobQueueEntry.FindJobQueueEntry(JobQueueEntry."Object Type to Run"::Codeunit, Codeunit::"BET FN Del Rec Item Requests") then begin
-                        JobQueueEntry.Init();
-                        JobQueueEntry.Validate("Object Type to Run", JobQueueEntry."Object Type to Run"::Codeunit);
-                        JobQueueEntry.Validate("Object ID to Run", Codeunit::"BET FN Del Rec Item Requests");
-                        JobQueueEntry.Insert(true);
-                    end;
-                    // [store-manager]
-                    if not JobQueueEntry.FindJobQueueEntry(JobQueueEntry."Object Type to Run"::Codeunit, Codeunit::"BET FN Del Old Docs With No Ln") then begin
-                        JobQueueEntry.Init();
-                        JobQueueEntry.Validate("Object Type to Run", JobQueueEntry."Object Type to Run"::Codeunit);
-                        JobQueueEntry.Validate("Object ID to Run", Codeunit::"BET FN Del Old Docs With No Ln");
-                        JobQueueEntry.Insert(true);
-                    end;
-                end;
-            until Company.Next() = 0;
-    end;
-
     local procedure InsertCueSetup()
     var
         BETFNStoreMgtCue: Record "BET FN Store Mgt Cue";
@@ -168,6 +140,9 @@ codeunit 5079258 "BET FN Install"
         CuesAndKPIs.InsertData(Database::"BET FN Store Mgt Cue", BETFNStoreMgtCue.FieldNo("Scan Checks TO from Item Rqst"), Enum::"Cues And KPIs Style"::None, 0, Enum::"Cues And KPIs Style"::None, 1, Enum::"Cues And KPIs Style"::Unfavorable);
     end;
 
+    /// <summary>
+    /// SetupReports.
+    /// </summary>
     procedure SetupReports()
     var
     begin

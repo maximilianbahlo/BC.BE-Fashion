@@ -879,7 +879,7 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
                 CurrReport.Language := Language_LC.GetLanguageIdOrDefault(LanguageCode_G);
 
                 //beterna LS 21.06.2018...
-                FormatAddressFields("Posted Whse. Shipment Header");
+                FormatAddressFields();
                 FormatDocumentFields("Posted Whse. Shipment Header");
                 //...beterna LS 21.06.2018 statt:
                 // FormatAddress_GC.PostedWhseShipmentAddr_FN(ShipToAddr_G,"Posted Whse. Shipment Header");
@@ -1041,7 +1041,7 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
 
         //beterna LS 21.06.2018 verschoben nach FormatAddressFields
         //FormatAddress_GC.Company(CompAddr_G,CompanyInformation_GT);
-        
+
         CurrReportNo := Report::"BET FN Warehouse Pstd Shpt FN";
     end;
 
@@ -1052,7 +1052,6 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
         CompanyInformation_GT: Record "Company Information";
         Customer_GT: Record Customer;
         Item_GT: Record Item;
-        Location: Record Location;
         SalesSetup_GT: Record "Sales & Receivables Setup";
         ShipmentMethod_GT: Record "Shipment Method";
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
@@ -1119,16 +1118,7 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
         TotalAmountCaption_G: Text[50];
         UnitPriceCaption_G: Text[50];
 
-    local procedure GetLocation(LocationCode: Code[10])
-    begin
-        if LocationCode = '' then
-            Location.Init()
-        else
-            if Location.Code <> LocationCode then
-                Location.Get(LocationCode);
-    end;
-
-    local procedure FormatAddressFields(var PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header")
+    local procedure FormatAddressFields()
     begin
         // beterna CLI 05.03.19...
         // statt: FormatAddress_GC.PostedWhseShipmentAddr_FN(ShipToAddr_G,"Posted Whse. Shipment Header");
@@ -1158,7 +1148,7 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
                 if Vendor_LT.Get(PostedWhseShipmentHeader_PT."BET FN Destination No") then
                     LanguageCode_L := Vendor_LT."Language Code";
         end;
-        
+
         FashionLayoutMgt_GC.GetDocumentFooterAsArrayOrPicture(CurrReportNo, LanguageCode_L, PostedWhseShipmentHeader_PT."BET FN Ship To Cntry Rgn Code", FooterArray_G, TempTenantMediaFooter_GTT);
 
         ShipmentMethodCaption_G := CopyStr(FormatDocument_GC.SetText(ShipmentMethod_GT.Get(PostedWhseShipmentHeader_PT."Shipment Method Code"), ShipmentMethodLbl), 1, MaxStrLen(ShipmentMethodCaption_G));

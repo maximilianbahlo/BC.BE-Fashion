@@ -6,6 +6,12 @@ codeunit 5138706 "BET FN Purchase Cmt Ln Funcs"
 {
 
 
+    /// <summary>
+    /// ShowPurchComment_FN.
+    /// </summary>
+    /// <param name="DocType_P">Integer.</param>
+    /// <param name="No_P">Code[20].</param>
+    /// <param name="LineNo_P">Integer.</param>
     procedure ShowPurchComment_FN(DocType_P: Integer; No_P: Code[20]; LineNo_P: Integer)
     var
         PurchCommentLine_LT: Record "Purch. Comment Line";

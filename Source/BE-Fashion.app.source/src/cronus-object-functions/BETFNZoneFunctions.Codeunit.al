@@ -6,6 +6,13 @@ codeunit 5232573 "BET FN Zone Functions"
 {
 
 
+    /// <summary>
+    /// BinIsMultiPicking_FN.
+    /// </summary>
+    /// <param name="LocationCode_P">Code[10].</param>
+    /// <param name="Bin_P">Code[20].</param>
+    /// <param name="ShowError_P">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure BinIsMultiPicking_FN(LocationCode_P: Code[10]; Bin_P: Code[20]; ShowError_P: Boolean): Boolean
     var
         Bin_LT: Record Bin;

@@ -38,7 +38,7 @@ page 5407543 "BET FN Mob Transf Order Card"
                             Clear(BETFNTrOrderScanMgt);
                             ClearLastError();
 
-                            BETFNTrOrderScanMgt.SetParameters(Value, Rec, Cancel);
+                            BETFNTrOrderScanMgt.SetParameters(CopyStr(Value, 1, 20), Rec, Cancel);
 
                             if BETFNTrOrderScanMgt.Run() then
                                 PlaySound(Enum::"BET ADD AudioType"::Success, '')
@@ -61,6 +61,7 @@ page 5407543 "BET FN Mob Transf Order Card"
                 field(Cancel; Cancel)
                 {
                     Caption = 'Cancel';
+                    ToolTip = 'Cancel.';
                     trigger OnValidate()
                     begin
                         CurrPage.BETFNScanField.Focus();

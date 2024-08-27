@@ -6,6 +6,11 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
 {
 
 
+    /// <summary>
+    /// FillFNFieldsFromSalesLine.
+    /// </summary>
+    /// <param name="WhseShptLine_PT">VAR Record "Warehouse Shipment Line".</param>
+    /// <param name="SalesLine_PT">Record "Sales Line".</param>
     procedure FillFNFieldsFromSalesLine(var WhseShptLine_PT: Record "Warehouse Shipment Line"; SalesLine_PT: Record "Sales Line")
     begin
         // beterna CLI 24.07.19 aus COD5750 Fkt. CreateShptLineFromSalesLine
@@ -15,6 +20,11 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
 
     end;
 
+    /// <summary>
+    /// FillFNFieldsFromSalesLine2.
+    /// </summary>
+    /// <param name="WarehouseShipmentLine_PT">VAR Record "Warehouse Shipment Line".</param>
+    /// <param name="SalesLine_PT">Record "Sales Line".</param>
     procedure FillFNFieldsFromSalesLine2(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; SalesLine_PT: Record "Sales Line")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -27,6 +37,11 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
 
     end;
 
+    /// <summary>
+    /// FillFNFieldsInPurchLine2ShptLine.
+    /// </summary>
+    /// <param name="WhseShptLine_PT">VAR Record "Warehouse Shipment Line".</param>
+    /// <param name="PurchLine_PT">Record "Purchase Line".</param>
     procedure FillFNFieldsInPurchLine2ShptLine(var WhseShptLine_PT: Record "Warehouse Shipment Line"; PurchLine_PT: Record "Purchase Line")
     begin
         // beterna CLI 24.07.19 aus COD5750 Fkt. FromPurchLine2ShptLine
@@ -36,6 +51,11 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
 
     end;
 
+    /// <summary>
+    /// FillFNFieldsInTransLine2ShptLine.
+    /// </summary>
+    /// <param name="WhseShptLine_PT">VAR Record "Warehouse Shipment Line".</param>
+    /// <param name="TransLine_PT">Record "Transfer Line".</param>
     procedure FillFNFieldsInTransLine2ShptLine(var WhseShptLine_PT: Record "Warehouse Shipment Line"; TransLine_PT: Record "Transfer Line")
     begin
         // beterna CLI 25.07.19 aus COD5750 Fkt. FromTransLine2ShptLine
@@ -45,6 +65,12 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
 
     end;
 
+    /// <summary>
+    /// CheckQtyPerUnitOfMeasure.
+    /// </summary>
+    /// <param name="WarehouseShipmentLine_PT">VAR Record "Warehouse Shipment Line".</param>
+    /// <param name="xWarehouseShipmentLine_PT">VAR Record "Warehouse Shipment Line".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure CheckQtyPerUnitOfMeasure(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; var xWarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 26.08.2019
@@ -53,6 +79,12 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         WarehouseShipmentLine_PT.TestField(WarehouseShipmentLine_PT."Qty. per Unit of Measure", 1);
     end;
 
+    /// <summary>
+    /// FillFNAttributesOnWhseShipLine.
+    /// </summary>
+    /// <param name="WarehouseShipmentLine_PT">VAR Record "Warehouse Shipment Line".</param>
+    /// <param name="xWarehouseShipmentLine_PT">VAR Record "Warehouse Shipment Line".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure FillFNAttributesOnWhseShipLine(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; var xWarehouseShipmentLine_PT: Record "Warehouse Shipment Line"; CurrFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -68,13 +100,16 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         end;
     end;
 
+    /// <summary>
+    /// FillWhseShpmtLineFields_FN.
+    /// </summary>
+    /// <param name="WhseShpmtLine_PT">VAR Record "Warehouse Shipment Line".</param>
+    /// <param name="SalesLine_PT">Record "Sales Line".</param>
     procedure FillWhseShpmtLineFields_FN(var WhseShpmtLine_PT: Record "Warehouse Shipment Line"; SalesLine_PT: Record "Sales Line")
     var
         Bin_LT: Record Bin;
-        CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
         GeneralLedgerSetup_LT: Record "General Ledger Setup";
         SalesHeader_LT: Record "Sales Header";
-        PrepaymentAmountLCY_L: Decimal;
     begin
         // beterna CLI 30.07.19 aus TAB 7321 Whse. Shpt. Line
         WhseShpmtLine_PT."BET FN Unit Price" := SalesLine_PT."Unit Price";
@@ -85,16 +120,9 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
             WhseShpmtLine_PT."Zone Code" := Bin_LT."Zone Code";
         // ...Fashion WHS
 
-        PrepaymentAmountLCY_L := 0;
         if SalesLine_PT."Prepmt. Line Amount" <> 0 then
-            if SalesLine_PT."Currency Code" <> '' then begin
+            if SalesLine_PT."Currency Code" <> '' then
                 SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
-                PrepaymentAmountLCY_L := CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(WorkDate(),
-                                                                                     SalesLine_PT."Currency Code",
-                                                                                     SalesLine_PT."Prepmt. Line Amount",
-                                                                                     SalesHeader_LT."Currency Factor");
-            end else
-                PrepaymentAmountLCY_L := SalesLine_PT."Prepmt. Line Amount";
         if SalesLine_PT.Quantity <> 0 then begin
             // beterna CLI 19.10.2018...
             //  WhseShpmtLine_PT.Amount := Round(((SalesLine_PT.Amount + SalesLine_PT."Prepmt. Line Amount") / SalesLine_PT.Quantity)
@@ -138,6 +166,10 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         // ...BEDAV TK 02.09.2015
     end;
 
+    /// <summary>
+    /// UpdateAmountsToShip_FN.
+    /// </summary>
+    /// <param name="WhsShipLine_PT">VAR Record "Warehouse Shipment Line".</param>
     procedure UpdateAmountsToShip_FN(var WhsShipLine_PT: Record "Warehouse Shipment Line")
     var
         CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
@@ -168,6 +200,10 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
                                                           * WhsShipLine_PT."Qty. to Ship");
     end;
 
+    /// <summary>
+    /// DeletePackageLines_FN.
+    /// </summary>
+    /// <param name="WhsShipLine_PT">Record "Warehouse Shipment Line".</param>
     procedure DeletePackageLines_FN(WhsShipLine_PT: Record "Warehouse Shipment Line")
     var
         PackageLine_LT: Record "BET FN Package Line";
@@ -181,6 +217,13 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
             PackageLine_LT.DeleteAll(true);
     end;
 
+    /// <summary>
+    /// CreatePickDocFromWhseShpt_FN.
+    /// </summary>
+    /// <param name="WarehouseShipmentLine">VAR Record "Warehouse Shipment Line".</param>
+    /// <param name="WarehouseShipmentHeader">Record "Warehouse Shipment Header".</param>
+    /// <param name="HideValidationDialog">Boolean.</param>
+    /// <param name="IsHandled">VAR Boolean.</param>
     procedure CreatePickDocFromWhseShpt_FN(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; HideValidationDialog: Boolean; var IsHandled: Boolean)
     var
         WhseShipmentCreatePick: Report "Whse.-Shipment - Create Pick";
@@ -203,6 +246,12 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
         Clear(WhseShipmentCreatePick);
     end;
 
+    /// <summary>
+    /// CheckQtyToShipEqualsPackageQty.
+    /// </summary>
+    /// <param name="WarehouseShipmentLine">VAR Record "Warehouse Shipment Line".</param>
+    /// <param name="xWarehouseShipmentLine">VAR Record "Warehouse Shipment Line".</param>
+    /// <param name="CurrFieldNo">Integer.</param>
     procedure CheckQtyToShipEqualsPackageQty(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var xWarehouseShipmentLine: Record "Warehouse Shipment Line"; CurrFieldNo: Integer)
     var
         BETFNPackageLine: Record "BET FN Package Line";

@@ -719,7 +719,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
 
         if BETFNMDEProcess."Ready to Post" then begin
             if BETFNMDEProcess."Is Cancel" then
-                RegisterCancelScanForPicking(BETFNMDEProcess)
+                RegisterCancelScanForPicking()
             else
                 PrepareAndRegisterBinMovementForPicking(BETFNMDEProcess);
             BETFNMDEProcess.Quantity := GetInitQuantity();
@@ -838,7 +838,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
             if CurrentWarehouseActivityLine."BET FN Picking Container No" <> BETFNPickingCarriageLine.Barcode then
                 Error(WrongContErr);
 
-            BETFNMDEProcess."Container No." := BETFNPickingCarriageLine.Barcode;
+            BETFNMDEProcess."Container No." := CopyStr(BETFNPickingCarriageLine.Barcode, 1, MaxStrLen(BETFNMDEProcess."Container No."));
             BETFNMDEProcess."Ready to Post" := true;
             if not BETFNMDEProcess.IsTemporary() then
                 BETFNMDEProcess.Modify();
@@ -846,7 +846,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
 
         if BETFNMDEProcess."Ready to Post" then begin
             if BETFNMDEProcess."Is Cancel" then
-                RegisterCancelScanForPicking(BETFNMDEProcess)
+                RegisterCancelScanForPicking()
             else
                 PrepareAndRegisterBinMovementForPicking(BETFNMDEProcess);
             BETFNMDEProcess.Quantity := GetInitQuantity();
@@ -911,7 +911,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
             if BETFNMDEMultiPickWhseMgt.FindContainerNoFromBarCode(BETFNPickingCarriageLine, BETFNMDEProcess."Scan Input") then begin
                 if BETFNMDEProcess.Quantity = 0 then
                     BETFNMDEProcess.Quantity := GetInitQuantity();
-                BETFNMDEProcess."Container No." := BETFNPickingCarriageLine.Barcode;
+                BETFNMDEProcess."Container No." := CopyStr(BETFNPickingCarriageLine.Barcode, 1, MaxStrLen(BETFNMDEProcess."Container No."));
                 //Es gibt in diesem Prozess nur einen Barcode, und der muss am Anfang einmal gescannt werden
                 if BETFNMDEProcess."Next Container No. For Pick" <> BETFNMDEProcess."Container No." then
                     Error(ContNotExistingErr);
@@ -970,7 +970,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
 
         if BETFNMDEProcess."Ready to Post" then begin
             if BETFNMDEProcess."Is Cancel" then
-                RegisterCancelScanForPicking(BETFNMDEProcess)
+                RegisterCancelScanForPicking()
             else
                 PrepareAndRegisterBinMovementForPicking(BETFNMDEProcess);
             BETFNMDEProcess.Quantity := GetInitQuantity();
@@ -1110,8 +1110,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="WarehouseActivityHeader"></param>
-    /// <param name="MDEProcess_PTT"></param>
+    /// <param name="WarehouseActivityHeader"></param>    
     local procedure RegisterBinMovementForPicking(WarehouseActivityHeader: Record "Warehouse Activity Header"; var BETFNMDEProcess: Record "BET FN MDE Process" temporary)
     var
         WarehouseActivityLine: Record "Warehouse Activity Line";
@@ -1205,11 +1204,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
 
     #region Cancel Register Picking (Nicht umgesetzt)
 
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="BETFNMDEProcess"></param>
-    local procedure RegisterCancelScanForPicking(var BETFNMDEProcess: Record "BET FN MDE Process" temporary)
+    local procedure RegisterCancelScanForPicking()
     begin
         Error('Aktuell nicht entwickelt');
         // BETFNMDEGeneralMgt.CheckMDEProcessForCancel(BETFNMDEProcess);
@@ -1233,75 +1228,6 @@ codeunit 5407671 "BET FN MDE Post Documents"
         // WriteNextItemToPickOnMDEProcessContainer(BETFNMDEProcess);
         // BETFNMDEProcess."Is Cancel" := false;
     end;
-
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="BETFNMDEProcess"></param>
-    local procedure RegisterBinMovementForCancelScan(var BETFNMDEProcess: Record "BET FN MDE Process" temporary)
-    begin
-        //Stellplatzumlagerung bei Storno Scan
-        Error('Aktuell nicht Entwickelt');
-        // Location_LT.Get(MDEProcess_PTT."Location Code");
-        // Location_LT.TestField("Shipment Bin Code");
-        // TargetBinForPicking_LT.Get(Location_LT.Code,Location_LT."Shipment Bin Code");
-        //
-        // WarehouseJournalLine_LT.Init();
-        // MDELogisticMgt_LC.FillWarehouseJournalLineFromMDEProcess(WarehouseJournalLine_LT,MDEProcess_PTT,TargetBinForPicking_LT.Code,MDEProcess_PTT."Bin Code");
-        // WarehouseJournalLine_LT.Validate("Entry Type",WarehouseJournalLine_LT."Entry Type"::Movement);
-        // WhseJnlRegisterLine_LC.Run(WarehouseJournalLine_LT);
-    end;
-
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="MDEProcess_PTT"></param>
-    /// <param name="WarehouseShipmentLine_PT"></param>
-    local procedure GetShipmentLineForStornoScan(var MDEProcess_PTT: Record "BET FN MDE Process" temporary; var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line")
-    // var
-    // ItemVariant_LT: Record "Item Variant";
-    // RegisteredWhseActivityHdr_LT: Record "Registered Whse. Activity Hdr.";
-    // RegisteredWhseActivityLine_LT: Record "Registered Whse. Activity Line";
-    // SkipLoop_L: Boolean;
-    // Text01_L: Label 'Cancel can''t be processed.';
-    // VariantType_L: Option Service,Product;
-    begin
-        //Warenausgangszeile aus reg. Beleg für Storno ermitteln #PIII
-        Error('Aktuell nicht Entwickelt');
-        // SkipLoop_L := false;
-        // MDEProcess_PTT.TestField("Source Table", Database::"Warehouse Activity Header");
-        //
-        // MDELogisticMgt_LC.GetItemVariantFromBarcode(MDEProcess_PTT.Barcode,ItemVariant_LT); //beterna DS MG 12.04.18  #HFMG120418_1
-        // //statt:EAN_LT.Get(MDEProcess_PTT.Barcode);
-        //
-        // RegisteredWhseActivityHdr_LT.Reset();
-        // RegisteredWhseActivityHdr_LT.SetCurrentKey("Whse. Activity No.");
-        // RegisteredWhseActivityHdr_LT.SetRange("Whse. Activity No.",MDEProcess_PTT."Source Document No.");
-        // RegisteredWhseActivityHdr_LT.FindLast();
-        //
-        // RegisteredWhseActivityLine_LT.Reset();
-        // RegisteredWhseActivityLine_LT.SetCurrentKey("Whse. Document Type","Item No.","Variant Code","Bin Code");
-        // RegisteredWhseActivityLine_LT.SetRange("Whse. Document Type",RegisteredWhseActivityLine_LT."Whse. Document Type"::Shipment);
-        // RegisteredWhseActivityLine_LT.SetRange("Item No.",ItemVariant_LT."Item No.");
-        // RegisteredWhseActivityLine_LT.SetRange("Variant Code",ItemVariant_LT.Code);
-        // RegisteredWhseActivityLine_LT.SetRange("Bin Code",MDEProcess_PTT."Bin Code");
-        // RegisteredWhseActivityLine_LT.SetFilter(Quantity,'>=%1',MDEProcess_PTT.Quantity);
-        // RegisteredWhseActivityLine_LT.FindSet(true,false);
-        //
-        // repeat
-        //  if (RegisteredWhseActivityLine_LT.Quantity - RegisteredWhseActivityLine_LT."Canceled Quantity") >= MDEProcess_PTT.Quantity then begin
-        //    WarehouseShipmentLine_PT.Get(RegisteredWhseActivityLine_LT."Whse. Document No.",RegisteredWhseActivityLine_LT."Whse. Document Line No.");
-        //    RegisteredWhseActivityLine_LT."Canceled Quantity" += MDEProcess_PTT.Quantity;
-        //    RegisteredWhseActivityLine_LT.Canceled := true;
-        //    RegisteredWhseActivityLine_LT.Modify();
-        //    SkipLoop_L := true;
-        //  end;
-        // until (RegisteredWhseActivityLine_LT.Next() = 0) OR (SkipLoop_L);
-        //
-        // if not SkipLoop_L then
-        //  Error(Text01_L);
-    end;
-
     #endregion Cancel Register Picking (Nicht umgesetzt)
 
     #region Fill

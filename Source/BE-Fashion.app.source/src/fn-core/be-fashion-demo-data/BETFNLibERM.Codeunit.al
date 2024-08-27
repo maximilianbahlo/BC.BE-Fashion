@@ -1,9 +1,16 @@
+/// <summary>
+/// Codeunit BET FN Lib. ERM (ID 5079220).
+/// </summary>
 codeunit 5079220 "BET FN Lib. ERM"
 {
     var
         LibraryUtility: Codeunit "BET FN Lib. Utility";
         SearchPostingType: Option All,Sales,Purchase;
 
+    /// <summary>
+    /// CreateGLAccount.
+    /// </summary>
+    /// <param name="GLAccount">VAR Record "G/L Account".</param>
     procedure CreateGLAccount(var GLAccount: Record "G/L Account")
     begin
         GLAccount.Init();
@@ -17,6 +24,10 @@ codeunit 5079220 "BET FN Lib. ERM"
     end;
 
     //Dependencies of BETFNLibInventory.Codeunit.al
+    /// <summary>
+    /// FindGeneralPostingSetupInvtFull.
+    /// </summary>
+    /// <param name="GeneralPostingSetup">VAR Record "General Posting Setup".</param>
     procedure FindGeneralPostingSetupInvtFull(var GeneralPostingSetup: Record "General Posting Setup")
     begin
         GeneralPostingSetup.SetFilter("Gen. Bus. Posting Group", '<>%1', '');
@@ -69,6 +80,10 @@ codeunit 5079220 "BET FN Lib. ERM"
         end;
     end;
 
+    /// <summary>
+    /// SetGeneralPostingSetupInvtAccounts.
+    /// </summary>
+    /// <param name="GeneralPostingSetup">VAR Record "General Posting Setup".</param>
     procedure SetGeneralPostingSetupInvtAccounts(var GeneralPostingSetup: Record "General Posting Setup")
     begin
         if GeneralPostingSetup."COGS Account" = '' then
@@ -82,6 +97,10 @@ codeunit 5079220 "BET FN Lib. ERM"
 
     end;
 
+    /// <summary>
+    /// SetGeneralPostingSetupMfgAccounts.
+    /// </summary>
+    /// <param name="GeneralPostingSetup">VAR Record "General Posting Setup".</param>
     procedure SetGeneralPostingSetupMfgAccounts(var GeneralPostingSetup: Record "General Posting Setup")
     begin
         if GeneralPostingSetup."Direct Cost Applied Account" = '' then
@@ -93,6 +112,10 @@ codeunit 5079220 "BET FN Lib. ERM"
 
     end;
 
+    /// <summary>
+    /// SetGeneralPostingSetupPrepAccounts.
+    /// </summary>
+    /// <param name="GeneralPostingSetup">VAR Record "General Posting Setup".</param>
     procedure SetGeneralPostingSetupPrepAccounts(var GeneralPostingSetup: Record "General Posting Setup")
     begin
         // if GeneralPostingSetup."Sales Prepayments Account" = '' then
@@ -102,6 +125,10 @@ codeunit 5079220 "BET FN Lib. ERM"
 
     end;
 
+    /// <summary>
+    /// SetGeneralPostingSetupPurchAccounts.
+    /// </summary>
+    /// <param name="GeneralPostingSetup">VAR Record "General Posting Setup".</param>
     procedure SetGeneralPostingSetupPurchAccounts(var GeneralPostingSetup: Record "General Posting Setup")
     begin
         if GeneralPostingSetup."Purch. Account" = '' then
@@ -115,6 +142,10 @@ codeunit 5079220 "BET FN Lib. ERM"
 
     end;
 
+    /// <summary>
+    /// FindGeneralPostingSetupInvtBase.
+    /// </summary>
+    /// <param name="GeneralPostingSetup">VAR Record "General Posting Setup".</param>
     procedure FindGeneralPostingSetupInvtBase(var GeneralPostingSetup: Record "General Posting Setup")
     begin
         GeneralPostingSetup.SetFilter("Gen. Bus. Posting Group", '<>%1', '');
@@ -137,6 +168,10 @@ codeunit 5079220 "BET FN Lib. ERM"
         end;
     end;
 
+    /// <summary>
+    /// CreateGeneralPostingSetupInvt.
+    /// </summary>
+    /// <param name="GeneralPostingSetup">VAR Record "General Posting Setup".</param>
     procedure CreateGeneralPostingSetupInvt(var GeneralPostingSetup: Record "General Posting Setup")
     var
         GenBusinessPostingGroup: Record "Gen. Business Posting Group";
@@ -152,6 +187,10 @@ codeunit 5079220 "BET FN Lib. ERM"
         GeneralPostingSetup.Modify(true);
     end;
 
+    /// <summary>
+    /// CreateGenBusPostingGroup.
+    /// </summary>
+    /// <param name="GenBusinessPostingGroup">VAR Record "Gen. Business Posting Group".</param>
     procedure CreateGenBusPostingGroup(var GenBusinessPostingGroup: Record "Gen. Business Posting Group")
     begin
         GenBusinessPostingGroup.Init();
@@ -165,6 +204,10 @@ codeunit 5079220 "BET FN Lib. ERM"
         GenBusinessPostingGroup.Insert(true);
     end;
 
+    /// <summary>
+    /// CreateGenProdPostingGroup.
+    /// </summary>
+    /// <param name="GenProductPostingGroup">VAR Record "Gen. Product Posting Group".</param>
     procedure CreateGenProdPostingGroup(var GenProductPostingGroup: Record "Gen. Product Posting Group")
     //var
     //    LibraryUtility: Codeunit "Library - Utility";
@@ -180,6 +223,12 @@ codeunit 5079220 "BET FN Lib. ERM"
         GenProductPostingGroup.Insert(true);
     end;
 
+    /// <summary>
+    /// CreateGeneralPostingSetup.
+    /// </summary>
+    /// <param name="GeneralPostingSetup">VAR Record "General Posting Setup".</param>
+    /// <param name="GenBusPostingGroup">Code[20].</param>
+    /// <param name="GenProdPostingGroup">Code[20].</param>
     procedure CreateGeneralPostingSetup(var GeneralPostingSetup: Record "General Posting Setup"; GenBusPostingGroup: Code[20]; GenProdPostingGroup: Code[20])
     begin
         GeneralPostingSetup.Init();
@@ -188,6 +237,10 @@ codeunit 5079220 "BET FN Lib. ERM"
         GeneralPostingSetup.Insert(true);
     end;
 
+    /// <summary>
+    /// CreateGLAccountNo.
+    /// </summary>
+    /// <returns>Return value of type Code[20].</returns>
     procedure CreateGLAccountNo(): Code[20]
     var
         GLAccount: Record "G/L Account";

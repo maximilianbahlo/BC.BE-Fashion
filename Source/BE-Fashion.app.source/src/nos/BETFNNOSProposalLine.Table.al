@@ -86,13 +86,13 @@ table 5079375 "BET FN NOS Proposal Line"
                             LotLine_GT.SetRange(Colour, Colour);
                             if LotLine_GT.Find('-') then
                                 if LotLine_GT.Count() = 1 then begin
-                                    GetLotLine("Item No.", "Size Run", Colour, LotLine_GT."Lot Code");
+                                    GetLotLine(CopyStr("Item No.", 1, 10), "Size Run", Colour, LotLine_GT."Lot Code");
                                     Insert();
                                     Next(-1);
                                 end else begin
                                     Cnt := LotLine_GT.Count();
                                     repeat
-                                        GetLotLine("Item No.", "Size Run", Colour, LotLine_GT."Lot Code");
+                                        GetLotLine(CopyStr("Item No.", 1, 10), "Size Run", Colour, LotLine_GT."Lot Code");
                                         Insert();
                                         Cnt := Cnt - 1;
                                         if Cnt > 0 then begin
@@ -134,7 +134,7 @@ table 5079375 "BET FN NOS Proposal Line"
             begin
                 case "Line Type" of
                     "Line Type"::Lot:
-                        GetLotLine("Item No.", "Size Run", Colour, "Lot Code");
+                        GetLotLine(CopyStr("Item No.", 1, 10), "Size Run", Colour, "Lot Code");
                 end;
             end;
         }
@@ -907,6 +907,9 @@ table 5079375 "BET FN NOS Proposal Line"
         NewQty_G: Integer;
         Quantity_G: array[40] of Integer;
 
+    /// <summary>
+    /// FillSizes.
+    /// </summary>
     procedure FillSizes()
     begin
         SizesAssi_GT.SetCurrentKey("Size Run", Sequence, Size);
@@ -963,6 +966,13 @@ table 5079375 "BET FN NOS Proposal Line"
         // ...beterna CLI 19.05.20
     end;
 
+    /// <summary>
+    /// GetLotLine.
+    /// </summary>
+    /// <param name="Type_P">Code[10].</param>
+    /// <param name="SizeRun_P">Code[10].</param>
+    /// <param name="Colour_P">Code[35].</param>
+    /// <param name="LotNo_P">Code[10].</param>
     procedure GetLotLine(Type_P: Code[10]; SizeRun_P: Code[10]; Colour_P: Code[35]; LotNo_P: Code[10])
     begin
         // BEDAV USC 29.10.15 Colour_P Code 10=>Code35
@@ -1148,6 +1158,13 @@ table 5079375 "BET FN NOS Proposal Line"
         // ...beterna CLI 19.05.20
     end;
 
+    /// <summary>
+    /// GetLot.
+    /// </summary>
+    /// <param name="Type_P">Code[10].</param>
+    /// <param name="SizeRun_P">Code[10].</param>
+    /// <param name="Colour_P">Code[35].</param>
+    /// <param name="LotNo_P">Code[10].</param>
     procedure GetLot(Type_P: Code[10]; SizeRun_P: Code[10]; Colour_P: Code[35]; LotNo_P: Code[10])
     begin
         // BEDAV USC 29.10.15 Colour_P Code 10=>Code35
@@ -1406,6 +1423,11 @@ table 5079375 "BET FN NOS Proposal Line"
         end;
     end;
 
+    /// <summary>
+    /// GetSize.
+    /// </summary>
+    /// <param name="SizeRun_P">Code[10].</param>
+    /// <param name="Colour_P">Code[35].</param>
     procedure GetSize(SizeRun_P: Code[10]; Colour_P: Code[35])
     begin
         // BEDAV USC 29.10.15 Colour_P Code 10=>Code35
@@ -1460,6 +1482,10 @@ table 5079375 "BET FN NOS Proposal Line"
         end;
     end;
 
+    /// <summary>
+    /// InsertSizeLine.
+    /// </summary>
+    /// <param name="LineNo_P">Integer.</param>
     procedure InsertSizeLine(LineNo_P: Integer)
     var
         LineNo1_L: Integer;
@@ -1476,6 +1502,10 @@ table 5079375 "BET FN NOS Proposal Line"
         end;
     end;
 
+    /// <summary>
+    /// CalculateSum.
+    /// </summary>
+    /// <param name="LotLine_PT">VAR Record "BET FN NOS Proposal Line".</param>
     procedure CalculateSum(var LotLine_PT: Record "BET FN NOS Proposal Line")
     var
         S_L: Decimal;
@@ -1583,7 +1613,7 @@ table 5079375 "BET FN NOS Proposal Line"
         else begin
             PriceListLine.SetRange(PriceListLine."Starting Date");
             PriceListLine.SetRange(PriceListLine."Ending Date");
-            if PriceListLine.Find('+') then
+            if PriceListLine.FindLast() then
                 LotLine_PT."Unit Price" := PriceListLine."Unit Price";
         end;
     end;

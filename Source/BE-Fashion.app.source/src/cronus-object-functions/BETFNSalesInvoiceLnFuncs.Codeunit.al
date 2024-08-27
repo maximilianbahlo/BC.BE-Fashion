@@ -6,6 +6,10 @@ codeunit 5232542 "BET FN Sales Invoice Ln Funcs"
 {
 
 
+    /// <summary>
+    /// DeletePstdDocCommissionLines_FN.
+    /// </summary>
+    /// <param name="SalesInvoiceLine_PT">Record "Sales Invoice Line".</param>
     procedure DeletePstdDocCommissionLines_FN(SalesInvoiceLine_PT: Record "Sales Invoice Line")
     var
         PostedDocCommissionLine_LT: Record "BET FN Posted Document Comm Ln";
@@ -20,6 +24,12 @@ codeunit 5232542 "BET FN Sales Invoice Ln Funcs"
             PostedDocCommissionLine_LT.DeleteAll();
     end;
 
+    /// <summary>
+    /// FillShipmentNo.
+    /// </summary>
+    /// <param name="SalesInvoiceLine_PT">Record "Sales Invoice Line".</param>
+    /// <param name="SalesInvoiceHeader_PT">Record "Sales Invoice Header".</param>
+    /// <param name="SalesLine_PT">Record "Sales Line".</param>
     procedure FillShipmentNo(SalesInvoiceLine_PT: Record "Sales Invoice Line"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; SalesLine_PT: Record "Sales Line")
     begin
         // beterna KWE 05.08.2019

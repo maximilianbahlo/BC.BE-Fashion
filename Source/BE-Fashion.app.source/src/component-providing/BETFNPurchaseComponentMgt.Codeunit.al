@@ -6,6 +6,12 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 {
 
 
+    /// <summary>
+    /// CreateOrUpdateProductionCompLine.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="xPurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="RunTrigger_P">Boolean.</param>
     [Obsolete('Replaced by CreateOrUpdateProductionCompLine2()', '22.0')]
     procedure CreateOrUpdateProductionCompLine(var PurchaseLine_PT: Record "Purchase Line"; var xPurchaseLine_PT: Record "Purchase Line"; RunTrigger_P: Boolean)
     var
@@ -135,6 +141,12 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         until ProductionBOMLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CreateOrUpdateProductionCompLine2.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="xPurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="CurrFieldNo">Integer.</param>
     procedure CreateOrUpdateProductionCompLine2(var PurchaseLine_PT: Record "Purchase Line"; var xPurchaseLine_PT: Record "Purchase Line"; CurrFieldNo: Integer)
     var
 
@@ -226,6 +238,12 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
     end;
 
+    /// <summary>
+    /// DeleteProductionCompLine.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="CheckProviding_P">Boolean.</param>
+    /// <param name="RunTrigger_P">Boolean.</param>
     procedure DeleteProductionCompLine(var PurchaseLine_PT: Record "Purchase Line"; CheckProviding_P: Boolean; RunTrigger_P: Boolean)
     var
         PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
@@ -248,6 +266,11 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
             PurchaseComponentLine_LT.DeleteAll(RunTrigger_P);
     end;
 
+    /// <summary>
+    /// CopyComponentLine.
+    /// </summary>
+    /// <param name="PurchaseComponentLine_PT">Record "BET FN Purchase Component Line".</param>
+    /// <param name="AskConfirm_P">Boolean.</param>
     procedure CopyComponentLine(PurchaseComponentLine_PT: Record "BET FN Purchase Component Line"; AskConfirm_P: Boolean)
     var
         NEWPurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
@@ -297,6 +320,10 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         until PurchaseLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// GetComponentProvidings.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
     procedure GetComponentProvidings(PurchaseHeader_PT: Record "Purchase Header")
     var
         BETFNComponentProvDtlLn: Record "BET FN Component Prov Dtl Ln";
@@ -327,6 +354,11 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         Page.RunModal(0, BETFNComponentProvidingHdr);
     end;
 
+    /// <summary>
+    /// GetPurchPrice.
+    /// </summary>
+    /// <param name="PurchOrderComponent_PT">VAR Record "BET FN Purchase Component Line".</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure GetPurchPrice(var PurchOrderComponent_PT: Record "BET FN Purchase Component Line"): Decimal
     var
         ItemJournalLine_LT: Record "Item Journal Line";
@@ -364,6 +396,11 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
     end;
 
+    /// <summary>
+    /// UnitCostDeployBom.
+    /// </summary>
+    /// <param name="PurchOrderComponent_PT">VAR Record "BET FN Purchase Component Line".</param>
+    /// <returns>Return variable UnitCostLCY_R of type Decimal.</returns>
     procedure UnitCostDeployBom(var PurchOrderComponent_PT: Record "BET FN Purchase Component Line") UnitCostLCY_R: Decimal
     var
         Item_LT: Record Item;
@@ -500,6 +537,11 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
                VersionMgt_LC.GetBOMUnitOfMeasure(Item_PT."Production BOM No.", VersionCodePerLevel_P)));
     end;
 
+    /// <summary>
+    /// UpdatePurchHeaderComponentCost.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
+    /// <param name="CalledFromRelease_P">Boolean.</param>
     procedure UpdatePurchHeaderComponentCost(PurchaseHeader_PT: Record "Purchase Header"; CalledFromRelease_P: Boolean)
     var
         ProvidingSetup_LT: Record "BET FN Providing Setup";
@@ -524,6 +566,10 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
             until PurchaseLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// UpdatePurchLineComponentCost.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
     procedure UpdatePurchLineComponentCost(var PurchaseLine_PT: Record "Purchase Line")
     var
         ProvidingSetup_LT: Record "BET FN Providing Setup";
@@ -585,6 +631,12 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         end;
     end;
 
+    /// <summary>
+    /// InitValuesFromPurchaseLine.
+    /// </summary>
+    /// <param name="BETFNPurchaseComponentLine">VAR Record "BET FN Purchase Component Line".</param>
+    /// <param name="PurchaseLine">Record "Purchase Line".</param>
+    /// <param name="RunTrigger">Boolean.</param>
     procedure InitValuesFromPurchaseLine(var BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"; PurchaseLine: Record "Purchase Line"; RunTrigger: Boolean)
     var
         ProvidingSetup: Record "BET FN Providing Setup";
@@ -687,6 +739,11 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
     end;
 
+    /// <summary>
+    /// UpdatePurchaseComponentFromT38.
+    /// </summary>
+    /// <param name="PurchaseHeader">VAR Record "Purchase Header".</param>
+    /// <param name="AskConfirm">Boolean.</param>
     procedure UpdatePurchaseComponentFromT38(var PurchaseHeader: Record "Purchase Header"; AskConfirm: Boolean)
     var
         PurchaseLine: Record "Purchase Line";
@@ -723,6 +780,11 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
             Message(BomListWasUpdatedMsg);
     end;
 
+    /// <summary>
+    /// UpdatePurchaseComponentLines.
+    /// </summary>
+    /// <param name="PurchaseLine">VAR Record "Purchase Line".</param>
+    /// <param name="AskConfirm">Boolean.</param>
     procedure UpdatePurchaseComponentLines(var PurchaseLine: Record "Purchase Line"; AskConfirm: Boolean)
     var
         xPurchaseLine: Record "Purchase Line";
@@ -753,6 +815,12 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
             Message(BomListWasUpdatedMsg);
     end;
 
+    /// <summary>
+    /// UpdateQuantityOnPurchaseComponentLine.
+    /// </summary>
+    /// <param name="BETFNPurchaseComponentLine">Record "BET FN Purchase Component Line".</param>
+    /// <param name="AskConfirm">Boolean.</param>
+    /// <param name="NewValueByExternalCall">Decimal.</param>
     procedure UpdateQuantityOnPurchaseComponentLine(BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"; AskConfirm: Boolean; NewValueByExternalCall: Decimal)
     var
         BETFNPurchaseComponentLine2: Record "BET FN Purchase Component Line";

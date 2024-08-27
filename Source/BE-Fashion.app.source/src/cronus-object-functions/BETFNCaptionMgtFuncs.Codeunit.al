@@ -87,42 +87,52 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
         end;
     end;
 
+    /// <summary>
+    /// FDimCodeCaption_FN.
+    /// </summary>
+    /// <param name="DimCode">Code[20].</param>
+    /// <param name="DimFieldCaption">Text[1024].</param>
+    /// <returns>Return value of type Text[80].</returns>
     procedure FDimCodeCaption_FN(DimCode: Code[20]; DimFieldCaption: Text[1024]): Text[80]
     var
         Dim: Record "BET FN Fashion Dimensions";
     begin
         if Dim.Get(DimCode) then
             exit(Dim."Code Caption");
-        exit(DimFieldCaption);
+        exit(CopyStr(DimFieldCaption, 1, 80));
     end;
 
+    /// <summary>
+    /// FDimDescription_FN.
+    /// </summary>
+    /// <param name="DimCode">Code[20].</param>
+    /// <param name="DimFieldCaption">Text[1024].</param>
+    /// <returns>Return value of type Text[80].</returns>
     procedure FDimDescription_FN(DimCode: Code[20]; DimFieldCaption: Text[1024]): Text[80]
     var
         Dim: Record "BET FN Fashion Dimensions";
     begin
         if Dim.Get(DimCode) then
             exit(Dim.Name);
-        exit(DimFieldCaption);
+        exit(CopyStr(DimFieldCaption, 1, 80));
     end;
 
+    /// <summary>
+    /// FDimFilterCaption_FN.
+    /// </summary>
+    /// <param name="DimCode">Code[20].</param>
+    /// <param name="DimFieldCaption">Text[1024].</param>
+    /// <returns>Return value of type Text[80].</returns>
     procedure FDimFilterCaption_FN(DimCode: Code[20]; DimFieldCaption: Text[1024]): Text[80]
     var
         Dim: Record "BET FN Fashion Dimensions";
     begin
         if Dim.Get(DimCode) then
             exit(Dim."Filter Caption");
-        exit(DimFieldCaption);
+        exit(CopyStr(DimFieldCaption, 1, 80));
     end;
 
-    local procedure OnResolveCaptionClassGetPlanningIndexAndTran_FN(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
-    begin
-        if CaptionArea = '13' then begin
-            Caption := GetPlanningIndexAndTran(CaptionExpr);
-            Resolved := true;
-        end;
-    end;
-
-    local procedure GetSizeAndTranslate(CaptionExpr_P: Text[80]): Text[30]
+    local procedure GetSizeAndTranslate(CaptionExpr_P: Text): Text[30]
     var
         Size_LT: Record "BET FN Sizes Assigned";
         CommaPosition_L: Integer;
@@ -152,7 +162,7 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
         exit('');
     end;
 
-    local procedure SizeTranslate_FN(CaptionExpr_P: Text[80]): Text[30]
+    local procedure SizeTranslate_FN(CaptionExpr_P: Text): Text[30]
     var
         CommaPosition_L: Integer;
         SizeFieldRef_L: Text[80];
@@ -174,7 +184,7 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
         exit('');
     end;
 
-    local procedure DimTranslate(CaptionExpr_P: Text[80]): Text[30]
+    local procedure DimTranslate(CaptionExpr_P: Text): Text[80]
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         CommaPosition_L: Integer;
@@ -200,52 +210,52 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
                             exit(
                                 FDimCodeCaption_FN(
                                 FashionSetup_LT.FDim1,
-                                FashionSetup_LT.FieldCaption(FDim1)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim1), 1, 1024)));
                         '2':
                             exit(
                                 FDimCodeCaption_FN(
                                 FashionSetup_LT.FDim2,
-                                FashionSetup_LT.FieldCaption(FDim2)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim2), 1, 1024)));
                         '3':
                             exit(
                                 FDimCodeCaption_FN(
                                 FashionSetup_LT.FDim3,
-                                FashionSetup_LT.FieldCaption(FDim3)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim3), 1, 1024)));
                         '4':
                             exit(
                                 FDimCodeCaption_FN(
                                 FashionSetup_LT.FDim4,
-                                FashionSetup_LT.FieldCaption(FDim4)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim4), 1, 1024)));
                         '5':
                             exit(
                                 FDimCodeCaption_FN(
                                 FashionSetup_LT.FDim5,
-                                FashionSetup_LT.FieldCaption(FDim5)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim5), 1, 1024)));
                         '6':
                             exit(
                                 FDimCodeCaption_FN(
                                 FashionSetup_LT.FDim6,
-                                FashionSetup_LT.FieldCaption(FDim6)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim6), 1, 1024)));
                         '7':
                             exit(
                                 FDimCodeCaption_FN(
                                 FashionSetup_LT.FDim7,
-                                FashionSetup_LT.FieldCaption(FDim7)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim7), 1, 1024)));
                         '8':
                             exit(
                                 FDimCodeCaption_FN(
                                 FashionSetup_LT.FDim8,
-                                FashionSetup_LT.FieldCaption(FDim8)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim8), 1, 1024)));
                         '9':
                             exit(
                                 FDimCodeCaption_FN(
                                 FashionSetup_LT.FDim9,
-                                FashionSetup_LT.FieldCaption(FDim9)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim9), 1, 1024)));
                         '10':
                             exit(
                                 FDimCodeCaption_FN(
                                 FashionSetup_LT.FDim10,
-                                FashionSetup_LT.FieldCaption(FDim10)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim10), 1, 1024)));
                     end;
                 // Filter Caption
                 '4':
@@ -254,52 +264,52 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
                             exit(
                                 FDimFilterCaption_FN(
                                 FashionSetup_LT.FDim1,
-                                FashionSetup_LT.FieldCaption(FDim1)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim1), 1, 1024)));
                         '2':
                             exit(
                                 FDimFilterCaption_FN(
                                 FashionSetup_LT.FDim2,
-                                FashionSetup_LT.FieldCaption(FDim2)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim2), 1, 1024)));
                         '3':
                             exit(
                                 FDimFilterCaption_FN(
                                 FashionSetup_LT.FDim3,
-                                FashionSetup_LT.FieldCaption(FDim3)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim3), 1, 1024)));
                         '4':
                             exit(
                                 FDimFilterCaption_FN(
                                 FashionSetup_LT.FDim4,
-                                FashionSetup_LT.FieldCaption(FDim4)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim4), 1, 1024)));
                         '5':
                             exit(
                                 FDimFilterCaption_FN(
                                 FashionSetup_LT.FDim5,
-                                FashionSetup_LT.FieldCaption(FDim5)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim5), 1, 1024)));
                         '6':
                             exit(
                                 FDimFilterCaption_FN(
                                 FashionSetup_LT.FDim6,
-                                FashionSetup_LT.FieldCaption(FDim6)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim6), 1, 1024)));
                         '7':
                             exit(
                                 FDimFilterCaption_FN(
                                 FashionSetup_LT.FDim7,
-                                FashionSetup_LT.FieldCaption(FDim7)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim7), 1, 1024)));
                         '8':
                             exit(
                                 FDimFilterCaption_FN(
                                 FashionSetup_LT.FDim8,
-                                FashionSetup_LT.FieldCaption(FDim8)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim8), 1, 1024)));
                         '9':
                             exit(
                                 FDimFilterCaption_FN(
                                 FashionSetup_LT.FDim9,
-                                FashionSetup_LT.FieldCaption(FDim9)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim9), 1, 1024)));
                         '10':
                             exit(
                                 FDimFilterCaption_FN(
                                 FashionSetup_LT.FDim10,
-                                FashionSetup_LT.FieldCaption(FDim10)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim10), 1, 1024)));
                     end;
                 // Description
                 '9':
@@ -308,52 +318,52 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
                             exit(
                                 FDimDescription_FN(
                                 FashionSetup_LT.FDim1,
-                                FashionSetup_LT.FieldCaption(FDim1)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim1), 1, 1024)));
                         '2':
                             exit(
                                 FDimDescription_FN(
                                 FashionSetup_LT.FDim2,
-                                FashionSetup_LT.FieldCaption(FDim2)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim2), 1, 1024)));
                         '3':
                             exit(
                                 FDimDescription_FN(
                                 FashionSetup_LT.FDim3,
-                                FashionSetup_LT.FieldCaption(FDim3)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim3), 1, 1024)));
                         '4':
                             exit(
                                 FDimDescription_FN(
                                 FashionSetup_LT.FDim4,
-                                FashionSetup_LT.FieldCaption(FDim4)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim4), 1, 1024)));
                         '5':
                             exit(
                                 FDimDescription_FN(
                                 FashionSetup_LT.FDim5,
-                                FashionSetup_LT.FieldCaption(FDim5)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim5), 1, 1024)));
                         '6':
                             exit(
                                 FDimDescription_FN(
                                 FashionSetup_LT.FDim6,
-                                FashionSetup_LT.FieldCaption(FDim6)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim6), 1, 1024)));
                         '7':
                             exit(
                                 FDimDescription_FN(
                                 FashionSetup_LT.FDim7,
-                                FashionSetup_LT.FieldCaption(FDim7)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim7), 1, 1024)));
                         '8':
                             exit(
                                 FDimDescription_FN(
                                 FashionSetup_LT.FDim8,
-                                FashionSetup_LT.FieldCaption(FDim8)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim8), 1, 1024)));
                         '9':
                             exit(
                                 FDimDescription_FN(
                                 FashionSetup_LT.FDim9,
-                                FashionSetup_LT.FieldCaption(FDim9)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim9), 1, 1024)));
                         '10':
                             exit(
                                 FDimDescription_FN(
                                 FashionSetup_LT.FDim10,
-                                FashionSetup_LT.FieldCaption(FDim10)));
+                                CopyStr(FashionSetup_LT.FieldCaption(FDim10), 1, 1024)));
                     end;
             end;
 
@@ -362,7 +372,7 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
         exit('');
     end;
 
-    local procedure GetPlanningIndexAndTran(CaptionExpr_P: Text[80]): Text[30]
+    local procedure GetPlanningIndexAndTran(CaptionExpr_P: Text): Text[30]
     var
         PlanningDocumentLevel_LT: Record "BET FN Planning Document Level";
         RR_L: RecordRef;
@@ -388,8 +398,8 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
                 if (StrLen(CaptionExpr_P) <> 0) and
                    (Evaluate(PlanningDocumentIndexNo_L, CaptionExpr_P)) then begin
                     PlanningDocumentLevel_LT.Reset();
-                    FieldCaptionText_L[1] := PlanningDocumentLevel_LT.FieldCaption("Planning Document No.");
-                    FieldCaptionText_L[2] := PlanningDocumentLevel_LT.FieldCaption("Planning Document Level Index");
+                    FieldCaptionText_L[1] := CopyStr(PlanningDocumentLevel_LT.FieldCaption("Planning Document No."), 1, MaxStrLen(FieldCaptionText_L[1]));
+                    FieldCaptionText_L[2] := CopyStr(PlanningDocumentLevel_LT.FieldCaption("Planning Document Level Index"), 1, MaxStrLen(FieldCaptionText_L[2]));
                     Filtertext_L := 'WHERE(' + FieldCaptionText_L[1] + '=CONST(' + PlanningDocumentNo_L + '),' +
                                              FieldCaptionText_L[2] + '=CONST(' + PlanningDocumentLevelvert_L + '))';
                     RR_L.Open(Database::"BET FN Planning Document Level");
@@ -466,7 +476,7 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
                     DimOptionalParam1 := CopyStr(DimOptionalParam1, 1, CommaPosition - 1);
                 end else
                     DimOptionalParam2 := '';
-                DimOptionalParam1 := GetLocalisation_FN(DimOptionalParam1);
+                DimOptionalParam1 := CopyStr(GetLocalisation_FN(DimOptionalParam1), 1, MaxStrLen(DimOptionalParam1));
             end else begin
                 DimOptionalParam1 := '';
                 DimOptionalParam2 := '';
@@ -507,24 +517,12 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
         exit('');
     end;
 
-    local procedure CodeCaption(Language: Integer; DimOptionalParam1: Text; DimOptionalParam2: Text; DimCode: Code[20]; DimFieldCaption: Text[1024]): Text
+    local procedure CodeCaption(Language: Integer; DimOptionalParam1: Text; DimOptionalParam2: Text; DimCode: Code[20]; DimFieldCaption: Text): Text
     var
         Dim: Record Dimension;
     begin
         if Dim.Get(DimCode) then
             exit(DimOptionalParam1 + Dim.GetMLCodeCaption(Language) + DimOptionalParam2);
-        exit(
-          DimOptionalParam1 +
-          DimFieldCaption +
-          DimOptionalParam2);
-    end;
-
-    local procedure FilterCaption(Language: Integer; DimOptionalParam1: Text; DimOptionalParam2: Text; DimCode: Code[20]; DimFieldCaption: Text[1024]): Text
-    var
-        Dim: Record Dimension;
-    begin
-        if Dim.Get(DimCode) then
-            exit(DimOptionalParam1 + Dim.GetMLFilterCaption(Language) + DimOptionalParam2);
         exit(
           DimOptionalParam1 +
           DimFieldCaption +

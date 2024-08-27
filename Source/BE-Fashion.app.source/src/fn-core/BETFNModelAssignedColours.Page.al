@@ -212,6 +212,10 @@ page 5232578 "BET FN Model Assigned Colours"
         }
     }
 
+    /// <summary>
+    /// GetSelectionFilter.
+    /// </summary>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilter(): Text
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";

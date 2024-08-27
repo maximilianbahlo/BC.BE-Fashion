@@ -272,6 +272,9 @@ table 5079255 "BET FN Supplier Condition"
         Error(RenameNotAllowedErr);
     end;
 
+    /// <summary>
+    /// CalculateDiscount.
+    /// </summary>
     procedure CalculateDiscount()
     begin
         case "Reducing Type" of
@@ -292,6 +295,9 @@ table 5079255 "BET FN Supplier Condition"
         end;
     end;
 
+    /// <summary>
+    /// GetCurrency.
+    /// </summary>
     procedure GetCurrency()
     var
         Vendor_LT: Record Vendor;
@@ -303,6 +309,10 @@ table 5079255 "BET FN Supplier Condition"
             end;
     end;
 
+    /// <summary>
+    /// GetExchangeRate.
+    /// </summary>
+    /// <param name="SupplierConditions_PT">VAR Record "BET FN Supplier Condition".</param>
     procedure GetExchangeRate(var SupplierConditions_PT: Record "BET FN Supplier Condition")
     var
         CurrencyExchangeRate_LT: Record "Currency Exchange Rate";

@@ -433,6 +433,10 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
         UserMgt_GC: Codeunit "User Setup Management";
         ChangeExchangeRate_GP: Page "Change Exchange Rate";
 
+    /// <summary>
+    /// UpdateAllowed.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure UpdateAllowed(): Boolean
     var
         UnableToExecuteErr: Label 'Unable to execute this function while in view only mode.';

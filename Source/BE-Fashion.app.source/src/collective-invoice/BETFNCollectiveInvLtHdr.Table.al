@@ -57,7 +57,7 @@ table 5407837 "BET FN Collective Inv Lt Hdr"
                 FilterTokens_LC.MakeDateFilter("Date Filter");  //beterna CLI 07.12.18
                 Date_LT.SetRange("Period Type", Date_LT."Period Type"::Date);
                 Date_LT.SetFilter("Period Start", "Date Filter");
-                "Date Filter" := Date_LT.GetFilter("Period Start");
+                "Date Filter" := CopyStr(Date_LT.GetFilter("Period Start"), 1, MaxStrLen("Date Filter"));
             end;
         }
         field(5; "No. Series"; Code[20])
@@ -162,6 +162,11 @@ table 5407837 "BET FN Collective Inv Lt Hdr"
         NoSeries_G: Codeunit "No. Series";
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
+    /// <summary>
+    /// AssistEdit.
+    /// </summary>
+    /// <param name="OldInvoiceListHeader_PT">Record "BET FN Collective Inv Lt Hdr".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure AssistEdit(OldInvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr"): Boolean
     var
         InvoiceListHeader_LT: Record "BET FN Collective Inv Lt Hdr";

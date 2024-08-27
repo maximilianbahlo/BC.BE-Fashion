@@ -75,8 +75,11 @@ page 5232599 "BET FN Colour Entry Buffer Lt"
 
     var
         ItemNo_G: Code[20];
-        OrderNo_G: Code[20];
 
+    /// <summary>
+    /// SetColours.
+    /// </summary>
+    /// <param name="ColourEntryBuffer_PT">VAR Record "BET FN Colour Entry Buffer".</param>
     procedure SetColours(var ColourEntryBuffer_PT: Record "BET FN Colour Entry Buffer")
     begin
         Rec.Reset();
@@ -93,6 +96,10 @@ page 5232599 "BET FN Colour Entry Buffer Lt"
         CurrPage.Update(false);
     end;
 
+    /// <summary>
+    /// GetColours.
+    /// </summary>
+    /// <param name="ColourEntryBuffer_PT">VAR Record "BET FN Colour Entry Buffer".</param>
     procedure GetColours(var ColourEntryBuffer_PT: Record "BET FN Colour Entry Buffer")
     begin
         ColourEntryBuffer_PT.Reset();
@@ -107,6 +114,9 @@ page 5232599 "BET FN Colour Entry Buffer Lt"
             until Rec.Next() = 0;
     end;
 
+    /// <summary>
+    /// CreateNewColour.
+    /// </summary>
     procedure CreateNewColour()
     var
         Colour_L: Code[35];
@@ -125,14 +135,23 @@ page 5232599 "BET FN Colour Entry Buffer Lt"
         CurrPage.Update(false);
     end;
 
+    /// <summary>
+    /// SetItem.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
     procedure SetItem(ItemNo_P: Code[20])
     begin
         ItemNo_G := ItemNo_P;
     end;
 
+    /// <summary>
+    /// SetOrderNo.
+    /// </summary>
+    /// <param name="OrderNo_P">Code[20].</param>
+    [Obsolete('#33100 Pending removal - procedure will be removed in future', '24.4')]
     procedure SetOrderNo(OrderNo_P: Code[20])
     begin
-        OrderNo_G := OrderNo_P;
+        //OrderNo_G := OrderNo_P;
     end;
 }
 

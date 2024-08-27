@@ -10,6 +10,14 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         BETFNMDEMultiPickWhseMgt: Codeunit "BET FN MDE Multi Pick Whse Mgt";
 
+    /// <summary>
+    /// InitMDEProcessFromOneItemPicking.
+    /// </summary>
+    /// <param name="MDEProcess_PT">VAR Record "BET FN MDE Process".</param>
+    /// <param name="PickingCarriageHeader_PT">VAR Record "BET FN Picking Carriage Header".</param>
+    /// <param name="WarehouseActivityHeader_PT">VAR Record "Warehouse Activity Header".</param>
+    /// <param name="ErrorText">VAR Text.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure InitMDEProcessFromOneItemPicking(var MDEProcess_PT: Record "BET FN MDE Process"; var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"; var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; var ErrorText: Text): Boolean
     var
         MDEMultiPickWhseMgt_LC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
@@ -56,11 +64,11 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
                     MDEMultiPickWhseMgt_LC.DeletePackagesForPickingCarriage(PickingCarriageHeader_PT);
                     // Kommissionierung erstellen
                     if WarehouseActivityHeader_PT."No." = '' then begin
-                        MDEProcess_PT."Source Document No." := MDEMultiPickWhseMgt_LC.CollectWhseShipmentsForMultiPicking(PickingCarriageHeader_PT, MDEProcess_PT."Location Code");
+                        MDEProcess_PT."Source Document No." := MDEMultiPickWhseMgt_LC.CollectWhseShipmentsForMultiPicking(PickingCarriageHeader_PT, CopyStr(MDEProcess_PT."Location Code", 1, 10));
                         WarehouseActivityHeader_PT.Get(WarehouseActivityHeader_PT.Type::Pick, MDEProcess_PT."Source Document No.");
                     end;
 
-                    PickingCarriageHeader_PT."User-ID Picking" := UserId;
+                    PickingCarriageHeader_PT."User-ID Picking" := CopyStr(UserId, 1, MaxStrLen(PickingCarriageHeader_PT."User-ID Picking"));
                     PickingCarriageHeader_PT.Modify();
                 end;
             PickingCarriageHeader_PT.Status::Picking:
@@ -91,6 +99,10 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
 
     #region Calc One Order
 
+    /// <summary>
+    /// CheckAndCalculatePickingTypInWhseShipment.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">VAR Record "Warehouse Shipment Header".</param>
     procedure CheckAndCalculatePickingTypInWhseShipment(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
@@ -134,7 +146,6 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
     /// </summary>
     /// <param name="TempBETFNMDEProcess"></param>
     /// <param name="WarehouseActivityHeader"></param>
-    /// <param name="WarehouseActivityLine"></param>
     /// <param name="BETFNPickingCarriageHeader"></param>
     /// <param name="Value"></param>
     /// <param name="ErrorText"></param>
@@ -189,7 +200,7 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
     var
         BETFNMDEPostDocuments: Codeunit "BET FN MDE Post Documents";
     begin
-        TempBETFNMDEProcess."Scan Input" := Value;
+        TempBETFNMDEProcess."Scan Input" := CopyStr(Value, 1, MaxStrLen(TempBETFNMDEProcess."Scan Input"));
         if not BETFNMDEPostDocuments.Run(TempBETFNMDEProcess) then begin
             ErrorText := GetLastErrorText();
             exit(false);
@@ -201,8 +212,10 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
     #region Labels & Messages
     /// <summary>
     /// Get Label for Scanfield depending on Scan State
+    /// GetScanFieldLabel.
     /// </summary>
-    /// <param name="TempMDEProcess"></param>
+    /// <param name="TempBETFNMDEProcess">Temporary VAR Record "BET FN MDE Process".</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetScanFieldLabel(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary): Text
     begin
 

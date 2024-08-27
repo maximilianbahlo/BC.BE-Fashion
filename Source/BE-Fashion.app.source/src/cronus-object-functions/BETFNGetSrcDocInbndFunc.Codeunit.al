@@ -6,6 +6,11 @@ codeunit 5138703 "BET FN Get Src Doc Inbnd Func"
 {
 
 
+    /// <summary>
+    /// GetSingleInboundDoc_FN.
+    /// </summary>
+    /// <param name="WhseReceiptHeader_PT">VAR Record "Warehouse Receipt Header".</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure GetSingleInboundDoc_FN(var WhseReceiptHeader_PT: Record "Warehouse Receipt Header"; var IsHandled_P: Boolean)
     var
         WhseRqst_LT: Record "Warehouse Request";

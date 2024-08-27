@@ -108,6 +108,7 @@ page 5138652 "BET FN Planning View Card"
                     {
                         ToolTip = 'Specifies the Computation Option.';
                         Caption = 'Computation';
+                        OptionCaption = 'Wertplanung (VK fix),Wertplanung (EK fix),Wertplanung (Kalk. fix),Mengenplanung (Werte fix),Mengenplanung (Preise fix)';
 
                         trigger OnValidate()
                         begin
@@ -1774,6 +1775,9 @@ page 5138652 "BET FN Planning View Card"
         LUGText_G: Text[30];
         TsdText_G: Text[30];
 
+    /// <summary>
+    /// ShowDim.
+    /// </summary>
     procedure ShowDim()
     var
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
@@ -1781,6 +1785,10 @@ page 5138652 "BET FN Planning View Card"
         PlanFunctions_LC.ShowDim(Rec."Planning Document No.", Rec."Planning Document Level", IndexCaption_G);
     end;
 
+    /// <summary>
+    /// SetSourceExpressions.
+    /// </summary>
+    /// <param name="Tsd_P">Integer.</param>
     procedure SetSourceExpressions(Tsd_P: Integer)
     begin
         //### Menge
@@ -1831,6 +1839,9 @@ page 5138652 "BET FN Planning View Card"
         ValueArray_G[46] := Rec."Ref. Cost Avg. Inv." / Tsd_P;
     end;
 
+    /// <summary>
+    /// SetFixed.
+    /// </summary>
     procedure SetFixed()
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -1904,6 +1915,9 @@ page 5138652 "BET FN Planning View Card"
         PlanDoc_LT.Modify();
     end;
 
+    /// <summary>
+    /// GetFixed.
+    /// </summary>
     procedure GetFixed()
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -1962,31 +1976,54 @@ page 5138652 "BET FN Planning View Card"
         end;
     end;
 
+    /// <summary>
+    /// SetQuantityEditable.
+    /// </summary>
+    /// <param name="editable_P">Boolean.</param>
     procedure SetQuantityEditable(editable_P: Boolean)
     begin
         QuantityEnabled_G := editable_P;
     end;
 
+    /// <summary>
+    /// SetPricesEditable.
+    /// </summary>
+    /// <param name="editable_P">Boolean.</param>
     procedure SetPricesEditable(editable_P: Boolean)
     begin
         PricesEnabled_G := editable_P;
     end;
 
+    /// <summary>
+    /// SetSalesValueEditable.
+    /// </summary>
+    /// <param name="editable_P">Boolean.</param>
     procedure SetSalesValueEditable(editable_P: Boolean)
     begin
         SalesValuesEnabled_G := editable_P;
     end;
 
+    /// <summary>
+    /// SetCostValueEditable.
+    /// </summary>
+    /// <param name="editable_P">Boolean.</param>
     procedure SetCostValueEditable(editable_P: Boolean)
     begin
         PurchValuesEnabled_G := editable_P;
     end;
 
+    /// <summary>
+    /// SetMarginEditable.
+    /// </summary>
+    /// <param name="editable_P">Boolean.</param>
     procedure SetMarginEditable(editable_P: Boolean)
     begin
         MarginEnabled_G := editable_P;
     end;
 
+    /// <summary>
+    /// CalcInvStockRotation.
+    /// </summary>
     procedure CalcInvStockRotation()
     var
         PL3_Functions_LC: Codeunit "BET FN Planning Functions";

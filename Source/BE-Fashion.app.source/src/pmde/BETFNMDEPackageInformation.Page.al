@@ -205,17 +205,6 @@ page 5407723 "BET FN MDE Package Information"
         end;
     end;
 
-    local procedure ActivateScan(Activate_P: Boolean)
-    begin
-        if Activate_P then begin
-            DeactivateScan_G := not Activate_P;
-            CurrPage.BETFNScanField.Enable();
-        end else begin
-            DeactivateScan_G := Activate_P;
-            CurrPage.BETFNScanField.Disable();
-        end;
-    end;
-
     local procedure UpdateValues()
     begin
         if PackageHeader_GT."No." = '' then begin

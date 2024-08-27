@@ -6,6 +6,11 @@ codeunit 5232572 "BET FN Pstd WhseRcpt Hdr Funcs"
 {
 
 
+    /// <summary>
+    /// TestPostedWhseReceiptNos.
+    /// </summary>
+    /// <param name="WarehouseSetup_PT">Record "Warehouse Setup".</param>
+    /// <param name="IsHandled_P">Boolean.</param>
     procedure TestPostedWhseReceiptNos(WarehouseSetup_PT: Record "Warehouse Setup"; IsHandled_P: Boolean)
     begin
         // beterna KWE 27.08.2019

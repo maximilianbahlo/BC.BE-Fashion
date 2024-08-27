@@ -144,7 +144,7 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
         CalcInventoryForStore(Rec);
 
         if CalcAvailability_G then
-            CalcAvail(Rec);
+            CalcAvail();
 
         Clear(ColourText_G);
         if IsFirstColourVariant() then begin
@@ -170,13 +170,15 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
         AvailCtrlVisible_G: Boolean;
         CalcAvailability_G: Boolean;
         ExprEmphasize_G: Boolean;
-        InventoryVisible_G: Boolean;
         Availability_G: Decimal;
         InventoryOnStore: Decimal;
-        SuggestedRetailPrice_G: Decimal;
         UnitPrice_G: Decimal;
         ColourText_G: Text[60];
 
+    /// <summary>
+    /// UpdateFilters.
+    /// </summary>
+    /// <param name="BETFNItemSearch">VAR Record "BET FN Item Search".</param>
     procedure UpdateFilters(var BETFNItemSearch: Record "BET FN Item Search")
     var
         SeasonColour: Record "BET FN Season Colour";
@@ -218,25 +220,32 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
 
     [Obsolete('# Pending removal - procedure will be removed in future updates', '22.2')] //TODO ticket no.
 
+    /// <summary>
+    /// SetCalcInventory.
+    /// </summary>
     procedure SetCalcInventory()
     var
         BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
     begin
 
         BETFNMobStoremanagerSetup.Get();
-        if BETFNMobStoremanagerSetup."Show Inventory" then
-            InventoryVisible_G := true
-        else
-            InventoryVisible_G := false;
         CurrPage.Update(false);
     end;
 
+    /// <summary>
+    /// SetCalcAvail.
+    /// </summary>
+    /// <param name="CalcAvail_P">Boolean.</param>
     procedure SetCalcAvail(CalcAvail_P: Boolean)
     begin
         CalcAvailability_G := CalcAvail_P;
         AvailCtrlVisible_G := CalcAvail_P;
     end;
 
+    /// <summary>
+    /// CalcPrice.
+    /// </summary>
+    /// <param name="ItemVariant">VAR Record "Item Variant".</param>
     procedure CalcPrice(var ItemVariant: Record "Item Variant")
     var
         FashionSetup: Record "BET FN Fashion Setup";
@@ -251,7 +260,6 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
                                               FashionSetup."Retail Price Group",
                                               WorkDate());
         UnitPrice_G := TempSalesLine."Unit Price";
-        SuggestedRetailPrice_G := TempSalesLine."BET FN Suggested Retail Price";
     end;
 
     local procedure CalcInventoryForStore(ItemVariant: Record "Item Variant")
@@ -261,7 +269,7 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
         InventoryOnStore := BETFNMobileStoremanagerMgt.GetInventoryForLocation(ItemVariant."Item No.", BETFNMobileStoremanagerMgt.GetStore(false), ItemVariant.Code, '', '', '');
     end;
 
-    local procedure CalcAvail(ItemVariant_PT: Record "Item Variant") // TODO ausprogrammieren 
+    local procedure CalcAvail() // TODO ausprogrammieren 
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     // SearchMgt_LC: Codeunit "Search Mgt.";
@@ -285,6 +293,10 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
         exit(false);
     end;
 
+    /// <summary>
+    /// SetCurrIndentation.
+    /// </summary>
+    /// <param name="CurrIndentation">Boolean.</param>
     procedure SetCurrIndentation(CurrIndentation: Boolean)
     begin
         TempItemVariantStatsBuf.Reset();

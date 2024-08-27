@@ -6,6 +6,13 @@ codeunit 5407590 "BET FN Colour Functions FN"
 {
 
 
+    /// <summary>
+    /// RgbFromNavColorValue.
+    /// </summary>
+    /// <param name="NavColor_P">Integer.</param>
+    /// <param name="Red_P">VAR Integer.</param>
+    /// <param name="Green_P">VAR Integer.</param>
+    /// <param name="Blue_P">VAR Integer.</param>
     procedure RgbFromNavColorValue(NavColor_P: Integer; var Red_P: Integer; var Green_P: Integer; var Blue_P: Integer)
     begin
         Red_P := 0;
@@ -23,6 +30,13 @@ codeunit 5407590 "BET FN Colour Functions FN"
             Red_P := NavColor_P;
     end;
 
+    /// <summary>
+    /// RgbToNavColorValue.
+    /// </summary>
+    /// <param name="Red_P">Integer.</param>
+    /// <param name="Green_P">Integer.</param>
+    /// <param name="Blue_P">Integer.</param>
+    /// <returns>Return value of type Integer.</returns>
     procedure RgbToNavColorValue(Red_P: Integer; Green_P: Integer; Blue_P: Integer): Integer
     begin
         exit(Red_P + Green_P * 256 + Blue_P * 256 * 256);

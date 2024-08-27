@@ -265,14 +265,14 @@ report 5079402 "BET FN Sales Shipment Fashion"
                         Clear(DimText);
                         Continue := false;
                         repeat
-                            OldDimText := DimText;
+                            OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                             if DimText = '' then
                                 DimText := StrSubstNo('%1 - %2', DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code")
                             else
                                 DimText :=
-                                  StrSubstNo(
+                                  CopyStr(StrSubstNo(
                                     '%1; %2 - %3', DimText,
-                                    DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code");
+                                    DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code"), 1, MaxStrLen(DimText));
                             if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                 DimText := OldDimText;
                                 Continue := true;
@@ -419,14 +419,14 @@ report 5079402 "BET FN Sales Shipment Fashion"
                             Clear(DimText);
                             Continue := false;
                             repeat
-                                OldDimText := DimText;
+                                OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                 if DimText = '' then
                                     DimText := StrSubstNo('%1 - %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
                                 else
                                     DimText :=
-                                      StrSubstNo(
+                                      CopyStr(StrSubstNo(
                                         '%1; %2 - %3', DimText,
-                                        DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                        DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code"), 1, MaxStrLen(DimText));
                                 if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                     DimText := OldDimText;
                                     Continue := true;
@@ -550,7 +550,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
                         TotalAmount_G += Quantity * "Unit Price";
                         // ... FN TB 17.07.14
 
-                        ItemReferenceNoCaption_G := FormatDocument.SetText("Item Reference No." = '', ItemReferenceNoLbl); //beterna LS 21.06.2018
+                        ItemReferenceNoCaption_G := CopyStr(FormatDocument.SetText("Item Reference No." = '', ItemReferenceNoLbl), 1, MaxStrLen(ItemReferenceNoCaption_G)); //beterna LS 21.06.2018
 
                         ReportNo_G := FashionLayoutMgt_GC.GetItemNo("Sales Shipment Line"."No."); //BEDAV SF 28.03.15
                     end;
@@ -950,14 +950,14 @@ report 5079402 "BET FN Sales Shipment Fashion"
                                 Clear(DimText);
                                 Continue := false;
                                 repeat
-                                    OldDimText := DimText;
+                                    OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                     if DimText = '' then
                                         DimText := StrSubstNo('%1 - %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
                                     else
                                         DimText :=
-                                          StrSubstNo(
+                                          CopyStr(StrSubstNo(
                                             '%1; %2 - %3', DimText,
-                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code"), 1, MaxStrLen(DimText));
                                     if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                         DimText := OldDimText;
                                         Continue := true;
@@ -1708,11 +1708,23 @@ report 5079402 "BET FN Sales Shipment Fashion"
         ReferenceText: Text[80];
         DimText: Text[120];
 
+    /// <summary>
+    /// InitLogInteraction.
+    /// </summary>
     procedure InitLogInteraction()
     begin
         LogInteraction := SegManagement.FindInteractionTemplateCode(Enum::"Interaction Log Entry Document Type"::"Sales Shpt. Note") <> '';
     end;
 
+    /// <summary>
+    /// InitializeRequest.
+    /// </summary>
+    /// <param name="NewNoOfCopies">Integer.</param>
+    /// <param name="NewShowInternalInfo">Boolean.</param>
+    /// <param name="NewLogInteraction">Boolean.</param>
+    /// <param name="NewShowCorrectionLines">Boolean.</param>
+    /// <param name="NewShowLotSN">Boolean.</param>
+    /// <param name="DisplayAsmInfoParam">Boolean.</param>
     procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewLogInteraction: Boolean; NewShowCorrectionLines: Boolean; NewShowLotSN: Boolean; DisplayAsmInfoParam: Boolean)
     begin
         NoOfCopies := NewNoOfCopies;
@@ -1742,7 +1754,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
     begin
         FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, SalesShipmentHeader_PT."Salesperson Code", CurrSalesPersText);
         SalesPersonText := CopyStr(CurrSalesPersText, 1, maxstrlen(SalesPersonText));
-        
+
         FashionLayoutMgt_GC.GetDocumentFooterAsArrayOrPicture(CurrReportNo, SalesShipmentHeader_PT."Language Code", SalesShipmentHeader_PT."Sell-to Country/Region Code", FooterArray_G, TempTenantMediaFooter_GTT);
 
         ReferenceText := FormatDocument.SetText(SalesShipmentHeader_PT."Your Reference" <> '', YourReferenceLbl);
@@ -1752,15 +1764,24 @@ report 5079402 "BET FN Sales Shipment Fashion"
             UseFooterPicture := BETFNDocumentFooterSetup.Type = BETFNDocumentFooterSetup.Type::Picture;
     end;
 
+    /// <summary>
+    /// GetUnitOfMeasureDescr.
+    /// </summary>
+    /// <param name="UOMCode">Code[10].</param>
+    /// <returns>Return value of type Text[10].</returns>
     procedure GetUnitOfMeasureDescr(UOMCode: Code[10]): Text[10]
     var
         UnitOfMeasure: Record "Unit of Measure";
     begin
         if not UnitOfMeasure.Get(UOMCode) then
             exit(UOMCode);
-        exit(UnitOfMeasure.Description);
+        exit(CopyStr(UnitOfMeasure.Description, 1, 10));
     end;
 
+    /// <summary>
+    /// BlanksForIndent.
+    /// </summary>
+    /// <returns>Return value of type Text[10].</returns>
     procedure BlanksForIndent(): Text[10]
     begin
         exit(PadStr('', 2, ' '));

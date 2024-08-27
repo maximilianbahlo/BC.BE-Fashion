@@ -44,7 +44,7 @@ table 5407832 "BET FN Component Providing Hdr"
                 TestField("Providing Registered", false);
 
                 if "Vendor No." <> xRec."Vendor No." then
-                    ErrorIfLinesExists(FieldCaption("Vendor No."));
+                    ErrorIfLinesExists(CopyStr(FieldCaption("Vendor No."), 1, 100));
 
                 if "Vendor No." <> '' then begin
                     Vendor_LT.Get("Vendor No.");
@@ -143,6 +143,10 @@ table 5407832 "BET FN Component Providing Hdr"
         end;
     end;
 
+    /// <summary>
+    /// AssistEdit.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure AssistEdit(): Boolean
     var
         NoSeries: Codeunit "No. Series";
@@ -169,7 +173,7 @@ table 5407832 "BET FN Component Providing Hdr"
         ProvidingSetup_LT: Record "BET FN Providing Setup";
     begin
         ProvidingSetup_LT.Get();
-        exit(ProvidingSetup_LT."Component Providing Nos.");
+        exit(CopyStr(ProvidingSetup_LT."Component Providing Nos.", 1, 10));
     end;
 
     local procedure ErrorIfLinesExists(ChangedFieldName_P: Text[100])

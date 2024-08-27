@@ -532,14 +532,14 @@ report 5079401 "BET FN Sales Invoice Fashion"
                         Clear(DimText);
                         Continue := false;
                         repeat
-                            OldDimText := DimText;
+                            OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                             if DimText = '' then
                                 DimText := StrSubstNo('%1 %2', DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code")
                             else
                                 DimText :=
-                                  StrSubstNo(
+                                  CopyStr(StrSubstNo(
                                     '%1, %2 %3', DimText,
-                                    DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code");
+                                    DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code"), 1, MaxStrLen(DimText));
                             if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                 DimText := OldDimText;
                                 Continue := true;
@@ -761,14 +761,14 @@ report 5079401 "BET FN Sales Invoice Fashion"
                             Clear(DimText);
                             Continue := false;
                             repeat
-                                OldDimText := DimText;
+                                OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                 if DimText = '' then
                                     DimText := StrSubstNo('%1 %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
                                 else
                                     DimText :=
-                                      StrSubstNo(
+                                      CopyStr(StrSubstNo(
                                         '%1, %2 %3', DimText,
-                                        DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                        DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code"), 1, MaxStrLen(DimText));
                                 if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                     DimText := OldDimText;
                                     Continue := true;
@@ -898,7 +898,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
 
                         // FN TB 02.06.14 ...
                         //beterna LS 18.06.2018...
-                        ItemReferenceNoCaption_G := FormatDocument.SetText("Item Reference No." <> '', YourRefLbl);
+                        ItemReferenceNoCaption_G := CopyStr(FormatDocument.SetText("Item Reference No." <> '', YourRefLbl), 1, MaxStrLen(ItemReferenceNoCaption_G));
                         //...beterna LS 18.06.2018 statt:
                         // if "Cross-Reference No." = '' then
                         //  Clear(CrossReferenceNoCaption_G)
@@ -1689,14 +1689,14 @@ report 5079401 "BET FN Sales Invoice Fashion"
                                 Clear(DimText);
                                 Continue := false;
                                 repeat
-                                    OldDimText := DimText;
+                                    OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                     if DimText = '' then
                                         DimText := StrSubstNo('%1 %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
                                     else
                                         DimText :=
-                                          StrSubstNo(
+                                          CopyStr(StrSubstNo(
                                             '%1, %2 %3', DimText,
-                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code"), 1, MaxStrLen(DimText));
                                     if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                         DimText := OldDimText;
                                         Continue := true;
@@ -2753,11 +2753,18 @@ report 5079401 "BET FN Sales Invoice Fashion"
         VATNoText: Text[80];
         DimText: Text[120];
 
+    /// <summary>
+    /// InitLogInteraction.
+    /// </summary>
     procedure InitLogInteraction()
     begin
         LogInteraction := SegManagement.FindInteractionTemplateCode(Enum::"Interaction Log Entry Document Type"::"Sales Inv.") <> '';
     end;
 
+    /// <summary>
+    /// FindPostedShipmentDate.
+    /// </summary>
+    /// <returns>Return value of type Date.</returns>
     procedure FindPostedShipmentDate(): Date
     var
         TempSalesShipmentBuffer2: Record "Sales Shipment Buffer" temporary;
@@ -2801,6 +2808,10 @@ report 5079401 "BET FN Sales Invoice Fashion"
             exit("Sales Invoice Header"."Posting Date");
     end;
 
+    /// <summary>
+    /// GenerateBufferFromValueEntry.
+    /// </summary>
+    /// <param name="SalesInvoiceLine2">Record "Sales Invoice Line".</param>
     procedure GenerateBufferFromValueEntry(SalesInvoiceLine2: Record "Sales Invoice Line")
     var
         ItemLedgerEntry: Record "Item Ledger Entry";
@@ -2831,6 +2842,10 @@ report 5079401 "BET FN Sales Invoice Fashion"
             until (ValueEntry.Next() = 0) or (TotalQuantity = 0);
     end;
 
+    /// <summary>
+    /// GenerateBufferFromShipment.
+    /// </summary>
+    /// <param name="SalesInvoiceLine">Record "Sales Invoice Line".</param>
     procedure GenerateBufferFromShipment(SalesInvoiceLine: Record "Sales Invoice Line")
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
@@ -2892,6 +2907,10 @@ report 5079401 "BET FN Sales Invoice Fashion"
         end;
     end;
 
+    /// <summary>
+    /// CorrectShipment.
+    /// </summary>
+    /// <param name="SalesShipmentLine">VAR Record "Sales Shipment Line".</param>
     procedure CorrectShipment(var SalesShipmentLine: Record "Sales Shipment Line")
     var
         SalesInvoiceLine: Record "Sales Invoice Line";
@@ -2905,6 +2924,12 @@ report 5079401 "BET FN Sales Invoice Fashion"
             until SalesInvoiceLine.Next() = 0;
     end;
 
+    /// <summary>
+    /// AddBufferEntry.
+    /// </summary>
+    /// <param name="SalesInvoiceLine">Record "Sales Invoice Line".</param>
+    /// <param name="QtyOnShipment">Decimal.</param>
+    /// <param name="PostingDate">Date.</param>
     procedure AddBufferEntry(SalesInvoiceLine: Record "Sales Invoice Line"; QtyOnShipment: Decimal; PostingDate: Date)
     begin
         TempSalesShipmentBuffer.SetRange("Document No.", SalesInvoiceLine."Document No.");
@@ -2935,6 +2960,13 @@ report 5079401 "BET FN Sales Invoice Fashion"
         exit(SalesInvoiceLbl);
     end;
 
+    /// <summary>
+    /// InitializeRequest.
+    /// </summary>
+    /// <param name="NewNoOfCopies">Integer.</param>
+    /// <param name="NewShowInternalInfo">Boolean.</param>
+    /// <param name="NewLogInteraction">Boolean.</param>
+    /// <param name="DisplayAsmInfo">Boolean.</param>
     procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewLogInteraction: Boolean; DisplayAsmInfo: Boolean)
     begin
         NoOfCopies := NewNoOfCopies;
@@ -2947,7 +2979,6 @@ report 5079401 "BET FN Sales Invoice Fashion"
     var
         BETFNDocumentFooterSetup: Record "BET FN Document Footer Setup";
         CurrSalesPersText: Text[50];
-        CurrCaption: Text[80];
     begin
         FashionLayoutMgt_GC.SetTotalLabels(SalesInvoiceHeader."Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
         FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, SalesInvoiceHeader."Salesperson Code", CurrSalesPersText);
@@ -2980,6 +3011,10 @@ report 5079401 "BET FN Sales Invoice Fashion"
         //...beterna LS 18.06.2018
     end;
 
+    /// <summary>
+    /// CollectAsmInformation.
+    /// </summary>
+    /// <param name="SalesInvoiceLine_PT">Record "Sales Invoice Line".</param>
     procedure CollectAsmInformation(SalesInvoiceLine_PT: Record "Sales Invoice Line")
     var
         ItemLedgerEntry: Record "Item Ledger Entry";
@@ -3019,6 +3054,10 @@ report 5079401 "BET FN Sales Invoice Fashion"
         until ValueEntry.Next() = 0;
     end;
 
+    /// <summary>
+    /// TreatAsmLineBuffer.
+    /// </summary>
+    /// <param name="PostedAsmLine">Record "Posted Assembly Line".</param>
     procedure TreatAsmLineBuffer(PostedAsmLine: Record "Posted Assembly Line")
     begin
         Clear(TempPostedAsmLine);
@@ -3037,15 +3076,24 @@ report 5079401 "BET FN Sales Invoice Fashion"
         end;
     end;
 
+    /// <summary>
+    /// GetUOMText.
+    /// </summary>
+    /// <param name="UOMCode">Code[10].</param>
+    /// <returns>Return value of type Text[10].</returns>
     procedure GetUOMText(UOMCode: Code[10]): Text[10]
     var
         UnitOfMeasure: Record "Unit of Measure";
     begin
         if not UnitOfMeasure.Get(UOMCode) then
             exit(UOMCode);
-        exit(UnitOfMeasure.Description);
+        exit(CopyStr(UnitOfMeasure.Description, 1, 10));
     end;
 
+    /// <summary>
+    /// BlanksForIndent.
+    /// </summary>
+    /// <returns>Return value of type Text[10].</returns>
     procedure BlanksForIndent(): Text[10]
     begin
         exit(PadStr('', 2, ' '));

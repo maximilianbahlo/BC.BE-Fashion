@@ -1,5 +1,15 @@
+/// <summary>
+/// Codeunit BET FN Consgt. Invoicing Mgt (ID 5079337) implements Interface BET FN Consignment Invoicing.
+/// </summary>
 codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment Invoicing"
 {
+    /// <summary>
+    /// FindPurchRcptLinesFromEDIExportEntry.
+    /// </summary>
+    /// <param name="PurchaseHeader">Record "Purchase Header".</param>
+    /// <param name="EDIExportEntry">Record "BET FN EDI Export Entry".</param>
+    /// <param name="TempPurchRcptLine">Temporary VAR Record "Purch. Rcpt. Line".</param>
+    /// <param name="TempReturnShptLine">Temporary VAR Record "Return Shipment Line".</param>
     procedure FindPurchRcptLinesFromEDIExportEntry(PurchaseHeader: Record "Purchase Header"; EDIExportEntry: Record "BET FN EDI Export Entry"; var TempPurchRcptLine: Record "Purch. Rcpt. Line" temporary; var TempReturnShptLine: Record "Return Shipment Line" temporary)
     var
         BETFNItemLedgerEntryTemp: Record "BET FN Item Ledger Entry Temp";

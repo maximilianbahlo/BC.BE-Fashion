@@ -89,6 +89,13 @@ table 5138731 "BET FN Status Colours"
     var
         ColorFunctions_GC: Codeunit "BET FN Colour Functions FN";
 
+    /// <summary>
+    /// ValidateColour.
+    /// </summary>
+    /// <param name="Red">Integer.</param>
+    /// <param name="Green">Integer.</param>
+    /// <param name="Blue">Integer).', '22.0'.</param>
+    /// <returns>Return value of type ].</returns>
     [Obsolete('#20573 - Pending removal - procedure will be replaced with ValidateColorRGB(Red: Integer; Green: Integer; Blue: Integer).', '22.0')]
     procedure ValidateColour(Color_P: Integer)
     // var

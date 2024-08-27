@@ -24,6 +24,14 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
         Rec.Modify();
     end;
 
+    /// <summary>
+    /// OnAfterPurchRcptLineInsert.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
+    /// <param name="PurchRcpHdrNo_P">Code[20].</param>
+    /// <param name="RetShptHdrNo_P">Code[20].</param>
+    /// <param name="PurchInvHdrNo_P">Code[20].</param>
+    /// <param name="PurchCrMemoHdrNo_P">Code[20].</param>
     procedure OnAfterPurchRcptLineInsert(PurchaseHeader_PT: Record "Purchase Header"; PurchRcpHdrNo_P: Code[20]; RetShptHdrNo_P: Code[20]; PurchInvHdrNo_P: Code[20]; PurchCrMemoHdrNo_P: Code[20])
     var
         ProvidingSetup_LT: Record "BET FN Providing Setup";
@@ -182,6 +190,11 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
         exit(true);
     end;
 
+    /// <summary>
+    /// CreatePostConsumptionEntry.
+    /// </summary>
+    /// <param name="PurchRcpHdrNo">Code[20].</param>
+    /// <param name="PurchaseOrderNo">Code[20].</param>
     procedure CreatePostConsumptionEntry(PurchRcpHdrNo: Code[20]; PurchaseOrderNo: Code[20])
     var
         BETFNPostConsumptions: Record "BET FN Post Consumptions";
@@ -196,6 +209,10 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
         end;
     end;
 
+    /// <summary>
+    /// ResetErrorsPostConsumptionEntry.
+    /// </summary>
+    /// <param name="BETFNPostConsumptions">Record "BET FN Post Consumptions".</param>
     procedure ResetErrorsPostConsumptionEntry(BETFNPostConsumptions: Record "BET FN Post Consumptions")
     begin
         BETFNPostConsumptions."Has Error" := false;

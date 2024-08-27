@@ -8,12 +8,21 @@ codeunit 5079433 "BET FN WMS Mgt Functions"
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
 
+    /// <summary>
+    /// SetIsHandled_FN.
+    /// </summary>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure SetIsHandled_FN(var IsHandled_P: Boolean)
     begin
         // beterna CLI 21.03.19
         IsHandled_P := true;
     end;
 
+    /// <summary>
+    /// CheckWhseEmployee_FN.
+    /// </summary>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckWhseEmployee_FN(var IsHandled_P: Boolean): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -24,6 +33,10 @@ codeunit 5079433 "BET FN WMS Mgt Functions"
             IsHandled_P := true;
     end;
 
+    /// <summary>
+    /// LocationIsAllowed_FN.
+    /// </summary>
+    /// <param name="LocationIsAllowed_P">VAR Boolean.</param>
     procedure LocationIsAllowed_FN(var LocationIsAllowed_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -34,6 +47,10 @@ codeunit 5079433 "BET FN WMS Mgt Functions"
             LocationIsAllowed_P := true;
     end;
 
+    /// <summary>
+    /// DeleteWhseActivRequest_FN.
+    /// </summary>
+    /// <param name="WarehouseActivityHeader_PT">VAR Record "Warehouse Activity Header".</param>
     procedure DeleteWhseActivRequest_FN(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
     var
         WarehouseActivityRequest_LT: Record "BET FN Warehouse Activity Rqst";
@@ -51,6 +68,10 @@ codeunit 5079433 "BET FN WMS Mgt Functions"
         MDEMultiPickWhseMgt_LC.DeletePickingCarriage(WarehouseActivityHeader_PT); // beterna SFI 24.04.20
     end;
 
+    /// <summary>
+    /// FillCreatedFields.
+    /// </summary>
+    /// <param name="WarehouseActivityHeader_PT">VAR Record "Warehouse Activity Header".</param>
     [Obsolete('#15009 Pending removal - fields will be replaced with System fields', '22.4')]
     procedure FillCreatedFields(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
     begin
@@ -61,6 +82,11 @@ codeunit 5079433 "BET FN WMS Mgt Functions"
         WarehouseActivityHeader_PT."BET FN Created By User" := BETFNHelpersGeneral.ReturnUserId();
     end;
 
+    /// <summary>
+    /// GetLocationFilterFromWhseEmployee_FN.
+    /// </summary>
+    /// <param name="User_P">Code[50].</param>
+    /// <returns>Return variable LocaFilters_RP of type Text.</returns>
     procedure GetLocationFilterFromWhseEmployee_FN(User_P: Code[50]) LocaFilters_RP: Text
     var
         WarehouseEmployee_LT: Record "Warehouse Employee";

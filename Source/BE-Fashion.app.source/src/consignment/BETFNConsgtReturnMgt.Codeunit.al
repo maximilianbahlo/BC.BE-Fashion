@@ -1,3 +1,6 @@
+/// <summary>
+/// Codeunit BET FN Consgt. Return Mgt (ID 5079335).
+/// </summary>
 codeunit 5079335 "BET FN Consgt. Return Mgt"
 {
     SingleInstance = true;
@@ -9,6 +12,9 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         FromC22: Boolean;
 
+    /// <summary>
+    /// ClearBuffer.
+    /// </summary>
     procedure ClearBuffer()
     var
         EventSubscription: Record "Event Subscription";
@@ -36,6 +42,10 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
         BindSubscription(BETFNC22ItemJnlPostLineManEH);
     end;
 
+    /// <summary>
+    /// ClearBufferWithC22Check.
+    /// </summary>
+    /// <param name="ItemJournalLine">Record "Item Journal Line".</param>
     procedure ClearBufferWithC22Check(ItemJournalLine: Record "Item Journal Line")
     var
         EventSubscription: Record "Event Subscription";
@@ -62,6 +72,10 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
         FromC22 := true;
     end;
 
+    /// <summary>
+    /// AddItemLedgerEntryToBuffer.
+    /// </summary>
+    /// <param name="ItemLedgerEntry">Record "Item Ledger Entry".</param>
     procedure AddItemLedgerEntryToBuffer(ItemLedgerEntry: Record "Item Ledger Entry")
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
@@ -78,6 +92,9 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
         end;
     end;
 
+    /// <summary>
+    /// PostShipmentAndReceive.
+    /// </summary>
     procedure PostShipmentAndReceive()
     var
         BETFNEDIExportEntry: Record "BET FN EDI Export Entry";
@@ -119,6 +136,9 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
         TempItemLedgerEntry.DeleteAll();
     end;
 
+    /// <summary>
+    /// PostShipmentAndReceiveWithC22Check.
+    /// </summary>
     procedure PostShipmentAndReceiveWithC22Check()
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);

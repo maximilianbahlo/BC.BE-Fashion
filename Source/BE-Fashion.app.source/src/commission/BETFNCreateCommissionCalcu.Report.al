@@ -49,8 +49,6 @@ report 5079326 "BET FN Create Commission Calcu"
                         AmtinclVAT_G := CommissionEntry_LT."Amount Including VAT";
                         AmtinclVAT_LCY_G := CommissionEntry_LT."Amount Including VAT (LCY)";
 
-                        NewDoc_G := true;
-
                         Clear(SumComLine_GT);
                         SumComLine_GT.Init();
                         SumComLine_GT."Document No." := "Commission Calculation Header"."No.";
@@ -77,7 +75,7 @@ report 5079326 "BET FN Create Commission Calcu"
                         SumComLine_GT."Order No." := "Source Document No.";
                         SumComLine_GT."Order Date" := "Source Order Date";
                         SumComLine_GT."Shipment Date" := "Shipment Date";
-                        SumComLine_GT."Agent No." := "Agent No.";
+                        SumComLine_GT."Agent No." := CopyStr("Agent No.", 1, MaxStrLen(SumComLine_GT."Agent No."));
                         SumComLine_GT.Indentation := 0;
                         SumComLine_GT.Modify();
                     end;
@@ -115,7 +113,7 @@ report 5079326 "BET FN Create Commission Calcu"
                     CommissionLine_LT.Size := Size;
                     CommissionLine_LT.Colour := Colour;
                     CommissionLine_LT."Order Season" := "Order Season";
-                    CommissionLine_LT."Agent No." := "Agent No.";
+                    CommissionLine_LT."Agent No." := CopyStr("Agent No.", 1, MaxStrLen(CommissionLine_LT."Agent No."));
                     CommissionLine_LT."Manual Commission" := "Manual Commission";
                     CommissionLine_LT."Commission Code" := "Commission Code";
                     CommissionLine_LT."Discount %" := "Discount %";
@@ -214,7 +212,6 @@ report 5079326 "BET FN Create Commission Calcu"
     var
         SumComLine_GT: Record "BET FN Commission Calcu Ln";
         DialogManagement_GC: Codeunit "BET FN Dialog Mgt";
-        NewDoc_G: Boolean;
         DocNo_G: Code[20];
         Amt_G: Decimal;
         AmtinclVAT_G: Decimal;

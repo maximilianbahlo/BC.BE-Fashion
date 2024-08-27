@@ -42,6 +42,12 @@ codeunit 5079418 "BET FN Assembly Line Functions"
         end;
     end;
 
+    /// <summary>
+    /// OnReplaceAsmLinesFromBOM_FN.
+    /// </summary>
+    /// <param name="AsmHeader_PT">VAR Record "Assembly Header".</param>
+    /// <param name="TempAssemblyLine_PTT">Temporary VAR Record "Assembly Line".</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure OnReplaceAsmLinesFromBOM_FN(var AsmHeader_PT: Record "Assembly Header"; var TempAssemblyLine_PTT: Record "Assembly Line" temporary; var IsHandled_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

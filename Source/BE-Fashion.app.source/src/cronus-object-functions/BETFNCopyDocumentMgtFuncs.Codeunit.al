@@ -13,12 +13,20 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         EnterDocNoTxt: Label 'Please enter a Document No.';
         SelectPostedShipmentQst: Label 'The posted sales invoice %1 covers more than one shipment of linked assembly orders that potentially have different assembly components. Select Posted Shipment as document type, and then select a specific shipment of assembled items.', Comment = '%1';
 
+    /// <summary>
+    /// FillFNFieldsOnAfterInitSalesLine.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
     procedure FillFNFieldsOnAfterInitSalesLine(var SalesLine_PT: Record "Sales Line")
     begin
         // beterna CLI 18.07.19 aus COD6620 Fkt. InitSalesLineFields
         SalesLine_PT."Prepmt. Amt. Incl. VAT" := 0;
     end;
 
+    /// <summary>
+    /// ValidateAgentNoOnSalesLine.
+    /// </summary>
+    /// <param name="ToSalesLine_PT">VAR Record "Sales Line".</param>
     procedure ValidateAgentNoOnSalesLine(var ToSalesLine_PT: Record "Sales Line")
     begin
         // beterna CLI 22.07.19 aus COD6620 Fkt. RecalculateSalesLine
@@ -26,6 +34,10 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         ToSalesLine_PT.Validate("BET FN Agent No");
     end;
 
+    /// <summary>
+    /// ValidateAgentNoOnPurchLine.
+    /// </summary>
+    /// <param name="ToPurchLine_PT">VAR Record "Purchase Line".</param>
     procedure ValidateAgentNoOnPurchLine(var ToPurchLine_PT: Record "Purchase Line")
     begin
         // beterna CLI 22.07.19 aus COD6620 Fkt. RecalculatePurchLine
@@ -33,6 +45,12 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         ToPurchLine_PT.Validate("BET FN Agent No");
     end;
 
+    /// <summary>
+    /// CopySalesPstdDocCommToDocCommForBuffer.
+    /// </summary>
+    /// <param name="FromSalesShptLine_PT">VAR Record "Sales Shipment Line".</param>
+    /// <param name="ToSalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="RecalculateLines_P">Boolean.</param>
     procedure CopySalesPstdDocCommToDocCommForBuffer(var FromSalesShptLine_PT: Record "Sales Shipment Line"; var ToSalesLine_PT: Record "Sales Line"; RecalculateLines_P: Boolean)
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -43,6 +61,14 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
             CommissionMgt_LC.CopySalesPstdDocCommToDocComm(FromSalesShptLine_PT."Document No.", FromSalesShptLine_PT."Line No.", ToSalesLine_PT);
     end;
 
+    /// <summary>
+    /// CopySalesPstdDocCommToDocCommForSalesLineBuffer.
+    /// </summary>
+    /// <param name="ToSalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="FromSalesInvLine_PT">Record "Sales Invoice Line".</param>
+    /// <param name="RecalculateLines_P">Boolean.</param>
+    /// <param name="ToSalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="FromSalesLineBuf_PT">Record "Sales Line".</param>
     procedure CopySalesPstdDocCommToDocCommForSalesLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromSalesInvLine_PT: Record "Sales Invoice Line"; RecalculateLines_P: Boolean; ToSalesHeader_PT: Record "Sales Header"; FromSalesLineBuf_PT: Record "Sales Line")
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -56,6 +82,14 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
             end;
     end;
 
+    /// <summary>
+    /// CopySalesCommentLineForSalesLineBuffer.
+    /// </summary>
+    /// <param name="ToSalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="FromSalesInvLine_PT">Record "Sales Invoice Line".</param>
+    /// <param name="RecalculateLines_P">Boolean.</param>
+    /// <param name="ToSalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="FromSalesLineBuf_PT">Record "Sales Line".</param>
     procedure CopySalesCommentLineForSalesLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromSalesInvLine_PT: Record "Sales Invoice Line"; RecalculateLines_P: Boolean; ToSalesHeader_PT: Record "Sales Header"; FromSalesLineBuf_PT: Record "Sales Line")
     begin
         // beterna CLI 22.07.19 aus COD6620 Fkt. CopySalesInvLinesToDoc
@@ -64,6 +98,14 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
             CopySalesLineComment_FN(FromSalesInvLine_PT."Document No.", FromSalesInvLine_PT."Line No.", "Sales Comment Document Type"::"Posted Invoice", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");
     end;
 
+    /// <summary>
+    /// CopySalesPstdDocCommToDocCommForSalesCrMemoLineBuffer.
+    /// </summary>
+    /// <param name="ToSalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="FromSalesCrMemoLine_PT">Record "Sales Cr.Memo Line".</param>
+    /// <param name="RecalculateLines_P">Boolean.</param>
+    /// <param name="ToSalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="FromSalesLineBuf_PT">Record "Sales Line".</param>
     procedure CopySalesPstdDocCommToDocCommForSalesCrMemoLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromSalesCrMemoLine_PT: Record "Sales Cr.Memo Line"; RecalculateLines_P: Boolean; ToSalesHeader_PT: Record "Sales Header"; FromSalesLineBuf_PT: Record "Sales Line")
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -77,12 +119,27 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
             end;
     end;
 
+    /// <summary>
+    /// CopySalesLineCommentForSalesCrMemoLineBuffer.
+    /// </summary>
+    /// <param name="ToSalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="FromSalesCrMemoLine_PT">Record "Sales Cr.Memo Line".</param>
+    /// <param name="ToSalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="FromSalesLineBuf_PT">Record "Sales Line".</param>
     procedure CopySalesLineCommentForSalesCrMemoLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromSalesCrMemoLine_PT: Record "Sales Cr.Memo Line"; ToSalesHeader_PT: Record "Sales Header"; FromSalesLineBuf_PT: Record "Sales Line")
     begin
         if (FromSalesLineBuf_PT.Type = FromSalesLineBuf_PT.Type::Item) and (FromSalesLineBuf_PT.Quantity <> 0) then
             CopySalesLineComment_FN(FromSalesCrMemoLine_PT."Document No.", FromSalesCrMemoLine_PT."Line No.", "Sales Comment Document Type"::"Posted Credit Memo", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");
     end;
 
+    /// <summary>
+    /// CopySalesPstdDocCommToDocCommForReturnRcptLineBuffer.
+    /// </summary>
+    /// <param name="ToSalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="FromReturnRcptLine_PT">Record "Return Receipt Line".</param>
+    /// <param name="RecalculateLines_P">Boolean.</param>
+    /// <param name="ToSalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="CopyItemTrkg_P">Boolean.</param>
     procedure CopySalesPstdDocCommToDocCommForReturnRcptLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromReturnRcptLine_PT: Record "Return Receipt Line"; RecalculateLines_P: Boolean; ToSalesHeader_PT: Record "Sales Header"; CopyItemTrkg_P: Boolean)
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -97,12 +154,26 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     end;
 
 
+    /// <summary>
+    /// CopySalesLineCommentForReturnRcptLineBuffer.
+    /// </summary>
+    /// <param name="ToSalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="FromReturnRcptLine_PT">Record "Return Receipt Line".</param>
+    /// <param name="ToSalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="CopyItemTrkg_P">Boolean.</param>
     procedure CopySalesLineCommentForReturnRcptLineBuffer(var ToSalesLine_PT: Record "Sales Line"; FromReturnRcptLine_PT: Record "Return Receipt Line"; ToSalesHeader_PT: Record "Sales Header"; CopyItemTrkg_P: Boolean)
     begin
         if CopyItemTrkg_P then
             CopySalesLineComment_FN(FromReturnRcptLine_PT."Document No.", FromReturnRcptLine_PT."Line No.", "Sales Comment Document Type"::"Posted Return Receipt", ToSalesLine_PT."Document No.", ToSalesLine_PT."Line No.", ToSalesLine_PT."Document Type");  // Fashion BEDAV SF 18.02.16
     end;
 
+    /// <summary>
+    /// CopyPurchPstdDocCommToDocCommFromPurchRcptLineBuffer.
+    /// </summary>
+    /// <param name="ToPurchLine_PT">VAR Record "Purchase Line".</param>
+    /// <param name="FromPurchRcptLine_PT">Record "Purch. Rcpt. Line".</param>
+    /// <param name="RecalculateLines_P">Boolean.</param>
+    /// <param name="CopyItemTrkg_P">Boolean.</param>
     procedure CopyPurchPstdDocCommToDocCommFromPurchRcptLineBuffer(var ToPurchLine_PT: Record "Purchase Line"; FromPurchRcptLine_PT: Record "Purch. Rcpt. Line"; RecalculateLines_P: Boolean; CopyItemTrkg_P: Boolean)
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -114,6 +185,14 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
                 CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchRcptLine_PT."Document No.", FromPurchRcptLine_PT."Line No.", ToPurchLine_PT);
     end;
 
+    /// <summary>
+    /// CopyPurchPstdDocCommToDocCommFromPurchLineBuffer.
+    /// </summary>
+    /// <param name="ToPurchLine">VAR Record "Purchase Line".</param>
+    /// <param name="FromPurchInvLine">Record "Purch. Inv. Line".</param>
+    /// <param name="RecalculateLines">Boolean.</param>
+    /// <param name="ToPurchHeader">Record "Purchase Header".</param>
+    /// <param name="FromPurchLineBuf">Record "Purchase Line".</param>
     procedure CopyPurchPstdDocCommToDocCommFromPurchLineBuffer(var ToPurchLine: Record "Purchase Line"; FromPurchInvLine: Record "Purch. Inv. Line"; RecalculateLines: Boolean; ToPurchHeader: Record "Purchase Header"; FromPurchLineBuf: Record "Purchase Line")
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -129,6 +208,13 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
             end;
     end;
 
+    /// <summary>
+    /// CopyPurchPstdDocCommToDocCommFromPurchCrMemoLineBuffer.
+    /// </summary>
+    /// <param name="ToPurchLine">VAR Record "Purchase Line".</param>
+    /// <param name="FromPurchCrMemoLine">Record "Purch. Cr. Memo Line".</param>
+    /// <param name="RecalculateLines">Boolean.</param>
+    /// <param name="FromPurchLineBuf">Record "Purchase Line".</param>
     procedure CopyPurchPstdDocCommToDocCommFromPurchCrMemoLineBuffer(var ToPurchLine: Record "Purchase Line"; FromPurchCrMemoLine: Record "Purch. Cr. Memo Line"; RecalculateLines: Boolean; FromPurchLineBuf: Record "Purchase Line")
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -140,6 +226,13 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
                 CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromPurchCrMemoLine."Document No.", FromPurchCrMemoLine."Line No.", ToPurchLine);
     end;
 
+    /// <summary>
+    /// CopyPurchPstdDocCommToDocCommFromReturnShptLineBuffer.
+    /// </summary>
+    /// <param name="ToPurchLine">VAR Record "Purchase Line".</param>
+    /// <param name="FromReturnShptLine">Record "Return Shipment Line".</param>
+    /// <param name="RecalculateLines">Boolean.</param>
+    /// <param name="CopyItemTrkg_P">Boolean.</param>
     procedure CopyPurchPstdDocCommToDocCommFromReturnShptLineBuffer(var ToPurchLine: Record "Purchase Line"; FromReturnShptLine: Record "Return Shipment Line"; RecalculateLines: Boolean; CopyItemTrkg_P: Boolean)
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -151,12 +244,20 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
                 CommissionMgt_LC.CopyPurchPstdDocCommToDocComm(FromReturnShptLine."Document No.", FromReturnShptLine."Line No.", ToPurchLine);
     end;
 
+    /// <summary>
+    /// SetCopyOnlyHeader_FN.
+    /// </summary>
+    /// <param name="CopyOnlyHeader_P">Boolean.</param>
     procedure SetCopyOnlyHeader_FN(CopyOnlyHeader_P: Boolean)
     begin
         // beterna CLI 18.07.19 aus COD6620
         //CopyOnlyHeader_G := CopyOnlyHeader_P;
     end;
 
+    /// <summary>
+    /// ClearPurchLineFashionFields_FN.
+    /// </summary>
+    /// <param name="PurchLine_PT">VAR Record "Purchase Line".</param>
     procedure ClearPurchLineFashionFields_FN(var PurchLine_PT: Record "Purchase Line")
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
@@ -216,6 +317,10 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         PurchLine_PT."BET FN Posted Sales Doc Ln No" := 0;
     end;
 
+    /// <summary>
+    /// ClearPurchHeadFashionFields_FN.
+    /// </summary>
+    /// <param name="PurchHeader_PT">VAR Record "Purchase Header".</param>
     procedure ClearPurchHeadFashionFields_FN(var PurchHeader_PT: Record "Purchase Header")
     begin
         // beterna CLI 18.07.19 aus COD6620
@@ -240,6 +345,10 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         PurchHeader_PT."BET FN IC Drop Shipping" := false;
     end;
 
+    /// <summary>
+    /// ClearSalesHeadFashionFields_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
     procedure ClearSalesHeadFashionFields_FN(var SalesHeader_PT: Record "Sales Header")
     begin
         // beterna CLI 18.07.19 aus COD6620
@@ -269,6 +378,10 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         SalesHeader_PT."BET FN Created From Commission" := false;
     end;
 
+    /// <summary>
+    /// ClearSalesLineFashionFields_FN.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
     procedure ClearSalesLineFashionFields_FN(var SalesLine_PT: Record "Sales Line")
     begin
         // beterna CLI 18.07.19 aus COD6620
@@ -326,6 +439,13 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         SalesLine_PT."BET FN ICDS Sales Doc. L. No." := 0;
     end;
 
+    /// <summary>
+    /// CopyTransferDocument_FN.
+    /// </summary>
+    /// <param name="FromDocNo">Code[20].</param>
+    /// <param name="DocType_P">Option "Transfer Order","Transfer Shpt","Transfer Rcpt.".</param>
+    /// <param name="ToTransferHeader_PT">VAR Record "Transfer Header".</param>
+    /// <param name="LinesWithoutQuantity_P">Boolean.</param>
     procedure CopyTransferDocument_FN(FromDocNo: Code[20]; DocType_P: Option "Transfer Order","Transfer Shpt","Transfer Rcpt."; var ToTransferHeader_PT: Record "Transfer Header"; LinesWithoutQuantity_P: Boolean)
     var
         FromTransferHeader_LT: Record "Transfer Header";
@@ -333,8 +453,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         FromTransferRcptHeader_LT: Record "Transfer Receipt Header";
         FromTransferShptHeader_LT: Record "Transfer Shipment Header";
         ConfirmManagement: Codeunit "Confirm Management";
-        ReleaseDocument: Boolean;
-        NextLineNo: Integer;
     begin
         // beterna CLI 18.07.19 aus COD6620
         if not CreateToHeader then begin
@@ -356,11 +474,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
                     exit;
                 ToTransferLine_LT.DeleteAll(true);
             end;
-
-        if ToTransferLine_LT.Find('+') then
-            NextLineNo := ToTransferLine_LT."Line No."
-        else
-            NextLineNo := 0;
 
         if not ToTransferHeader_PT.RecordLevelLocking() then
             ToTransferHeader_PT.LockTable(true, true);
@@ -400,16 +513,21 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
 
             ToTransferHeader_PT.Modify();
 
-            if ToTransferHeader_PT.Status = ToTransferHeader_PT.Status::Released then begin
+            if ToTransferHeader_PT.Status = ToTransferHeader_PT.Status::Released then
                 ToTransferHeader_PT.Status := ToTransferHeader_PT.Status::Open;
-                ReleaseDocument := true;
-            end;
         end;
 
         InsertTransferLines_FN(FromDocNo, DocType_P, ToTransferHeader_PT, LinesWithoutQuantity_P);
 
     end;
 
+    /// <summary>
+    /// CopySalesHeaderComment_FN.
+    /// </summary>
+    /// <param name="FromSalesDocNo_P">Code[20].</param>
+    /// <param name="FromDocType_P">Enum "Sales Comment Document Type".</param>
+    /// <param name="ToSalesDocNo_P">Code[20].</param>
+    /// <param name="ToDocType_P">Enum "Sales Comment Document Type".</param>
     procedure CopySalesHeaderComment_FN(FromSalesDocNo_P: Code[20]; FromDocType_P: Enum "Sales Comment Document Type"; ToSalesDocNo_P: Code[20]; ToDocType_P: Enum "Sales Comment Document Type")
     var
         FromSalesCommentLine_LT: Record "Sales Comment Line";
@@ -463,6 +581,15 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
 
     end;
 
+    /// <summary>
+    /// CopySalesLineComment_FN.
+    /// </summary>
+    /// <param name="FromSalesDocNo_P">Code[20].</param>
+    /// <param name="FromSalesDocLineNo_P">Integer.</param>
+    /// <param name="FromDocType_P">Enum "Sales Comment Document Type".</param>
+    /// <param name="ToSalesDocNo_P">Code[20].</param>
+    /// <param name="ToSalesDocLineNo_P">Integer.</param>
+    /// <param name="ToDocType_P">Enum "Sales Comment Document Type".</param>
     procedure CopySalesLineComment_FN(FromSalesDocNo_P: Code[20]; FromSalesDocLineNo_P: Integer; FromDocType_P: Enum "Sales Comment Document Type"; ToSalesDocNo_P: Code[20]; ToSalesDocLineNo_P: Integer; ToDocType_P: Enum "Sales Comment Document Type")
     var
         FromSalesCommentLine_LT: Record "Sales Comment Line";
@@ -504,6 +631,13 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         until FromSalesCommentLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// InsertTransferLines_FN.
+    /// </summary>
+    /// <param name="FromDocNo_P">Code[20].</param>
+    /// <param name="DocType_P">Option "Transfer Order","Transfer Shpt","Transfer Rcpt".</param>
+    /// <param name="ToTransferHeader_PT">VAR Record "Transfer Header".</param>
+    /// <param name="LinesWithoutQuantity_P">Boolean.</param>
     procedure InsertTransferLines_FN(FromDocNo_P: Code[20]; DocType_P: Option "Transfer Order","Transfer Shpt","Transfer Rcpt"; var ToTransferHeader_PT: Record "Transfer Header"; LinesWithoutQuantity_P: Boolean)
     var
         FromTransferLine_LT: Record "Transfer Line";

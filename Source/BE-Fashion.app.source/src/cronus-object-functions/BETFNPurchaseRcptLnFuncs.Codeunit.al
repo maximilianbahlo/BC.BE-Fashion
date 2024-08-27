@@ -5,6 +5,12 @@
 codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
 {
 
+    /// <summary>
+    /// SetVendorItemNoToUppercase.
+    /// </summary>
+    /// <param name="PurchRcptLine_PT">VAR Record "Purch. Rcpt. Line".</param>
+    /// <param name="xPurchRcptLine_PT">VAR Record "Purch. Rcpt. Line".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     [Obsolete('#30470', '23.4')]
     procedure SetVendorItemNoToUppercase(var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; var xPurchRcptLine_PT: Record "Purch. Rcpt. Line"; CurrFieldNo_P: Integer)
     begin
@@ -13,6 +19,12 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
         PurchRcptLine_PT."Vendor Item No." := UpperCase(PurchRcptLine_PT."Vendor Item No.");
     end;
 
+    /// <summary>
+    /// PostedWhseRcptShown_FN.
+    /// </summary>
+    /// <param name="PostedWhseRcptLine_PT">Record "Posted Whse. Receipt Line".</param>
+    /// <param name="PurchaseLine_PT">Record "Purchase Line".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure PostedWhseRcptShown_FN(PostedWhseRcptLine_PT: Record "Posted Whse. Receipt Line"; PurchaseLine_PT: Record "Purchase Line"): Boolean
     var
         PostedWhseRcptLine_LT: Record "Posted Whse. Receipt Line";
@@ -53,6 +65,13 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
         end;
     end;
 
+    /// <summary>
+    /// InsertDescLineForSourceDocs.
+    /// </summary>
+    /// <param name="PurchRcptLine">VAR Record "Purch. Rcpt. Line".</param>
+    /// <param name="PurchLine">VAR Record "Purchase Line".</param>
+    /// <param name="NextLineNo">VAR Integer.</param>
+    /// <param name="Handled">VAR Boolean.</param>
     procedure InsertDescLineForSourceDocs(var PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchLine: Record "Purchase Line"; var NextLineNo: Integer; var Handled: Boolean)
     var
         PostedWhseRcptLine_LT: Record "Posted Whse. Receipt Line";
@@ -113,6 +132,12 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
 
     end;
 
+    /// <summary>
+    /// CalcDirectUnitCostAndLineDiscount.
+    /// </summary>
+    /// <param name="PurchRcptLine">VAR Record "Purch. Rcpt. Line".</param>
+    /// <param name="PurchLine">VAR Record "Purchase Line".</param>
+    /// <param name="PurchOrderLine">Record "Purchase Line".</param>
     procedure CalcDirectUnitCostAndLineDiscount(var PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchLine: Record "Purchase Line"; PurchOrderLine: Record "Purchase Line")
     var
         PostedWhseRcptLine2_LT: Record "Posted Whse. Receipt Line";
@@ -136,6 +161,10 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
 
     end;
 
+    /// <summary>
+    /// SetStatusFromHeader.
+    /// </summary>
+    /// <param name="PurchaseLine">VAR Record "Purchase Line".</param>
     procedure SetStatusFromHeader(var PurchaseLine: Record "Purchase Line")
     var
         PurchInvHeader: Record "Purchase Header";
@@ -146,6 +175,12 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
         PurchaseLine."BET FN Status" := PurchInvHeader.Status;
     end;
 
+    /// <summary>
+    /// SetPurchLineQty.
+    /// </summary>
+    /// <param name="PurchRecLine">Record "Purch. Rcpt. Line".</param>
+    /// <param name="PurchaseLine">VAR Record "Purchase Line".</param>
+    /// <param name="IsHandled">VAR Boolean.</param>
     procedure SetPurchLineQty(PurchRecLine: Record "Purch. Rcpt. Line"; var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
         // beterna SKe 03.01.2020
@@ -156,6 +191,12 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
         end;
     end;
 
+    /// <summary>
+    /// CheckIfInsertPurchLine.
+    /// </summary>
+    /// <param name="PurchRecLine">Record "Purch. Rcpt. Line".</param>
+    /// <param name="PurchaseLine">VAR Record "Purchase Line".</param>
+    /// <param name="IsHandled">VAR Boolean.</param>
     procedure CheckIfInsertPurchLine(PurchRecLine: Record "Purch. Rcpt. Line"; var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
         // beterna SKe 03.01.2020

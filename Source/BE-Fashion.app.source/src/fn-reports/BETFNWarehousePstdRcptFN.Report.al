@@ -622,7 +622,6 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
         PrintMatrixContainerEntry_GT: Record "BET FN Print Matrix Cntr Ent";
         TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
         Item_GT: Record Item;
-        Location: Record Location;
         PostedWhseReceiptLine_GT: Record "Posted Whse. Receipt Line";
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
         TempBlob_GC: Codeunit "Temp Blob";
@@ -638,15 +637,11 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
         EANBarcodeBase64: Text;
         DocNoAsBarcode_G: Text[25];
 
-    local procedure GetLocation(LocationCode: Code[10])
-    begin
-        if LocationCode = '' then
-            Location.Init()
-        else
-            if Location.Code <> LocationCode then
-                Location.Get(LocationCode);
-    end;
-
+    /// <summary>
+    /// GetReportItemNo.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <returns>Return value of type Code[20].</returns>
     procedure GetReportItemNo(ItemNo_P: Code[20]): Code[20]
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

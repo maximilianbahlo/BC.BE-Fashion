@@ -7,6 +7,10 @@ codeunit 5407680 "BET FN MDE Information Mgt"
 
 
 
+    /// <summary>
+    /// GetMDEScanTitle.
+    /// </summary>
+    /// <returns>Return value of type Text[20].</returns>
     procedure GetMDEScanTitle(): Text[20]
     var
         InputScanfieldLbl: Label 'Input/Scanfield';
@@ -15,6 +19,10 @@ codeunit 5407680 "BET FN MDE Information Mgt"
     end;
 
 
+    /// <summary>
+    /// GetEANCaption.
+    /// </summary>
+    /// <returns>Return value of type Text.</returns>
     procedure GetEANCaption(): Text
     var
         EANLbl: Label 'EAN';
@@ -23,6 +31,10 @@ codeunit 5407680 "BET FN MDE Information Mgt"
     end;
 
 
+    /// <summary>
+    /// GetPickingCarriageCaption.
+    /// </summary>
+    /// <returns>Return value of type Text.</returns>
     procedure GetPickingCarriageCaption(): Text
     var
         PickingCarriageLbl: Label 'Picking Carriage';
@@ -31,6 +43,14 @@ codeunit 5407680 "BET FN MDE Information Mgt"
     end;
 
 
+    /// <summary>
+    /// LookUpLogisticDocument.
+    /// </summary>
+    /// <param name="WarehouseActivityHeader_PT">VAR Record "Warehouse Activity Header".</param>
+    /// <param name="WarehouseShipmentHeader_PT">VAR Record "Warehouse Shipment Header".</param>
+    /// <param name="InputBarcode_P">Text.</param>
+    /// <param name="Type_P">Option WarehouseShipment,WarehouseActivity.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure LookUpLogisticDocument(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; InputBarcode_P: Text; Type_P: Option WarehouseShipment,WarehouseActivity): Boolean
     begin
         Clear(WarehouseActivityHeader_PT);
@@ -152,6 +172,15 @@ codeunit 5407680 "BET FN MDE Information Mgt"
     end;
 
 
+    /// <summary>
+    /// CalcValues.
+    /// </summary>
+    /// <param name="WarehouseActivityHeader_PT">Record "Warehouse Activity Header".</param>
+    /// <param name="WarehouseShipmentHeader_PT">Record "Warehouse Shipment Header".</param>
+    /// <param name="Quantity_P">VAR Decimal.</param>
+    /// <param name="OutstandingQuantity_P">VAR Decimal.</param>
+    /// <param name="ToPick_P">VAR Decimal.</param>
+    /// <param name="Picked_P">VAR Decimal.</param>
     procedure CalcValues(WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; var Quantity_P: Decimal; var OutstandingQuantity_P: Decimal; var ToPick_P: Decimal; var Picked_P: Decimal)
     var
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
@@ -194,6 +223,11 @@ codeunit 5407680 "BET FN MDE Information Mgt"
     end;
 
 
+    /// <summary>
+    /// ShowCalcValueLines.
+    /// </summary>
+    /// <param name="WarehouseActivityHeader_PT">Record "Warehouse Activity Header".</param>
+    /// <param name="WarehouseShipmentHeader_PT">Record "Warehouse Shipment Header".</param>
     procedure ShowCalcValueLines(WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
         TempWarehouseActivityLine_LTT: Record "Warehouse Activity Line" temporary;
@@ -235,7 +269,7 @@ codeunit 5407680 "BET FN MDE Information Mgt"
                         TempWarehouseActivityLine_LTT.Insert();
                         UpdateValues(TempWarehouseActivityLine_LTT);
                     end;
-                until WarehouseShipmentHeader_PT.Next() = 0;
+                until WarehouseShipmentLine_LT.Next() = 0;
             end;
 
         TempWarehouseActivityLine_LTT.Reset();

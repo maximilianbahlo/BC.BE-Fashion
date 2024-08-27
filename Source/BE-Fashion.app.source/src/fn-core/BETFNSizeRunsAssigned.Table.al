@@ -107,6 +107,11 @@ table 5079206 "BET FN Size Runs Assigned"
         Error(RenameNotAllowedErr);
     end;
 
+    /// <summary>
+    /// ValidateSizeRun.
+    /// </summary>
+    /// <param name="SizeRunsAssigned_PT">VAR Record "BET FN Size Runs Assigned".</param>
+    /// <param name="OnlyLookup_P">Boolean.</param>
     procedure ValidateSizeRun(var SizeRunsAssigned_PT: Record "BET FN Size Runs Assigned"; OnlyLookup_P: Boolean)
     var
         ItemCategorySizeRun_LT: Record "BET FN Item Category Size Run";

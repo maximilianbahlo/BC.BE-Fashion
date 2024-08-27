@@ -6,6 +6,11 @@ codeunit 5138731 "BET FN Item Variant Functions"
 {
 
 
+    /// <summary>
+    /// CheckAttribChangeOK_FN.
+    /// </summary>
+    /// <param name="ItemVariant_PT">VAR Record "Item Variant".</param>
+    /// <returns>Return variable Empty of type Boolean.</returns>
     procedure CheckAttribChangeOK_FN(var ItemVariant_PT: Record "Item Variant") Empty: Boolean
     var
         BOMComponent_LT: Record "BOM Component";
@@ -69,6 +74,10 @@ codeunit 5138731 "BET FN Item Variant Functions"
         exit(Empty);
     end;
 
+    /// <summary>
+    /// CheckAttributHasVariant_FN.
+    /// </summary>
+    /// <param name="ItemVariant_PT">VAR Record "Item Variant".</param>
     procedure CheckAttributHasVariant_FN(var ItemVariant_PT: Record "Item Variant")
     var
         Item_LT: Record Item;
@@ -92,6 +101,10 @@ codeunit 5138731 "BET FN Item Variant Functions"
               ItemVariant_PT.FieldCaption("BET FN Colour"), ItemVariant_PT."BET FN Colour", ItemVariant_PT.FieldCaption("BET FN Size"), ItemVariant_PT."BET FN Size");
     end;
 
+    /// <summary>
+    /// CheckIfDeletionIsAllowed.
+    /// </summary>
+    /// <param name="ItemVariant_PT">VAR Record "Item Variant".</param>
     procedure CheckIfDeletionIsAllowed(var ItemVariant_PT: Record "Item Variant")
     var
         FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
@@ -103,6 +116,10 @@ codeunit 5138731 "BET FN Item Variant Functions"
         FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
     end;
 
+    /// <summary>
+    /// CheckIfProdBomLineExists_FN.
+    /// </summary>
+    /// <param name="ItemVariant_PT">VAR Record "Item Variant".</param>
     procedure CheckIfProdBomLineExists_FN(var ItemVariant_PT: Record "Item Variant")
     var
         ProdBOMLine_LT: Record "Production BOM Line";
@@ -121,6 +138,10 @@ codeunit 5138731 "BET FN Item Variant Functions"
 
     end;
 
+    /// <summary>
+    /// RenameIsNotAllowed.
+    /// </summary>
+    /// <param name="ItemVariant_PT">VAR Record "Item Variant".</param>
     procedure RenameIsNotAllowed(var ItemVariant_PT: Record "Item Variant")
     var
         RenameNotAllowedErr: Label 'Rename is not allowed.';

@@ -70,7 +70,7 @@ page 5079224 "BET FN EAN Remaining Quantity"
     trigger OnAfterGetRecord()
     begin
         if Location_GT.Get(Rec."Location Code") then
-            LocName_G := Location_GT.Name
+            LocName_G := CopyStr(Location_GT.Name, 1, MaxStrLen(LocName_G))
         else
             LocName_G := '';
     end;

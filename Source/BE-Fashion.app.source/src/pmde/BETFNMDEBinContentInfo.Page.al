@@ -72,17 +72,30 @@ page 5407722 "BET FN MDE Bin Content Info"
     {
     }
 
+    /// <summary>
+    /// SetFilterItemVariant.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="Variant_P">Code[10].</param>
     procedure SetFilterItemVariant(ItemNo_P: Code[20]; Variant_P: Code[10])
     begin
         Rec.SetRange("Item No.", ItemNo_P);
         Rec.SetRange("Variant Code", Variant_P);
     end;
 
+    /// <summary>
+    /// SetFilterLocation.
+    /// </summary>
+    /// <param name="LocationCode_P">Code[10].</param>
     procedure SetFilterLocation(LocationCode_P: Code[10])
     begin
         Rec.SetRange("Location Code", LocationCode_P);
     end;
 
+    /// <summary>
+    /// SetFilterBin.
+    /// </summary>
+    /// <param name="BinCode_P">Code[20].</param>
     procedure SetFilterBin(BinCode_P: Code[20])
     begin
         Rec.SetRange("Bin Code", BinCode_P);

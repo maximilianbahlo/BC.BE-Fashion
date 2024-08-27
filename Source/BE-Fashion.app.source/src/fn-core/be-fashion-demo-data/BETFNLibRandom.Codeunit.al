@@ -1,3 +1,6 @@
+/// <summary>
+/// Codeunit BET FN Lib. Random (ID 5079272).
+/// </summary>
 codeunit 5079272 "BET FN Lib. Random"
 {
     // Pseudo random number generator.
@@ -8,17 +11,37 @@ codeunit 5079272 "BET FN Lib. Random"
     var
         Seed: Integer;
 
+    /// <summary>
+    /// RandDec.
+    /// </summary>
+    /// <param name="Range">Integer.</param>
+    /// <param name="Decimals">Integer.</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure RandDec(Range: Integer; Decimals: Integer): Decimal
     begin
         exit(RandInt(Range * Power(10, Decimals)) / Power(10, Decimals));
     end;
 
+    /// <summary>
+    /// RandDecInRange.
+    /// </summary>
+    /// <param name="Min">Integer.</param>
+    /// <param name="Max">Integer.</param>
+    /// <param name="Decimals">Integer.</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure RandDecInRange("Min": Integer; "Max": Integer; Decimals: Integer): Decimal
     begin
         // Returns a pseudo random decimal in the interval (Min,Max]
         exit(Min + RandDec(Max - Min, Decimals));
     end;
 
+    /// <summary>
+    /// RandDecInDecimalRange.
+    /// </summary>
+    /// <param name="Min">Decimal.</param>
+    /// <param name="Max">Decimal.</param>
+    /// <param name="Precision">Integer.</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure RandDecInDecimalRange("Min": Decimal; "Max": Decimal; Precision: Integer): Decimal
     var
         Max2: Integer;
@@ -31,6 +54,11 @@ codeunit 5079272 "BET FN Lib. Random"
         exit(RandIntInRange(Min2, Max2) / Pow);
     end;
 
+    /// <summary>
+    /// RandInt.
+    /// </summary>
+    /// <param name="Range">Integer.</param>
+    /// <returns>Return value of type Integer.</returns>
     procedure RandInt(Range: Integer): Integer
     begin
         // Returns a pseudo random integer in the interval [1,Range]
@@ -39,11 +67,22 @@ codeunit 5079272 "BET FN Lib. Random"
         exit(1 + Round(Uniform() * (Range - 1), 1));
     end;
 
+    /// <summary>
+    /// RandIntInRange.
+    /// </summary>
+    /// <param name="Min">Integer.</param>
+    /// <param name="Max">Integer.</param>
+    /// <returns>Return value of type Integer.</returns>
     procedure RandIntInRange("Min": Integer; "Max": Integer): Integer
     begin
         exit(Min - 1 + RandInt(Max - Min + 1));
     end;
 
+    /// <summary>
+    /// RandDate.
+    /// </summary>
+    /// <param name="Delta">Integer.</param>
+    /// <returns>Return value of type Date.</returns>
     procedure RandDate(Delta: Integer): Date
     begin
         if Delta = 0 then
@@ -51,6 +90,12 @@ codeunit 5079272 "BET FN Lib. Random"
         exit(CalcDate(StrSubstNo('<%1D>', Delta / Abs(Delta) * RandInt(Abs(Delta))), WorkDate()));
     end;
 
+    /// <summary>
+    /// RandDateFrom.
+    /// </summary>
+    /// <param name="FromDate">Date.</param>
+    /// <param name="Range">Integer.</param>
+    /// <returns>Return value of type Date.</returns>
     procedure RandDateFrom(FromDate: Date; Range: Integer): Date
     begin
         if Range = 0 then
@@ -58,6 +103,13 @@ codeunit 5079272 "BET FN Lib. Random"
         exit(CalcDate(StrSubstNo('<%1D>', Range / Abs(Range) * RandInt(Range)), FromDate));
     end;
 
+    /// <summary>
+    /// RandDateFromInRange.
+    /// </summary>
+    /// <param name="FromDate">Date.</param>
+    /// <param name="FromRange">Integer.</param>
+    /// <param name="ToRange">Integer.</param>
+    /// <returns>Return value of type Date.</returns>
     procedure RandDateFromInRange(FromDate: Date; FromRange: Integer; ToRange: Integer): Date
     begin
         if FromRange >= ToRange then
@@ -65,11 +117,20 @@ codeunit 5079272 "BET FN Lib. Random"
         exit(CalcDate(StrSubstNo('<+%1D>', RandIntInRange(FromRange, ToRange)), FromDate));
     end;
 
+    /// <summary>
+    /// RandPrecision.
+    /// </summary>
+    /// <returns>Return value of type Decimal.</returns>
     procedure RandPrecision(): Decimal
     begin
         exit(1 / Power(10, RandInt(5)));
     end;
 
+    /// <summary>
+    /// RandText.
+    /// </summary>
+    /// <param name="Length">Integer.</param>
+    /// <returns>Return value of type Text.</returns>
     procedure RandText(Length: Integer): Text
     var
         GuidTxt: Text;
@@ -79,12 +140,21 @@ codeunit 5079272 "BET FN Lib. Random"
         exit(CopyStr(GuidTxt, 1, Length));
     end;
 
+    /// <summary>
+    /// Init.
+    /// </summary>
+    /// <returns>Return value of type Integer.</returns>
     procedure Init(): Integer
     begin
         // Updates the seed from the current time
         exit(SetSeed(Time - 000000T));
     end;
 
+    /// <summary>
+    /// SetSeed.
+    /// </summary>
+    /// <param name="Val">Integer.</param>
+    /// <returns>Return value of type Integer.</returns>
     procedure SetSeed(Val: Integer): Integer
     begin
         // Set the random seed to reproduce pseudo random sequence

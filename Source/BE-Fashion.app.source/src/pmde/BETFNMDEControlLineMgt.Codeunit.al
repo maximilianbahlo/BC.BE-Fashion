@@ -7,6 +7,11 @@ codeunit 5407678 "BET FN MDE Control Line Mgt"
 
 
 
+    /// <summary>
+    /// CreateControlLines.
+    /// </summary>
+    /// <param name="MDEControlLine_PT">VAR Record "BET FN MDE Control Line".</param>
+    /// <param name="InitLines_P">Boolean.</param>
     procedure CreateControlLines(var MDEControlLine_PT: Record "BET FN MDE Control Line"; InitLines_P: Boolean)
     var
         ControlLineCompanySetup_LT: Record "BET FN Control Line Co Setup";
@@ -63,28 +68,28 @@ codeunit 5407678 "BET FN MDE Control Line Mgt"
         //2   = EIn Artikel Auftrag
         //9   = Gesamt
         for i_L := 0 to 2 do begin
-            InitLine(MDEControlLine_PTT, CompanyName_P, i_L, EntryNo_P);
+            InitLine(MDEControlLine_PTT, CopyStr(CompanyName_P, 1, 50), i_L, EntryNo_P);
             //WA
-            CalcWarehouseShipments(MDEControlLine_PTT, CompanyName_P, i_L);
+            CalcWarehouseShipments(MDEControlLine_PTT, i_L);
 
             //WA Qty.
-            CalcQtyWarehouseShipments(MDEControlLine_PTT, CompanyName_P, i_L);
+            CalcQtyWarehouseShipments(MDEControlLine_PTT, i_L);
 
             //KOM
-            CalcWarehouseActivities(MDEControlLine_PTT, CompanyName_P, i_L);
+            CalcWarehouseActivities(MDEControlLine_PTT, i_L);
 
             //KOM Qty.
-            CalcQtyWarehouseActivities(MDEControlLine_PTT, CompanyName_P, i_L);
+            CalcQtyWarehouseActivities(MDEControlLine_PTT, i_L);
 
             //KOM POS
-            CalcWarehouseActivityLines(MDEControlLine_PTT, CompanyName, i_L);
+            CalcWarehouseActivityLines(MDEControlLine_PTT, i_L);
 
         end;
 
         CalcTotalPerCompany(MDEControlLine_PTT, CompanyName_P, EntryNo_P);
     end;
 
-    local procedure CalcWarehouseShipments(var MDEControlLine_PTT: Record "BET FN MDE Control Line" temporary; ComanyName_P: Text; PickingType_P: Integer)
+    local procedure CalcWarehouseShipments(var MDEControlLine_PTT: Record "BET FN MDE Control Line" temporary; PickingType_P: Integer)
     var
         GetWhseShipmentForStatistic_LQ: Query "BET FN Get Whse Shpt For Stats";
     begin
@@ -130,7 +135,7 @@ codeunit 5407678 "BET FN MDE Control Line Mgt"
         MDEControlLine_PTT.Modify();
     end;
 
-    local procedure CalcWarehouseActivities(var MDEControlLine_PTT: Record "BET FN MDE Control Line" temporary; ComanyName_P: Text; PickingType_P: Integer)
+    local procedure CalcWarehouseActivities(var MDEControlLine_PTT: Record "BET FN MDE Control Line" temporary; PickingType_P: Integer)
     var
         GetWhseActivitiesForStatistic_LQ: Query "BET FN Get Whse ActivsForStats";
     begin
@@ -176,7 +181,7 @@ codeunit 5407678 "BET FN MDE Control Line Mgt"
         MDEControlLine_PTT.Modify();
     end;
 
-    local procedure CalcQtyWarehouseActivities(var MDEControlLine_PTT: Record "BET FN MDE Control Line" temporary; ComanyName_P: Text; PickingType_P: Integer)
+    local procedure CalcQtyWarehouseActivities(var MDEControlLine_PTT: Record "BET FN MDE Control Line" temporary; PickingType_P: Integer)
     var
         GetWhseQtyActivitiesForStat_LQ: Query "BET FN GetWhseQtyActivsForStat";
     begin
@@ -221,7 +226,7 @@ codeunit 5407678 "BET FN MDE Control Line Mgt"
         MDEControlLine_PTT.Modify();
     end;
 
-    local procedure CalcQtyWarehouseShipments(var MDEControlLine_PTT: Record "BET FN MDE Control Line" temporary; ComanyName_P: Text; PickingType_P: Integer)
+    local procedure CalcQtyWarehouseShipments(var MDEControlLine_PTT: Record "BET FN MDE Control Line" temporary; PickingType_P: Integer)
     var
         GetWhseShipmentQtyForStatistic_LQ: Query "BET FN GetWhseShptQtyForStats";
     begin
@@ -266,7 +271,7 @@ codeunit 5407678 "BET FN MDE Control Line Mgt"
         MDEControlLine_PTT.Modify();
     end;
 
-    local procedure CalcWarehouseActivityLines(var MDEControlLine_PTT: Record "BET FN MDE Control Line" temporary; ComanyName_P: Text; PickingType_P: Integer)
+    local procedure CalcWarehouseActivityLines(var MDEControlLine_PTT: Record "BET FN MDE Control Line" temporary; PickingType_P: Integer)
     var
         GetWhseActivityLinForStatistic_LQ: Query "BET FN GetWhseActivLnForStats";
     begin
@@ -347,7 +352,7 @@ codeunit 5407678 "BET FN MDE Control Line Mgt"
                                     );
         TempSaveMDEControlLine_LTT := MDEControlLine_PTT;
 
-        InitLine(MDEControlLine_PTT, ComanyName_P, 9, EntryNo_P);
+        InitLine(MDEControlLine_PTT, CopyStr(ComanyName_P, 1, 50), 9, EntryNo_P);
         MDEControlLine_PTT."No.of.Whse.Shipments" := TempSaveMDEControlLine_LTT."No.of.Whse.Shipments";
         MDEControlLine_PTT."No.of.Whse.Shipments(open)" := TempSaveMDEControlLine_LTT."No.of.Whse.Shipments(open)";
         MDEControlLine_PTT."No.of.Whse.Shipments(Released)" := TempSaveMDEControlLine_LTT."No.of.Whse.Shipments(Released)";

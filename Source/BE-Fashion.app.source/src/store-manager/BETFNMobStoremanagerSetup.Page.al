@@ -37,7 +37,7 @@ page 5407542 "BET FN Mob Storemanager Setup"
                 {
                     Visible = false;
                     Editable = false;
-                    ToolTip = '';
+                    ToolTip = 'Show Inventory';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#26677 Pending - field will be reomved in future updates';
                     ObsoleteTag = '22.2';

@@ -1,3 +1,6 @@
+/// <summary>
+/// Page BET FN Standard Unit Costs (ID 5407611).
+/// </summary>
 page 5407611 "BET FN Standard Unit Costs"
 {
     ApplicationArea = All;

@@ -867,7 +867,7 @@ report 5079395 "BET FN NOS Order Matrix"
                             Mon_G := Date2DMY(PurchLine3_GT."Expected Receipt Date", 2);
                             MonText_G := Format(Mon_G);
                             if StrLen(MonText_G) = 1 then
-                                MonText_G := '0' + MonText_G;
+                                MonText_G := CopyStr('0' + MonText_G, 1, MaxStrLen(MonText_G));
                             Year_G := Date2DMY(PurchLine3_GT."Expected Receipt Date", 3);
                             LiefMon_G := MonText_G + '/' + CopyStr(Format(Year_G, 4), 3, 2);
                         end;
@@ -880,17 +880,14 @@ report 5079395 "BET FN NOS Order Matrix"
                         if (PurchLine3_GT.Type = PurchLine3_GT.Type::Item) and
                            Item_GT.Get(PurchLine3_GT."No.")
                         then
-                            ItemDesc_G := PurchLine3_GT.Description + ' ' + PurchLine3_GT."Description 2"
+                            ItemDesc_G := CopyStr(PurchLine3_GT.Description + ' ' + PurchLine3_GT."Description 2", 1, MaxStrLen(ItemDesc_G))
                         else
                             Clear(ItemDesc_G);
 
                         OldItem_G := PurchLine3_GT."No.";
                         OldSizeRun_G := PurchLine3_GT."BET FN Size Run";
-                        OldLoca_G := PurchLine3_GT."Location Code";
-                        OldColour_G := PurchLine3_GT."BET FN Colour";
-                        OldSize_G := PurchLine3_GT."BET FN Size";
                         OldDirectUnitCost_G := PurchLine3_GT."Direct Unit Cost";
-                        OldVendorItemNo_G := PurchLine3_GT."Vendor Item No.";
+                        OldVendorItemNo_G := CopyStr(PurchLine3_GT."Vendor Item No.", 1, MaxStrLen(OldVendorItemNo_G));
                         OldLineDiscountPerc_G := PurchLine3_GT."Line Discount %";
                     end;
 
@@ -907,10 +904,7 @@ report 5079395 "BET FN NOS Order Matrix"
                             CurrReport.Skip();
 
                         OldItem_G := '';
-                        OldLoca_G := '--';
                         OldSizeRun_G := '';
-                        OldSize_G := '--';
-                        OldColour_G := '--';
                         OldDirectUnitCost_G := 0;
                         p_G := 1;
                         Clear(OldVendorItemNo_G);
@@ -1097,14 +1091,13 @@ report 5079395 "BET FN NOS Order Matrix"
 
             trigger OnAfterGetRecord()
             begin
-                QtyTitlePrinted_G := false;
                 Clear(PosNo_G);
                 // Allgemeine Daten:
                 PurchName_G := '';
                 if ("Purchaser Code" <> '') and
                    (Purchaser_GT.Get("Purchaser Code"))
                 then
-                    PurchName_G := Purchaser_GT.Name
+                    PurchName_G := CopyStr(Purchaser_GT.Name, 1, MaxStrLen(PurchName_G))
                 else
                     Clear(PurchName_G);
 
@@ -1121,13 +1114,13 @@ report 5079395 "BET FN NOS Order Matrix"
                     IhrText_G := 'Ihre Art.-Nr.';
                 if "Shipment Method Code" <> '' then begin
                     ShipmMethod_GT.Get("Shipment Method Code");
-                    LieferBez_G := ShipmMethod_GT.Description;
+                    LieferBez_G := CopyStr(ShipmMethod_GT.Description, 1, MaxStrLen(LieferBez_G));
                 end;
                 ZahlBesch_G := '';
 
                 if "Payment Method Code" <> '' then begin
                     PaymMethod_GT.Get("Payment Method Code");
-                    ZahlBesch_G := PaymMethod_GT.Description;
+                    ZahlBesch_G := CopyStr(PaymMethod_GT.Description, 1, MaxStrLen(ZahlBesch_G));
                 end;
 
                 Clear(TransText_G);
@@ -1260,15 +1253,11 @@ report 5079395 "BET FN NOS Order Matrix"
         ShipmMethod_GT: Record "Shipment Method";
         Vendor_GT: Record Vendor;
         FormatAdr_GC: Codeunit "Format Address";
-        QtyTitlePrinted_G: Boolean;
         SendFax_G: Boolean;
         CurrencyText_G: Code[10];
-        OldLoca_G: Code[10];
-        OldSize_G: Code[10];
         OldSizeRun_G: Code[10];
         SizeMatrix_G: array[20] of Code[10];
         OldItem_G: Code[20];
-        OldColour_G: Code[35];
         TransDat_G: array[10] of Date;
         InvM_G: array[20] of Decimal;
         InvS_G: array[20] of Decimal;
@@ -1350,6 +1339,10 @@ report 5079395 "BET FN NOS Order Matrix"
         ShippingAgentText2_G: Text[80];
         VendorItemNo_G: Text[150];
 
+    /// <summary>
+    /// DefPurchHeader.
+    /// </summary>
+    /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
     procedure DefPurchHeader(PurchHeader_PT: Record "Purchase Header")
     begin
         PurchHeader_Gt := PurchHeader_PT;

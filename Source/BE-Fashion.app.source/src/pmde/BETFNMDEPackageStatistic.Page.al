@@ -126,11 +126,6 @@ page 5407694 "BET FN MDE Package Statistic"
         }
     }
 
-    trigger OnOpenPage()
-    begin
-        ActionEnabled_G := false;
-    end;
-
     var
         PackageHeader2_GT: Record "BET FN Package Header";
         PackageHeader_GT: Record "BET FN Package Header";
@@ -138,17 +133,19 @@ page 5407694 "BET FN MDE Package Statistic"
         Customer_GT: Record Customer;
         WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
         LogisticMgt_GC: Codeunit "BET FN General Scan Mgt";
-        ActionEnabled_G: Boolean;
         CustNo_G: Code[20];
         PQuantity_G: Decimal;
         PWeight_G: Decimal;
         TotalPQuantity_G: Decimal;
         TotalWeight_G: Decimal;
-        NumberOfLines_G: Integer;
         NumberOfPackage_G: Integer;
         CustFromCompany_G: Text[30];
 
 
+    /// <summary>
+    /// SetPackage.
+    /// </summary>
+    /// <param name="PackageNo_P">Code[20].</param>
     procedure SetPackage(PackageNo_P: Code[20])
     begin
         PackageHeader_GT.Get(PackageNo_P);
@@ -156,6 +153,9 @@ page 5407694 "BET FN MDE Package Statistic"
     end;
 
 
+    /// <summary>
+    /// CalculateValues.
+    /// </summary>
     procedure CalculateValues()
     begin
         PackageLine_GT.Reset();
@@ -163,7 +163,6 @@ page 5407694 "BET FN MDE Package Statistic"
         PackageLine_GT.CalcSums(Quantity);
         PQuantity_G := PackageLine_GT.Quantity;
         PWeight_G := PackageHeader_GT.Weight;
-        NumberOfLines_G := PackageLine_GT.Count;
 
         WarehouseShipmentHeader_GT.Get(PackageHeader_GT."Shipment No.");
         LogisticMgt_GC.GetCustNoForWhsShip(WarehouseShipmentHeader_GT, CustNo_G, CustFromCompany_G);

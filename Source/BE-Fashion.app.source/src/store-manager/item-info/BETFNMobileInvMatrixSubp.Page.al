@@ -479,8 +479,6 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
         TempInventoryMatrix_LTT.Copy(Rec, true);
         if TempInventoryMatrix_LTT.Get(Rec."Size Line No.") then
             ShowSize(TempInventoryMatrix_LTT);
-
-        StartDateKeepinStockQtyEditable_G := Rec."Line Type" = Rec."Line Type"::"Keep in Stock Quantities";
     end;
 
     trigger OnAfterGetRecord()
@@ -582,7 +580,6 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
         Field40Editable_G: Boolean;
         ItemsWithInventoryOnly_G: Boolean;
         LineTypeVisible: Boolean;
-        StartDateKeepinStockQtyEditable_G: Boolean;
         SizeCaption_G: array[40] of Code[20];
         BETFNTypeofSortingGlobal: Enum "BET FN Type of Sorting";
         StyleTxt_G: Text;
@@ -596,6 +593,17 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
         BETFNTypeofSortingGlobal := BETFNTypeofSorting;
     end;
 
+    /// <summary>
+    /// CallInventoryMatrixCreation.
+    /// </summary>
+    /// <param name="InventoryMatrix_PT">VAR Record "BET FN Inventory Matrix".</param>
+    /// <param name="ShowInventory_P">Boolean.</param>
+    /// <param name="ShowSale_P">Boolean.</param>
+    /// <param name="ShowPurchase_P">Boolean.</param>
+    /// <param name="ShowSalesOrder_P">Boolean.</param>
+    /// <param name="ShowPurchaseOrder_P">Boolean.</param>
+    /// <param name="ShowKeepInStockQty_P">Boolean.</param>
+    /// <param name="ShowWhsShipment_P">Boolean.</param>
     procedure CallInventoryMatrixCreation(var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; ShowInventory_P: Boolean; ShowSale_P: Boolean; ShowPurchase_P: Boolean; ShowSalesOrder_P: Boolean; ShowPurchaseOrder_P: Boolean; ShowKeepInStockQty_P: Boolean; ShowWhsShipment_P: Boolean)
     var
         CreateInventoryMatrix_LC: Codeunit "BET FN Create Inventory Matrix";
@@ -608,6 +616,10 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
         OnAfterCallInventoryMatrixCreation(InventoryMatrix_PT, Rec, ShowInventory_P, ShowSale_P, ShowPurchase_P, ShowSalesOrder_P, ShowPurchaseOrder_P, ShowKeepInStockQty_P, ShowWhsShipment_P);
     end;
 
+    /// <summary>
+    /// ShowSize.
+    /// </summary>
+    /// <param name="InvMatrix">Record "BET FN Inventory Matrix".</param>
     procedure ShowSize(InvMatrix: Record "BET FN Inventory Matrix")
     var
         RecRef_L: RecordRef;
@@ -622,6 +634,9 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
             SizeCaption_G[I_L] := '11,' + ConvertStr(InvMatrix."Size Run", ',', '.') + ',' + Format(I_L) + ',' + Format(RecRef_L.Field(29 + I_L));
     end;
 
+    /// <summary>
+    /// DeleteTmpLines.
+    /// </summary>
     procedure DeleteTmpLines()
     begin
         Rec.Reset();
@@ -631,6 +646,10 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
         end;
     end;
 
+    /// <summary>
+    /// GetTmpRec.
+    /// </summary>
+    /// <param name="InventoryMatrix_PT">VAR Record "BET FN Inventory Matrix".</param>
     procedure GetTmpRec(var InventoryMatrix_PT: Record "BET FN Inventory Matrix")
     begin
         InventoryMatrix_PT.DeleteAll();
@@ -644,11 +663,20 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
         InventoryMatrix_PT.Reset();
     end;
 
+    /// <summary>
+    /// GetTmpRecSingle.
+    /// </summary>
+    /// <param name="InventoryMatrix_PT">VAR Record "BET FN Inventory Matrix".</param>
     procedure GetTmpRecSingle(var InventoryMatrix_PT: Record "BET FN Inventory Matrix")
     begin
         InventoryMatrix_PT := Rec;
     end;
 
+    /// <summary>
+    /// CheckIfLineTypeEditable.
+    /// </summary>
+    /// <param name="InventoryMatrix_PT">VAR Record "BET FN Inventory Matrix".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckIfLineTypeEditable(var InventoryMatrix_PT: Record "BET FN Inventory Matrix"): Boolean
     begin
         if InventoryMatrix_PT."Line Type" <> InventoryMatrix_PT."Line Type"::"Keep in Stock Quantities" then
@@ -657,20 +685,31 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
             exit(true);
     end;
 
+    /// <summary>
+    /// SetItemsWithInventoryOnly.
+    /// </summary>
+    /// <param name="ItemsWithInventoryOnly_P">Boolean.</param>
     procedure SetItemsWithInventoryOnly(ItemsWithInventoryOnly_P: Boolean)
     begin
         ItemsWithInventoryOnly_G := ItemsWithInventoryOnly_P;
     end;
 
+    /// <summary>
+    /// PrintInventoryMatrix.
+    /// </summary>
     procedure PrintInventoryMatrix()
     var
         PrintItemInfomatrix_LR: Report "BET FN Print Invt Info Mtx";
     begin
-        PrintItemInfomatrix_LR.TypeToShow(Rec.GetFilter("Line Type"), Rec.GetFilter(Colour), Rec.GetFilter("Size Run"));
+        PrintItemInfomatrix_LR.TypeToShow(CopyStr(Rec.GetFilter("Line Type"), 1, 250), CopyStr(Rec.GetFilter(Colour), 1, 30), CopyStr(Rec.GetFilter("Size Run"), 1, 30));
         PrintItemInfomatrix_LR.FillInventoryMatrixTable(Rec);
         PrintItemInfomatrix_LR.RunModal();
     end;
 
+    /// <summary>
+    /// ColourForLineType.
+    /// </summary>
+    /// <returns>Return value of type Integer.</returns>
     procedure ColourForLineType(): Integer
     begin
         case Rec."Line Type" of
@@ -739,6 +778,9 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
         // ...FN ROP 12.06.18
     end;
 
+    /// <summary>
+    /// ShowDetails.
+    /// </summary>
     procedure ShowDetails()
     var
         PurchaseLine_LT: Record "Purchase Line";
@@ -812,6 +854,11 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
         end;
     end;
 
+    /// <summary>
+    /// GetCaptionClassValue.
+    /// </summary>
+    /// <param name="FieldNo_P">Integer.</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetCaptionClassValue(FieldNo_P: Integer): Text
     begin
         if SizeCaption_G[FieldNo_P] = '' then
@@ -820,12 +867,19 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
             exit(SizeCaption_G[FieldNo_P]);
     end;
 
+    /// <summary>
+    /// ActivateFirstLine.
+    /// </summary>
     procedure ActivateFirstLine()
     begin
         if Rec.FindFirst() then
             CurrPage.Activate();
     end;
 
+    /// <summary>
+    /// SetLineTypeVisible.
+    /// </summary>
+    /// <param name="LineTypeVisibleParam">Boolean.</param>
     procedure SetLineTypeVisible(LineTypeVisibleParam: Boolean)
     begin
         LineTypeVisible := LineTypeVisibleParam;

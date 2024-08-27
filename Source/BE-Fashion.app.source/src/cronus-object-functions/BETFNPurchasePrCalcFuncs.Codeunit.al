@@ -10,6 +10,10 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
     var
         PurchHeader_GT: Record "Purchase Header";
 
+    /// <summary>
+    /// SetPurchHeader_FN.
+    /// </summary>
+    /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
     procedure SetPurchHeader_FN(PurchHeader_PT: Record "Purchase Header")
     begin
         // beterna SKe 07.08.2019
@@ -17,6 +21,17 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
         PurchHeader_GT := PurchHeader_PT;
     end;
 
+    /// <summary>
+    /// GetPurchPrice_FN.
+    /// </summary>
+    /// <param name="PurchaseLine">VAR Record "Purchase Line".</param>
+    /// <param name="VendorCode">Code[20].</param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="ItemVariant">Record "Item Variant".</param>
+    /// <param name="CurrencyCode">Code[10].</param>
+    /// <param name="PriceDate">Date.</param>
+    /// <param name="UOMCode">Code[10].</param>
+    /// <param name="SeasonCode">Code[10].</param>
     procedure GetPurchPrice_FN(var PurchaseLine: Record "Purchase Line"; VendorCode: Code[20]; ItemNo: Code[20]; ItemVariant: Record "Item Variant"; CurrencyCode: Code[10]; PriceDate: Date; UOMCode: Code[10]; SeasonCode: Code[10])
     begin
         GetPurchasePriceV16(PurchaseLine, VendorCode, ItemNo, ItemVariant, CurrencyCode, PriceDate, UOMCode, SeasonCode);
@@ -25,6 +40,14 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
     /// <summary>
     /// Ermittlung des aktuellen Einkaufspreises für übergebene Parameter.
     /// </summary>
+    /// <param name="PurchaseLine">VAR Record "Purchase Line".</param>
+    /// <param name="VendorCode">Code[20].</param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="ItemVariantCode">Code[10].</param>
+    /// <param name="CurrencyCode">Code[10].</param>
+    /// <param name="PriceDate">Date.</param>
+    /// <param name="UOMCode">Code[10].</param>
+    /// <param name="SeasonCode">Code[10].</param>
     procedure GetPurchasePriceV16(var PurchaseLine: Record "Purchase Line"; VendorCode: Code[20]; ItemNo: Code[20]; ItemVariantCode: Code[10]; CurrencyCode: Code[10]; PriceDate: Date; UOMCode: Code[10]; SeasonCode: Code[10])
     var
         ItemVariant: Record "Item Variant";
@@ -40,6 +63,14 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
     /// <summary>
     /// Ermittlung des aktuellen Einkaufspreises für übergebene Parameter.
     /// </summary>
+    /// <param name="VendorCode">Code[20].</param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="ItemVariantCode">Code[10].</param>
+    /// <param name="CurrencyCode">Code[10].</param>
+    /// <param name="PriceDate">Date.</param>
+    /// <param name="UOMCode">Code[10].</param>
+    /// <param name="SeasonCode">Code[10].</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure GetPurchasePriceV16(VendorCode: Code[20]; ItemNo: Code[20]; ItemVariantCode: Code[10]; CurrencyCode: Code[10]; PriceDate: Date; UOMCode: Code[10]; SeasonCode: Code[10]): Decimal;
     var
         PurchaseLine: Record "Purchase Line";
@@ -63,37 +94,11 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
         if IsHandled then
             exit;
 
-        FillPurchaseLine(PurchaseLine, VendorCode, ItemNo, ItemVariant, CurrencyCode, PriceDate, UOMCode, SeasonCode);
+        FillPurchaseLine(PurchaseLine, VendorCode, ItemNo, ItemVariant, UOMCode, SeasonCode);
         FillPurchaseHeader(TempPurchaseHeader, VendorCode, CurrencyCode, PriceDate);
 
         PurchaseLine.SetPurchHeader(TempPurchaseHeader);
         UpdateUnitCost(PurchaseLine, TempPurchaseHeader);
-    end;
-
-    /// <summary>
-    /// Trigger price calculation on purchase line.
-    /// </summary>
-    /// <param name="PurchaseLine">target purchase line</param>
-    local procedure UpdateUnitCost(var PurchaseLine: Record "Purchase Line")
-    var
-        TempPurchaseHeader: Record "Purchase Header" temporary;
-        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
-        PriceType: Enum "Price Type";
-        LineWithPrice: Interface "Line With Price";
-        PriceCalculation: Interface "Price Calculation";
-        Line: Variant;
-    begin
-        // SKe 20.08.2021
-        // analog PurchaseLine.GetPriceCalculationHandler() - muss imitiert werden, da Purchase Header temp ist.
-        PurchaseLine.GetLineWithPrice(LineWithPrice);
-        LineWithPrice.SetLine(PriceType::Purchase, TempPurchaseHeader, PurchaseLine);
-        PriceCalculationMgt.GetHandler(LineWithPrice, PriceCalculation);
-
-        PriceCalculation.ApplyPrice(0);
-
-        // analog GetLineWithCalculatedPrice(PriceCalculation);
-        PriceCalculation.GetLine(Line);
-        PurchaseLine := Line;
     end;
 
     /// <summary>
@@ -125,7 +130,7 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
     /// <summary>
     /// Assigns all parameters to the corresponding purchase line fields.
     /// </summary>
-    local procedure FillPurchaseLine(var PurchaseLine: Record "Purchase Line"; VendorCode: Code[20]; ItemNo: Code[20]; ItemVariant: Record "Item Variant"; CurrencyCode: Code[10]; PriceDate: Date; UOMCode: Code[10]; SeasonCode: Code[10])
+    local procedure FillPurchaseLine(var PurchaseLine: Record "Purchase Line"; VendorCode: Code[20]; ItemNo: Code[20]; ItemVariant: Record "Item Variant"; UOMCode: Code[10]; SeasonCode: Code[10])
     begin
         // SKe 20.08.2021
         PurchaseLine.Reset();
@@ -164,6 +169,14 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
         TempPurchaseHeader."BET FN Order Type Variable" := PurchHeader_GT."BET FN Order Type Variable";
     end;
 
+    /// <summary>
+    /// GetAverageUnitCost_FN.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="VariantCode_P">Code[10].</param>
+    /// <param name="Location_P">Code[10].</param>
+    /// <param name="DateFilter_P">Text[50].</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure GetAverageUnitCost_FN(ItemNo_P: Code[20]; VariantCode_P: Code[10]; Location_P: Code[10]; DateFilter_P: Text[50]): Decimal
     var
         Item_LT: Record Item;

@@ -6,6 +6,13 @@ codeunit 5138670 "BET FN User Setup Mgt Funcs"
 {
 
 
+    /// <summary>
+    /// CheckUserLocationCentralWhseWholeSale_FN.
+    /// </summary>
+    /// <param name="UserCode_P">Code[50].</param>
+    /// <param name="UserLocation_P">VAR Code[10].</param>
+    /// <param name="SalesUserRespCenter_P">VAR Code[10].</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure CheckUserLocationCentralWhseWholeSale_FN(UserCode_P: Code[50]; var UserLocation_P: Code[10]; var SalesUserRespCenter_P: Code[10]; var IsHandled_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

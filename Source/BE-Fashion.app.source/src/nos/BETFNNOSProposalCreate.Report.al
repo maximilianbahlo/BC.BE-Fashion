@@ -116,6 +116,12 @@ report 5079387 "BET FN NOS Proposal Create"
         Counter: Integer;
         "Sum": Integer;
 
+    /// <summary>
+    /// CheckVariantExists.
+    /// </summary>
+    /// <param name="LotLineLoc">Record "BET FN NOS Proposal Line".</param>
+    /// <param name="FieldNoLoc">Integer.</param>
+    /// <returns>Return variable ItemVarCode of type Code[10].</returns>
     procedure CheckVariantExists(LotLineLoc: Record "BET FN NOS Proposal Line"; FieldNoLoc: Integer) ItemVarCode: Code[10]
     var
         LotSizeLineLoc: Record "BET FN NOS Proposal Line";
@@ -150,6 +156,13 @@ report 5079387 "BET FN NOS Proposal Create"
         end;
     end;
 
+    /// <summary>
+    /// CreateLine.
+    /// </summary>
+    /// <param name="Loca_PT">Record Location.</param>
+    /// <param name="ItemVar_PT">Record "Item Variant".</param>
+    /// <param name="NOSPropHead_PT">Record "BET FN NOS Proposal Header".</param>
+    /// <param name="Qty_P">Decimal.</param>
     procedure CreateLine(Loca_PT: Record Location; ItemVar_PT: Record "Item Variant"; NOSPropHead_PT: Record "BET FN NOS Proposal Header"; Qty_P: Decimal)
     var
         KeepInStock_LT: Record "BET FN Keep In Stock Qties";

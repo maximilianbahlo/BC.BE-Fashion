@@ -127,6 +127,10 @@ table 5407683 "BET FN Picking Carriage Line"
         ColorFunctions_GC: Codeunit "BET FN Colour Functions FN";
         PickingCarriageFunctions_GC: Codeunit "BET FN Picking Carriage Funcs";
 
+    /// <summary>
+    /// ValidateColour.
+    /// </summary>
+    /// <param name="Color_P">Integer.</param>
     procedure ValidateColour(Color_P: Integer)
     var
         PictureOutStream: OutStream;

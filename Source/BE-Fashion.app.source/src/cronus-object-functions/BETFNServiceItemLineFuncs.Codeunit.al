@@ -5,6 +5,10 @@
 codeunit 5232560 "BET FN Service Item Line Funcs"
 {
 
+    /// <summary>
+    /// SetVendorItemNoToUppercase.
+    /// </summary>
+    /// <param name="ServiceItemLine_PT">VAR Record "Service Item Line".</param>
     [Obsolete('#30470', '23.4')]
     procedure SetVendorItemNoToUppercase(var ServiceItemLine_PT: Record "Service Item Line")
     begin

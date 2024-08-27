@@ -93,6 +93,9 @@ codeunit 5079291 "BET FN Checklist Mgt"
     #endregion [store-manager]
 
 
+    /// <summary>
+    /// RegisterManualSetups.
+    /// </summary>
     procedure RegisterManualSetups()
     var
         GuidedExperience: Codeunit "Guided Experience";

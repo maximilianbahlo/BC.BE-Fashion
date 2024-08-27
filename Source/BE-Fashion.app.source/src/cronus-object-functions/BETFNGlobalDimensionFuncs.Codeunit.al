@@ -6,6 +6,12 @@ codeunit 5079404 "BET FN Global Dimension Funcs"
 {
 
 
+    /// <summary>
+    /// UpdateLocationGlobalDimCode_FN.
+    /// </summary>
+    /// <param name="GlobalDimCodeNo_P">Integer.</param>
+    /// <param name="LocationCode_P">Code[20].</param>
+    /// <param name="NewDimValue_P">Code[20].</param>
     procedure UpdateLocationGlobalDimCode_FN(GlobalDimCodeNo_P: Integer; LocationCode_P: Code[20]; NewDimValue_P: Code[20])
     var
         Location_LT: Record Location;
@@ -23,6 +29,13 @@ codeunit 5079404 "BET FN Global Dimension Funcs"
         end;
     end;
 
+    /// <summary>
+    /// CallUpdateLocationGlobalDimCode.
+    /// </summary>
+    /// <param name="GlobalDimCodeNo">Integer.</param>
+    /// <param name="TableID">Integer.</param>
+    /// <param name="AccNo">Code[20].</param>
+    /// <param name="NewDimValue">Code[20].</param>
     procedure CallUpdateLocationGlobalDimCode(GlobalDimCodeNo: Integer; TableID: Integer; AccNo: Code[20]; NewDimValue: Code[20])
     begin
         // beterna USC 01.02.2018

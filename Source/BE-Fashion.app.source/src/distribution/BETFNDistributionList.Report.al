@@ -330,7 +330,6 @@ report 5079310 "BET FN Distribution List"
             begin
                 // if FirstPagePrinted_G then
                 // CurrReport.NewPage;
-                FirstPagePrinted_G := true;
 
                 CompInfo_GT.Get();
                 if not ColourAssi_GT.Get("Item No.", Colour) then
@@ -373,7 +372,6 @@ report 5079310 "BET FN Distribution List"
         ColourAssi_GT: Record "BET FN Colours Assigned";
         SizeLine_GT: Record "BET FN Distribution Line Purch";
         CompInfo_GT: Record "Company Information";
-        FirstPagePrinted_G: Boolean;
         CompanyCaptionLbl: Label 'Company';
         CurrReport_PAGENOCaptionLbl: Label 'Page';
         Distibution_ListCaptionLbl: Label 'Distibution List';

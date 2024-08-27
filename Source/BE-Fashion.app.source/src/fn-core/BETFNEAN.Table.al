@@ -42,7 +42,7 @@ table 5079220 "BET FN EAN"
                 if Code = '' then begin
                     FashSetup_GT.Get();
                     FashSetup_GT.TestField(FashSetup_GT."EAN Codes");
-                    if NoSeries.AreRelated(FashSetup_GT."EAN Codes", xRec."Vendor Item No. 50") then
+                    if NoSeries.AreRelated(FashSetup_GT."EAN Codes", CopyStr(xRec."Vendor Item No. 50", 1, 20)) then
                         "No. Series" := xRec."No. Series"
                     else
                         "No. Series" := FashSetup_GT."EAN Codes";
@@ -67,7 +67,7 @@ table 5079220 "BET FN EAN"
                 "Item Category Code" := Item_GT."Item Category Code";
                 "Vendor No." := Item_GT."Vendor No.";
 #pragma warning disable AL0432
-                "Vendor Item No." := Item_GT."Vendor Item No.";
+                "Vendor Item No." := CopyStr(Item_GT."Vendor Item No.", 1, MaxStrLen("Vendor Item No."));
 #pragma warning restore AL0432
                 "Vendor Item No. 50" := Item_GT."Vendor Item No.";
                 Description := Item_GT.Description;
@@ -531,6 +531,9 @@ table 5079220 "BET FN EAN"
             Item_GT.Get("Item No.");
     end;
 
+    /// <summary>
+    /// GetItemUnitOfMeasure.
+    /// </summary>
     procedure GetItemUnitOfMeasure()
     begin
         GetItem();
@@ -542,6 +545,10 @@ table 5079220 "BET FN EAN"
                 ItemUnitOfMeasure_GT.Get(Item_GT."No.", Item_GT."Base Unit of Measure");
     end;
 
+    /// <summary>
+    /// VerifyItem.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure VerifyItem(): Boolean
     var
         ItemIdent_LT: Record "BET FN EAN";
@@ -556,13 +563,18 @@ table 5079220 "BET FN EAN"
             exit(true);
     end;
 
+    /// <summary>
+    /// AssistEdit.
+    /// </summary>
+    /// <param name="OldEAN_PT">Record "BET FN EAN".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure AssistEdit(OldEAN_PT: Record "BET FN EAN"): Boolean
     begin
         EAN2_GT.Reset();
         EAN2_GT := Rec;
         FashSetup_GT.Get();
         FashSetup_GT.TestField("EAN Codes");
-        if NoSeries.LookupRelatedNoSeries(FashSetup_GT."EAN Codes", OldEAN_PT."Vendor Item No. 50", EAN2_GT."Vendor Item No. 50")
+        if NoSeries.LookupRelatedNoSeries(FashSetup_GT."EAN Codes", CopyStr(OldEAN_PT."Vendor Item No. 50", 1, 20), EAN2_GT."Vendor Item No. 50")
         then begin
             FashSetup_GT.Get();
             FashSetup_GT.TestField("EAN Codes");
@@ -573,17 +585,27 @@ table 5079220 "BET FN EAN"
 
     end;
 
+    /// <summary>
+    /// CreateNewEAN.
+    /// </summary>
     procedure CreateNewEAN()
     var
         EANAlreadyExistsErr: Label 'EAN %1 already exists.', Comment = '%1';
     begin
-        Code := CreateEAN_GC.CreateNewEAN(Code);
+        Code := CreateEAN_GC.CreateNewEAN(CopyStr(Code, 1, 12));
         EAN2_GT.Reset();
         EAN2_GT.SetRange(EAN2_GT.Code, Code);
         if EAN2_GT.Find('-') then
             Error(EANAlreadyExistsErr, Code);
     end;
 
+    /// <summary>
+    /// GetEAN_FN.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="ItemVariantCode_P">Code[10].</param>
+    /// <param name="EAN_PT">VAR Record "BET FN EAN".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetEAN_FN(ItemNo_P: Code[20]; ItemVariantCode_P: Code[10]; var EAN_PT: Record "BET FN EAN"): Boolean
     begin
         // BEDAV SF 22.02.16

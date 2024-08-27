@@ -412,6 +412,9 @@ page 5232557 "BET FN Advice"
         VendorInvoiceNoEditable: Boolean;
         VendorShipmentNoEditable: Boolean;
 
+    /// <summary>
+    /// SetFieldProperties.
+    /// </summary>
     procedure SetFieldProperties()
     begin
         if not Rec."Automatically created" then begin
@@ -431,6 +434,11 @@ page 5232557 "BET FN Advice"
         end;
     end;
 
+    /// <summary>
+    /// SetCommentExists.
+    /// </summary>
+    /// <param name="AdviceHeader_PT">Record "BET FN Advice Header".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure SetCommentExists(AdviceHeader_PT: Record "BET FN Advice Header"): Boolean
     var
         AdviceLine_LT: Record "BET FN Advice Line";

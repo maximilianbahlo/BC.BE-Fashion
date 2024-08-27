@@ -4,6 +4,11 @@
 /// </summary>
 codeunit 5079317 "BET FN Report Selection Funcs"
 {
+    /// <summary>
+    /// SetUsageFilterForSalesExt.
+    /// </summary>
+    /// <param name="ReportSelections">VAR Record "Report Selections".</param>
+    /// <param name="ReportUsage2">Option.</param>
     procedure SetUsageFilterForSalesExt(var ReportSelections: Record "Report Selections"; ReportUsage2: Option)
     begin
         case ReportUsage2 of
@@ -18,6 +23,11 @@ codeunit 5079317 "BET FN Report Selection Funcs"
         end;
     end;
 
+    /// <summary>
+    /// InitUsageFilterForSalesExt.
+    /// </summary>
+    /// <param name="ReportUsage">Enum "Report Selection Usage".</param>
+    /// <param name="ReportUsage2">VAR Enum "Report Selection Usage Sales".</param>
     procedure InitUsageFilterForSalesExt(ReportUsage: Enum "Report Selection Usage"; var ReportUsage2: Enum "Report Selection Usage Sales")
     begin
         case ReportUsage of

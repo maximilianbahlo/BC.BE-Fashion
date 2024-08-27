@@ -262,7 +262,7 @@ page 5079310 "BET FN Item Distribution"
 
                     trigger OnAction()
                     var
-                    ConfirmManagement: Codeunit "Confirm Management";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         ChangeOrderQtyQst: Label 'Change order quantities?';
                     begin
                         Clear(ItemDistributionMgt_GC);
@@ -430,18 +430,6 @@ page 5079310 "BET FN Item Distribution"
         Editable_G: Boolean;
         RestEnabled_G: Boolean;
         UseAssignedColours: Boolean;
-
-    local procedure DeleteLines()
-    var
-        DistributionLine_LT: Record "BET FN Distribution Line Purch";
-    begin
-        Rec.TestField(Stored, false);
-
-        DistributionLine_LT.Reset();
-        DistributionLine_LT.SetRange("Allocation Type", Rec."Allocation Type");
-        DistributionLine_LT.SetRange("Distribution No.", Rec."No.");
-        DistributionLine_LT.DeleteAll();
-    end;
 
     local procedure SetEditable()
     var

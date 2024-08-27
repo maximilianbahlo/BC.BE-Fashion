@@ -77,6 +77,10 @@ page 5407693 "BET FN MDE Warehouse Stats Dtl"
         ColourAttention: Boolean;
 
 
+    /// <summary>
+    /// SetWhseShipmentHeader.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">Record "Warehouse Shipment Header".</param>
     procedure SetWhseShipmentHeader(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     begin
         WarehouseShipmentHeader_GT := WarehouseShipmentHeader_PT;

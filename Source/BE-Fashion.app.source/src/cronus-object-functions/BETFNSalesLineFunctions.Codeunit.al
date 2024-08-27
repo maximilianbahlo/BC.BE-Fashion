@@ -30,6 +30,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
+    /// <summary>
+    /// AssignHeaderValues_FN.
+    /// </summary>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    /// <param name="SalesHeader">Record "Sales Header".</param>
     procedure AssignHeaderValues_FN(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
     begin
         // beterna USC 01.02.2018
@@ -53,6 +58,12 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesLine."BET FN Due Date" := SalesHeader."Due Date";  // beterna USC 28.11.17 #1049
     end;
 
+    /// <summary>
+    /// CalcSumQtiesCanceled_FN.
+    /// </summary>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="Quantity_P">VAR Decimal.</param>
+    /// <param name="Amount_P">VAR Decimal.</param>
     procedure CalcSumQtiesCanceled_FN(SalesHeader_PT: Record "Sales Header"; var Quantity_P: Decimal; var Amount_P: Decimal)
     var
         SalesLine_LT: Record "Sales Line";
@@ -70,6 +81,10 @@ codeunit 5079401 "BET FN Sales Line Functions"
             until SalesLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// ExplodeLot_FN.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
     procedure ExplodeLot_FN(var SalesLine_PT: Record "Sales Line")
     var
         LotDetailLine_LT: Record "BET FN Lot Detail Line";
@@ -124,6 +139,10 @@ codeunit 5079401 "BET FN Sales Line Functions"
         end;
     end;
 
+    /// <summary>
+    /// RemoveLotCode_FN.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
     procedure RemoveLotCode_FN(var SalesLine_PT: Record "Sales Line")
     var
         SalesLine_LT: Record "Sales Line";
@@ -145,6 +164,10 @@ codeunit 5079401 "BET FN Sales Line Functions"
             until SalesLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// UpdateLotQuantity_FN.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
     procedure UpdateLotQuantity_FN(var SalesLine_PT: Record "Sales Line")
     var
         SalesLine_LT: Record "Sales Line";
@@ -165,6 +188,16 @@ codeunit 5079401 "BET FN Sales Line Functions"
             until SalesLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// GetItemVariant_FN.
+    /// </summary>
+    /// <param name="ItemVariant_PT">VAR Record "Item Variant".</param>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <param name="SizeRunCode_P">Code[10].</param>
+    /// <param name="SizeCode_P">Code[10].</param>
+    /// <param name="ColourCode_P">Code[35].</param>
+    /// <param name="ThrowError_P">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetItemVariant_FN(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var
         MultipleVariantsErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1, %2, %3, %4, %5, %6, %7, %8';
@@ -191,13 +224,18 @@ codeunit 5079401 "BET FN Sales Line Functions"
                 exit(false);
     end;
 
+    /// <summary>
+    /// GetEAN_FN.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetEAN_FN(var SalesLine_PT: Record "Sales Line"): Boolean
     var
         EAN_LT: Record "BET FN EAN";
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeGetEANFromSalesLine(SalesLine_PT,IsHandled);
+        OnBeforeGetEANFromSalesLine(SalesLine_PT, IsHandled);
         if IsHandled then
             exit;
 
@@ -211,6 +249,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
+    /// <summary>
+    /// QtyChangeCheckWhse_FN.
+    /// </summary>
+    /// <param name="OrigSalesLine_PT">Record "Sales Line".</param>
+    /// <param name="SalesLine_PT">Record "Sales Line".</param>
     procedure QtyChangeCheckWhse_FN(OrigSalesLine_PT: Record "Sales Line"; SalesLine_PT: Record "Sales Line")
     var
         WhseShpmtLine_LT: Record "Warehouse Shipment Line";
@@ -276,6 +319,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
         //         Error(QualityCouldNotBeReducedErr);
     end;
 
+    /// <summary>
+    /// FindLastInvoicePrice_FN.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure FindLastInvoicePrice_FN(var SalesLine_PT: Record "Sales Line"): Boolean
     var
         SalesHeader_LT: Record "Sales Header";
@@ -321,6 +369,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
         end;
     end;
 
+    /// <summary>
+    /// CallGetSingleFashionAttributesForItemNo.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure CallGetSingleFashionAttributesForItemNo(var SalesLine_PT: Record "Sales Line"; CurrFieldNo_P: Integer)
     begin
         // beterna SKe 18.09.2019
@@ -329,6 +382,10 @@ codeunit 5079401 "BET FN Sales Line Functions"
             GetSingleFashionAttributes_FN(SalesLine_PT);
     end;
 
+    /// <summary>
+    /// GetSingleFashionAttributes_FN.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
     procedure GetSingleFashionAttributes_FN(var SalesLine_PT: Record "Sales Line")
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -343,12 +400,12 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
         ItemVariant_LT.Reset();
         ItemVariant_LT.SetRange("Item No.", SalesLine_PT."No.");
-        if ItemVariant_LT.FindFirst() and (ItemVariant_LT.Next() = 0) then
+        if ItemVariant_LT.Find('-') and (ItemVariant_LT.Next() = 0) then
             SalesLine_PT.Validate("Variant Code", ItemVariant_LT.Code)
         else begin
             ColoursAssigned_LT.Reset();
             ColoursAssigned_LT.SetRange("Item No.", SalesLine_PT."No.");
-            if ColoursAssigned_LT.FindFirst() and (ColoursAssigned_LT.Next() = 0) then
+            if ColoursAssigned_LT.Find('-') and (ColoursAssigned_LT.Next() = 0) then
                 SalesLine_PT.Validate("BET FN Colour", ColoursAssigned_LT."Colour Code");
 
             SizeRunsAssigned_LT.Reset();
@@ -358,12 +415,18 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
                 SizesAssigned_LT.Reset();
                 SizesAssigned_LT.SetRange("Size Run", SizeRunsAssigned_LT."Size Run");
-                if SizesAssigned_LT.FindFirst() and (SizesAssigned_LT.Next() = 0) then
+                if SizesAssigned_LT.Find('-') and (SizesAssigned_LT.Next() = 0) then
                     SalesLine_PT.Validate("BET FN Size", SizesAssigned_LT.Size);
             end;
         end;
     end;
 
+    /// <summary>
+    /// GetUnitCost_FN.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure GetUnitCost_FN(var SalesLine_PT: Record "Sales Line"; CurrFieldNo_P: Integer; var IsHandled_P: Boolean)
     var
         KeyDataCalcMgt_LC: Codeunit "BET FN Key Data Calculate Mgt";
@@ -381,6 +444,10 @@ codeunit 5079401 "BET FN Sales Line Functions"
         end;
     end;
 
+    /// <summary>
+    /// CalcUnitCostConsignment.
+    /// </summary>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
     procedure CalcUnitCostConsignment(var SalesLine: Record "Sales Line")
     var
         Currency: Record Currency;
@@ -422,6 +489,10 @@ codeunit 5079401 "BET FN Sales Line Functions"
             SalesLine.Validate("Unit Cost (LCY)", UnitCost);
     end;
 
+    /// <summary>
+    /// MatrixOpenPrefacing_FN.
+    /// </summary>
+    /// <param name="SalesLine_PT">Record "Sales Line".</param>
     procedure MatrixOpenPrefacing_FN(SalesLine_PT: Record "Sales Line")
     var
         MatrixLine_LT: Record "BET FN Sales Line Matrix";
@@ -438,6 +509,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
         Clear(SalesLineMatrix_LP);
     end;
 
+    /// <summary>
+    /// CheckAvailabilityInSalesOrderLine_FN.
+    /// </summary>
+    /// <param name="SalesLine_PT">Record "Sales Line".</param>
+    /// <param name="CurrFieldNo_P">Integer.</param>
     procedure CheckAvailabilityInSalesOrderLine_FN(SalesLine_PT: Record "Sales Line"; CurrFieldNo_P: Integer)
     var
         OrderType_LT: Record "BET FN Order Type";
@@ -494,6 +570,12 @@ codeunit 5079401 "BET FN Sales Line Functions"
             Error(AvailableQuantityErr, SalesLine_PT."No.", SalesLine_PT."Variant Code", AvailQty_L);
     end;
 
+    /// <summary>
+    /// ProvManualChange_FN.
+    /// </summary>
+    /// <param name="SalesLine_PT">Record "Sales Line".</param>
+    /// <param name="NewCommis_P">Decimal.</param>
+    /// <returns>Return variable Changed_L of type Boolean.</returns>
     procedure ProvManualChange_FN(SalesLine_PT: Record "Sales Line"; NewCommis_P: Decimal) Changed_L: Boolean
     var
         DocCommissionLine_LT: Record "BET FN Document Commission Ln";
@@ -526,6 +608,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
         until DocCommissionLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// ChangeWhseShipmentDateOnSalesLines_FN.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="NewWhsShipmentDate_P">Date.</param>
     procedure ChangeWhseShipmentDateOnSalesLines_FN(var SalesLine_PT: Record "Sales Line"; NewWhsShipmentDate_P: Date)
     begin
         // beterna KWE 06.08.2019
@@ -537,6 +624,10 @@ codeunit 5079401 "BET FN Sales Line Functions"
         until SalesLine_PT.Next() = 0;
     end;
 
+    /// <summary>
+    /// ChangeReturnReason_FN.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
     procedure ChangeReturnReason_FN(var SalesLine_PT: Record "Sales Line")
     var
         ReturnReason_LT: Record "Return Reason";
@@ -566,6 +657,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
         until SalesLine_PT.Next() = 0;
     end;
 
+    /// <summary>
+    /// GetWeights_FN.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="Item_PT">Record Item.</param>
     procedure GetWeights_FN(var SalesLine_PT: Record "Sales Line"; Item_PT: Record Item)
     var
         ItemVariant_LT: Record "Item Variant";
@@ -591,6 +687,10 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
+    /// <summary>
+    /// SetModificationFieldsOnSalesLine_FN.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
     [Obsolete('#15009 Pending removal - fields will be replaced with System fields', '22.4')]
     procedure SetModificationFieldsOnSalesLine_FN(var SalesLine_PT: Record "Sales Line")
     begin
@@ -601,6 +701,12 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesLine_PT."BET FN Last Modification Time" := Time();
     end;
 
+    /// <summary>
+    /// CalcShipmentDate.
+    /// </summary>
+    /// <param name="SalesHeader_PT">Record "Sales Header".</param>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure CalcShipmentDate(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; var IsHandled_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -615,6 +721,10 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
+    /// <summary>
+    /// CreateDIMOfLocation.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
     [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
     procedure CreateDIMOfLocation(var SalesLine_PT: Record "Sales Line")
     var
@@ -629,6 +739,10 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesLine_PT.CreateDim(DimSource);
     end;
 
+    /// <summary>
+    /// ResetAmountLCY.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
     procedure ResetAmountLCY(var SalesLine_PT: Record "Sales Line")
     begin
         // beterna SKe 11.09.2019
@@ -637,6 +751,10 @@ codeunit 5079401 "BET FN Sales Line Functions"
             SalesLine_PT."BET FN Amount LCY" := 0;
     end;
 
+    /// <summary>
+    /// CalcAmountLCY.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
     procedure CalcAmountLCY(var SalesLine_PT: Record "Sales Line")
     var
         Currency_LT: Record Currency;
@@ -666,6 +784,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
+    /// <summary>
+    /// UpdCanceledAmountLCY_FN.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure UpdCanceledAmountLCY_FN(var SalesLine_PT: Record "Sales Line"): Decimal
     var
         Currency_LT: Record Currency;
@@ -704,6 +827,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
+    /// <summary>
+    /// CalcCanceledAmountLCY_FN.
+    /// </summary>
+    /// <param name="SalesLineSave_PT">Record "Sales Line".</param>
+    /// <returns>Return value of type Decimal.</returns>
     procedure CalcCanceledAmountLCY_FN(SalesLineSave_PT: Record "Sales Line"): Decimal
     var
         Currency_LT: Record Currency;
@@ -735,6 +863,10 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
+    /// <summary>
+    /// CalcRealizedGrossSalesPrice_FN.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
     procedure CalcRealizedGrossSalesPrice_FN(var SalesLine_PT: Record "Sales Line")
     var
         Currency_LT: Record Currency;
@@ -790,6 +922,10 @@ codeunit 5079401 "BET FN Sales Line Functions"
         end;
     end;
 
+    /// <summary>
+    /// SetBlockOrderQuantity.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
     [Obsolete('replaced by BETFNBlockOrderMgt.SetBlockOrderQuantity()', '23.1')]
     procedure SetBlockOrderQuantity(var SalesLine_PT: Record "Sales Line")
     var
@@ -799,6 +935,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     end;
 
+    /// <summary>
+    /// VerifyFashionAttributes_FN.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="CalledByFieldNo_P">Integer.</param>
     procedure VerifyFashionAttributes_FN(var SalesLine_PT: Record "Sales Line"; CalledByFieldNo_P: Integer)
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -862,12 +1003,17 @@ codeunit 5079401 "BET FN Sales Line Functions"
         OnAfterVerifyFashionAttributes_FN(SalesLine_PT, CalledByFieldNo_P);
     end;
 
+    /// <summary>
+    /// SetEANCode.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="xSalesLine_PT">Record "Sales Line".</param>
     procedure SetEANCode(var SalesLine_PT: Record "Sales Line"; xSalesLine_PT: Record "Sales Line")
     var
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeSetEANCode(SalesLine_PT,xSalesLine_PT,IsHandled);
+        OnBeforeSetEANCode(SalesLine_PT, xSalesLine_PT, IsHandled);
         if IsHandled then
             exit;
 
@@ -879,6 +1025,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
         GetEAN_FN(SalesLine_PT);
     end;
 
+    /// <summary>
+    /// InitOutstandingAmount_FN.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="Currency_PT">Record Currency.</param>
     procedure InitOutstandingAmount_FN(var SalesLine_PT: Record "Sales Line"; Currency_PT: Record Currency)
     begin
         // beterna SKe 18.09.2019
@@ -894,6 +1045,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
                 Currency_PT."Amount Rounding Precision"));
     end;
 
+    /// <summary>
+    /// CopyFromItem_FN.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="Item_PT">Record Item.</param>
     procedure CopyFromItem_FN(var SalesLine_PT: Record "Sales Line"; Item_PT: Record Item)
     begin
         // beterna SKe 18.09.2019
@@ -917,6 +1073,10 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesLine_PT."BET FN FDim10" := Item_PT."BET FN FDim10";
     end;
 
+    /// <summary>
+    /// CallSetIsInnerCompanyPosting.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
     procedure CallSetIsInnerCompanyPosting(var SalesLine_PT: Record "Sales Line")
     var
         SalesHeader_LT: Record "Sales Header";
@@ -928,6 +1088,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
         InnercompanyPostingMgt_LC.SetIsInnerCompanyPostingOnSalesLine(SalesHeader_LT, SalesLine_PT, 1);
     end;
 
+    /// <summary>
+    /// GetUnitPriceForReturnOrder.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure GetUnitPriceForReturnOrder(var SalesLine_PT: Record "Sales Line"; var IsHandled_P: Boolean)
     begin
         // beterna SKe 18.09.2019
@@ -938,6 +1103,10 @@ codeunit 5079401 "BET FN Sales Line Functions"
                 IsHandled_P := true;
     end;
 
+    /// <summary>
+    /// TestStatusOpen.
+    /// </summary>
+    /// <param name="SalesLine_PT">VAR Record "Sales Line".</param>
     procedure TestStatusOpen(var SalesLine_PT: Record "Sales Line")
     begin
         // beterna CLi 20.05.2022
@@ -945,6 +1114,10 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesLine_PT.TestStatusOpen();
     end;
 
+    /// <summary>
+    /// SkipUpdateDates.
+    /// </summary>
+    /// <param name="IsHandled_P">VAR Boolean.</param>
     procedure SkipUpdateDates(var IsHandled_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -958,6 +1131,12 @@ codeunit 5079401 "BET FN Sales Line Functions"
             IsHandled_P := true;
     end;
 
+    /// <summary>
+    /// CheckSeasonInSalesLine.
+    /// </summary>
+    /// <param name="SalesLine_PT">Record "Sales Line".</param>
+    /// <param name="ThrowError_P">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckSeasonInSalesLine(SalesLine_PT: Record "Sales Line"; ThrowError_P: Boolean): Boolean
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";

@@ -6,6 +6,10 @@ codeunit 5138718 "BET FN Warehouse Ee Funcs"
 {
 
 
+    /// <summary>
+    /// CreateWhseEmployee_FN.
+    /// </summary>
+    /// <param name="WarehouseEmployee_PT">Record "Warehouse Employee".</param>
     procedure CreateWhseEmployee_FN(WarehouseEmployee_PT: Record "Warehouse Employee")
     var
         User_LT: Record User;

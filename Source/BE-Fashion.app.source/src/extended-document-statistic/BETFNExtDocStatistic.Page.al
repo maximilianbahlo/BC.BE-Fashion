@@ -1,3 +1,6 @@
+/// <summary>
+/// Page BET FN Ext. Doc. Statistic (ID 5594135).
+/// </summary>
 page 5594135 "BET FN Ext. Doc. Statistic"
 {
     // version FN,EDS
@@ -378,6 +381,10 @@ page 5594135 "BET FN Ext. Doc. Statistic"
         Rec.CheckGrouping(Groups_P);
     end;
 
+    /// <summary>
+    /// SetSourceDoc.
+    /// </summary>
+    /// <param name="SourceDocument_PT">Variant.</param>
     procedure SetSourceDoc(SourceDocument_PT: Variant)
     var
         PurchHeader_LT: Record "Purchase Header";

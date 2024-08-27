@@ -9,6 +9,10 @@ codeunit 5138638 "BET FN Export Planning Result"
     var
         ExportingPlanningDataLbl: Label 'Exporting Planning data';
 
+    /// <summary>
+    /// ExportDocument.
+    /// </summary>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     procedure ExportDocument(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
@@ -114,6 +118,12 @@ codeunit 5138638 "BET FN Export Planning Result"
         OnBeforeExportCheckValues(BETFNPlanningValueCube, CheckResult);
     end;
 
+    /// <summary>
+    /// SetFilters.
+    /// </summary>
+    /// <param name="PlanCube_PT">Record "BET FN Planning Value Cube".</param>
+    /// <param name="PlanDocLevel_PT">Record "BET FN Planning Document Level".</param>
+    /// <param name="RREntry_P">VAR RecordRef.</param>
     procedure SetFilters(PlanCube_PT: Record "BET FN Planning Value Cube"; PlanDocLevel_PT: Record "BET FN Planning Document Level"; var RREntry_P: RecordRef)
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -174,6 +184,13 @@ codeunit 5138638 "BET FN Export Planning Result"
         RREntry_P.SetView('WHERE(' + FilterText_L + ')');
     end;
 
+    /// <summary>
+    /// TransferIndexToEntry.
+    /// </summary>
+    /// <param name="PlanCube_PT">Record "BET FN Planning Value Cube".</param>
+    /// <param name="PlanDocLevel_PT">Record "BET FN Planning Document Level".</param>
+    /// <param name="RREntry_P">VAR RecordRef.</param>
+    /// <param name="EntryNo_P">Integer.</param>
     procedure TransferIndexToEntry(PlanCube_PT: Record "BET FN Planning Value Cube"; PlanDocLevel_PT: Record "BET FN Planning Document Level"; var RREntry_P: RecordRef; EntryNo_P: Integer)
     var
         PlanDoc_LT: Record "BET FN Planning Document";
@@ -222,6 +239,12 @@ codeunit 5138638 "BET FN Export Planning Result"
         FREntry_L.Value(EntryNo_P);
     end;
 
+    /// <summary>
+    /// TransferValuesToEntry.
+    /// </summary>
+    /// <param name="PlanCube_PT">Record "BET FN Planning Value Cube".</param>
+    /// <param name="RREntry_P">VAR RecordRef.</param>
+    /// <param name="PlanDoc_PT">Record "BET FN Planning Document".</param>
     procedure TransferValuesToEntry(PlanCube_PT: Record "BET FN Planning Value Cube"; var RREntry_P: RecordRef; PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanningEntry_LT: Record "BET FN Planning Entry (DWH)";

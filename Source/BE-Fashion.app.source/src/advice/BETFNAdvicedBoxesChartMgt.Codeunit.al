@@ -11,11 +11,18 @@ codeunit 5407513 "BET FN Adviced Boxes Chart Mgt"
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         TotalBoxesTxt: Label 'Total No. of Boxes';
 
+    /// <summary>
+    /// OnInitPage.
+    /// </summary>
     procedure OnInitPage()
     begin
         GetChartSetupForCurrentUser();
     end;
 
+    /// <summary>
+    /// UpdateChart.
+    /// </summary>
+    /// <param name="BusChartBuf_PT">VAR Record "Business Chart Buffer".</param>
     procedure UpdateChart(var BusChartBuf_PT: Record "Business Chart Buffer")
     var
         NoOfPeriods_L: Integer;
@@ -32,6 +39,10 @@ codeunit 5407513 "BET FN Adviced Boxes Chart Mgt"
 
     end;
 
+    /// <summary>
+    /// DrillDown.
+    /// </summary>
+    /// <param name="BusChartBuf_PT">VAR Record "Business Chart Buffer".</param>
     procedure DrillDown(var BusChartBuf_PT: Record "Business Chart Buffer")
     var
         AdviceHeader_LT: Record "BET FN Advice Header";
@@ -67,7 +78,6 @@ codeunit 5407513 "BET FN Adviced Boxes Chart Mgt"
 
         AddAdviceMeasure(BusChartBuf_PT, TotalBoxesTxt, '', BusChartBuf_PT."Chart Type"::Line.AsInteger());
 
-        AdviceHeader_LT.SetCurrentKey("Transport Method");
         if AdviceHeader_LT.IsEmpty() then begin
             BusChartBuf_PT.SetXAxis('Empty', BusChartBuf_PT."Data Type"::String);
             exit;

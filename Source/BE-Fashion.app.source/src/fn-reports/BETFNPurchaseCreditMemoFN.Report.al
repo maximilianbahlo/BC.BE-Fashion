@@ -1942,6 +1942,9 @@ report 5079406 "BET FN Purchase Credit Memo FN"
     // Text002: Label 'Total %1 Incl. VAT';
     // Text007: Label 'Total %1 Excl. VAT';
 
+    /// <summary>
+    /// InitLogInteraction.
+    /// </summary>
     procedure InitLogInteraction()
     begin
         LogInteraction := SegManagement.FindInteractionTemplateCode(Enum::"Interaction Log Entry Document Type"::"Purch. Cr. Memo") <> '';
@@ -1957,6 +1960,12 @@ report 5079406 "BET FN Purchase Credit Memo FN"
         exit(PurchaseCreditMemoTxt);
     end;
 
+    /// <summary>
+    /// InitializeRequest.
+    /// </summary>
+    /// <param name="NewNoOfCopies">Integer.</param>
+    /// <param name="NewShowInternalInfo">Boolean.</param>
+    /// <param name="NewLogInteraction">Boolean.</param>
     procedure InitializeRequest(NewNoOfCopies: Integer; NewShowInternalInfo: Boolean; NewLogInteraction: Boolean)
     begin
         NoOfCopies := NewNoOfCopies;

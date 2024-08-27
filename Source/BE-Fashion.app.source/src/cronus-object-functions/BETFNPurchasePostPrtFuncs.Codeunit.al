@@ -6,6 +6,11 @@ codeunit 5079449 "BET FN Purchase Post Prt Funcs"
 {
 
 
+    /// <summary>
+    /// SetPostingFlagsForICPurchaseOrder.
+    /// </summary>
+    /// <param name="PurchaseHeader">VAR Record "Purchase Header".</param>
+    /// <param name="IsHandled">VAR Boolean.</param>
     procedure SetPostingFlagsForICPurchaseOrder(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
     var
         ConfirmManagement: Codeunit "Confirm Management";
@@ -25,7 +30,7 @@ codeunit 5079449 "BET FN Purchase Post Prt Funcs"
     /// <summary>
     /// Call codeunit 90 without commits
     /// </summary>
-    /// <param name="PurchHeader"></param>
+    /// <param name="PurchaseHeader">VAR Record "Purchase Header".</param>
     /// <param name="IsHandled"></param>
     procedure RunPurchPostWithSuppressCommit(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
     var
