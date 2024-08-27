@@ -126,7 +126,11 @@ codeunit 5079459 "BET FN EDI Mgt"
         CustomerBlockedForOrderTakingErr: Label 'Customer %1 is blocked for order taking.', Comment = '%1';
         IsEmptyOrWrongErr: Label '%1 in %2 %3 is empty or wrong', Comment = '%1 %2 %3';
         ErrorText_L: Text;
+        IsHandled: boolean;
     begin
+        OnBeforeCheckCustomerForOrderImport(Customer_PT, IsBilltoCustomer_P, SourceType_P, SourceNo_P, SourceLineNo_P, HasAtLeastOneError_L, IsHandled);
+        if IsHandled then
+            exit(not HasAtLeastOneError_L);
         EDIErrorCodesSetup_LT.Get();
 
         if Customer_PT.Blocked in [Customer_PT.Blocked::Ship, Customer_PT.Blocked::Invoice, Customer_PT.Blocked::All] then begin
@@ -172,6 +176,7 @@ codeunit 5079459 "BET FN EDI Mgt"
             end;
         end;
 
+        OnAfterCheckCustomerForOrderImport(Customer_PT, IsBilltoCustomer_P, SourceType_P, SourceNo_P, SourceLineNo_P, HasAtLeastOneError_L);
         exit(not HasAtLeastOneError_L);
     end;
 
@@ -288,7 +293,12 @@ codeunit 5079459 "BET FN EDI Mgt"
         Vendor_LT: Record Vendor;
         ValueMustBeErr: Label 'The Vendor %1 - %2 is %3 = %4. The value must be %3 = %5 or %3 = %6.', Comment = '%1 %2 %3 %4 %5 %6';
         VendorNoDoesNotExistErr: Label 'Vendor No. %1 does not exist.', Comment = '%1';
+        Return: boolean;
+        IsHandled: boolean;
     begin
+        OnBeforeCheckVendorBlockedChecked(VendorNo_P, ErrorText_P, Return, IsHandled);
+        if IsHandled then
+            exit(Return);
         ErrorText_P := '';
 
         if Vendor_LT.Get(VendorNo_P) then begin
@@ -418,10 +428,10 @@ codeunit 5079459 "BET FN EDI Mgt"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeConvertInternalPrice(InternalPrice_P,Result,IsHandled);
+        OnBeforeConvertInternalPrice(InternalPrice_P, Result, IsHandled);
         if IsHandled then
             exit;
-        
+
         DecLength_L := StrLen(Format(InternalPrice_P)) - StrLen(Format(Round(InternalPrice_P, 1, '<'))) - 1;
 
         // BEDAV USC 17.10.14...
@@ -1040,7 +1050,12 @@ codeunit 5079459 "BET FN EDI Mgt"
         GLNParticipants_LT: Record "BET FN GLN Participants";
         CouldNotFindGlnErr: Label 'Could not find GLN for internal participant no. %1, type %2 %3.', Comment = '%1 %2 %3';
         CouldNotFindUniqueGlnErr: Label 'Could not find unique GLN for internal participant no. %1, type %2 %3.', Comment = '%1 %2 %3';
+        ReturnValue: Text[13];
+        IsHandled: boolean;
     begin
+        OnBeforeGetGLN(ParticipantType_P, InternalParticipantNo_P, Ship_BillToCode_P, Parameter_P, ErrorText_P, ReturnValue, IsHandled);
+        if IsHandled then
+            exit(ReturnValue);
         // BEDAV CZ 10.02.16
         ErrorText_P := '';
 
@@ -1390,7 +1405,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeGetVATID(ParticipantType_P,InternalParticipantNo_P,ReturnOwnVATID_P,Result,IsHandled);
+        OnBeforeGetVATID(ParticipantType_P, InternalParticipantNo_P, ReturnOwnVATID_P, Result, IsHandled);
         if IsHandled then
             exit;
 
@@ -2249,9 +2264,29 @@ codeunit 5079459 "BET FN EDI Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetVATID(ParticipantType : Integer;InternalParticipantNo : Code[20];ReturnOwnVATID : Boolean;VAR Result : Text[20];VAR IsHandled : Boolean)
+    local procedure OnBeforeGetVATID(ParticipantType: Integer; InternalParticipantNo: Code[20]; ReturnOwnVATID: Boolean; VAR Result: Text[20]; VAR IsHandled: Boolean)
     begin
     end;
 
-    
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckCustomerForOrderImport(Customer_PT: Record Customer; IsBilltoCustomer_P: Boolean; SourceType_P: Integer; SourceNo_P: Code[20]; SourceLineNo_P: Integer; var HasAtLeastOneError_P: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckCustomerForOrderImport(Customer_PT: Record Customer; IsBilltoCustomer_P: Boolean; SourceType_P: Integer; SourceNo_P: Code[20]; SourceLineNo_P: Integer; var HasAtLeastOneError_P: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckVendorBlockedChecked(VendorNo_P: Code[20]; var ErrorText_P: Text; var Return: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetGLN(ParticipantType_P: Option; InternalParticipantNo_P: Code[20]; Ship_BillToCode_P: Code[10]; Parameter_P: Code[10]; var ErrorText_P: Text; var ReturnValue: Text[13]; var IsHandled: Boolean)
+    begin
+    end;
+
+
 }
