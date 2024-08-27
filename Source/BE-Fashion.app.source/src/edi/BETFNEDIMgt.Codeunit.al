@@ -1054,6 +1054,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         IsHandled: boolean;
     begin
         OnBeforeGetGLN(ParticipantType_P, InternalParticipantNo_P, Ship_BillToCode_P, Parameter_P, ErrorText_P, ReturnValue, IsHandled);
+        OnBeforeGetGLN2(ParticipantType_P, InternalParticipantNo_P, Ship_BillToCode_P, Parameter_P, ErrorText_P, SkipError_G, ReturnValue, IsHandled);
         if IsHandled then
             exit(ReturnValue);
         // BEDAV CZ 10.02.16
@@ -2283,10 +2284,14 @@ codeunit 5079459 "BET FN EDI Mgt"
     begin
     end;
 
+    [Obsolete('#33124 removed - The procedure is no longer needed.', '24.4')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetGLN(ParticipantType_P: Option; InternalParticipantNo_P: Code[20]; Ship_BillToCode_P: Code[10]; Parameter_P: Code[10]; var ErrorText_P: Text; var ReturnValue: Text[13]; var IsHandled: Boolean)
     begin
     end;
 
-
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetGLN2(ParticipantType_P: Option; InternalParticipantNo_P: Code[20]; Ship_BillToCode_P: Code[10]; Parameter_P: Code[10]; var ErrorText_P: Text; SkipError_P: Boolean; var ReturnValue: Text[13]; var IsHandled: Boolean)
+    begin
+    end;
 }
