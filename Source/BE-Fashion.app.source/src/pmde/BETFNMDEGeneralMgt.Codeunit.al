@@ -138,6 +138,8 @@ codeunit 5407666 "BET FN MDE General Mgt"
     var
         BETFNEAN: Record "BET FN EAN";
         ItemReference: Record "Item Reference";
+        IsHandled: Boolean;
+        Result: Boolean;
     begin
         if BETFNEAN.Get(Barcode) then begin
             ItemVariant2.Get(BETFNEAN."Item No.", BETFNEAN."Variant Code");
@@ -152,6 +154,9 @@ codeunit 5407666 "BET FN MDE General Mgt"
             ItemVariant2.Get(ItemReference."Item No.", ItemReference."Variant Code");
             exit(true);
         end;
+        OnAfterGetItemVariantFromItemReferenceBarcode(Barcode, ItemVariant2, IsHandled, Result);
+        if IsHandled then
+            exit(Result);
         exit(false);
     end;
 
@@ -1260,6 +1265,10 @@ codeunit 5407666 "BET FN MDE General Mgt"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetItemVariantFromItemReferenceBarcode(Barcode: Code[20]; var ItemVariant2: Record "Item Variant"; var IsHandled: Boolean; var Result: Boolean)
+    begin
+    end;
     #endregion
 }
 
