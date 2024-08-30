@@ -49,6 +49,7 @@
   },
   "generateDependencyArtifact": true,
   "installOnlyReferencedApps": false,
+  "NextMajorSchedule": "0 2 1,15 * *",
   "runNumberOffset": 200000,
   "githubRunner": "BC-1",
   "memoryLimit": "20G",
