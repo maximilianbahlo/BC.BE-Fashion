@@ -1732,23 +1732,19 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                             OnBeforeModifyWarehouseReceiptLine(WarehouseReceiptHeader, WarehouseReceiptLine, BETFNScanCheckHeader, BETFNScanCheckLine, Assignable, QtyToAssign);
                             WarehouseReceiptLine.Modify();
                         until (WarehouseReceiptLine.Next() = 0) or (QtyToAssign = 0);
+
+                    if QtyToAssign > 0 then begin // set Overreceipt qty on last line
+                        WarehouseReceiptHeader.Get(BETFNScanCheckHeader."Source No.");
+                        WarehouseReceiptHeader."BET FN Allowance Overship" := true;
+                        WarehouseReceiptHeader.Modify();
+
+                        WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine."Qty. to Receive" + QtyToAssign);
+                        WarehouseReceiptLine.Modify();
+                    end;
+
                     QtyToAssign := 0;
                 end else
                     Error('');
-
-            // //Erhöhe Menge auf der letzten Zeile
-            // if QtyToAssign > 0 then begin
-            //     WarehouseReceiptHeader.Get(WarehouseReceiptLine."No.");
-            //     WarehouseReceiptHeader."BET FN Allowance Overship" := true;
-            //     WarehouseReceiptHeader.Modify();
-            //     WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine."Qty. to Receive" + QtyToAssign);
-            //     WarehouseReceiptLine.Modify();
-            //     QtyToAssign := 0;
-            // end;
-
-            //TODO - Neue Zeile einfügen - kann über R5079411 gemacht werden, wenn Preise bekannt sind
-            // if QtyToAssign > 0 then
-            //     Error(NoLineFoundErr, BETFNScanCheckLine."Item No.", BETFNScanCheckLine."Variant Code");
 
             BETFNScanCheckLine2.Get(BETFNScanCheckLine."Document No.", BETFNScanCheckLine."Line No.");
             BETFNScanCheckLine2."Line processed" := true;
