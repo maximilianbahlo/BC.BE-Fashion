@@ -453,6 +453,8 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
         if not WarehouseShipmentHeader_LT.FindSet(true) then
             exit;
 
+        TotalAssigned_L := 0;
+
         repeat
             WarehouseShipmentLine_LT.Reset();
             WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_LT."No.");
@@ -462,6 +464,8 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                     ReleaseWhseShptDoc_GC.Release(WarehouseShipmentHeader_LT);
                 WarehouseShipmentLine_LT.SetHideValidationDialog(true);
                 WarehouseShipmentLine_LT.CreatePickDoc(WarehouseShipmentLine_LT, WarehouseShipmentHeader_LT);
+
+                TotalAssigned_L += 1;
             end;
         until WarehouseShipmentHeader_LT.Next() = 0;
 

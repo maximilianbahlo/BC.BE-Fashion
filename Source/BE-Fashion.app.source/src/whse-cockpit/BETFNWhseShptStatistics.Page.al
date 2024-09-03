@@ -41,7 +41,6 @@ page 5594064 "BET FN Whse. Shpt. Statistics"
 
     var
         WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
-        DisableCalcButton_G: Boolean;
         EnableTotaling_G: Boolean;
         TotalAmount_G: Decimal;
         TotalQty_G: Decimal;
@@ -86,9 +85,10 @@ page 5594064 "BET FN Whse. Shpt. Statistics"
             until WhseShptHeader_LT.Next() = 0;
     end;
 
+    [Obsolete('#33496 Pending removal - DisableCalcButton_G not used. Will be removed in the future', '24.4')]
     procedure DisableCalcButton()
     begin
-        DisableCalcButton_G := true;
+
     end;
 }
 

@@ -31,11 +31,16 @@ page 5594062 "BET FN Whse. Cockpit"
                             LocationCode_G := WhseEmployee_GT."Location Code";
 
                         LocationCodeGOnAfterValidate();
+                        if LocationCode_G <> '' then
+                            xLocationCode_G := LocationCode_G;
                     end;
 
                     trigger OnValidate()
                     begin
                         LocationCodeGOnAfterValidate();
+                        if LocationCode_G <> '' then
+                            xLocationCode_G := LocationCode_G;
+
                     end;
                 }
                 field(AllocFilter; AllocationDocNo_G)
@@ -401,7 +406,6 @@ page 5594062 "BET FN Whse. Cockpit"
     local procedure InitSubPages()
     begin
         CurrPage.Statistics_Ctrl.Page.SetLocation(LocationCode_G);
-        CurrPage.WhseShptStatistic_Ctrl.Page.DisableCalcButton();
 
         UpdateSubPages();
     end;

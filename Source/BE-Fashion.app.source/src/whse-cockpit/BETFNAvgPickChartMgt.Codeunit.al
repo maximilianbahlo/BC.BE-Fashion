@@ -81,7 +81,7 @@ codeunit 5594063 "BET FN Avg. Pick Chart Mgt."
     begin
         BusChartBuf_PT.SetPeriodXAxis();
 
-        LocationFilter_L := WMSManagementFunctions_LC.GetLocationFilterFromWhseEmployee_FN(UserId);
+        LocationFilter_L := WMSManagementFunctions_LC.GetLocationFilterFromWhseEmployee_FN(CopyStr(UserId, 1, 50));
 
         PostedWhseShipmentHeader_LT.Reset();
         PostedWhseShipmentHeader_LT.SetFilter("Location Code", LocationFilter_L);
@@ -136,7 +136,8 @@ codeunit 5594063 "BET FN Avg. Pick Chart Mgt."
     local procedure GetChartSetupForCurrentUser()
     begin
         if not UserChartPeriodSetup_GT.Get(UserId) then begin
-            UserChartPeriodSetup_GT."User ID" := UserId;
+            UserChartPeriodSetup_GT.Init();
+            UserChartPeriodSetup_GT."User ID" := CopyStr(UserId, 1, MaxStrLen(UserChartPeriodSetup_GT."User ID"));
             UserChartPeriodSetup_GT."Start Date" := WorkDate() - 63;
             UserChartPeriodSetup_GT."Period Length" := UserChartPeriodSetup_GT."Period Length"::Week;
             UserChartPeriodSetup_GT.Insert();
