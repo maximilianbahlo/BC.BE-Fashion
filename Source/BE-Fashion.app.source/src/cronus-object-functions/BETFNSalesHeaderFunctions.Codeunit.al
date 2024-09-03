@@ -1051,22 +1051,9 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="FieldNo">FieldNo.</param>
     procedure OnAfterInitDefaultDimensionSources_FN(var SalesHeader: Record "Sales Header"; var DefaultDimSource: List of [Dictionary of [Integer, Code[20]]]; FieldNo: Integer)
     var
-        DimSource: Dictionary of [Integer, Code[20]];
-        i: Integer;
-        TableID: Integer;
-        TableIDs: List of [Integer];
+        DimensionManagement: Codeunit DimensionManagement;
     begin
-        for i := 1 to DefaultDimSource.Count do begin
-            DimSource := DefaultDimSource.Get(i);
-            TableIDs := DimSource.Keys();
-            TableID := TableIDs.Get(1);
-
-            if TableID = 0 then begin
-                DimSource.Set(Database::"BET FN Sales Channel", SalesHeader."BET FN Sales Channel Code");
-                DefaultDimSource.Set(i, DimSource);
-                break;
-            end;
-        end;
+        DimensionManagement.AddDimSource(DefaultDimSource, Database::"BET FN Sales Channel", SalesHeader."BET FN Sales Channel Code", FieldNo = SalesHeader.FieldNo("BET FN Sales Channel Code"));
     end;
 
     [Obsolete('#27354 Pending removal - Replaced by procedure OnAfterInitDefaultDimensionSources_FN() in codeunit Sales Header Functions', '22.5')]

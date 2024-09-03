@@ -444,5 +444,24 @@ codeunit 5407826 "BET FN T37SalesLineEH"
             // [ic-drop-shipping]
             BETFNICDSSalesMgt.CheckAssocPurchaseReturnOrder(Rec, CopyStr(Rec.FieldCaption("Purchasing Code"), 1, 250));
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnAfterInitDefaultDimensionSources, '', false, false)]
+    local procedure OnAfterInitDefaultDimensionSources_FN(var SalesLine: Record "Sales Line"; var DefaultDimSource: List of [Dictionary of [Integer, Code[20]]]; FieldNo: Integer)
+    var
+        BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
+    begin
+        BETFNSalesLineFunctions.OnAfterInitDefaultDimensionSources_FN(SalesLine, DefaultDimSource, FieldNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnCreateDimFromDefaultDimOnBeforeCreateDim, '', false, false)]
+    local procedure OnCreateDimFromDefaultDimOnBeforeCreateDim_FN(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var ShouldCreateDim: Boolean)
+    var
+        BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
+    begin
+        BETFNSalesLineFunctions.OnCreateDimFromDefaultDimOnBeforeCreateDim_FN(SalesHeader, SalesLine, ShouldCreateDim);
+    end;
+
+
+
 }
 

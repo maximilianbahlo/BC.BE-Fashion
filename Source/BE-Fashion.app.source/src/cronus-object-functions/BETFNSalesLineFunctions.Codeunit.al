@@ -1203,6 +1203,32 @@ codeunit 5079401 "BET FN Sales Line Functions"
             IsHandled := true;
     end;
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="SalesLine"></param>
+    /// <param name="DefaultDimSource"></param>
+    /// <param name="FieldNo"></param>
+    procedure OnAfterInitDefaultDimensionSources_FN(var SalesLine: Record "Sales Line"; var DefaultDimSource: List of [Dictionary of [Integer, Code[20]]]; FieldNo: Integer)
+    var
+        SalesHeader: Record "Sales Header";
+        DimensionManagement: Codeunit DimensionManagement;
+    begin
+        SalesHeader.get(SalesLine."Document Type", SalesLine."Document No.");
+        DimensionManagement.AddDimSource(DefaultDimSource, Database::"BET FN Sales Channel", SalesHeader."BET FN Sales Channel Code", FieldNo = SalesHeader.FieldNo("BET FN Sales Channel Code"));
+    end;
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="SalesHeader"></param>
+    /// <param name="SalesLine"></param>
+    /// <param name="ShouldCreateDim"></param>
+    procedure OnCreateDimFromDefaultDimOnBeforeCreateDim_FN(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var ShouldCreateDim: Boolean)
+    begin
+        ShouldCreateDim := true;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetEANFromSalesLine(var SalesLine_PT: Record "Sales Line"; var IsHandled: Boolean)
     begin
