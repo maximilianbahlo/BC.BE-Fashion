@@ -230,7 +230,7 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         WhseReceiptLineMatrix_PT."Line Type" := TypeOfLine;
         WhseReceiptLineMatrix_PT."Document Type" := WhseReceiptLineMatrix_PT."Document Type"::"1";
         WhseReceiptLineMatrix_PT."Document No." := DocumentNo_L;
-        WhseReceiptLineMatrix_PT."Location Code" := LocationCode_L;
+        WhseReceiptLineMatrix_PT."Location Code" := CopyStr(LocationCode_L, 1, MaxStrLen(WhseReceiptLineMatrix_PT."Location Code"));
         WhseReceiptLineMatrix_PT.Date := LineDate_L;
         WhseReceiptLineMatrix_PT."Document Class" := WhseReceiptLineMatrix_PT."Document Class"::Inbound;
         WhseReceiptLineMatrix_PT.Insert();
@@ -804,7 +804,7 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
     end;
 
 
-    procedure SetShipToOrderQuantities(WhseReceiptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx"; LocationFilter_P: Text[1024]; DocumentNoFilter_P: Text[1024]; DateFilter_P: Text[1024])
+    procedure SetShipToOrderQuantities(WhseReceiptLineMatrix_PT: Record "BET FN Warehouse Rcpt Ln Mtx"; LocationFilter_P: Text; DocumentNoFilter_P: Text; DateFilter_P: Text)
     var
         WhseReceiptLineMatrix2_LT: Record "BET FN Warehouse Rcpt Ln Mtx";
         WhseReceiptLineMatrix_LT: Record "BET FN Warehouse Rcpt Ln Mtx";
@@ -1043,7 +1043,7 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         WhseReceiptLine_LT.Reset();
         WhseReceiptLine_LT.SetRange("No.", WhseReceiptLine_PT."No.");
         WhseReceiptLine_LT.LockTable();
-        if WhseReceiptLine_LT.Find('+') then
+        if WhseReceiptLine_LT.FindLast() then
             LineNo_L := WhseReceiptLine_LT."Line No."
         else
             LineNo_L := 0;
