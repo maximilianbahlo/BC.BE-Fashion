@@ -47,7 +47,6 @@ page 5407509 "BET FN Scanpage Control Scng"
                     trigger OnValidate()
                     begin
                         EvaluateInput();
-                        //MultiplierEditable_G := UserSetup_GT."Allow Scan Multiplier Ship.";
                         MultiplierEditable_G := true;
 
                         if not TopMost_G then
@@ -620,37 +619,8 @@ page 5407509 "BET FN Scanpage Control Scng"
     }
 
     trigger OnOpenPage()
-    var
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        BETFNBEWarehouseSetup.Get();
-        if BETFNBEWarehouseSetup."Scan Code Weight" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BETFNBEWarehouseSetup.FieldNo("Scan Code Weight"));
-
-        PlayScanConfirmSound := BETFNBEWarehouseSetup."Play Conf. Sound";
-        PlayScanErrorSound := BETFNBEWarehouseSetup."Play Error Sound";
-
-        if not UserSetup_GT.Get(UserId()) then
-            Clear(UserSetup_GT);
-
-        //MultiplierEditable_G := UserSetup_GT."Allow Scan Multiplier Ship.";
-        MultiplierEditable_G := true;
-        Multiplier_G := 1;
-
-        if OpenShipment_G <> '' then begin
-            Input_G := OpenShipment_G;
-            EvaluateInput();
-        end;
-        if OpenPackage_G <> '' then
-            PackageLookUp(OpenPackage_G);
-        OpenShipment_G := '';
-        OpenPackage_G := '';
-
-        ShowCustShipComments_G := false;
-
-        MultiplierIsEditable_G := false;   //BEDAV bf LT 03.03.16
-        InputIsEditable_G := true;  //BEDAV bf LT 03.03.16
-
+        OpenPageFunction();
         OnAfterOnOpenPage(TopMost_G);
     end;
 
@@ -663,7 +633,6 @@ page 5407509 "BET FN Scanpage Control Scng"
         Size_GT: Record "BET FN Sizes Total";
         Customer_GT: Record Customer;
         Item_GT: Record Item;
-        UserSetup_GT: Record "User Setup";
         WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
         IdentificationCard_GT: Record "BET FN Identification Card";
         ItemReference_GT: Record "Item Reference";
@@ -681,6 +650,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         PlayScanConfirmSound: Boolean;
         PlayScanErrorSound: Boolean;
         ShowCustShipComments_G: Boolean;
+        HideMsgAndThrowErr_G: Boolean;
         TopMost_G: Boolean;
         OpenPackage_G: Code[20];
         OpenShipment_G: Code[20];
@@ -890,8 +860,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         Clear(PackageHeader_GT);
 
         GeneralScanMgt_GC.SetShippingUnit(ShippingUnit_GT.Code);
-        PackageHeader_GT."No." := GeneralScanMgt_GC.CreatePackageHeader(WarehouseShipmentHeader_GT, '');
-        PackageHeader_GT.Find('=');
+        PackageHeader_GT.GET(GeneralScanMgt_GC.CreatePackageHeader(WarehouseShipmentHeader_GT, ''));
         PackageHeader_GT.SetRecFilter();
         PackageCount_G += 1;
         Commit();
@@ -1027,8 +996,6 @@ page 5407509 "BET FN Scanpage Control Scng"
     local procedure SetError(ErrorMsg_P: Text)
     var
         ConfirmManagement: Codeunit "Confirm Management";
-    // [RunOnClient]
-    // SystemSounds_L: DotNet SystemSounds;
     begin
         ErrorMsg_G := ErrorMsg_P;
         if PlayScanErrorSound then
@@ -1043,9 +1010,15 @@ page 5407509 "BET FN Scanpage Control Scng"
           XXX."Whse. Shipm. Scan Error Sound"::"5"    : SystemSounds_L.Question.Play();
         else
         */
-
+        if HideMsgAndThrowErr_G then
+            error(ErrorMsg_G);  // needed for automatic testing
         while not ConfirmManagement.GetResponse(ErrorMsg_G, false) do;
 
+    end;
+
+    procedure SetHideMessageAndTrowErrorIfThereIsAny(NewHideMessage_P: boolean)
+    begin
+        HideMsgAndThrowErr_G := NewHideMessage_P;
     end;
 
     procedure CheckWhseShipment(): Boolean
@@ -1452,17 +1425,7 @@ page 5407509 "BET FN Scanpage Control Scng"
             ClearValues(2);
             exit(false);
         end;
-        // if Multiplier_G > 1 then begin
-        //     /*aktuell nicht verwendet!
-        //     if not Item_GT."Whs. Shipm. Scanfactor allowed" then begin
-        //       SetError(StrSubstNo(Text036,ItemNo_P));
-        //       ClearValues(2);
-        //       exit(false);
-        //     end;
-        //     */
-        // end;
         exit(true);
-
     end;
 
     procedure GetColour(Colour_P: Code[35]): Boolean
@@ -1656,16 +1619,6 @@ page 5407509 "BET FN Scanpage Control Scng"
                 if not ConfirmManagement.GetResponse(StrSubstNo(NoPackageScannedForWhseShipQst, WarehouseShipmentHeader_GT."No."), false) then
                     exit(false);
         if QtyTotalToPack_G > 0 then
-            /*
-            if not UserSetup_LT.Get(UserId()) then begin
-              SetError(StrSubstNo(Text002_L,USERID));
-              exit(false);
-            end;
-            if not UserSetup_LT."Allow Underdel. Shipment" then begin
-              SetError(StrSubstNo(Text003_L,USERID));
-              exit(false);
-            end;
-            */
             if not ConfirmManagement.GetResponse(StrSubstNo(WhseShipNotFullyScannedQst, WarehouseShipmentHeader_GT."No.", QtyTotalToPack_G), false) then
                 exit(false);
 
@@ -1710,6 +1663,7 @@ page 5407509 "BET FN Scanpage Control Scng"
 
     procedure SetParameter(OpenShipment_P: Code[20]; OpenPackage_P: Code[20])
     begin
+        // theses variables are used when the page opens to preload the shipment and the package
         OpenShipment_G := OpenShipment_P;
         OpenPackage_G := OpenPackage_P;
     end;
@@ -1843,6 +1797,31 @@ page 5407509 "BET FN Scanpage Control Scng"
             BETFNIdentificationNoMgt.InsertReservationEntry(VarRec_L, IdentificationCard, Multiplier_P, false);
         end else
             error(SrcLnNotFoundErr);
+    end;
+
+    procedure OpenPageFunction()
+    var
+        BETFNWhseShipControlScan: codeunit "BET FN Whse-Ship Control Scan";
+    begin
+        // needed for automatic testing tosetup the page like it was startet for real
+        BETFNWhseShipControlScan.InitializeVariables(BETFNBEWarehouseSetup, Multiplier_G);
+
+        PlayScanConfirmSound := BETFNBEWarehouseSetup."Play Conf. Sound";
+        PlayScanErrorSound := BETFNBEWarehouseSetup."Play Error Sound";
+        MultiplierEditable_G := true;
+
+        if OpenShipment_G <> '' then begin
+            Input_G := OpenShipment_G;
+            EvaluateInput();
+        end;
+        if OpenPackage_G <> '' then
+            PackageLookUp(OpenPackage_G);
+        OpenShipment_G := '';
+        OpenPackage_G := '';
+
+        ShowCustShipComments_G := false;
+        MultiplierIsEditable_G := false;    //BEDAV bf LT 03.03.16
+        InputIsEditable_G := true;          //BEDAV bf LT 03.03.16
     end;
 
     // [Obsolete('Replaced by OnDirectShipmentPostingOnBeforeWhsePostShipRun', '23.1')]
