@@ -17,24 +17,24 @@ page 5232547 "BET FN Sales Ords Shp Stats"
             group(General)
             {
                 Caption = 'General';
-                field("Document No. Filter"; DocumentNoFilter_G)
+                field("Document No. Filter"; DocumentNoFilter)
                 {
                     ToolTip = 'Specifies the Document No. Filter.';
                     Caption = 'Document No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        SalesHeader_LT: Record "Sales Header";
+                        SalesHeader: Record "Sales Header";
                     begin
-                        SalesHeader_LT.Reset();
-                        SalesHeader_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::Order);
-                        if Page.RunModal(0, SalesHeader_LT) = Action::LookupOK then
-                            if DocumentNoFilter_G = '' then
-                                DocumentNoFilter_G := SalesHeader_LT."No."
+                        SalesHeader.Reset();
+                        SalesHeader.SetRange("Document Type", SalesHeader."Document Type"::Order);
+                        if Page.RunModal(0, SalesHeader) = Action::LookupOK then
+                            if DocumentNoFilter = '' then
+                                DocumentNoFilter := SalesHeader."No."
                             else
-                                DocumentNoFilter_G := DocumentNoFilter_G + '|' + SalesHeader_LT."No.";
+                                DocumentNoFilter := CopyStr(DocumentNoFilter + '|' + SalesHeader."No.", 1, MaxStrLen(DocumentNoFilter));
 
-                        Rec.SetFilter("Document No. Filter", DocumentNoFilter_G);
+                        Rec.SetFilter("Document No. Filter", DocumentNoFilter);
                     end;
 
                     trigger OnValidate()
@@ -42,20 +42,20 @@ page 5232547 "BET FN Sales Ords Shp Stats"
                         DocumentNoFilterGOnAfterValida();
                     end;
                 }
-                field("Sell to Customer No. Filter"; SelltoCustomerNoFilter_G)
+                field("Sell to Customer No. Filter"; SelltoCustomerNoFilter)
                 {
                     ToolTip = 'Specifies the Sell to Customer No. Filter.';
                     Caption = 'Sell-to Customer No.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        CustomerList_LP: Page "Customer List";
+                        CustomerList: Page "Customer List";
                     begin
-                        CustomerList_LP.LookupMode(true);
-                        if not (CustomerList_LP.RunModal() = Action::LookupOK) then
+                        CustomerList.LookupMode(true);
+                        if not (CustomerList.RunModal() = Action::LookupOK) then
                             exit(false)
                         else
-                            Text := CustomerList_LP.GetSelectionFilter();
+                            Text := CustomerList.GetSelectionFilter();
                         exit(true);
                     end;
 
@@ -64,20 +64,20 @@ page 5232547 "BET FN Sales Ords Shp Stats"
                         SelltoCustomerNoFilterGOnAfter();
                     end;
                 }
-                field("Bill to Customer No. Filter"; BilltoCustomerNoFilter_G)
+                field("Bill to Customer No. Filter"; BilltoCustomerNoFilter)
                 {
                     ToolTip = 'Specifies the Bill to Customer No. Filter.';
                     Caption = 'Bill-to Customer No.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        CustomerList_LP: Page "Customer List";
+                        CustomerList: Page "Customer List";
                     begin
-                        CustomerList_LP.LookupMode(true);
-                        if not (CustomerList_LP.RunModal() = Action::LookupOK) then
+                        CustomerList.LookupMode(true);
+                        if not (CustomerList.RunModal() = Action::LookupOK) then
                             exit(false)
                         else
-                            Text := CustomerList_LP.GetSelectionFilter();
+                            Text := CustomerList.GetSelectionFilter();
                         exit(true);
                     end;
 
@@ -86,7 +86,7 @@ page 5232547 "BET FN Sales Ords Shp Stats"
                         BilltoCustomerNoFilterGOnAfter();
                     end;
                 }
-                field("Shipment Date Filter"; ShipmentDateFilter_G)
+                field("Shipment Date Filter"; ShipmentDateFilter)
                 {
                     ToolTip = 'Specifies the Shipment Date Filter.';
                     Caption = 'Shipment Date';
@@ -96,23 +96,23 @@ page 5232547 "BET FN Sales Ords Shp Stats"
                         ShipmentDateFilterGOnAfterVali();
                     end;
                 }
-                field("Order Season Filter"; OrderSeasonFilter_G)
+                field("Order Season Filter"; OrderSeasonFilter)
                 {
                     ToolTip = 'Specifies the Order Season Filter.';
                     Caption = 'Order Season Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        Season_LT: Record "BET FN Season";
+                        BETFNSeason: Record "BET FN Season";
                     begin
-                        Season_LT.Reset();
-                        if Page.RunModal(0, Season_LT) = Action::LookupOK then
-                            if OrderSeasonFilter_G = '' then
-                                OrderSeasonFilter_G := Season_LT.Code
+                        BETFNSeason.Reset();
+                        if Page.RunModal(0, BETFNSeason) = Action::LookupOK then
+                            if OrderSeasonFilter = '' then
+                                OrderSeasonFilter := BETFNSeason.Code
                             else
-                                OrderSeasonFilter_G := OrderSeasonFilter_G + '|' + Season_LT.Code;
+                                OrderSeasonFilter := CopyStr(OrderSeasonFilter + '|' + BETFNSeason.Code, 1, MaxStrLen(OrderSeasonFilter));
 
-                        Rec.SetFilter("Order Season Filter", OrderSeasonFilter_G);
+                        Rec.SetFilter("Order Season Filter", OrderSeasonFilter);
                     end;
 
                     trigger OnValidate()
@@ -120,23 +120,23 @@ page 5232547 "BET FN Sales Ords Shp Stats"
                         OrderSeasonFilterGOnAfterValid();
                     end;
                 }
-                field("Agent No. Filter"; AgentNoFilter_G)
+                field("Agent No. Filter"; AgentNoFilter)
                 {
                     ToolTip = 'Specifies the Agent No. Filter.';
                     Caption = 'Agent No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        Agent_LT: Record "BET FN Agent";
+                        BETFNAgent: Record "BET FN Agent";
                     begin
-                        Agent_LT.Reset();
-                        if Page.RunModal(0, Agent_LT) = Action::LookupOK then
-                            if AgentNoFilter_G = '' then
-                                AgentNoFilter_G := Agent_LT.Code
+                        BETFNAgent.Reset();
+                        if Page.RunModal(0, BETFNAgent) = Action::LookupOK then
+                            if AgentNoFilter = '' then
+                                AgentNoFilter := BETFNAgent.Code
                             else
-                                AgentNoFilter_G := AgentNoFilter_G + '|' + Agent_LT.Code;
+                                AgentNoFilter := CopyStr(AgentNoFilter + '|' + BETFNAgent.Code, 1, MaxStrLen(AgentNoFilter));
 
-                        Rec.SetFilter("Agent No. Filter", AgentNoFilter_G);
+                        Rec.SetFilter("Agent No. Filter", AgentNoFilter);
                     end;
 
                     trigger OnValidate()
@@ -144,24 +144,24 @@ page 5232547 "BET FN Sales Ords Shp Stats"
                         AgentNoFilterGOnAfterValidate();
                     end;
                 }
-                field("Order Type Filter"; OrderTypeFilter_G)
+                field("Order Type Filter"; OrderTypeFilter)
                 {
                     ToolTip = 'Specifies the Order Type Filter.';
                     Caption = 'Order Type Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        OrderType_LT: Record "BET FN Order Type";
+                        BETFNOrderType: Record "BET FN Order Type";
                     begin
-                        OrderType_LT.Reset();
-                        OrderType_LT.SetRange(Type, OrderType_LT.Type::Purchase);
-                        if Page.RunModal(0, OrderType_LT) = Action::LookupOK then
-                            if OrderTypeFilter_G = '' then
-                                OrderTypeFilter_G := OrderType_LT.Code
+                        BETFNOrderType.Reset();
+                        BETFNOrderType.SetRange(Type, BETFNOrderType.Type::Purchase);
+                        if Page.RunModal(0, BETFNOrderType) = Action::LookupOK then
+                            if OrderTypeFilter = '' then
+                                OrderTypeFilter := BETFNOrderType.Code
                             else
-                                OrderTypeFilter_G := OrderTypeFilter_G + '|' + OrderType_LT.Code;
+                                OrderTypeFilter := CopyStr(OrderTypeFilter + '|' + BETFNOrderType.Code, 1, MaxStrLen(OrderTypeFilter));
 
-                        Rec.SetFilter("Order Type (variable) Filter", OrderTypeFilter_G);
+                        Rec.SetFilter("Order Type (variable) Filter", OrderTypeFilter);
                     end;
 
                     trigger OnValidate()
@@ -188,12 +188,12 @@ page 5232547 "BET FN Sales Ords Shp Stats"
 
                     trigger OnAction()
                     var
-                        SOToShipStat_LP: Page "BET FN Sales Ords Shp Stats Ln";
+                        BETFNSOToShipStat: Page "BET FN Sales Ords Shp Stats Ln";
                     begin
-                        Clear(SOToShipStat_LP);
-                        SOToShipStat_LP.CreateLines(Rec);
-                        SOToShipStat_LP.CalcValues();
-                        SOToShipStat_LP.RunModal();
+                        Clear(BETFNSOToShipStat);
+                        BETFNSOToShipStat.CreateLines(Rec);
+                        BETFNSOToShipStat.CalcValues();
+                        BETFNSOToShipStat.RunModal();
                     end;
                 }
             }
@@ -213,51 +213,51 @@ page 5232547 "BET FN Sales Ords Shp Stats"
 
     trigger OnAfterGetRecord()
     begin
-        SelltoCustomerNoFilter_G := Rec.GetFilter("Sell-to Customer No. Filter");  // BEDAV USC
+        SelltoCustomerNoFilter := CopyStr(Rec.GetFilter("Sell-to Customer No. Filter"), 1, MaxStrLen(SelltoCustomerNoFilter));  // BEDAV USC
     end;
 
     var
-        OrderTypeFilter_G: Code[10];
-        AgentNoFilter_G: Code[20];
-        BilltoCustomerNoFilter_G: Code[50];
-        OrderSeasonFilter_G: Code[50];
-        SelltoCustomerNoFilter_G: Code[50];
-        ShipmentDateFilter_G: Text[30];
-        DocumentNoFilter_G: Text[50];
+        OrderTypeFilter: Code[10];
+        AgentNoFilter: Code[20];
+        BilltoCustomerNoFilter: Code[50];
+        OrderSeasonFilter: Code[50];
+        SelltoCustomerNoFilter: Code[50];
+        ShipmentDateFilter: Text[30];
+        DocumentNoFilter: Text[50];
 
     local procedure DocumentNoFilterGOnAfterValida()
     begin
-        Rec.SetFilter("Document No. Filter", DocumentNoFilter_G);
+        Rec.SetFilter("Document No. Filter", DocumentNoFilter);
     end;
 
     local procedure SelltoCustomerNoFilterGOnAfter()
     begin
-        Rec.SetFilter("Sell-to Customer No. Filter", SelltoCustomerNoFilter_G);
+        Rec.SetFilter("Sell-to Customer No. Filter", SelltoCustomerNoFilter);
     end;
 
     local procedure BilltoCustomerNoFilterGOnAfter()
     begin
-        Rec.SetFilter("Bill-to Customer No. Filter", BilltoCustomerNoFilter_G);
+        Rec.SetFilter("Bill-to Customer No. Filter", BilltoCustomerNoFilter);
     end;
 
     local procedure ShipmentDateFilterGOnAfterVali()
     begin
-        Rec.SetFilter("Shipment Date Filter", ShipmentDateFilter_G);
+        Rec.SetFilter("Shipment Date Filter", ShipmentDateFilter);
     end;
 
     local procedure OrderSeasonFilterGOnAfterValid()
     begin
-        Rec.SetFilter("Order Season Filter", OrderSeasonFilter_G);
+        Rec.SetFilter("Order Season Filter", OrderSeasonFilter);
     end;
 
     local procedure AgentNoFilterGOnAfterValidate()
     begin
-        Rec.SetFilter("Agent No. Filter", AgentNoFilter_G);
+        Rec.SetFilter("Agent No. Filter", AgentNoFilter);
     end;
 
     local procedure OrderTypeFilterGOnAfterValidat()
     begin
-        Rec.SetFilter("Order Type (variable) Filter", OrderTypeFilter_G);
+        Rec.SetFilter("Order Type (variable) Filter", OrderTypeFilter);
     end;
 }
 

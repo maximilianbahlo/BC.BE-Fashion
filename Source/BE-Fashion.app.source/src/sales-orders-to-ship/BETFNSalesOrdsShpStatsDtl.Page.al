@@ -271,7 +271,7 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
         NotAllocatedOrderQty_G: Decimal;
         OrderQty_G: Decimal;
         QtyInWhsShipToPack_G: Decimal;
-        SellToName_G: Text[30];
+        SellToName_G: Text[100];
 
     procedure CreateLines(var SOToShipStat_PT: Record "BET FN Sales Ords Shp Stats")
     var
