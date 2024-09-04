@@ -26,15 +26,15 @@ page 5232540 "BET FN Sales Order Stats Fltr"
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        SalesHeader_LT: Record "Sales Header";
+                        SalesHeader: Record "Sales Header";
                     begin
-                        SalesHeader_LT.Reset();
-                        SalesHeader_LT.SetRange("Document Type", SalesHeader_LT."Document Type"::Order);
-                        if Page.RunModal(0, SalesHeader_LT) = Action::LookupOK then
+                        SalesHeader.Reset();
+                        SalesHeader.SetRange("Document Type", SalesHeader."Document Type"::Order);
+                        if Page.RunModal(0, SalesHeader) = Action::LookupOK then
                             if DocumentNoFilter_G = '' then
-                                DocumentNoFilter_G := SalesHeader_LT."No."
+                                DocumentNoFilter_G := SalesHeader."No."
                             else
-                                DocumentNoFilter_G := DocumentNoFilter_G + '|' + SalesHeader_LT."No.";
+                                DocumentNoFilter_G := CopyStr(DocumentNoFilter_G + '|' + SalesHeader."No.", 1, MaxStrLen(DocumentNoFilter_G));
 
                         Rec.SetFilter("Document No. Filter", DocumentNoFilter_G);
                     end;
@@ -44,7 +44,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                         DocumentNoFilterGOnAfterValida();
                     end;
                 }
-                field("Customer No. Filter"; CustomerNoFilter_G)
+                field("Customer No. Filter"; CustomerNoFilter)
                 {
                     ToolTip = 'Specifies the Customer No. Filter.';
                     Caption = 'Sell-to Customer No. Filter';
@@ -66,20 +66,20 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                         CustomerNoFilterGOnAfterValida();
                     end;
                 }
-                field("Item No. Filter"; ItemNoFilter_G)
+                field("Item No. Filter"; ItemNoFilter)
                 {
                     ToolTip = 'Specifies the Item No. Filter.';
                     Caption = 'Item No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        ItemList_LP: Page "Item List";
+                        ItemList: Page "Item List";
                     begin
-                        ItemList_LP.LookupMode(true);
-                        if not (ItemList_LP.RunModal() = Action::LookupOK) then
+                        ItemList.LookupMode(true);
+                        if not (ItemList.RunModal() = Action::LookupOK) then
                             exit(false)
                         else
-                            Text := ItemList_LP.GetSelectionFilter();
+                            Text := ItemList.GetSelectionFilter();
                         exit(true);
                     end;
 
@@ -88,20 +88,20 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                         ItemNoFilterGOnAfterValidate();
                     end;
                 }
-                field("Location Code Filter"; LocationCodeFilter_G)
+                field("Location Code Filter"; LocationCodeFilter)
                 {
                     ToolTip = 'Specifies the Location Code Filter.';
                     Caption = 'Location Code Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        LocationList_LP: Page "Location List";
+                        LocationList: Page "Location List";
                     begin
-                        LocationList_LP.LookupMode(true);
-                        if not (LocationList_LP.RunModal() = Action::LookupOK) then
+                        LocationList.LookupMode(true);
+                        if not (LocationList.RunModal() = Action::LookupOK) then
                             exit(false)
                         else
-                            Text := LocationList_LP.GetSelectionFilter();
+                            Text := LocationList.GetSelectionFilter();
                         exit(true);
                     end;
 
@@ -110,7 +110,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                         LocationCodeFilterGOnAfterVali();
                     end;
                 }
-                field("Order Type Filter"; OrderTypeFilter_G)
+                field("Order Type Filter"; OrderTypeFilter)
                 {
                     ToolTip = 'Specifies the Order Type Filter.';
                     Caption = 'Order Type Filter';
@@ -122,12 +122,12 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                         OrderType_LT.Reset();
                         OrderType_LT.SetRange(Type, OrderType_LT.Type::Sale);
                         if Page.RunModal(0, OrderType_LT) = Action::LookupOK then
-                            if OrderTypeFilter_G = '' then
-                                OrderTypeFilter_G := OrderType_LT.Code
+                            if OrderTypeFilter = '' then
+                                OrderTypeFilter := OrderType_LT.Code
                             else
-                                OrderTypeFilter_G := OrderTypeFilter_G + '|' + OrderType_LT.Code;
+                                OrderTypeFilter := CopyStr(OrderTypeFilter + '|' + OrderType_LT.Code, 1, MaxStrLen(OrderTypeFilter));
 
-                        Rec.SetFilter("Order Type (var.) Filter", OrderTypeFilter_G);
+                        Rec.SetFilter("Order Type (var.) Filter", OrderTypeFilter);
                     end;
 
                     trigger OnValidate()
@@ -149,7 +149,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                             if OrderSeasonFilter_G = '' then
                                 OrderSeasonFilter_G := Season_LT.Code
                             else
-                                OrderSeasonFilter_G := OrderSeasonFilter_G + '|' + Season_LT.Code;
+                                OrderSeasonFilter_G := CopyStr(OrderSeasonFilter_G + '|' + Season_LT.Code, 1, MaxStrLen(OrderSeasonFilter_G));
 
                         Rec.SetFilter("Order Season Filter", OrderSeasonFilter_G);
                     end;
@@ -173,7 +173,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                             if AgentFilter_G = '' then
                                 AgentFilter_G := Agent_LT.Code
                             else
-                                AgentFilter_G := AgentFilter_G + '|' + Agent_LT.Code;
+                                AgentFilter_G := CopyStr(AgentFilter_G + '|' + Agent_LT.Code, 1, MaxStrLen(AgentFilter_G));
 
                         Rec.SetFilter("Agent Filter", AgentFilter_G);
                     end;
@@ -197,7 +197,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                             if BrandFilter_G = '' then
                                 BrandFilter_G := Brand_LT.Code
                             else
-                                BrandFilter_G := BrandFilter_G + '|' + Brand_LT.Code;
+                                BrandFilter_G := CopyStr(BrandFilter_G + '|' + Brand_LT.Code, 1, MaxStrLen(BrandFilter_G));
 
                         Rec.SetFilter("Brand Filter", BrandFilter_G);
                     end;
@@ -241,7 +241,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                             if CancelReasonFilter_G = '' then
                                 CancelReasonFilter_G := CancelReason_LT.Code
                             else
-                                CancelReasonFilter_G := CancelReasonFilter_G + '|' + CancelReason_LT.Code;
+                                CancelReasonFilter_G := CopyStr(CancelReasonFilter_G + '|' + CancelReason_LT.Code, 1, MaxStrLen(CancelReasonFilter_G));
 
                         // beterna CLI 06.09.19... #1338
                         // SetFilter("Order Type (var.) Filter",CancelReasonFilter_G);
@@ -257,7 +257,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                 field("Status Filter"; StatusFilter_G)
                 {
                     ToolTip = 'Specifies the Status Filter.';
-                    Caption = 'Status Filter';
+                    OptionCaption = ' ,Offen,Freigegeben';
 
                     trigger OnValidate()
                     begin
@@ -350,10 +350,10 @@ page 5232540 "BET FN Sales Order Stats Fltr"
         CancelReasonFilter_G: Code[20];
         AgentFilter_G: Code[50];
         BrandFilter_G: Code[50];
-        CustomerNoFilter_G: Code[50];
-        ItemNoFilter_G: Code[50];
-        LocationCodeFilter_G: Code[50];
-        OrderTypeFilter_G: Code[50];
+        CustomerNoFilter: Code[50];
+        ItemNoFilter: Code[50];
+        LocationCodeFilter: Code[50];
+        OrderTypeFilter: Code[50];
         DocumentNoFilter_G: Code[100];
         StatusFilter_G: Option " ",Offen,Freigegeben;
         LatestWhsShipmentDateFilter_G: Text[30];
@@ -361,17 +361,17 @@ page 5232540 "BET FN Sales Order Stats Fltr"
 
     local procedure CustomerNoFilterGOnAfterValida()
     begin
-        Rec.SetFilter("Sell-to Customer No. Filter", CustomerNoFilter_G);
+        Rec.SetFilter("Sell-to Customer No. Filter", CustomerNoFilter);
     end;
 
     local procedure LocationCodeFilterGOnAfterVali()
     begin
-        Rec.SetFilter("Location Code Filter", LocationCodeFilter_G);
+        Rec.SetFilter("Location Code Filter", LocationCodeFilter);
     end;
 
     local procedure OrderTypeFilterGOnAfterValidat()
     begin
-        Rec.SetFilter("Order Type (var.) Filter", OrderTypeFilter_G);
+        Rec.SetFilter("Order Type (var.) Filter", OrderTypeFilter);
     end;
 
     local procedure WhsShipmentDateFilterGOnAfterV()
@@ -396,7 +396,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
 
     local procedure ItemNoFilterGOnAfterValidate()
     begin
-        Rec.SetFilter("Item No. Filter", ItemNoFilter_G);
+        Rec.SetFilter("Item No. Filter", ItemNoFilter);
     end;
 
     local procedure BrandFilterGOnAfterValidate()
