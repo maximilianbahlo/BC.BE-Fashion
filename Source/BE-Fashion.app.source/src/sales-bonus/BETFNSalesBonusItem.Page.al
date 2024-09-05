@@ -20,6 +20,10 @@ page 5079348 "BET FN Sales Bonus Item"
                 field(Type; Rec.Type)
                 {
                     ToolTip = 'Specifies the Type.';
+                    trigger OnValidate()
+                    begin
+                        UpdateEditable();
+                    end;
                 }
                 field("Code"; Rec.Code)
                 {
@@ -28,7 +32,7 @@ page 5079348 "BET FN Sales Bonus Item"
                 field("Item Variant"; Rec."Item Variant")
                 {
                     ToolTip = 'Specifies the Item Variant.';
-                    Editable = "Item VariantEditable";
+                    Editable = ItemVariantEditable;
                     Visible = false;
                 }
                 field(Colour; Rec.Colour)
@@ -40,7 +44,7 @@ page 5079348 "BET FN Sales Bonus Item"
                 field("Size Run"; Rec."Size Run")
                 {
                     ToolTip = 'Specifies the Size Run.';
-                    Editable = "Size RunEditable";
+                    Editable = SizeRunEditable;
                     Visible = false;
                 }
                 field(Size; Rec.Size)
@@ -57,7 +61,7 @@ page 5079348 "BET FN Sales Bonus Item"
                 field("Sub Code"; Rec."Sub Code")
                 {
                     ToolTip = 'Specifies the Sub Code.';
-                    Editable = "Sub CodeEditable";
+                    Editable = SubCodeEditable;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
@@ -95,68 +99,49 @@ page 5079348 "BET FN Sales Bonus Item"
 
     trigger OnInit()
     begin
-        "Sub CodeEditable" := true;
+        SubCodeEditable := true;
         SubtypeEditable := true;
         SizeEditable := true;
-        "Size RunEditable" := true;
+        SizeRunEditable := true;
         ColourEditable := true;
-        "Item VariantEditable" := true;
+        ItemVariantEditable := true;
+    end;
+
+    trigger OnAfterGetRecord()
+    begin
+        UpdateEditable();
+    end;
+
+    trigger OnNewRecord(belowxrec: Boolean)
+    begin
+        UpdateEditable();
     end;
 
     var
         ColourEditable: Boolean;
-        "Item VariantEditable": Boolean;
+        ItemVariantEditable: Boolean;
         SizeEditable: Boolean;
-        "Size RunEditable": Boolean;
-        "Sub CodeEditable": Boolean;
+        SizeRunEditable: Boolean;
+        SubCodeEditable: Boolean;
         SubtypeEditable: Boolean;
 
-    local procedure ItemVariantOnBeforeInput()
+    local procedure UpdateEditable()
     begin
-        if Rec.Type = Rec.Type::Item then
-            "Item VariantEditable" := true
-        else
-            "Item VariantEditable" := false;
-    end;
-
-    local procedure ColourOnBeforeInput()
-    begin
-        if Rec.Type = Rec.Type::Item then
-            ColourEditable := true
-        else
-            ColourEditable := false;
-    end;
-
-    local procedure SizeRunOnBeforeInput()
-    begin
-        if Rec.Type = Rec.Type::Item then
-            "Size RunEditable" := true
-        else
-            "Size RunEditable" := false;
-    end;
-
-    local procedure SizeOnBeforeInput()
-    begin
-        if Rec.Type = Rec.Type::Item then
-            SizeEditable := true
-        else
-            SizeEditable := false;
-    end;
-
-    local procedure SubtypeOnBeforeInput()
-    begin
-        if Rec.Type = Rec.Type::Item then
-            SubtypeEditable := false
-        else
+        if Rec.Type = Rec.Type::Item then begin
+            SubtypeEditable := false;
+            SubCodeEditable := false;
+            SizeEditable := true;
+            SizeRunEditable := true;
+            ColourEditable := true;
+            ItemVariantEditable := true;
+        end else begin
+            SubCodeEditable := true;
             SubtypeEditable := true;
-    end;
-
-    local procedure SubCodeOnBeforeInput()
-    begin
-        if Rec.Type = Rec.Type::Item then
-            "Sub CodeEditable" := false
-        else
-            "Sub CodeEditable" := true;
+            SizeEditable := false;
+            SizeRunEditable := false;
+            ColourEditable := false;
+            ItemVariantEditable := false;
+        end;
     end;
 }
 

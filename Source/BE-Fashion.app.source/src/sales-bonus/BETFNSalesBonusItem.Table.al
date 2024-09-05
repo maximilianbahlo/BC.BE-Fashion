@@ -179,27 +179,27 @@ table 5079348 "BET FN Sales Bonus Item"
         Error(RenameNotAllowedErr);
     end;
 
-    procedure FashionGetVariant(var SalesBonusItem_PT: Record "BET FN Sales Bonus Item")
+    procedure FashionGetVariant(var BETFNSalesBonusItem: Record "BET FN Sales Bonus Item")
     var
-        ItemVariant_LT: Record "Item Variant";
+        ItemVariant: Record "Item Variant";
     begin
-        if (SalesBonusItem_PT.Code <> '') then
-            if (SalesBonusItem_PT.Colour = '') or (SalesBonusItem_PT."Size Run" = '') or (SalesBonusItem_PT.Size = '') then begin
-                if SalesBonusItem_PT."Item Variant" <> '' then
-                    SalesBonusItem_PT."Item Variant" := '';
+        if (BETFNSalesBonusItem.Code <> '') then
+            if (BETFNSalesBonusItem.Colour = '') or (BETFNSalesBonusItem."Size Run" = '') or (BETFNSalesBonusItem.Size = '') then begin
+                if BETFNSalesBonusItem."Item Variant" <> '' then
+                    BETFNSalesBonusItem."Item Variant" := '';
             end else
-                if SalesBonusItem_PT."Item Variant" <> '' then begin
-                    ItemVariant_LT.Get(Code, SalesBonusItem_PT."Item Variant");
-                    SalesBonusItem_PT.TestField(Colour, ItemVariant_LT."BET FN Colour");
-                    SalesBonusItem_PT.TestField("Size Run", ItemVariant_LT."BET FN Size Run");
-                    SalesBonusItem_PT.TestField(Size, ItemVariant_LT."BET FN Size");
+                if BETFNSalesBonusItem."Item Variant" <> '' then begin
+                    ItemVariant.Get(Code, BETFNSalesBonusItem."Item Variant");
+                    BETFNSalesBonusItem.TestField(Colour, ItemVariant."BET FN Colour");
+                    BETFNSalesBonusItem.TestField("Size Run", ItemVariant."BET FN Size Run");
+                    BETFNSalesBonusItem.TestField(Size, ItemVariant."BET FN Size");
                 end else begin
-                    ItemVariant_LT.SetRange("Item No.", SalesBonusItem_PT.Code);
-                    ItemVariant_LT.SetRange("BET FN Colour", SalesBonusItem_PT.Colour);
-                    ItemVariant_LT.SetRange("BET FN Size Run", SalesBonusItem_PT."Size Run");
-                    ItemVariant_LT.SetRange("BET FN Size", SalesBonusItem_PT.Size);
-                    ItemVariant_LT.Find('-');
-                    SalesBonusItem_PT."Item Variant" := ItemVariant_LT.Code
+                    ItemVariant.SetRange("Item No.", BETFNSalesBonusItem.Code);
+                    ItemVariant.SetRange("BET FN Colour", BETFNSalesBonusItem.Colour);
+                    ItemVariant.SetRange("BET FN Size Run", BETFNSalesBonusItem."Size Run");
+                    ItemVariant.SetRange("BET FN Size", BETFNSalesBonusItem.Size);
+                    ItemVariant.FindFirst();
+                    BETFNSalesBonusItem."Item Variant" := ItemVariant.Code
                 end;
     end;
 }

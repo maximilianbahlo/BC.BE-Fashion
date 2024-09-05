@@ -125,11 +125,6 @@ report 5079349 "BET FN Sales Bonus Entries"
                     Modify();
                 end;
             end;
-
-            trigger OnPreDataItem()
-            begin
-                LastFieldNo_G := FieldNo("Salespers./Purch. Code");
-            end;
         }
     }
 
@@ -165,7 +160,6 @@ report 5079349 "BET FN Sales Bonus Entries"
     var
         Salespers_GT: Record "Salesperson/Purchaser";
         SetStatus_G: Boolean;
-        LastFieldNo_G: Integer;
         BEDAV_Microsoft_Dynamics_NAV_FashionCaptionLbl: Label 'BEDAV Microsoft Dynamics NAV Fashion';
         Bonus_CodeCaptionLbl: Label 'Bonus Code';
         CurrReport_PAGENOCaptionLbl: Label 'Page';
