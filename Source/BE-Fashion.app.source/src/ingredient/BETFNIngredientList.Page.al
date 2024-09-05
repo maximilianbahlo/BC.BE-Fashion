@@ -4,11 +4,6 @@
 /// </summary>
 page 5232585 "BET FN Ingredient List"
 {
-    // BEDAV SF 27.04.15 Felder ein/aus etc.
-    // BEDAV USC 26.10.15 - Fkt. "Kopiere von Artikel" entfernt (ID 567)
-    // beterna CLI 09.12.2018 SourceTableView im Zuge Upgrade BC 130 CU1 angepasst
-    // beterna KWE 26.07.2019 - Create &EAN Numbers.OnAction() ItemFunctions_LC verwendet
-
     ApplicationArea = All;
     Caption = 'Ingredient List';
     CardPageId = "BET FN Ingredient Card";
@@ -598,10 +593,9 @@ page 5232585 "BET FN Ingredient List"
                             FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                             RecordRef_LRR: RecordRef;
                         begin
-                            // [fashion-documents] ...
+                            // [fashion-documents]
                             RecordRef_LRR.GetTable(Rec);
                             FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
-                            // ...[fashion-documents]
                         end;
                     }
                 }
@@ -982,7 +976,7 @@ page 5232585 "BET FN Ingredient List"
         if FashionSetup.FDim1 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim1);
             if Dim_LT.Name <> '' then
-                DimCaption_G[1] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[1] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
             else
                 DimCaption_G[1] := '12,' + FashionSetup.FDim1 + ',1'
         end else
@@ -991,7 +985,7 @@ page 5232585 "BET FN Ingredient List"
         if FashionSetup.FDim2 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim2);
             if Dim_LT.Name <> '' then
-                DimCaption_G[2] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[2] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
             else
                 DimCaption_G[2] := '12,' + FashionSetup.FDim2 + ',1'
         end else
@@ -1000,7 +994,7 @@ page 5232585 "BET FN Ingredient List"
         if FashionSetup.FDim3 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim3);
             if Dim_LT.Name <> '' then
-                DimCaption_G[3] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[3] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
             else
                 DimCaption_G[3] := '12,' + FashionSetup.FDim3 + ',1'
         end else
@@ -1009,7 +1003,7 @@ page 5232585 "BET FN Ingredient List"
         if FashionSetup.FDim4 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim4);
             if Dim_LT.Name <> '' then
-                DimCaption_G[4] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[4] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
             else
                 DimCaption_G[4] := '12,' + FashionSetup.FDim4 + ',1'
         end else
@@ -1018,7 +1012,7 @@ page 5232585 "BET FN Ingredient List"
         if FashionSetup.FDim5 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim5);
             if Dim_LT.Name <> '' then
-                DimCaption_G[5] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[5] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
             else
                 DimCaption_G[5] := '12,' + FashionSetup.FDim5 + ',1'
         end else
@@ -1027,7 +1021,7 @@ page 5232585 "BET FN Ingredient List"
         if FashionSetup.FDim6 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim6);
             if Dim_LT.Name <> '' then
-                DimCaption_G[6] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[6] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
             else
                 DimCaption_G[6] := '12,' + FashionSetup.FDim6 + ',1'
         end else
@@ -1036,7 +1030,7 @@ page 5232585 "BET FN Ingredient List"
         if FashionSetup.FDim7 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim7);
             if Dim_LT.Name <> '' then
-                DimCaption_G[7] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[7] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
             else
                 DimCaption_G[7] := '12,' + FashionSetup.FDim7 + ',1'
         end else
@@ -1045,7 +1039,7 @@ page 5232585 "BET FN Ingredient List"
         if FashionSetup.FDim8 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim8);
             if Dim_LT.Name <> '' then
-                DimCaption_G[8] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[8] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
             else
                 DimCaption_G[8] := '12,' + FashionSetup.FDim8 + ',1'
         end else
@@ -1054,7 +1048,7 @@ page 5232585 "BET FN Ingredient List"
         if FashionSetup.FDim9 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim9);
             if Dim_LT.Name <> '' then
-                DimCaption_G[9] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[9] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
             else
                 DimCaption_G[9] := '12,' + FashionSetup.FDim9 + ',1'
         end else
@@ -1063,7 +1057,7 @@ page 5232585 "BET FN Ingredient List"
         if FashionSetup.FDim10 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim10);
             if Dim_LT.Name <> '' then
-                DimCaption_G[10] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[10] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
             else
                 DimCaption_G[10] := '12,' + FashionSetup.FDim10 + ',1'
         end else

@@ -109,7 +109,7 @@ report 5138646 "BET FN Component Usage"
         ModelCaptionLbl: Label 'Model';
         Vendor_NameCaptionLbl: Label 'Vendor Name';
         Vendorno_CaptionLbl: Label 'Vendorno.';
-        VendorName_G: Text[30];
+        VendorName_G: Text[100];
 
     procedure GetUsage(ComponentnNo_P: Code[20])
     var

@@ -4,22 +4,6 @@
 /// </summary>
 codeunit 5079345 "BET FN TransfOrd Without Trans"
 {
-
-    // MTH 26.04.2013 - Keine akt. Artikelposten, wenn Umlagerung aus Sollbestandsnachsortierung.
-    // USC 11.10.2013 - in Funktion PostItemJnlLine auch Feld "Dimension Set ID" füllen.
-    // FL  29.09.2014 - DIM vom Lagerort.
-    // FL  29.09.2014 - Brutto VK-Preis.
-    // CZ  22.04.2015 Geschäftsbuchungsgruppe mit durchbuchen.
-    // TK  30.06.2015 - Ticket 459 Sourcefelder durchbuchen.
-    // TK  08.07.2015 - Ticket 459 Sourcefelder durchbuchen.
-    // SF  30.05.2016 - Source Felder auf Köpfe.
-    // TJ  08.02.2017 - Innercompany Umlagerungen, die über VK- und EK-Rechnung gehen müssen.
-    // DAN 08.11.2017 - Artikelpostenverbindung für Umlagerungseingang schreiben und Reservierungsposten löschen nach Buchung.
-    // USC 21.03.2018 - notwendige Anpassungen nach Upgrade auf NAV 2018.
-    // CLI 09.12.2018 - Code im Zuge Upgrade BC 130 CU1 auskommentiert.
-    // CLI 04.07.2019 - Code-Isolierung: FN-Code auskommentiert.
-    // SKe 25.08.2021 - Bug #15253 Do not post whse entries for transfer lines with qty. to ship = 0.
-
     Permissions = tabledata "Item Entry Relation" = i;
     TableNo = "Transfer Header";
 
@@ -88,18 +72,16 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         OrderMustBeCompleteShipmentErr: Label 'This order must be a complete shipment.';
         PostingTransferLinesLbl: Label 'Posting transfer lines     #2######', Comment = '%2';
         TransferOrderLbl: Label 'Transfer Order %1', Comment = '%1';
-        WhseHandlingRequiredForTransferOrderErr: Label 'Warehouse handling is required for Transfer order = %1, %2 = %3.', Comment = '%1 %2 %3';
 
     procedure FashionPostShipment(var Rec_PT: Record "Transfer Header")
     var
         Item_LT: Record Item;
         SourceCodeSetup_LT: Record "Source Code Setup";
-        WHSPostWhseJnlLineBatch_LC: Codeunit "BET FN Whse Posting Mgt";
         UpdateAnalysisView_LC: Codeunit "Update Analysis View";
         UpdateItemAnalysisView_LC: Codeunit "Update Item Analysis View";
-        IsHandled: Boolean;
         BETFNWhsePostingMgt: Codeunit "BET FN Whse Posting Mgt";
         BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
+        IsHandled: Boolean;
         LineCount_L: Integer;
         NextLineNo_L: Integer;
     begin
@@ -171,12 +153,11 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         IsHandled := false;
         OnBeforeCheckInventoryPostingTransferToLocation(TransHeader_GT, IsHandled);
 
-        if not IsHandled then begin
+        if not IsHandled then
             if not BETFNICTransferOrder.IsIntercompanyTransfer(Rec_PT) then begin   // Skip InventoryPostingSetup if Rec is IC 
                 InventoryPostingSetup_GT.SetRange("Location Code", TransHeader_GT."Transfer-to Code");
                 InventoryPostingSetup_GT.Find('-');
             end;
-        end;
 
         LockTables(InvtSetup_GT."Automatic Cost Posting");
 
@@ -437,23 +418,23 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         OnAfterCreateItemJnlLine(TransLine3_PT, TransShptHeader2_PT, TransShptLine2_PT, ItemJnlLine_GT);
     end;
 
-    local procedure PostItemJnlLine(var TransferLine: Record "Transfer Line"; TransferShipmentHeader: Record "Transfer Shipment Header"; TransShipmentLine: Record "Transfer Shipment Line")
+    local procedure PostItemJnlLine(var TransferLine: Record "Transfer Line"; TransferShipmentHeader_L: Record "Transfer Shipment Header"; TransShipmentLine: Record "Transfer Shipment Line")
     var
         BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforePostItemJnlLine(TransferShipmentHeader, TransferLine, TransShipmentLine, IsHandled);
+        OnBeforePostItemJnlLine(TransferShipmentHeader_L, TransferLine, TransShipmentLine, IsHandled);
 
         if IsHandled then
             exit;
 
         // [intercompany] skip create Item Journal Line 
-        if BETFNICTransferOrder.IsIntercompanyTransfer(TransferShipmentHeader) then
+        if BETFNICTransferOrder.IsIntercompanyTransfer(TransferShipmentHeader_L) then
             exit;
 
         // Post transfer
-        CreateItemJnlLine(TransferLine, TransferShipmentHeader, TransShipmentLine);
+        CreateItemJnlLine(TransferLine, TransferShipmentHeader_L, TransShipmentLine);
         ItemJnlPostLine_GC.RunWithCheck(ItemJnlLine_GT);
     end;
 
@@ -483,7 +464,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         TransLine3_LT: Record "Transfer Line";
     begin
         TransLine3_LT.SetRange("Document No.", FromDocNo_P);
-        if TransLine3_LT.Find('+') then
+        if TransLine3_LT.FindLast() then
             exit(TransLine3_LT."Line No." + 10000);
     end;
 
@@ -557,40 +538,6 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         if TransferQty_P > 0 then
             ReserveTransLine_GC.TransferTransferToTransfer(
               FromTransLine_PT, ToTransLine_PT, TransferQty_P, Enum::"Transfer Direction"::Inbound, DummySpecification_LT);
-    end;
-
-    local procedure CheckWarehouse(var TransLine_PT: Record "Transfer Line")
-    var
-        TransLine2_LT: Record "Transfer Line";
-        WhseValidateSourceLine_LC: Codeunit "Whse. Validate Source Line";
-        ShowError_L: Boolean;
-    begin
-        TransLine2_LT.Copy(TransLine_PT);
-        if TransLine2_LT.Find('-') then
-            repeat
-                GetLocation(TransLine2_LT."Transfer-from Code");
-                if Location_GT."Require Pick" or Location_GT."Require Shipment" then begin
-                    if Location_GT."Bin Mandatory" then
-                        ShowError_L := true
-                    else
-                        if WhseValidateSourceLine_LC.WhseLinesExist(
-                             Database::"Transfer Line",
-                             0, // Out
-                             TransLine2_LT."Document No.",
-                             TransLine2_LT."Line No.",
-                             0,
-                             TransLine2_LT.Quantity)
-                        then
-                            ShowError_L := true;
-
-                    if ShowError_L then
-                        Error(
-                          WhseHandlingRequiredForTransferOrderErr,
-                          TransLine2_LT."Document No.",
-                          TransLine2_LT.FieldCaption("Line No."),
-                          TransLine2_LT."Line No.");
-                end;
-            until TransLine2_LT.Next() = 0;
     end;
 
     local procedure GetLocation(LocationCode_P: Code[10])
@@ -885,10 +832,11 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
     var
         GLEntry: Record "G/L Entry";
     begin
-        if AutoCostPosting then begin
+        if AutoCostPosting then
             GLEntry.LockTable();
-            if GLEntry.FindLast() then;
-        end;
+#pragma warning disable AA0175
+        if GLEntry.FindLast() then;
+#pragma warning restore AA0175
     end;
 
     [IntegrationEvent(false, false)]

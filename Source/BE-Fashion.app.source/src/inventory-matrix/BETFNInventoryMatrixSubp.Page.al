@@ -4,14 +4,6 @@
 /// </summary>
 page 5079315 "BET FN Inventory Matrix Subp"
 {
-    // BEDAV   USC 19.04.12 InventoryMatrix_GTT ausgebaut, auf Rec mit SourceTableTemporary Yes umgebaut
-    // BEDAV   USC 04.02.13 Feld Startdatum für Sollmengen entfernt
-    // BEDAV   USC 04.09.13 Property BlankZero bei Feld 1 entfernt, da es bei einem Textfeld nicht funktioniert (Anwendung stürzt ab)
-    // BEDAV   USC 28.03.14 Anzeige der Größen in den Spalten-Captions
-    // BEDAV   USC 18.12.15 Quellcode aufgeräumt
-    // BEDAV   SF  22.02.16 fkt. CallInventoryMatrixCreation um Parameter erw.ShowWhsShipment_P
-    // beterna ROP 12.06.18 - #1141,"Field 21".."Field 40"
-
     AutoSplitKey = true;
     Caption = 'Inventory';
     DataCaptionFields = "Item No.";
@@ -486,7 +478,6 @@ page 5079315 "BET FN Inventory Matrix Subp"
         if TempInventoryMatrix_LTT.Get(Rec."Size Line No.") then
             ShowSize(TempInventoryMatrix_LTT);
 
-        StartDateKeepinStockQtyEditable_G := Rec."Line Type" = Rec."Line Type"::"Keep in Stock Quantities";
     end;
 
     trigger OnAfterGetRecord()
@@ -587,7 +578,6 @@ page 5079315 "BET FN Inventory Matrix Subp"
         Field39Editable_G: Boolean;
         Field40Editable_G: Boolean;
         ItemsWithInventoryOnly_G: Boolean;
-        StartDateKeepinStockQtyEditable_G: Boolean;
         SizeCaption_G: array[40] of Code[20];
         BETFNTypeofSortingGlobal: Enum "BET FN Type of Sorting";
         StyleTxt_G: Text;
@@ -608,7 +598,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
         CreateInventoryMatrix_LC.SetItemsWithInventoryOnly(ItemsWithInventoryOnly_G);
         CreateInventoryMatrix_LC.SetStoremanagerLocationSorting(BETFNTypeofSortingGlobal);
         CreateInventoryMatrix_LC.StartCreateMatrix(InventoryMatrix_PT, Rec, ShowInventory_P, ShowSale_P, ShowPurchase_P,
-                                                   ShowSalesOrder_P, ShowPurchaseOrder_P, ShowKeepInStockQty_P, ShowWhsShipment_P); //BEDAV SF 22.02.16 ShowWhsShipment_P
+                                                   ShowSalesOrder_P, ShowPurchaseOrder_P, ShowKeepInStockQty_P, ShowWhsShipment_P);
 
         OnAfterCallInventoryMatrixCreation(InventoryMatrix_PT, Rec, ShowInventory_P, ShowSale_P, ShowPurchase_P, ShowSalesOrder_P, ShowPurchaseOrder_P, ShowKeepInStockQty_P, ShowWhsShipment_P);
     end;
@@ -674,7 +664,7 @@ page 5079315 "BET FN Inventory Matrix Subp"
     var
         PrintItemInfomatrix_LR: Report "BET FN Print Invt Info Mtx";
     begin
-        PrintItemInfomatrix_LR.TypeToShow(Rec.GetFilter("Line Type"), Rec.GetFilter(Colour), Rec.GetFilter("Size Run"));
+        PrintItemInfomatrix_LR.TypeToShow(CopyStr(Rec.GetFilter("Line Type"), 1, 250), CopyStr(Rec.GetFilter(Colour), 1, 30), CopyStr(Rec.GetFilter("Size Run"), 1, 30));
         PrintItemInfomatrix_LR.FillInventoryMatrixTable(Rec);
         PrintItemInfomatrix_LR.RunModal();
     end;
@@ -755,40 +745,9 @@ page 5079315 "BET FN Inventory Matrix Subp"
         SalesLines_LF: Page "Sales Lines";
         LineTypeErr: Label 'Line Type must be Sales Order or Purchase.';
     begin
-        // if "Line Type" = "Line Type"::"Sales Order" then begin
-        //     //!!  SalesLine_LT.SetCurrentKey("No.","Order Type (variable)",Colour,"Document Type",Type,"Shipment Date","Order Season",
-        //     //!!                             "Size Run","Sell-to Customer No.");
-        //     SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
-        //     SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-        //     SalesLine_LT.SetRange("No.", "Item No.");
-        //     SalesLine_LT.SetRange(Colour, Colour);
-        //     SalesLine_LT.SetRange("Size Run", "Size Run");
-        //     SalesLine_LT.SetRange("Location Code", "Location Code");
-        //     SalesLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
-        //     SalesLine_LT.SetFilter("Shipment Date", GetFilter("Date Filter Sales Order"));
-        //     SalesLines_LF.SetTableView(SalesLine_LT);
-        //     SalesLines_LF.RunModal();
-        // end else
-        //     if "Line Type" = "Line Type"::"Purch. Order" then begin
-        //         //!!  PurchaseLine_LT.SetCurrentKey("No.","Order Type (variable)",Colour,"Document Type",Type,
-        //         //!!                                "Expected Receipt Date","Order Season","Size Run");
-        //         PurchaseLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
-        //         PurchaseLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-        //         PurchaseLine_LT.SetRange("No.", "Item No.");
-        //         PurchaseLine_LT.SetRange(Colour, Colour);
-        //         PurchaseLine_LT.SetRange("Size Run", "Size Run");
-        //         PurchaseLine_LT.SetRange("Location Code", "Location Code");
-        //         PurchaseLine_LT.SetFilter("Outstanding Quantity", '>%1', 0);
-        //         PurchaseLine_LT.SetFilter(PurchaseLine_LT."Expected Receipt Date", GetFilter("Date Filter Sales Order"));
-        //         PurchaseLines_LF.SetTableView(PurchaseLine_LT);
-        //         PurchaseLines_LF.RunModal();
-        //     end else
-        //         Error(LineTypeErr);
         case Rec."Line Type" of
             Rec."Line Type"::"Sales Order":
                 begin
-                    //!!  SalesLine_LT.SetCurrentKey("No.","Order Type (variable)",Colour,"Document Type",Type,"Shipment Date","Order Season",
-                    //!!                             "Size Run","Sell-to Customer No.");
                     SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
                     SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
                     SalesLine_LT.SetRange("No.", Rec."Item No.");
@@ -802,8 +761,6 @@ page 5079315 "BET FN Inventory Matrix Subp"
                 end;
             Rec."Line Type"::"Purch. Order":
                 begin
-                    //!!  PurchaseLine_LT.SetCurrentKey("No.","Order Type (variable)",Colour,"Document Type",Type,
-                    //!!                                "Expected Receipt Date","Order Season","Size Run");
                     PurchaseLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
                     PurchaseLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
                     PurchaseLine_LT.SetRange("No.", Rec."Item No.");

@@ -4,8 +4,6 @@
 /// </summary>
 page 5079202 "BET FN Identification Nos Lt"
 {
-    // beterna DAN 27.09.17 #1011 Neu wiederhergestellt für Identnummern
-
     ApplicationArea = All;
     Caption = 'Ident Numbers List';
     CardPageId = "BET FN Identification Card";
@@ -119,7 +117,9 @@ page 5079202 "BET FN Identification Nos Lt"
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Entries';
                     ObsoleteTag = '21.4';
+#pragma warning disable AW0014
                     Visible = false;
+#pragma warning restore AW0014
                     Enabled = false;
                     action("&Remaining Quantity")
                     {
@@ -198,12 +198,14 @@ page 5079202 "BET FN Identification Nos Lt"
                     ObsoleteState = Pending;
                     ObsoleteTag = '24.0';
                     ObsoleteReason = 'Actions has been obsoleted';
+                    Visible = false;
                 }
                 actionref("&All Entries_Promoted"; "&All Entries")
                 {
                     ObsoleteState = Pending;
                     ObsoleteTag = '24.0';
                     ObsoleteReason = 'Actions has been obsoleted';
+                    Visible = false;
                 }
 #pragma warning restore AL0432
             }

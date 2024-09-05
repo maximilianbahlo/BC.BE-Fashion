@@ -92,7 +92,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                         trigger OnValidate()
                         begin
                             Rec.SetFilter("BET FN Colour Filter", ColourFilterText_G);
-                            ColourFilterText_G := Rec.GetFilter("BET FN Colour Filter");
+                            ColourFilterText_G := CopyStr(Rec.GetFilter("BET FN Colour Filter"), 1, 30);
                             UpdateMatrix();
                         end;
                     }
@@ -121,7 +121,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                         trigger OnValidate()
                         begin
                             Rec.SetFilter("BET FN Size Run Filter", SizeRunFilterText_G);
-                            SizeRunFilterText_G := Rec.GetFilter("BET FN Size Run Filter");
+                            SizeRunFilterText_G := CopyStr(Rec.GetFilter("BET FN Size Run Filter"), 1, 30);
                             UpdateMatrix();
                         end;
                     }
@@ -133,7 +133,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                         trigger OnValidate()
                         begin
                             Rec.SetFilter("Date Filter", DateFilterText_G);
-                            DateFilterText_G := Rec.GetFilter("Date Filter");
+                            DateFilterText_G := CopyStr(Rec.GetFilter("Date Filter"), 1, 60);
                             if ShowPurchase_G then
                                 UpdateMatrix();
                         end;
@@ -234,14 +234,6 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
         }
         area(FactBoxes)
         {
-            // part(AttachmentPreviewPart; "Attachment Preview Part")
-            // {
-            //    ApplicationArea = All;
-            //     Caption = 'Preview';
-            //     Provider = MatrixSub;
-            //     SubPageLink = "Item Filter" = FIELD("Item No."),
-            //                   "Colour Filter" = FIELD(Colour);
-            // }
             part(ItemPicturePart; "BET FN Item Picture Part")
             {
                 Provider = MatrixSub;
@@ -463,14 +455,14 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
             PurchaseLine.SetFilter("BET FN Size Run", Rec.GetFilter("BET FN Size Run Filter"));
         if Rec.GetFilter("BET FN Sizes Filter") <> '' then
             PurchaseLine.SetFilter("BET FN Size", Rec.GetFilter("BET FN Sizes Filter"));
-        if PurchaseLine.FindFirst() then //BEDAV LOS 07.01.11 statt Find('-')
+        if PurchaseLine.FindFirst() then
             NextShipment := PurchaseLine."Expected Receipt Date"
         else
             NextShipment := 0D;
 
 
         PurchQty := 0;
-        if not PurchaseLine.IsEmpty() then begin //BEDAV LOS 07.01.11
+        if not PurchaseLine.IsEmpty() then begin
             PurchaseLine.FindFirst();
             NextShipment := PurchaseLine."Expected Receipt Date";
             PurchaseLine.SetRange(PurchaseLine."Document No.", PurchaseLine."Document No.");
@@ -478,16 +470,6 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
             PurchQty := PurchaseLine."Outstanding Quantity";
         end else
             NextShipment := 0D;
-
-        //TODO Prüfen, was das soll
-        //CurrForm.SubForm.FORM.InitShapes;
-        //if (GETPOSITION <> ItemPosition_GT.GetPosition()) and CurrPage.ACTIVE then begin
-        /*
-        if (GETPOSITION <> ItemPosition_GT.GetPosition()) then begin
-          LinesCalculated_G := false;
-          ItemPosition_GT.SetPosition(GETPOSITION);
-        end;
-        */
 
         UpdateLinesExisting();
 
@@ -539,8 +521,6 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         FashionEntry: Record "Item Ledger Entry";
         PurchaseLine: Record "Purchase Line";
-        // LinesCalculated_G: Boolean;
-        // ItemPosition_GT: Record Item;
         LinesExisting_G: Boolean;
         ShowInventory_G: Boolean;
         ShowPurchase_G: Boolean;

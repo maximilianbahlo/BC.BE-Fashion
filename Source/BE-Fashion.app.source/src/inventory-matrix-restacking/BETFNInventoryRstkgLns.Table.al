@@ -57,7 +57,7 @@ table 5407803 "BET FN Inventory Rstkg Lns"
             Editable = false;
             TableRelation = Vendor;
         }
-        field(13; "Vendor Item No."; Text[35])
+        field(13; "Vendor Item No."; Text[50])
         {
             Caption = 'Vendor Item No.';
             Description = 'AC FLB 220207';
@@ -138,7 +138,7 @@ table 5407803 "BET FN Inventory Rstkg Lns"
             Caption = 'First Printing Date';
             Description = 'AC FLB 010307';
         }
-        field(25; "Ident No."; Code[20])
+        field(25; "Ident No."; Code[50])
         {
             Caption = 'Ident No.';
             Description = 'BEDAV LOS 090717';

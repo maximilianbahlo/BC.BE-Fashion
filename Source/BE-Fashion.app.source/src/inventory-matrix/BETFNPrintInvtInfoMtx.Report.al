@@ -508,11 +508,9 @@ report 5079316 "BET FN Print Invt Info Mtx"
                 end else
                     TempInventoryMatrix_GT.Next();
 
-                if TempInventoryMatrix_GT."Line Type" = TempInventoryMatrix_GT."Line Type"::Size then begin
-                    NewSizeRun_G := true;
+                if TempInventoryMatrix_GT."Line Type" = TempInventoryMatrix_GT."Line Type"::Size then
                     TempInventoryMatrixTest_GT.Get(TempInventoryMatrix_GT."Line No.");
-                end else
-                    NewSizeRun_G := false;
+
 
                 Item_GT.Get(TempInventoryMatrix_GT."Item No.");
                 VendorItemNo_G := Item_GT."Vendor Item No.";
@@ -527,7 +525,6 @@ report 5079316 "BET FN Print Invt Info Mtx"
                     ColourText_G := '';
 
                 Vendor_LT.Get(Item_GT."Vendor No.");
-                VendorNo_G := Vendor_LT."No.";
                 VendorName_G := Vendor_LT.Name;
 
                 if ItemCat_GT.Get(Item_GT."Item Category Code") then;
@@ -542,13 +539,8 @@ report 5079316 "BET FN Print Invt Info Mtx"
 
             trigger OnPreDataItem()
             begin
-                FirstSizeRun_G := true;
-
                 TempInventoryMatrix_GT.Reset();
-                //!!TempInventoryMatrix_GT.SetCurrentKey("Item No.",Colour,"Size Run","Item Category Code");
                 TempInventoryMatrixTest_GT.Reset();
-                //!!TempInventoryMatrixTest_GT.SetCurrentKey("Item No.",Colour,"Size Run","Item Category Code");
-
                 Integer.SetRange(Number, 1, TempInventoryMatrix_GT.Count());
                 First_G := true;
             end;
@@ -577,9 +569,6 @@ report 5079316 "BET FN Print Invt Info Mtx"
         Item_GT: Record Item;
         ItemCat_GT: Record "Item Category";
         First_G: Boolean;
-        FirstSizeRun_G: Boolean;
-        NewSizeRun_G: Boolean;
-        VendorNo_G: Code[20];
         VendorItemNo_G: Code[50];
         LineFilter_G: Code[250];
         BEDAV_Microsoft_Dynamics_NAV_FashionCaptionLbl: Label 'BEDAV Microsoft Dynamics NAV Fashion';
@@ -607,8 +596,8 @@ report 5079316 "BET FN Print Invt Info Mtx"
         SizeRunFilterText_G: Text[30];
         SumText_G: Text[30];
         ColourText_G: Text[50];
-        Description_G: Text[50];
-        VendorName_G: Text[50];
+        Description_G: Text[100];
+        VendorName_G: Text[100];
 
     procedure TypeToShow(LineFilter_P: Code[250]; ColourFilterText_P: Text[30]; SizeRunFilterText_P: Text[30])
     begin
@@ -629,7 +618,6 @@ report 5079316 "BET FN Print Invt Info Mtx"
         InventoryMatrix_PT.SetFilter("Size Run", SizeRunFilterText_G);
         InventoryMatrix_PT.SetFilter(Colour, ColourFilterText_G);
         InventoryMatrix_PT.SetFilter("Line Type", '<>%1', InventoryMatrix_PT."Line Type"::" ");
-        //InventoryMatrix_PT.SetFilter("Line Type",'<>%1',InventoryMatrix_PT."Line Type" :: Size);
         if InventoryMatrix_PT.Find('-') then
             repeat
                 TempInventoryMatrix_GT.Init();

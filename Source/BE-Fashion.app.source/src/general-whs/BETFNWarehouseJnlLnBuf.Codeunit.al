@@ -5,9 +5,6 @@
 codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
 {
     // Single Instance Lagerplatzbuchung
-    // 
-    // beterna SKe 06.06.2019 - erstellt.
-
     SingleInstance = true;
 
     var
@@ -33,7 +30,6 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
         WMSMgt_LC: Codeunit "WMS Management";
         NextLineNo_L: Integer;
     begin
-        // beterna SKe 06.06.2019
         // Nachgelagerte Whse Buchung: Buffer füllen für WA-Buchung. Aufruf erfolgt in Sales-Post
         // Analog "Whse.-Post Shipment" PostWhseJnlLine()
         GetBEWarehouseSetupSetup();
@@ -70,7 +66,6 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
         SourceCodeSetup: Record "Source Code Setup";
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
     begin
-        // beterna SKe 13.06.2019
         // Analog" Whse.-Post Shipment" CreateWhseJnlLine()
         WhseJnlLine.Init();
         WhseJnlLine."Entry Type" := WhseJnlLine."Entry Type"::"Negative Adjmt.";
@@ -141,18 +136,10 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
                 ItemUnitOfMeasure_GT.Init();
     end;
 
-    local procedure CheckWhseJnlLine(var TempWhseJnlLine: Record "Warehouse Journal Line" temporary)
-    var
-        WMSMgt: Codeunit "WMS Management";
-    begin
-        WMSMgt.CheckWhseJnlLine(TempWhseJnlLine, 0, 0, false);
-    end;
-
     procedure FashionWhsePosting_FN(var TempWhseJnlLine_PTT: Record "Warehouse Journal Line" temporary; var TempWhseTrackingSpecification: Record "Tracking Specification" temporary; var IsHandled: Boolean)
     var
         NextLineNo_L: Integer;
     begin
-        // beterna SKe 06.06.2019
         // Nachgelagerte Whse Buchung COD80
         GetBEWarehouseSetupSetup();
         if not BEWarehouseSetup_GT."Fashion Whse. Entry Posting" then begin
@@ -175,7 +162,6 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
 
     procedure GetWhseJnlLinesFromBuffer_FN(var WarehouseJournalLine_PTT: Record "Warehouse Journal Line" temporary)
     begin
-        // beterna SKe 06.06.2019
         // Globalen Buffer zurückgeben        
         if not BEWarehouseSetup_GT."Fashion Whse. Entry Posting" then
             exit;
@@ -188,19 +174,8 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
             until TempWhseJournalLine_GTT.Next() = 0;
     end;
 
-    local procedure GetFashionSetup()
-    begin
-        // beterna SKe 06.06.2019
-        // Fashion Setup
-        if not GotFashionSetup_G then begin
-            FashionSetup_GT.Get();
-            GotFashionSetup_G := true;
-        end;
-    end;
-
     local procedure GetBEWarehouseSetupSetup()
     begin
-        // beterna SKe 06.06.2019
         // BE-Warehouse Setup
         if not GotBEWarehouseSetup_G then begin
             BEWarehouseSetup_GT.Get();
@@ -210,7 +185,6 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
 
     procedure ClearBuffer()
     begin
-        // beterna SKe 07.06.2019
         // Clear global buffer
         if not BEWarehouseSetup_GT."Fashion Whse. Entry Posting" then
             exit;

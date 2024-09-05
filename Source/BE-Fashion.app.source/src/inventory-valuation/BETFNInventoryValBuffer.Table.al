@@ -274,34 +274,34 @@ table 5594083 "BET FN Inventory Val. Buffer"
                 Grouping_P::" ":
                     Groups_L[Loop_L] := '';
                 Grouping_P::Document:
-                    Groups_L[Loop_L] := GetEmpty(SumBuffer_PTT."Source Doc. No.");
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(SumBuffer_PTT."Source Doc. No."), 1, 20);
                 Grouping_P::Season:
-                    Groups_L[Loop_L] := GetEmpty(InventoryValBuffer_PQ.Source_Season);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(InventoryValBuffer_PQ.Source_Season), 1, 20);
                 Grouping_P::Date:
                     case InventoryValHeader_GT."Aging Type" of
                         InventoryValHeader_GT."Aging Type"::"First Receipt Date":
-                            Groups_L[Loop_L] := GetEmpty(Format(InventoryValBuffer_PQ.First_Receipt_Date));
+                            Groups_L[Loop_L] := CopyStr(GetEmpty(Format(InventoryValBuffer_PQ.First_Receipt_Date)), 1, 20);
                         InventoryValHeader_GT."Aging Type"::"Last Receipt Date":
-                            Groups_L[Loop_L] := GetEmpty(Format(InventoryValBuffer_PQ.Last_Receipt_Date));
+                            Groups_L[Loop_L] := CopyStr(GetEmpty(Format(InventoryValBuffer_PQ.Last_Receipt_Date)), 1, 20);
                         else
-                            Groups_L[Loop_L] := GetEmpty(Format(InventoryValBuffer_PQ.First_Receipt_Date));
+                            Groups_L[Loop_L] := CopyStr(GetEmpty(Format(InventoryValBuffer_PQ.First_Receipt_Date)), 1, 20);
                     end;
                 Grouping_P::Location:
-                    Groups_L[Loop_L] := GetEmpty(InventoryValBuffer_PQ.Location);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(InventoryValBuffer_PQ.Location), 1, 20);
                 Grouping_P::Division:
-                    Groups_L[Loop_L] := GetEmpty(InventoryValBuffer_PQ.Division);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(InventoryValBuffer_PQ.Division), 1, 20);
                 Grouping_P::"Main Waregroup":
-                    Groups_L[Loop_L] := GetEmpty(InventoryValBuffer_PQ.Main_Waregroup);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(InventoryValBuffer_PQ.Main_Waregroup), 1, 20);
                 Grouping_P::"Item Category":
-                    Groups_L[Loop_L] := GetEmpty(InventoryValBuffer_PQ.Item_Category_Code);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(InventoryValBuffer_PQ.Item_Category_Code), 1, 20);
                 Grouping_P::Item:
-                    Groups_L[Loop_L] := GetEmpty(ItemNo_L);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(ItemNo_L), 1, 20);
                 Grouping_P::Colour:
-                    Groups_L[Loop_L] := GetEmpty(InventoryValBuffer_PQ.Colour);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(InventoryValBuffer_PQ.Colour), 1, 20);
                 Grouping_P::Brand:
-                    Groups_L[Loop_L] := GetEmpty(InventoryValBuffer_PQ.Brand);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(InventoryValBuffer_PQ.Brand), 1, 20);
                 Grouping_P::InventoryPostingGroup:
-                    Groups_L[Loop_L] := GetEmpty(InventoryValBuffer_PQ.Inventory_Posting_Group);
+                    Groups_L[Loop_L] := CopyStr(GetEmpty(InventoryValBuffer_PQ.Inventory_Posting_Group), 1, 20);
             end;
 
         // Beschreibungen erstellen
@@ -378,7 +378,7 @@ table 5594083 "BET FN Inventory Val. Buffer"
             Buffer_PTT."Group 5" := Groups_P[5];
             Buffer_PTT."Group 6" := Groups_P[6];
             Buffer_PTT.Indentation := Indentation_P;
-            Buffer_PTT.Leveltext := Description_P;
+            Buffer_PTT.Leveltext := CopyStr(Description_P, 1, 100);
             Buffer_PTT.Insert();
         end;
 

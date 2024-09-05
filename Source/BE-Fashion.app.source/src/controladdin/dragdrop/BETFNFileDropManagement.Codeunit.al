@@ -5,7 +5,6 @@
 codeunit 5079255 "BET FN FileDropManagement"
 {
     var
-        FileDropInProgress: Boolean;
         CurrentFileName: Text;
         DataString: TextBuilder;
 
@@ -49,7 +48,6 @@ codeunit 5079255 "BET FN FileDropManagement"
         TempBlob.CreateInStream(InStream);
         ToFile := GetCurrentFileName();
         DownloadFromStream(InStream, 'Download', '', '', ToFile);
-        FileDropInProgress := false;
     end;
 
     /// <summary>

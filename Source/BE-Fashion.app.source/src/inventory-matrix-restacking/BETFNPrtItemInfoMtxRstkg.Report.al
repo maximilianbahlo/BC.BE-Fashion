@@ -4,8 +4,6 @@
 /// </summary>
 report 5407802 "BET FN Prt Item Info Mtx Rstkg"
 {
-    // beterna CLI 03.11.17 Objekt aus Schortmann-DB übernommen und angepasst
-
     ApplicationArea = All;
     UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
@@ -102,7 +100,6 @@ report 5407802 "BET FN Prt Item Info Mtx Rstkg"
                 end;
 
                 InvRestackingLine_LT.Copy("Inventory Restacking Lines");
-                IsLastRecord_G := InvRestackingLine_LT.Next() = 0;
 
                 ItemCatDescription_G := '';
                 if ItemCategory_LT.Get("Item Category Code") then
@@ -170,63 +167,22 @@ report 5407802 "BET FN Prt Item Info Mtx Rstkg"
         FromLocation_GT: Record Location;
         ToLocation_GT: Record Location;
         IsGroupChange_G: Boolean;
-        IsLastRecord_G: Boolean;
-        SendAsMail_G: Boolean;
         LastFromLocationCode_G: Code[10];
         LastToLocationCode_G: Code[10];
-        FromLocation_G: Code[20];
         UnitPrice_G: Decimal;
         ContinueLbl: Label 'Continued...';
         Text003Lbl: Label 'Inventory Restacking Sorting List';
         Brand_G: Text[30];
-        ItemCatDescription_G: Text[30];
+        ItemCatDescription_G: Text[100];
 
+    [Obsolete('#33517 Not in use - will be removed in the future', '24.4')]
     procedure SendAsMail(FormLocation: Code[20]; ToLocation: Code[20])
-    // var
-    //     FashionSetup_LT: Record "Fashion Setup";
-    //     Mail_LC: Codeunit Mail;
-    //     File_Name_L: Text[1024];
-    //     SingelFileName_L: Text[1024];
     begin
-        /*
-        if SendAsMail_G then begin
-          FashionSetup_LT.Get();
-          FashionSetup_LT.TestField(FashionSetup_LT."PDF String Print Restacking");
-          FashionSetup_LT.TestField(FashionSetup_LT."PDF String Create Restacking");
-          FashionSetup_LT.TestField(FashionSetup_LT."PDF Restacking Archive Path");
-        
-          File_Name_L := StrSubstNo(FashionSetup_LT."PDF String Print Restacking",
-                                    {FromLocation_GT.Code,}FromLocation_GT.Code,DELCHR(Format(WORKDATE),'=','.'));
-        
-          SingelFileName_L :=File_Name_L;
-          while StrPos(SingelFileName_L,'\') > 0 do
-            SingelFileName_L := CopyStr(SingelFileName_L,StrPos(SingelFileName_L,'\')+1);
-        
-          if Exists(File_Name_L) then begin
-            if Mail_LC.NewMessage(FromLocation_GT."E-Mail",
-                                  '',
-                                  Text003,
-                                  Text004,
-                                  File_Name_L,
-                                  true) then
-        
-              if not File.Rename(File_Name_L,FashionSetup_LT."PDF Restacking Archive Path" + SingelFileName_L) then begin
-                File.Erase(File_Name_L);
-              end;
-        
-          end else
-            if not File.Rename(File_Name_L,FashionSetup_LT."PDF Restacking Archive Path" + SingelFileName_L) then begin
-              File.Erase(File_Name_L);
-            end;
-        end;
-         */
-
     end;
 
+    [Obsolete('#33517 Not in use - will be removed in the future', '24.4')]
     procedure SetPDF(IsPDF_P: Boolean; FromLocation_P: Code[20])
     begin
-        SendAsMail_G := IsPDF_P;
-        FromLocation_G := FromLocation_P;
     end;
 }
 

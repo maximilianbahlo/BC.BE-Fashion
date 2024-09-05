@@ -44,7 +44,7 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
                 if CodeBuffer_L = '' then
                     CodeBuffer_L := Location_LT.Code
                 else
-                    CodeBuffer_L := CodeBuffer_L + '|' + Location_LT.Code;
+                    CodeBuffer_L := CopyStr(CodeBuffer_L + '|' + Location_LT.Code, 1,100);
             until Location_LT.Next() = 0;
         exit(CodeBuffer_L);
     end;
@@ -74,6 +74,7 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
 
         if BEWarehouseSetup_LT."Field Length Bin Level 1" > 0 then begin
             Bin_PT.Description := Bin_PT.Description + CopyStr(BinCode_L, 1, BEWarehouseSetup_LT."Field Length Bin Level 1") + '-';
+#pragma warning disable AA0139
             BinCode_L := CopyStr(BinCode_L, BEWarehouseSetup_LT."Field Length Bin Level 1" + 1);
         end;
 
@@ -99,8 +100,8 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
 
         if BEWarehouseSetup_LT."Field Length Bin Level 6" > 0 then
             Bin_PT.Description := Bin_PT.Description + CopyStr(BinCode_L, 1, BEWarehouseSetup_LT."Field Length Bin Level 6") + '-';
-
         Bin_PT.Description := CopyStr(Bin_PT.Description, 1, StrLen(Bin_PT.Description) - 1);
+#pragma warning restore AA0139
     end;
 
     procedure CheckBinCodeUnique(Bin_PT: Record Bin)
@@ -432,7 +433,6 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
                             if ShowError_P then
                                 Error(NotDefinedForLineErr, ItemJournalLine_PT."Line No.", ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code");
                             exit(false);
-                            // Window_L.Close();
                         end;
                 until ItemJournalLine_PT.Next() = 0;
 

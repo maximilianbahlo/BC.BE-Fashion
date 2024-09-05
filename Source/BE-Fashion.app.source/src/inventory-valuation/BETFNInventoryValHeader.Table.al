@@ -4,8 +4,6 @@
 /// </summary>
 table 5594080 "BET FN Inventory Val. Header"
 {
-    // version FN,LB
-
     Caption = 'Inventory Valuation Header';
     DrillDownPageId = "BET FN Inventory Val. List";
     LookupPageId = "BET FN Inventory Val. List";
@@ -35,22 +33,14 @@ table 5594080 "BET FN Inventory Val. Header"
         {
             Caption = 'Description';
         }
-        // field(4; Status; Option)
         field(4; Status; Enum "BET FN Inventory Val Hd Status")
         {
             Caption = 'Status';
-            // OptionCaption = 'Open,Released';
-            // OptionMembers = Open,Released;
         }
-        // field(6; "Aging Type"; Option)
-
         field(6; "Aging Type"; Enum "BET FN Invt Val Hd Aging Type")
         {
             Caption = 'Aging Type';
             InitValue = Season;
-            // OptionCaption = 'Season,Last Receipt Date,First Receipt Date';
-            // OptionMembers = Season,"Last Receipt Date","First Receipt Date";
-
             trigger OnValidate()
             begin
                 TestField("Journal Created", false);
@@ -105,17 +95,8 @@ table 5594080 "BET FN Inventory Val. Header"
 
             trigger OnValidate()
             var
-                LocationCode_L: Code[10];
-                PipePosition_L: Integer;
             begin
                 TestField("Location Group Code", '');
-                if xRec."Location Filter" = '' then begin
-                    PipePosition_L := StrPos("Location Filter", '|');
-                    if PipePosition_L <> 0 then
-                        LocationCode_L := CopyStr("Location Filter", 1, PipePosition_L - 1)
-                    else
-                        LocationCode_L := "Location Filter";
-                end;
             end;
         }
         field(121; "Item No. Filter"; Text[200])
@@ -270,7 +251,7 @@ table 5594080 "BET FN Inventory Val. Header"
         end;
 
         "Creation Date" := WorkDate();
-        "Created by" := UserId;
+        "Created by" := CopyStr(UserId(), 1, 50);
 
         "Journal Template Name" := FashionSetup_GT."Revaluation Journal Template";
         "Gen. Bus. Posting Group" := FashionSetup_GT."Gen. Bus. Posting Group Reval.";

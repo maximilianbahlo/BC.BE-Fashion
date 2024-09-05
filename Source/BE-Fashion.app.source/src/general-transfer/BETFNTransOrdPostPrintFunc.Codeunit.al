@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5138679 "BET FN TransOrd PostPrint Func"
 {
-
-
     procedure TransferOrderPostPrint_FN(var TransHeader_PT: Record "Transfer Header"; var IsHandled_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -20,9 +18,6 @@ codeunit 5138679 "BET FN TransOrd PostPrint Func"
         ShipReceiveWithoutTransitTxt: Label '&Ship,&Receive,&Without Transit';
         Selection_L: Option " ",Shipment,Receipt,WithoutTransit;
     begin
-        // beterna CLI 02.07.19
-        // ersetzt COD5707 TransferOrder-Post + Print
-        // BEDAV USC  02.10.15: Selection Option WithoutTransit ergänzt
         IsHandled_P := true;    // must be done here, otherwise the exit after the cancel would cause a second question in the base app
 
         // [scancheck] Check if scan header exists   
@@ -46,7 +41,6 @@ codeunit 5138679 "BET FN TransOrd PostPrint Func"
                 until (TransferLine_LT.Next() = 0) or (DefaultNumber_L > 0);
         end;
         if TransHeader_PT."Direct Transfer" then begin
-            // beterna DAN 10.04.18..
             FashionSetup_LT.Get();
             if FashionSetup_LT."Post direct Transfer with FN" then begin
                 if ConfirmManagement.GetResponse(PostPrintWithoutTransitLocationQst, true) then begin
@@ -54,14 +48,12 @@ codeunit 5138679 "BET FN TransOrd PostPrint Func"
                     PrintReport(TransHeader_PT, Selection_L::WithoutTransit);
                 end;
             end else begin
-                // ..beterna DAN 10.04.18
                 Clear(BETFNTransOrdPostShptFct);
                 BETFNTransOrdPostShptFct.CallTransOrdPostShipmentWithSupressedCommit(TransHeader_PT);
                 Clear(BETFNTransOrdPostRcptFct);
                 BETFNTransOrdPostRcptFct.CallTransOrdPostReceiptWithSupressedCommit(TransHeader_PT);
                 PrintReport(TransHeader_PT, Selection_L::Receipt);
             end;
-            // beterna DAN 10.04.18
         end else begin
             if DefaultNumber_L = 0 then
                 DefaultNumber_L := Selection_L::Shipment;
@@ -88,12 +80,10 @@ codeunit 5138679 "BET FN TransOrd PostPrint Func"
 
     procedure PrintReport(TransHeaderSource: Record "Transfer Header"; Selection: Option " ",Shipment,Receipt,WithoutTransit)
     begin
-        // BEDAV USC  02.10.15: Selection Option WithoutTransit ergänzt
-        Commit(); //BEDAV TK 16.10.2016 Ticket 559
+        Commit();
 
         case Selection of
             Selection::Shipment, Selection::WithoutTransit:
-                // BEDAV USC 02.10.15 Selection::WithoutTransit ergänzt
                 PrintShipment(TransHeaderSource."Last Shipment No.");
             Selection::Receipt:
                 PrintReceipt(TransHeaderSource."Last Receipt No.");
@@ -130,6 +120,7 @@ codeunit 5138679 "BET FN TransOrd PostPrint Func"
         TransitLoca_LT.TestField("BET FN Type", ToLoca_LT."BET FN Type");
     end;
 
+    [Obsolete('#33510 - not in use - will be removed in the future', '24.4')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterPost(var TransHeader: Record "Transfer Header")
     begin

@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5138678 "BET FN TransOrd PostYesNo Func"
 {
-
-
     procedure TransferOrderPostYesNo_FN(var TransHeader_PT: Record "Transfer Header"; var IsHandled_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -21,8 +19,6 @@ codeunit 5138678 "BET FN TransOrd PostYesNo Func"
         ShipReceiveWithoutTransitLbl: Label '&Ship,&Receive,&Without Transit';
         Selection_L: Option " ",Shipment,Receipt;
     begin
-        // beterna CLI 02.07.19
-        // ersetzt COD5706 TransferOrder-Post (Yes/No)
 
         IsHandled_P := true;    // must be done here, otherwise the exit after the cancel would cause a second question in the base app
 
@@ -50,19 +46,16 @@ codeunit 5138678 "BET FN TransOrd PostYesNo Func"
                 until (TransferLine_LT.Next() = 0) or (DefaultNumber_L > 0);
         end;
         if TransHeader_PT."Direct Transfer" then begin
-            // beterna DAN 10.04.18..
             FashionSetup_LT.Get();
             if FashionSetup_LT."Post direct Transfer with FN" then begin
                 if ConfirmManagement.GetResponse(PostDirectTransferWithoutTransitLocationQst, true) then
                     TransfOrderWithoutTransfer_LC.Run(TransHeader_PT)
             end else begin
-                // ..beterna DAN 10.04.18
                 Clear(BETFNTransOrdPostShptFct);
                 BETFNTransOrdPostShptFct.CallTransOrdPostShipmentWithSupressedCommit(TransHeader_PT);
                 Clear(BETFNTransOrdPostRcptFct);
                 BETFNTransOrdPostRcptFct.CallTransOrdPostReceiptWithSupressedCommit(TransHeader_PT);
             end;
-            // beterna DAN 10.04.18
         end else begin
             if DefaultNumber_L = 0 then
                 DefaultNumber_L := 1;
@@ -96,6 +89,7 @@ codeunit 5138678 "BET FN TransOrd PostYesNo Func"
         TransitLoca_LT.TestField("BET FN Type", ToLoca_LT."BET FN Type");
     end;
 
+    [Obsolete('#33510 - not in use - will be removed in the future', '24.4')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterPost(var TransHeader: Record "Transfer Header")
     begin

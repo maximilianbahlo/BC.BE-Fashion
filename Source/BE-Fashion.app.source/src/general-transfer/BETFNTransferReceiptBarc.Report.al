@@ -4,13 +4,10 @@
 /// </summary>
 report 5407805 "BET FN Transfer Receipt Barc"
 {
-    // FN CLI 14.11.17 Report aus Schortmann-DB (ID=64216) übernommen und angepasst
-
     ApplicationArea = All;
     UsageCategory = ReportsAndAnalysis;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/TransferReceiptBarcode.rdlc';
-
     Caption = 'Transfer Order';
     PreviewMode = PrintLayout;
 
@@ -153,15 +150,15 @@ report 5407805 "BET FN Transfer Receipt Barc"
                             Clear(DimText);
                             Continue := false;
                             repeat
-                                OldDimText := DimText;
+                                OldDimText := CopyStr(DimText, 1, MaxStrLen(OldDimText));
                                 if DimText = '' then
                                     DimText := StrSubstNo(
                                       '%1 - %2', DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code")
                                 else
                                     DimText :=
-                                      StrSubstNo(
+                                      CopyStr(StrSubstNo(
                                         '%1; %2 - %3', DimText,
-                                        DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code");
+                                        DimSetEntry1."Dimension Code", DimSetEntry1."Dimension Value Code"), 1, 120);
                                 if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                     DimText := OldDimText;
                                     Continue := true;
@@ -210,15 +207,7 @@ report 5407805 "BET FN Transfer Receipt Barc"
                             ColoursAssigned_LT: Record "BET FN Colours Assigned";
                             Vendor_LT: Record Vendor;
                         begin
-                            Show_G := true;
                             Clear(Identno_G);
-                            // case "Ident Numbers Type" of
-                            //  "Ident Numbers Type":: "Single Ident" :
-                            //    Identno_G := TransferReceiptLine2."Serial No.";
-                            //
-                            //  "Ident Numbers Type":: "Group Ident" :
-                            //    Identno_G := TransferReceiptLine2."Lot No.";
-                            // end;
                             if Identno_G <> '' then begin
                                 Identcard_GT.Get(Identno_G);
                                 itemcat_GT.Get(Identcard_GT."Item Category Code");
@@ -334,15 +323,15 @@ report 5407805 "BET FN Transfer Receipt Barc"
                                 Clear(DimText);
                                 Continue := false;
                                 repeat
-                                    OldDimText := DimText;
+                                    OldDimText := CopyStr(DimText, 1, 75);
                                     if DimText = '' then
-                                        DimText := StrSubstNo(
-                                          '%1 - %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code")
+                                        DimText := CopyStr(StrSubstNo(
+                                          '%1 - %2', DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code"), 1, 120)
                                     else
                                         DimText :=
-                                          StrSubstNo(
+                                          CopyStr(StrSubstNo(
                                             '%1; %2 - %3', DimText,
-                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code");
+                                            DimSetEntry2."Dimension Code", DimSetEntry2."Dimension Value Code"), 1, 120);
                                     if StrLen(DimText) > MaxStrLen(OldDimText) then begin
                                         DimText := OldDimText;
                                         Continue := true;
@@ -364,18 +353,9 @@ report 5407805 "BET FN Transfer Receipt Barc"
                             EAN_LT: Record "BET FN EAN";
                             Vendor_LT: Record Vendor;
                         begin
-                            Show_G := true;
                             DimSetEntry2.SetRange("Dimension Set ID", "Dimension Set ID");
 
                             Clear(Identno_G);
-                            // case "Ident Numbers Type" of
-                            //  "Ident Numbers Type":: "Single Ident" :
-                            //    Identno_G := TransferReceiptLine2."Serial No.";
-                            //
-                            //  "Ident Numbers Type":: "Group Ident" :
-                            //    Identno_G := TransferReceiptLine2."Lot No.";
-                            // end;
-
                             Clear(ColourText_G);
                             ColoursAssigned_LT.Reset();
                             if ColoursAssigned_LT.Get("Item No.", "BET FN Colour") then
@@ -465,6 +445,7 @@ report 5407805 "BET FN Transfer Receipt Barc"
                         ApplicationArea = All;
                         Caption = 'Print Out';
                         ToolTip = 'Specifies the layout.';
+                        OptionCaption = ',Deckblatt,Deckblatt+Detail';
                     }
                 }
             }
@@ -489,7 +470,6 @@ report 5407805 "BET FN Transfer Receipt Barc"
         ShipmentMethod: Record "Shipment Method";
         FormatAddr: Codeunit "Format Address";
         Continue: Boolean;
-        Show_G: Boolean;
         ShowInternalInfo: Boolean;
         Identno_G: Code[20];
         TotalQty_G: Decimal;
@@ -524,7 +504,7 @@ report 5407805 "BET FN Transfer Receipt Barc"
         ItemBrandText: Text[30];
         TransferFromAddr: array[8] of Text[50];
         TransferToAddr: array[8] of Text[50];
-        VendorNameText: Text[50];
+        VendorNameText: Text[100];
         OldDimText: Text[75];
         ColourText_G: Text[100];
         DimText: Text[120];

@@ -4,17 +4,6 @@
 /// </summary>
 page 5079316 "BET FN Inventory Matrix"
 {
-    // BEDAV SF 22.04.15 Anp. in LookUps, damit Validierung ausgelöst wird
-    // BEDAV FN BSF 09.07.2015 - Mandantenfilter eingebaut
-    // BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell
-    // BEDAV USC 23.12.15 Druck der Bestandsanzeigematrix ausgeblendet, da dieser mit Anzeige nicht übereinstimmt (Ticket 579)
-    // BEDAV SF 22.02.16 WA's anzeigen + new fkt DateFilterWhsShipmentGOnAfterVa
-    // beterna USC 07.04.17 Sollmengen-Actions promoted (#873)
-    // beterna MTH 15.02.17 - Datumsfilter korrekt anzeigen
-    //                      - Scanfunktion
-    // beterna KWE 26.04.19 - Code-Isolierung: FocusHandler + PingPong entfernt
-    // beterna KWE 04.06.19 - Code-Isolierung: QuickEntry auf FALSE gesetzt (außer bei Scanfield)
-
     ApplicationArea = All;
     Caption = 'Inventory Matrix';
     DeleteAllowed = false;
@@ -101,9 +90,9 @@ page 5079316 "BET FN Inventory Matrix"
                                 if DivisionFilter_G = '' then
                                     DivisionFilter_G := Division_LT.Code
                                 else
-                                    DivisionFilter_G := DivisionFilter_G + '|' + Division_LT.Code;
+                                    DivisionFilter_G := CopyStr(DivisionFilter_G + '|' + Division_LT.Code, 1, 250);
 
-                            DivisionFilterGOnAfterValidate(); //BEDAV SF 22.04.15 Damit Validate ausgelöst wird
+                            DivisionFilterGOnAfterValidate();
                         end;
 
                         trigger OnValidate()
@@ -127,9 +116,9 @@ page 5079316 "BET FN Inventory Matrix"
                                 if MainWaregroupFilter_G = '' then
                                     MainWaregroupFilter_G := MainWaregroup_LT.Code
                                 else
-                                    MainWaregroupFilter_G := MainWaregroupFilter_G + '|' + MainWaregroup_LT.Code;
+                                    MainWaregroupFilter_G := CopyStr(MainWaregroupFilter_G + '|' + MainWaregroup_LT.Code, 1, 250);
 
-                            MainWaregroupFilterGOnAfterVal(); //BEDAV SF 22.04.15 Damit Validate ausgelöst wird
+                            MainWaregroupFilterGOnAfterVal();
                         end;
 
                         trigger OnValidate()
@@ -152,9 +141,9 @@ page 5079316 "BET FN Inventory Matrix"
                                 if ItemCatFilter_G = '' then
                                     ItemCatFilter_G := ItemCat_LT.Code
                                 else
-                                    ItemCatFilter_G := ItemCatFilter_G + '|' + ItemCat_LT.Code;
+                                    ItemCatFilter_G := CopyStr(ItemCatFilter_G + '|' + ItemCat_LT.Code, 1, 250);
 
-                            ItemCatFilterGOnAfterValidate(); //BEDAV SF 22.04.15 Damit Validate ausgelöst wird
+                            ItemCatFilterGOnAfterValidate();
                         end;
 
                         trigger OnValidate()
@@ -177,9 +166,9 @@ page 5079316 "BET FN Inventory Matrix"
                                 if BrandFilter_G = '' then
                                     BrandFilter_G := Brand_LT.Code
                                 else
-                                    BrandFilter_G := BrandFilter_G + '|' + Brand_LT.Code;
+                                    BrandFilter_G := CopyStr(BrandFilter_G + '|' + Brand_LT.Code, 1, 250);
 
-                            BrandFilterGOnAfterValidate(); //BEDAV SF 22.04.15 Damit Validate ausgelöst wird
+                            BrandFilterGOnAfterValidate();
                         end;
 
                         trigger OnValidate()
@@ -204,7 +193,6 @@ page 5079316 "BET FN Inventory Matrix"
                                 Text := VendorList_LP.GetSelectionFilter();
                             exit(true);
 
-                            // VendorFilterGOnAfterValidate(); //BEDAV SF 22.04.15 Damit Validate ausgelöst wird
                         end;
 
                         trigger OnValidate()
@@ -324,7 +312,6 @@ page 5079316 "BET FN Inventory Matrix"
                         var
                             Company_LT: Record Company;
                         begin
-                            // BEDAV FN BSF 09.07.2015 ...
                             if Page.RunModal(Page::Companies, Company_LT) = Action::LookupOK then
                                 if CompanyFilter_G = '' then
                                     CompanyFilter_G := Company_LT.Name
@@ -332,12 +319,11 @@ page 5079316 "BET FN Inventory Matrix"
                                     CompanyFilter_G := CompanyFilter_G + '|' + Company_LT.Name;
 
                             CompanyFilterGOnAfterValidate();
-                            // ... BEDAV FN BSF 09.07.2015
                         end;
 
                         trigger OnValidate()
                         begin
-                            CompanyFilterGOnAfterValidate(); // ... BEDAV FN BSF 09.07.2015 ...
+                            CompanyFilterGOnAfterValidate();
                         end;
                     }
                     field("Items With Inventory Only"; ItemsWithInventoryOnly_G)
@@ -362,9 +348,9 @@ page 5079316 "BET FN Inventory Matrix"
                                 if SeasonFilter_G = '' then
                                     SeasonFilter_G := Season_LT.Code
                                 else
-                                    SeasonFilter_G := SeasonFilter_G + '|' + Season_LT.Code;
+                                    SeasonFilter_G := CopyStr(SeasonFilter_G + '|' + Season_LT.Code, 1, 250);
 
-                            SeasonFilterGOnAfterValidate();//BEDAV SF 22.04.15 Damit Validate ausgelöst wird
+                            SeasonFilterGOnAfterValidate(); // Damit Validate ausgelöst wird
                         end;
 
                         trigger OnValidate()
@@ -472,7 +458,6 @@ page 5079316 "BET FN Inventory Matrix"
 
                         trigger OnValidate()
                         begin
-                            //BEDAV SF 22.02.16
                             ShowOnPush();
                         end;
                     }
@@ -484,7 +469,6 @@ page 5079316 "BET FN Inventory Matrix"
 
                         trigger OnValidate()
                         begin
-                            //BEDAV SF 22.02.16
                             DateFilterWhsShipmentGOnAfterVa();
                         end;
                     }
@@ -657,7 +641,7 @@ page 5079316 "BET FN Inventory Matrix"
                 begin
                     StartCalcualtion();
 
-                    CurrPage.SubForm.Page.ActivateFirstLine();//BEDAV TK 05.04.2016 Ticket 658
+                    CurrPage.SubForm.Page.ActivateFirstLine();
                 end;
             }
 #pragma warning disable AL0432
@@ -697,9 +681,6 @@ page 5079316 "BET FN Inventory Matrix"
 
                     BETFNCopyKeepInStckQty.SetMatrix(Rec, TempInventoryMatrix_LTT);
                     BETFNCopyKeepInStckQty.RunModal();
-
-                    // StartCalcualtion();
-                    // CurrPage.SubForm.Page.ActivateFirstLine();
                 end;
             }
             action("Save keep in stock quantity")
@@ -781,16 +762,16 @@ page 5079316 "BET FN Inventory Matrix"
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Inventory Matrix");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Inventory Matrix");
 
-        SetItemFilter(Rec.GetFilter("Item No. Filter"));
+        SetItemFilter(CopyStr(Rec.GetFilter("Item No. Filter"), 1, 250));
 
         if Rec.GetFilter("Colour Filter") <> '' then
-            SetColourFilter(Rec.GetFilter("Colour Filter"));
+            SetColourFilter(CopyStr(Rec.GetFilter("Colour Filter"), 1, 250));
 
         if Rec.GetFilter("Location Filter") <> '' then
-            SetLocationFilter(Rec.GetFilter("Location Filter"));
+            SetLocationFilter(CopyStr(Rec.GetFilter("Location Filter"), 1, 250));
 
         if Rec.GetFilter("Size Run Filter") <> '' then
-            SetSizeRunFilter(Rec.GetFilter("Size Run Filter"));
+            SetSizeRunFilter(CopyStr(Rec.GetFilter("Size Run Filter"), 1, 250));
 
         DateFilterInventory_G := '';
         Rec.SetFilter("Date Filter Inventory", DateFilterInventory_G);
@@ -833,7 +814,7 @@ page 5079316 "BET FN Inventory Matrix"
             ShowInventory_G := true;
             StartCalcualtion();
 
-            CurrPage.SubForm.Page.ActivateFirstLine();//BEDAV TK 05.04.2016 Ticket 658
+            CurrPage.SubForm.Page.ActivateFirstLine();
 
             BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
             if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
@@ -872,12 +853,12 @@ page 5079316 "BET FN Inventory Matrix"
         SizeRunFilter_G: Code[250];
         VendorFilter_G: Code[250];
         CompanyFilter_G: Text;
-        DateFilterInventory_G: Text[30];
-        DateFilterPurchase_G: Text[30];
-        DateFilterPurchaseOrder_G: Text[30];
-        DateFilterSales_G: Text[30];
-        DateFilterSalesOrder_G: Text[30];
-        DateFilterWhsShipment_G: Text[30];
+        DateFilterInventory_G: Text;
+        DateFilterPurchase_G: Text;
+        DateFilterPurchaseOrder_G: Text;
+        DateFilterSales_G: Text;
+        DateFilterSalesOrder_G: Text;
+        DateFilterWhsShipment_G: Text;
 
     procedure StartCalcualtion()
     begin
@@ -912,7 +893,6 @@ page 5079316 "BET FN Inventory Matrix"
 
     procedure SetColourFilter(Colour_P: Code[250])
     begin
-        // BEDAV USC 04.11.15 Colour_P Code10=>Code35
         if Colour_P <> '' then begin
             ColourFilter_G := Colour_P;
             SetFilter_G := true;
@@ -949,23 +929,23 @@ page 5079316 "BET FN Inventory Matrix"
     begin
         ShowOnPush();
         Rec.SetFilter("Item No. Filter", ItemNoFilter_G);
-        ItemNoFilter_G := Rec.GetFilter("Item No. Filter");
+        ItemNoFilter_G := CopyStr(Rec.GetFilter("Item No. Filter"), 1, 250);
     end;
 
     local procedure ItemNo2FilterGOnAfterValidate()
     var
-        Item: Record Item;
+        Item2: Record Item;
         SelectionFilterManagement: Codeunit SelectionFilterManagement;
     begin
         ShowOnPush();
         Rec.SetFilter("Item No. 2 Filter", ItemNo2Filter_G);
-        ItemNo2Filter_G := Rec.GetFilter("Item No. 2 Filter");
+        ItemNo2Filter_G := CopyStr(Rec.GetFilter("Item No. 2 Filter"), 1, 250);
 
         if ItemNo2Filter_G <> '' then begin
             ItemNo2Filter_G := CopyStr(Rec.GetFilter("Item No. 2 Filter"), 1, 250);
-            Item.Reset();
-            Item.SetFilter("No. 2", ItemNo2Filter_G);
-            SetItemFilter(CopyStr(SelectionFilterManagement.GetSelectionFilterForItem(Item), 1, 250));
+            Item2.Reset();
+            Item2.SetFilter("No. 2", ItemNo2Filter_G);
+            SetItemFilter(CopyStr(SelectionFilterManagement.GetSelectionFilterForItem(Item2), 1, 250));
         end;
     end;
 
@@ -973,96 +953,96 @@ page 5079316 "BET FN Inventory Matrix"
     begin
         ShowOnPush();
         Rec.SetFilter("Division Filter", DivisionFilter_G);
-        DivisionFilter_G := Rec.GetFilter("Division Filter");
+        DivisionFilter_G := CopyStr(Rec.GetFilter("Division Filter"), 1, 250);
     end;
 
     local procedure MainWaregroupFilterGOnAfterVal()
     begin
         ShowOnPush();
         Rec.SetFilter("Main Waregroup Filter", MainWaregroupFilter_G);
-        MainWaregroupFilter_G := Rec.GetFilter("Main Waregroup Filter");
+        MainWaregroupFilter_G := CopyStr(Rec.GetFilter("Main Waregroup Filter"), 1, 250);
     end;
 
     local procedure ItemCatFilterGOnAfterValidate()
     begin
         ShowOnPush();
         Rec.SetFilter("Item Category Filter", ItemCatFilter_G);
-        ItemCatFilter_G := Rec.GetFilter("Item Category Filter");
+        ItemCatFilter_G := CopyStr(Rec.GetFilter("Item Category Filter"), 1, 250);
     end;
 
     local procedure BrandFilterGOnAfterValidate()
     begin
         ShowOnPush();
         Rec.SetFilter("Brand Filter", BrandFilter_G);
-        BrandFilter_G := Rec.GetFilter("Brand Filter");
+        BrandFilter_G := CopyStr(Rec.GetFilter("Brand Filter"), 1, 250);
     end;
 
     local procedure VendorFilterGOnAfterValidate()
     begin
         ShowOnPush();
         Rec.SetFilter("Vendor Filter", VendorFilter_G);
-        VendorFilter_G := Rec.GetFilter("Vendor Filter");  // BEDAV USC 30.10.13
+        VendorFilter_G := CopyStr(Rec.GetFilter("Vendor Filter"), 1, 250);
     end;
 
     local procedure ColourFilterGOnAfterValidate()
     begin
         ShowOnPush();
         Rec.SetFilter("Colour Filter", ColourFilter_G);
-        ColourFilter_G := Rec.GetFilter("Colour Filter");  // BEDAV USC 30.10.13
+        ColourFilter_G := CopyStr(Rec.GetFilter("Colour Filter"), 1, 250);
     end;
 
     local procedure SizeRunFilterGOnAfterValidate()
     begin
         ShowOnPush();
         Rec.SetFilter("Size Run Filter", SizeRunFilter_G);
-        SizeRunFilter_G := Rec.GetFilter("Size Run Filter");  // BEDAV USC 30.10.13
+        SizeRunFilter_G := CopyStr(Rec.GetFilter("Size Run Filter"), 1, 250);
     end;
 
     local procedure LocationFilterGOnAfterValidate()
     begin
         ShowOnPush();
         Rec.SetFilter("Location Filter", LocationFilter_G);
-        LocationFilter_G := Rec.GetFilter("Location Filter");  // BEDAV USC 30.10.13
+        LocationFilter_G := CopyStr(Rec.GetFilter("Location Filter"), 1, 250);
     end;
 
     local procedure SeasonFilterGOnAfterValidate()
     begin
         ShowOnPush();
         Rec.SetFilter("Season Filter", SeasonFilter_G);
-        SeasonFilter_G := Rec.GetFilter("Season Filter");
+        SeasonFilter_G := CopyStr(Rec.GetFilter("Season Filter"), 1, 250);
     end;
 
     local procedure DateFilterInventoryGOnAfterVal()
     begin
-        MakeDateFilter(DateFilterInventory_G);  // beterna MTH 15.02.17
+        MakeDateFilter(DateFilterInventory_G);
         ShowOnPush();
         Rec.SetFilter("Date Filter Inventory", DateFilterInventory_G);
     end;
 
     local procedure DateFilterSalesGOnAfterValidat()
     begin
-        MakeDateFilter(DateFilterSales_G);  // beterna MTH 15.02.17
+        MakeDateFilter(DateFilterSales_G);
         ShowOnPush();
         Rec.SetFilter("Date Filter Sales", DateFilterSales_G);
     end;
 
     local procedure DateFilterPurchaseGOnAfterVali()
     begin
-        MakeDateFilter(DateFilterPurchase_G);  // beterna MTH 15.02.17
+        MakeDateFilter(DateFilterPurchase_G);
         ShowOnPush();
         Rec.SetFilter("Date Filter Purchase", DateFilterPurchase_G);
     end;
 
     local procedure DateFilterSalesOrderGOnAfterVa()
     begin
-        MakeDateFilter(DateFilterSalesOrder_G);  // beterna MTH 15.02.17
+        MakeDateFilter(DateFilterSalesOrder_G);
         ShowOnPush();
         Rec.SetFilter("Date Filter Sales Order", DateFilterSalesOrder_G);
     end;
 
     local procedure DateFilterPurchaseOrderGOnAfte()
     begin
-        MakeDateFilter(DateFilterPurchaseOrder_G);  // beterna MTH 15.02.17
+        MakeDateFilter(DateFilterPurchaseOrder_G);
         ShowOnPush();
         Rec.SetFilter("Date Filter Purchase Order", DateFilterPurchaseOrder_G);
     end;
@@ -1079,17 +1059,14 @@ page 5079316 "BET FN Inventory Matrix"
 
     local procedure CompanyFilterGOnAfterValidate()
     begin
-        // BEDAV FN BSF 09.07.2015 ...
         ShowOnPush();
         Rec.SetFilter("Company Filter", CompanyFilter_G);
-        CompanyFilter_G := Rec.GetFilter("Company Filter");
-        // ... BEDAV FN BSF 09.07.2015
+        CompanyFilter_G := CopyStr(Rec.GetFilter("Company Filter"), 1, 250);
     end;
 
     local procedure DateFilterWhsShipmentGOnAfterVa()
     begin
-        MakeDateFilter(DateFilterWhsShipment_G);  // beterna MTH 15.02.17
-        //BEDAV SF 22.02.16
+        MakeDateFilter(DateFilterWhsShipment_G);
         ShowOnPush();
         Rec.SetFilter("Date Filter Whs. Shipment", DateFilterWhsShipment_G);
     end;
@@ -1098,12 +1075,10 @@ page 5079316 "BET FN Inventory Matrix"
     var
         Date_LT: Record Date;
     begin
-        // beterna MTH 15.02.17...
         Clear(Date_LT);
         Date_LT.SetFilter("Period Start", Filter_P);
 
         Filter_P := Date_LT.GetFilter("Period Start");
-        // ...beterna MTH 15.02.17
     end;
 
     procedure SetShowKeepInStockQty(ShowKeepInStockQty_P: Boolean)
@@ -1116,4 +1091,3 @@ page 5079316 "BET FN Inventory Matrix"
     begin
     end;
 }
-

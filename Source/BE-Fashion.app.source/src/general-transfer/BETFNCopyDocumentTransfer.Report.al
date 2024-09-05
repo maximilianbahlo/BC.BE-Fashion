@@ -26,7 +26,7 @@ report 5079234 "BET FN Copy Document Transfer"
                 {
                     ApplicationArea = All;
                     Caption = 'Document Type';
-                    OptionCaption = 'Transfer Order,Posted Transfer Shpt.';
+                    OptionCaption = 'Transfer Order,Posted Transfer Shpt.,Posted Transfer Rcpt.';
                     ToolTip = 'Specifies the Document Type.';
                 }
                 field("Document No."; DocNo)
@@ -117,8 +117,8 @@ report 5079234 "BET FN Copy Document Transfer"
         TransferToCode_G: Code[10];
         DocNo: Code[20];
         DocType_G: Option "Transfer Order","Posted Transfer Shpt.","Posted Transfer Rcpt.";
-        TransferFromName_G: Text[50];
-        TransferToName_G: Text[50];
+        TransferFromName_G: Text[100];
+        TransferToName_G: Text[100];
 
     procedure SetTransferHeader(var NewTransferHeader_PT: Record "Transfer Header")
     begin
@@ -219,11 +219,6 @@ report 5079234 "BET FN Copy Document Transfer"
                 if Page.RunModal(0, TransferRcptHeader_GT) = Action::LookupOK then
                     DocNo := TransferRcptHeader_GT."No.";
         end;
-    end;
-
-    local procedure PageLookupDocNo()
-    begin
-        ValidateDocNo();
     end;
 }
 

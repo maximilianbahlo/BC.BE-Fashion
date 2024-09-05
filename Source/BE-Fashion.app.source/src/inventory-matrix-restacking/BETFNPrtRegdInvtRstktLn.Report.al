@@ -109,7 +109,6 @@ report 5407803 "BET FN Prt Regd Invt Rstkt Ln"
                 end;
 
                 RegInvRestackingLine_LT.Copy("Reg. Inv. Restacking Lines");
-                IsLastRecord_G := RegInvRestackingLine_LT.Next() = 0;
 
                 ItemCatDescription_G := '';
                 if ItemCategory_LT.Get("Item Category Code") then
@@ -184,123 +183,23 @@ report 5407803 "BET FN Prt Regd Invt Rstkt Ln"
         FromLocation_GT: Record Location;
         ToLocation_GT: Record Location;
         IsGroupChange_G: Boolean;
-        IsLastRecord_G: Boolean;
-        SendAsMail_G: Boolean;
         LastFromLocationCode_G: Code[10];
         LastToLocationCode_G: Code[10];
-        FromLocation_G: Code[20];
         LastRegistrationNo_G: Code[20];
         UnitPrice_G: Decimal;
         ContinueLbl: Label 'Continued...';
         Text003Lbl: Label 'Inventory Restacking Sorting List';
         Brand_G: Text[30];
-        ItemCatDescription_G: Text[80];
+        ItemCatDescription_G: Text[100];
 
+    [Obsolete('#33517 Not in use - will be removed in the future', '24.4')]
     procedure SendAsMail(FromLocation_PT: Code[20]; ToLocation: Code[20])
-    // var
-    // Mail_LC: Codeunit Mail;
-    // File_Name_L: Text[1024];
-    // SingelFileName_L: Text[1024];
-    // MaxTrials_L: Integer;
-    // Time1_L: Time;
-    // Time2_L: Time;
-    // LF: Char;
-    // CR: Char;
-    // CompanyInfoLoc: Record "Company Information";
-    // CountryLoc: Record "Country/Region";
-    // SingelFileNameArch_L: Text[1024];
     begin
-        /*
-        if SendAsMail_G then begin
-          PDFSetup_LT.Get();
-          PDFSetup_LT.TestField("PDF String Print Reg. Restack");
-          PDFSetup_LT.TestField("PDF String Create Reg. Restack");
-          PDFSetup_LT.TestField("PDF Archive Path");
-          PDFSetup_LT.TestField("PDF Max Trial");
-          File_Name_L := StrSubstNo(PDFSetup_LT."PDF String Print Reg. Restack",
-                                    (FromLocation_GT.Code + USERID),  // + DELCHR(Format(Time()),'=',':')) Wunsch Jarsinski JH 070909
-                                    DELCHR(Format(WORKDATE),'=','.'));
-          SingelFileName_L := File_Name_L;
-          while StrPos(SingelFileName_L,'\') > 0 do
-            SingelFileName_L := CopyStr(SingelFileName_L,StrPos(SingelFileName_L,'\')+1);
-        
-          SingelFileNameArch_L := 'Umschichtung_' + FromLocation_GT.Code + USERID + '_'
-                                                  + DELCHR(Format(Time()),'=',':') + '_'
-                                                  + DELCHR(Format(WORKDATE),'=','.')
-                                                  + '.pdf';
-          MaxTrials_L := PDFSetup_LT."PDF Max Trial";
-          Time1_L := TIME;
-          Time2_L := TIME;
-        
-          while not Exists(File_Name_L) and (((Time2_L - Time1_L) / 1000) <= MaxTrials_L) do begin
-            Sleep(100);
-            Time2_L := TIME;
-          end;
-        
-          if Exists(File_Name_L) then begin
-        
-            LF := 10;
-            CR := 13;
-        
-            Mail_LC.AddBodyline(Text70099D);
-            Mail_LC.AddBodyline(Format(CR));
-            Mail_LC.AddBodyline(Format(CR));
-            Mail_LC.AddBodyline(Text70100D + USERID);
-            Mail_LC.AddBodyline(Format(CR));
-            Mail_LC.AddBodyline(Format(CR));
-            Mail_LC.AddBodyline(Text70101D);
-            //Mail_LC.AddBodyline(Text70102D);
-            Mail_LC.AddBodyline(Format(CR));
-            Mail_LC.AddBodyline(Format(CR));
-            CompanyInfoLoc.Get();
-            Mail_LC.AddBodyline('       ' + FromLocation_GT.Name +'       (' + FromLocation_GT.Code+')');
-            Mail_LC.AddBodyline(Format(CR));
-            Mail_LC.AddBodyline(Format(CR));
-            Mail_LC.AddBodyline('       ' + FromLocation_GT.Address);
-            Mail_LC.AddBodyline(Format(CR));
-            Mail_LC.AddBodyline('       ' + FromLocation_GT.City + ' ' + FromLocation_GT."Post Code");
-            Mail_LC.AddBodyline(Format(CR));
-            CountryLoc.Get(CompanyInfoLoc."Country/Region Code");
-            Mail_LC.AddBodyline('       ' + CountryLoc.Name);
-            Mail_LC.AddBodyline(Format(CR));
-            Mail_LC.AddBodyline(Format(CR));
-            Mail_LC.AddBodyline(Format(CR));
-           //Mail_LC.AddBodyline(Text70103D);    // Wunsch Jarsinski JH 070909
-           // Mail_LC.AddBodyline(Text70104D);
-           // Mail_LC.AddBodyline(Text70105D);
-            Mail_LC.AddBodyline(Format(CR));
-            Mail_LC.AddBodyline(Format(CR));
-            Mail_LC.AddBodyline(Format(CR));
-            Mail_LC.AddBodyline(Text70106D + '   ' + USERID);
-            Mail_LC.AddBodyline(Format(CR));
-        
-            if Mail_LC.NewMessage(FromLocation_GT."E-Mail",
-                                  '',
-                                  Text003,
-                                  '',
-                                  File_Name_L,
-                                  FALSE) then        //true
-        
-              if not File.Rename(File_Name_L,PDFSetup_LT."PDF Archive Path" + SingelFileNameArch_L) then begin    //jh keine Überlappung bei
-                                                                                                                  // Archivierung
-                File.Erase(File_Name_L);
-              end;
-          end;
-          {
-          end else
-            if not File.Rename(File_Name_L,PDFSetup_LT."PDF Archive Path" + SingelFileName_L) then begin
-              File.Erase(File_Name_L);
-            end;
-          }
-        end;
-        */
-
     end;
 
+    [Obsolete('#33517 Not in use - will be removed in the future', '24.4')]
     procedure SetPDF(IsPDF_P: Boolean; FromLocation_P: Code[20])
     begin
-        SendAsMail_G := IsPDF_P;
-        FromLocation_G := FromLocation_P;
     end;
 }
 

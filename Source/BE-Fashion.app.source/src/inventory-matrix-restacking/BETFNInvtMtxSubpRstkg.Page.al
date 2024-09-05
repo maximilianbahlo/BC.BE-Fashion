@@ -1185,7 +1185,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         Field18Visible_G := true;
         Field19Visible_G := true;
         Field20Visible_G := true;
-        // beterna CLI 19.05.20 #1405...
         Field21Visible_G := true;
         Field22Visible_G := true;
         Field23Visible_G := true;
@@ -1206,7 +1205,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         Field38Visible_G := true;
         Field39Visible_G := true;
         Field40Visible_G := true;
-        // ...beterna CLI 19.05.20
     end;
 
     trigger OnOpenPage()
@@ -1217,9 +1215,9 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
     var
         TempInventoryMatrix_GTT: Record "BET FN Inventory Matrix Rstkg" temporary;
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         Cancel_G: Boolean;
         CollectDelivery_G: Boolean;
-        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         Field1Visible_G: Boolean;
         Field2Visible_G: Boolean;
         Field3Visible_G: Boolean;
@@ -1320,7 +1318,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         InventoryMatrixFilter_LT: Record "BET FN Inventory Matrix";
         CreateInventoryMatrix_LC: Codeunit "BET FN Create Invt Mtx Rstkg";
     begin
-        //Fashion BEDAV FLB 31.01.06 
         CreateInventoryMatrix_LC.SetDefaultFilterOnMatrix(Item_PT, InventoryMatrixFilter_LT, CalcSales_P, CalcPurch_P);
         NoOfSizes_G := CreateInventoryMatrix_LC.StartTempCreation(InventoryMatrixFilter_LT, Rec);
         SetLineFilter();
@@ -1355,7 +1352,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         Size_L[18] := InvMatrix."Field 18";
         Size_L[19] := InvMatrix."Field 19";
         Size_L[20] := InvMatrix."Field 20";
-        // beterna CLI 19.05.20 #1405...
         Size_L[21] := InvMatrix."Field 21";
         Size_L[22] := InvMatrix."Field 22";
         Size_L[23] := InvMatrix."Field 23";
@@ -1376,12 +1372,8 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         Size_L[38] := InvMatrix."Field 38";
         Size_L[39] := InvMatrix."Field 39";
         Size_L[40] := InvMatrix."Field 40";
-        // ...beterna CLI 19.05.20
 
-        // beterna CLI 19.05.20 #1405...
-        // statt: for i_L := 1 to 20 do begin
         for i_L := 1 to 40 do begin
-            // ...beterna CLI 19.05.20
             SizeCaption_G[i_L] := '11,' + InvMatrix."Size Run" + ',' + Format(i_L) + ',' + Size_L[i_L];
             RestackCaption_G[i_L] := StrSubstNo(RestackingLbl, Size_L[i_L]);
         end;
@@ -1413,7 +1405,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         Field18Visible_G := IntegerBuffer_L > 17;
         Field19Visible_G := IntegerBuffer_L > 18;
         Field20Visible_G := IntegerBuffer_L > 19;
-        // beterna CLI 19.05.20 #1405...
         Field21Visible_G := IntegerBuffer_L > 20;
         Field22Visible_G := IntegerBuffer_L > 21;
         Field23Visible_G := IntegerBuffer_L > 22;
@@ -1434,7 +1425,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         Field38Visible_G := IntegerBuffer_L > 37;
         Field39Visible_G := IntegerBuffer_L > 38;
         Field40Visible_G := IntegerBuffer_L > 39;
-        // ...beterna CLI 19.05.20
     end;
 
     local procedure SetLineFilter()
@@ -1502,7 +1492,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         Rec.CalcFields("Restack. Quantity Deliver F20");
         Rec.CalcFields("Restack. Quantity Receive F20");
 
-        // beterna CLI 19.05.20 #1405...
         Rec.CalcFields("Restack. Quantity Deliver F21");
         Rec.CalcFields("Restack. Quantity Receive F21");
         Rec.CalcFields("Restack. Quantity Deliver F22");
@@ -1543,7 +1532,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         Rec.CalcFields("Restack. Quantity Receive F39");
         Rec.CalcFields("Restack. Quantity Deliver F40");
         Rec.CalcFields("Restack. Quantity Receive F40");
-        // ...beterna CLI 19.05.20
 
         RestackingTextStyle1_G := GetRestackingTextStyle(Rec."Variant 1");
         RestackingTextStyle2_G := GetRestackingTextStyle(Rec."Variant 2");
@@ -1565,7 +1553,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         RestackingTextStyle18_G := GetRestackingTextStyle(Rec."Variant 18");
         RestackingTextStyle19_G := GetRestackingTextStyle(Rec."Variant 19");
         RestackingTextStyle20_G := GetRestackingTextStyle(Rec."Variant 20");
-        // beterna CLI 19.05.20 #1405...
         RestackingTextStyle21_G := GetRestackingTextStyle(Rec."Variant 21");
         RestackingTextStyle22_G := GetRestackingTextStyle(Rec."Variant 22");
         RestackingTextStyle23_G := GetRestackingTextStyle(Rec."Variant 23");
@@ -1586,7 +1573,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         RestackingTextStyle38_G := GetRestackingTextStyle(Rec."Variant 38");
         RestackingTextStyle39_G := GetRestackingTextStyle(Rec."Variant 39");
         RestackingTextStyle40_G := GetRestackingTextStyle(Rec."Variant 40");
-        // ...beterna CLI 19.05.20
     end;
 
     local procedure RestackWholeLine()
@@ -1604,24 +1590,14 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         RestackWholeLine_G := true;
         RestackingQuantity_G := 0;
 
-        // beterna CLI 19.05.20 #1405...
-        // statt: for i_L := FieldNo("Field 1") to FieldNo("Field 20") do
         for i_L := Rec.FieldNo("Field 1") to Rec.FieldNo("Field 40") do
-            // ...beterna CLI 19.05.20
-            if Format(MatrixLineRecRef.Field(300 + i_L)) <> '' then begin  //Variante
+            if Format(MatrixLineRecRef.Field(300 + i_L)) <> '' then begin
                 if (RestackingType_G = RestackingType_G::Deliver) then
                     if Format(MatrixLineRecRef.Field(i_L)) <> '' then
-                        // beterna CLI 19.05.20 #1405...
-                        // statt: ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = FieldNo("Field 20"));
                         ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = Rec.FieldNo("Field 40"));
-                // ...beterna CLI 19.05.20
 
                 if (RestackingType_G = RestackingType_G::Receive) then
-                    // beterna CLI 19.05.20 #1405...
-                    // statt: ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = FieldNo("Field 20"));
                     ErrorText_L := Restacking(Rec, Format(MatrixLineRecRef.Field(300 + i_L)), Format(MatrixLineRecRef.Field(i_L)), i_L = Rec.FieldNo("Field 40"));
-                // ...beterna CLI 19.05.20
-
 
                 if ErrorText_L <> '' then
                     Error(ErrorText_L);
@@ -1655,7 +1631,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         NotEnoughQtyLbl: Label 'Not enough quantity to take anything out.';
         PlaceOnlyInSameSizeLbl: Label 'It can only be placed in the same size run.';
     begin
-        //Nur 1 User darf denselben Artikel umschichten
+        // Nur 1 User darf denselben Artikel umschichten
         InventoryRestackingLines_LT.Reset();
         InventoryRestackingLines_LT.SetRange("Item No.", MatrixLine_PT."Item No.");
         InventoryRestackingLines_LT.SetFilter("User ID", '<>%1', UserId());
@@ -1671,7 +1647,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         Item_LT.Get(MatrixLine_PT."Item No.");
 
         if RestackingType_G = RestackingType_G::Deliver then begin
-            //Test ob Lagerort bereits Ware der Variante empfängt
+            // Test ob Lagerort bereits Ware der Variante empfängt
             InventoryRestackingLines_LT.Reset();
             InventoryRestackingLines_LT.SetCurrentKey("Item No.", "Variant Code", "To Location");
             InventoryRestackingLines_LT.SetRange("Item No.", MatrixLine_PT."Item No.");
@@ -1680,7 +1656,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
             if InventoryRestackingLines_LT.FindFirst() then
                 exit(NoRemovalPossibleLbl);
 
-            //Außer bei kompletter Zeile darf immer nur eine Variante in einem Vorgang umgeschichtet werden
+            // Außer bei kompletter Zeile darf immer nur eine Variante in einem Vorgang umgeschichtet werden
             if not RestackWholeLine_G then begin
                 InventoryRestackingLines_LT.Reset();
                 InventoryRestackingLines_LT.SetCurrentKey("Item No.", "Variant Code", "To Location");
@@ -1691,7 +1667,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                     exit(CollectleviseInOneItemVariantLbl);
             end;
 
-            //Berechnen der bereits geklickten abzugebenden Menge des Lagerorts
+            // Berechnen der bereits geklickten abzugebenden Menge des Lagerorts
             InventoryRestackingLines_LT.Reset();
             InventoryRestackingLines_LT.SetCurrentKey("Item No.", "Variant Code", "From Location");
             InventoryRestackingLines_LT.SetRange("Item No.", MatrixLine_PT."Item No.");
@@ -1703,7 +1679,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
             end else
                 DeliverQuantity_L := 0;
 
-            ////Berechnen der noch nicht an Ziellagerort übertragenden Menge
+            // Berechnen der noch nicht an Ziellagerort übertragenden Menge
             InventoryRestackingLines_LT.Reset();
             InventoryRestackingLines_LT.SetCurrentKey("Item No.", "Variant Code", "To Location");
             InventoryRestackingLines_LT.SetRange("Item No.", MatrixLine_PT."Item No.");
@@ -2022,15 +1998,15 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
             StatusText_G := ReceiveTxt;
 
         if CollectDelivery_G then
-            StatusText_G := StatusText_G + '-' + CollectLeviesTxt;
+            StatusText_G := CopyStr(StatusText_G + '-' + CollectLeviesTxt, 1, 100);
 
         if Cancel_G then
             StatusText_G := CancelTxt;
 
         if SplitReceive_G then
-            StatusText_G := StatusText_G + '-' + SplitReceptionTxt;
+            StatusText_G := CopyStr(StatusText_G + '-' + SplitReceptionTxt, 1, 100);
 
-        StatusText_G := '  ' + StatusText_G;
+        StatusText_G := CopyStr('  ' + StatusText_G, 1, 100);
 
         case true of
             (RestackingType_G = RestackingType_G::Deliver) and not Cancel_G:
@@ -2087,7 +2063,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         TempKeepinStockQuantities_LTT: Record "BET FN Keep In Stock Qties" temporary;
         Item_LT: Record Item;
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
-        IdentNo_L: Code[20];
+        IdentNo_L: Code[50];
         QtyToShip_L: Decimal;
         EntryNo_L: Integer;
     begin
@@ -2175,10 +2151,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
     procedure RegRestacking(ItemNo_P: Code[20]; var RegistrationNo_P: Code[20]) Result: Boolean
     var
-        // TransferLine_LT: Record "Transfer Line";
-        // Text001_L: Label '%1 from restacking existing for %2 %3 in %4 %5.';
-        // TransferHeader_LT: Record "Transfer Header";
-        // TransferHeaderTemp_LTT: Record "Transfer Header" temporary;
         FashionSetup_LT: Record "BET FN Fashion Setup";
         InvRestackingLines_LT: Record "BET FN Inventory Rstkg Lns";
         RegInvRestackingLines_LT: Record "BET FN Regd Invt Rstkg Lns";
@@ -2194,63 +2166,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
             exit(Result);
 
         ProcessItemTracking();
-
-        //...RM 20.02.2009
-        /*noch nicht zu verwenden, bei Bedarf umbauen -> nicht pro Artikel
-        if CreateTransferOrder_P then begin
-          TransferLine_LT.Reset();
-          TransferLine_LT.SetCurrentKey("Item No.","Variant Code");
-          TransferLine_LT.SetRange("Item No.",ItemNo_P);
-          TransferLine_LT.SetRange("Created from Restacking",true);
-          if TransferLine_LT.FindFirst() then
-            Error(Text001_L,TransferLine_LT.TableCaption(),TransferLine_LT.FieldCaption("Item No."),ItemNo_P,
-              TransferHeader_LT.TableCaption(),TransferLine_LT."Document No.");
-        
-          InvRestackingLines_LT.Reset();
-          InvRestackingLines_LT.SetRange("Item No.",ItemNo_P);
-          if InvRestackingLines_LT.Find('-') then begin
-            repeat
-        
-              InvRestackingLines_LT.TestField("User ID",USERID);
-        
-              TransferHeaderTemp_LTT.Reset();
-              TransferHeaderTemp_LTT.SetRange("Transfer-from Code",InvRestackingLines_LT."From Location");
-              TransferHeaderTemp_LTT.SetRange("Transfer-to Code",InvRestackingLines_LT."To Location");
-              if not TransferHeaderTemp_LTT.FindFirst() then begin
-                TransferHeader_LT.Init();
-                TransferHeader_LT."No." := '';
-                TransferHeader_LT.Insert(true);
-        
-                TransferHeader_LT.Validate("Transfer-from Code",InvRestackingLines_LT."From Location");
-                TransferHeader_LT.Validate("Transfer-to Code",InvRestackingLines_LT."To Location");
-                TransferHeader_LT.Modify();
-        
-                TransferHeaderTemp_LTT.Init();
-                TransferHeaderTemp_LTT.TRANSFERFIELDS(TransferHeader_LT);
-                TransferHeaderTemp_LTT.Insert();
-              end;
-        
-              TransferLine_LT.Reset();
-              TransferLine_LT.SetRange("Document No.",TransferHeaderTemp_LTT."No.");
-              TransferLine_LT.SetRange("Item No.",InvRestackingLines_LT."Item No.");
-              TransferLine_LT.SetRange("Variant Code",InvRestackingLines_LT."Variant Code");
-              if TransferLine_LT.FindFirst() then begin
-                TransferLine_LT.Validate(Quantity,TransferLine_LT.Quantity + InvRestackingLines_LT.Quantity);
-                TransferLine_LT.Modify();
-              end else begin
-                TransferLine_LT.Init();
-                TransferLine_LT."Document No." := TransferHeaderTemp_LTT."No.";
-                TransferLine_LT.Insert(true);
-                TransferLine_LT.Validate("Item No.",InvRestackingLines_LT."Item No.");
-                TransferLine_LT.Validate("Variant Code",InvRestackingLines_LT."Variant Code");
-                TransferLine_LT.Validate(Quantity,TransferLine_LT.Quantity + InvRestackingLines_LT.Quantity);
-                TransferLine_LT."Created from Restacking" := true;
-                TransferLine_LT.Modify();
-              end;
-            until InvRestackingLines_LT.Next() = 0;
-          end;
-        end;
-        */
 
         FashionSetup_LT.Get();
         if FashionSetup_LT."Reg. Inv. Restacking Nos." = '' then

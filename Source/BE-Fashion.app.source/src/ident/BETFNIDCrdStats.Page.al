@@ -4,8 +4,6 @@
 /// </summary>
 page 5079279 "BET FN ID Crd Stats"
 {
-    // FN CLI 16.12.15 Länge Variable LocationName_G geändert 30 -> 50
-
     Caption = 'Ident Card Statistic';
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -385,7 +383,7 @@ page 5079279 "BET FN ID Crd Stats"
 
         for i_L := 1 to 20 do
             if Location_LT.Get(Location_G[i_L]) then
-                LocationName_G[i_L] := ' ' + Location_LT.Name;
+                LocationName_G[i_L] := CopyStr(' ' + Location_LT.Name, 1, 50);
 
         if Rec."Ident Numbers Type" <> Rec."Ident Numbers Type"::"Single Ident" then begin
             SerialFrameVisible := false;

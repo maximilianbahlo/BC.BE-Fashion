@@ -780,7 +780,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
                     CheckExistingIdentCard(ReservationEntry_PT, IdentCard_LT);
                 if IdentCard_LT."Main Ident No." <> ReservationEntry_PT."Lot No." then begin
                     //TODO Check Posted
-                    IdentCard_LT."Main Ident No." := ReservationEntry_PT."Lot No.";
+                    IdentCard_LT."Main Ident No." := CopyStr(ReservationEntry_PT."Lot No.", 1, 20);
                     IdentCard_LT.Modify(true);
                     exit;
                 end else
@@ -800,8 +800,8 @@ codeunit 5079473 "BET FN Identification No Mgt"
         end;
 
         IdentCard_LT.Init();
-        IdentCard_LT."No." := IdentNo_L;
-        IdentCard_LT."Main Ident No." := MainIdentNo_L;
+        IdentCard_LT."No." := CopyStr(IdentNo_L, 1, 20);
+        IdentCard_LT."Main Ident No." := CopyStr(MainIdentNo_L, 1, 20);
         Item_LT.Get(ReservationEntry_PT."Item No.");
         IdentCard_LT."Inventory Posting Group" := Item_LT."Inventory Posting Group";
         case ReservationEntry_PT."Source Type" of

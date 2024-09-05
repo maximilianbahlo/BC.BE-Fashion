@@ -6,16 +6,6 @@
 page 5138672 "BET FN Ingredient Card"
 {
     // [fashion-documents]
-    // 
-    // BEDAV LT 20.04.15 No.2
-    // BEDAV SF 27.04.15 Felder ein/aus etc.
-    // BEDAV USC 18.09.15 - OptionCaptionML bei Feld "Replenishment System" auf Default zurückgesetzt (Sharepoint Fehler ID 543)
-    // BEDAV USC 26.10.15 - Fkt. "Kopiere von Artikel" entfernt (ID 567)
-    // BEDAV USC 01.06.16 - div. Anpassungen und Code-Optimierungen
-    // beterna MTH 11.09.18 KBS div. Felder eingeblendet
-    // beterna CLI 09.12.2018 Feld "Product Group Code" im Zuge Upgrade BC 130 CU1 gelöscht
-    // beterna KWE 26.07.2019 - "No.".OnAssistEdit() ItemFunctions_LC verwendet
-
     Caption = 'Ingredient Card';
     PageType = Card;
     PopulateAllFields = true;
@@ -1282,11 +1272,6 @@ page 5138672 "BET FN Ingredient Card"
         ViewExistingTxt: Label 'View Existing Prices and Discounts...';
         PurchPriceListsText: Text;
         SalesPriceListsText: Text;
-
-    local procedure AverageCostLCYOnActivate()
-    begin
-        ItemCostMgt.CalculateAverageCost(Rec, AverageCostLCY, AverageCostACY);
-    end;
 
     local procedure UpdateSpecialPriceListsTxt(PriceType: Enum "Price Type")
     begin

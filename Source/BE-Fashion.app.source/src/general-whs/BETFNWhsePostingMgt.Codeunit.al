@@ -309,9 +309,7 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
     var
         ItemJnlLine: Record "Warehouse Journal Line";
         ItemJnlTemplate: Record "Warehouse Journal Template";
-        OpenFromBatch: Boolean;
     begin
-        OpenFromBatch := true;
         ItemJnlTemplate.Get(ItemJnlBatch."Journal Template Name");
         ItemJnlTemplate.TestField("Page ID");
         ItemJnlBatch.TestField(Name);
@@ -335,8 +333,8 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
         ItemJournalBatch_LT: Record "Item Journal Batch";
         Location_LT: Record Location;
         WarehouseEntry_LT: Record "Warehouse Entry";
-        ConfirmManagement: Codeunit "Confirm Management";
         CalcQtyOnHand: Report "Calculate Inventory";
+        ConfirmManagement: Codeunit "Confirm Management";
         Window_L: Dialog;
         a: Integer;
         Count1: Integer;

@@ -24,6 +24,9 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
         Year2_L: Integer;
         CalculateDepreciation_Lbl: Label 'Calculate Depreciation %';
     begin
+        xItemNo_L := '';
+        xColour_L := '';
+
         InvValuation_PT.TestField("Journal Created", false);
         InvValuation_PT.TestField(Status, InvValuation_PT.Status::Open);
 
@@ -125,47 +128,47 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
         InvValualtionIndividualLevel_LT.Reset();
         if not InvValualtionIndividualLevel_LT.IsEmpty() then begin
             IndividualLevelFound_L := GetIndividualReductionLevel(InvValuation_PT,
-                                                                                                                        InvValualtionIndividualLevel_LT."Reference Type"::"Item Colour",
-                                                                                                                        InvValualtionIndividualLevel_LT,
-                                                                                                                        InvValuationLine_PT."Item No.",
-                                                                                                                        InvValuationLine_PT.Colour,
-                                                                                                                        InvValuationLine_PT."Calculated Age",
-                                                                                                                        IndividualLevelExceeded_L);
+                                        InvValualtionIndividualLevel_LT."Reference Type"::"Item Colour",
+                                        InvValualtionIndividualLevel_LT,
+                                        InvValuationLine_PT."Item No.",
+                                        InvValuationLine_PT.Colour,
+                                        InvValuationLine_PT."Calculated Age",
+                                        IndividualLevelExceeded_L);
             if not IndividualLevelFound_L then
                 IndividualLevelFound_L := GetIndividualReductionLevel(InvValuation_PT,
-                                                                                                                            InvValualtionIndividualLevel_LT."Reference Type"::Item,
-                                                                                                                            InvValualtionIndividualLevel_LT,
-                                                                                                                            InvValuationLine_PT."Item No.",
-                                                                                                                            '',
-                                                                                                                            InvValuationLine_PT."Calculated Age",
-                                                                                                                            IndividualLevelExceeded_L);
+                                            InvValualtionIndividualLevel_LT."Reference Type"::Item,
+                                            InvValualtionIndividualLevel_LT,
+                                            InvValuationLine_PT."Item No.",
+                                            '',
+                                            InvValuationLine_PT."Calculated Age",
+                                            IndividualLevelExceeded_L);
 
             if not IndividualLevelFound_L then
                 IndividualLevelFound_L := GetIndividualReductionLevel(InvValuation_PT,
-                                                                                                                            InvValualtionIndividualLevel_LT."Reference Type"::"Item Category",
-                                                                                                                            InvValualtionIndividualLevel_LT,
-                                                                                                                            InvValuationLine_PT."Item Category Code",
-                                                                                                                            '',
-                                                                                                                            InvValuationLine_PT."Calculated Age",
-                                                                                                                            IndividualLevelExceeded_L);
+                                            InvValualtionIndividualLevel_LT."Reference Type"::"Item Category",
+                                            InvValualtionIndividualLevel_LT,
+                                            InvValuationLine_PT."Item Category Code",
+                                            '',
+                                            InvValuationLine_PT."Calculated Age",
+                                            IndividualLevelExceeded_L);
 
             if not IndividualLevelFound_L then
                 IndividualLevelFound_L := GetIndividualReductionLevel(InvValuation_PT,
-                                                                                                                            InvValualtionIndividualLevel_LT."Reference Type"::"Main Waregroup",
-                                                                                                                            InvValualtionIndividualLevel_LT,
-                                                                                                                            InvValuationLine_PT."Main Waregroup",
-                                                                                                                            '',
-                                                                                                                            InvValuationLine_PT."Calculated Age",
-                                                                                                                            IndividualLevelExceeded_L);
+                                            InvValualtionIndividualLevel_LT."Reference Type"::"Main Waregroup",
+                                            InvValualtionIndividualLevel_LT,
+                                            InvValuationLine_PT."Main Waregroup",
+                                            '',
+                                            InvValuationLine_PT."Calculated Age",
+                                            IndividualLevelExceeded_L);
 
             if not IndividualLevelFound_L then
                 IndividualLevelFound_L := GetIndividualReductionLevel(InvValuation_PT,
-                                                                                                                            InvValualtionIndividualLevel_LT."Reference Type"::Division,
-                                                                                                                            InvValualtionIndividualLevel_LT,
-                                                                                                                            InvValuationLine_PT.Division,
-                                                                                                                            '',
-                                                                                                                            InvValuationLine_PT."Calculated Age",
-                                                                                                                            IndividualLevelExceeded_L);
+                                            InvValualtionIndividualLevel_LT."Reference Type"::Division,
+                                            InvValualtionIndividualLevel_LT,
+                                            InvValuationLine_PT.Division,
+                                            '',
+                                            InvValuationLine_PT."Calculated Age",
+                                            IndividualLevelExceeded_L);
         end;
 
         if IndividualLevelFound_L then begin
@@ -204,7 +207,6 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
                 end;
     end;
 
-    // local procedure GetIndividualReductionLevel(InvValuation_PT: Record "BET FN Inventory Val. Header"; ReferenceType_P: Option; var InvValualtionIndividualLevel_PT: Record "BET FN Inventory Val. Ind. Lev"; SourceNo1_P: Code[50]; SourceNo2_P: Code[50]; Level_P: Integer; var LevelExistsWithoutReduction_P: Boolean): Boolean
     local procedure GetIndividualReductionLevel(InvValuation_PT: Record "BET FN Inventory Val. Header"; ReferenceType_P: Enum "BET FN Inventory Val Ref Type"; var InvValualtionIndividualLevel_PT: Record "BET FN Inventory Val. Ind. Lev"; SourceNo1_P: Code[50]; SourceNo2_P: Code[50]; Level_P: Integer; var LevelExistsWithoutReduction_P: Boolean): Boolean
     begin
         if not InvValualtionIndividualLevel_PT.Get(ReferenceType_P, SourceNo1_P, SourceNo2_P, Level_P) then begin
@@ -243,6 +245,9 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
         FilterString_Txt: Label '..%1', Comment = '%1 = InvValuation_PT."Reference Date"';
         LocationFilter_L: Text;
     begin
+        xItemNo_L := '';
+        xColour_L := '';
+
         InventorySetup_LT.Get();
         InvValuation_PT.TestField("Reference Date");
         if InvValuation_PT."Location Filter" = '' then begin
@@ -290,7 +295,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
                     InvValLine_LT.Init();
                     InvValLine_LT."Document No." := InvValuation_PT."No.";
                     InvValLine_LT."Line No." := NextLineNo_L;
-                    InvValLine_LT.Company := CompanyName();
+                    InvValLine_LT.Company := CopyStr(CompanyName(), 1, 50);
                     InvValLine_LT.Validate("Item No.", ItemRevaluationInventory_LQ.ItemNo);
                     if InventorySetup_LT."Average Cost Calc. Type" = InventorySetup_LT."Average Cost Calc. Type"::"Item & Location & Variant" then begin
                         InvValLine_LT.Validate("Variant Code", ItemRevaluationInventory_LQ.VariantCode);
@@ -321,9 +326,9 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
                         end;
 
                         GetFirstLastWhseReceiptDate(InvValuation_PT,
-                                                                                InvValLine_LT,
-                                                                                FirstReceiptDate_L,
-                                                                                LastReceiptDate_L);
+                                                    InvValLine_LT,
+                                                    FirstReceiptDate_L,
+                                                    LastReceiptDate_L);
                     end;
 
                     InvValLine_LT."Source Season" := SourceSeason_L;
@@ -366,7 +371,6 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
             exit;
 
         ValueEntry_LT.Reset();
-        //ValueEntry_LT.SetCurrentKey("Item No.",Colour,"Location Code","Item Ledger Entry Type","Posting Date");
         ValueEntry_LT.SetCurrentKey("Item No.", "Posting Date");
         ValueEntry_LT.SetRange("Item No.", InvValuationLine_PT."Item No.");
         ValueEntry_LT.SetFilter("BET FN Colour", InvValuationLine_PT.Colour);
@@ -405,7 +409,6 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
                                                                          InventoryValuation_PT."Reference Date"));
     end;
 
-    // procedure SetStatus(var InventoryValuationHeader_PT: Record "BET FN Inventory Val. Header"; Status_P: Option)
     procedure SetStatus(var InventoryValuationHeader_PT: Record "BET FN Inventory Val. Header"; Status_P: Enum "BET FN Inventory Val Hd Status")
     begin
         if InventoryValuationHeader_PT.Status = Status_P then
@@ -565,7 +568,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
         InventoryValuation_LT.TestField("Gen. Bus. Posting Group");
 
         Clear(BatchName_L);
-        BatchName_L := InventoryValuation_LT."No.";
+        BatchName_L := CopyStr(InventoryValuation_LT."No.", 1, 10);
 
         ItemJournalTemplate_LT.Get(InventoryValuation_LT."Journal Template Name");
         if not ItemJournalBatch_LT.Get(InventoryValuation_LT."Journal Template Name", BatchName_L) then begin
@@ -610,15 +613,16 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
                 Item_LT.SetFilter("Location Filter", InventoryValuationLine_LT.Location);
                 CalcInventory_LR.SetItemJnlLine(TempItemJnlLine_LTT);
 
-                CalcInventory_LR.InitializeRequest(InventoryValuation_LT."Posting Date Revaluation",     //Buch.-Datum
-                                                                                      InventoryValuation_LT."No.",                          //Belegnr.
-                                                                                      false,                                    //Dupl.-Warnung
-                                                                                      1,                                        //Je Artikel
-                                                                                      RevaluationBySKU_L,                       //Je Lagerort
-                                                                                      RevaluationBySKU_L,                       //Je Variante
-                                                                                      false,                                    //Einstandspreis (fest) aktualisieren
-                                                                                      0,                                        //Berechnungsgrundlage
-                                                                                      false);                                   //Mit Dialog
+                CalcInventory_LR.SetParameters(
+                    InventoryValuation_LT."Posting Date Revaluation", //Buch.-Datum
+                    InventoryValuation_LT."No.", //Belegnr.
+                    false, //Dupl.-Warnung
+                    Enum::"Inventory Value Calc. Per"::Item, //Je Artikel
+                    RevaluationBySKU_L, //Je Lagerort
+                    RevaluationBySKU_L, //Je Variante
+                    false, //Einstandspreis (fest) aktualisieren
+                    Enum::"Inventory Value Calc. Base"::" ", //Berechnungsgrundlage
+                    false); //Mit Dialog
 
                 CalcInventory_LR.SetTableView(Item_LT);
                 CalcInventory_LR.UseRequestPage(false);
@@ -631,7 +635,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
                     if ItemJnlLine_LT.FindFirst() then begin
                         ItemJnlLine_LT.Validate("Location Code"); // Dimensionen
                         InventoryValuationLine_LT.TestField("New Unit Cost");
-                        ItemJnlLine_LT.Validate("Unit Cost (Revalued)", InventoryValuationLine_LT."New Unit Cost"); // beterna FD 07.04.2022 Preis statt Wert
+                        ItemJnlLine_LT.Validate("Unit Cost (Revalued)", InventoryValuationLine_LT."New Unit Cost");
 
                         ItemJnlLine_LT.Validate("Gen. Bus. Posting Group", InventoryValuation_LT."Gen. Bus. Posting Group");
                         ItemJnlLine_LT.Modify();

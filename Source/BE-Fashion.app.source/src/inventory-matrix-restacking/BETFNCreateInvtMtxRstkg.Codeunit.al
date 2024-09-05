@@ -35,6 +35,8 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
         IntegerBuffer_L: Integer;
         MaxSizes_L: Integer;
     begin
+        MaxSizes_L := 0;
+
         //Berechnen der Mengen über Bestandsanzeige Matrix mit Filtern der übergebenen Inventory Matrix
         CreateInventoryMatrix_LC.SetItemsWithInventoryOnly(InventoryMatrixFilter_PT."Items with Inventory only");
         CreateInventoryMatrix_LC.StartCreateMatrix(InventoryMatrixFilter_PT,  //tmp. für die erstellten Zeilen

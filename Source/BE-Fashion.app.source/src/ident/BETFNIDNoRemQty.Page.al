@@ -4,8 +4,6 @@
 /// </summary>
 page 5079234 "BET FN ID No Rem Qty"
 {
-    // FN CLI 15.12.15 Textlänge für Variable LocName_G geändert Text 30 -> Text 50
-
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Ident No. Remaining Quantity';
@@ -88,6 +86,6 @@ page 5079234 "BET FN ID No Rem Qty"
 
     var
         Location_GT: Record Location;
-        LocName_G: Text[50];
+        LocName_G: Text[100];
 }
 
