@@ -178,12 +178,12 @@ table 5232610 "BET FN Notification Tmplt Hdr"
                 RecordLink_LT.Init();
                 RecordLink_LT."Link ID" := 0;
                 RecordLink_LT."Record ID" := RecRef_P.RecordId();
-                RecordLink_LT.Description := RecRef_P.Caption();
+                RecordLink_LT.Description := CopyStr(RecRef_P.Caption(), 1, MaxStrLen(RecordLink_LT.Description));
                 SetURL(RecordLink_LT, RecRef_P, NotificationUseSetup_PT."Page No. to Show Rec in NAV");
                 RecordLink_LT.Type := RecordLink_LT.Type::Note;
                 RecordLink_LT.Created := CurrentDateTime();
                 RecordLink_LT."User ID" := SenderUserID_L;
-                RecordLink_LT.Company := CompanyName();
+                RecordLink_LT.Company := CopyStr(CompanyName(), 1, MaxStrLen(RecordLink_LT.Company));
                 RecordLink_LT.Notify := true;
                 RecordLink_LT."To User ID" := NOTTempReceipassigned_LT."User ID";
                 SetText(RecordLink_LT, NotificationText_L);
@@ -212,7 +212,6 @@ table 5232610 "BET FN Notification Tmplt Hdr"
         Recipients: List of [Text];
         EmailBody: Text;
         Link_L: Text;
-        SendResult_L: Text;
         Subject: Text;
     begin
         MailBodyCreated := false;
@@ -293,9 +292,9 @@ table 5232610 "BET FN Notification Tmplt Hdr"
 
     local procedure SetURL(var RecordLink_PT: Record "Record Link"; RecRef_P: RecordRef; PageNo_P: Integer)
     var
-        Link: Text[1000];
+        Link: Text[2048];
     begin
-        Link := GetThisUrl(RecRef_P, PageNo_P);
+        Link := CopyStr(GetThisUrl(RecRef_P, PageNo_P), 1, MaxStrLen(Link));
         RecordLink_PT.URL1 := CopyStr(Link, 1, 2048);
     end;
 
