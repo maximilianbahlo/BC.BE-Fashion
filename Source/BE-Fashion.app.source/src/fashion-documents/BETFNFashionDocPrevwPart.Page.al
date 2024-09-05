@@ -71,16 +71,7 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
             PictureCountTxt := CopyStr(GetNoOfDocumentsText(), 1, MaxStrLen(PictureCountTxt));
     end;
 
-    trigger OnOpenPage()
     var
-        UserSetup: Record "User Setup";
-    begin
-        if (UserSetup.Get(UserId()) and not UserSetup."BET FN Hide Fashion Documents") then
-            AttachmentVisible := true;
-    end;
-
-    var
-        AttachmentVisible: Boolean;
         HideNoOfAssignedDocuments: Boolean;
         PictureCountTxt: Text[30];
 
@@ -88,9 +79,9 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
     /// Sets the visibility of the attachment.
     /// </summary>
     /// <param name="Visible">True if attachment visible. False otherwise.</param>
+    [Obsolete('#33503 Pending removal - not needed anymore. Will be removed in the future ', '24.4')]
     procedure SetAttachmentVisibility(Visible: Boolean)
     begin
-        AttachmentVisible := Visible;
     end;
 
     procedure SetNoOfAssignedDocumentsVisibility(Hide: Boolean)

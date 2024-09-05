@@ -4,11 +4,8 @@
 /// </summary>
 codeunit 5407529 "BET FN Customer Structure Mgt"
 {
-
-
     var
         CompanyFilter_GT: Record Company;
-        ShowCase0InSingleLine_G: Boolean;
         ShowCompleteStructure_G: Boolean;
         ShowShipToAdresses_G: Boolean;
         ParaTallSmall_G: Code[10];
@@ -151,7 +148,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         BranchNoFilter_G := BranchNoFilter_P;
         PostCodeFilter_G := PostCodeFilter_P;
         CountryRegionCodeFilter_G := CountryRegionCodeFilter_P;
-        ShowCase0InSingleLine_G := ShowCase0InSingleLine_P;
 
         SearchOption_G := SearchOption_P;
         ParaTallSmall_G := ParaTallSmall_P;
@@ -295,7 +291,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         CustStructBuffer_PTT.City := Customer_PT.City;
 
         CustStructBuffer_PTT."Division No." := Customer_PT."BET FN Division No";
-        //CustStructBuffer_PTT.Inactive := Customer_PT.Inactive;
         CustStructBuffer_PTT."EDI Partner Code" := Customer_PT."BET FN EDI Partner Code";
         CustStructBuffer_PTT."Branch No." := Customer_PT."BET FN Branch No";
         CustStructBuffer_PTT."Search Name" := Customer_PT."Search Name";
@@ -575,9 +570,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         DestinationShipToAddress_PT."Tax Liable" := SourceShipToAddress_PT."Tax Liable";
         DestinationShipToAddress_PT."Service Zone Code" := SourceShipToAddress_PT."Service Zone Code";
 
-        //BEDAV LT 01.07.16 Feld nicht mehr vorhanden
-        //DestinationShipToAddress_PT."EDI alternative Consignee" := SourceShipToAddress_PT."EDI alternative Consignee";
-
         DestinationShipToAddress_PT."Shipping Agent Code" := SourceShipToAddress_PT."Shipping Agent Code";
         DestinationShipToAddress_PT."Shipping Agent Service Code" := SourceShipToAddress_PT."Shipping Agent Service Code";
         DestinationShipToAddress_PT.Modify();
@@ -680,9 +672,6 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
         CannotModifyAddressErr: Label 'You cannot modify the Address here. \To modify the Address you have to use Customer %1.', Comment = '%1';
     begin
-        // beterna KWE 22.08.2019
-        // Übernommen aus TAB222 "Ship-to Address" - OnModify().
-        // Fashion BEDAV SF 14.03.16
         if ShiptoAddress_PT."BET FN Src Shp To Addr Cust No" <> '' then
             Error(CannotModifyAddressErr, ShiptoAddress_PT."BET FN Src Shp To Addr Cust No");
 

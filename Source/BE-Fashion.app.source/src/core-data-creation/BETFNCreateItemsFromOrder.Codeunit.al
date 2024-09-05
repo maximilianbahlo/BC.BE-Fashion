@@ -71,7 +71,7 @@ codeunit 5079300 "BET FN Create Items From Order"
         Vendor: Record Vendor;
         BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
         IsHandled: Boolean;
-        NoSeries: Code[10];
+        NoSeries: Code[20];
     begin
         IsHandled := false;
         OnBeforeCreateItemFromOrderLine(PurchaseLine, IsHandled);

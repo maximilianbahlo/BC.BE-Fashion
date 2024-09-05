@@ -4,9 +4,6 @@
 /// </summary>
 page 5232730 "BET FN Sales Per Loc And Prd2"
 {
-    // #347 BEDAV FL 01.12.16 Objekt NEU
-    // beterna CLI 07.12.18 Upgrade BC 130 CU1 - Codeunit 1 ersetzt durch Codeunit 41
-
     Caption = 'Sales per Location an Period';
     DataCaptionExpression = SalesPerLocAndPeriodLbl;
     DeleteAllowed = false;
@@ -20,6 +17,10 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                             "BET FN Shop" = const(true));
     UsageCategory = None;
     ApplicationArea = All;
+
+    ObsoleteTag = '24.4';
+    ObsoleteState = Pending;
+    ObsoleteReason = '#33509 - Is not in use. Will be removed in the future.';
 
     layout
     {
@@ -184,11 +185,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                         begin
                             MatrixOnDrillDown(1);
                         end;
-
-                        trigger OnValidate()
-                        begin
-                            QtyValidate(1);
-                        end;
                     }
                     field(Field2; MATRIX_CellData_G[2])
                     {
@@ -202,11 +198,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                         trigger OnDrillDown()
                         begin
                             MatrixOnDrillDown(2);
-                        end;
-
-                        trigger OnValidate()
-                        begin
-                            QtyValidate(2);
                         end;
                     }
                     field(Field3; MATRIX_CellData_G[3])
@@ -222,11 +213,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                         begin
                             MatrixOnDrillDown(3);
                         end;
-
-                        trigger OnValidate()
-                        begin
-                            QtyValidate(3);
-                        end;
                     }
                     field(Field4; MATRIX_CellData_G[4])
                     {
@@ -240,11 +226,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                         trigger OnDrillDown()
                         begin
                             MatrixOnDrillDown(4);
-                        end;
-
-                        trigger OnValidate()
-                        begin
-                            QtyValidate(4);
                         end;
                     }
                     field(Field5; MATRIX_CellData_G[5])
@@ -260,11 +241,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                         begin
                             MatrixOnDrillDown(5);
                         end;
-
-                        trigger OnValidate()
-                        begin
-                            QtyValidate(5);
-                        end;
                     }
                     field(Field6; MATRIX_CellData_G[6])
                     {
@@ -278,11 +254,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                         trigger OnDrillDown()
                         begin
                             MatrixOnDrillDown(6);
-                        end;
-
-                        trigger OnValidate()
-                        begin
-                            QtyValidate(6);
                         end;
                     }
                     field(Field7; MATRIX_CellData_G[7])
@@ -298,11 +269,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                         begin
                             MatrixOnDrillDown(7);
                         end;
-
-                        trigger OnValidate()
-                        begin
-                            QtyValidate(7);
-                        end;
                     }
                     field(Field8; MATRIX_CellData_G[8])
                     {
@@ -316,11 +282,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                         trigger OnDrillDown()
                         begin
                             MatrixOnDrillDown(8);
-                        end;
-
-                        trigger OnValidate()
-                        begin
-                            QtyValidate(8);
                         end;
                     }
                     field(Field9; MATRIX_CellData_G[9])
@@ -336,11 +297,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                         begin
                             MatrixOnDrillDown(9);
                         end;
-
-                        trigger OnValidate()
-                        begin
-                            QtyValidate(9);
-                        end;
                     }
                     field(Field10; MATRIX_CellData_G[10])
                     {
@@ -354,11 +310,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                         trigger OnDrillDown()
                         begin
                             MatrixOnDrillDown(10);
-                        end;
-
-                        trigger OnValidate()
-                        begin
-                            QtyValidate(10);
                         end;
                     }
                     field(Field11; MATRIX_CellData_G[11])
@@ -374,11 +325,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                         begin
                             MatrixOnDrillDown(11);
                         end;
-
-                        trigger OnValidate()
-                        begin
-                            QtyValidate(11);
-                        end;
                     }
                     field(Field12; MATRIX_CellData_G[12])
                     {
@@ -392,11 +338,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                         trigger OnDrillDown()
                         begin
                             MatrixOnDrillDown(12);
-                        end;
-
-                        trigger OnValidate()
-                        begin
-                            QtyValidate(12);
                         end;
                     }
                 }
@@ -553,7 +494,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
         SetWanted_G: Option First,Previous,Same,Next,PreviousColumn,NextColumn;
         ValueType_G: Option Gross,Net,Purchase,"Sales Value",Quantity;
         QtyType_G: Option "Net Change","Balance at Date";
-        DateFilter_G: Text[30];
+        DateFilter_G: Text;
         BranchFilter_G: Text[100];
         ItemCategoryFilter_G: Text[100];
         ItemNoFilter_G: Text[100];
@@ -585,8 +526,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
     var
         MatrixMgt_LC: Codeunit "Matrix Management";
     begin
-        MatrixMgt_LC.GeneratePeriodMatrixData(SetWanted_P, ArrayLen(MatrixRecords_GT), ShowColumnName_G, AnalysisPeriodType, DateFilter_G, PKFirstRecInCurrSet_G,
-          MatrixColumnCaptions_G, ColumnSet_G, CurrSetLength_G, MatrixRecords_GT);
+        MatrixMgt_LC.GeneratePeriodMatrixData(SetWanted_P, ArrayLen(MatrixRecords_GT), ShowColumnName_G, AnalysisPeriodType, DateFilter_G, PKFirstRecInCurrSet_G, MatrixColumnCaptions_G, ColumnSet_G, CurrSetLength_G, MatrixRecords_GT);
         SetMatrix();
     end;
 
@@ -794,15 +734,9 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
         Field12Visible_G := MatrixColumnCaptions_G[12] <> '';
     end;
 
-    local procedure QtyValidate(ColumnID: Integer)
-    begin
-    end;
-
     local procedure ShowColumnNameOnPush()
     begin
         SetColumns(SetWanted_G::Same);
-
-        //SetMatrix();
     end;
 
     local procedure SetDateFilter(ColumnID_P: Integer; var ValueEntry_PT: Record "Value Entry")

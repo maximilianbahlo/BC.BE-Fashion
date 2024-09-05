@@ -4,8 +4,6 @@
 /// </summary>
 page 5232534 "BET FN Warehouse Doc Stats"
 {
-    // beterna CLI 30.07.19 Code-Isolierung: Funktionsaufruf in Fkt. "CalculateValues" angepasst
-
     ApplicationArea = All;
     UsageCategory = ReportsAndAnalysis;
     Caption = 'Whse. Doc. Statistics';
@@ -158,15 +156,10 @@ page 5232534 "BET FN Warehouse Doc Stats"
         AmountLCYShipVisible: Boolean;
         AmountShipVisible: Boolean;
         CurrencyCodeVisible: Boolean;
-        DelivStatus11Visible: Boolean;
         DelivStatus12Visible: Boolean;
-        DelivStatus21Visible: Boolean;
         DelivStatus22Visible: Boolean;
-        DelivStatus31Visible: Boolean;
         DelivStatus32Visible: Boolean;
-        DelivStatus41Visible: Boolean;
         DelivStatus42Visible: Boolean;
-        DelivStatus51Visible: Boolean;
         DelivStatus52Visible: Boolean;
         IsCalledFromPostedDoc_G: Boolean;
         LabelToShipVisible: Boolean;
@@ -227,21 +220,12 @@ page 5232534 "BET FN Warehouse Doc Stats"
                     AmountShip_G := WhseShpmtLineTotal_LT."BET FN Amount Quantity To Ship";
                     AmountLCYShip_G := WhseShpmtLineTotal_LT."BET FN Amount LCY Qty To Shp";
 
-                    // beterna CLI 30.07.19...
-                    // DeliveryStatus_G := WhseShpmtHeader_LT.CalcDeliveryStatus_FN(WhseShpmtHeader_LT,TotalOrderAmtLCY_G,TotalOrderAmtWorkdateLCY_G,
-                    //                     OtherAllocatedAmtLCY_G,NotAllocOrdersDueLCY_G) * 100;
                     DeliveryStatus_G := WhseShpmtHeaderFunctions_LC.CalcDeliveryStatus_FN(WhseShpmtHeader_LT, TotalOrderAmtLCY_G, TotalOrderAmtWorkdateLCY_G,
                                         OtherAllocatedAmtLCY_G, NotAllocOrdersDueLCY_G) * 100;
-                    // ...beterna CLI 30.07.19
-                    DelivStatus11Visible := true;
                     DelivStatus12Visible := true;
-                    DelivStatus21Visible := true;
                     DelivStatus22Visible := true;
-                    DelivStatus31Visible := true;
                     DelivStatus32Visible := true;
-                    DelivStatus41Visible := true;
                     DelivStatus42Visible := true;
-                    DelivStatus51Visible := true;
                     DelivStatus52Visible := true;
 
                 end;

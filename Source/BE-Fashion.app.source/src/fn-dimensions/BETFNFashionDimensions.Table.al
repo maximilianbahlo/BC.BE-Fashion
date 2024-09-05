@@ -106,7 +106,7 @@ table 5079367 "BET FN Fashion Dimensions"
             Text_P := LowerCase(Code_P);
             Text_P[1] := Code_P[1];
             if AddText_P <> '' then
-                Text_P := StrSubstNo('%1 %2', Text_P, AddText_P);
+                Text_P := CopyStr(StrSubstNo('%1 %2', Text_P, AddText_P), 1, MaxStrLen(Text_P));
         end;
     end;
 

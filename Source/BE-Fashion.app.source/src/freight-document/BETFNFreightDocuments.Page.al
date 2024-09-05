@@ -85,7 +85,11 @@ page 5079334 "BET FN Freight Documents"
                 }
                 field("Created Date"; Rec."Created Date")
                 {
+                    Visible = false;
                     ToolTip = 'Specifies the creation date.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#33507 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '24.4';
                 }
                 field("Printed Date"; Rec."Printed Date")
                 {

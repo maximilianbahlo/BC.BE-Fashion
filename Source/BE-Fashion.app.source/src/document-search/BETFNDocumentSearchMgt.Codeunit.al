@@ -9,7 +9,6 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
     var
         InclArchiv_G: Boolean;
-        OnlyWithInventory_G: Boolean;
         ParaTallSmall_G: Code[10];
         Window_G: Dialog;
         Count_G: Integer;
@@ -97,7 +96,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
     [Obsolete('#32755 Pending removal - procedure will be removed in future', '24.4')]
     procedure SetOnlyWithInventory(SetOnlyWithInventory_P: Boolean)
     begin
-        OnlyWithInventory_G := SetOnlyWithInventory_P;
+        // OnlyWithInventory_G := SetOnlyWithInventory_P;
     end;
 
     /// <summary>

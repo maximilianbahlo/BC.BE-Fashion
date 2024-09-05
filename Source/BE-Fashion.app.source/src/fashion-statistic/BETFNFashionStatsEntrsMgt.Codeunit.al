@@ -6,9 +6,6 @@
 #pragma warning disable AL0432
 codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
 {
-    // BEDAV ASH 130722 : Umstellung auf neues Postenmodell (Artikelposten und VK Lagerwertposten)
-
-
     trigger OnRun()
     var
         PlanSetup_LT: Record "BET FN Planning Setup";
@@ -436,13 +433,13 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
         Second_L := Round(RestHour_L - Minute_L * 60, 1, '<');
         HourText_L := Format(Hour_L);
         while StrLen(HourText_L) < 2 do
-            HourText_L := '0' + HourText_L;
+            HourText_L := CopyStr('0' + HourText_L, 1, 3);
         MinuteText_L := Format(Minute_L);
         while StrLen(MinuteText_L) < 2 do
-            MinuteText_L := '0' + MinuteText_L;
+            MinuteText_L := CopyStr('0' + MinuteText_L, 1, 3);
         SecondText_L := Format(Second_L);
         while StrLen(SecondText_L) < 2 do
-            SecondText_L := '0' + SecondText_L;
+            SecondText_L := CopyStr('0' + SecondText_L, 1, 3);
         //ZeitText := StundeTextLoc + ':' + MinuteTextLoc + ':' + SekundeTextLoc;
         TimeText_R := HourText_L + ':' + MinuteText_L;
         exit(TimeText_R);

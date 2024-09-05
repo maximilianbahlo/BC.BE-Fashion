@@ -5,7 +5,7 @@
 /// </summary>
 page 5079272 "BET FN Fashion Documents Setup"
 {
-    PageType = Card;
+    PageType = List;
     Caption = 'External Documents Setup';
     ApplicationArea = All;
     UsageCategory = Administration;

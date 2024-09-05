@@ -648,6 +648,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     #region events
 
     [IntegrationEvent(false, false)]
+    [Obsolete('#33503 Pending Removal - Not needed anymore, will be removed in the future.', '24.4')]
     local procedure OnBeforeGetImageFromURLForFashionDocument(var BETFNFashionDocument: Record "BET FN Fashion Document"; var IsHandled: Boolean)
     begin
     end;

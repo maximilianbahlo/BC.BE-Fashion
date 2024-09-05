@@ -156,12 +156,12 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
 
         if (BETFNFashionDocTypAssgd."Az Shared Access Signature" <> '') and (BETFNFashionDocTypAssgd."Az Shared Key" <> '') then
             Error(DoubleKeysErr);
-
+#pragma warning disable AL0432
         if BETFNFashionDocTypAssgd."Az Shared Access Signature" = '' then
             Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNFashionDocTypAssgd."Az Shared Key")
         else
             Authorization := CreateAccountSAS(BETFNFashionDocTypAssgd."Az Shared Access Signature");
-
+#pragma warning restore AL0432
         ABSBlobClient.Initialize(BETFNFashionDocTypAssgd."Az Storage Account", BETFNFashionDocTypAssgd."Az Storage Container", Authorization);
     end;
 

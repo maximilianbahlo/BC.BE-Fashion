@@ -4,9 +4,6 @@
 /// </summary>
 page 5232582 "BET FN Purchase Order Lines"
 {
-    // BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV FD 29.04.16  PrevColour_G Code20 -> Code35
-
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Purchase Order Lines';
@@ -119,6 +116,8 @@ page 5232582 "BET FN Purchase Order Lines"
     var
         LastLineNo_L: Integer;
     begin
+        LastLineNo_L := 0;
+
         if DocNo_G <> '' then begin
             PurchaseLine_GT.Reset();
             PurchaseLine_GT.SetRange("Document Type", DocType_G);
@@ -143,13 +142,13 @@ page 5232582 "BET FN Purchase Order Lines"
                         TempPurchaseColHdLine_GTT.Description := PurchaseLine_GT.Description;
                         TempPurchaseColHdLine_GTT."BET FN Colour" := PurchaseLine_GT."BET FN Colour";
                         TempPurchaseColHdLine_GTT."BET FN Colour Description" := PurchaseLine_GT."BET FN Colour Description";
-                        TempPurchaseColHdLine_GTT."BET FN Statistic Colour Code" := PurchaseLine_GT."BET FN Statistic Colour Code";  // BEDAV USC 16.10.15
+                        TempPurchaseColHdLine_GTT."BET FN Statistic Colour Code" := PurchaseLine_GT."BET FN Statistic Colour Code";
                         TempPurchaseColHdLine_GTT.Quantity := PurchaseLine_GT.Quantity;
 
                         TempPurchaseColHdLine_GTT."Vendor Item No." := PurchaseLine_GT."Vendor Item No.";
                         TempPurchaseColHdLine_GTT."Item Category Code" := PurchaseLine_GT."Item Category Code";
                         TempPurchaseColHdLine_GTT."BET FN Brand" := PurchaseLine_GT."BET FN Brand";
-                        TempPurchaseColHdLine_GTT."BET FN Statistic Colour Code" := PurchaseLine_GT."BET FN Statistic Colour Code";  // BEDAV USC 16.10.15
+                        TempPurchaseColHdLine_GTT."BET FN Statistic Colour Code" := PurchaseLine_GT."BET FN Statistic Colour Code";
                         TempPurchaseColHdLine_GTT."BET FN Size Run" := PurchaseLine_GT."BET FN Size Run";
 
                         PrevColour_G := PurchaseLine_GT."BET FN Colour";

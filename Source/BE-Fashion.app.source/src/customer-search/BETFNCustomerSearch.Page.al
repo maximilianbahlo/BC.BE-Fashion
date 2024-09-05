@@ -4,11 +4,6 @@
 /// </summary>
 page 5407526 "BET FN Customer Search"
 {
-    // BEDAV USC 23.07.14
-    // BEDAV USC 28.07.15 - OnLookUp-Trigger korrigiert (Fehler ID 452)
-    // BEDAV USC 17.09.15 - Action: Neuer Verkaufsauftrag eingebaut
-    // BEDAV CLI 17.12.15 - OnLookUp-Trigger erweitert
-
     ApplicationArea = All;
     Caption = 'Customer Search';
     DataCaptionExpression = CustomerSearchLbl;
@@ -16,7 +11,7 @@ page 5407526 "BET FN Customer Search"
     InsertAllowed = false;
     ModifyAllowed = false;
     LinksAllowed = false;
-    PageType = ListPlus;
+    PageType = List;
     SourceTable = "BET FN Customer Search";
     UsageCategory = Tasks;
     SourceTableTemporary = true;

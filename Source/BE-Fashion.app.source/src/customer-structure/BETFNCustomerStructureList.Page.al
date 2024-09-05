@@ -454,7 +454,7 @@ page 5407529 "BET FN Customer Structure List"
                     //Customer Structure Buffer
                     //CurrPage.SetSelectionFilter()
                     if Rec.FindSet() then begin
-                        DialogMgt_LC.OpenDialog(Rec.Count(), Rec.TableCaption());
+                        DialogMgt_LC.OpenDialog(Rec.Count(), CopyStr(Rec.TableCaption(), 1, 100));
                         repeat
                             DialogMgt_LC.UpdateDialog(0);
                             Customer_LT.Get(Rec."Customer No.");

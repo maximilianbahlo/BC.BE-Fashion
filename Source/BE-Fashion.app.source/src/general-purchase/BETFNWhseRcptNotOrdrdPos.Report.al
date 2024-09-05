@@ -4,18 +4,10 @@
 /// </summary>
 report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
 {
-    // BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV FD 29.04.16  Colour_G Code10 -> Code35
-    // beterna CLI 09.08.19 Code-Isolierung: Kennzeichen "Allow Overship" in TAB7316 setzen (Fkt. InsertNewOrderLine)
-
     ApplicationArea = All;
     UsageCategory = None;
     Caption = 'Whs.Rec. Ins. not Ordered Pos.';
     ProcessingOnly = true;
-
-    dataset
-    {
-    }
 
     requestpage
     {
@@ -147,14 +139,6 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
                 }
             }
         }
-
-        actions
-        {
-        }
-    }
-
-    labels
-    {
     }
 
     trigger OnPostReport()
@@ -174,7 +158,7 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
         GrossSalesPrice_G: Decimal;
         PurchPrice_G: Decimal;
         Quantity_G: Decimal;
-        ItemDescription_G: Text[30];
+        ItemDescription_G: Text[100];
 
     procedure GetWhsReceiptLine(WhsRecLine_PT: Record "Warehouse Receipt Line")
     var
@@ -184,7 +168,7 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
         WhsRecLine_GT := WhsRecLine_PT;
         ItemNo_G := WhsRecLine_GT."Item No.";
         VendorItemNo_G := WhsRecLine_GT."BET FN Vendor No";
-        ItemDescription_G := WhsRecLine_GT.Description;
+        ItemDescription_G := CopyStr(WhsRecLine_GT.Description, 1, 100);
         OrderNo_G := WhsRecLine_GT."Source No.";
         SizeRun_G := WhsRecLine_GT."BET FN Size Run";
         Colour_G := WhsRecLine_GT."BET FN Colour";
@@ -262,17 +246,14 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
         if DocIsToRelease_L then
             ReleasePurchDoc_LC.Run(PurchHeader_LT);
 
-        // Zeile in WE einfügen
+        // Insert line in Warehouse Receipt
         PurchasesWarehouseMgt.PurchLine2ReceiptLine(WhsRecHeader_LT, PurchLine_LT);
 
         WhsRecLine_LT.Reset();
         WhsRecLine_LT.SetRange("No.", WhsRecLine_GT."No.");
         WhsRecLine_LT.FindLast();
-        // beterna CLI 09.08.19...
-        // WhsRecLine_LT.AllowingOverShip_FN(true);
         WhsRecHeader_LT."BET FN Allowance Overship" := true;
         WhsRecHeader_LT.Modify();
-        // ...beterna CLI 09.08.19
         WhsRecLine_LT.Validate("BET FN Colour");
         WhsRecLine_LT.Validate("Qty. to Receive", Quantity_G);
         WhsRecLine_LT.Modify();

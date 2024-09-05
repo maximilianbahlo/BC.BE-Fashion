@@ -33,7 +33,6 @@ page 5407626 "BET FN Customer Struct List"
                         CustomerSearch_LP: Page "BET FN Customer Search";
                     begin
                         Clear(CustomerSearch_LP);
-                        //CustomerSearch_LP.CalledFromSingleField();
                         CustomerSearch_LP.RunModal();
                         CustNoFilter_G := CustomerSearch_LP.GetSelectedCustomerNo();
                     end;
@@ -398,29 +397,6 @@ page 5407626 "BET FN Customer Struct List"
                     end;
                 end;
             }
-            // action("Copy Customer")
-            // {
-            //    ApplicationArea = All;
-            //     Caption = 'Copy Customer';
-            // Tooltip = 'Copy Customer';
-            //     Ellipsis = true;
-            //     Enabled = false;
-            //     Image = ChangeCustomer;
-            //     Promoted = true;
-            //     PromotedCategory = Process;
-
-            //     trigger OnAction()
-            //     var
-            //         Customer_LT: Record Customer;
-            //     begin
-            //         //TODo
-            //         /*
-            //         Customer_LT.Get("Customer No.");
-            //         CopyCustomer_LR.SetSourceCustomer(Customer_LT);
-            //         CopyCustomer_LR.RunModal();
-            //         */
-            //     end;
-            // }
             action("Insert new Customer in Structure")
             {
                 Caption = 'Insert new Customer in Structure';
@@ -451,7 +427,7 @@ page 5407626 "BET FN Customer Struct List"
                     //Customer Structure Buffer
                     //CurrPage.SetSelectionFilter()
                     if Rec.FindSet() then begin
-                        DialogMgt_LC.OpenDialog(Rec.Count(), Rec.TableCaption());
+                        DialogMgt_LC.OpenDialog(Rec.Count(), CopyStr(Rec.TableCaption(), 1, 100));
                         repeat
                             DialogMgt_LC.UpdateDialog(0);
                             Customer_LT.Get(Rec."Customer No.");
@@ -577,7 +553,6 @@ page 5407626 "BET FN Customer Struct List"
                 StyleExpression_L := 'Favorable';
             else
                 StyleExpression_L := 'Standard';
-        //StyleExpression_L := 'Subordinate';
         end;
 
         exit(StyleExpression_L);
@@ -597,7 +572,6 @@ page 5407626 "BET FN Customer Struct List"
         CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
         Index_L: Integer;
     begin
-        //HB STK 04.02.2015
         for Index_L := 1 to 2 do begin
             ShipToAddress_LT.Reset();
             case Index_L of

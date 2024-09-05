@@ -4,11 +4,6 @@
 /// </summary>
 table 5079331 "BET FN Sales Line Matrix"
 {
-    // BEDAV   USC 15.10.15     Anpassungen an neues Farbdatenmodell
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-    // beterna ROP 12.06.2018 - #1141 Anp. Fkt. AddUp, GetSizes, CreateColourLinesFromLot, DisbandMatrixlineSale,PickPrice,PickQuantity,CheckLotIncludesVariant
-    //                          Field 421..440
-
     Caption = 'Sales Line Matrix';
     DataCaptionFields = "Document Type", "Document No.";
     DrillDownPageId = "BET FN Sales Line Matrix";
@@ -732,7 +727,7 @@ table 5079331 "BET FN Sales Line Matrix"
         MatrixLineSize_LT.SetRange("Document No.", "Document No.");
         MatrixLineSize_LT.SetRange("Line Type", MatrixLineSize_LT."Line Type"::Size);
         MatrixLineSize_LT.SetRange("Entry No.", SizeLineNo_P);
-        MatrixLineSize_LT.Find('-');
+        MatrixLineSize_LT.FindFirst();
 
         if xLine_PT."Line Type" <> xLine_PT."Line Type"::"Qty." then begin
             MatrixLine_LT.Reset();
@@ -742,7 +737,7 @@ table 5079331 "BET FN Sales Line Matrix"
             MatrixLine_LT.SetRange("Item No.", MatrixLineSize_LT."Item No.");
             MatrixLine_LT.SetRange("Size Run", MatrixLineSize_LT."Size Run");
             MatrixLine_LT.SetRange("Line Type", MatrixLine_LT."Line Type"::"Qty.");
-            if MatrixLine_LT.Find('+') then
+            if MatrixLine_LT.FindLast() then
                 LineNo_L := MatrixLine_LT."Entry No." + 100
             else
                 LineNo_L := MatrixLineSize_LT."Entry No." + 100;
@@ -805,6 +800,8 @@ table 5079331 "BET FN Sales Line Matrix"
         FieldNo_L: Integer;
         xSizeLine_L: Integer;
     begin
+        xSizeLine_L := 0;
+        
         // Column Sum
         SumMatrixLine_LT.Reset();
         SumMatrixLine_LT.SetRange("Document Class", MatrixLine_PT."Document Class");
@@ -1222,7 +1219,6 @@ table 5079331 "BET FN Sales Line Matrix"
         Tmp1_L: FieldRef;
         DirectCost_L: Decimal;
         Quantity_L: Decimal;
-        VKPreisNew_L: Decimal;
         VKPrice_L: Decimal;
         FieldNo_L: Integer;
     begin
@@ -1288,7 +1284,6 @@ table 5079331 "BET FN Sales Line Matrix"
                         MatrixLineFieldVKRefPrice_L := MatrixLineRefVKPrice_LTR.Field(FieldNo_L);
 
                         Tmp1_L := MatrixLineRefVKPrice_LTR.Field(109);
-                        VKPreisNew_L := Tmp1_L.Value();
 
                         if not Evaluate(DirectCost_L, Format(MatrixLineFieldEKRefPrice_L.Value())) then
                             Clear(DirectCost_L);
@@ -1388,7 +1383,7 @@ table 5079331 "BET FN Sales Line Matrix"
             MatrixLineFieldRefSize_G := MatrixLineRefSize_GTR.Field(FieldNo_L);
             if Format(MatrixLineFieldRefSize_G.Value()) <> '' then begin
                 SalesLine_LT.SetRange("BET FN Size", Format(MatrixLineFieldRefSize_G.Value()));
-                if SalesLine_LT.Find('-') then begin
+                if SalesLine_LT.FindFirst() then begin
                     MatrixLineFieldEKRefPrice_L := MatrixLineRefEKPrice_LTR.Field(FieldNo_L);
                     MatrixLineFieldEKRefPrice_L.Value(Format(SalesLine_LT."Unit Cost (LCY)", 10, '<precision,2:2><Sign><Integer><Decimals>'));
 
@@ -1528,7 +1523,7 @@ table 5079331 "BET FN Sales Line Matrix"
         MatrixLineSize_LT.SetRange("Document Type", MatrixLine_PT."Document Type");
         MatrixLineSize_LT.SetRange("Document No.", MatrixLine_PT."Document No.");
         MatrixLineSize_LT.SetRange("Entry No.", MatrixLine_PT."Size Line Line No.");
-        MatrixLineSize_LT.Find('-');
+        MatrixLineSize_LT.FindFirst();
         MatrixLineRefSize_GTR.GetTable(MatrixLineSize_LT);
         MatrixLineFieldRefSize_G := MatrixLineRefSize_GTR.Field(FieldNo_P);
 
@@ -1562,14 +1557,14 @@ table 5079331 "BET FN Sales Line Matrix"
         QuantBase_L: Decimal;
         EntryNo_L: Integer;
     begin
-        MatrixLine_PT.Find();
+        MatrixLine_PT.FindFirst();
 
         TempOldSalesLine_GT.Get(MatrixLine_PT."Document Type", MatrixLine_PT."Document No.", MatrixLine_PT."Assigned Order Line No.");
 
         SalesLine_LT.Reset();
         SalesLine_LT.SetRange("Document Type", MatrixLine_PT."Document Type");
         SalesLine_LT.SetRange("Document No.", MatrixLine_PT."Document No.");
-        if SalesLine_LT.Find('+') then
+        if SalesLine_LT.FindLast() then
             EntryNo_L := SalesLine_LT."Line No."
         else
             Clear(EntryNo_L);
@@ -1587,7 +1582,7 @@ table 5079331 "BET FN Sales Line Matrix"
         SalesLine_LT.SetRange("BET FN Size", Size_P);
         SalesLine_LT.SetRange("BET FN Colour", MatrixLine_PT.Colour);
         SalesLine_LT.SetRange("BET FN Lot Code", MatrixLine_PT."Lot Code");
-        if SalesLine_LT.Find('-') then begin   // Line there - change Values
+        if SalesLine_LT.FindFirst() then begin   // Line there - change Values
             SalesLine_LT.SuspendStatusCheck(true);
             if SizeLine_PT.Prefacing then
                 SalesLine_LT.Validate(Quantity, Quant_P)

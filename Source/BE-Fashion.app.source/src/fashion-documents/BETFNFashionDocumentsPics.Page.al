@@ -181,17 +181,15 @@ page 5079201 "BET FN Fashion Documents Pics"
 
     trigger OnOpenPage()
     begin
-        if Format(SourceRecordRef) <> '' then begin
-            SourceRefInitialized := true;
+        if Format(SourceRecordRef) <> '' then 
             CurrPage.Caption(SourceRecordRef.Caption() + ' - ' + Format(SourceRecordRef.KeyIndex(1).FieldIndex(1).Value()));
-        end;
+            
         CurrPage."BET FN Fashion Doc Prevw Part".Page.SetNoOfAssignedDocumentsVisibility(true);
     end;
 
     var
         SourceRecordRef: RecordRef;
         ColourVisible: Boolean;
-        SourceRefInitialized: Boolean;
 
     procedure SetShowColour(ShowColour: Boolean)
     begin

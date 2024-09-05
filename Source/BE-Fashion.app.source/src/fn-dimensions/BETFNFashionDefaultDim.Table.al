@@ -4,8 +4,6 @@
 /// </summary>
 table 5079368 "BET FN Fashion Default Dim"
 {
-    // BEDAV BSF 12.03.2015 - Funktion "FashDimCaptions" geändert; neue Funktionen "FashDimCapDescr" und "BuildString"
-
     Caption = 'Default Dimension';
     DataClassification = CustomerContent;
 
@@ -249,6 +247,7 @@ table 5079368 "BET FN Fashion Default Dim"
         NewTableID_L: Integer;
         SourceTableName_L: Text[100];
     begin
+        CurrTableID_L := 0;
         if not Evaluate(NewTableID_L, GetFilter("Table ID")) then
             exit('');
 
@@ -259,7 +258,7 @@ table 5079368 "BET FN Fashion Default Dim"
                 NewTableID_L := 0;
 
         if NewTableID_L <> CurrTableID_L then
-            SourceTableName_L := ObjTransl_LT.TranslateObject(ObjTransl_LT."Object Type"::Table, NewTableID_L);
+            SourceTableName_L := CopyStr(ObjTransl_LT.TranslateObject(ObjTransl_LT."Object Type"::Table, NewTableID_L), 1, MaxStrLen(SourceTableName_L));
         CurrTableID_L := NewTableID_L;
 
         if GetFilter("No.") <> '' then

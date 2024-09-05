@@ -1,15 +1,9 @@
 /// <summary>
 /// 
-/// 
 /// Modules: [general-purchase]
 /// </summary>
 page 5232542 "BET FN Purchase Lines Selctn"
 {
-    // BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV DAN 22.11.16 Anpassung Source Type auf WE-Kopf, damit AVIS-Buchung nicht auf Fehler läuft
-    // beterna MTH 20.11.17 - Optimierung SetValuesFromWhseReceiptLine
-    //                      - Aufruf von Bestellung zum Holen von Anfrage-Zeilen (aus Schortmann)
-
     ApplicationArea = All;
     Caption = 'Purchase Lines Selection';
     DeleteAllowed = false;
@@ -492,7 +486,6 @@ page 5232542 "BET FN Purchase Lines Selctn"
         DescriptionEmphasize: Boolean;
         "Document No.Attention": Boolean;
         "Expected Receipt DateAttention": Boolean;
-        FilterAnzeigeAttention: Boolean;
         FilterAnzeigeEmphasize: Boolean;
         IsBold_G: Boolean;
         IsCalledFromPurchaseOrder_G: Boolean;
@@ -508,17 +501,17 @@ page 5232542 "BET FN Purchase Lines Selctn"
         NoFilterActiveTxt: Label 'No Filter activ.';
         CurrencyFilter_G: Text[30];
         LocationName_G: Text[50];
-        ColourFilter_G: Text[250];
-        DocumentNoFilter_G: Text[250];
-        ExceptedReceiptDate1Filter_G: Text[250];
-        ItemCategoryFilter_G: Text[250];
-        LocationFilter_G: Text[250];
-        OrderDateFilter_G: Text[250];
-        SizeFilter_G: Text[250];
-        VendorItemFormFilter_G: Text[250];
-        VendorItemNoFilter_G: Text[250];
-        VendorNoFilter_G: Text[250];
-        VendorOrderNoFilter_G: Text[250];
+        ColourFilter_G: Text;
+        DocumentNoFilter_G: Text;
+        ExceptedReceiptDate1Filter_G: Text;
+        ItemCategoryFilter_G: Text;
+        LocationFilter_G: Text;
+        OrderDateFilter_G: Text;
+        SizeFilter_G: Text;
+        VendorItemFormFilter_G: Text;
+        VendorItemNoFilter_G: Text;
+        VendorNoFilter_G: Text;
+        VendorOrderNoFilter_G: Text;
         FilterText_G: Text[1024];
 
     procedure IsForeColourRed(Date_P: Date): Boolean
@@ -600,13 +593,11 @@ page 5232542 "BET FN Purchase Lines Selctn"
         end else
             Rec.SetRange("Item Category Code");
 
-        //beterna MTH 20.11.17...
         if IsCalledFromPurchaseOrder_G then begin
             Rec.SetRange("BET FN Size", '');
             Rec.SetRange("Document Type", Rec."Document Type"::Quote);
         end;
-        //...beterna MTH 20.11.17
-        FilterText_G := Rec.GetFilters();
+        FilterText_G := CopyStr(Rec.GetFilters(), 1, 1024);
 
         CurrPage.Update(false);
     end;
@@ -642,12 +633,10 @@ page 5232542 "BET FN Purchase Lines Selctn"
         end else
             Rec.SetRange("Vendor Item No.");
 
-        //beterna MTH 20.11.17...
         if IsCalledFromPurchaseOrder_G then begin
             Rec.SetRange("BET FN Size", '');
             Rec.SetRange("Document Type", Rec."Document Type"::Quote);
         end;
-        //...beterna MTH 20.11.17
 
         CurrPage.Update(false);
     end;
@@ -675,7 +664,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
         LocationName_G := '';
 
         if Location_LT.Get(Rec."Location Code") then
-            LocationName_G := Location_LT.Name;
+            LocationName_G := CopyStr(Location_LT.Name, 1, 50);
     end;
 
     procedure SetValuesFromWhseReceipt(WhseReceiptHeader_PT: Record "Warehouse Receipt Header")
@@ -783,13 +772,11 @@ page 5232542 "BET FN Purchase Lines Selctn"
                         PurchasesWarehouseMgt.PurchLine2ReceiptLine(ReceiptHd_GT, PuchLines2_PT);
                         j := j + 1;
 
-                        //BEDAV DAN 22.11.16 ..
                         if ReceiptHd_GT."BET FN Source Type" = 0 then begin
                             ReceiptHd_GT."BET FN Source Type" := Database::"Purchase Line";
                             ReceiptHd_GT.Modify();
                         end else
                             ReceiptHd_GT.TestField("BET FN Source Type", Database::"Purchase Line");
-                        //.. BEDAV DAN 22.11.16
                     end;
             until PuchLines2_PT.Next() = 0;
             Message(TransferredToWHSReceiptMsg, i, j);
@@ -863,10 +850,8 @@ page 5232542 "BET FN Purchase Lines Selctn"
         if IsCalledFromWhseReceipt_G then
             CreateReceiptLines(Rec);
 
-        //beterna MTH 20.11.17...
         if IsCalledFromPurchaseOrder_G then
             CreatePurchOrderLines(Rec);
-        //...beterna MTH 20.11.17
     end;
 
     local procedure DocumentNoOnFormat()
@@ -916,13 +901,10 @@ page 5232542 "BET FN Purchase Lines Selctn"
 
     local procedure FilterTextGOnFormat()
     begin
-        if FilterText_G = NoFilterActiveTxt then begin
-            FilterAnzeigeAttention := true;
-            FilterAnzeigeEmphasize := true;
-        end else begin
-            FilterAnzeigeAttention := false;
+        if FilterText_G = NoFilterActiveTxt then
+            FilterAnzeigeEmphasize := true
+        else
             FilterAnzeigeEmphasize := false;
-        end;
     end;
 
     procedure CreatePurchOrderLines(var PurchaseLine_PT: Record "Purchase Line")
@@ -934,8 +916,6 @@ page 5232542 "BET FN Purchase Lines Selctn"
         NewLine_L: Integer;
         SelectedLinesTransferedMsg: Label 'From %1 selected lines was transferred %2 lines to warehouse receipt.', Comment = '%1 %2';
     begin
-        //beterna MTH 15.02.17 aus SM
-
         i_L := 0;
         j_L := 0;
         if PurchaseLine_PT.FindSet(true) then begin
@@ -974,7 +954,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
                     Item_LT.SetCurrentKey(Item_LT."Vendor Item No.");
                     Item_LT.SetRange("Vendor Item No.", PurchaseLine_PT."Vendor Item No.");
                     Item_LT.SetRange("Vendor No.", PurchaseLine_PT."Buy-from Vendor No.");
-                    if Item_LT.Find('-') then
+                    if Item_LT.FindFirst() then
                         PurchaseLine_LT.Validate("No.", Item_LT."No.");
 
                     PurchaseLine_LT."Vendor Item No." := PurchaseLine_PT."Vendor Item No.";

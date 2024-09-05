@@ -102,8 +102,8 @@ codeunit 5079269 "BET FN FN Doc Database Storage" implements "BET FN Fashion Doc
     var
         FileManagement: Codeunit "File Management";
     begin
-        BETFNFashionDocument."File Name" := FileName;
-        BETFNFashionDocument."Original File Name" := FileName;
+        BETFNFashionDocument."File Name" := CopyStr(FileName, 1, 150);
+        BETFNFashionDocument."Original File Name" := CopyStr(FileName, 1, 150);
         if BETFNFashionDocument.Description = '' then
             BETFNFashionDocument.Description := CopyStr(FileManagement.GetFileNameWithoutExtension(FileName), 1, MaxStrLen(BETFNFashionDocument.Description));
         BETFNFashionDocument."Storage Pointer" := '';

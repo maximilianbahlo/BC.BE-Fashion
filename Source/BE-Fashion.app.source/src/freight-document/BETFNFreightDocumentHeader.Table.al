@@ -4,8 +4,6 @@
 /// </summary>
 table 5079332 "BET FN Freight Document Header"
 {
-    // BLOCK Start Field 1000 for Archive
-
     Caption = 'Freight Document Header';
     DrillDownPageId = "BET FN Freight Documents";
     LookupPageId = "BET FN Freight Documents";
@@ -101,7 +99,7 @@ table 5079332 "BET FN Freight Document Header"
                     Date_LT.Reset();
                     Date_LT.SetRange("Period Type", Date_LT."Period Type"::Date);
                     Date_LT.SetFilter("Period Start", "Shipment Date Filter");
-                    "Shipment Date Filter" := Date_LT.GetFilter("Period Start");
+                    "Shipment Date Filter" := CopyStr(Date_LT.GetFilter("Period Start"), 1, 30);
                 end;
             end;
         }

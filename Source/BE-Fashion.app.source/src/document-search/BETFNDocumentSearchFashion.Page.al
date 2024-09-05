@@ -4,8 +4,6 @@
 /// </summary>
 page 5407525 "BET FN Document Search Fashion"
 {
-    // beterna CLI 07.12.18 Upgrade BC 130 CU1 - Codeunit 1 ersetzt durch Codeunit 41
-
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'BE-terna Fashion Document Search';
@@ -14,7 +12,7 @@ page 5407525 "BET FN Document Search Fashion"
     InsertAllowed = false;
     LinksAllowed = false;
     ModifyAllowed = false;
-    PageType = ListPlus;
+    PageType = List;
     SourceTable = "BET FN Document Search";
     SourceTableTemporary = true;
 
@@ -87,7 +85,7 @@ page 5407525 "BET FN Document Search Fashion"
                         var
                             FilterTokens_LC: Codeunit "Filter Tokens";
                         begin
-                            FilterTokens_LC.MakeDateFilter(TempDocumentSearch_GTT."Document Date Filter"); //HB AxS 09.01.14  // beterna CLI 07.12.18
+                            FilterTokens_LC.MakeDateFilter(TempDocumentSearch_GTT."Document Date Filter");
 
                             SetFlowFilters(Rec.FieldNo("Document Date Filter"), Format(TempDocumentSearch_GTT."Document Date Filter"));
                             FilterOnAfterValidate();
@@ -211,14 +209,12 @@ page 5407525 "BET FN Document Search Fashion"
                         trigger OnValidate()
                         begin
                             //ShowOnlyOriginallyRootGOnAfterValidate;
-                            //BB FD 31.07.15...
                             if ShowOnlyOriginallyRoot_G then
                                 Rec.SetRange("Originally Searched", true)
                             else
                                 Rec.SetRange("Originally Searched");
                             if not Rec.IsEmpty() then
                                 CurrPage.Update(false);
-                            //...BB FD 31.07.15
                         end;
                     }
                 }

@@ -69,7 +69,7 @@ codeunit 5079222 "BET FN Copy Item Mgt"
         if not CopyItemBuffer."Item Variants" and not CopyItemBuffer."BET FN Copy Selected Variants" then
             exit;
 
-        CopySizeRunsAssigned(CopyItemBuffer, FromItemNo, ToItemNo);
+        CopySizeRunsAssigned(FromItemNo, ToItemNo);
 
         if CopyItemBuffer."BET FN Copy Only Colours" then
             exit;
@@ -199,7 +199,6 @@ codeunit 5079222 "BET FN Copy Item Mgt"
     /// <summary>
     /// Copy fashion documents for assigned colour.
     /// </summary>
-    /// <param name="CopyItemBuffer">buffer table from page copy item</param>
     /// <param name="BETFNColoursAssigned">source record</param>
     /// <param name="BETFNColoursAssigned2">target record</param>
     local procedure CopyFashionDocumentsForColourAssigned(CopyItemBuffer: Record "Copy Item Buffer"; BETFNColoursAssigned: Record "BET FN Colours Assigned"; BETFNColoursAssigned2: Record "BET FN Colours Assigned")
@@ -220,7 +219,7 @@ codeunit 5079222 "BET FN Copy Item Mgt"
     /// <param name="CopyItemBuffer">buffer table from page copy item</param>
     /// <param name="FromItemNo">source item</param>
     /// <param name="ToItemNo">target item</param>
-    local procedure CopySizeRunsAssigned(CopyItemBuffer: Record "Copy Item Buffer"; FromItemNo: Code[20]; ToItemNo: Code[20])
+    local procedure CopySizeRunsAssigned(FromItemNo: Code[20]; ToItemNo: Code[20])
     var
         BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
         BETFNSizeRunsAssigned2: Record "BET FN Size Runs Assigned";

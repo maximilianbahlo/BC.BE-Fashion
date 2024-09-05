@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5079390 "BET FN Crt Purch Ord Frm Sales"
 {
-    // beterna DAN 10.08.17 Verhindern mehrfache Erstellung
-
     TableNo = "Sales Header";
 
     trigger OnRun()
@@ -61,7 +59,7 @@ codeunit 5079390 "BET FN Crt Purch Ord Frm Sales"
 
                     end else
                         Message(NoVendorForItemErr, SalesLine_LT."No.");
-                end;                                                                                    //beterna DAN 10.08.17
+                end;
             until SalesLine_LT.Next() = 0;
             Message(OrdersCreatedMsg);
 
@@ -77,9 +75,9 @@ codeunit 5079390 "BET FN Crt Purch Ord Frm Sales"
         PurchHeader_LT.SetCurrentKey("Document Type", "Buy-from Vendor No.", "No.");
         PurchHeader_LT.SetRange("Document Type", PurchHeader_LT."Document Type"::Order);
         PurchHeader_LT.SetRange("Buy-from Vendor No.", Item_PT."Vendor No.");
-        PurchHeader_LT.SetRange("Document Date", WorkDate());                 // Anforderung: mit WorkDate() suchen!
-        PurchHeader_LT.SetRange(Status, PurchHeader_LT.Status::Open);       // Status muss offen sein
-        if PurchHeader_LT.Find('-') then begin
+        PurchHeader_LT.SetRange("Document Date", WorkDate());
+        PurchHeader_LT.SetRange(Status, PurchHeader_LT.Status::Open);
+        if PurchHeader_LT.FindFirst() then begin
             PurchHeader_PT := PurchHeader_LT;
             exit(true);
         end else

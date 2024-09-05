@@ -4,10 +4,6 @@
 /// </summary>
 page 5079332 "BET FN Freight Document"
 {
-    // Cancel_G = ist vorgesehen, aber nicht umgesetzt
-    // beterna KWE 26.04.19 - Code-Isolierung: FocusHandler + PingPong entfernt
-    // beterna KWE 05.06.19 - Code-Isolierung: QuickEntry auf FALSE gesetzt (außer Scanfield)
-
     Caption = 'Freight Document';
     PageType = Document;
     SourceTable = "BET FN Freight Document Header";
@@ -125,7 +121,7 @@ page 5079332 "BET FN Freight Document"
                             exit;
 
                         Rec.Modify(true);
-                        Barcode_L := Value;
+                        Barcode_L := CopyStr(Value, 1, 20);
                         FreightDocumentMgt_LC.InsertFreightDocumentLineFromScanfield(Rec, Barcode_L, Cancel_G);
 
                         Cancel_G := false;
@@ -369,7 +365,6 @@ page 5079332 "BET FN Freight Document"
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Release Group';
                 ObsoleteTag = '21.4';
-                Visible = false;
                 Enabled = false;
                 action(Release)
                 {
@@ -494,12 +489,14 @@ page 5079332 "BET FN Freight Document"
                     ObsoleteState = Pending;
                     ObsoleteTag = '24.0';
                     ObsoleteReason = 'Action has been obsoleted.';
+                    Visible = false;
                 }
                 actionref("Re&open_Promoted"; "Re&open")
                 {
                     ObsoleteState = Pending;
                     ObsoleteTag = '24.0';
                     ObsoleteReason = 'Action has been obsoleted.';
+                    Visible = false;
                 }
 #pragma warning restore AL0432
                 actionref("&Register_Promoted"; "&Register")

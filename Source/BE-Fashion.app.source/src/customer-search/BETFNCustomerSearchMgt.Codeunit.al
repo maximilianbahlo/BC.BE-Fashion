@@ -116,7 +116,7 @@ codeunit 5079233 "BET FN Customer Search Mgt."
 
     end;
 
-    local procedure GetFilterString(FilterString_P: Text[1024]): Text[1024]
+    local procedure GetFilterString(FilterString_P: Text): Text
     begin
         if FilterString_P <> '' then
             case SearchOption_G of

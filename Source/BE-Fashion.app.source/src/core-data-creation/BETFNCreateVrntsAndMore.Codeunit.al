@@ -44,9 +44,9 @@ codeunit 5079305 "BET FN Create Vrnts And More"
             exit(EANString_L);
 
         EANString_L := LastEAN_P;
-        while StrLen(EANString_L) < 12 do EANString_L := '0' + EANString_L;
+        while StrLen(EANString_L) < 12 do EANString_L := CopyStr('0' + EANString_L, 1, 13);
         PZ_L := Format(StrCheckSum(CopyStr(EANString_L, 1, 12), '131313131313'));
-        EANString_L := EANString_L + PZ_L;
+        EANString_L := CopyStr(EANString_L + PZ_L, 1, 13);
         exit(EANString_L);
     end;
 

@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5079331 "BET FN Create Sales Matrix"
 {
-    // BEDAV USC 03.11.15 Anpassung an neues Farbdatenmodell
-
     TableNo = Item;
 
     trigger OnRun()
@@ -22,7 +20,7 @@ codeunit 5079331 "BET FN Create Sales Matrix"
                 if SizeRunsAssi_GT.Find('-') then
                     repeat
                         GetSizes(SizeRunsAssi_GT."Size Run");
-                        CalcQties(Rec, Rec.GetFilter("Date Filter"));
+                        CalcQties(Rec, CopyStr(Rec.GetFilter("Date Filter"), 1, 80));
                     until SizeRunsAssi_GT.Next() = 0;
             until ColoursAssi_GT.Next() = 0;
     end;
@@ -38,7 +36,7 @@ codeunit 5079331 "BET FN Create Sales Matrix"
         SalesLine2_GT: Record "Sales Line";
         SalesLine_GT: Record "Sales Line";
         G_G: array[20] of Code[10];
-        LocationCode_G: Code[20];
+        LocationCode_G: Code[10];
         A_G: array[20] of Decimal;
         AG_G: Decimal;
         B_G: array[20] of Decimal;
@@ -95,7 +93,7 @@ codeunit 5079331 "BET FN Create Sales Matrix"
         Item_GT.SetRange("BET FN Colour Filter", ColoursAssi_GT."Colour Code");
         Item_GT.SetRange("BET FN Size Run Filter", SizeRunsAssi_GT."Size Run");
 
-        CreateEmptyLine(SizeRunsAssi_GT."Size Run", ColoursAssi_GT."Colour Code", ColoursAssi_GT."Colour Code" + ' ' + ColoursAssi_GT."Colour Description");
+        CreateEmptyLine(SizeRunsAssi_GT."Size Run", ColoursAssi_GT."Colour Code", CopyStr(ColoursAssi_GT."Colour Code" + ' ' + ColoursAssi_GT."Colour Description", 1, 50));
         CreateSizeLine(SizeRunsAssi_GT."Size Run", ColoursAssi_GT."Colour Code");
 
         // 1. Gesamtunternehmen
@@ -318,7 +316,6 @@ codeunit 5079331 "BET FN Create Sales Matrix"
 
     procedure CreateEmptyLine(SizeRun_P: Code[10]; Colour_P: Code[35]; TextString_P: Text[50])
     begin
-        // BEDAV USC 03.11.15 Colour_P Code10=>Code35
         TempInventoryMatrix_GT.Init();
         TempInventoryMatrix_GT."Document No." := '';
         TempInventoryMatrix_GT.Date := 0D;
@@ -337,16 +334,15 @@ codeunit 5079331 "BET FN Create Sales Matrix"
     var
         ColoursAssi_LT: Record "BET FN Colours Assigned";
     begin
-        // BEDAV USC 03.11.15 Colour_P Code10=>Code35
         TempInventoryMatrix_GT.Init();
         TempInventoryMatrix_GT."Item No." := Item2_GT."No.";
         TempInventoryMatrix_GT.Colour := Colour_P;
         TempInventoryMatrix_GT."Size Run" := SizeRun_P;
-        TempInventoryMatrix_GT."Location Code" := LocationCode_G;
+        TempInventoryMatrix_GT."Location Code" := CopyStr(LocationCode_G, 1, MaxStrLen(TempInventoryMatrix_GT."Location Code"));
         TempInventoryMatrix_GT."Line Type" := TempInventoryMatrix_GT."Line Type"::Purchase;
         if not ColoursAssi_LT.Get(Item2_GT."No.", Colour_P) then
             ColoursAssi_LT.Init();
-        TempInventoryMatrix_GT.Text := Colour_P + ' ' + ColoursAssi_LT."Colour Description";
+        TempInventoryMatrix_GT.Text := CopyStr(Colour_P + ' ' + ColoursAssi_LT."Colour Description", 1, 50);
         lfd_G := lfd_G + 100;
         TempInventoryMatrix_GT."Line No." := lfd_G;
         if E_G[1] <> 0 then
@@ -406,7 +402,7 @@ codeunit 5079331 "BET FN Create Sales Matrix"
         TempInventoryMatrix_GT."Line Type" := TempInventoryMatrix_GT."Line Type"::Inventory;
         if not ColoursAssi_LT.Get(Item2_GT."No.", Colour_P) then
             ColoursAssi_LT.Init();
-        TempInventoryMatrix_GT.Text := Colour_P + ' ' + ColoursAssi_LT."Colour Description";
+        TempInventoryMatrix_GT.Text := CopyStr(Colour_P + ' ' + ColoursAssi_LT."Colour Description", 1, 50);
 
         lfd_G := lfd_G + 100;
         TempInventoryMatrix_GT."Line No." := lfd_G;
@@ -458,7 +454,6 @@ codeunit 5079331 "BET FN Create Sales Matrix"
     var
         ColoursAssi_LT: Record "BET FN Colours Assigned";
     begin
-        // BEDAV USC 03.11.15 Colour_P Code10=>Code35
         TempInventoryMatrix_GT.Init();
         TempInventoryMatrix_GT."Item No." := Item2_GT."No.";
         TempInventoryMatrix_GT.Colour := Colour_P;
@@ -467,7 +462,7 @@ codeunit 5079331 "BET FN Create Sales Matrix"
         TempInventoryMatrix_GT."Line Type" := TempInventoryMatrix_GT."Line Type"::Sale;
         if not ColoursAssi_LT.Get(Item2_GT."No.", Colour_P) then
             ColoursAssi_LT.Init();
-        TempInventoryMatrix_GT.Text := Colour_P + ' ' + ColoursAssi_LT."Colour Description";
+        TempInventoryMatrix_GT.Text := CopyStr(Colour_P + ' ' + ColoursAssi_LT."Colour Description", 1, 50);
 
         lfd_G := lfd_G + 100;
         TempInventoryMatrix_GT."Line No." := lfd_G;
@@ -517,7 +512,6 @@ codeunit 5079331 "BET FN Create Sales Matrix"
 
     procedure CreateAvailLine(SizeRun_P: Code[10]; Colour_P: Code[35]; Summary_P: Decimal)
     begin
-        // BEDAV USC 03.11.15 Colour_P Code10=>Code35
         TempInventoryMatrix_GT.Init();
         TempInventoryMatrix_GT."Item No." := Item2_GT."No.";
         TempInventoryMatrix_GT.Colour := Colour_P;
@@ -576,7 +570,6 @@ codeunit 5079331 "BET FN Create Sales Matrix"
     var
         DisposableLbl: Label 'disposable';
     begin
-        // BEDAV USC 03.11.15 Colour_P Code10=>Code35
         TempInventoryMatrix_GT.Init();
         TempInventoryMatrix_GT."Item No." := Item2_GT."No.";
         TempInventoryMatrix_GT.Colour := Colour_P;
@@ -645,7 +638,7 @@ codeunit 5079331 "BET FN Create Sales Matrix"
         TempInventoryMatrix_GT."Line Type" := TempInventoryMatrix_GT."Line Type"::"Purch. Order";
         if not ColoursAssi_LT.Get(PurchLine_PT."No.", PurchLine_PT."BET FN Colour") then
             ColoursAssi_LT.Init();
-        TempInventoryMatrix_GT.Text := PurchLine_PT."BET FN Colour" + ' ' + ColoursAssi_LT."Colour Description";
+        TempInventoryMatrix_GT.Text := CopyStr(PurchLine_PT."BET FN Colour" + ' ' + ColoursAssi_LT."Colour Description", 1, 50);
 
         lfd_G := lfd_G + 100;
         TempInventoryMatrix_GT."Line No." := lfd_G;
@@ -711,12 +704,12 @@ codeunit 5079331 "BET FN Create Sales Matrix"
         if not ColoursAssi_LT.Get(SalesLine_PT."No.", SalesLine_PT."BET FN Colour") then
             ColoursAssi_LT.Init();
         if SumLine_P then
-            TempInventoryMatrix_GT.Text := SalesLine_PT."BET FN Colour" + ' ' + ColoursAssi_LT."Colour Description"
+            TempInventoryMatrix_GT.Text := CopyStr(SalesLine_PT."BET FN Colour" + ' ' + ColoursAssi_LT."Colour Description", 1, 50)
         else
             if SalesLine_PT."Document No." <> '' then begin
                 SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, SalesLine_PT."Document No.");
                 Customer_LT.Get(SalesHeader_LT."Sell-to Customer No.");
-                TempInventoryMatrix_GT.Text := Customer_LT."No." + ' ' + Customer_LT.Name;
+                TempInventoryMatrix_GT.Text := CopyStr(Customer_LT."No." + ' ' + Customer_LT.Name, 1, 50);
             end;
 
         lfd_G := lfd_G + 100;
@@ -778,7 +771,7 @@ codeunit 5079331 "BET FN Create Sales Matrix"
                 if SizeRunsAssi_GT.Find('-') then
                     repeat
                         GetSizes(SizeRunsAssi_GT."Size Run");
-                        CalcQties(Item_PT, Item_PT.GetFilter("Date Filter"));
+                        CalcQties(Item_PT, CopyStr(Item_PT.GetFilter("Date Filter"), 1, 80));
                     until SizeRunsAssi_GT.Next() = 0;
             until ColoursAssi_GT.Next() = 0;
 

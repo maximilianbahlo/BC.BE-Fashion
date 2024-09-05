@@ -1,17 +1,9 @@
 /// <summary>
 /// 
-/// 
 /// Modules: [general-sales]
 /// </summary>
 page 5079331 "BET FN Sales Line Matrix"
 {
-    // BEDAV   LT  14.08.15 ItemDescr_G von Text 30  auf Text50
-    // beterna ROP 13.06.18 #1141, Field 21..40
-    // beterna CLI 17.10.2018 - #1222: Variablennamen und Verwendung geändert:
-    //                             - "Lot CodeVisible" -> LotCodeVisible_G
-    //                             - "Lot QuantityVisible" -> LotQuantityVisible_G
-    //                             - "Lot QuantityEditable" -> LotQuantityEditable_G
-
     ApplicationArea = All;
     UsageCategory = Administration;
     Caption = 'Sales Line Matrix';
@@ -778,7 +770,7 @@ page 5079331 "BET FN Sales Line Matrix"
         Clear(ItemDescr_G);
         if Item_GT.Get(Rec."Item No.") then begin
             ItemDescr_G[1] := Item_GT."No.";
-            ItemDescr_G[2] := Item_GT.Description;
+            ItemDescr_G[2] := CopyStr(Item_GT.Description, 1, 100);
             ItemDescr_G[3] := Item_GT."Description 2";
         end;
 
@@ -1009,7 +1001,7 @@ page 5079331 "BET FN Sales Line Matrix"
         ShowPriceLine_G: Boolean;
         ShowSizesInHeader_G: Boolean;
         SizeCaption_G: array[40] of Code[30];
-        ItemDescr_G: array[3] of Text[50];
+        ItemDescr_G: array[3] of Text[100];
 
     procedure ShowSize(SizeRunLine_PT: Record "BET FN Sales Line Matrix")
     begin
@@ -1096,129 +1088,6 @@ page 5079331 "BET FN Sales Line Matrix"
         SalesLine_GT := SalesLine_PT;
     end;
 
-    local procedure SetFieldsEditable()
-    var
-        Editable_L: Boolean;
-    begin
-        Editable_L := (Rec."Line Type" = Rec."Line Type"::"Qty.") and (Rec."Lot Code" <> '');
-        LotQuantityEditable_G := Editable_L;
-
-        if Rec."Line Type" in
-          [Rec."Line Type"::Size, Rec."Line Type"::"Size Run", Rec."Line Type"::"Print Size", Rec."Line Type"::Total, Rec."Line Type"::Amount,
-           Rec."Line Type"::"Unit Cost"]
-        then begin
-            Editable_L := false;
-            FieldEditable1_G := Editable_L;
-            FieldEditable2_G := Editable_L;
-            FieldEditable3_G := Editable_L;
-            FieldEditable4_G := Editable_L;
-            FieldEditable5_G := Editable_L;
-            FieldEditable6_G := Editable_L;
-            FieldEditable7_G := Editable_L;
-            FieldEditable8_G := Editable_L;
-            FieldEditable9_G := Editable_L;
-            FieldEditable10_G := Editable_L;
-            FieldEditable11_G := Editable_L;
-            FieldEditable12_G := Editable_L;
-            FieldEditable13_G := Editable_L;
-            FieldEditable14_G := Editable_L;
-            FieldEditable15_G := Editable_L;
-            FieldEditable16_G := Editable_L;
-            FieldEditable17_G := Editable_L;
-            FieldEditable18_G := Editable_L;
-            FieldEditable19_G := Editable_L;
-            FieldEditable20_G := Editable_L;
-
-            //FN ROP 13.06.18...
-            FieldEditable21_G := Editable_L;
-            FieldEditable22_G := Editable_L;
-            FieldEditable23_G := Editable_L;
-            FieldEditable24_G := Editable_L;
-            FieldEditable25_G := Editable_L;
-            FieldEditable26_G := Editable_L;
-            FieldEditable27_G := Editable_L;
-            FieldEditable28_G := Editable_L;
-            FieldEditable29_G := Editable_L;
-            FieldEditable30_G := Editable_L;
-            FieldEditable31_G := Editable_L;
-            FieldEditable32_G := Editable_L;
-            FieldEditable33_G := Editable_L;
-            FieldEditable34_G := Editable_L;
-            FieldEditable35_G := Editable_L;
-            FieldEditable36_G := Editable_L;
-            FieldEditable37_G := Editable_L;
-            FieldEditable38_G := Editable_L;
-            FieldEditable39_G := Editable_L;
-            FieldEditable40_G := Editable_L;
-            // ...FN ROP 13.06.18
-        end else begin
-            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 1"));
-            FieldEditable1_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 2"));
-            FieldEditable2_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 3"));
-            FieldEditable3_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 4"));
-            FieldEditable4_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 5"));
-            FieldEditable5_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 6"));
-            FieldEditable6_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 7"));
-            FieldEditable7_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 8"));
-            FieldEditable8_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 9"));
-            FieldEditable9_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 10"));
-            FieldEditable10_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 11"));
-            FieldEditable11_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 12"));
-            FieldEditable12_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 13"));
-            FieldEditable13_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 14"));
-            FieldEditable14_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 15"));
-            FieldEditable15_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 16"));
-            FieldEditable16_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 17"));
-            FieldEditable17_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 18"));
-            FieldEditable18_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 19"));
-            FieldEditable19_G := Editable_L;
-            Editable_L := CheckVariantExists(Rec, Rec.FieldNo("Field 20"));
-            FieldEditable20_G := Editable_L;
-
-            //FN ROP 13.06.18...
-            FieldEditable21_G := CheckVariantExists(Rec, Rec.FieldNo("Field 21"));
-            FieldEditable22_G := CheckVariantExists(Rec, Rec.FieldNo("Field 22"));
-            FieldEditable23_G := CheckVariantExists(Rec, Rec.FieldNo("Field 23"));
-            FieldEditable24_G := CheckVariantExists(Rec, Rec.FieldNo("Field 24"));
-            FieldEditable25_G := CheckVariantExists(Rec, Rec.FieldNo("Field 25"));
-            FieldEditable26_G := CheckVariantExists(Rec, Rec.FieldNo("Field 26"));
-            FieldEditable27_G := CheckVariantExists(Rec, Rec.FieldNo("Field 27"));
-            FieldEditable28_G := CheckVariantExists(Rec, Rec.FieldNo("Field 28"));
-            FieldEditable29_G := CheckVariantExists(Rec, Rec.FieldNo("Field 29"));
-            FieldEditable30_G := CheckVariantExists(Rec, Rec.FieldNo("Field 30"));
-            FieldEditable31_G := CheckVariantExists(Rec, Rec.FieldNo("Field 31"));
-            FieldEditable32_G := CheckVariantExists(Rec, Rec.FieldNo("Field 32"));
-            FieldEditable33_G := CheckVariantExists(Rec, Rec.FieldNo("Field 33"));
-            FieldEditable34_G := CheckVariantExists(Rec, Rec.FieldNo("Field 34"));
-            FieldEditable35_G := CheckVariantExists(Rec, Rec.FieldNo("Field 35"));
-            FieldEditable36_G := CheckVariantExists(Rec, Rec.FieldNo("Field 36"));
-            FieldEditable37_G := CheckVariantExists(Rec, Rec.FieldNo("Field 37"));
-            FieldEditable38_G := CheckVariantExists(Rec, Rec.FieldNo("Field 38"));
-            FieldEditable39_G := CheckVariantExists(Rec, Rec.FieldNo("Field 39"));
-            FieldEditable40_G := CheckVariantExists(Rec, Rec.FieldNo("Field 40"));
-            // ...FN ROP 13.06.18
-
-        end;
-    end;
-
     local procedure LotQuantityOnAfterValidate()
     begin
         Rec.UpdateLotQuantity(Rec);
@@ -1243,280 +1112,280 @@ page 5079331 "BET FN Sales Line Matrix"
     local procedure Field1_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 1" := Rec.FormatCell(Rec, 401);
+        Rec."Field 1" := CopyStr(Rec.FormatCell(Rec, 401), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field2_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 2" := Rec.FormatCell(Rec, 402);
+        Rec."Field 2" := CopyStr(Rec.FormatCell(Rec, 402), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field3_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 3" := Rec.FormatCell(Rec, 403);
+        Rec."Field 3" := CopyStr(Rec.FormatCell(Rec, 403), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field4_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 4" := Rec.FormatCell(Rec, 404);
+        Rec."Field 4" := CopyStr(Rec.FormatCell(Rec, 404), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field5_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 5" := Rec.FormatCell(Rec, 405);
+        Rec."Field 5" := CopyStr(Rec.FormatCell(Rec, 405), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field6_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 6" := Rec.FormatCell(Rec, 406);
+        Rec."Field 6" := CopyStr(Rec.FormatCell(Rec, 406), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field7_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 7" := Rec.FormatCell(Rec, 407);
+        Rec."Field 7" := CopyStr(Rec.FormatCell(Rec, 407), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field8_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 8" := Rec.FormatCell(Rec, 408);
+        Rec."Field 8" := CopyStr(Rec.FormatCell(Rec, 408), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field9_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 9" := Rec.FormatCell(Rec, 409);
+        Rec."Field 9" := CopyStr(Rec.FormatCell(Rec, 409), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field10_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 10" := Rec.FormatCell(Rec, 410);
+        Rec."Field 10" := CopyStr(Rec.FormatCell(Rec, 410), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field11_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 11" := Rec.FormatCell(Rec, 411);
+        Rec."Field 11" := CopyStr(Rec.FormatCell(Rec, 411), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field12_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 12" := Rec.FormatCell(Rec, 412);
+        Rec."Field 12" := CopyStr(Rec.FormatCell(Rec, 412), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field13_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 13" := Rec.FormatCell(Rec, 413);
+        Rec."Field 13" := CopyStr(Rec.FormatCell(Rec, 413), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field14_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 14" := Rec.FormatCell(Rec, 414);
+        Rec."Field 14" := CopyStr(Rec.FormatCell(Rec, 414), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field15_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 15" := Rec.FormatCell(Rec, 415);
+        Rec."Field 15" := CopyStr(Rec.FormatCell(Rec, 415), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field16_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 16" := Rec.FormatCell(Rec, 416);
+        Rec."Field 16" := CopyStr(Rec.FormatCell(Rec, 416), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field17_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 17" := Rec.FormatCell(Rec, 417);
+        Rec."Field 17" := CopyStr(Rec.FormatCell(Rec, 417), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field18_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 18" := Rec.FormatCell(Rec, 418);
+        Rec."Field 18" := CopyStr(Rec.FormatCell(Rec, 418), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field19_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 19" := Rec.FormatCell(Rec, 419);
+        Rec."Field 19" := CopyStr(Rec.FormatCell(Rec, 419), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field20_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 20" := Rec.FormatCell(Rec, 420);
+        Rec."Field 20" := CopyStr(Rec.FormatCell(Rec, 420), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field21_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 21" := Rec.FormatCell(Rec, Rec.FieldNo("Field 21"));
+        Rec."Field 21" := CopyStr(Rec.FormatCell(Rec, Rec.FieldNo("Field 21")), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field22_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 22" := Rec.FormatCell(Rec, Rec.FieldNo("Field 22"));
+        Rec."Field 22" := CopyStr(Rec.FormatCell(Rec, Rec.FieldNo("Field 22")), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field23_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 23" := Rec.FormatCell(Rec, Rec.FieldNo("Field 23"));
+        Rec."Field 23" := CopyStr(Rec.FormatCell(Rec, Rec.FieldNo("Field 23")), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field24_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 24" := Rec.FormatCell(Rec, Rec.FieldNo("Field 24"));
+        Rec."Field 24" := CopyStr(Rec.FormatCell(Rec, Rec.FieldNo("Field 24")), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field25_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 25" := Rec.FormatCell(Rec, Rec.FieldNo("Field 25"));
+        Rec."Field 25" := CopyStr(Rec.FormatCell(Rec, Rec.FieldNo("Field 25")), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field26_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 26" := Rec.FormatCell(Rec, Rec.FieldNo("Field 26"));
+        Rec."Field 26" := CopyStr(Rec.FormatCell(Rec, Rec.FieldNo("Field 26")), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field27_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 27" := Rec.FormatCell(Rec, Rec.FieldNo("Field 27"));
+        Rec."Field 27" := CopyStr(Rec.FormatCell(Rec, Rec.FieldNo("Field 27")), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field28_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 28" := Rec.FormatCell(Rec, Rec.FieldNo("Field 28"));
+        Rec."Field 28" := CopyStr(Rec.FormatCell(Rec, Rec.FieldNo("Field 28")), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field29_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 29" := Rec.FormatCell(Rec, Rec.FieldNo("Field 29"));
+        Rec."Field 29" := CopyStr(Rec.FormatCell(Rec, Rec.FieldNo("Field 29")), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field30_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 30" := Rec.FormatCell(Rec, Rec.FieldNo("Field 30"));
+        Rec."Field 30" := CopyStr(Rec.FormatCell(Rec, Rec.FieldNo("Field 30")), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field31_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 31" := Rec.FormatCell(Rec, Rec.FieldNo("Field 31"));
+        Rec."Field 31" := CopyStr(Rec.FormatCell(Rec, Rec.FieldNo("Field 31")), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field32_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 32" := Rec.FormatCell(Rec, Rec.FieldNo("Field 32"));
+        Rec."Field 32" := CopyStr(Rec.FormatCell(Rec, Rec.FieldNo("Field 32")), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field33_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 33" := Rec.FormatCell(Rec, Rec.FieldNo("Field 33"));
+        Rec."Field 33" := CopyStr(Rec.FormatCell(Rec, Rec.FieldNo("Field 33")), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field34_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 34" := Rec.FormatCell(Rec, Rec.FieldNo("Field 34"));
+        Rec."Field 34" := CopyStr(Rec.FormatCell(Rec, Rec.FieldNo("Field 34")), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field35_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 35" := Rec.FormatCell(Rec, Rec.FieldNo("Field 35"));
+        Rec."Field 35" := CopyStr(Rec.FormatCell(Rec, Rec.FieldNo("Field 35")), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field36_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 36" := Rec.FormatCell(Rec, Rec.FieldNo("Field 36"));
+        Rec."Field 36" := CopyStr(Rec.FormatCell(Rec, Rec.FieldNo("Field 36")), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field37_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 37" := Rec.FormatCell(Rec, Rec.FieldNo("Field 37"));
+        Rec."Field 37" := CopyStr(Rec.FormatCell(Rec, Rec.FieldNo("Field 37")), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field38_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 38" := Rec.FormatCell(Rec, Rec.FieldNo("Field 38"));
+        Rec."Field 38" := CopyStr(Rec.FormatCell(Rec, Rec.FieldNo("Field 38")), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field39_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 39" := Rec.FormatCell(Rec, Rec.FieldNo("Field 39"));
+        Rec."Field 39" := CopyStr(Rec.FormatCell(Rec, Rec.FieldNo("Field 39")), 1, 10);
         CurrPage.Update(false);
     end;
 
     local procedure Field40_OnAfterValidate()
     begin
         Rec.AddUp(Rec);
-        Rec."Field 40" := Rec.FormatCell(Rec, Rec.FieldNo("Field 40"));
+        Rec."Field 40" := CopyStr(Rec.FormatCell(Rec, Rec.FieldNo("Field 40")), 1, 10);
         CurrPage.Update(false);
     end;
 

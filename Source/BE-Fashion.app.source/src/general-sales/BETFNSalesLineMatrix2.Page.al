@@ -1,26 +1,14 @@
 /// <summary>
 /// 
-/// 
 /// Modules: [general-sales]
 /// </summary>
 page 5079313 "BET FN Sales Line Matrix 2"
 {
-    // BEDAV   SF 18.03.16  neue Fkt. DisbandMatrix und Trigger OnClosePage() angefügt
-    // BEDAV   DAN 13.02.17 PageType von Worksheet auf ListPlus geändert + Repeater in Gruppe (wg. Darstellung im Webbrowser)
-    // BEDAV   DAN 13.02.17 Sichtbarkeit Gruppe Verfügbarkeitsinformation analog der Subform Verfügbarkeit
-    // beterna DAN 05.05.17 #811 Umstellung auf echte temporäre Page + Optimierung
-    // beterna THK 07.07.17 - #869: Lagerort aus markierter Zeile berücksichtigen
-    // beterna ROP 11.06.18 - #1141: "Field 21".."Field 40",Anp. Fkt. CheckAvailability
-    // beterna CLI 17.10.2018 - #1222: Variablennamen und Verwendung geändert
-    //                                   - "Quantity TotalVisible" -> QuantityTotalVisible_G
-    //                                   - "Quantity TotalEmphasize" -> QuantityTotalEmphasize_G
-    //                                   - "Amount TotalEmphasize" -> AmountTotalEmphasize_G
-
     Caption = 'Sales Line Matrix';
     DataCaptionExpression = ShowCaption();
     DeleteAllowed = false;
     InsertAllowed = false;
-    PageType = ListPlus;
+    PageType = List;
     SourceTable = "BET FN Matrix Buffer";
     SourceTableTemporary = true;
     UsageCategory = None;

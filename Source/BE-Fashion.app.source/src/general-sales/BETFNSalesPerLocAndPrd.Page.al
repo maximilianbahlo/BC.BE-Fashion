@@ -4,17 +4,13 @@
 /// </summary>
 page 5079412 "BET FN Sales Per Loc And Prd"
 {
-    // BEDAV USC 01.07.14 Übernahme aus Hagemeyer
-    // BEDAV USC 13.07.16 Netto-Werte nicht negativ darstellen (Ticket 720)
-    // beterna CLI 07.12.18 Upgrade BC 130 CU1 - Codeunit 1 ersetzt durch Codeunit 41
-
     Caption = 'Sales per Location an Period';
     DataCaptionExpression = SalesPerLocationAndPeriodLbl;
     DeleteAllowed = false;
     InsertAllowed = false;
     LinksAllowed = false;
     ModifyAllowed = false;
-    PageType = Document;
+    PageType = List;
     SaveValues = true;
     ShowFilter = true;
     SourceTable = Location;
@@ -427,7 +423,7 @@ page 5079412 "BET FN Sales Per Loc And Prd"
         SetWanted_G: Option First,Previous,Same,Next,PreviousColumn,NextColumn;
         ValueType_G: Option Gross,Net;
         QtyType_G: Option "Net Change","Balance at Date";
-        DateFilter_G: Text[30];
+        DateFilter_G: Text;
         BranchFilter_G: Text[100];
         ItemCategoryFilter_G: Text[100];
         ItemNoFilter_G: Text[100];
@@ -439,8 +435,7 @@ page 5079412 "BET FN Sales Per Loc And Prd"
     var
         MatrixMgt_LC: Codeunit "Matrix Management";
     begin
-        MatrixMgt_LC.GeneratePeriodMatrixData(SetWanted_P, ArrayLen(MatrixRecords_GT), ShowColumnName_G, AnalysisPeriodType, DateFilter_G, PKFirstRecInCurrSet_G,
-          MatrixColumnCaptions_G, ColumnSet_G, CurrSetLength_G, MatrixRecords_GT);
+        MatrixMgt_LC.GeneratePeriodMatrixData(SetWanted_P, ArrayLen(MatrixRecords_GT), ShowColumnName_G, AnalysisPeriodType, DateFilter_G, PKFirstRecInCurrSet_G, MatrixColumnCaptions_G, ColumnSet_G, CurrSetLength_G, MatrixRecords_GT);
         SetMatrix();
     end;
 

@@ -4,16 +4,7 @@
 /// </summary>
 codeunit 5138680 "BET FN Sales Posting Print FN"
 {
-    // beterna SKe 12.07.2019 - erstellt.
-
     TableNo = "Sales Header";
-
-    trigger OnRun()
-    // var
-    //     SalesHeader: Record "Sales Header";
-    begin
-        // Aufruf über COD82 Sales-Post + Print
-    end;
 
     var
         SendReportAsEmail: Boolean;
@@ -30,11 +21,9 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
         SalesPostViaJobQueue_LC: Codeunit "Sales Post via Job Queue";
         JobQueuePostingNotAllowedErr: Label 'Posting via job queue is not allowed for transfer customers.';
     begin
-        // beterna SKe 12.07.2019
-        // Ersetzt Cronus COD82 Sales-Post + Print
         IsHandled_P := true;
-
-        SalesPostICPostingFunct_LC.CheckICDocument(SalesHeader_PT); // [intercompany]
+        // [intercompany]
+        SalesPostICPostingFunct_LC.CheckICDocument(SalesHeader_PT);
 
         if not HideDialog_P then
             if not ConfirmPost(SalesHeader_PT, DefaultOption_P) then
@@ -93,36 +82,30 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
 
         case SalesHeader."Document Type" of
             SalesHeader."Document Type"::Order:
-                // beterna MTH 14.09.18... #1206
                 if SalesHeader."BET FN Transfer Customer" then
                     if not ConfirmManagement.GetResponse(StrSubstNo(PostTransferQst, SalesHeader."Location Code", SalesHeader."BET FN Transfer Cust Loc Code"), false) then
                         exit
                     else begin
-                        // ...beterna MTH 14.09.18
                         Selection := StrMenu(ShipInvoiceQst, DefaultOption);
                         if Selection = 0 then
                             exit(false);
                         SalesHeader.Ship := Selection in [1, 3];
                         SalesHeader.Invoice := Selection in [2, 3];
                     end;
-            // beterna MTH 14.09.18
             SalesHeader."Document Type"::"Return Order":
                 begin
-                    // beterna MTH 14.09.18... #1206
                     SalesHeader.TestField(SalesHeader."BET FN Intercompany Source Co", '');
                     // IC
                     if SalesHeader."BET FN Transfer Customer" then
                         if not ConfirmManagement.GetResponse(StrSubstNo(PostTransferQst, SalesHeader."BET FN Transfer Cust Loc Code", SalesHeader."Location Code"), false) then
                             exit
                         else begin
-                            // ...beterna MTH 14.09.18
                             Selection := StrMenu(ReceiveInvoiceQst, DefaultOption);
                             if Selection = 0 then
                                 exit(false);
                             SalesHeader.Receive := Selection in [1, 3];
                             SalesHeader.Invoice := Selection in [2, 3];
                         end;
-                    // beterna MTH 14.09.18
                 end
             else
                 if not ConfirmManagement.GetResponse(
@@ -146,7 +129,7 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
     var
         ReturnRcptHeader: Record "Return Receipt Header";
     begin
-        Commit();  // Fashion BEDAV TK 16.10.2016 Ticket 559
+        Commit();
 
         ReturnRcptHeader."No." := SalesHeader."Last Return Receipt No.";
         if ReturnRcptHeader.Find() then;
@@ -162,7 +145,7 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
     var
         SalesInvHeader: Record "Sales Invoice Header";
     begin
-        Commit();  // Fashion BEDAV TK 16.10.2016 Ticket 559
+        Commit();
         if SalesHeader."Last Posting No." = '' then
             SalesInvHeader."No." := SalesHeader."No."
         else
@@ -180,7 +163,7 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
     var
         SalesShptHeader: Record "Sales Shipment Header";
     begin
-        Commit();  // Fashion BEDAV TK 16.10.2016 Ticket 559
+        Commit();
         SalesShptHeader."No." := SalesHeader."Last Shipping No.";
         if SalesShptHeader.Find() then;
         SalesShptHeader.SetRecFilter();
@@ -195,7 +178,7 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
     var
         SalesCrMemoHeader: Record "Sales Cr.Memo Header";
     begin
-        Commit();  // Fashion BEDAV TK 16.10.2016 Ticket 559
+        Commit();
         if SalesHeader."Last Posting No." = '' then
             SalesCrMemoHeader."No." := SalesHeader."No."
         else

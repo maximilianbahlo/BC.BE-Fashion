@@ -15,7 +15,6 @@ codeunit 5079255 "BET FN FileDropManagement"
     /// <param name="FileName">The name of the file.</param>
     procedure InitializeTransfer(FileName: Text)
     begin
-        FileDropInProgress := true;
         CurrentFileName := FileName;
     end;
 
