@@ -7,12 +7,13 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
     TableNo = "Sales Header";
 
     var
-        SendReportAsEmail: Boolean;
+        SendReportAsEmailGlobal: Boolean;
         PostAndEmailQst: Label 'Do you want to post and email the %1?', Comment = '%1 = Document Type';
         PostAndPrintQst: Label 'Do you want to post and print the %1?', Comment = '%1 = Document Type';
         ReceiveInvoiceQst: Label '&Receive,&Invoice,Receive &and Invoice';
         ShipInvoiceQst: Label '&Ship,&Invoice,Ship &and Invoice';
 
+    [Obsolete('#33509 Pending Removal - procedure will be replaced by Code2 - Parameters SendReportAsMail, HideDialog_P, DefaultOption should not be var', '24.4')]
     procedure "Code"(var SalesHeader_PT: Record "Sales Header"; var HideDialog_P: Boolean; var IsHandled_P: Boolean; var SendReportAsEmail_P: Boolean; var DefaultOption_P: Integer)
     var
         SalesSetup_LT: Record "Sales & Receivables Setup";
@@ -30,7 +31,7 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
                 exit;
 
         SalesSetup_LT.Get();
-        if SalesSetup_LT."Post & Print with Job Queue" and not SendReportAsEmail then begin
+        if SalesSetup_LT."Post & Print with Job Queue" and not SendReportAsEmailGlobal then begin
             if SalesHeader_PT."BET FN Transfer Customer" then
                 Error(JobQueuePostingNotAllowedErr);
             SalesPostViaJobQueue_LC.EnqueueSalesDoc(SalesHeader_PT);
@@ -38,6 +39,38 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
             Clear(BETFNSalesPostingFunctions);
             BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader_PT);
             GetReport(SalesHeader_PT);
+        end;
+
+        Commit();
+    end;
+
+    procedure "Code2"(var SalesHeader: Record "Sales Header"; HideDialog: Boolean; var IsHandled: Boolean; SendReportAsEmail: Boolean; DefaultOption: Integer)
+    var
+        SalesSetup: Record "Sales & Receivables Setup";
+        SalesPostICPostingFunct: Codeunit "BET FN Sales Post IC Post Func";
+        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
+        SalesPostViaJobQueue: Codeunit "Sales Post via Job Queue";
+        JobQueuePostingNotAllowedErr: Label 'Posting via job queue is not allowed for transfer customers.';
+    begin
+        IsHandled := true;
+        SendReportAsEmailGlobal := SendReportAsEmail;
+
+        // [intercompany]
+        SalesPostICPostingFunct.CheckICDocument(SalesHeader);
+
+        if not HideDialog then
+            if not ConfirmPost(SalesHeader, DefaultOption) then
+                exit;
+
+        SalesSetup.Get();
+        if SalesSetup."Post & Print with Job Queue" and not SendReportAsEmail then begin
+            if SalesHeader."BET FN Transfer Customer" then
+                Error(JobQueuePostingNotAllowedErr);
+            SalesPostViaJobQueue.EnqueueSalesDoc(SalesHeader);
+        end else begin
+            Clear(BETFNSalesPostingFunctions);
+            BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader);
+            GetReport(SalesHeader);
         end;
 
         Commit();
@@ -120,7 +153,7 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
 
     local procedure ConfirmationMessage(): Text
     begin
-        if SendReportAsEmail then
+        if SendReportAsEmailGlobal then
             exit(PostAndEmailQst);
         exit(PostAndPrintQst);
     end;
@@ -135,7 +168,7 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
         if ReturnRcptHeader.Find() then;
         ReturnRcptHeader.SetRecFilter();
 
-        if SendReportAsEmail then
+        if SendReportAsEmailGlobal then
             ReturnRcptHeader.EmailRecords(true)
         else
             ReturnRcptHeader.PrintRecords(false);
@@ -153,7 +186,7 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
         SalesInvHeader.Find();
         SalesInvHeader.SetRecFilter();
 
-        if SendReportAsEmail then
+        if SendReportAsEmailGlobal then
             SalesInvHeader.EmailRecords(true)
         else
             SalesInvHeader.PrintRecords(false);
@@ -168,7 +201,7 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
         if SalesShptHeader.Find() then;
         SalesShptHeader.SetRecFilter();
 
-        if SendReportAsEmail then
+        if SendReportAsEmailGlobal then
             SalesShptHeader.EmailRecords(true)
         else
             SalesShptHeader.PrintRecords(false);
@@ -186,7 +219,7 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
         SalesCrMemoHeader.Find();
         SalesCrMemoHeader.SetRecFilter();
 
-        if SendReportAsEmail then
+        if SendReportAsEmailGlobal then
             SalesCrMemoHeader.EmailRecords(true)
         else
             SalesCrMemoHeader.PrintRecords(false);

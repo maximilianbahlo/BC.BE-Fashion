@@ -427,8 +427,8 @@ page 5079412 "BET FN Sales Per Loc And Prd"
         BranchFilter_G: Text[100];
         ItemCategoryFilter_G: Text[100];
         ItemNoFilter_G: Text[100];
-        PKFirstRecInCurrSet_G: Text[100];
-        ColumnSet_G: Text[1024];
+        PKFirstRecInCurrSet_G: Text;
+        ColumnSet_G: Text;
         MatrixColumnCaptions_G: array[12] of Text[1024];
 
     procedure SetColumns(SetWanted_P: Option Initial,Previous,Same,Next,PreviousSet,NextSet)

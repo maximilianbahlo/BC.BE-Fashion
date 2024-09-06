@@ -632,7 +632,7 @@ codeunit 5079331 "BET FN Create Sales Matrix"
         TempInventoryMatrix_GT."Item No." := PurchLine_PT."No.";
         TempInventoryMatrix_GT.Colour := PurchLine_PT."BET FN Colour";
         TempInventoryMatrix_GT."Size Run" := PurchLine_PT."BET FN Size Run";
-        TempInventoryMatrix_GT."Location Code" := PurchLine_PT."Document No.";
+        TempInventoryMatrix_GT."Location Code" := CopyStr(PurchLine_PT."Document No.", 1, MAxstrlen(TempInventoryMatrix_GT."Location Code"));
         TempInventoryMatrix_GT.Date := PurchLine_PT."Expected Receipt Date";
         TempInventoryMatrix_GT."Document No." := PurchLine_PT."Document No.";
         TempInventoryMatrix_GT."Line Type" := TempInventoryMatrix_GT."Line Type"::"Purch. Order";
@@ -696,7 +696,7 @@ codeunit 5079331 "BET FN Create Sales Matrix"
         TempInventoryMatrix_GT."Item No." := SalesLine_PT."No.";
         TempInventoryMatrix_GT.Colour := SalesLine_PT."BET FN Colour";
         TempInventoryMatrix_GT."Size Run" := SalesLine_PT."BET FN Size Run";
-        TempInventoryMatrix_GT."Location Code" := SalesLine_PT."Document No.";
+        TempInventoryMatrix_GT."Location Code" := CopyStr(SalesLine_PT."Document No.", 1, Maxstrlen(TempInventoryMatrix_GT."Location Code"));
         TempInventoryMatrix_GT.Date := SalesLine_PT."Shipment Date";
         TempInventoryMatrix_GT."Document No." := SalesLine_PT."Document No.";
         TempInventoryMatrix_GT."Line Type" := TempInventoryMatrix_GT."Line Type"::"Sales Order";

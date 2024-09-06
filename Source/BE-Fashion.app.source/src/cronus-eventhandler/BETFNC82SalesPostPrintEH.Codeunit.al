@@ -10,7 +10,7 @@ codeunit 5407839 "BET FN C82SalesPostPrintEH"
         SalesPostPrintFN_LC: Codeunit "BET FN Sales Posting Print FN";
     begin
         // [cronus-object-functions] Call codeunit 80 "Sales-post" without commit. Replaces Cronus codeunit "82 Sales-Post + Print"
-        SalesPostPrintFN_LC.Code(SalesHeader, HideDialog, IsHandled, SendReportAsEmail, DefaultOption);
+        SalesPostPrintFN_LC.Code2(SalesHeader, HideDialog, IsHandled, SendReportAsEmail, DefaultOption);
     end;
 }
 

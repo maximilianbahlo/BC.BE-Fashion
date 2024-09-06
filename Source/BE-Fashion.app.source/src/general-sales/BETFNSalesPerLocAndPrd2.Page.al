@@ -107,7 +107,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
 
                     trigger OnValidate()
                     begin
-                        if Type_G = 4 then
+                        if Type_G = Type_G::Inventory then
                             QtyType_G := 1
                         else
                             QtyType_G := 0;
@@ -151,7 +151,10 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
             group(Zeilen)
             {
                 Caption = 'Zeilen';
+#pragma warning disable AW0008
+                //Page is Obsolete
                 repeater(Control1117300010)
+#pragma warning restore AW0008
                 {
                     ShowCaption = false;
                     field("Code"; Rec.Code)
@@ -460,7 +463,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
 
         AnalysisPeriodType := AnalysisPeriodType::Day;
         SetColumns(SetWanted_G::First);
-        Type_G := 0;
+        Type_G := Type_G::Sales;
         ValueType_G := ValueType_G::Gross;
         QtyType_G := 0;
 
@@ -490,7 +493,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
         AnalysisPeriodType: Enum "Analysis Period Type";
         CurrSetLength_G: Integer;
         SalesPerLocAndPeriodLbl: Label 'Sales per Location an Period ML';
-        Type_G: Option "0","1","2","3","4","5","6","7","8","9","10";
+        Type_G: Option Sales,Purchase,"Positive Adjt.","Negative Adjt.",Inventory;
         SetWanted_G: Option First,Previous,Same,Next,PreviousColumn,NextColumn;
         ValueType_G: Option Gross,Net,Purchase,"Sales Value",Quantity;
         QtyType_G: Option "Net Change","Balance at Date";
@@ -498,8 +501,8 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
         BranchFilter_G: Text[100];
         ItemCategoryFilter_G: Text[100];
         ItemNoFilter_G: Text[100];
-        PKFirstRecInCurrSet_G: Text[100];
-        ColumnSet_G: Text[1024];
+        PKFirstRecInCurrSet_G: Text;
+        ColumnSet_G: Text;
         MatrixColumnCaptions_G: array[12] of Text[1024];
 
     procedure StartCalculation()
@@ -588,42 +591,41 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
         ValueEntry_LT.SetCurrentKey("Location Code", "Item Ledger Entry Type", "Posting Date", "Item No.", "BET FN Item Category Code");
         ValueEntry_LT.ChangeCompany(Location_LT."BET FN Attached To Company");
         ValueEntry_LT.SetRange("Location Code", Rec.Code);
-        if Type_G in [0] then
-            ValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::Sale)
-        else
-            if Type_G in [1] then
-                ValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::Purchase)
-            else
-                if Type_G in [2] then
-                    ValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::"Positive Adjmt.")
-                else
-                    if Type_G in [3] then
-                        ValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::"Negative Adjmt.");
+        Case Type_G of
+            Type_G::Sales:
+                ValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::Sale);
+            Type_G::Purchase:
+                ValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::Purchase);
+            Type_G::"Positive Adjt.":
+                ValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::"Positive Adjmt.");
+            Type_G::"Negative Adjt.":
+                ValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::"Negative Adjmt.");
+        end;
         SetDateFilter(ColumnOrdinal_P, ValueEntry_LT);
         ValueEntry_LT.SetFilter("Item No.", ItemNoFilter_G);
         ValueEntry_LT.SetFilter("BET FN Item Category Code", ItemCategoryFilter_G);
         if not ValueEntry_LT.IsEmpty() then
             case Type_G of
-                0:        // Verkäufe
-                          // begin
-                          // if ValueType_G = ValueType_G::Gross then begin
-                          //     ValueEntry_LT.CalcSums("Realized Gross Sales Amount");
-                          //     MATRIX_CellData_G[ColumnOrdinal_P] := -ValueEntry_LT."Realized Gross Sales Amount";
-                          // end else
-                          //     if ValueType_G = ValueType_G::Net then begin
-                          //         ValueEntry_LT.CalcSums("Sales Amount (Actual)", "Sales Amount (Expected)");
-                          //         MATRIX_CellData_G[ColumnOrdinal_P] := ValueEntry_LT."Sales Amount (Actual)" +
-                          //                                                ValueEntry_LT."Sales Amount (Expected)";
-                          //     end else
-                          //         if ValueType_G = ValueType_G::Quantity then begin
-                          //             ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
-                          //             MATRIX_CellData_G[ColumnOrdinal_P] := -ValueEntry_LT."Item Ledger Entry Quantity";
-                          //         end else
-                          //             if ValueType_G = ValueType_G::Purchase then begin
-                          //                 ValueEntry_LT.CalcSums("Cost Amount (Expected)", "Cost Amount (Actual)");
-                          //                 MATRIX_CellData_G[ColumnOrdinal_P] := -ValueEntry_LT."Cost Amount (Actual)" +
-                          //                                                       -ValueEntry_LT."Cost Amount (Expected)";
-                          //             end;
+                Type_G::Sales:        // Verkäufe
+                                      // begin
+                                      // if ValueType_G = ValueType_G::Gross then begin
+                                      //     ValueEntry_LT.CalcSums("Realized Gross Sales Amount");
+                                      //     MATRIX_CellData_G[ColumnOrdinal_P] := -ValueEntry_LT."Realized Gross Sales Amount";
+                                      // end else
+                                      //     if ValueType_G = ValueType_G::Net then begin
+                                      //         ValueEntry_LT.CalcSums("Sales Amount (Actual)", "Sales Amount (Expected)");
+                                      //         MATRIX_CellData_G[ColumnOrdinal_P] := ValueEntry_LT."Sales Amount (Actual)" +
+                                      //                                                ValueEntry_LT."Sales Amount (Expected)";
+                                      //     end else
+                                      //         if ValueType_G = ValueType_G::Quantity then begin
+                                      //             ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
+                                      //             MATRIX_CellData_G[ColumnOrdinal_P] := -ValueEntry_LT."Item Ledger Entry Quantity";
+                                      //         end else
+                                      //             if ValueType_G = ValueType_G::Purchase then begin
+                                      //                 ValueEntry_LT.CalcSums("Cost Amount (Expected)", "Cost Amount (Actual)");
+                                      //                 MATRIX_CellData_G[ColumnOrdinal_P] := -ValueEntry_LT."Cost Amount (Actual)" +
+                                      //                                                       -ValueEntry_LT."Cost Amount (Expected)";
+                                      //             end;
                     case ValueType_G of
                         ValueType_G::Gross:
                             begin
@@ -648,7 +650,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                                                                     -ValueEntry_LT."Cost Amount (Expected)";
                             end;
                     end;
-                1:        // Einkauf
+                Type_G::Purchase:        // Einkauf
                     if ValueType_G = ValueType_G::Quantity then begin
                         ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
                         MATRIX_CellData_G[ColumnOrdinal_P] := ValueEntry_LT."Item Ledger Entry Quantity";
@@ -658,7 +660,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                             MATRIX_CellData_G[ColumnOrdinal_P] := ValueEntry_LT."Cost Amount (Actual)" +
                                                                     ValueEntry_LT."Cost Amount (Expected)";
                         end;
-                2:        // Zugänge
+                Type_G::"Positive Adjt.":        // Zugänge
                     if ValueType_G = ValueType_G::Quantity then begin
                         ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
                         MATRIX_CellData_G[ColumnOrdinal_P] := ValueEntry_LT."Item Ledger Entry Quantity";
@@ -668,7 +670,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                             MATRIX_CellData_G[ColumnOrdinal_P] := ValueEntry_LT."Cost Amount (Actual)" +
                                                                     ValueEntry_LT."Cost Amount (Expected)";
                         end;
-                3:        // Abgänge
+                Type_G::"Negative Adjt.":        // Abgänge
                     if ValueType_G = ValueType_G::Quantity then begin
                         ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
                         MATRIX_CellData_G[ColumnOrdinal_P] := ValueEntry_LT."Item Ledger Entry Quantity";
@@ -678,7 +680,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                             MATRIX_CellData_G[ColumnOrdinal_P] := ValueEntry_LT."Cost Amount (Actual)" +
                                                                     ValueEntry_LT."Cost Amount (Expected)";
                         end;
-                4:      // Bestand
+                Type_G::Inventory:      // Bestand
                     if ValueType_G = ValueType_G::Quantity then begin
                         ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
                         MATRIX_CellData_G[ColumnOrdinal_P] := ValueEntry_LT."Item Ledger Entry Quantity";
@@ -696,21 +698,21 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
         StockValueEntry_LT.SetRange("Location Code", Rec.Code);
         StockValueEntry_LT.ChangeCompany(Location_LT."BET FN Attached To Company");
         StockValueEntry_LT.SetFilter("Posting Date", ValueEntry_LT.GetFilter("Posting Date"));
-        if Type_G in [0] then
-            StockValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::Sale)
-        else
-            if Type_G in [1] then
-                StockValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::Purchase)
-            else
-                if Type_G in [2] then
-                    StockValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::"Positive Adjmt.")
-                else
-                    if Type_G in [3] then
-                        StockValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::"Negative Adjmt.");
+
+        Case Type_G of
+            Type_G::Sales:
+                StockValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::Sale);
+            Type_G::Purchase:
+                StockValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::Purchase);
+            Type_G::"Positive Adjt.":
+                StockValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::"Positive Adjmt.");
+            Type_G::"Negative Adjt.":
+                StockValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::"Negative Adjmt.");
+        end;
         if not StockValueEntry_LT.IsEmpty() then
             if ValueType_G = ValueType_G::"Sales Value" then begin
                 StockValueEntry_LT.CalcSums("Sales Stock Value");
-                if Type_G = 0 then
+                if Type_G = Type_G::Sales then
                     MATRIX_CellData_G[ColumnOrdinal_P] := -StockValueEntry_LT."Sales Stock Value"
                 else
                     MATRIX_CellData_G[ColumnOrdinal_P] := StockValueEntry_LT."Sales Stock Value";

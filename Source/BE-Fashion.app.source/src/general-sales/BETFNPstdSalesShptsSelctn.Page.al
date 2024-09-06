@@ -174,7 +174,10 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                     ToolTip = 'Specifies the code for the service, such as a one-day delivery, that is offered by the shipping agent.';
                     Visible = false;
                 }
+#pragma warning disable AL0432
+                //Field Length will be increased by MS
                 field("Package Tracking No."; Rec."Package Tracking No.")
+#pragma warning restore AL0432
                 {
                     ApplicationArea = Suite;
                     ToolTip = 'Specifies the shipping agent''s package number.';

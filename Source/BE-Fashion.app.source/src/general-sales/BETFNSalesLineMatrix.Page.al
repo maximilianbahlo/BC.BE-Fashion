@@ -375,7 +375,7 @@ page 5079331 "BET FN Sales Line Matrix"
                     CaptionClass = GetCaptionClassValue(21);
                     Editable = FieldEditable21_G;
                     Style = Strong;
-                    StyleExpr = FieldEmphasize1_G;
+                    StyleExpr = FieldEmphasize21_G;
 
                     trigger OnValidate()
                     begin
@@ -389,7 +389,7 @@ page 5079331 "BET FN Sales Line Matrix"
                     CaptionClass = GetCaptionClassValue(21);
                     Editable = FieldEditable22_G;
                     Style = Strong;
-                    StyleExpr = FieldEmphasize2_G;
+                    StyleExpr = FieldEmphasize22_G;
 
                     trigger OnValidate()
                     begin
@@ -403,7 +403,7 @@ page 5079331 "BET FN Sales Line Matrix"
                     CaptionClass = GetCaptionClassValue(23);
                     Editable = FieldEditable23_G;
                     Style = Strong;
-                    StyleExpr = FieldEmphasize3_G;
+                    StyleExpr = FieldEmphasize23_G;
 
                     trigger OnValidate()
                     begin
@@ -417,7 +417,7 @@ page 5079331 "BET FN Sales Line Matrix"
                     CaptionClass = GetCaptionClassValue(24);
                     Editable = FieldEditable24_G;
                     Style = Strong;
-                    StyleExpr = FieldEmphasize4_G;
+                    StyleExpr = FieldEmphasize24_G;
 
                     trigger OnValidate()
                     begin
@@ -431,7 +431,7 @@ page 5079331 "BET FN Sales Line Matrix"
                     CaptionClass = GetCaptionClassValue(25);
                     Editable = FieldEditable25_G;
                     Style = Strong;
-                    StyleExpr = FieldEmphasize5_G;
+                    StyleExpr = FieldEmphasize25_G;
 
                     trigger OnValidate()
                     begin
@@ -445,7 +445,7 @@ page 5079331 "BET FN Sales Line Matrix"
                     CaptionClass = GetCaptionClassValue(26);
                     Editable = FieldEditable26_G;
                     Style = Strong;
-                    StyleExpr = FieldEmphasize6_G;
+                    StyleExpr = FieldEmphasize26_G;
 
                     trigger OnValidate()
                     begin
@@ -459,7 +459,7 @@ page 5079331 "BET FN Sales Line Matrix"
                     CaptionClass = GetCaptionClassValue(27);
                     Editable = FieldEditable27_G;
                     Style = Strong;
-                    StyleExpr = FieldEmphasize7_G;
+                    StyleExpr = FieldEmphasize27_G;
 
                     trigger OnValidate()
                     begin
@@ -473,7 +473,7 @@ page 5079331 "BET FN Sales Line Matrix"
                     CaptionClass = GetCaptionClassValue(28);
                     Editable = FieldEditable28_G;
                     Style = Strong;
-                    StyleExpr = FieldEmphasize8_G;
+                    StyleExpr = FieldEmphasize28_G;
 
                     trigger OnValidate()
                     begin
@@ -487,7 +487,7 @@ page 5079331 "BET FN Sales Line Matrix"
                     CaptionClass = GetCaptionClassValue(29);
                     Editable = FieldEditable29_G;
                     Style = Strong;
-                    StyleExpr = FieldEmphasize9_G;
+                    StyleExpr = FieldEmphasize29_G;
 
                     trigger OnValidate()
                     begin
@@ -501,7 +501,7 @@ page 5079331 "BET FN Sales Line Matrix"
                     CaptionClass = GetCaptionClassValue(30);
                     Editable = FieldEditable30_G;
                     Style = Strong;
-                    StyleExpr = FieldEmphasize10_G;
+                    StyleExpr = FieldEmphasize30_G;
 
                     trigger OnValidate()
                     begin
@@ -515,7 +515,7 @@ page 5079331 "BET FN Sales Line Matrix"
                     CaptionClass = GetCaptionClassValue(31);
                     Editable = FieldEditable31_G;
                     Style = Strong;
-                    StyleExpr = FieldEmphasize11_G;
+                    StyleExpr = FieldEmphasize31_G;
 
                     trigger OnValidate()
                     begin
@@ -529,7 +529,7 @@ page 5079331 "BET FN Sales Line Matrix"
                     CaptionClass = GetCaptionClassValue(32);
                     Editable = FieldEditable32_G;
                     Style = Strong;
-                    StyleExpr = FieldEmphasize12_G;
+                    StyleExpr = FieldEmphasize32_G;
 
                     trigger OnValidate()
                     begin
@@ -543,7 +543,7 @@ page 5079331 "BET FN Sales Line Matrix"
                     CaptionClass = GetCaptionClassValue(33);
                     Editable = FieldEditable33_G;
                     Style = Strong;
-                    StyleExpr = FieldEmphasize13_G;
+                    StyleExpr = FieldEmphasize33_G;
 
                     trigger OnValidate()
                     begin
@@ -557,7 +557,7 @@ page 5079331 "BET FN Sales Line Matrix"
                     CaptionClass = GetCaptionClassValue(34);
                     Editable = FieldEditable34_G;
                     Style = Strong;
-                    StyleExpr = FieldEmphasize14_G;
+                    StyleExpr = FieldEmphasize34_G;
 
                     trigger OnValidate()
                     begin
@@ -571,7 +571,7 @@ page 5079331 "BET FN Sales Line Matrix"
                     CaptionClass = GetCaptionClassValue(35);
                     Editable = FieldEditable35_G;
                     Style = Strong;
-                    StyleExpr = FieldEmphasize15_G;
+                    StyleExpr = FieldEmphasize35_G;
 
                     trigger OnValidate()
                     begin
@@ -585,7 +585,7 @@ page 5079331 "BET FN Sales Line Matrix"
                     CaptionClass = GetCaptionClassValue(36);
                     Editable = FieldEditable36_G;
                     Style = Strong;
-                    StyleExpr = FieldEmphasize16_G;
+                    StyleExpr = FieldEmphasize36_G;
 
                     trigger OnValidate()
                     begin
@@ -599,7 +599,7 @@ page 5079331 "BET FN Sales Line Matrix"
                     CaptionClass = GetCaptionClassValue(37);
                     Editable = FieldEditable37_G;
                     Style = Strong;
-                    StyleExpr = FieldEmphasize17_G;
+                    StyleExpr = FieldEmphasize37_G;
 
                     trigger OnValidate()
                     begin
@@ -613,7 +613,7 @@ page 5079331 "BET FN Sales Line Matrix"
                     CaptionClass = GetCaptionClassValue(38);
                     Editable = FieldEditable38_G;
                     Style = Strong;
-                    StyleExpr = FieldEmphasize18_G;
+                    StyleExpr = FieldEmphasize38_G;
 
                     trigger OnValidate()
                     begin
@@ -627,7 +627,7 @@ page 5079331 "BET FN Sales Line Matrix"
                     CaptionClass = GetCaptionClassValue(39);
                     Editable = FieldEditable39_G;
                     Style = Strong;
-                    StyleExpr = FieldEmphasize19_G;
+                    StyleExpr = FieldEmphasize39_G;
 
                     trigger OnValidate()
                     begin
@@ -641,7 +641,7 @@ page 5079331 "BET FN Sales Line Matrix"
                     CaptionClass = GetCaptionClassValue(40);
                     Editable = FieldEditable40_G;
                     Style = Strong;
-                    StyleExpr = FieldEmphasize20_G;
+                    StyleExpr = FieldEmphasize40_G;
 
                     trigger OnValidate()
                     begin
