@@ -198,7 +198,7 @@ page 5138690 "BET FN Model Status Matrix"
                 {
                     ToolTip = 'Specifies the Task Description.';
                 }
-                field("Picture 1"; Rec."Picture 1")
+                field("Picture 1"; Rec."Picture 1 Media")
                 {
                     ToolTip = 'Specifies the Picture 1.';
                     CaptionClass = GetColumnCaption(1);
@@ -221,7 +221,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(1);
                     end;
                 }
-                field("Picture 2"; Rec."Picture 2")
+                field("Picture 2"; Rec."Picture 2 Media")
                 {
                     ToolTip = 'Specifies the Picture 2.';
                     CaptionClass = GetColumnCaption(2);
@@ -239,7 +239,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(2);
                     end;
                 }
-                field("Picture 3"; Rec."Picture 3")
+                field("Picture 3"; Rec."Picture 3 Media")
                 {
                     ToolTip = 'Specifies the Picture 3.';
                     CaptionClass = GetColumnCaption(3);
@@ -257,7 +257,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(3);
                     end;
                 }
-                field("Picture 4"; Rec."Picture 4")
+                field("Picture 4"; Rec."Picture 4 Media")
                 {
                     ToolTip = 'Specifies the Picture 4.';
                     CaptionClass = GetColumnCaption(4);
@@ -275,7 +275,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(4);
                     end;
                 }
-                field("Picture 5"; Rec."Picture 5")
+                field("Picture 5"; Rec."Picture 5 Media")
                 {
                     ToolTip = 'Specifies the Picture 5.';
                     CaptionClass = GetColumnCaption(5);
@@ -293,7 +293,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(5);
                     end;
                 }
-                field("Picture 6"; Rec."Picture 6")
+                field("Picture 6"; Rec."Picture 6 Media")
                 {
                     ToolTip = 'Specifies the Picture 6.';
                     CaptionClass = GetColumnCaption(6);
@@ -311,7 +311,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(6);
                     end;
                 }
-                field("Picture 7"; Rec."Picture 7")
+                field("Picture 7"; Rec."Picture 7 Media")
                 {
                     ToolTip = 'Specifies the Picture 7.';
                     CaptionClass = GetColumnCaption(7);
@@ -329,7 +329,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(7);
                     end;
                 }
-                field("Picture 8"; Rec."Picture 8")
+                field("Picture 8"; Rec."Picture 8 Media")
                 {
                     ToolTip = 'Specifies the Picture 8.';
                     CaptionClass = GetColumnCaption(8);
@@ -347,7 +347,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(8);
                     end;
                 }
-                field("Picture 9"; Rec."Picture 9")
+                field("Picture 9"; Rec."Picture 9 Media")
                 {
                     ToolTip = 'Specifies the Picture 9.';
                     CaptionClass = GetColumnCaption(9);
@@ -365,7 +365,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(9);
                     end;
                 }
-                field("Picture 10"; Rec."Picture 10")
+                field("Picture 10"; Rec."Picture 10 Media")
                 {
                     ToolTip = 'Specifies the Picture 10.';
                     CaptionClass = GetColumnCaption(10);
@@ -383,7 +383,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(10);
                     end;
                 }
-                field("Picture 11"; Rec."Picture 11")
+                field("Picture 11"; Rec."Picture 11 Media")
                 {
                     ToolTip = 'Specifies the Picture 11.';
                     CaptionClass = GetColumnCaption(11);
@@ -401,7 +401,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(11);
                     end;
                 }
-                field("Picture 12"; Rec."Picture 12")
+                field("Picture 12"; Rec."Picture 12 Media")
                 {
                     ToolTip = 'Specifies the Picture 12.';
                     CaptionClass = GetColumnCaption(12);
@@ -419,7 +419,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(12);
                     end;
                 }
-                field("Picture 13"; Rec."Picture 13")
+                field("Picture 13"; Rec."Picture 13 Media")
                 {
                     ToolTip = 'Specifies the Picture 13.';
                     CaptionClass = GetColumnCaption(13);
@@ -437,7 +437,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(13);
                     end;
                 }
-                field("Picture 14"; Rec."Picture 14")
+                field("Picture 14"; Rec."Picture 14 Media")
                 {
                     ToolTip = 'Specifies the Picture 14.';
                     CaptionClass = GetColumnCaption(14);
@@ -455,7 +455,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(14);
                     end;
                 }
-                field("Picture 15"; Rec."Picture 15")
+                field("Picture 15"; Rec."Picture 15 Media")
                 {
                     ToolTip = 'Specifies the Picture 15.';
                     CaptionClass = GetColumnCaption(15);
@@ -473,7 +473,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(15);
                     end;
                 }
-                field("Picture 16"; Rec."Picture 16")
+                field("Picture 16"; Rec."Picture 16 Media")
                 {
                     ToolTip = 'Specifies the Picture 16.';
                     CaptionClass = GetColumnCaption(16);
@@ -491,7 +491,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(16);
                     end;
                 }
-                field("Picture 17"; Rec."Picture 17")
+                field("Picture 17"; Rec."Picture 17 Media")
                 {
                     ToolTip = 'Specifies the Picture 17.';
                     CaptionClass = GetColumnCaption(17);
@@ -509,7 +509,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(17);
                     end;
                 }
-                field("Picture 18"; Rec."Picture 18")
+                field("Picture 18"; Rec."Picture 18 Media")
                 {
                     ToolTip = 'Specifies the Picture 18.';
                     CaptionClass = GetColumnCaption(18);
@@ -527,7 +527,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(18);
                     end;
                 }
-                field("Picture 19"; Rec."Picture 19")
+                field("Picture 19"; Rec."Picture 19 Media")
                 {
                     ToolTip = 'Specifies the Picture 19.';
                     CaptionClass = GetColumnCaption(19);
@@ -545,7 +545,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(19);
                     end;
                 }
-                field("Picture 20"; Rec."Picture 20")
+                field("Picture 20"; Rec."Picture 20 Media")
                 {
                     ToolTip = 'Specifies the Picture 20.';
                     CaptionClass = GetColumnCaption(20);
@@ -563,7 +563,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(20);
                     end;
                 }
-                field("Picture 21"; Rec."Picture 21")
+                field("Picture 21"; Rec."Picture 21 Media")
                 {
                     ToolTip = 'Specifies the Picture 21.';
                     CaptionClass = GetColumnCaption(21);
@@ -581,7 +581,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(21);
                     end;
                 }
-                field("Picture 22"; Rec."Picture 22")
+                field("Picture 22"; Rec."Picture 22 Media")
                 {
                     ToolTip = 'Specifies the Picture 22.';
                     CaptionClass = GetColumnCaption(22);
@@ -599,7 +599,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(22);
                     end;
                 }
-                field("Picture 23"; Rec."Picture 23")
+                field("Picture 23"; Rec."Picture 23 Media")
                 {
                     ToolTip = 'Specifies the Picture 23.';
                     CaptionClass = GetColumnCaption(23);
@@ -617,7 +617,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(23);
                     end;
                 }
-                field("Picture 24"; Rec."Picture 24")
+                field("Picture 24"; Rec."Picture 24 Media")
                 {
                     ToolTip = 'Specifies the Picture 24.';
                     CaptionClass = GetColumnCaption(24);
@@ -635,7 +635,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(24);
                     end;
                 }
-                field("Picture 25"; Rec."Picture 25")
+                field("Picture 25"; Rec."Picture 25 Media")
                 {
                     ToolTip = 'Specifies the Picture 25.';
                     CaptionClass = GetColumnCaption(25);
@@ -653,7 +653,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(25);
                     end;
                 }
-                field("Picture 26"; Rec."Picture 26")
+                field("Picture 26"; Rec."Picture 26 Media")
                 {
                     ToolTip = 'Specifies the Picture 26.';
                     CaptionClass = GetColumnCaption(26);
@@ -671,7 +671,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(26);
                     end;
                 }
-                field("Picture 27"; Rec."Picture 27")
+                field("Picture 27"; Rec."Picture 27 Media")
                 {
                     ToolTip = 'Specifies the Picture 27.';
                     CaptionClass = GetColumnCaption(27);
@@ -689,7 +689,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(27);
                     end;
                 }
-                field("Picture 28"; Rec."Picture 28")
+                field("Picture 28"; Rec."Picture 28 Media")
                 {
                     ToolTip = 'Specifies the Picture 28.';
                     CaptionClass = GetColumnCaption(28);
@@ -707,7 +707,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(28);
                     end;
                 }
-                field("Picture 29"; Rec."Picture 29")
+                field("Picture 29"; Rec."Picture 29 Media")
                 {
                     ToolTip = 'Specifies the Picture 29.';
                     CaptionClass = GetColumnCaption(29);
@@ -725,7 +725,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(29);
                     end;
                 }
-                field("Picture 30"; Rec."Picture 30")
+                field("Picture 30"; Rec."Picture 30 Media")
                 {
                     ToolTip = 'Specifies the Picture 30.';
                     CaptionClass = GetColumnCaption(30);
@@ -743,7 +743,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(30);
                     end;
                 }
-                field("Picture 31"; Rec."Picture 31")
+                field("Picture 31"; Rec."Picture 31 Media")
                 {
                     ToolTip = 'Specifies the Picture 31.';
                     CaptionClass = GetColumnCaption(31);
@@ -761,7 +761,7 @@ page 5138690 "BET FN Model Status Matrix"
                         MATRIX_OnLookUp(31);
                     end;
                 }
-                field("Picture 32"; Rec."Picture 32")
+                field("Picture 32"; Rec."Picture 32 Media")
                 {
                     ToolTip = 'Specifies the Picture 32.';
                     CaptionClass = GetColumnCaption(32);

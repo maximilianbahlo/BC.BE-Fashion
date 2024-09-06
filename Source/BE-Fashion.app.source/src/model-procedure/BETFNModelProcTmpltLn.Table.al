@@ -145,196 +145,456 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(100; "Picture 1"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 1 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 1';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(101; "Picture 2"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 2 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 2';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(102; "Picture 3"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 3 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 3';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(103; "Picture 4"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 4 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 4';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(104; "Picture 5"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 5 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 5';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(105; "Picture 6"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 6 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 6';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(106; "Picture 7"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 7 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 7';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(107; "Picture 8"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 8 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 8';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(108; "Picture 9"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 9 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 9';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(109; "Picture 10"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 10 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 10';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(110; "Picture 11"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 11 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 11';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(111; "Picture 12"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 12 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 12';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(112; "Picture 13"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 13 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 13';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(113; "Picture 14"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 14 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 14';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(114; "Picture 15"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 15 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 15';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(115; "Picture 16"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 16 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 16';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(116; "Picture 17"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 17 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 17';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(117; "Picture 18"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 18 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 18';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(118; "Picture 19"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 19 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 19';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(119; "Picture 20"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 20 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 20';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(120; "Picture 21"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 21 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 21';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(121; "Picture 22"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 22 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 22';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(122; "Picture 23"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 23 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 23';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(123; "Picture 24"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 24 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 24';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(124; "Picture 25"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 25 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 25';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(125; "Picture 26"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 26 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 26';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(126; "Picture 27"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 27 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 27';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(127; "Picture 28"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 28 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 28';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(128; "Picture 29"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 29 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 29';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(129; "Picture 30"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 30 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 30';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(130; "Picture 31"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 31 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 31';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
         field(131; "Picture 32"; Blob)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33100 Field will be replaced by Media Type Field. Will be replaced by: "Picture 32 Media"';
+            ObsoleteTag = '24.4';
             Caption = 'Picture 32';
             Description = 'BEDAV USC 07.10.13';
             Subtype = Bitmap;
         }
+
+        // New Media fields
+        #region [New Media Fields]
+        field(132; "Picture 1 Media"; Media)
+        {
+            ToolTip = 'Picture 1 Media';
+            Caption = 'Picture 1 Media';
+        }
+        field(133; "Picture 2 Media"; Media)
+        {
+            ToolTip = 'Picture 2 Media';
+            Caption = 'Picture 2 Media';
+        }
+        field(134; "Picture 3 Media"; Media)
+        {
+            ToolTip = 'Picture 3 Media';
+            Caption = 'Picture 3 Media';
+        }
+        field(135; "Picture 4 Media"; Media)
+        {
+            ToolTip = 'Picture 4 Media';
+            Caption = 'Picture 4 Media';
+        }
+        field(136; "Picture 5 Media"; Media)
+        {
+            ToolTip = 'Picture 5 Media';
+            Caption = 'Picture 5 Media';
+        }
+        field(137; "Picture 6 Media"; Media)
+        {
+            ToolTip = 'Picture 6 Media';
+            Caption = 'Picture 6 Media';
+        }
+        field(138; "Picture 7 Media"; Media)
+        {
+            ToolTip = 'Picture 7 Media';
+            Caption = 'Picture 7 Media';
+        }
+        field(139; "Picture 8 Media"; Media)
+        {
+            ToolTip = 'Picture 8 Media';
+            Caption = 'Picture 8 Media';
+        }
+        field(140; "Picture 9 Media"; Media)
+        {
+            ToolTip = 'Picture 9 Media';
+            Caption = 'Picture 9 Media';
+        }
+        field(141; "Picture 10 Media"; Media)
+        {
+            ToolTip = 'Picture 10 Media';
+            Caption = 'Picture 10 Media';
+        }
+        field(142; "Picture 11 Media"; Media)
+        {
+            ToolTip = 'Picture 11 Media';
+            Caption = 'Picture 11 Media';
+        }
+        field(143; "Picture 12 Media"; Media)
+        {
+            ToolTip = 'Picture 12 Media';
+            Caption = 'Picture 12 Media';
+        }
+        field(144; "Picture 13 Media"; Media)
+        {
+            ToolTip = 'Picture 13 Media';
+            Caption = 'Picture 13 Media';
+        }
+        field(145; "Picture 14 Media"; Media)
+        {
+            ToolTip = 'Picture 14 Media';
+            Caption = 'Picture 14 Media';
+        }
+        field(146; "Picture 15 Media"; Media)
+        {
+            ToolTip = 'Picture 15 Media';
+            Caption = 'Picture 15 Media';
+        }
+        field(147; "Picture 16 Media"; Media)
+        {
+            ToolTip = 'Picture 16 Media';
+            Caption = 'Picture 16 Media';
+        }
+        field(148; "Picture 17 Media"; Media)
+        {
+            ToolTip = 'Picture 17 Media';
+            Caption = 'Picture 17 Media';
+        }
+        field(149; "Picture 18 Media"; Media)
+        {
+            ToolTip = 'Picture 18 Media';
+            Caption = 'Picture 18 Media';
+        }
+        field(150; "Picture 19 Media"; Media)
+        {
+            ToolTip = 'Picture 19 Media';
+            Caption = 'Picture 19 Media';
+        }
+        field(151; "Picture 20 Media"; Media)
+        {
+            ToolTip = 'Picture 20 Media';
+            Caption = 'Picture 20 Media';
+        }
+        field(152; "Picture 21 Media"; Media)
+        {
+            ToolTip = 'Picture 21 Media';
+            Caption = 'Picture 21 Media';
+        }
+        field(153; "Picture 22 Media"; Media)
+        {
+            ToolTip = 'Picture 22 Media';
+            Caption = 'Picture 22 Media';
+        }
+        field(154; "Picture 23 Media"; Media)
+        {
+            ToolTip = 'Picture 23 Media';
+            Caption = 'Picture 23 Media';
+        }
+        field(155; "Picture 24 Media"; Media)
+        {
+            ToolTip = 'Picture 24 Media';
+            Caption = 'Picture 24 Media';
+        }
+        field(156; "Picture 25 Media"; Media)
+        {
+            ToolTip = 'Picture 25 Media';
+            Caption = 'Picture 25 Media';
+        }
+        field(157; "Picture 26 Media"; Media)
+        {
+            ToolTip = 'Picture 26 Media';
+            Caption = 'Picture 26 Media';
+        }
+        field(158; "Picture 27 Media"; Media)
+        {
+            ToolTip = 'Picture 27 Media';
+            Caption = 'Picture 27 Media';
+        }
+        field(159; "Picture 28 Media"; Media)
+        {
+            ToolTip = 'Picture 28 Media';
+            Caption = 'Picture 28 Media';
+        }
+        field(160; "Picture 29 Media"; Media)
+        {
+            ToolTip = 'Picture 29 Media';
+            Caption = 'Picture 29 Media';
+        }
+        field(161; "Picture 30 Media"; Media)
+        {
+            ToolTip = 'Picture 30 Media';
+            Caption = 'Picture 30 Media';
+        }
+        field(162; "Picture 31 Media"; Media)
+        {
+            ToolTip = 'Picture 31 Media';
+            Caption = 'Picture 31 Media';
+        }
+        field(163; "Picture 32 Media"; Media)
+        {
+            ToolTip = 'Picture 32 Media';
+            Caption = 'Picture 32 Media';
+        }
+        #endregion [New Media Fields]
     }
 
     keys
@@ -366,4 +626,3 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         exit(not ModProcTemplLine_LT.IsEmpty());
     end;
 }
-
