@@ -85,7 +85,7 @@ page 5232545 "BET FN Item Availability Mtx"
                             if ColourFilter_G = '' then
                                 ColourFilter_G := ColoursAssigned_LT."Colour Code"
                             else
-                                ColourFilter_G := ColourFilter_G + '|' + ColoursAssigned_LT."Colour Code";
+                                ColourFilter_G := CopyStr(ColourFilter_G + '|' + ColoursAssigned_LT."Colour Code", 1, MaxStrLen(ColourFilter_G));
 
                             //FN ROP 13.06.18...
                             Text := ColourFilter_G;
@@ -117,7 +117,7 @@ page 5232545 "BET FN Item Availability Mtx"
                             if SizeRunFilter_G = '' then
                                 SizeRunFilter_G := SizeRunsAssigned_LT."Size Run"
                             else
-                                SizeRunFilter_G := SizeRunFilter_G + '|' + SizeRunsAssigned_LT."Size Run";
+                                SizeRunFilter_G := CopyStr(SizeRunFilter_G + '|' + SizeRunsAssigned_LT."Size Run", 1, MAxstrlen(SizeRunFilter_G));
 
                             //FN ROP 13.06.18...
                             Text := SizeRunFilter_G;
@@ -709,7 +709,7 @@ page 5232545 "BET FN Item Availability Mtx"
             if ColourFilter_G <> '' then
                 Rec.SetFilter("Colour Filter", ColourFilter_G);
             if LocationFilter_G <> '' then
-                LocationCode_G := LocationFilter_G;
+                LocationCode_G := Copystr(LocationFilter_G, 1, MAxstrlen(LocationCode_G));
             if SizeRunFilter_G <> '' then
                 Rec.SetFilter("Size Run", SizeRunFilter_G);
             CallCalculation();
