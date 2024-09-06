@@ -589,7 +589,7 @@ page 5079404 "BET FN Item Journal Sale"
         ReportPrint_GC: Codeunit "Test Report-Print";
         CurrentJnlBatchName_G: Code[10];
         ShortcutDimCode_G: array[8] of Code[20];
-        ItemDescription_G: Text[50];
+        ItemDescription_G: Text[100];
 
     local procedure CurrentJnlBatchNameGOnAfterVal()
     begin
