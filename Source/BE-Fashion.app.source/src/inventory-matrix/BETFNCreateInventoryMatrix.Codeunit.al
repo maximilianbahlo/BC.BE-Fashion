@@ -56,6 +56,8 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         Item_LT.SetFilter("Vendor No.", InventoryMatrixFilter_PT.GetFilter("Vendor Filter"));
         Item_LT.SetFilter("BET FN Season", InventoryMatrixFilter_PT.GetFilter("Season Filter"));
 
+        OnAfterSetItemFilters(Item_LT, InventoryMatrixFilter_PT);
+
         if Item_LT.Find('-') then begin
             Window_L.Open(CreateInventoryMatrixLbl +
                           ItemsLbl + ' @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@\');
@@ -1465,6 +1467,11 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeWriteKeepInStockQty(var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; SetConfirm_P: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetItemFilters(var Item: Record Item; var BETFNInventoryMatrix: Record "BET FN Inventory Matrix")
     begin
     end;
     #endregion Events
