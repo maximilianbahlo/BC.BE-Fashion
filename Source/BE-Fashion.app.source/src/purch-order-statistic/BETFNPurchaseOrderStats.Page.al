@@ -381,18 +381,13 @@ page 5232539 "BET FN Purchase Order Stats"
         TempPurchOrderStatistic_GTT: Record "BET FN Purchase Order Stats" temporary;
         AmountLCYCanceled_G: Decimal;
         AmountLCYInvoiced_G: Decimal;
-        AmountLCYInWhsRec_G: Decimal;
         AmountLCYReceived_G: Decimal;
-        AmountLCYShipped_G: Decimal;
         AmountLCYTotal_G: Decimal;
-        OriginalQuantity_G: Decimal;
         OutstAmountLCYOrder_G: Decimal;
         OutstQuantityOrder_G: Decimal;
         QuantityCanceled_G: Decimal;
         QuantityInvoiced_G: Decimal;
-        QuantityInWhsRec_G: Decimal;
         QuantityReceived_G: Decimal;
-        QuantityShipped_G: Decimal;
         QuantityTotal_G: Decimal;
 
     procedure CreateLines(var POStatTmp_PT: Record "BET FN Purchase Order Stats")
@@ -573,19 +568,13 @@ page 5232539 "BET FN Purchase Order Stats"
 
         QuantityTotal_G := TempPurchOrderStatistic_GTT.Quantity;
         QuantityCanceled_G := TempPurchOrderStatistic_GTT."Quantity Canceled";
-        QuantityShipped_G := TempPurchOrderStatistic_GTT."Quantity Shipped";
         QuantityInvoiced_G := TempPurchOrderStatistic_GTT."Quantity Invoiced";
-        QuantityInWhsRec_G := TempPurchOrderStatistic_GTT."Quantity in Whs. Receipt";
         OutstQuantityOrder_G := TempPurchOrderStatistic_GTT."Quantity Outst. Order";
         QuantityReceived_G := TempPurchOrderStatistic_GTT."Quantity received";
 
-        OriginalQuantity_G := TempPurchOrderStatistic_GTT."Original Quantity";
-
         AmountLCYTotal_G := TempPurchOrderStatistic_GTT."Amount (LCY)";
         AmountLCYCanceled_G := TempPurchOrderStatistic_GTT."Amount (LCY) Canceled";
-        AmountLCYShipped_G := TempPurchOrderStatistic_GTT."Amount (LCY) Shipped";
         AmountLCYInvoiced_G := TempPurchOrderStatistic_GTT."Amount (LCY) Invoiced";
-        AmountLCYInWhsRec_G := TempPurchOrderStatistic_GTT."Amount (LCY) in Whs. Receipt";
         OutstAmountLCYOrder_G := TempPurchOrderStatistic_GTT."Amount (LCY) Outst. Order";
         AmountLCYReceived_G := TempPurchOrderStatistic_GTT."Amount (LCY) received";
     end;

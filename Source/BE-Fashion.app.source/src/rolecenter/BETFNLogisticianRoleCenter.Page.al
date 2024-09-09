@@ -127,6 +127,10 @@ page 5232603 "BET FN Logistician Role Center"
                     Image = Statistics;
                     RunObject = page "BET FN Purchase Ord Stats Fltr";
                     ToolTip = 'Purchase Order Statistic';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#19040 pending removal - Page will be removed in future updates.';
+                    ObsoleteTag = '23.5';
+
                 }
                 action("Purchase Lines Selection")
                 {

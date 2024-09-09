@@ -5,6 +5,9 @@
 query 5407541 "BET FN Purchase Order Stats"
 {
     Caption = 'Transfer Order Statistic';
+    ObsoleteState = Pending;
+    ObsoleteReason = '#19040 pending removal - Page will be removed in future updates.';
+    ObsoleteTag = '23.5';
 
     elements
     {

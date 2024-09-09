@@ -101,6 +101,9 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Image = Statistics;
                     RunObject = page "BET FN Purchase Ord Stats Fltr";
                     ToolTip = 'Purchase Order Statistic';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#19040 pending removal - Page will be removed in future updates.';
+                    ObsoleteTag = '23.5';
                 }
                 action("Item Search")
                 {

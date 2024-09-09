@@ -359,7 +359,6 @@ table 5407540 "BET FN Transfer Order Stats"
 
     procedure CreateLinesWithQuery(var TransferOrderStatisticFilter_PT: Record "BET FN Transfer Order Stats"; var TransferOrderStatisticTemp_PT: Record "BET FN Transfer Order Stats")
     var
-        PurchaseOrderStatistic_LT: Record "BET FN Purchase Order Stats";
         SalesOrderStatistic_LT: Record "BET FN Sales Order Statistic";
         TransferOrderStatistic_LQ: Query "BET FN Transfer Order Stats";
         Nextcounter_L: Integer;
@@ -428,7 +427,7 @@ table 5407540 "BET FN Transfer Order Stats"
                                                                                                                       TransferOrderStatisticTemp_PT."Size Run",
                                                                                                                       TransferOrderStatisticTemp_PT."Transfer-from Code");
 
-            TransferOrderStatisticTemp_PT."Quantity in Whs. Receipt" := PurchaseOrderStatistic_LT.CalcQtyInWhseReceipt(Database::"Transfer Line",
+            TransferOrderStatisticTemp_PT."Quantity in Whs. Receipt" := CalcQtyInWhseReceipt(Database::"Transfer Line",
                                                                                                                        1,
                                                                                                                        TransferOrderStatisticTemp_PT."Document No.",
                                                                                                                        TransferOrderStatisticTemp_PT."Item No.",
@@ -438,6 +437,24 @@ table 5407540 "BET FN Transfer Order Stats"
 
             TransferOrderStatisticTemp_PT.Insert();
         end;
+    end;
+
+    local procedure CalcQtyInWhseReceipt(SourceType: Integer; SourceSubtype: Integer; SourceNo: Code[20]; ItemNo: Code[20]; ColourCode: Code[35]; SizeRun: Code[10]; LocationCode: Code[10]): Decimal
+    var
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+    begin
+        WarehouseReceiptLine.Reset();
+        WarehouseReceiptLine.SetCurrentKey("Source No.", "Item No.", "BET FN Colour", "BET FN Size Run", "Location Code", "Source Type", "Source Subtype");
+        WarehouseReceiptLine.SetRange("Source Type", SourceType);
+        WarehouseReceiptLine.SetRange("Source Subtype", SourceSubtype);
+        WarehouseReceiptLine.SetRange("Source No.", SourceNo);
+        WarehouseReceiptLine.SetRange("Item No.", ItemNo);
+        WarehouseReceiptLine.SetRange("BET FN Colour", ColourCode);
+        WarehouseReceiptLine.SetRange("BET FN Size Run", SizeRun);
+        WarehouseReceiptLine.SetRange("Location Code", LocationCode);
+        WarehouseReceiptLine.CalcSums(Quantity);
+
+        exit(WarehouseReceiptLine.Quantity);
     end;
 
     procedure SetFlowFiltersOnTempRec(var TransferOrderStatistic_PT: Record "BET FN Transfer Order Stats"; FilterFieldOption_P: Option "Document No. Filter","Transfer-from Code Filter","Transfer-to Code Filter","Shipment Date Filter","Receipt Date Filter","Order Season Filter","Status Filter","Item No. Filter","Size Run Filter","Colour Filter","Item No. 2 Filter"; FilterFieldValue_P: Text)

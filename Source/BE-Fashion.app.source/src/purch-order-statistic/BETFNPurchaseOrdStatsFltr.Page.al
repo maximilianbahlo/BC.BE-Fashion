@@ -9,6 +9,9 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
     SourceTable = "BET FN Purchase Order Stats";
     UsageCategory = None;
     ApplicationArea = All;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#19040 pending removal - Page will be removed in future updates.';
+    ObsoleteTag = '23.5';
 
     layout
     {
@@ -32,7 +35,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                             if DocumentNoFilter_G = '' then
                                 DocumentNoFilter_G := PurchaseHeader_LT."No."
                             else
-                                DocumentNoFilter_G := DocumentNoFilter_G + '|' + PurchaseHeader_LT."No.";
+                                DocumentNoFilter_G := CopyStr(DocumentNoFilter_G + '|' + PurchaseHeader_LT."No.", 1, MaxStrLen(DocumentNoFilter_G));
 
                         Rec.SetFilter("Document No. Filter", DocumentNoFilter_G);
                     end;
@@ -101,7 +104,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                             if ColourFilter_G = '' then
                                 ColourFilter_G := ColoursAssigned_LT."Colour Code"
                             else
-                                ColourFilter_G := ColourFilter_G + '|' + ColoursAssigned_LT."Colour Code";
+                                ColourFilter_G := CopyStr(ColourFilter_G + '|' + ColoursAssigned_LT."Colour Code", 1, MaxStrLen(ColourFilter_G));
 
                         Rec.SetFilter("Colour Filter", ColourFilter_G);
                     end;
@@ -127,7 +130,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                             if SizeRunFilter_G = '' then
                                 SizeRunFilter_G := SizeRunsAssigned_LT."Size Run"
                             else
-                                SizeRunFilter_G := SizeRunFilter_G + '|' + SizeRunsAssigned_LT."Size Run";
+                                SizeRunFilter_G := CopyStr(SizeRunFilter_G + '|' + SizeRunsAssigned_LT."Size Run", 1, MaxStrLen(SizeRunFilter_G));
 
                         Rec.SetFilter("Size Run Filter", SizeRunFilter_G);
                     end;
@@ -174,7 +177,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                             if OrderTypeFilter_G = '' then
                                 OrderTypeFilter_G := OrderType_LT.Code
                             else
-                                OrderTypeFilter_G := OrderTypeFilter_G + '|' + OrderType_LT.Code;
+                                OrderTypeFilter_G := CopyStr(OrderTypeFilter_G + '|' + OrderType_LT.Code, 1, MaxStrLen(OrderTypeFilter_G));
 
                         Rec.SetFilter("Order Type (var.) Filter", OrderTypeFilter_G);
                     end;
@@ -198,7 +201,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                             if OrderSeasonFilter_G = '' then
                                 OrderSeasonFilter_G := Season_LT.Code
                             else
-                                OrderSeasonFilter_G := OrderSeasonFilter_G + '|' + Season_LT.Code;
+                                OrderSeasonFilter_G := CopyStr(OrderSeasonFilter_G + '|' + Season_LT.Code, 1, MaxStrLen(OrderSeasonFilter_G));
 
                         Rec.SetFilter("Order Season Filter", OrderSeasonFilter_G);
                     end;
@@ -222,7 +225,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                             if BrandFilter_G = '' then
                                 BrandFilter_G := Brand_LT.Code
                             else
-                                BrandFilter_G := BrandFilter_G + '|' + Brand_LT.Code;
+                                BrandFilter_G := CopyStr(BrandFilter_G + '|' + Brand_LT.Code, 1, MaxStrLen(BrandFilter_G));
 
                         Rec.SetFilter("Brand Filter", BrandFilter_G);
                     end;
@@ -246,6 +249,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                 {
                     ToolTip = 'Specifies the Status Filter.';
                     Caption = 'Status Filter';
+                    OptionCaption = ' ,Offen,Freigegeben';
 
                     trigger OnValidate()
                     begin

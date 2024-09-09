@@ -16,6 +16,9 @@ table 5079410 "BET FN Purchase Order Stats"
 
     Caption = 'Purchase Order Statistic';
     DataClassification = CustomerContent;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#19040 pending removal - Page will be removed in future updates.';
+    ObsoleteTag = '23.5';
 
     fields
     {
