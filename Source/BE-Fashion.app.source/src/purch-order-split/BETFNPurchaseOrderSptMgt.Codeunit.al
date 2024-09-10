@@ -178,7 +178,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
                             OnBeforeSetSplitOrderDocumentNo(DstPurchaseHeader_LT, SrcPurchaseHeader_LT, IsHandled);
                             if not IsHandled then
                                 if BETFNFashionSetup."Split Order Nos." = '' then
-                                    DstPurchaseHeader_LT."No." := SrcPurchaseHeader_LT."No." + '+' + Format(SplitNo_L)
+                                    DstPurchaseHeader_LT."No." := CopyStr(SrcPurchaseHeader_LT."No." + '+' + Format(SplitNo_L), 1, MaxStrLen(DstPurchaseHeader_LT."No."))
                                 else
                                     DstPurchaseHeader_LT."No." := NoSeries.GetNextNo(BETFNFashionSetup."Split Order Nos.", WorkDate(), true);
 
@@ -217,7 +217,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
                             DstPurchaseHeader_LT.Modify();
 
                             if BETFNFashionSetup."Split Order Nos." = '' then
-                                DestOrderNo_L := SrcPurchaseHeader_LT."No." + '+' + Format(SplitNo_L)
+                                DestOrderNo_L := CopyStr(SrcPurchaseHeader_LT."No." + '+' + Format(SplitNo_L), 1, MaxStrLen(DestOrderNo_L))
                             else
                                 DestOrderNo_L := DstPurchaseHeader_LT."No.";
 
@@ -464,20 +464,6 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
             if not ModelProcedureLine_LT.IsEmpty() then
                 ModelProcedureLine_LT.ModifyAll(Quantity, PurchaseLine_LT.Quantity);
         end;
-    end;
-
-    local procedure CheckAssignedOrderLines(PurchaseLine_PT: Record "Purchase Line")
-    var
-        PurchaseLine_LT: Record "Purchase Line";
-        SplitOrderMustBeDeletedFirstErr: Label 'The split purchase order %2 was created from purchase order %1. The split purchase order %2 must first be deleted before purchase order %1 can be deleted.', Comment = '%1 %2';
-    begin
-        PurchaseLine_LT.Reset();
-        PurchaseLine_LT.SetCurrentKey("BET FN Attached To Order No", "BET FN Assigned Order Line No");
-        PurchaseLine_LT.SetRange("Document Type", PurchaseLine_PT."Document Type");
-        PurchaseLine_LT.SetRange("BET FN Attached To Order No", PurchaseLine_PT."Document No.");
-        PurchaseLine_LT.SetRange("BET FN Assigned Order Line No", PurchaseLine_PT."Line No.");
-        if PurchaseLine_LT.FindFirst() then
-            Error(SplitOrderMustBeDeletedFirstErr, PurchaseLine_PT."Document No.", PurchaseLine_LT."Document No.");
     end;
 
     local procedure CheckAssignedOrders(PurchaseHeader_PT: Record "Purchase Header")
