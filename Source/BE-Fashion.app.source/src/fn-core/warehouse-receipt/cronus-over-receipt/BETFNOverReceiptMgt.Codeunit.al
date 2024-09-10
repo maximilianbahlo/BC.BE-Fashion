@@ -65,10 +65,13 @@ codeunit 5079446 "BET FN Over-Receipt Mgt."
             exit(true);
         end;
 
-        WarehouseReceiptLine.TestField("Source Document", WarehouseReceiptLine."Source Document"::"Purchase Order");
-
         if xWarehouseReceiptLine."Over-Receipt Quantity" = WarehouseReceiptLine."Over-Receipt Quantity" then
             exit(true);
+
+        if WarehouseReceiptLine."Source Document" = WarehouseReceiptLine."Source Document"::"BET FN Advice" then
+            exit(true); // is handled in validate of Qty. to Receive
+
+        WarehouseReceiptLine.TestField("Source Document", WarehouseReceiptLine."Source Document"::"Purchase Order");
 
         if WarehouseReceiptLine."Over-Receipt Quantity" <> 0 then begin
             if WarehouseReceiptLine."Over-Receipt Code" = '' then begin
@@ -100,9 +103,10 @@ codeunit 5079446 "BET FN Over-Receipt Mgt."
         if WarehouseReceiptLine.BETFNGetFromOverReceiptHandling() then
             exit(false);    // don't do endless loops
 
-        if WarehouseReceiptLine."Qty. to Receive" > xWarehouseReceiptLine."Qty. to Receive" then
-            WarehouseReceiptLine.Validate("Over-Receipt Quantity", WarehouseReceiptLine."Qty. to Receive" - WarehouseReceiptLine.Quantity + WarehouseReceiptLine."Qty. Received" + WarehouseReceiptLine."Over-Receipt Quantity")
-        else begin
+        if WarehouseReceiptLine."Qty. to Receive" > xWarehouseReceiptLine."Qty. to Receive" then begin
+            if WarehouseReceiptLine."Over-Receipt Quantity" <> (WarehouseReceiptLine."Qty. to Receive" - WarehouseReceiptLine.Quantity + WarehouseReceiptLine."Qty. Received" + WarehouseReceiptLine."Over-Receipt Quantity") then
+                WarehouseReceiptLine.Validate("Over-Receipt Quantity", WarehouseReceiptLine."Qty. to Receive" - WarehouseReceiptLine.Quantity + WarehouseReceiptLine."Qty. Received" + WarehouseReceiptLine."Over-Receipt Quantity");
+        end else begin
             DiffQty := xWarehouseReceiptLine."Qty. to Receive" - WarehouseReceiptLine."Qty. to Receive";
 
             OverReceiptQuantity := WarehouseReceiptLine."Over-Receipt Quantity" - DiffQty;
