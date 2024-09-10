@@ -282,13 +282,13 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Vendor Colour Code.';
-                Visible = BETFNShowVendorColours;
+                Enabled = BETFNShowVendorColours;
             }
             field("BET FN Vendor Colour Desc"; Rec."BET FN Vendor Colour Desc")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Vendor Colour Description.';
-                Visible = BETFNShowVendorColours;
+                Enabled = BETFNShowVendorColours;
             }
             field("BET FN Label Type"; Rec."BET FN Label Type")
             {
@@ -858,17 +858,16 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         end;
     end;
 
-    procedure BETFNSetVendorColourVisible(VendorNo_P: Code[20])
+    procedure BETFNSetVendorColourVisible(VendorNo: Code[20])
     var
-        Vendor_LT: Record Vendor;
+        Vendor: Record Vendor;
     begin
-        if (xRec."No." = Rec."No.") and (Rec."No." <> '') then
-            exit;
         // BEDAV USC 05.11.15...
-        if Vendor_LT.Get(VendorNo_P) then
-            BETFNShowVendorColours := Vendor_LT."BET FN Use Vendor Colours";
+        Vendor.SetLoadFields("BET FN Use Vendor Colours");
+
+        if Vendor.Get(VendorNo) then
+            BETFNShowVendorColours := Vendor."BET FN Use Vendor Colours";
         // ..BEDAV USC 05.11.15
-        CurrPage.Update(false);  //beterna DAN 15.11.17
     end;
 
     procedure BETFNGetOrderLines(PurchaseLine_PT: Record "Purchase Line")
