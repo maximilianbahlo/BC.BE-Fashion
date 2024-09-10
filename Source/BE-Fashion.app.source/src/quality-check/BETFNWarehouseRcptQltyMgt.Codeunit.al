@@ -283,7 +283,13 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         AssQualityCheckLineCrit_LT: Record "BET FN Quality Check Line Crit";
         QualityCheckSetup_LT: Record "BET FN Quality Check Setup";
         OpenChecksErr: Label 'There are still open checks.';
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCheckAllChecks(QualityCheckHeader_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         QualityCheckSetup_LT.Get();
         AssQualityCheckLineCrit_LT.Reset();
         AssQualityCheckLineCrit_LT.SetRange("Source Type", Database::"BET FN Quality Check Line");
@@ -446,6 +452,11 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCreateQualityCheckHeader(BETFNQualityCheckHeader: Record "BET FN Quality Check Header"; var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckAllChecks(BETFNQualityCheckHeader: Record "BET FN Quality Check Header"; var IsHandled: Boolean)
     begin
     end;
 }
