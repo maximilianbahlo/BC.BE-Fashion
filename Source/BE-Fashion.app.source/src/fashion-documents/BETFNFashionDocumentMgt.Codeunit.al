@@ -82,7 +82,12 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
         BETFNFashionDocumentInsert: Record "BET FN Fashion Document";
+        IsHandled: Boolean;
     begin
+        OnBeforeCopyDocumentsEx(SourceTableNo, SourceSystemId, DestinationTableNo, DestinationSystemId, DeleteSourceDocuments, IsHandled);
+        if IsHandled then
+            exit;
+
         BETFNFashionDocument.Reset();
         BETFNFashionDocument.SetCurrentKey("Source Table", "Source SystemId");
         BETFNFashionDocument.SetRange("Source Table", SourceTableNo);
@@ -315,7 +320,11 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         TenantMedia: Record "Tenant Media";
         InStream: InStream;
         OutStream: OutStream;
+        IsHandled: Boolean;
     begin
+        OnBeforeGetPictureFromFDocInBlob(BETFNFashionDocument, TempBlob, IsHandled);
+        if IsHandled then
+            exit;
         TempBlob.CreateOutStream(OutStream);
         if BETFNFashionDocument.Media.Count() > 0 then begin
             TenantMedia.Get(BETFNFashionDocument.Media.Item(1));
@@ -650,6 +659,16 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     [IntegrationEvent(false, false)]
     [Obsolete('#33503 Pending Removal - Not needed anymore, will be removed in the future.', '24.4')]
     local procedure OnBeforeGetImageFromURLForFashionDocument(var BETFNFashionDocument: Record "BET FN Fashion Document"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCopyDocumentsEx(SourceTableNo: Integer; SourceSystemId: Guid; DestinationTableNo: Integer; DestinationSystemId: Guid; DeleteSourceDocuments: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetPictureFromFDocInBlob(BETFNFashionDocument: Record "BET FN Fashion Document"; var TempBlob: Codeunit System.Utilities."Temp Blob"; var IsHandled: Boolean)
     begin
     end;
 
