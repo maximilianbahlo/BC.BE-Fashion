@@ -114,7 +114,8 @@ page 5594063 "BET FN Whse. Cockpit Statistic"
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
         BinTypeFilter_L: Text;
     begin
-        Location_GT.Get(LocationCode_G);
+        if not Location_GT.Get(LocationCode_G) then
+            exit;
 
         //Bestand
         Clear(Inventory_G);

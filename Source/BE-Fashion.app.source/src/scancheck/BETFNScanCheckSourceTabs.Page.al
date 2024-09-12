@@ -145,9 +145,13 @@ page 5407684 "BET FN Scan Check Source Tabs"
         }
     }
 
-    actions
-    {
-    }
+    trigger OnOpenPage()
+    begin
+        if not Rec.Get() then begin
+            Rec.Init();
+            Rec.Insert();
+        end;
+    end;
 
     trigger OnAfterGetRecord()
     begin

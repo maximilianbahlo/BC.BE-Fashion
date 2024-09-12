@@ -386,8 +386,23 @@ page 5594062 "BET FN Whse. Cockpit"
     end;
 
     trigger OnOpenPage()
+    var
+        ErrorInfo: ErrorInfo;
+        ErrorActionTitleLbl: Label 'Could not find a Warehouse Employee for the current user';
+        ErrorActionMessageLbl: Label 'Page is unable to load because the system can not find a Warehouse Employee for the current user. You can add one by pressing the "%1" button.', Comment = '%1';
+        WarehouseEmployeeLbl: Label 'Warehouse Employees';
     begin
         LocationCode_G := WMSManagement_GC.GetDefaultLocation();
+
+        if LocationCode_G = '' then begin
+            ErrorInfo.Title := ErrorActionTitleLbl;
+            ErrorInfo.Message := StrSubstNo(ErrorActionMessageLbl, WarehouseEmployeeLbl);
+            ErrorInfo.DetailedMessage := ErrorInfo.Callstack();
+            ErrorInfo.DataClassification := ErrorInfo.DataClassification::CustomerContent;
+            ErrorInfo.PageNo(Page::"Warehouse Employees");
+            ErrorInfo.AddNavigationAction(WarehouseEmployeeLbl);
+            Error(ErrorInfo);
+        end;
 
         InitSubPages();
     end;
