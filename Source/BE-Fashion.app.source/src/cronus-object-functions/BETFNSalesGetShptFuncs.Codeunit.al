@@ -153,6 +153,7 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
         TypeOfCheckNotImplementedErr: Label 'Type of check not implemented.';
         XDifferentErr: Label '%1 different', Comment = '%1';
         XOrYDifferentErr: Label '%1 or %2 different', Comment = '%1 %2';
+        IsHandled: Boolean;
     begin
         // BEDAV SF 23.02.16 Funktion zum Erstellen Rechnungen bei Sammelrechnung u. Rechnung aus WA vereinheitlichen
         // Aufruf C 64 oder C 5763
@@ -192,6 +193,9 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
             TypeOfCheck_P::Compare:
                 begin
                     TransferLine_L := true;
+                    OnCheckSalesHeaderInFieldsWithSalesShpHeader_FNBeforeChecks(SalesHeader_PT, SalesShipmentHeader_PT, TransferLine_L, IsHandled);
+                    if IsHandled then
+                        exit(TransferLine_L);
 
                     if (SalesHeader_PT."Payment Terms Code" <> SalesShipmentHeader_PT."Payment Terms Code") or
                        (SalesHeader_PT."Payment Method Code" <> SalesShipmentHeader_PT."Payment Method Code") then begin
@@ -315,6 +319,11 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeProcessOnBeforeTransferLineToSalesDoc_FN(var SalesShipmentHeader_PT: Record "Sales Shipment Header"; var SalesShipmentLine_PT: Record "Sales Shipment Line"; var SalesHeader_PT: Record "Sales Header"; var TransferLine_P: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckSalesHeaderInFieldsWithSalesShpHeader_FNBeforeChecks(SalesHeader_PT: Record "Sales Header"; SalesShipmentHeader_PT: Record "Sales Shipment Header"; var TransferLine_L: Boolean; var IsHandled: Boolean)
     begin
     end;
 
