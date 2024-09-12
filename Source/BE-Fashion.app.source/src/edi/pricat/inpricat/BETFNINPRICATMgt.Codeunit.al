@@ -379,7 +379,13 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         DecimalBuffer_L: Decimal;
         MasterDataCreationNotAllowedErr: Label 'Master data creation is not allowed.';
         ErrorText_L: Text;
+        IsHandled: Boolean;
+        ReturnValue: Boolean;
     begin
+        OnBeforeCheckINPRICATLine(INPRICATHeader_PT, INPRICATLine_PT, ReturnValue, IsHandled);
+        if IsHandled then
+            exit(ReturnValue);
+
         // Prüffunktion Zeile
         INPRICATLine_PT."Has Error" := false;
 
@@ -587,7 +593,13 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         FieldIsEmptyErr: Label 'Field %1 is empty.', Comment = '%1';
         NoEdiPartnerForVendorErr: Label 'No EDI Partner for Vendor %1.', Comment = '%1';
         ErrorText_L: Text;
+        ReturnValue: Boolean;
+        IsHandled: Boolean;
     begin
+        OnBeforeCheckFields(INPRICATLine_PT, ReturnValue, IsHandled);
+        if IsHandled then
+            exit(ReturnValue);
+
         //Pflichtfeldprüfung....
 
         if INPRICATLine_PT."EDI Partner Code" = '' then begin
@@ -598,8 +610,9 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             exit;
         end;
 
-
         EDIPartner_LT.Get(INPRICATLine_PT."EDI Partner Code");
+
+        OnAfterCheckFieldsEdiPartnerGet(INPRICATLine_PT, EDIPartner_LT);
 
         if EDIPartner_LT."No Check Fields IN PRICAT" then
             exit;
@@ -846,7 +859,14 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         FieldLengthTooShortErr: Label 'Field length in Vendor Colour table too short.';
         NoEDIPartnerFoundErr: Label 'No EDI Partner found for Vendor %1.', Comment = '%1: Vendor';
         ErrorText_L: Text[250];
+        ReturnValue: Text[250];
+        IsHandled: Boolean;
+        ApplyColourConversion: Boolean;
     begin
+        OnBeforeCreateConversions(INPRICATLine_PT, ReturnValue, IsHandled);
+        if IsHandled then
+            exit(ReturnValue);
+
         //Neue Funktion zur Erstellung von Konvertierungsdatensätzen
         Clear(ErrorText_L);
 
@@ -865,99 +885,99 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             if StrLen(INPRICATLine_PT.Colour) > MaxStrLen(VendorColour_LT."Vendor Colour Code") then
                 Error(FieldLengthTooShortErr);
 
-        if EDIPartner_LT."IN PRICAT V.-Col. is int. Col." then //begin
+        if EDIPartner_LT."IN PRICAT V.-Col. is int. Col." then
             if StrLen(INPRICATLine_PT.Colour) > MaxStrLen(VendorColour_LT."Colour Code") then
                 Error(FieldLengthTooShortErr);
 
-        // !! if not Colour_LT.Get(INPRICATLine_PT.Colour) then
-        // !!  Error(Text008_L);
+        ApplyColourConversion := true;
+        OnBeforeCreateConversionsColourConversation(INPRICATLine_PT, Vendor_LT, EDIPartner_LT, ApplyColourConversion, ReturnValue, IsHandled);
+        if IsHandled then
+            exit(ReturnValue);
 
-        //end;
+        if ApplyColourConversion then begin
+            //Farbkonvertierung
+            if not EDIColourConversion_LT.Get(Vendor_LT."No.", INPRICATLine_PT.Colour, INPRICATLine_PT."Colour Description") then begin
+                EDIColourConversion_LT.Init();
+                EDIColourConversion_LT."Vendor No. internal" := Vendor_LT."No.";
+                EDIColourConversion_LT."Vendor Colour" := INPRICATLine_PT.Colour;
+                EDIColourConversion_LT."Vendor Colour Text" := INPRICATLine_PT."Colour Description";
+                EDIColourConversion_LT."Creation Date" := WorkDate();
+                EDIColourConversion_LT."EDI Partner Code" := Vendor_LT."BET FN EDI Partner Code";
+                OnBeforeInsertEDIConversion(EDIColourConversion_LT, INPRICATLine_PT);
+                EDIColourConversion_LT.Insert();
 
-        //Farbkonvertierung
-        if not EDIColourConversion_LT.Get(Vendor_LT."No.", INPRICATLine_PT.Colour,
-           INPRICATLine_PT."Colour Description")
-        then begin
-            EDIColourConversion_LT.Init();
-            EDIColourConversion_LT."Vendor No. internal" := Vendor_LT."No.";
-            EDIColourConversion_LT."Vendor Colour" := INPRICATLine_PT.Colour;
-            EDIColourConversion_LT."Vendor Colour Text" := INPRICATLine_PT."Colour Description";
-            EDIColourConversion_LT."Creation Date" := WorkDate();
-            EDIColourConversion_LT."EDI Partner Code" := Vendor_LT."BET FN EDI Partner Code";
-            OnBeforeInsertEDIConversion(EDIColourConversion_LT, INPRICATLine_PT);
-            EDIColourConversion_LT.Insert();
-
-            // Ansatzpunkt, dass Kreditorenfarbe = int. Farbcode ist
-            OnBeforeCreateColourFromINPRICATLine(INPRICATLine_PT);
-            if EDIPartner_LT."IN PRICAT V.-Col. is int. Col." then
-                if not Colour_LT.Get(INPRICATLine_PT.Colour) then begin
-                    Colour_LT.Init();
-                    Colour_LT.Code := INPRICATLine_PT.Colour;
-                    Colour_LT.Description := INPRICATLine_PT."Colour Description";
-                    Colour_LT.Insert(true);
-                end;
-
-            //Anlage der Kreditorenfarbe bzw. Prüfung, ob bereits vorhanden
-            Vendor_LT.TestField("BET FN Unified Vend Colour Lt", true);
-
-            VendorColour_LT.Reset();
-            VendorColour_LT.SetRange("Vendor No.", EDIColourConversion_LT."Vendor No. internal");
-            VendorColour_LT.SetRange("Vendor Colour Code", EDIColourConversion_LT."Vendor Colour");
-            if not VendorColour_LT.FindFirst() then begin
-                Clear(VendorColour_LT);
-                VendorColour_LT.Init();
-                VendorColour_LT."Vendor No." := EDIColourConversion_LT."Vendor No. internal";
-                VendorColour_LT."Vendor Colour Code" := EDIColourConversion_LT."Vendor Colour";
-                VendorColour_LT."PRICAT Colour and Description" := CopyStr(EDIColourConversion_LT."Vendor Colour" + ' ' + EDIColourConversion_LT."Vendor Colour Text", 1, MaxStrLen(VendorColour_LT."PRICAT Colour and Description"));
-                VendorColour_LT."Vendor Colour Description 2" := CopyStr(VendorColour_LT."PRICAT Colour and Description", 1, MaxStrLen(VendorColour_LT."Vendor Colour Description 2"));
+                // Ansatzpunkt, dass Kreditorenfarbe = int. Farbcode ist
+                OnBeforeCreateColourFromINPRICATLine(INPRICATLine_PT);
                 if EDIPartner_LT."IN PRICAT V.-Col. is int. Col." then
-                    VendorColour_LT.Validate("Colour Code", EDIColourConversion_LT."Vendor Colour");
-                VendorColour_LT.Insert();
-            end;
+                    if not Colour_LT.Get(INPRICATLine_PT.Colour) then begin
+                        Colour_LT.Init();
+                        Colour_LT.Code := INPRICATLine_PT.Colour;
+                        Colour_LT.Description := INPRICATLine_PT."Colour Description";
+                        Colour_LT.Insert(true);
+                    end;
 
-            EDIColourConversion_LT."Vendor Colour (internal)" := VendorColour_LT."Vendor Colour Code";
-            EDIColourConversion_LT."Vendor Colour Descr. (int.) 2" := VendorColour_LT."Vendor Colour Description 2";
+                //Anlage der Kreditorenfarbe bzw. Prüfung, ob bereits vorhanden
+                Vendor_LT.TestField("BET FN Unified Vend Colour Lt", true);
 
-            if EDIPartner_LT."IN PRICAT V.-Col. is int. Col." then
-                EDIColourConversion_LT."Colour (internal)" := INPRICATLine_PT.Colour;
-
-            EDIColourConversion_LT.Modify();
-
-            //Neue Farbkonvertierung angelegt und Fehlertext, da Konvertierung nicht vorhanden
-            if (EDIColourConversion_LT."Colour (internal)" = '') then begin
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                    EDIErrorCodesSetup_LT."IN PRICAT No Colour Conversion", '', INPRICATLine_PT.FieldCaption(Colour));
-                INPRICATLine_PT."Has Error" := true;
-            end;
-
-        end else begin
-
-            // Ansatzpunkt, dass Kreditorenfarbe = int. Farbcode ist
-            OnBeforeCreateColourFromINPRICATLine(INPRICATLine_PT);
-            if EDIPartner_LT."IN PRICAT V.-Col. is int. Col." then begin
-                if not Colour_LT.Get(INPRICATLine_PT.Colour) then begin
-                    Colour_LT.Init();
-                    Colour_LT.Code := INPRICATLine_PT.Colour;
-                    Colour_LT.Description := INPRICATLine_PT."Colour Description";
-                    Colour_LT.Insert(true);
+                VendorColour_LT.Reset();
+                VendorColour_LT.SetRange("Vendor No.", EDIColourConversion_LT."Vendor No. internal");
+                VendorColour_LT.SetRange("Vendor Colour Code", EDIColourConversion_LT."Vendor Colour");
+                if not VendorColour_LT.FindFirst() then begin
+                    Clear(VendorColour_LT);
+                    VendorColour_LT.Init();
+                    VendorColour_LT."Vendor No." := EDIColourConversion_LT."Vendor No. internal";
+                    VendorColour_LT."Vendor Colour Code" := EDIColourConversion_LT."Vendor Colour";
+                    VendorColour_LT."PRICAT Colour and Description" := CopyStr(EDIColourConversion_LT."Vendor Colour" + ' ' + EDIColourConversion_LT."Vendor Colour Text", 1, MaxStrLen(VendorColour_LT."PRICAT Colour and Description"));
+                    VendorColour_LT."Vendor Colour Description 2" := CopyStr(VendorColour_LT."PRICAT Colour and Description", 1, MaxStrLen(VendorColour_LT."Vendor Colour Description 2"));
+                    if EDIPartner_LT."IN PRICAT V.-Col. is int. Col." then
+                        VendorColour_LT.Validate("Colour Code", EDIColourConversion_LT."Vendor Colour");
+                    VendorColour_LT.Insert();
                 end;
-                EDIColourConversion_LT."Colour (internal)" := INPRICATLine_PT.Colour;
+
+                EDIColourConversion_LT."Vendor Colour (internal)" := VendorColour_LT."Vendor Colour Code";
+                EDIColourConversion_LT."Vendor Colour Descr. (int.) 2" := VendorColour_LT."Vendor Colour Description 2";
+
+                if EDIPartner_LT."IN PRICAT V.-Col. is int. Col." then
+                    EDIColourConversion_LT."Colour (internal)" := INPRICATLine_PT.Colour;
+
+                EDIColourConversion_LT.Modify();
+
+                //Neue Farbkonvertierung angelegt und Fehlertext, da Konvertierung nicht vorhanden
+                if (EDIColourConversion_LT."Colour (internal)" = '') then begin
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
+                                                        EDIErrorCodesSetup_LT."IN PRICAT No Colour Conversion", '', INPRICATLine_PT.FieldCaption(Colour));
+                    INPRICATLine_PT."Has Error" := true;
+                end;
+
+            end else begin
+
+                // Ansatzpunkt, dass Kreditorenfarbe = int. Farbcode ist
+                OnBeforeCreateColourFromINPRICATLine(INPRICATLine_PT);
+                if EDIPartner_LT."IN PRICAT V.-Col. is int. Col." then begin
+                    if not Colour_LT.Get(INPRICATLine_PT.Colour) then begin
+                        Colour_LT.Init();
+                        Colour_LT.Code := INPRICATLine_PT.Colour;
+                        Colour_LT.Description := INPRICATLine_PT."Colour Description";
+                        Colour_LT.Insert(true);
+                    end;
+                    EDIColourConversion_LT."Colour (internal)" := INPRICATLine_PT.Colour;
+                end;
+
+                //Fehlertext, da Konvertierung nicht vorhanden
+                if (EDIColourConversion_LT."Colour (internal)" = '') and
+                   not EDIPartner_LT."IN PRICAT no Colour Conversion"
+                then begin
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
+                                                        EDIErrorCodesSetup_LT."IN PRICAT No Colour Conversion", '', INPRICATLine_PT.FieldCaption(Colour));
+                    INPRICATLine_PT."Has Error" := true;
+                end;
+
             end;
 
-            //Fehlertext, da Konvertierung nicht vorhanden
-            if (EDIColourConversion_LT."Colour (internal)" = '') and
-               not EDIPartner_LT."IN PRICAT no Colour Conversion"
-            then begin
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                    EDIErrorCodesSetup_LT."IN PRICAT No Colour Conversion", '', INPRICATLine_PT.FieldCaption(Colour));
-                INPRICATLine_PT."Has Error" := true;
-            end;
-
+            INPRICATLine_PT."Vendor Colour (int.)" := EDIColourConversion_LT."Vendor Colour (internal)";
+            INPRICATLine_PT."Colour (internal)" := EDIColourConversion_LT."Colour (internal)";
+            INPRICATLine_PT."Colour Description (int.)" := INPRICATLine_PT."Colour Description";
         end;
-
-        INPRICATLine_PT."Vendor Colour (int.)" := EDIColourConversion_LT."Vendor Colour (internal)";
-        INPRICATLine_PT."Colour (internal)" := EDIColourConversion_LT."Colour (internal)";
-        INPRICATLine_PT."Colour Description (int.)" := INPRICATLine_PT."Colour Description";
 
         //Artikelkategoriekonvertierung
         if not EDIItemCatConversion_LT.Get(Vendor_LT."No.", INPRICATLine_PT."Product Group Code Vendor",
@@ -1019,7 +1039,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                                                     EDIErrorCodesSetup_LT."IN PRICAT No Size Conversion", '', INPRICATLine_PT.FieldCaption("Size 1"));
                 INPRICATLine_PT."Has Error" := true;
             end;
-
+        OnAfterCreateConversionsSizeConversation(INPRICATLine_PT, EDISizeConversion_LT, EDIItemCatConversion_LT);
 
         INPRICATLine_PT."Size Run (internal)" := EDISizeConversion_LT."Size Run (internal)";
         INPRICATLine_PT."Size (internal)" := EDISizeConversion_LT."Size (internal)";
@@ -1108,7 +1128,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
     end;
 
-    procedure CheckEanItemVariantExists(var INPRICATLine_PT: Record "BET FN IN PRICAT Line") Result : Boolean
+    procedure CheckEanItemVariantExists(var INPRICATLine_PT: Record "BET FN IN PRICAT Line") Result: Boolean
     var
         EAN2_LT: Record "BET FN EAN";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -1118,7 +1138,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeCheckEanItemVariantExists(INPRICATLine_PT,Result,IsHandled);
+        OnBeforeCheckEanItemVariantExists(INPRICATLine_PT, Result, IsHandled);
         if IsHandled then
             exit(Result);
 
@@ -1284,8 +1304,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         INPRICATLine_PT.Get(INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.");
 
-        IsHandled := false;        
-        OnProcessInPricatLineOnBeforeDeleteINPRICATLLines(INPRICATLine_LT,IsHandled);
+        IsHandled := false;
+        OnProcessInPricatLineOnBeforeDeleteINPRICATLLines(INPRICATLine_LT, IsHandled);
         if not IsHandled then begin
             INPRICATLine_LT.Reset();
             INPRICATLine_LT.SetCurrentKey("EAN (internal)", "GLN Vendor", "GLN Customer");
@@ -1331,6 +1351,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         CodeBuffer_L: Code[10];
         IsNotValidErr: Label 'is not valid';
         MultipleItemsErr: Label 'There are multiple items for %1 %2 %3 %4.', Comment = '%1 %2 %3 %4';
+        IsHandled: Boolean;
     begin
 
         //Neue Funktion zur Verarbeitung der EDI Journal Line
@@ -1340,6 +1361,10 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             UpdateItemInformation(INPRICATLine_PT);
             OnAfterUpdateItemInformation(INPRICATLine_PT)
         end else begin
+            OnBeforeProcessInPricatLineForItemCheckCreateMasterData(INPRICATLine_PT, IsHandled);
+            if IsHandled then
+                exit;
+
             //Prüfen, ob Stammdaten angelegt werden dürfen
             EDISetup_LT.Get();
             if not EDISetup_LT."Create Master Data" then
@@ -1350,13 +1375,15 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             Item_LT.SetFilter("Vendor Item No.", '%1', '@' + INPRICATLine_PT."Vendor Item No. (internal)"); // #30470
             Item_LT.SetRange("Vendor No.", INPRICATLine_PT."Vendor No.");
 
-            if Item_LT.FindSet() then begin //TODO GVO - das ist echt nicht schön - muss das so?
+            if Item_LT.FindSet() then begin
                 if Item_LT.Next() <> 0 then
                     Error(MultipleItemsErr, INPRICATLine_PT.FieldCaption("Vendor No."), INPRICATLine_PT."Vendor No.",
                       INPRICATLine_PT.FieldCaption("Vendor Item No. (internal)"), INPRICATLine_PT."Vendor Item No. (internal)")
             end else begin
                 TempPurchaseLine_LTT.Init();
                 TempPurchaseLine_LTT.Type := TempPurchaseLine_LTT.Type::Item;
+                if INPRICATLine_PT."Item No. (internal)" <> '' then
+                    TempPurchaseLine_LTT."No." := INPRICATLine_PT."Item No. (internal)";
                 TempPurchaseLine_LTT."Document Type" := TempPurchaseLine_LTT."Document Type"::Order;
 
                 TempPurchaseLine_LTT."Vendor Item No." := INPRICATLine_PT."Vendor Item No. (internal)";
@@ -1411,8 +1438,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 Item_LT."Country/Region of Origin Code" := INPRICATLine_PT."Country of Origin Code (int.)";
                 Item_LT."Tariff No." := INPRICATLine_PT."Tariff No.";
 
-
                 Item_LT.Modify();
+                OnAfterProcessInPricatLineForItemItemModify(INPRICATLine_PT, Item_LT, Vendor_LT);
             end;
 
             INPRICATLine_PT."Item No. (internal)" := Item_LT."No.";
@@ -1425,6 +1452,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             Item_LT.Modify();
             OnAfterProcessINPricatLineForItem(INPRICATLine_PT, Item_LT);
         end;
+        OnAfterProcessINPricatLineForItem2(INPRICATLine_PT);
     end;
 
     procedure FillAssocTables(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; Item_PT: Record Item)
@@ -1437,6 +1465,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         Vendor_LT: Record Vendor;
         CreateVariants_LC: Codeunit "BET FN Create Vrnts And More";
         CodeBuffer_L: Code[10];
+        SkipEanInsert: Boolean;
     begin
         //Neue Funktion für EAN-Anlage
         EAN_LT.Init();
@@ -1474,6 +1503,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         EAN_LT."From EDI Import" := true;
 
         if not ColoursAssigned_LT.Get(Item_PT."No.", INPRICATLine_PT."Colour (internal)") then begin
+            OnAfterFillAssocTablesGetColoursAssigned(INPRICATLine_PT, Item_PT, ColoursAssigned_LT);
             ColoursAssigned_LT.Init();
             ColoursAssigned_LT.Validate("Item No.", Item_PT."No.");
             ColoursAssigned_LT."Colour Code" := INPRICATLine_PT."Colour (internal)";
@@ -1514,12 +1544,17 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         EAN_LT."Variant Code" := CodeBuffer_L;
 
-        EAN_LT.Insert(true);
+        SkipEanInsert := false;
+        OnBeforeFillAssocTablesInsertEAN(INPRICATLine_PT, EAN_LT, SkipEanInsert);
+        if not SkipEanInsert then begin
+            EAN_LT.Insert(true);
 
-        INPRICATLine_PT."Variant Code (internal)" := EAN_LT."Variant Code";
-        INPRICATLine_PT."EAN created" := true;
-        INPRICATLine_PT."EAN Creation Date" := WorkDate();
-        INPRICATLine_PT."EAN Creation Time" := Time();
+            INPRICATLine_PT."Variant Code (internal)" := EAN_LT."Variant Code";
+            INPRICATLine_PT."EAN created" := true;
+            INPRICATLine_PT."EAN Creation Date" := WorkDate();
+            INPRICATLine_PT."EAN Creation Time" := Time();
+        end;
+
         OnAfterCreateVariant(INPRICATLine_PT);
         //Funktion zur Anlage von VK-Preisen zu implementieren
         UpdatePriceTables(INPRICATLine_PT);
@@ -1530,9 +1565,13 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         EDISetup_LT: Record "BET FN EDI Setup";
         FashionSetup_LT: Record "BET FN Fashion Setup";
         SeasonColour_LT: Record "BET FN Season Colour";
+        IsHandled: Boolean;
     begin
         //Funktion zur Aktualisierung der Saison auf der Artikelfarbe...
         //Aktualisierung findet nur dann statt, wenn Haken im EDI Setup "Create Master Data" gesetzt ist...
+        OnBeforeUpdateItemColourAssignedSeason(INPRICATLine_PT, IsHandled);
+        if IsHandled then
+            exit;
 
         EDISetup_LT.Get();
         if not EDISetup_LT."Create Master Data" then
@@ -1563,6 +1602,9 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         Date_L: Date;
         IsHandled: Boolean;
     begin
+        OnBeforeUpdatePriceTables(INPRICATLine_PT, IsHandled);
+        if IsHandled then
+            exit;
         // Create or update prices
 
         EDISetup_LT.Get();
@@ -1704,7 +1746,9 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
     end;
 
-    procedure CreateDirectUnitCostForNewVariantV16(BETFNEDISetup: Record "BET FN EDI Setup"; ItemNo: Code[20]; VariantCode: Code[10]; UOM: Code[10]; CurrencyCode: Code[10]; VendorNo: Code[10]; StartingDate: Date; PurchPrice: Decimal; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
+    procedure CreateDirectUnitCostForNewVariantV16(BETFNEDISetup: Record "BET FN EDI Setup"; ItemNo: Code[20]; VariantCode: Code[10]; UOM: Code[10]; CurrencyCode: Code[10]; VendorNo: Code[10]; StartingDate: Date; PurchPrice: Decimal; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20];
+                                                                                                                                                                                                                                                               BETFNSourceLineNo: Integer;
+                                                                                                                                                                                                                                                               BETFNSourceId: Guid)
     var
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
@@ -1731,7 +1775,9 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
     end;
 
-    local procedure CreatePurchasePriceListLine(PriceListHeader: Record "Price List Header"; BETFNEDISetup: Record "BET FN EDI Setup"; ItemNo: Code[20]; VariantCode: Code[10]; UOM: Code[10]; CurrencyCode: Code[10]; VendorNo: Code[10]; StartingDate: Date; PurchPrice: Decimal; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
+    local procedure CreatePurchasePriceListLine(PriceListHeader: Record "Price List Header"; BETFNEDISetup: Record "BET FN EDI Setup"; ItemNo: Code[20]; VariantCode: Code[10]; UOM: Code[10]; CurrencyCode: Code[10]; VendorNo: Code[10]; StartingDate: Date; PurchPrice: Decimal; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20];
+                                                                                                                                                                                                                                                                                                         BETFNSourceLineNo: Integer;
+                                                                                                                                                                                                                                                                                                         BETFNSourceId: Guid)
     var
         PriceListLine: Record "Price List Line";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
@@ -1770,7 +1816,9 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                             );
     end;
 
-    local procedure CreatePurchasePriceListHeader(var PriceListHeader: Record "Price List Header"; BETFNEDISetup: Record "BET FN EDI Setup"; CurrencyCode: Code[10]; VendorNo: Code[10]; StartingDate: Date; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
+    local procedure CreatePurchasePriceListHeader(var PriceListHeader: Record "Price List Header"; BETFNEDISetup: Record "BET FN EDI Setup"; CurrencyCode: Code[10]; VendorNo: Code[10]; StartingDate: Date; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20];
+                                                                                                                                                                                                                                  BETFNSourceLineNo: Integer;
+                                                                                                                                                                                                                                  BETFNSourceId: Guid)
     var
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
         PriceListManagement: Codeunit "Price List Management";
@@ -1843,7 +1891,14 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         PriceListHeader.Modify();
     end;
 
-    procedure CreateSalesPriceForNewVariantV16(BETFNEDISetup: Record "BET FN EDI Setup"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date; GrSalesPrice: Decimal; SuggestedRetailPrice: Decimal; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
+    procedure CreateSalesPriceForNewVariantV16(BETFNEDISetup: Record "BET FN EDI Setup"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
+                                                                                                                                                                                                  StartingDate: Date;
+                                                                                                                                                                                                  GrSalesPrice: Decimal;
+                                                                                                                                                                                                  SuggestedRetailPrice: Decimal;
+                                                                                                                                                                                                  BETFNSourceType: Enum "BET FN Price List Source Type";
+                                                                                                                                                                                                  BETFNSourceNo: Code[20];
+                                                                                                                                                                                                  BETFNSourceLineNo: Integer;
+                                                                                                                                                                                                  BETFNSourceId: Guid)
     var
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
@@ -1866,7 +1921,11 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     end;
 
     local procedure CreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; BETFNEDISetup: Record "BET FN EDI Setup"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
-                                               StartingDate: Date; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
+                                                                                                                                                                                       StartingDate: Date;
+                                                                                                                                                                                       BETFNSourceType: Enum "BET FN Price List Source Type";
+                                                                                                                                                                                       BETFNSourceNo: Code[20];
+                                                                                                                                                                                       BETFNSourceLineNo: Integer;
+                                                                                                                                                                                       BETFNSourceId: Guid)
     var
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
         PriceListManagement: Codeunit "Price List Management";
@@ -1938,7 +1997,14 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         OnAfterCreateSalesPriceListHeader(PriceListHeader, BETFNEDISetup, CurrencyCode, PriceSourceType, SourceNo, StartingDate);
     end;
 
-    local procedure CreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date; GrSalesPrice: Decimal; SuggestedRetailPrice: Decimal; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
+    local procedure CreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
+                                                                                                                                                                                                   StartingDate: Date;
+                                                                                                                                                                                                   GrSalesPrice: Decimal;
+                                                                                                                                                                                                   SuggestedRetailPrice: Decimal;
+                                                                                                                                                                                                   BETFNSourceType: Enum "BET FN Price List Source Type";
+                                                                                                                                                                                                   BETFNSourceNo: Code[20];
+                                                                                                                                                                                                   BETFNSourceLineNo: Integer;
+                                                                                                                                                                                                   BETFNSourceId: Guid)
     var
         CustomerPriceGroup: Record "Customer Price Group";
         PriceListLine: Record "Price List Line";
@@ -2096,22 +2162,28 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; var Description: Text[250]; BETFNEDISetup: Record "BET FN EDI Setup"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date);
+    local procedure OnBeforeCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; var Description: Text[250]; BETFNEDISetup: Record "BET FN EDI Setup"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
+                                                                                                                                                                                                                           StartingDate: Date);
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCreateSalesPriceListHeaderPriceListType(var PriceListHeader: Record "Price List Header"; Description: Text[250]; BETFNEDISetup: Record "BET FN EDI Setup"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date);
+    local procedure OnCreateSalesPriceListHeaderPriceListType(var PriceListHeader: Record "Price List Header"; Description: Text[250]; BETFNEDISetup: Record "BET FN EDI Setup"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
+                                                                                                                                                                                                                              StartingDate: Date);
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; BETFNEDISetup: Record "BET FN EDI Setup"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date);
+    local procedure OnAfterCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; BETFNEDISetup: Record "BET FN EDI Setup"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
+                                                                                                                                                                                              StartingDate: Date);
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date; GrSalesPrice: Decimal; SuggestedRetailPrice: Decimal; var IsHandled: Boolean);
+    local procedure OnBeforeCreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
+                                                                                                                                                                                                           StartingDate: Date;
+                                                                                                                                                                                                           GrSalesPrice: Decimal;
+                                                                                                                                                                                                           SuggestedRetailPrice: Decimal; var IsHandled: Boolean);
     begin
     end;
 
@@ -2166,7 +2238,9 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateDirectUnitCostForNewVariantV16(BETFNEDISetup: Record "BET FN EDI Setup"; ItemNo: Code[20]; VariantCode: Code[10]; UOM: Code[10]; CurrencyCode: Code[10]; VendorNo: Code[10]; StartingDate: Date; PurchPrice: Decimal; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid; var IsHandled: Boolean)
+    local procedure OnBeforeCreateDirectUnitCostForNewVariantV16(BETFNEDISetup: Record "BET FN EDI Setup"; ItemNo: Code[20]; VariantCode: Code[10]; UOM: Code[10]; CurrencyCode: Code[10]; VendorNo: Code[10]; StartingDate: Date; PurchPrice: Decimal; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20];
+                                                                                                                                                                                                                                                                             BETFNSourceLineNo: Integer;
+                                                                                                                                                                                                                                                                             BETFNSourceId: Guid; var IsHandled: Boolean)
     begin
     end;
 
@@ -2193,6 +2267,76 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnProcessInPricatLineOnBeforeDeleteINPRICATLLines(BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckINPRICATLine(var INPRICATHeader_PT: Record "BET FN IN PRICAT Header"; var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var ReturnValue: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckFields(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var ReturnValue: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckFieldsEdiPartnerGet(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var EDIPartner_LT: Record "BET FN EDI Partner")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateConversions(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var ReturnValue: Text[250]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateConversionsColourConversation(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; Vendor_LT: Record Vendor; EDIPartner_LT: Record "BET FN EDI Partner"; var ApplyColourConversion: Boolean; var ReturnValue: Text[250]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateConversionsSizeConversation(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var EDISizeConversion_LT: Record "BET FN EDI Size Conversion"; EDIItemCatConversion_LT: Record "BET FN EDI Item Category Conv")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessInPricatLineForItemCheckCreateMasterData(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterProcessInPricatLineForItemItemModify(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var Item_LT: Record Item; Vendor_LT: Record Vendor)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterProcessINPricatLineForItem2(var INPRICATLine_PT: Record "BET FN IN PRICAT Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFillAssocTablesGetColoursAssigned(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; Item_PT: Record Item; var ColoursAssigned_LT: Record "BET FN Colours Assigned")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFillAssocTablesCreateNewVariant(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; ItemNo: Code[20]; VariantCode: Code[10])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFillAssocTablesInsertEAN(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; EAN_PT: Record "BET FN EAN"; var SkipEanInsert: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateItemColourAssignedSeason(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdatePriceTables(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var IsHandled: Boolean)
     begin
     end;
 }

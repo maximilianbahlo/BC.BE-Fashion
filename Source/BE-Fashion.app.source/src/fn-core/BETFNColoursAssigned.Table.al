@@ -313,6 +313,7 @@ table 5079216 "BET FN Colours Assigned"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         SeasonColour_LT: Record "BET FN Season Colour";
         ColourAllocationToDefaultItemNotAllowedErr: Label 'It is not allowed to allocate Colour to Default Item.';
+        SkipInsertSeasonColour: Boolean;
     begin
         Item_GT.Get("Item No.");
         if Item_GT."BET FN Identification Nos Type" = Item_GT."BET FN Identification Nos Type"::Default then
@@ -322,13 +323,17 @@ table 5079216 "BET FN Colours Assigned"
 
         FashionSetup_LT.Get();
         if FashionSetup_LT."Use Colour Seasons" then begin
-            Item_GT.TestField("BET FN Season");
-            if not SeasonColour_LT.Get("Item No.", "Colour Code", Item_GT."BET FN Season") then begin
-                SeasonColour_LT.Init();
-                SeasonColour_LT."Item No." := "Item No.";
-                SeasonColour_LT."Colour Code" := "Colour Code";
-                SeasonColour_LT."Season Code" := Item_GT."BET FN Season";
-                SeasonColour_LT.Insert();
+            SkipInsertSeasonColour := false;
+            OnBeforeOnInsertInsertSeasonColour(Rec, Item_GT, SkipInsertSeasonColour);
+            if not SkipInsertSeasonColour then begin
+                Item_GT.TestField("BET FN Season");
+                if not SeasonColour_LT.Get("Item No.", "Colour Code", Item_GT."BET FN Season") then begin
+                    SeasonColour_LT.Init();
+                    SeasonColour_LT."Item No." := "Item No.";
+                    SeasonColour_LT."Colour Code" := "Colour Code";
+                    SeasonColour_LT."Season Code" := Item_GT."BET FN Season";
+                    SeasonColour_LT.Insert();
+                end;
             end;
         end;
 
@@ -409,6 +414,11 @@ table 5079216 "BET FN Colours Assigned"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeStatisticColourCodeOnValidate(var BETFNColoursAssigned: Record "BET FN Colours Assigned"; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOnInsertInsertSeasonColour(Rec: Record "BET FN Colours Assigned"; Item_GT: Record Item; var SkipInsertSeasonColour: Boolean)
     begin
     end;
 }
