@@ -169,9 +169,9 @@ page 5232648 "BET FN Process Chain Subpage"
     var
         ProcessChainLbl: Label 'Process Chain';
         StyleConfirmedDate_G: Text;
-        StyleActionDesc_G: Text[30];
-        StyleDueDate_G: Text[30];
-        StyleStartDate_G: Text[30];
+        StyleActionDesc_G: Text;
+        StyleDueDate_G: Text;
+        StyleStartDate_G: Text;
 
     procedure SetStyleDueDate(): Text
     begin

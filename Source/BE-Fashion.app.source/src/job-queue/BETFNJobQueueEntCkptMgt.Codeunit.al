@@ -49,26 +49,6 @@ codeunit 5407710 "BET FN Job Queue Ent Ckpt Mgt"
         // if JobQueueEntryCockpit_PT.FindFirst() then;
     end;
 
-    local procedure CreateLine(var JobQueueEntryCockpit_PT: Record "BET FN Job Queue Entry Cockpit"; var JobQueueEntry_PT: Record "Job Queue Entry"; CompanyName_P: Text[30]; Indentation_P: Integer)
-    begin
-        JobQueueEntryCockpit_PT.Init();
-        JobQueueEntryCockpit_PT.Company := CompanyName_P;
-        JobQueueEntryCockpit_PT.Indentation := Indentation_P;
-
-        if JobQueueEntryCockpit_PT.Indentation = 0 then begin
-            JobQueueEntryCockpit_PT.ID := JobQueueEntry_PT.ID;
-            JobQueueEntryCockpit_PT.Description := JobQueueEntry_PT.Description;
-            JobQueueEntryCockpit_PT."Job Queue Category Code" := JobQueueEntry_PT."Job Queue Category Code";
-        end;
-
-        if JobQueueEntryCockpit_PT.Indentation = 1 then begin
-            JobQueueEntryCockpit_PT.TransferFields(JobQueueEntry_PT);
-            JobQueueEntryCockpit_PT.Description := '';
-        end;
-
-        JobQueueEntryCockpit_PT.Insert();
-    end;
-
     procedure StartSetStatus(var JobQueueEntryCockpit_PT: Record "BET FN Job Queue Entry Cockpit"; var JobQueueEntryCockpitFilter_PT: Record "BET FN Job Queue Entry Cockpit"; NewStatus: Option Ready,"In Process",Error,"On Hold",Finished; GUIDFilter_P: Text)
     var
         JobQueueEntryCockpitMgt_LC: Codeunit "BET FN Job Queue Ent Ckpt Mgt";
@@ -102,14 +82,6 @@ codeunit 5407710 "BET FN Job Queue Ent Ckpt Mgt"
 
         SetStatusValue(JobQueueEntry_LT, NewStatus);
         JobQueueEntry_LT.Modify();
-
-    end;
-
-    local procedure ClearServiceValues(var JobQueueEntryCockpit_PT: Record "BET FN Job Queue Entry Cockpit")
-    begin
-        JobQueueEntryCockpit_PT."User Session Started" := 0DT;
-        JobQueueEntryCockpit_PT."User Service Instance ID" := 0;
-        JobQueueEntryCockpit_PT."User Session ID" := 0;
 
     end;
 

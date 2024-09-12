@@ -240,7 +240,7 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
     var
         DimMgt_LC: Codeunit DimensionManagement;
     begin
-        DimMgt_LC.ShowDimensionSet("Dimension Set ID", StrSubstNo('%1 %2 %3', TableCaption(), "Document No.", "Line No."));
+        DimMgt_LC.ShowDimensionSet("Dimension Set ID", CopyStr(StrSubstNo('%1 %2 %3', TableCaption(), "Document No.", "Line No."), 1, 250));
     end;
 
     procedure CalcCosts()
@@ -248,12 +248,11 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
         ItemJnlLine: Record "Item Journal Line";
         UnknownEntryTypeErr: Label 'Unknown Entry Type.';
     begin
-        // Fashion beterna SFI 11.06.18 1118
         TestField("Item No.");
 
 
         ItemJnlLine.Init();
-        //ItemJnlLine."Posting Date" := ."Posting Date";
+
         case "Entry Type" of
             "Entry Type"::"Positive Adjmt.":
                 ItemJnlLine."Entry Type" := ItemJnlLine."Entry Type"::"Positive Adjmt.";

@@ -34,7 +34,7 @@ table 5138688 "BET FN Process Chain Header"
         {
             Caption = 'Description';
         }
-        field(3; "No. Series"; Code[10])
+        field(3; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
         }

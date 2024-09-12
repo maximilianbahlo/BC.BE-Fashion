@@ -4,9 +4,6 @@
 /// </summary>
 table 5079254 "BET FN Order Correction Buffer"
 {
-    // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-
     Caption = 'Order Correction Buffer';
     DataClassification = CustomerContent;
 

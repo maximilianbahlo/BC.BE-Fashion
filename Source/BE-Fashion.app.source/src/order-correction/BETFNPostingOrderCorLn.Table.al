@@ -4,13 +4,6 @@
 /// </summary>
 table 5079309 "BET FN Posting Order Cor Ln"
 {
-    // BEDAV USC 13.05.14 Colour Text => Colour Description
-    //                    Substitute Colour Text => Substitute Colour Description
-    // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
-    // BEDAV USC 22.07.15 Description: Text30 => Text50
-    //                    Description 2: Text30 => Text50
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-
     Caption = 'Post. Order Correction Line';
     DataClassification = CustomerContent;
 

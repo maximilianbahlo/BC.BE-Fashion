@@ -4,11 +4,6 @@
 /// </summary>
 table 5407653 "BET FN Logistic Correction Hdr"
 {
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna MTH 15.08.18 div. Optimierungen #1186
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 2 No. Series
-    // beterna THK 05.05.20 - Validierung in "Location Code" gekürzt - stellplatzgeführte Lagerorte möglich
-
     Caption = 'Logistic Correction Header';
     DrillDownPageId = "BET FN Logistic Corrections";
     LookupPageId = "BET FN Logistic Corrections";
@@ -209,11 +204,6 @@ table 5407653 "BET FN Logistic Correction Hdr"
         {
         }
     }
-
-    fieldgroups
-    {
-    }
-
     trigger OnDelete()
     var
         LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
@@ -240,10 +230,8 @@ table 5407653 "BET FN Logistic Correction Hdr"
         "Document Date" := WorkDate();
         "Posting Date" := WorkDate();
 
-        //beterna MTH 15.08.18...
         FashionSetup_GT.TestField("Logistic Corr. Reason Code");
         FashionSetup_GT.TestField("Logistic Corr. PostingGroup");
-        //...beterna MTH 15.08.18
 
         "Reason Code" := FashionSetup_GT."Logistic Corr. Reason Code";
         "Gen. Bus. Posting Group" := FashionSetup_GT."Logistic Corr. PostingGroup";
@@ -281,7 +269,7 @@ table 5407653 "BET FN Logistic Correction Hdr"
 
     end;
 
-    local procedure UpdateLines(ChangedFieldName_P: Text[100]; AskQuestion_P: Boolean)
+    local procedure UpdateLines(ChangedFieldName_P: Text; AskQuestion_P: Boolean)
     var
         LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
         ConfirmManagement: Codeunit "Confirm Management";
@@ -329,7 +317,7 @@ table 5407653 "BET FN Logistic Correction Hdr"
         OldDimSetID_L: Integer;
     begin
         OldDimSetID_L := "Dimension Set ID";
-        "Dimension Set ID" := DimMgt_LC.EditDimensionSet("Dimension Set ID", StrSubstNo('%1 %2', TableCaption(), "No."),
+        "Dimension Set ID" := DimMgt_LC.EditDimensionSet("Dimension Set ID", CopyStr(StrSubstNo('%1 %2', TableCaption(), "No."), 1, 250),
                                                           "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code");
 
         if OldDimSetID_L <> "Dimension Set ID" then begin

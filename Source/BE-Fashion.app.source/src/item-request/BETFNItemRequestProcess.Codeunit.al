@@ -210,19 +210,7 @@ codeunit 5079298 "BET FN Item Request Process"
     end;
 
     local procedure CreateTransferLine(var TransferHeader: Record "Transfer Header"; var TransferLine: Record "Transfer Line"; var BETFNItemRequestLine: Record "BET FN Item Request Line"; IsForwarding: Boolean)
-    var
-        ShippedQuantity: Decimal;
-        NextLineNo: Integer;
     begin
-        TransferLine.Reset();
-        TransferLine.SetRange("Document No.", TransferHeader."No.");
-        TransferLine.SetRange("Transfer-from Code", TransferHeader."Transfer-from Code");
-        TransferLine.SetRange("Transfer-to Code", TransferHeader."Transfer-to Code");
-        if TransferLine.FindLast() then
-            NextLineNo := TransferLine."Line No." + 10000
-        else
-            NextLineNo := 10000;
-
         TransferLine.Init();
         TransferLine.Validate("Document No.", TransferHeader."No.");
         TransferLine."Line No." := BETFNItemRequestLine."Line No.";

@@ -4,13 +4,6 @@
 /// </summary>
 table 5079261 "BET FN Order Correction Header"
 {
-    // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
-    // BEDAV SF 22.02.16 new field 50
-    // BEDAV SF 04.03.16 Debitorfilter von FlowFilter auf normales Feld,Debitorfilter Text 100 u. kein ValidateTable Relation,
-    //                   Shipment Date Filter von FlowFilter auf normales Feld
-    // beterna CLI 11.03.19 Code-Isolierung: Variable in Trigger "Shipment Date Filter - OnValidate" angepasst (COD41 -> COD5079428)
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 5 No. Series
-
     Caption = 'Order Correction Header';
     DrillDownPageId = "BET FN Order Correction List";
     LookupPageId = "BET FN Order Correction List";
@@ -143,8 +136,6 @@ table 5079261 "BET FN Order Correction Header"
         {
             Caption = 'Customer Filter';
             TableRelation = Customer;
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
         }
         field(16; "Shipment Date Filter"; Text[30])
@@ -155,10 +146,9 @@ table 5079261 "BET FN Order Correction Header"
             var
                 TextManagement_LC: Codeunit "BET FN Text Mgt Functions";
             begin
-                // BEDAV SF 04.03.16...
-                // ApplicationManagement_LC.MakeDateFilter("Shipment Date Filter");
-                TextManagement_LC.CreateDateFilter_FN("Shipment Date Filter");  // beterna CLI 11.03.19
-                // ...BEDAV bf SF 04.03.16
+#pragma warning disable AA0139
+                TextManagement_LC.CreateDateFilter_FN("Shipment Date Filter");
+#pragma warning restore AA0139
             end;
         }
         field(19; "New Shipment Date"; Date)

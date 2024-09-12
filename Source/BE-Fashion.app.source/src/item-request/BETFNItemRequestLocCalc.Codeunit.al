@@ -17,6 +17,7 @@ codeunit 5079301 "BET FN Item Request Loc Calc" implements "BET FN Item Request 
         ImmediateAvailableQty: Decimal;
         LocationFilter: Text;
     begin
+
         BETFNItemRequestSetup.Get();
         if BETFNItemRequestSetup."Availability Location Group" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Item Request Setup", BETFNItemRequestSetup.FieldNo("Availability Location Group"));
@@ -26,10 +27,14 @@ codeunit 5079301 "BET FN Item Request Loc Calc" implements "BET FN Item Request 
         // find location with highest availability that has not rejected a transfer order
         Location.Reset();
         Location.SetFilter(Code, LocationFilter);
+
+        HighestAvailability := 0;
+
         if Location.FindSet() then
             repeat
                 if (Location.Code <> BETFNItemRequestLine."Location Code") and (Location.Code <> BETFNItemRequestLine."Transfer-from Code") then begin // skip own location and current transfer-from
                     ImmediateAvailableQty := GetAvailabilityForLocation(BETFNItemRequestLine, Location.Code);
+
                     if (ImmediateAvailableQty > HighestAvailability) and ItemVariantNotRejectedFromLocation(BETFNItemRequestLine, Location.Code, BETFNItemRequestSetup."Rejection Date Formula") then begin
                         HighestAvailability := ImmediateAvailableQty;
                         LocationWithHighestAvailability := Location.Code;

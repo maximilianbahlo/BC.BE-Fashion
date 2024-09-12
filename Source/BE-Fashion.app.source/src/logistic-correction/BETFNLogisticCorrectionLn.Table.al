@@ -4,13 +4,6 @@
 /// </summary>
 table 5407654 "BET FN Logistic Correction Ln"
 {
-    // BEDAV SCH ASH 160125 : Basiseinheit von Artikel übernehmen
-    // BEDAV FD 29.04.16  - Feldlänge neues Farbdatenmodell Code10 --> Code35
-    // BEDAV USC 19.01.17 - Feldlänge von Colour Text Text30=>Text50 (#823)
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna SFI 11.06.18 1118 Unit Cost, new fkt.CalcCosts
-    // beterna MTH 15.08.18 div. Optimierungen #1186
-
     Caption = 'Logistic Correction Line';
     DataClassification = CustomerContent;
 
@@ -37,7 +30,7 @@ table 5407654 "BET FN Logistic Correction Ln"
             var
                 BETFNLogisticCorrectionMgt: Codeunit "BET FN Logistic Correction Mgt";
             begin
-                BETFNLogisticCorrectionMgt.CheckChangeAllowedInLines(Rec,xRec,Rec.FieldNo("Entry Type"));
+                BETFNLogisticCorrectionMgt.CheckChangeAllowedInLines(Rec, xRec, Rec.FieldNo("Entry Type"));
             end;
         }
         field(5; "Item No."; Code[20])
@@ -49,8 +42,8 @@ table 5407654 "BET FN Logistic Correction Ln"
             var
                 Item_LT: Record Item;
             begin
-                if "Item No." <> xRec."Item No." then begin   //beterna MTH 15.08.18 statt: "Item No." = ''
-                    Validate("Variant Code", '');    //beterna MTH 15.08.18
+                if "Item No." <> xRec."Item No." then begin
+                    Validate("Variant Code", '');
 
                     "Item No. 2" := '';
                     "Item Description" := '';
@@ -63,13 +56,13 @@ table 5407654 "BET FN Logistic Correction Ln"
 
                     GetSingleFashionAttributes(Rec);
 
-                    Item_LT.TestField("Base Unit of Measure");    //beterna MTH 15.08.18
-                    "Unit of Measure Code" := Item_LT."Base Unit of Measure";     //### BEDAV SCH ASH 160125
+                    Item_LT.TestField("Base Unit of Measure");
+                    "Unit of Measure Code" := Item_LT."Base Unit of Measure";
 
                     CreateDim(Database::Item, "Item No.",
                               Database::Location, "Location Code");
 
-                    CalcCosts(Rec); // Fashion beterna SFI 11.06.18
+                    CalcCosts(Rec);
                 end;
             end;
         }
@@ -82,7 +75,7 @@ table 5407654 "BET FN Logistic Correction Ln"
             begin
                 VerifyFashionAttributes(Rec, FieldNo("Variant Code"));
                 GetEAN(Rec);
-                CalcCosts(Rec); // Fashion beterna SFI 11.06.18
+                CalcCosts(Rec);
             end;
         }
         field(7; "Location Code"; Code[10])
@@ -94,10 +87,10 @@ table 5407654 "BET FN Logistic Correction Ln"
             var
                 BETFNLogisticCorrectionMgt: Codeunit "BET FN Logistic Correction Mgt";
             begin
-                BETFNLogisticCorrectionMgt.CheckChangeAllowedInLines(Rec,xRec,Rec.FieldNo("Location Code"));
+                BETFNLogisticCorrectionMgt.CheckChangeAllowedInLines(Rec, xRec, Rec.FieldNo("Location Code"));
                 CreateDim(Database::Item, "Item No.",
                           Database::Location, "Location Code");
-                CalcCosts(Rec); // Fashion beterna SFI 11.06.18
+                CalcCosts(Rec);
             end;
         }
         field(8; Quantity; Decimal)
@@ -249,7 +242,7 @@ table 5407654 "BET FN Logistic Correction Ln"
             var
                 BETFNLogisticCorrectionMgt: Codeunit "BET FN Logistic Correction Mgt";
             begin
-                BETFNLogisticCorrectionMgt.CheckChangeAllowedInLines(Rec,xRec,Rec.FieldNo("Gen. Bus. Posting Group"));
+                BETFNLogisticCorrectionMgt.CheckChangeAllowedInLines(Rec, xRec, Rec.FieldNo("Gen. Bus. Posting Group"));
             end;
         }
         field(21; "Unit Cost (LCY)"; Decimal)
@@ -299,7 +292,7 @@ table 5407654 "BET FN Logistic Correction Ln"
             var
                 Item_LT: Record Item;
             begin
-                //SCH AxS 14.03.16... Es wird immer mit der Basiseinheit des Artikels gearbeitet
+                // Es wird immer mit der Basiseinheit des Artikels gearbeitet
                 TestField("Item No.");
                 Item_LT.Get("Item No.");
                 TestField("Unit of Measure Code", Item_LT."Base Unit of Measure");
@@ -314,7 +307,6 @@ table 5407654 "BET FN Logistic Correction Ln"
 
             trigger OnValidate()
             begin
-                // beterna THK 06.05.20
                 if "Zone Code" <> xRec."Zone Code" then
                     "Bin Code" := '';
             end;
@@ -332,7 +324,6 @@ table 5407654 "BET FN Logistic Correction Ln"
             var
                 Bin_LT: Record Bin;
             begin
-                // beterna THK 06.05.20
                 if "Bin Code" <> xRec."Bin Code" then
                     if Bin_LT.Get("Location Code", "Bin Code") then
                         "Zone Code" := Bin_LT."Zone Code";
@@ -376,7 +367,6 @@ table 5407654 "BET FN Logistic Correction Ln"
 
     trigger OnInsert()
     begin
-        //beterna MTH 15.08.18...
         GetHeader();
 
         LogisticCorrectionHeader_GT.TestField("Gen. Bus. Posting Group");
@@ -387,7 +377,6 @@ table 5407654 "BET FN Logistic Correction Ln"
         "Reason Code" := LogisticCorrectionHeader_GT."Reason Code";
         "Gen. Bus. Posting Group" := LogisticCorrectionHeader_GT."Gen. Bus. Posting Group";
         "Posting Date" := LogisticCorrectionHeader_GT."Posting Date";
-        //...beterna CM MTH 15.08.18
     end;
 
     var
@@ -504,7 +493,6 @@ table 5407654 "BET FN Logistic Correction Ln"
 
         if (LogisticCorrectionLine_PT."Variant Code" = '') then
             exit;
-        //BEDAV SF 22.02.16...
         if EAN_LT.GetEAN_FN(LogisticCorrectionLine_PT."Item No.", LogisticCorrectionLine_PT."Variant Code", EAN_LT) then
             LogisticCorrectionLine_PT."EAN-Code" := EAN_LT.Code
 
@@ -523,7 +511,7 @@ table 5407654 "BET FN Logistic Correction Ln"
     begin
         "Dimension Set ID" :=
           DimMgt_LC.EditDimensionSet(
-            "Dimension Set ID", StrSubstNo('%1 %2 %3', TableCaption(), "Document No.", "Line No."),
+            "Dimension Set ID", CopyStr(StrSubstNo('%1 %2 %3', TableCaption(), "Document No.", "Line No."), 1, 250),
             "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code");
     end;
 
@@ -552,7 +540,6 @@ table 5407654 "BET FN Logistic Correction Ln"
         ItemJnlLine: Record "Item Journal Line";
         UnknownEntryTypeErr: Label 'Unknown Entry Type.';
     begin
-        // Fashion beterna SFI 11.06.18 1118
         if LogisticCorrectionLine_PT."Item No." = '' then
             exit;
 

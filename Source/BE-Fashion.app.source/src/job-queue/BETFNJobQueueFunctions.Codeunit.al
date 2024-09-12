@@ -65,6 +65,8 @@ codeunit 5232579 "BET FN Job Queue Functions"
         NoOfExtraDays: Integer;
         StartingWeekDay: Integer;
     begin
+        NoOfExtraDays := 0;
+
         JobQueueEntry.TestField(JobQueueEntry."Recurring Job");
         RunOnDate[1] := JobQueueEntry."Run on Mondays";
         RunOnDate[2] := JobQueueEntry."Run on Tuesdays";

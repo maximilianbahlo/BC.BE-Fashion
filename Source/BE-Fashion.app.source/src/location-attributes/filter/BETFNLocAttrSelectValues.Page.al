@@ -2,9 +2,10 @@ page 5138665 "BET FN Loc Attr Select Values"
 {
     Caption = 'Select Location Attribute Value';
     DataCaptionExpression = '';
-    PageType = StandardDialog;
+    PageType = List;
     SourceTable = "BET FN Loc Attr Value";
-    ApplicationArea = "Basic, Suite";
+    ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

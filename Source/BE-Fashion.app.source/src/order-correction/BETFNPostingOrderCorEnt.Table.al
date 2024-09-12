@@ -4,14 +4,6 @@
 /// </summary>
 table 5079263 "BET FN Posting Order Cor Ent"
 {
-    // BEDAV USC 13.05.14 Colour Text => Colour Description
-    //                    Substitute Colour Text => Substitute Colour Description
-    // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer ³bernommen
-    // BEDAV USC 22.07.15 Description: Text30 => Text50
-    //                    Description 2: Text30 => Text50
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna USC 03.07.17 OptionCaption ENU vom Feld Source Document Type korrigiert (#948)
-
     Caption = 'Order Correction Entry';
     DataClassification = CustomerContent;
 
@@ -196,7 +188,7 @@ table 5079263 "BET FN Posting Order Cor Ent"
         {
             Caption = 'Substitute Item No. 2';
         }
-        field(56; "Substitute Item Description"; Text[50])
+        field(56; "Substitute Item Description"; Text[100])
         {
             Caption = 'Substitute Item Description';
         }

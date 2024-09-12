@@ -1283,7 +1283,7 @@ page 5138672 "BET FN Ingredient Card"
 
     local procedure GetPriceActionText(PriceType: Enum "Price Type"): Text
     var
-        PriceListLine: Record "Price List Line";
+        PriceListLine: Record "Price List Line"; 
         PriceAssetList: Codeunit "Price Asset List";
         PriceUXManagement: Codeunit "Price UX Management";
         AmountType: Enum "Price Amount Type";
@@ -1296,4 +1296,3 @@ page 5138672 "BET FN Ingredient Card"
         exit(ViewExistingTxt);
     end;
 }
-

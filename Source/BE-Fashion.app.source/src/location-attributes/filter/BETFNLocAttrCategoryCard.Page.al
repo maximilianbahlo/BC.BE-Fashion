@@ -5,7 +5,8 @@ page 5079408 "BET FN Loc Attr Category Card"
     PageType = Card;
     RefreshOnActivate = true;
     SourceTable = "BET FN Location Attr Category";
-    ApplicationArea = "Basic, Suite";
+    ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

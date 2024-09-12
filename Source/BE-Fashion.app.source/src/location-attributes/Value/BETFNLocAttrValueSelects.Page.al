@@ -6,7 +6,7 @@ page 5079397 "BET FN Loc Attr Value Selects"
     PageType = ListPart;
     SourceTable = "BET FN Loc Attr Value Select";
     SourceTableTemporary = true;
-    ApplicationArea = "Basic, Suite";
+    ApplicationArea = All;
 
     layout
     {
@@ -54,8 +54,7 @@ page 5079397 "BET FN Loc Attr Value Selects"
                 field(Value; Rec.Value)
                 {
                     Caption = 'Value';
-                    TableRelation = if ("Attribute Type" = const(Option)) "BET FN Loc Attr Value".Value where("Attribute ID" = field("Attribute ID"),
-                                                                                                                Blocked = const(false));
+                    TableRelation = if ("Attribute Type" = const(Option)) "BET FN Loc Attr Value".Value where("Attribute ID" = field("Attribute ID"), Blocked = const(false));
                     ToolTip = 'Specifies the value of the Location attribute.';
 
                     trigger OnValidate()

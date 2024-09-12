@@ -782,6 +782,7 @@ page 5407553 "BET FN Job Queue Statistic"
         Initialised_G := true;
     end;
 
+#pragma warning disable AA0137
     local procedure FieldLookUp(FieldNo_P: Integer; Dimension_P: Integer)
     var
     // JobQueueEntry_LT: Record "Job Queue Entry";
@@ -813,4 +814,6 @@ page 5407553 "BET FN Job Queue Statistic"
 
     end;
 }
+#pragma warning restore AA0137
+
 

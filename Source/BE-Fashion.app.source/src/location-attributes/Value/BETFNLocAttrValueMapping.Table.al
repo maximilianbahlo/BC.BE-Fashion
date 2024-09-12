@@ -65,7 +65,7 @@ table 5079270 "BET FN Loc Attr Value Mapping"
             exit;
 
         LocationAttributeValueMapping := Rec;
-        if LocationAttributeValueMapping.Find() then
+        if not LocationAttributeValueMapping.IsEmpty() then
             LocationAttributeValue.Delete();
     end;
 

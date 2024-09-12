@@ -4,8 +4,6 @@
 /// </summary>
 page 5407658 "BET FN Logistic Correction"
 {
-    // BEDAV FD 29.04.16  LastScanColour_G Code10 -> Code35
-
     ApplicationArea = All;
     UsageCategory = None;
     Caption = 'Logistic Correction';
@@ -108,20 +106,23 @@ page 5407658 "BET FN Logistic Correction"
                             exit;
 
                         Rec.Modify(true);
-                        Barcode_L := Value;
+                        Barcode_L := CopyStr(Value, 1, 20);
 
                         Clear(LogisticCorrectionMgt_LC);
                         LogisticCorrectionMgt_LC.InsertEANFromBarcodeToLogisticCorrDocumentline(Barcode_L, Cancel_G, Rec);
-                        Barcode_L := Value;
-                        LogisticCorrectionMgt_LC.GetLastScanInfo(Rec, Barcode_L,
-                                                                        LastScanItemNo_G,
-                                                                        LastScanItemDescription_G,
-                                                                        LastScanSize_G,
-                                                                        LastScanColour_G,
-                                                                        LastScanColourText_G,
-                                                                        LastEAN_G,
-                                                                        QtyScannedLastSKU_G,
-                                                                        QtyTotalScanned_G);
+                        Barcode_L := CopyStr(Value, 1, 20);
+                        LogisticCorrectionMgt_LC.GetLastScanInfo(
+                            Rec,
+                            Barcode_L,
+                            LastScanItemNo_G,
+                            LastScanItemDescription_G,
+                            LastScanSize_G,
+                            LastScanColour_G,
+                            LastScanColourText_G,
+                            LastEAN_G,
+                            QtyScannedLastSKU_G,
+                            QtyTotalScanned_G
+                        );
                         Cancel_G := false;
                         CurrPage.BETFNScanField.Focus();
                     end;
@@ -363,8 +364,8 @@ page 5407658 "BET FN Logistic Correction"
         LastScanColour_G: Code[35];
         QtyScannedLastSKU_G: Decimal;
         QtyTotalScanned_G: Decimal;
-        LastScanColourText_G: Text[50];
-        LastScanItemDescription_G: Text[50];
+        LastScanColourText_G: Text[100];
+        LastScanItemDescription_G: Text[100];
 
 }
 

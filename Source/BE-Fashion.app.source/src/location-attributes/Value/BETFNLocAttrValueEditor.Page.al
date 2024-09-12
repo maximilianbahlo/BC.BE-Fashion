@@ -3,7 +3,7 @@ page 5079392 "BET FN Loc Attr Value Editor"
     Caption = 'Location Attribute Values';
     PageType = StandardDialog;
     SourceTable = Location;
-    ApplicationArea = "Basic, Suite";
+    ApplicationArea = All;
 
     layout
     {

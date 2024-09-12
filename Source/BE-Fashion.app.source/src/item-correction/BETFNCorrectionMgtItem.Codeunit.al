@@ -4,11 +4,6 @@
 /// </summary>
 codeunit 5079311 "BET FN Correction Mgt Item"
 {
-    // BEDAV MTH 26.04.13 Permission für geb. Belege gesetzt
-    // Fashion NOS: C/AL-Code entfernt, da keine Artikel-Änderungen zu übernehmen sind, da diese nicht in den jeweiligen Tabellen stehen
-    // FN FL 18.04.16 Artikelkorrektur auf Query umgestellt, so dass diese Fkt. auch in MDM Systemen verwendet werden kann
-    // beterna MTH 15.02.17 Ident Card berücksichtigen
-
     Permissions = tabledata "Item Ledger Entry" = rm,
                   tabledata "Sales Shipment Line" = rm,
                   tabledata "Sales Invoice Line" = rm,
@@ -32,9 +27,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
 
     trigger OnRun()
     begin
-        // FN FL 18.04.16...
         StartItemCorrection('', false);
-        // ... FN FL 18.04.16
     end;
 
     procedure StartItemCorrection(ItemNoFilter_P: Text; AskQuestion_P: Boolean)
@@ -48,8 +41,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         ItemCorrectionSuccessfulMsg: Label 'Item Correction sucessfull.';
         ItemCorrectionTxt: Label 'Item Correction';
     begin
-        // FN FL 18.04.16...
-        // Info:
         //       Für MDM folgende Einrichtung:
         //           Tabelle CorrectionEntryItem_LT in die Verteilung übernehmen, ohnei die Felder "Correction Done,"...
         //           Tabelle Artikel, Feld "To Correct" NICHT in MDM Verteilung aufnehmen
@@ -62,7 +53,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         ItemCorrection_LQ.SetFilter(ItemNo_Filter, ItemNoFilter_P);
         ItemCorrection_LQ.SetRange(CorrectionDone_Filter, false);
         DialogMgt_LC.OpenQueryDialog(ItemCorrectionTxt);
-        if ItemCorrection_LQ.Open() then begin
+        if ItemCorrection_LQ.Open() then
             while ItemCorrection_LQ.Read() do begin
                 DialogMgt_LC.UpdateQueryDialogAsDonut(100);
                 CorrectionEntryItem_LT.Reset();
@@ -83,13 +74,10 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                     until CorrectionEntryItem_LT.Next() = 0;
                 Commit();
             end;
-
-        end;
         DialogMgt_LC.CloseQueryDialog();
 
         if AskQuestion_P then
             Message(ItemCorrectionSuccessfulMsg);
-        // ... FN FL 18.04.16
     end;
 
     procedure CreateEntryLine(var Item_PT: Record Item; FieldNo_P: Integer; OldValue_P: Code[100]; NewValue_P: Code[100])
@@ -193,7 +181,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         BETFNPostedPriceMgtLn: Record "BET FN Posted Price Mgt Ln";
         IsHandled: Boolean;
     begin
-        // FN FL 18.04.16...
         Item_LT.Reset();
         Item_LT.LockTable();
         if not Item_LT.Get(CorrectionEntry_PT."Item No.") then
@@ -204,7 +191,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
 
         Item_LT."BET FN To Correct" := false;
         Item_LT.Modify();
-        // ... FN FL 18.04.16
 
         if (Item_LT."Vendor No." <> '') and
            (Item_LT."BET FN Brand" <> '') and
@@ -945,7 +931,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
             OnAfterCorrectEAN(CorrectionEntry_PT, EAN_LT, Item_LT, ItemVariant);
         end;
 
-        //beterna MTH 15.02.17...
         IsHandled := false;
         OnBeforeCorrectIdentCard(CorrectionEntry_PT, IdentCard_LT, Item_LT, ItemVariant, IsHandled);
         if not IsHandled then begin
@@ -988,7 +973,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                 IdentCard_LT.ModifyAll(Season, Item_LT."BET FN Season");
             OnAfterCorrectIdentCard(CorrectionEntry_PT, IdentCard_LT, Item_LT, ItemVariant);
         end;
-        //...beterna MTH 15.02.17
 
         // Item Variant Description
         IsHandled := false;
@@ -1204,10 +1188,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
             OnAfterCorrectPostedPriceMgtLine(CorrectionEntry_PT, BETFNPostedPriceMgtLn, Item_LT, ItemVariant);
         end;
 
-        // FN FL 18.04.16...
         exit(true);
-        // ... FN FL 18.04.16
-
     end;
 
     procedure UpdateDefaultDimension(Item_PT: Record Item)
@@ -1266,9 +1247,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
 
     procedure CreateCorrectionEntryLineForVendorItemNo(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     begin
-        // beterna KWE 09.08.2019
-        // Übernommen aus TAB27 Vendor Item No. - OnValidate().
-
         // Fashion Correction..
         if CurrFieldNo_P <> 0 then
             if Item_PT."Vendor Item No." <> xItem_PT."Vendor Item No." then
@@ -1280,9 +1258,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
 
     procedure CreateCorrectionEntryLineForSeason(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     begin
-        // beterna KWE 09.08.2019
-        // Übernommen aus TAB27 Season - OnValidate().
-
         // Fashion Correction..
         if Item_PT."BET FN Season" <> xItem_PT."BET FN Season" then
             CreateEntryLine(Item_PT, Item_PT.FieldNo("BET FN Season"), xItem_PT."BET FN Season", Item_PT."BET FN Season");
@@ -1290,9 +1265,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
 
     procedure CreateCorrectionEntryLineForBrand(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     begin
-        // beterna KWE 09.08.2019
-        // Übernommen aus TAB27 Brand - OnValidate().
-
         // Fashion Correction..
         if CurrFieldNo_P <> 0 then
             if Item_PT."BET FN Brand" <> xItem_PT."BET FN Brand" then

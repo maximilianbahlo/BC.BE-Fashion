@@ -54,15 +54,13 @@ codeunit 5079296 "BET FN Release Item Request"
 
     procedure Reopen(var BETFNItemRequestHeader: Record "BET FN Item Request Header")
     var
-        TransferHeader: Record "Transfer Header";
         ConfirmManagement: Codeunit "Confirm Management";
         ReOpenQst: Label 'Do you really want to reopen the item request?';
     begin
         BETFNItemRequestHeader.TestField(Status, BETFNItemRequestHeader.Status::Released);
 
-        if TransferHeader.FindSet() then
-            if not ConfirmManagement.GetResponse(ReOpenQst, false) then
-                exit;
+        if not ConfirmManagement.GetResponse(ReOpenQst, false) then
+            exit;
 
         BETFNItemRequestHeader.Status := BETFNItemRequestHeader.Status::Open;
         BETFNItemRequestHeader.Modify();
@@ -228,7 +226,7 @@ codeunit 5079296 "BET FN Release Item Request"
         Contact2.Name := BETFNItemRequestHeader.Name;
         Contact2."Name 2" := BETFNItemRequestHeader."Name 2";
         Contact2.Address := BETFNItemRequestHeader.Address;
-        Contact2."Address 2" := BETFNItemRequestHeader."Address 2";
+        Contact2."Address 2" := CopyStr(BETFNItemRequestHeader."Address 2", 1, MaxStrLen(Contact2."Address 2"));
         Contact2."Post Code" := BETFNItemRequestHeader."Post Code";
         Contact2.City := BETFNItemRequestHeader.City;
         Contact2.County := BETFNItemRequestHeader.County;

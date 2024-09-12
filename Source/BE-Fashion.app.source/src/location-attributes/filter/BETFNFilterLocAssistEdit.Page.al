@@ -3,7 +3,7 @@ page 5079415 "BET FN Filter Loc AssistEdit"
     Caption = 'Specify Filter Value';
     PageType = StandardDialog;
     SourceTable = "BET FN Location Attribute";
-    ApplicationArea = "Basic, Suite";
+    ApplicationArea = All;
 
     layout
     {
@@ -104,11 +104,13 @@ page 5079415 "BET FN Filter Loc AssistEdit"
         ValidDecimal: Decimal;
         ValidInteger: Integer;
     begin
+#pragma warning disable AA0206
         if Rec.Type = Rec.Type::Decimal then
             Evaluate(ValidDecimal, TextValue_P);
 
         if Rec.Type = Rec.Type::Integer then
             Evaluate(ValidInteger, TextValue_P);
+#pragma warning restore AA0206
     end;
 
     procedure LookupOptionValue(PreviousValue: Text): Text

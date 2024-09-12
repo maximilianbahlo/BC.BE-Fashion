@@ -4,8 +4,6 @@
 /// </summary>
 page 5232570 "BET FN Posted Order Correction"
 {
-    // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
-
     Caption = 'Posted Order Correction';
     DeleteAllowed = true;
     Editable = false;

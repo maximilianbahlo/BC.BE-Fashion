@@ -8,7 +8,7 @@ page 5079407 "BET FN Loc Category Attributes"
     SourceTableTemporary = true;
     SourceTableView = sorting("Inheritance Level", "Attribute Name")
                       order(ascending);
-    ApplicationArea = "Basic, Suite";
+    ApplicationArea = All;
 
     layout
     {
@@ -91,7 +91,7 @@ page 5079407 "BET FN Loc Category Attributes"
         LocationAttributeValueMapping.SetRange("Location Attribute ID", Rec."Attribute ID");
         LocationAttributeValueMapping.FindFirst();
         if LocationAttributeManagement.SearchCategoryLocationsForAttribute(LocationCategoryCode, Rec."Attribute ID") then
-            if ConfirmManagement.GetResponse(StrSubstNo(DeleteLocationInheritedParentCategoryAttributesQst, LocationCategoryCode, LocationCategoryCode), false) then begin
+            if ConfirmManagement.GetResponse(StrSubstNo(DeleteLocationInheritedParentCategoryAttributesQst, LocationCategoryCode), false) then begin
                 LocationAttributeValue.SetRange("Attribute ID", Rec."Attribute ID");
                 LocationAttributeValue.SetRange(ID, LocationAttributeValueMapping."Location Attribute Value ID");
                 LocationAttributeValue.FindFirst();
@@ -111,7 +111,7 @@ page 5079407 "BET FN Loc Category Attributes"
     begin
         if LocationCategoryCode <> '' then begin
             LocationAttributeValueMapping."Table ID" := Database::"BET FN Location Attr Category";
-            LocationAttributeValueMapping.Code := LocationCategoryCode;
+            LocationAttributeValueMapping.Code := CopyStr(LocationCategoryCode,1,10);
             LocationAttributeValueMapping."Location Attribute ID" := Rec."Attribute ID";
             LocationAttributeValueMapping."Location Attribute Value ID" := Rec.GetAttributeValueID(TempLocationAttributeValueToInsert);
             OnInsertRecordOnBeforeLocationAttributeValueMappingInsert(LocationAttributeValueMapping, TempLocationAttributeValueToInsert, Rec);
@@ -203,7 +203,7 @@ page 5079407 "BET FN Loc Category Attributes"
         if TempNewLocationAttributeValue.FindSet() then
             repeat
                 LocationAttributeValueMapping."Table ID" := Database::"BET FN Location Attr Category";
-                LocationAttributeValueMapping.Code := CategoryCode;
+                LocationAttributeValueMapping.Code := CopyStr(CategoryCode, 1, 10);
                 LocationAttributeValueMapping."Location Attribute ID" := TempNewLocationAttributeValue."Attribute ID";
                 LocationAttributeValueMapping."Location Attribute Value ID" := TempNewLocationAttributeValue.ID;
                 OnSaveAttributesOnBeforeLocationAttributeValueMappingInsert(LocationAttributeValueMapping, TempNewLocationAttributeValue);

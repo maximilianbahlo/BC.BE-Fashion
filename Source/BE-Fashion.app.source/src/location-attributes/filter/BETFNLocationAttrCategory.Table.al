@@ -188,7 +188,6 @@ table 5079274 "BET FN Location Attr Category"
         if LocationCategory.FindSet() then
             repeat
                 LocationCategory.UpdateIndentationTree(Level + 1);
-                LocationCategory.Modify();
             until LocationCategory.Next() = 0;
     end;
 }

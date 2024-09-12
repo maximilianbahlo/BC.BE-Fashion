@@ -35,7 +35,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
     /// <param name="ItemNo">The number of the item</param>
     procedure OpenMatrixFromItemRequestLine(var BETFNItemRequestLine: Record "BET FN Item Request Line"; ItemNo: Code[20])
     var
-        TempBETFNGenericMatrixSaveSelection: Record "BET FN Generic Matrix";
+        BETFNGenericMatrixSaveSelection: Record "BET FN Generic Matrix";
         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
         BETFNGenericMatrixPage: Page "BET FN Generic Matrix";
     begin
@@ -47,7 +47,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
         BETFNGenericMatrixPage.InsertSelectionInMatrix(BETFNItemRequestLine."Document No.");
 
         if BETFNGenericMatrixPage.RunModal() = Action::LookupOK then begin
-            TempBETFNGenericMatrixSaveSelection.DeleteAll();
+            BETFNGenericMatrixSaveSelection.DeleteAll();
             BETFNGenericMatrixPage.InsertSelectionInItemRequest(BETFNItemRequestLine."Document No.");
         end;
     end;
@@ -529,7 +529,6 @@ codeunit 5079295 "BET FN Item Request Mgt"
     var
         BETFNItemRequestHeaderOld: Record "BET FN Item Request Header";
         BETFNItemRequestLineNew: Record "BET FN Item Request Line";
-        TransferLine: Record "Transfer Line";
         NextLineNo: Integer;
     begin
         NextLineNo := 10000;

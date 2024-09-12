@@ -53,6 +53,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
+#pragma warning disable AW0004
                 field(XML; Rec.XML)
                 {
                     ToolTip = 'Specifies the XML.';
@@ -60,6 +61,7 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
                     DrillDown = false;
                     Lookup = false;
                 }
+#pragma warning restore AW0004
                 field("Last Ready State"; Rec."Last Ready State")
                 {
                     ToolTip = 'Specifies the Last Ready State.';

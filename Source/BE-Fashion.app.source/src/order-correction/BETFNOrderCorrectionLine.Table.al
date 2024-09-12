@@ -4,14 +4,6 @@
 /// </summary>
 table 5079262 "BET FN Order Correction Line"
 {
-    // BEDAV USC 13.05.14 Colour Text => Colour Description
-    //                    Substitute Colour Text => Substitute Colour Description
-    // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna MTH 06.08.18 Finden der zugehörigen Variante beim Ersatzartikel
-    // beterna MTH 24.09.18 - Umstellung der Varianten-Findefunktionen analog T37
-    //                      - Anp. Finden der Ersatzvariante
-
     Caption = 'Order Correction Line';
     DataClassification = CustomerContent;
 

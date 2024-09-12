@@ -915,7 +915,7 @@ page 5232585 "BET FN Ingredient List"
         CalculateStdCost: Codeunit "Calculate Standard Cost";
         DimCaption_G: array[10] of Text[30];
 
-    procedure GetSelectionFilter(): Code[80]
+    procedure GetSelectionFilter(): Code[250]
     var
         Item: Record Item;
         More: Boolean;
@@ -924,6 +924,7 @@ page 5232585 "BET FN Ingredient List"
         SelectionFilter: Code[250];
         ItemCount: Integer;
     begin
+        SelectionFilter := '';
         CurrPage.SetSelectionFilter(Item);
         ItemCount := Item.Count();
         if ItemCount > 0 then begin
@@ -947,11 +948,11 @@ page 5232585 "BET FN Ingredient List"
                                 More := false;
                         end;
                 if SelectionFilter <> '' then
-                    SelectionFilter := SelectionFilter + '|';
+                    SelectionFilter := CopyStr(SelectionFilter + '|', 1, 250);
                 if FirstItem = LastItem then
-                    SelectionFilter := SelectionFilter + FirstItem
+                    SelectionFilter := CopyStr(SelectionFilter + FirstItem, 1, 250)
                 else
-                    SelectionFilter := SelectionFilter + FirstItem + '..' + LastItem;
+                    SelectionFilter := CopyStr(SelectionFilter + FirstItem + '..' + LastItem, 1, 250);
                 if ItemCount > 0 then begin
                     Item.MarkedOnly(true);
                     Item.Next();

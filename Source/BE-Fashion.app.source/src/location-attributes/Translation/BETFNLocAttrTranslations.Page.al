@@ -4,7 +4,7 @@ page 5079399 "BET FN Loc Attr Translations"
     DataCaptionFields = "Attribute ID";
     PageType = List;
     SourceTable = "BET FN Loc Attr Translation";
-    ApplicationArea = "Basic, Suite";
+    ApplicationArea = All;
 
     layout
     {

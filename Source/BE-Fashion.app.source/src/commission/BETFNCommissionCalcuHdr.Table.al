@@ -284,7 +284,7 @@ table 5079327 "BET FN Commission Calcu Hdr"
             begin
                 TestField(Status, Status::open);
 
-                TextManagement_LC.CreateDateFilter_FN("Calculation Period");  // beterna CLI 11.03.19
+                TextManagement_LC.CreateDateFilter_FN("Calculation Period");
             end;
         }
         field(21; "Calculated Automatically"; Boolean)

@@ -473,7 +473,7 @@ table 5079283 "BET FN Item Request Header"
         "Doc. No. Occurrence" := BETFNItemRequestMgt.GetNextOccurrenceNo("No.");
     end;
 
-    procedure UpdateItemRequestLines(ChangedFieldName: Text[100]; AskQuestion: Boolean)
+    procedure UpdateItemRequestLines(ChangedFieldName: Text; AskQuestion: Boolean)
     var
         BETFNItemRequestLine: Record "BET FN Item Request Line";
     begin

@@ -4,9 +4,6 @@
 /// </summary>
 table 5232710 "BET FN Order Proposal Header"
 {
-    // beterna MTH 25.07.18 KBS
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 12 No. Series
-
     Caption = 'Order Proposal Header';
     DrillDownPageId = "BET FN Order Proposal List";
     LookupPageId = "BET FN Order Proposal List";
@@ -115,16 +112,13 @@ table 5232710 "BET FN Order Proposal Header"
                 NoLines(FieldCaption("Order Season Filter"));
                 if "Order Season Filter" <> '' then begin
                     Season_LT.SetFilter(Code, "Order Season Filter");
-                    "Order Season Filter" := Season_LT.GetFilter(Code);
+                    "Order Season Filter" := CopyStr(Season_LT.GetFilter(Code), 1, 50);
                 end;
             end;
         }
         field(111; "Item No. 2 Filter"; Text[50])
         {
             Caption = 'Item No. 2 Filter';
-            //The property 'ValidateTableRelation' can only be set if the property 'TableRelation' is set
-            //ValidateTableRelation = false;
-
             trigger OnLookup()
             var
                 Item_LT: Record Item;
@@ -141,7 +135,7 @@ table 5232710 "BET FN Order Proposal Header"
                 if "Item No. 2 Filter" <> '' then begin
                     Item_LT.SetCurrentKey("No. 2");
                     Item_LT.SetFilter("No. 2", "Item No. 2 Filter");
-                    "Item No. 2 Filter" := Item_LT.GetFilter("No. 2");
+                    "Item No. 2 Filter" := CopyStr(Item_LT.GetFilter("No. 2"), 1, 50);
                 end;
             end;
         }
@@ -158,7 +152,7 @@ table 5232710 "BET FN Order Proposal Header"
                 NoLines(FieldCaption("Item No. Filter"));
                 if "Item No. Filter" <> '' then begin
                     Item_LT.SetFilter("No.", "Item No. Filter");
-                    "Item No. Filter" := Item_LT.GetFilter("No.");
+                    "Item No. Filter" := CopyStr(Item_LT.GetFilter("No."), 1, 50);
                 end;
             end;
         }
@@ -187,7 +181,7 @@ table 5232710 "BET FN Order Proposal Header"
                 if "Location Group Filter" <> '' then begin
                     "Location Group Filter" := '';
                     Location_LT.SetFilter(Code, "Location Filter");
-                    "Location Filter" := Location_LT.GetFilter(Code);
+                    "Location Filter" := CopyStr(Location_LT.GetFilter(Code), 1, 50);
                 end;
             end;
         }
@@ -209,8 +203,8 @@ table 5232710 "BET FN Order Proposal Header"
                         repeat
                             if LocationAssigned_LT."Location Code" <> '' then begin
                                 if "Location Filter" <> '' then
-                                    "Location Filter" := "Location Filter" + '|';
-                                "Location Filter" := "Location Filter" + LocationAssigned_LT."Location Code";
+                                    "Location Filter" := CopyStr("Location Filter" + '|', 1, 50);
+                                "Location Filter" := CopyStr("Location Filter" + LocationAssigned_LT."Location Code", 1, 50);
                             end;
                         until LocationAssigned_LT.Next() = 0;
                 end;
@@ -268,10 +262,6 @@ table 5232710 "BET FN Order Proposal Header"
         {
             Clustered = true;
         }
-    }
-
-    fieldgroups
-    {
     }
 
     trigger OnDelete()

@@ -519,16 +519,16 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
     procedure CorrectSalesLines(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; ShowWindow_P: Boolean; var EntriesExisting_P: Boolean)
     var
-        NewItem_LT: Record Item;
-        SourceItem_LT: Record Item;
-        SalesHeader_LT: Record "Sales Header";
-        NewSalesLine_LT: Record "Sales Line";
-        OldSalesLine_LT: Record "Sales Line";
-        SalesLine2_LT: Record "Sales Line";
-        SalesLine_LT: Record "Sales Line";
-        ReleaseSalesDocument_LC: Codeunit "Release Sales Document";
-        QuantityToCancel_L: Decimal;
-        Window_L: Dialog;
+        NewItem: Record Item;
+        SourceItem: Record Item;
+        SalesHeader: Record "Sales Header";
+        NewSalesLine: Record "Sales Line";
+        OldSalesLine: Record "Sales Line";
+        SalesLine2: Record "Sales Line";
+        SalesLine: Record "Sales Line";
+        ReleaseSalesDocument: Codeunit "Release Sales Document";
+        QuantityToCancel: Decimal;
+        Window: Dialog;
         a: Integer;
         Count1: Integer;
         Count2: Integer;
@@ -538,142 +538,146 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         if not OrderCorrectionHeader_PT."Process Sales Orders" then
             exit;
 
-        FilterSalesLines(OrderCorrectionHeader_PT, OrderCorrectionLine_PT, SalesLine_LT);
+        FilterSalesLines(OrderCorrectionHeader_PT, OrderCorrectionLine_PT, SalesLine);
         if ShowWindow_P then begin
-            Window_L.Open(CorrectionSalesLinesLbl);
-            Count1 := SalesLine_LT.Count();
+            Window.Open(CorrectionSalesLinesLbl);
+            Count1 := SalesLine.Count();
             Count2 := Count1 div 100;
             if Count2 = 0 then
                 Count2 := 1;
             a := 0;
         end;
 
-        if SalesLine_LT.FindSet(true) then
+#pragma warning disable AA0181
+        if SalesLine.FindSet(true) then
+#pragma warning restore AA0181
             repeat
                 if ShowWindow_P then begin
                     a += 1;
                     if a mod Count2 = 0 then begin
-                        Window_L.Update(1, SalesLine_LT."Document No.");
-                        Window_L.Update(2, Round(a / Count1 * 9999, 1));
+                        Window.Update(1, SalesLine."Document No.");
+                        Window.Update(2, Round(a / Count1 * 9999, 1));
                     end;
                 end;
                 // Ursprungsartikel Prüfung ob Standardartikel
-                SourceItem_LT.Get(OrderCorrectionLine_PT."Item No.");
-                if SourceItem_LT."BET FN Identification Nos Type" <> SourceItem_LT."BET FN Identification Nos Type"::Default then
+                SourceItem.Get(OrderCorrectionLine_PT."Item No.");
+                if SourceItem."BET FN Identification Nos Type" <> SourceItem."BET FN Identification Nos Type"::Default then
                     OrderCorrectionLine_PT.TestField("Variant Code");
 
-                if Decide2CorrectSourceLine2(OrderCorrectionHeader_PT.Type,
-                                            Database::"Sales Line", SalesLine_LT."Document Type",
-                                            SalesLine_LT."Document No.", SalesLine_LT."Line No.",
-                                            SalesLine_LT."Outstanding Quantity",
-                                            SalesLine_LT."Shipment Date",
-                                            OrderCorrectionLine_PT."New Shipment Date",
-                                            QuantityToCancel_L) then begin
+                if Decide2CorrectSourceLine2(
+                    OrderCorrectionHeader_PT.Type,
+                    Database::"Sales Line", SalesLine."Document Type",
+                    SalesLine."Document No.", SalesLine."Line No.",
+                    SalesLine."Outstanding Quantity",
+                    SalesLine."Shipment Date",
+                    OrderCorrectionLine_PT."New Shipment Date",
+                    QuantityToCancel)
+                then begin
 
-                    OldSalesLine_LT := SalesLine_LT;
+                    OldSalesLine := SalesLine;
 
                     // VK-Auftrag Status zurücksetzen
-                    if not TempSalesHeader_GTT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.") then begin
-                        SalesHeader_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.");
-                        if SalesHeader_LT.Status <> SalesHeader_LT.Status::Open then begin
-                            ReleaseSalesDocument_LC.PerformManualReopen(SalesHeader_LT);
-                            TempSalesHeader_GTT := SalesHeader_LT;
+                    if not TempSalesHeader_GTT.Get(SalesLine."Document Type", SalesLine."Document No.") then begin
+                        SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.");
+                        if SalesHeader.Status <> SalesHeader.Status::Open then begin
+                            ReleaseSalesDocument.PerformManualReopen(SalesHeader);
+                            TempSalesHeader_GTT := SalesHeader;
                             TempSalesHeader_GTT.Insert();
 
-                            SalesLine_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.", SalesLine_LT."Line No.");
+                            SalesLine.Get(SalesLine."Document Type", SalesLine."Document No.", SalesLine."Line No.");
                         end;
                     end;
 
-                    SalesLine2_LT.LockTable();
-                    SalesLine2_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.", SalesLine_LT."Line No.");
+                    SalesLine2.LockTable();
+                    SalesLine2.Get(SalesLine."Document Type", SalesLine."Document No.", SalesLine."Line No.");
 
                     case OrderCorrectionLine_PT.Type of
                         OrderCorrectionLine_PT.Type::Substitute,
                         OrderCorrectionLine_PT.Type::Cancel:
                             begin
-                                OnBeforeCancelSalesLine(OrderCorrectionLine_PT, SalesLine2_LT, IsHandled);
+                                OnBeforeCancelSalesLine(OrderCorrectionLine_PT, SalesLine2, IsHandled);
                                 if not IsHandled then begin
-                                    SalesLine2_LT.Validate("BET FN Canceled Quantity", SalesLine2_LT."BET FN Canceled Quantity" + QuantityToCancel_L);
-                                    SalesLine2_LT.Validate("BET FN Cancel Reason Code", OrderCorrectionHeader_PT."Cancel Reason Code");
+                                    SalesLine2.Validate("BET FN Canceled Quantity", SalesLine2."BET FN Canceled Quantity" + QuantityToCancel);
+                                    SalesLine2.Validate("BET FN Cancel Reason Code", OrderCorrectionHeader_PT."Cancel Reason Code");
                                 end;
-                                OnAfterCancelSalesLine(OrderCorrectionLine_PT, SalesLine2_LT);
+                                OnAfterCancelSalesLine(OrderCorrectionLine_PT, SalesLine2);
 
                                 if OrderCorrectionLine_PT.Type = OrderCorrectionLine_PT.Type::Substitute then begin
                                     IsHandled := false;
-                                    OnBeforeCreateSubstituteSalesLine(OrderCorrectionLine_PT, SalesLine2_LT, IsHandled);
+                                    OnBeforeCreateSubstituteSalesLine(OrderCorrectionLine_PT, SalesLine2, IsHandled);
                                     if not IsHandled then begin
                                         // Ursprungsartikel Prüfung ob Standardartikel
-                                        NewItem_LT.Get(OrderCorrectionLine_PT."Substitute Item No.");
-                                        if NewItem_LT."BET FN Identification Nos Type" <> NewItem_LT."BET FN Identification Nos Type"::Default then
+                                        NewItem.Get(OrderCorrectionLine_PT."Substitute Item No.");
+                                        if NewItem."BET FN Identification Nos Type" <> NewItem."BET FN Identification Nos Type"::Default then
                                             OrderCorrectionLine_PT.TestField("Substitute Variant Code");
                                         IsHandled := false;
-                                        OnBeforeNewSubstituteSalesLine(OrderCorrectionLine_PT, SalesLine2_LT, NewSalesLine_LT, IsHandled);
+                                        OnBeforeNewSubstituteSalesLine(OrderCorrectionLine_PT, SalesLine2, NewSalesLine, IsHandled);
                                         if not IsHandled then begin
-                                            Clear(NewSalesLine_LT);
-                                            NewSalesLine_LT.Init();
-                                            NewSalesLine_LT."Document Type" := SalesLine_LT."Document Type";
-                                            NewSalesLine_LT."Document No." := SalesLine_LT."Document No.";
-                                            NewSalesLine_LT."Line No." := GetNewLineNo(Database::"Sales Line", SalesLine_LT."Document Type",
-                                                                                    SalesLine_LT."Document No.", SalesLine_LT."Line No.");
-                                            NewSalesLine_LT.Validate(Type, SalesLine_LT.Type);
-                                            NewSalesLine_LT.Validate("No.", OrderCorrectionLine_PT."Substitute Item No.");
-                                            NewSalesLine_LT.Validate("Variant Code", OrderCorrectionLine_PT."Substitute Variant Code");
-                                            NewSalesLine_LT.Validate("Location Code", NewSalesLine_LT."Location Code");
-                                            NewSalesLine_LT.Validate(Quantity, QuantityToCancel_L);
+                                            Clear(NewSalesLine);
+                                            NewSalesLine.Init();
+                                            NewSalesLine."Document Type" := SalesLine."Document Type";
+                                            NewSalesLine."Document No." := SalesLine."Document No.";
+                                            NewSalesLine."Line No." := GetNewLineNo(Database::"Sales Line", SalesLine."Document Type",
+                                                                                    SalesLine."Document No.", SalesLine."Line No.");
+                                            NewSalesLine.Validate(Type, SalesLine.Type);
+                                            NewSalesLine.Validate("No.", OrderCorrectionLine_PT."Substitute Item No.");
+                                            NewSalesLine.Validate("Variant Code", OrderCorrectionLine_PT."Substitute Variant Code");
+                                            NewSalesLine.Validate("Location Code", NewSalesLine."Location Code");
+                                            NewSalesLine.Validate(Quantity, QuantityToCancel);
                                             if OrderCorrectionHeader_PT."By Substitute Save Price/Disc" then begin //BEDAV SF 22.02.16
-                                                NewSalesLine_LT.Validate("Unit Price", SalesLine_LT."Unit Price");
-                                                NewSalesLine_LT.Validate("Line Discount %", SalesLine_LT."Line Discount %");
+                                                NewSalesLine.Validate("Unit Price", SalesLine."Unit Price");
+                                                NewSalesLine.Validate("Line Discount %", SalesLine."Line Discount %");
                                             end;//BEDAV SF 22.02.16
-                                            NewSalesLine_LT.Insert(true);
+                                            NewSalesLine.Insert(true);
                                         end;
-                                        OnInsertTextCodeInSalesLine(SalesLine_LT);
-                                        CorrTextCopyToSalesItem(OrderCorrectionLine_PT, SalesLine_LT);
-                                        CorrTextCopyToSalesSubs(OrderCorrectionLine_PT, NewSalesLine_LT);
+                                        OnInsertTextCodeInSalesLine(SalesLine);
+                                        CorrTextCopyToSalesItem(OrderCorrectionLine_PT, SalesLine);
+                                        CorrTextCopyToSalesSubs(OrderCorrectionLine_PT, NewSalesLine);
                                     end;
-                                    OnAfterCreateSubstituteSalesLine(OrderCorrectionLine_PT, SalesLine2_LT, NewSalesLine_LT);
+                                    OnAfterCreateSubstituteSalesLine(OrderCorrectionLine_PT, SalesLine2, NewSalesLine);
                                 end;
                             end;
                         OrderCorrectionLine_PT.Type::"New Shipment Date":
                             begin
-                                UpdateShipmentDateWhseShip(OrderCorrectionLine_PT, Database::"Sales Line", SalesLine_LT."Document Type",
-                                                           SalesLine_LT."Document No.", SalesLine_LT."Line No.");
-                                SalesLine2_LT.Validate("Shipment Date", OrderCorrectionLine_PT."New Shipment Date");
+                                UpdateShipmentDateWhseShip(OrderCorrectionLine_PT, Database::"Sales Line", SalesLine."Document Type",
+                                                           SalesLine."Document No.", SalesLine."Line No.");
+                                SalesLine2.Validate("Shipment Date", OrderCorrectionLine_PT."New Shipment Date");
                             end;
                         OrderCorrectionLine_PT.Type::"Order Text":
-                            CorrTextCopyToSalesItem(OrderCorrectionLine_PT, SalesLine_LT);
+                            CorrTextCopyToSalesItem(OrderCorrectionLine_PT, SalesLine);
                         else
-                            OnElseCheckTypes(OrderCorrectionLine_PT, OrderCorrectionHeader_PT, SalesLine_LT, SalesLine2_LT, NewSalesLine_LT);
+                            OnElseCheckTypes(OrderCorrectionLine_PT, OrderCorrectionHeader_PT, SalesLine, SalesLine2, NewSalesLine);
                     end;
 
-                    OnAfterCheckTypes(OrderCorrectionLine_PT, OrderCorrectionHeader_PT, SalesLine_LT, SalesLine2_LT, NewSalesLine_LT);
+                    OnAfterCheckTypes(OrderCorrectionLine_PT, OrderCorrectionHeader_PT, SalesLine, SalesLine2, NewSalesLine);
 
-                    if SalesLine2_LT."Unit Price" <> OldSalesLine_LT."Unit Price" then
-                        SalesLine2_LT.Validate("Unit Price", OldSalesLine_LT."Unit Price");
-                    if SalesLine2_LT."Line Discount %" <> OldSalesLine_LT."Line Discount %" then
-                        SalesLine2_LT.Validate("Line Discount %", OldSalesLine_LT."Line Discount %");
-                    OnBeforeModifySalesLine(OrderCorrectionLine_PT, SalesLine2_LT, NewSalesLine_LT);
-                    SalesLine2_LT.Modify();
-                    OnAfterModifySalesLine(OrderCorrectionLine_PT, SalesLine2_LT, NewSalesLine_LT);
+                    if SalesLine2."Unit Price" <> OldSalesLine."Unit Price" then
+                        SalesLine2.Validate("Unit Price", OldSalesLine."Unit Price");
+                    if SalesLine2."Line Discount %" <> OldSalesLine."Line Discount %" then
+                        SalesLine2.Validate("Line Discount %", OldSalesLine."Line Discount %");
+                    OnBeforeModifySalesLine(OrderCorrectionLine_PT, SalesLine2, NewSalesLine);
+                    SalesLine2.Modify();
+                    OnAfterModifySalesLine(OrderCorrectionLine_PT, SalesLine2, NewSalesLine);
 
                     EntriesExisting_P := true;
 
                     // Korrekturposten schreiben
                     IsHandled := false;
-                    OnBeforeCreateCorrectionEntry(OrderCorrectionHeader_PT, OrderCorrectionLine_PT, SalesLine2_LT, NewSalesLine_LT, OldSalesLine_LT, IsHandled);
-                    IF Not IsHandled then
+                    OnBeforeCreateCorrectionEntry(OrderCorrectionHeader_PT, OrderCorrectionLine_PT, SalesLine2, NewSalesLine, OldSalesLine, IsHandled);
+                    if not IsHandled then
                         CreateCorrectionEntry(OrderCorrectionLine_PT, OrderCorrectionHeader_PT."Posted Corr. Document No.",
-                                              Database::"Sales Line", SalesLine2_LT."Document Type", SalesLine2_LT."Document No.",
-                                              SalesLine2_LT."Line No.",
-                                              NewSalesLine_LT."Line No.",
-                                              0, SalesLine2_LT."Sell-to Customer No.",
-                                              OldSalesLine_LT.Quantity, SalesLine2_LT."BET FN Canceled Quantity" - OldSalesLine_LT."BET FN Canceled Quantity",
-                                              SalesLine2_LT."Shipment Date");
-                    OnAfterCreateCorrectionEntry(OrderCorrectionHeader_PT, OrderCorrectionLine_PT, SalesLine2_LT, NewSalesLine_LT, OldSalesLine_LT);
+                                              Database::"Sales Line", SalesLine2."Document Type", SalesLine2."Document No.",
+                                              SalesLine2."Line No.",
+                                              NewSalesLine."Line No.",
+                                              0, SalesLine2."Sell-to Customer No.",
+                                              OldSalesLine.Quantity, SalesLine2."BET FN Canceled Quantity" - OldSalesLine."BET FN Canceled Quantity",
+                                              SalesLine2."Shipment Date");
+                    OnAfterCreateCorrectionEntry(OrderCorrectionHeader_PT, OrderCorrectionLine_PT, SalesLine2, NewSalesLine, OldSalesLine);
                 end;
-            until SalesLine_LT.Next() = 0;
+            until SalesLine.Next() = 0;
 
         if ShowWindow_P then
-            Window_L.Close();
+            Window.Close();
     end;
 
     procedure CreateCorrectionEntry(OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; PostedDocumentNo_P: Code[20]; DocumentTableNo_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20];
@@ -1026,7 +1030,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
     begin
         if Page.RunModal(0, StandardText_LT) = Action::LookupOK then begin
             LineNo_L := SalesCommentLine_PT."Line No.";
-            SalesCommentLine_PT.Code := StandardText_LT.Code;
+            SalesCommentLine_PT.Code := CopyStr(StandardText_LT.Code, 1, 10);
 
             ExtTextLine_LT.SetRange("Table Name", ExtTextLine_LT."Table Name"::"Standard Text");
             ExtTextLine_LT.SetRange("No.", StandardText_LT.Code);
@@ -1035,7 +1039,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                     LineNo_L += 10000;
                     SalesCommentLine_PT."Line No." := LineNo_L;
                 end;
-                SalesCommentLine_PT.Comment := ExtTextLine_LT.Text;
+                SalesCommentLine_PT.Comment := CopyStr(ExtTextLine_LT.Text, 1, 80);
                 //SalesCommentLine_PT."Language Code" := GetLngCode(ExtTextLine_LT."Language Code");
                 if not SalesCommentLine_PT.Insert() then
                     SalesCommentLine_PT.Modify();
@@ -1047,7 +1051,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                         SalesCommentLine_LT."No." := SalesCommentLine_PT."No.";
                         SalesCommentLine_LT."Document Line No." := SalesCommentLine_PT."Document Line No.";
                         SalesCommentLine_LT."Line No." := LineNo_L;
-                        SalesCommentLine_LT.Comment := ExtTextLine_LT.Text;
+                        SalesCommentLine_LT.Comment := CopyStr(ExtTextLine_LT.Text, 1, 80);
                         SalesCommentLine_LT."BET FN Order Confirmation" := SalesCommentLine_PT."BET FN Order Confirmation";
                         SalesCommentLine_LT."BET FN Delivery Note" := SalesCommentLine_PT."BET FN Delivery Note";
                         SalesCommentLine_LT."BET FN Invoice" := SalesCommentLine_PT."BET FN Invoice";
@@ -1058,7 +1062,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                     until ExtTextLine_LT.Next() = 0;
             end else begin
                 if StandardText_LT.Description <> '' then
-                    SalesCommentLine_PT.Comment := StandardText_LT.Description
+                    SalesCommentLine_PT.Comment := CopyStr(StandardText_LT.Description, 1, 80)
                 else
                     SalesCommentLine_PT.Comment := StandardText_LT.Code;
                 if SalesCommentLine_PT."Line No." = 0 then begin

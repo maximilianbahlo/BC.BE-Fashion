@@ -5,7 +5,7 @@ page 5079402 "BET FN Loc Attr Val Trans"
     DelayedInsert = true;
     PageType = List;
     SourceTable = "BET FN Loc Attr Val Trans";
-    ApplicationArea = "Basic, Suite";
+    ApplicationArea = All;
 
     layout
     {

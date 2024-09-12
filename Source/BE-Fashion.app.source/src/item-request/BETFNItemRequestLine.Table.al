@@ -557,7 +557,7 @@ table 5079284 "BET FN Item Request Line"
         "Unit Price" := Round("Unit Price", GeneralLedgerSetup."Unit-Amount Rounding Precision");
     end;
 
-    local procedure CheckAssocTransferOrder(FieldCaption: Text[250])
+    local procedure CheckAssocTransferOrder(FieldCaption: Text)
     var
         TransferHeader: Record "Transfer Header";
         ChangeNotAllowedErr: Label 'You cannot change %1 because transfer order %2 is associated with this item request line.', Comment = '%1 = Fieldcaption, %2 = transfer order no';

@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5079428 "BET FN Text Mgt Functions"
 {
-
-
     /// <summary>
     /// CreateDateFilter_FN.
     /// </summary>
@@ -15,7 +13,6 @@ codeunit 5079428 "BET FN Text Mgt Functions"
         Item_LT: Record Item;
         FilterTokens_LC: Codeunit "Filter Tokens";
     begin
-        // beterna CLI 11.03.19
         FilterTokens_LC.MakeDateFilter(DateFilterText_P);
         Item_LT.SetFilter("Date Filter", DateFilterText_P);
         DateFilterText_P := CopyStr(Item_LT.GetFilter("Date Filter"), 1, MaxStrLen(DateFilterText_P));

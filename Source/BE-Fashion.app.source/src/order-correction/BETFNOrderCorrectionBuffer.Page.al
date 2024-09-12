@@ -4,8 +4,6 @@
 /// </summary>
 page 5079233 "BET FN Order Correction Buffer"
 {
-    // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
-
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Order Correction Buffer';
@@ -14,7 +12,7 @@ page 5079233 "BET FN Order Correction Buffer"
     SourceTable = "BET FN Order Correction Buffer";
     SourceTableTemporary = true;
 
-    layout
+    layout 
     {
         area(Content)
         {

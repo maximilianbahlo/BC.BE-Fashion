@@ -4,10 +4,6 @@
 /// </summary>
 page 5079261 "BET FN Order Correction"
 {
-    // USC 20.05.2014 - Modul aus Projekt-DB Eisbaer übernommen.
-    // CLI 08.11.2018 - #1234 dynamisches Ein-/ausblenden von Feldern: "Cancel Reason Code", "Cancel Reason Description", "New Shipment Date", Fkt. InitRecord.
-    // SKe 27.08.2021 - FN Ticket 1578 #15276 InitRecord() entfernt.
-
     Caption = 'Correction Document';
     PageType = Document;
     SourceTable = "BET FN Order Correction Header";
@@ -322,7 +318,6 @@ page 5079261 "BET FN Order Correction"
         CancelReasonCodeVISIBLE_G: Boolean;
         CancelReasonDescVISIBLE_G: Boolean;
         NewShipmentDateVISIBLE_G: Boolean;
-        CustomerFilter_G: Code[20];
 
     procedure EnableFields()
     begin
@@ -348,12 +343,6 @@ page 5079261 "BET FN Order Correction"
         end;
 
         CurrPage.DocLines.Page.EnableFields(Rec);
-    end;
-
-    local procedure CustomerFilterGOnAfterValidate()
-    begin
-        Rec.SetFilter("Customer Filter", CustomerFilter_G);
-        CurrPage.Update();
     end;
 
     var

@@ -4,11 +4,6 @@
 /// </summary>
 table 5138678 "BET FN Model Procedure Line"
 {
-    // Fashion PK
-    // 
-    // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-
     Caption = 'Model Procedure Line';
     DrillDownPageId = "BET FN Model Procedure Line";
     LookupPageId = "BET FN Model Procedure Line";
@@ -35,7 +30,6 @@ table 5138678 "BET FN Model Procedure Line"
             var
                 ModProcLine_LT: Record "BET FN Model Procedure Line";
             begin
-                //ML FD 20.04.12
                 if not SkipStatusCheck_G then begin
                     CheckOrderStatus(Rec);
 
@@ -60,19 +54,6 @@ table 5138678 "BET FN Model Procedure Line"
                         if ModProcLine_LT.FindLast() then
                             ReCalcProcessChainDue(ModProcLine_LT);
                     end;
-
-                    //ML FD 23.11.12...
-                    /*
-                    //Vorhergehende Prozessschritte auf erledigt setzen, falls übersprungen
-                    ModProcLine_LT.Reset();
-                    ModProcLine_LT.SetRange("Item No.","Item No.");
-                    ModProcLine_LT.SetRange("Process Chain No.","Process Chain No.");
-                    ModProcLine_LT.SetFilter("Line No.",'<%1',"Line No.");
-                    ModProcLine_LT.SetRange(Status,ModProcLine_LT.Status::Open);
-                    if not ModProcLine_LT.IsEmpty() then
-                      ModProcLine_LT.ModifyAll(Status,ModProcLine_LT.Status::Finished);
-                    */
-                    //...ML FD 23.11.12
 
                     //Aktualisiere Bestellung
                     if ("Document Type" = "Document Type"::Order) and
@@ -439,7 +420,6 @@ table 5138678 "BET FN Model Procedure Line"
 
     var
         CalledByRelease_G: Boolean;
-        SkipConfirmation_G: Boolean;
         SkipStatusCheck_G: Boolean;
         CalledByLineNo_G: Integer;
         LastLineNo_G: Integer;
@@ -1071,8 +1051,6 @@ table 5138678 "BET FN Model Procedure Line"
         DateFormula_L: DateFormula;
         TempTx_L: Text[30];
     begin
-        //ML FD 20.04.12
-        //"Datum geplant" --> Bottom-Up (ACHTUNG: REKURSIV!!!!!)
         if FirstCall_P then begin
             Clear(CalledByLineNo_G);
             CalledByLineNo_G := ModProcLine_PT."Line No.";
@@ -1088,9 +1066,9 @@ table 5138678 "BET FN Model Procedure Line"
                 if ModProcLine_LT."Confirmed Date" = 0D then begin
                     TempTx_L := Format(ModProcLine_LT.Duration);
                     if CopyStr(TempTx_L, 1, 1) = '-' then
-                        TempTx_L := CopyStr(TempTx_L, 2, StrLen(TempTx_L) - 1)
+                        TempTx_L := CopyStr(TempTx_L, 2, MaxStrLen(TempTx_L))
                     else
-                        TempTx_L := '-' + TempTx_L;
+                        TempTx_L := CopyStr('-' + TempTx_L, 1, MaxStrLen(TempTx_L));
 
                     Evaluate(DateFormula_L, TempTx_L);
                     if ModProcLine_PT."Start Date" <> 0D then
@@ -1109,8 +1087,6 @@ table 5138678 "BET FN Model Procedure Line"
     var
         ModProcLine_LT: Record "BET FN Model Procedure Line";
     begin
-        //ML FD 20.04.12
-        //"Geplantes Datum" --> Top-Down (ACHTUNG: REKURSIV!!!!!)
         if not ModProcLine_PT."Affects Ending Date" then begin
             ModProcLine_PT."Due Date" := ModProcLine_PT."Start Date";
             ModProcLine_PT.Modify();
@@ -1155,8 +1131,6 @@ table 5138678 "BET FN Model Procedure Line"
         DateFormula_L: DateFormula;
         TempTx_L: Text[30];
     begin
-        //ML FD 20.04.12
-        //Fälligkeitsdatum --> Bottom-Up (ACHTUNG: REKURSIV!!!!!)
         ModProcLine_LT.Reset();
         ModProcLine_LT.SetCurrentKey("Item No.", "Process Chain No.", Dependency);
         ModProcLine_LT.SetRange("Item No.", ModProcLine_PT."Item No.");
@@ -1167,9 +1141,9 @@ table 5138678 "BET FN Model Procedure Line"
             repeat
                 TempTx_L := Format(ModProcLine_LT.Duration);
                 if CopyStr(TempTx_L, 1, 1) = '-' then
-                    TempTx_L := CopyStr(TempTx_L, 2, StrLen(TempTx_L) - 1)
+                    TempTx_L := CopyStr(TempTx_L, 2, StrLen(TempTx_L))
                 else
-                    TempTx_L := '-' + TempTx_L;
+                    TempTx_L := CopyStr('-' + TempTx_L, 1, StrLen(TempTx_L));
 
                 Evaluate(DateFormula_L, TempTx_L);
                 if ModProcLine_PT."Due Date" <> 0D then
@@ -1186,8 +1160,6 @@ table 5138678 "BET FN Model Procedure Line"
     var
         ModProcLine_LT: Record "BET FN Model Procedure Line";
     begin
-        //ML FD 20.04.12
-        //"Fälligkeitsdatum" --> Top-Down (ACHTUNG: REKURSIV!!!!!)
         if not ModProcLine_PT."Affects Ending Date" then begin
             ModProcLine_PT."Due Date" := ModProcLine_PT."Confirmed Date";
             ModProcLine_PT.Modify();
@@ -1247,7 +1219,6 @@ table 5138678 "BET FN Model Procedure Line"
 
     procedure SetSkipStatusCheck()
     begin
-        //ML FD 20.04.12
         SkipStatusCheck_G := true;
     end;
 
@@ -1290,7 +1261,6 @@ table 5138678 "BET FN Model Procedure Line"
         ModProcLine_LT: Record "BET FN Model Procedure Line";
         PurchHeader_LT: Record "Purchase Header";
     begin
-        //ML FD 20.04.12
         if ProcLine_PT."Confirmed Date" <> 0D then begin
             PurchHeader_LT.LockTable();
             if PurchHeader_LT.Get(ProcLine_PT."Document Type", ProcLine_PT."Document No.") then
@@ -1369,7 +1339,6 @@ table 5138678 "BET FN Model Procedure Line"
         NewShippingDate_L: Date;
         UpdateShippingDateQst: Label 'Do you want to update the Shipping Date (ETD) in the assigned Order %1?', Comment = '%1';
     begin
-        //ML FD 20.04.12
         //Aktualisiere Kopf
         PurchHeader_LT.LockTable();
         if not PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, OrderNo_P) then
@@ -1453,35 +1422,19 @@ table 5138678 "BET FN Model Procedure Line"
             if NewExDate_L <> 0D then
                 PurchHeader_LT.Validate("BET FN Shipment Date Ex Work", NewExDate_L);
 
-            //ML THK 25.03.13...
-            //if (NewShippingDate_L <> 0D) then
-            //  PurchHeader_LT.Validate("Shipping Date (ETD)",NewShippingDate_L);
             if (NewShippingDate_L <> 0D) then
                 if (NewShippingDate_L <> PurchHeader_LT."BET FN Shipping Date ETD") then
                     if ConfirmManagement.GetResponse(StrSubstNo(UpdateShippingDateQst, PurchHeader_LT."No."), false) then
                         PurchHeader_LT.Validate("BET FN Shipping Date ETD", NewShippingDate_L)
                     else
                         Error('');
-            //...ML THK 25.03.13
 
             if NewExpRcptDate_L <> 0D then
                 PurchHeader_LT.Validate("Expected Receipt Date", NewExpRcptDate_L);
 
             PurchHeader_LT.Modify();
 
-            PurchHeader_LT.SetHideValidationDialog(false); //ML FD 06.08.12
-                                                           /*
-                                                           //ML FD 25.11.12...
-                                                           AdvicedOrders_LT.Reset();
-                                                           AdvicedOrders_LT.SetRange("Document Type",PurchHeader_LT."Document Type");
-                                                           AdvicedOrders_LT.SetRange("No.",PurchHeader_LT."No.");
-                                                           if AdvicedOrders_LT.FindSet(true,false) then begin
-                                                             AdvicedOrders_LT."Expected Receipt Date (Order)" := PurchHeader_LT."Expected Receipt Date";
-                                                             AdvicedOrders_LT."Shipping Date (ETD)" := PurchHeader_LT."Shipping Date (ETD)";
-                                                             AdvicedOrders_LT.Modify();
-                                                           end;
-                                                           //...ML FD 25.11.12
-                                                           */
+            PurchHeader_LT.SetHideValidationDialog(false);
             if Reopen_L then
                 ReleasePurchDoc_LC.Run(PurchHeader_LT);
         end;
@@ -1499,7 +1452,6 @@ table 5138678 "BET FN Model Procedure Line"
     // NewExDate_L: Date;
     // NewExpRcptDate_L: Date;
     begin
-        //ML FD 20.04.12
         PurchHeader_LT.LockTable();
         if (OrderNo_P = '') or (Date_P = 0D) or
            (not PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, OrderNo_P))
@@ -1585,7 +1537,6 @@ table 5138678 "BET FN Model Procedure Line"
         PurchHeader_LT: Record "Purchase Header";
         PurchLine_LT: Record "Purchase Line";
     begin
-        //ML FD 04.06.12
         PurchHeader_LT.LockTable();
         if (OrderNo_P = '') or (Date_P = 0D) or
            (not PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, OrderNo_P))
@@ -1598,9 +1549,6 @@ table 5138678 "BET FN Model Procedure Line"
         //Aktualisiere Lieferkette
         ProcLine_LT.Reset();
         ProcLine_LT.SetCurrentKey("Item No.", "Document No.", "Document Type");
-        //if PurchHeader_LT."Item No." <> '' then
-        //  ProcLine_LT.SetRange("Item No.",PurchHeader_LT."Item No.")
-        //else begin
         PurchLine_LT.Reset();
         PurchLine_LT.SetRange("Document Type", PurchHeader_LT."Document Type");
         PurchLine_LT.SetRange("Document No.", PurchHeader_LT."No.");
@@ -1636,10 +1584,10 @@ table 5138678 "BET FN Model Procedure Line"
         UpdatePurchOrderDates(OrderNo_P);
     end;
 
+    [Obsolete('#33530 in not needed - will be removed in the future', '24.4')]
     procedure SetSkipConfirmation(Set_P: Boolean)
     begin
-        //ML FD 25.11.12
-        SkipConfirmation_G := Set_P;
+        // SkipConfirmation_G := Set_P;
     end;
 }
 

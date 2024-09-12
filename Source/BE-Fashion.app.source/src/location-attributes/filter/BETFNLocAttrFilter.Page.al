@@ -2,10 +2,10 @@ page 5079405 "BET FN Loc Attr Filter"
 {
     Caption = 'Location Attribute Filter';
     DataCaptionExpression = '';
-    PageType = StandardDialog;
+    PageType = List;
     SourceTable = "BET FN Loc Attr Filter Buffer";
     SourceTableTemporary = true;
-    ApplicationArea = "Basic, Suite";
+    ApplicationArea = All;
 
     layout
     {
@@ -31,10 +31,6 @@ page 5079405 "BET FN Loc Attr Filter"
                 }
             }
         }
-    }
-
-    actions
-    {
     }
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean

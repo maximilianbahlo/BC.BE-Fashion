@@ -4,8 +4,6 @@
 /// </summary>
 page 5232571 "BET FN Posted Order Cor Subp"
 {
-    // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
-
     AutoSplitKey = true;
     Caption = 'Lines';
     Editable = false;

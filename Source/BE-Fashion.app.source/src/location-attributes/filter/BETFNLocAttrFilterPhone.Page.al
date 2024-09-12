@@ -5,7 +5,7 @@ page 5079406 "BET FN Loc Attr Filter Phone"
     PageType = List;
     SourceTable = "BET FN Loc Attr Filter Buffer";
     SourceTableTemporary = true;
-    ApplicationArea = "Basic, Suite";
+    ApplicationArea = All;
 
     layout
     {

@@ -8,7 +8,7 @@ page 5079339 "BET FN Location Attr Factbox"
     RefreshOnActivate = true;
     SourceTable = "BET FN Loc Attr Value";
     SourceTableTemporary = true;
-    ApplicationArea = "Basic, Suite";
+    ApplicationArea = All;
 
     layout
     {

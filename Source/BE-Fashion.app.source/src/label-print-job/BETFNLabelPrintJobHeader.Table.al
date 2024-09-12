@@ -207,10 +207,6 @@ table 5079320 "BET FN Label Print Job Header"
         end;
     end;
 
-    local procedure "#####Publisher Events#####"()
-    begin
-    end;
-
     [IntegrationEvent(false, false)]
     local procedure OnValidateSalesCodeForSalesTypeCampaign(LabelPrintJobHeader_PT: Record "BET FN Label Print Job Header"; var IsHandled_P: Boolean)
     begin

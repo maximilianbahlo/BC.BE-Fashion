@@ -4,9 +4,6 @@
 /// </summary>
 table 5407655 "BET FN Posted Logistic Cor Hdr"
 {
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 2 No. Series, Feld 901 Source No. Series
-
     Caption = 'Posted Logistic Correction Header';
     DrillDownPageId = "BET FN Posted Logistic Cors";
     LookupPageId = "BET FN Posted Logistic Cors";
@@ -200,7 +197,7 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
     var
         DimMgt_LC: Codeunit DimensionManagement;
     begin
-        DimMgt_LC.ShowDimensionSet("Dimension Set ID", StrSubstNo('%1 %2', TableCaption(), "No."));
+        DimMgt_LC.ShowDimensionSet("Dimension Set ID", CopyStr(StrSubstNo('%1 %2', TableCaption(), "No."), 1, 250));
     end;
 
     procedure Navigate()

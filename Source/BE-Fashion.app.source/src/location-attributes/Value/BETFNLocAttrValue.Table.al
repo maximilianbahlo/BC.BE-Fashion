@@ -154,7 +154,7 @@ table 5079225 "BET FN Loc Attr Value"
         exit('');
     end;
 
-    procedure GetValueInCurrentLanguage(): Text[250]
+    procedure GetValueInCurrentLanguage(): Text
     var
         ValueTxt: Text;
     begin

@@ -147,8 +147,10 @@ codeunit 5079294 "BET FN Loc Attr Mgt"
                 NextLocation.Code := TempFilteredLocation.Code;
                 ParameterCount += 1;
             end else begin
+#pragma warning disable AA0181
                 if NextLocation.Next() = 0 then
                     NextLocation.Code := '';
+#pragma warning restore AA0181
                 if TempFilteredLocation.Code = NextLocation.Code then begin
                     if not FilterRangeStarted then
                         FilterText += '..';
@@ -385,7 +387,7 @@ codeunit 5079294 "BET FN Loc Attr Mgt"
                 LocationAttributeValueMapping.SetRange("Table ID", Database::Location);
                 LocationAttributeValueMapping.SetRange(Code, Location.Code);
                 LocationAttributeValueMapping.SetRange("Location Attribute ID", AttributeID);
-                if LocationAttributeValueMapping.FindFirst() then
+                if not LocationAttributeValueMapping.IsEmpty() then
                     exit(true);
             until Location.Next() = 0;
 

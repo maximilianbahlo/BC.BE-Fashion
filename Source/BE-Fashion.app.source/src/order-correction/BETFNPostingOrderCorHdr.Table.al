@@ -4,12 +4,6 @@
 /// </summary>
 table 5079308 "BET FN Posting Order Cor Hdr"
 {
-    // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
-    // BEDAV SF 22.02.16 new field 60
-    // BEDAV SF 04.03.16 Field 15 von FlowField auf normales Feld
-    //                   Field 16 von FlowField auf normales Feld
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 5 No. Series
-
     Caption = 'Post. Order Correction Header';
     DrillDownPageId = "BET FN Posted Order Cor Lt";
     LookupPageId = "BET FN Posted Order Cor Lt";

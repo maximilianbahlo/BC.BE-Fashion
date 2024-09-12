@@ -235,6 +235,7 @@ table 5079314 "BET FN Shop Class Assgd"
         ShopCount_L: Integer;
         ShopIndex_L: Integer;
     begin
+        LastClassCode_L := '';
         ShopClass_LT.TestShare();
 
         Clear(ShopIndex_L);

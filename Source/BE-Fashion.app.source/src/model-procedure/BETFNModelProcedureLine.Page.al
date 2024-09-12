@@ -151,7 +151,7 @@ page 5138686 "BET FN Model Procedure Line"
                         if Page.RunModal(Page::"BET FN Model Procedure Tmplt", ModProcTempl_LT) = Action::LookupOK then begin
                             if not ConfirmManagement.GetResponse(StrSubstNo(GettemplateForItemQst, ModProcTempl_LT.Code, Rec.GetFilter("Item No.")), false) then
                                 exit;
-                            Rec.GetTemplate(ModProcTempl_LT, Rec.GetFilter("Item No."));
+                            Rec.GetTemplate(ModProcTempl_LT, CopyStr(Rec.GetFilter("Item No."), 1, 20));
                         end;
                     end;
                 }
@@ -224,7 +224,6 @@ page 5138686 "BET FN Model Procedure Line"
     end;
 
     var
-        DescriptionAttention: Boolean;
         DescriptionEmphasize: Boolean;
         "Due DateAttention": Boolean;
         "Due DateEmphasize": Boolean;
@@ -252,11 +251,6 @@ page 5138686 "BET FN Model Procedure Line"
             DescriptionEmphasize := true
         else
             DescriptionEmphasize := false;
-
-        if Rec.SuccessorExists(Rec) then
-            DescriptionAttention := false
-        else
-            ;
     end;
 
     local procedure StartDateOnFormat()

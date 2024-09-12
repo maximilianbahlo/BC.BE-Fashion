@@ -4,8 +4,6 @@
 /// </summary>
 page 5079262 "BET FN Order Correction Subp"
 {
-    // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
-
     AutoSplitKey = true;
     Caption = 'Lines';
     PageType = ListPart;

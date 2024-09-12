@@ -4,8 +4,6 @@
 /// </summary>
 page 5138687 "BET FN Model Procedure Card"
 {
-    // BEDAV DAN 11.11.16 Bild umgestellt auf Page Item Picture Part
-
     Caption = 'Model Procedure Card';
     InsertAllowed = false;
     PageType = Card;
@@ -250,7 +248,6 @@ page 5138687 "BET FN Model Procedure Card"
             MengenTyp2Visible := false;
             MengenTyp3Visible := false;
             Date1Visible := false;
-            DateText1Visible := false;
         end;
     end;
 
@@ -260,7 +257,6 @@ page 5138687 "BET FN Model Procedure Card"
         Var3Editable := true;
         Var2Editable := true;
         Var1Editable := true;
-        DateText1Visible := true;
         Date1Visible := true;
         MengenTyp3Visible := true;
         MengenTyp2Visible := true;
@@ -284,7 +280,6 @@ page 5138687 "BET FN Model Procedure Card"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         FashItem_GT: Record Item;
         Date1Visible: Boolean;
-        DateText1Visible: Boolean;
         MengenTyp1Visible: Boolean;
         MengenTyp2Visible: Boolean;
         MengenTyp3Visible: Boolean;

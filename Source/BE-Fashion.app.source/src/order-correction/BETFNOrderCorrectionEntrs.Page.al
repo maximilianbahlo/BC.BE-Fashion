@@ -4,8 +4,6 @@
 /// </summary>
 page 5079264 "BET FN Order Correction Entrs"
 {
-    // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
-
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Correction Entries';
