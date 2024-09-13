@@ -36,6 +36,13 @@ table 5138713 "BET FN Washing Labels"
         {
             Caption = 'Washing Label';
             Subtype = Bitmap;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33566 Resolve washing label warnings. Field will be replaced by "Picture Media"';
+            ObsoleteTag = '24.4';
+        }
+        field(11; "Picture Media"; Media)
+        {
+            Caption = 'Washing Label';
         }
         field(100; "Picture Text"; Text[30])
         {

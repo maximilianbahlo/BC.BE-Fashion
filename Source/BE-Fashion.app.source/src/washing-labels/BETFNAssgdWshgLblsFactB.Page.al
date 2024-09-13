@@ -21,7 +21,7 @@ page 5232581 "BET FN Assgd Wshg Lbls FactB"
             repeater(Control1117300000)
             {
                 ShowCaption = false;
-                field(Picture; Rec.Picture)
+                field(Picture; Rec."Picture Media")
                 {
                     ToolTip = 'Specifies the Picture.';
                 }

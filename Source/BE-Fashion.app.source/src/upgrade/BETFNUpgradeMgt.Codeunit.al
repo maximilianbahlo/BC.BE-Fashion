@@ -279,6 +279,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             MovePictures();
             UpgradeTagMgt.SetUpgradeTag(GetMovePicturesUpgradeTag());
         end;
+
+        // Replace Picture Blob Field with Media Type Field
+        if not UpgradeTagMgt.HasUpgradeTag(GetMoveWashingLabelPicturesTag()) then begin
+            MoveWashingLabelPictures();
+            UpgradeTagMgt.SetUpgradeTag(GetMoveWashingLabelPicturesTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -2439,6 +2445,53 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     #endregion MovePictures
 
+    #region Washing-Labels
+
+    /// <summary>
+    /// Move pictures from blob to media.
+    /// </summary>
+    procedure MoveWashingLabelPictures()
+    var
+        BETFNWashingLbl: Record "BET FN Washing Labels";
+        BETFNWashingLblAssgnd: Record "BET FN Washing Labels Assigned";
+        InStr: InStream;
+    begin
+        BETFNWashingLbl.Reset();
+        BETFNWashingLblAssgnd.Reset();
+
+        if BETFNWashingLbl.FindSet() then
+            repeat
+                if BETFNWashingLbl."Picture".HasValue() then begin
+                    BETFNWashingLbl."Picture".CreateInStream(InStr);
+                    Clear(BETFNWashingLbl."Picture");
+                    BETFNWashingLbl."Picture Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                    BETFNWashingLbl.Modify(true);
+                end
+            until BETFNWashingLbl.Next() = 0;
+
+        if BETFNWashingLblAssgnd.FindSet() then
+            repeat
+                if BETFNWashingLblAssgnd."Picture".HasValue() then begin
+                    BETFNWashingLblAssgnd."Picture".CreateInStream(InStr);
+                    Clear(BETFNWashingLblAssgnd."Picture");
+                    BETFNWashingLblAssgnd."Picture Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                    BETFNWashingLblAssgnd.Modify(true);
+                end;
+            until BETFNWashingLblAssgnd.Next() = 0;
+    end;
+
+    // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    local procedure GetMoveWashingLabelPicturesTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BeFashion-1-MoveWashingLabelPictures-20240911');
+    end;
+
+
+    #endregion Washing-Labels
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]]);
@@ -2487,6 +2540,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetCronusWhseShipmentPostingTag());
         PerCompanyUpgradeTags.Add(GetCronusOverReceiptHandlingTag());
         PerCompanyUpgradeTags.Add(GetMovePicturesUpgradeTag());
+        PerCompanyUpgradeTags.Add(GetMoveWashingLabelPicturesTag());
     end;
 
 }

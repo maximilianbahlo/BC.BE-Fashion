@@ -44,7 +44,7 @@ page 5079345 "BET FN Assigned Washing Labels"
                 {
                     ToolTip = 'Specifies the Washing Label Description.';
                 }
-                field(Picture; Rec.Picture)
+                field(Picture; Rec."Picture Media")
                 {
                     ToolTip = 'Specifies the Picture.';
                 }

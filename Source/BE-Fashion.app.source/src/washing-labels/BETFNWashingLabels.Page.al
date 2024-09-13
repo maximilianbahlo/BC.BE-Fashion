@@ -27,7 +27,7 @@ page 5079344 "BET FN Washing Labels"
                 {
                     ToolTip = 'Specifies the Code.';
                 }
-                field(Picture; Rec.Picture)
+                field(Picture; Rec."Picture Media")
                 {
                     ToolTip = 'Specifies the Picture.';
                 }
@@ -72,7 +72,7 @@ page 5079344 "BET FN Washing Labels"
             {
                 ShowCaption = false;
 
-                field(Picture_big; Rec.Picture)
+                field(Picture_big; Rec."Picture Media")
                 {
                     ToolTip = 'Specifies the Picture.';
                 }

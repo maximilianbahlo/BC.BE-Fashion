@@ -55,11 +55,18 @@ table 5138714 "BET FN Washing Labels Assigned"
         {
             Caption = 'Picture';
             Subtype = Bitmap;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33566 Resolve washing label warnings. Field will be replaced by "Picture Media"';
+            ObsoleteTag = '24.4';
         }
         field(11; Sequence; Integer)
         {
             Caption = 'Sequence';
             Description = 'beterna FD 09.03.17';
+        }
+        field(12; "Picture Media"; Media)
+        {
+            Caption = 'Picture Media';
         }
     }
 
@@ -95,6 +102,7 @@ table 5138714 "BET FN Washing Labels Assigned"
         Error(RenameNotAllowedErr);
     end;
 
+    [Obsolete('#33540 Resolve warnings. Function will be removed, because of no references.', '24.4')]
     procedure GetPicture()
     var
         WashingLabels_LT: Record "BET FN Washing Labels";
