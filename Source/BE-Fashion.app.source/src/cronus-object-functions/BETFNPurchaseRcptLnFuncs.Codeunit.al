@@ -83,6 +83,7 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
         PostedWhseReceiptNoLbl: Label 'Posted Whse. Receipt %1 (%2):', Comment = '%1 %2';
         PurchRcptNoDELbl: Label 'Einkaufslieferung %1 (%2):', Comment = '%1 %2';
         PurchRcptNoLbl: Label 'Purchase Receipt %1 (%2):', Comment = '%1 %2';
+        IsHandled: Boolean;
     begin
         // beterna SKe 02.01.2020
         // insert description line with order no. and warehouse receipt no.
@@ -96,6 +97,10 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
         PostedWhseRcptLine_LT.SetRange("Posted Source Document", PostedWhseRcptLine_LT."Posted Source Document"::"Posted Receipt");
         if PostedWhseRcptLine_LT.FindFirst() then begin
             if not PurchRcptLineFunctions_LC.PostedWhseRcptShown_FN(PostedWhseRcptLine_LT, PurchLine) then begin
+                OnBeforeInsertTextFromPostedWhse(PostedWhseRcptLine_LT, PurchInvHeader, PurchRcptLine, PurchLine, NextLineNo, IsHandled);
+                if IsHandled then
+                    exit;
+
                 NewPurchLine_LT.Init();
                 NewPurchLine_LT."Line No." := NextLineNo;
                 NewPurchLine_LT."Document Type" := PurchLine."Document Type";
@@ -113,6 +118,9 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
                 NextLineNo := NextLineNo + 10000;
             end;
         end else begin
+            OnBeforeInsertTextFromPostedReceipt(PurchInvHeader, PurchRcptLine, PurchLine, NextLineNo, IsHandled);
+            if IsHandled then
+                exit;
             NewPurchLine_LT.Init();
             NewPurchLine_LT."Line No." := NextLineNo;
             NewPurchLine_LT."Document Type" := PurchLine."Document Type";
@@ -205,6 +213,16 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
             IsHandled := false
         else
             IsHandled := true // skip line
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTextFromPostedWhse(PostedWhseRcptLine_LT: Record "Posted Whse. Receipt Line"; PurchInvHeader: Record "Purchase Header"; var PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchLine: Record "Purchase Line"; var NextLineNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertTextFromPostedReceipt(PurchInvHeader: Record "Purchase Header"; var PurchRcptLine: Record "Purch. Rcpt. Line"; var PurchLine: Record "Purchase Line"; var NextLineNo: Integer; var IsHandled: Boolean)
+    begin
     end;
 }
 
