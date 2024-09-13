@@ -65,7 +65,7 @@ report 5079351 "BET FN Calculate Stock Depr"
                             AgeGroup_LT.Reset();
                             AgeGroup_LT.SetFilter("Start Date", '..%1', "BET FN Source Purchase Date");
                             AgeGroup_LT.SetFilter("End Date", '%1..', "BET FN Source Purchase Date");
-                            if AgeGroup_LT.Find('-') then
+                            if AgeGroup_LT.FindFirst() then
                                 AgeGroupOrSeason_L := AgeGroup_LT.Code;
 
                             if StocktakingItemCatSeason_GT.Get(StocktakingDepreciation."No.", StocktakingDepreciation."Stocktaking Date",
@@ -113,6 +113,7 @@ report 5079351 "BET FN Calculate Stock Depr"
                             else
                                 StocktakingInventory_GT."Valuation Price" := 0;
                         end;
+                        LastStockTaking_G := '';
                         StocktakingInventory_GT."Previous Stocktaking" := LastStockTaking_G;
                         StocktakingInventory_GT.Validate(Quantity);
                         StocktakingInventory_GT.Validate("Item Category Depreciation %");

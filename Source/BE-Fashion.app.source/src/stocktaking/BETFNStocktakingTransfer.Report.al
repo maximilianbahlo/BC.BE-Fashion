@@ -118,7 +118,7 @@ report 5079354 "BET FN Stocktaking Transfer"
                         Barcode_L := StocktShelfProtocolEntry_LT."Unknown Barcode";
                 end;
                 ItemJournalLine_LT."Location Code" := StocktShelfProtocolEntry_LT."Location Code";
-                PhysInvRecordingMgt_LC.RecordIntoItemJournalLine(ItemJournalLine_LT, Barcode_L, StocktShelfProtocolEntry_LT.Quantity);
+                PhysInvRecordingMgt_LC.RecordIntoItemJournalLine(ItemJournalLine_LT, CopyStr(Barcode_L, 1, 18), StocktShelfProtocolEntry_LT.Quantity);
                 Index_L := Index_L + 1;
                 Dialog_L.Update(1, Round(Index_L / Count_L * 10000, 1));
             until StocktShelfProtocolEntry_LT.Next() = 0;

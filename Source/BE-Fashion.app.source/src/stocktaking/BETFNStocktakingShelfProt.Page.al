@@ -99,7 +99,7 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
                         CreateStocktakingAreas_LR: Report "BET FN Create Stock Shlfs";
                     begin
                         Clear(CreateStocktakingAreas_LR);
-                        CreateStocktakingAreas_LR.GetStockTaking(Rec."No.");
+                        CreateStocktakingAreas_LR.GetStockTaking(CopyStr(Rec."No.", 1, 10));
                         CreateStocktakingAreas_LR.RunModal();
                     end;
                 }

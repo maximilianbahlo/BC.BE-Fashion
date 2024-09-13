@@ -99,31 +99,21 @@ report 5079285 "BET FN Area Difference List"
                         StocktakingAreaLines_LT.SetRange("Shelf/Bin No.", "Shelf/Bin No.");
                         StocktakingAreaLines_LT.SetRange("Serial No.", "Serial No.");
                         if StocktakingAreaLines_LT.Find('-') then
-                            if StocktakingAreaLines_LT.Count() > 1 then begin
-                                DoubleText_G := Format(StocktakingAreaLines_LT.Count()) + TimesInSameAreaTxt;
-                                Show_G := true;
-                            end else begin  // doppelte Einzelidentnummern in unterschiedlichen Fächern
+                            if StocktakingAreaLines_LT.Count() > 1 then
+                                DoubleText_G := Format(StocktakingAreaLines_LT.Count()) + TimesInSameAreaTxt
+                            else begin  // doppelte Einzelidentnummern in unterschiedlichen Fächern
                                 StocktakingAreaLines_LT.SetRange("Shelf/Bin No.");
                                 if StocktakingAreaLines_LT.Find('-') then
                                     if StocktakingAreaLines_LT.Count() > 1 then begin
                                         DoubleText_G := Format(StocktakingAreaLines_LT.Count()) + TimesInDiffAreasTxt;
-                                        Show_G := true;
                                         repeat
-                                            DoubleIdentAreas_G := DoubleIdentAreas_G + ' ' + Format(StocktakingAreaLines_LT."Shelf/Bin No.");
+                                            DoubleIdentAreas_G := CopyStr(DoubleIdentAreas_G + ' ' + Format(StocktakingAreaLines_LT."Shelf/Bin No."), 1, 30);
                                         until StocktakingAreaLines_LT.Next() = 0;
                                         DoubleText_G := CopyStr(DoubleText_G + DoubleIdentAreas_G, 1, 100);
                                     end;
                             end;
-
-                        if ShowAllLines_G then
-                            Show_G := true;
                     end;
                 }
-
-                trigger OnAfterGetRecord()
-                begin
-                    Show_G := false;
-                end;
             }
         }
     }
@@ -158,7 +148,6 @@ report 5079285 "BET FN Area Difference List"
     }
 
     var
-        Show_G: Boolean;
         ShowAllLines_G: Boolean;
         Area_Difference_ListCaptionLbl: Label 'Area Difference List';
         CurrReport_PAGENOCaptionLbl: Label 'Page';

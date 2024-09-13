@@ -71,7 +71,7 @@ table 5079346 "BET FN Stock Depr Age Group"
             AgeGroup_LT.Reset();
             AgeGroup_LT.SetFilter("Start Date", '..%1', AgeGroup_PT."Start Date");
             AgeGroup_LT.SetFilter("End Date", '%1..', AgeGroup_PT."Start Date");
-            if AgeGroup_LT.Find('-') then
+            if AgeGroup_LT.FindFirst() then
                 Error(DateIsAlreadyInPeriodErr, AgeGroup_LT.Code);
         end;
     end;
