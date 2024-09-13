@@ -2393,6 +2393,8 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         if WholeSaleAvailabilityFilter_PT.GetFilter("Item No. 2 Filter") <> '' then
             Item_LT.SetFilter("No. 2", WholeSaleAvailabilityFilter_PT.GetFilter("Item No. 2 Filter"));
 
+        OnCreatePrecalculationOnAfterSetItemFilters(Item_LT, WholeSaleAvailabilityFilter_PT);
+
         Item_LT.Find('-');
 
         Window_L.Open('@1@@@@@@@@@@@@@@@@@@@@');
@@ -2830,6 +2832,11 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeNegAdjTransferLineCalcSums(var TransferLine: Record "Transfer Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePrecalculationOnAfterSetItemFilters(var Item: Record Item; var BETFNWholeSaleAvailability: Record "BET FN Whole Sale Availability")
     begin
     end;
     #endregion    
