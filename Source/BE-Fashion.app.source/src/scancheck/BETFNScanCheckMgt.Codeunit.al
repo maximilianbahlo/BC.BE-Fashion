@@ -2475,13 +2475,11 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
                             if TransferLine."Qty. to Ship" > 0 then begin
                                 TransferLine.Validate("Qty. to Ship", 0);
-                                TransferLine.Validate("Qty. to Ship (Base)", 0);
                                 LineModified := true
                             end;
 
                             if TransferLine."Qty. to Receive" > 0 then begin
                                 TransferLine.Validate("Qty. to Receive", 0);
-                                TransferLine.Validate("Qty. to Receive (Base)", 0);
                                 LineModified := true
                             end;
 
@@ -2503,7 +2501,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
                             if WarehouseReceiptLine."Qty. to Receive" > 0 then begin
                                 WarehouseReceiptLine.Validate("Qty. to Receive", 0);
-                                WarehouseReceiptLine.Validate("Qty. to Receive (Base)", 0);
                                 LineModified := true
                             end;
 
@@ -2541,13 +2538,11 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
                                     if PurchaseLine."Return Qty. to Ship" > 0 then begin
                                         PurchaseLine.Validate("Return Qty. to Ship", 0);
-                                        PurchaseLine.Validate("Return Qty. to Ship (Base)", 0);
                                         LineModified := true
                                     end;
 
                                     if PurchaseLine."Qty. to Receive" > 0 then begin
                                         PurchaseLine.Validate("Qty. to Receive", 0);
-                                        PurchaseLine.Validate("Qty. to Receive (Base)", 0);
                                         LineModified := true
                                     end;
 
