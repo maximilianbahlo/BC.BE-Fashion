@@ -34,7 +34,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
         CreatingInventoryForScenarioLbl: Label 'Creating inventory for scenario #1##########\@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@', Comment = '%1 %2';
         CreatingStatisticsEntriesForScenarioLbl: Label 'Creating statistic entries for scenario #1##########\@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@', Comment = '%1 %2';
         DeleteEntriesLbl: Label 'Deleting entries...';
-        DeleteStatisticsEntriesQst: Label 'Delete all statistic entries?';
+        DeleteStatisticsEntriesQst: Label 'Delete all statistic entries for %1?', Comment = '%1: Represents the name of the scenario for which the statistic entries will be deleted.';
         DimensionHasActiveLinesWithPercentileQst: Label 'Dimension %1 has active lines with percentage = 0.\Continue anyway?', Comment = '%1';
         Time1_L: Time;
         Time2_L: Time;
@@ -165,7 +165,10 @@ codeunit 5138641 "BET FN Scenario Mgt"
         Message('Zeit in ms: ' + Format(Time2_L - Time1_L));
     end;
 
+#pragma warning disable AA0150
     procedure CreateFSELines(var LfdNo_R: Integer; var FSE_RT: Record "BET FN Fashion Statistic Entry"; Scenario_P: Code[20]; Dimension_P: Code[20]; var Fluctuation_P: Decimal)
+#pragma warning restore AA0150
+
     var
         Scenario_LT: Record "BET FN Scenario";
         ScenarioDimension2_LT: Record "BET FN Scenario Dimension";
@@ -289,7 +292,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
                     end;
 
                     //### noch DS-Preis ermitteln und Menge berechnen:
-                    AvgPrice_L := GetAvgPrice(FSE_RT."Item Category Code", FSE_RT."Main Waregroup", FSE_RT.Division, Scenario_P);
+                    AvgPrice_L := GetAvgPrice(CopyStr(FSE_RT."Item Category Code", 1, 10), FSE_RT."Main Waregroup", FSE_RT.Division, Scenario_P);
 
                     //### BEDAV LINK 120224...
                     if FSE_RT."Item No." <> '' then
@@ -315,13 +318,17 @@ codeunit 5138641 "BET FN Scenario Mgt"
                     Counter_G += 1;
                 end else
                     //### weitere Dimension: erneuter Funktionsaufruf (rekursiv)
+#pragma warning disable AL0432
                     CreateFSELines(LfdNo_R, FSE_RT, Scenario_P, ScenarioDimension2_LT.Code, Fluctuation_L);
+#pragma warning restore AL0432
 
             until ScenarioDimLine_LT.Next() = 0;
         end;
     end;
 
+#pragma warning disable AA0150
     procedure CreateFSEInventoryLines(var LfdNo_R: Integer; var FSE_RT: Record "BET FN Fashion Statistic Entry"; Scenario_P: Code[20]; Dimension_P: Code[20]; var Fluctuation_P: Decimal)
+#pragma warning restore AA0150
     var
         Scenario_LT: Record "BET FN Scenario";
         ScenarioDimension2_LT: Record "BET FN Scenario Dimension";
@@ -372,7 +379,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
                         FSE_RT."I Cost Amount" := 0;
 
                     //### noch DS-Preis ermitteln und Menge berechnen:
-                    AvgPrice_L := GetAvgPrice(FSE_RT."Item Category Code", FSE_RT."Main Waregroup", FSE_RT.Division, Scenario_P);
+                    AvgPrice_L := GetAvgPrice(CopyStr(FSE_RT."Item Category Code", 1, 10), FSE_RT."Main Waregroup", FSE_RT.Division, Scenario_P);
 
 
                     //### BEDAV LINK 120224...
@@ -392,7 +399,9 @@ codeunit 5138641 "BET FN Scenario Mgt"
                     Counter_G += 1;
                 end else
                     //### weitere Dimension: erneuter Funktionsaufruf (rekursiv)
+#pragma warning disable AL0432
                     CreateFSEInventoryLines(LfdNo_R, FSE_RT, Scenario_P, ScenarioDimension2_LT.Code, Fluctuation_L);
+#pragma warning restore AL0432
 
             until ScenarioDimLine_LT.Next() = 0;
         end;
@@ -550,7 +559,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
                 PSE_RT."Outst. Gross Sales Amt. (LCY)" := 0;
 
             //### noch DS-Preis ermitteln und Menge berechnen:
-            AvgPrice_L := GetAvgPrice(PSE_RT."Item Category Code", PSE_RT."Main Waregroup", PSE_RT.Division, Scenario_P);
+            AvgPrice_L := GetAvgPrice(CopyStr(PSE_RT."Item Category Code", 1, 10), PSE_RT."Main Waregroup", PSE_RT.Division, Scenario_P);
 
             //### BEDAV LINK 120224...
             if PSE_RT."Item No." <> '' then

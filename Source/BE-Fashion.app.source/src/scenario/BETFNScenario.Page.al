@@ -169,10 +169,5 @@ page 5138654 "BET FN Scenario"
     begin
         ScenarioMgmt_LC.CopyScenario(Rec.Code);
     end;
-
-    local procedure Subform1OnActivate()
-    begin
-        CurrPage.Subform1.Page.UpdateSubform1();
-    end;
 }
 

@@ -164,7 +164,7 @@ page 5138656 "BET FN Scenario Dimension Line"
         PercentageEditable := DateLine_G;
 
         // ### Filter dürfen nicht aufgehoben werden:
-        FilterText := Rec.GetView();
+        FilterText := CopyStr(Rec.GetView(), 1, 250);
         Rec.FilterGroup(2);
         Rec.SetView(FilterText);
         Rec.FilterGroup(0);
@@ -176,7 +176,6 @@ page 5138656 "BET FN Scenario Dimension Line"
         DateLine_G: Boolean;
         PercentageEditable: Boolean;
         WeightEditable: Boolean;
-        SumPercent_G: Decimal;
 
     procedure CalcSumPercent()
     var
@@ -186,7 +185,6 @@ page 5138656 "BET FN Scenario Dimension Line"
         ScenarioDimLine_LT.SetRange("Scenario Code", Rec."Scenario Code");
         ScenarioDimLine_LT.SetRange("Dimension Code", Rec."Dimension Code");
         ScenarioDimLine_LT.CalcSums(Percentage);
-        SumPercent_G := ScenarioDimLine_LT.Percentage;
     end;
 
     procedure SetAllActive()

@@ -202,7 +202,7 @@ table 5138656 "BET FN Scenario"
                 SortingNo_L := 0;
                 repeat
                     SortingNo_L += 1;
-                    DateText_L := Date_LT."Period Name" + ' ' + Format(Date2DMY(Date_LT."Period Start", 3));
+                    DateText_L := CopyStr(Date_LT."Period Name" + ' ' + Format(Date2DMY(Date_LT."Period Start", 3)), 1, 30);
                     ScenarioDimLine_LT.Code := Format(Date_LT."Period Start");
                     ScenarioDimLine_LT.Description := DateText_L;
                     ScenarioDimLine_LT.Active := true;
