@@ -110,4 +110,3 @@ page 5407533 "BET FN Inventory Control"
         PhysInventoryManagement_GT := PhysInventoryManagement_PT;
     end;
 }
-

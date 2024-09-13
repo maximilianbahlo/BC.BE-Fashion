@@ -38,7 +38,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                 {
                     ToolTip = 'Specifies the Starting Level.';
                     Caption = 'Starting Point';
-                    OptionCaption = ' ,Division,Main Waregroup,Item Category,Item';
+                    OptionCaption = ',Document,Division,Main Waregroup,Item Category,Item';
 
                     trigger OnValidate()
                     var
@@ -54,6 +54,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                 {
                     ToolTip = 'Specifies the SourceTypeCol.';
                     Caption = 'Document Type';
+                    OptionCaption = ',Inventurauftrag,"Geb. Inventurauftrag';
 
                     trigger OnValidate()
                     var
@@ -136,7 +137,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                         ItemCategory_LT.Reset();
                         if Page.RunModal(0, ItemCategory_LT) = Action::LookupOK then
                             if StrLen(TempTempPhysInventoryDeviance_GTT."Item Category Filter") > 0 then
-                                TempTempPhysInventoryDeviance_GTT."Item Category Filter" := TempTempPhysInventoryDeviance_GTT."Item Category Filter" + '|' + ItemCategory_LT.Code
+                                TempTempPhysInventoryDeviance_GTT."Item Category Filter" := CopyStr(TempTempPhysInventoryDeviance_GTT."Item Category Filter" + '|' + ItemCategory_LT.Code, 1, 250)
                             else
                                 TempTempPhysInventoryDeviance_GTT."Item Category Filter" := ItemCategory_LT.Code;
 
@@ -160,7 +161,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                         Item_LT.Reset();
                         if Page.RunModal(0, Item_LT) = Action::LookupOK then
                             if StrLen(TempTempPhysInventoryDeviance_GTT."Item No. Filter") > 0 then
-                                TempTempPhysInventoryDeviance_GTT."Item No. Filter" := TempTempPhysInventoryDeviance_GTT."Item No. Filter" + '|' + Item_LT."No."
+                                TempTempPhysInventoryDeviance_GTT."Item No. Filter" := CopyStr(TempTempPhysInventoryDeviance_GTT."Item No. Filter" + '|' + Item_LT."No.", 1, 250)
                             else
                                 TempTempPhysInventoryDeviance_GTT."Item No. Filter" := Item_LT."No.";
 
@@ -184,7 +185,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                         Item_LT.Reset();
                         if Page.RunModal(0, Item_LT) = Action::LookupOK then
                             if StrLen(TempTempPhysInventoryDeviance_GTT."Item No.2 Filter") > 0 then
-                                TempTempPhysInventoryDeviance_GTT."Item No.2 Filter" := TempTempPhysInventoryDeviance_GTT."Item No.2 Filter" + '|' + Item_LT."No. 2"
+                                TempTempPhysInventoryDeviance_GTT."Item No.2 Filter" := CopyStr(TempTempPhysInventoryDeviance_GTT."Item No.2 Filter" + '|' + Item_LT."No. 2", 1, 250)
                             else
                                 TempTempPhysInventoryDeviance_GTT."Item No.2 Filter" := Item_LT."No. 2";
 
@@ -205,7 +206,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                 {
                     ToolTip = 'Specifies the Level Filter.';
                     Caption = 'Filter Level';
-                    OptionCaption = ' ,Division,Main Waregroup,Item Category,Item';
+                    OptionCaption = ',Document,Division,Main Waregroup,Item Category,Item';
 
                     trigger OnValidate()
                     begin
@@ -437,7 +438,9 @@ page 5407534 "BET FN Physical Inventory Devs"
 
     trigger OnAfterGetRecord()
     begin
+#pragma warning disable AA0206
         ShowShipmentsEnabled_G := ShowShipmentsEnabled();
+#pragma warning restore AA0206
     end;
 
     trigger OnOpenPage()
@@ -479,7 +482,9 @@ page 5407534 "BET FN Physical Inventory Devs"
         SetDifferenceFilter();
     end;
 
+#pragma warning disable AA0228
     local procedure SetSourceTypeAndDoc(var PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var PstdPhysInvtOrderHdr_PT: Record "Pstd. Phys. Invt. Order Hdr"; SourceType_P: Option " ","Phys. Invt. Order","Post. Phys. Invt. Order")
+#pragma warning restore AA0228
     begin
         PhysInventoryOrderHeader_GT := PhysInventoryOrderHeader_PT;
         PstdPhysInvtOrderHdr_GT := PstdPhysInvtOrderHdr_PT;

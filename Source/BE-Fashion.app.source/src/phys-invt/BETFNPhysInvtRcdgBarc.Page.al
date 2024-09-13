@@ -302,12 +302,12 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
         case InputType_G of
             InputType_G::Location:
                 if Location_LT.Get(Input_G) then begin
-                    LocationCode_G := Input_G;
+                    LocationCode_G := CopyStr(Input_G, 1, 10);
                     InputType_G := InputType_G::Shelf;
                 end;
             InputType_G::Shelf:
                 begin
-                    Shelf_G := Input_G;
+                    Shelf_G := CopyStr(Input_G, 1, 10);
                     InputType_G := InputType_G::Barcode;
                 end;
             InputType_G::Multiplicator:
@@ -405,7 +405,7 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
         PhysInvRecordingLine_PT."Location Code" := LocationCode_G;
         PhysInvRecordingLine_PT."Shelf No." := Shelf_G;
         PhysInvRecordingLine_PT."Date Recorded" := WorkDate();
-        PhysInvRecordingLine_PT."Person Recorded" := UpperCase(UserId());
+        PhysInvRecordingLine_PT."Person Recorded" := CopyStr(UpperCase(UserId()), 1, 20);
     end;
 
     procedure GetStocktAreaProtEntry(var StocktShelfProtEntry_PT: Record "BET FN Stock Shlf Prot Ent")
@@ -415,7 +415,7 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
         StocktShelfProtEntry_PT."Location Code" := LocationCode_G;
         StocktShelfProtEntry_PT."Shelf/Bin No." := Shelf_G;
         StocktShelfProtEntry_PT."Counting Date" := WorkDate();
-        StocktShelfProtEntry_PT."User ID" := UpperCase(UserId());
+        StocktShelfProtEntry_PT."User ID" := CopyStr(UpperCase(UserId()), 1, 20);
     end;
 
     procedure SetFormParameters(JournalTemplateName_P: Code[10]; JournalBatchName_P: Code[10]; IsJournal_P: Boolean; OrderNo_P: Code[20]; RecordingNo_P: Integer; IsRecording_P: Boolean; ProtocolNo_P: Code[20]; IsProtocol_P: Boolean)

@@ -149,7 +149,7 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
                     end;
             end;
 
-            if not (PhysInvRecordingLine_LT.FindFirst() and (PhysInvRecordingLine_LT.Next() = 0)) then begin
+            if not (PhysInvRecordingLine_LT.FindSet() and (PhysInvRecordingLine_LT.Next() = 0)) then begin
                 PhysInvRecordingLine_LT.Init();
                 LineNo_L := LineNo_L + 10000;
                 PhysInvRecordingLine_LT."Order No." := PhysInvRecordingLine_PT."Order No.";
@@ -183,7 +183,7 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
             PhysInvRecordingLine_LT.SetRange("Location Code", PhysInvRecordingLine_PT."Location Code");
             PhysInvRecordingLine_LT.SetRange("Shelf No.", PhysInvRecordingLine_PT."Shelf No.");
             PhysInvRecordingLine_LT.SetRange("BET FN Item Category Code", Barcode_P);
-            if not PhysInvRecordingLine_LT.FindFirst() and (PhysInvRecordingLine_LT.Next() = 0) then begin
+            if not PhysInvRecordingLine_LT.FindSet() and (PhysInvRecordingLine_LT.Next() = 0) then begin
                 PhysInvRecordingLine_LT.Init();
                 LineNo_L := LineNo_L + 10000;
                 PhysInvRecordingLine_LT."Order No." := PhysInvRecordingLine_PT."Order No.";
@@ -267,7 +267,7 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
             BarcodeType_P := BarcodeType_P::EAN;
             ItemVariant_LT.Get(EAN_LT."Item No.", EAN_LT."Variant Code");
             SetReturnValues(ItemVariant_LT."Item No.", ItemVariant_LT."BET FN Colour", ItemVariant_LT."BET FN Size Run", ItemVariant_LT."BET FN Size",
-              ItemVariant_LT.Description);
+              CopyStr(ItemVariant_LT.Description, 1, 30));
             exit(true);
         end;
 
@@ -279,25 +279,25 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
         LotNoInformation_LT.SetCurrentKey("Lot No.");
         LotNoInformation_LT.SetRange("Lot No.", Barcode_P);
 
-        if SerialNoInformation_LT.FindFirst() and (SerialNoInformation_LT.Next() = 0) and LotNoInformation_LT.IsEmpty() then begin
+        if SerialNoInformation_LT.FindSet() and (SerialNoInformation_LT.Next() = 0) and LotNoInformation_LT.IsEmpty() then begin
             BarcodeType_P := BarcodeType_P::"Single Ident";
             ItemVariant_LT.Get(SerialNoInformation_LT."Item No.", SerialNoInformation_LT."Variant Code");
             SetReturnValues(ItemVariant_LT."Item No.", ItemVariant_LT."BET FN Colour", ItemVariant_LT."BET FN Size Run", ItemVariant_LT."BET FN Size",
-              SerialNoInformation_LT.Description);
+              CopyStr(SerialNoInformation_LT.Description, 1, 30));
             exit(true);
         end;
 
-        if LotNoInformation_LT.FindFirst() and (LotNoInformation_LT.Next() = 0) and SerialNoInformation_LT.IsEmpty() then begin
+        if LotNoInformation_LT.FindSet() and (LotNoInformation_LT.Next() = 0) and SerialNoInformation_LT.IsEmpty() then begin
             BarcodeType_P := BarcodeType_P::"Group Ident";
             ItemVariant_LT.Get(LotNoInformation_LT."Item No.", LotNoInformation_LT."Variant Code");
             SetReturnValues(ItemVariant_LT."Item No.", ItemVariant_LT."BET FN Colour", ItemVariant_LT."BET FN Size Run", ItemVariant_LT."BET FN Size",
-              LotNoInformation_LT.Description);
+              CopyStr(LotNoInformation_LT.Description, 1, 30));
             exit(true);
         end;
 
         if Item_LT.Get(Barcode_P) and (Item_LT."BET FN Identification Nos Type" = BarcodeType_P::Default) then begin
             BarcodeType_P := BarcodeType_P::Default;
-            SetReturnValues(Item_LT."No.", '', '', '', Item_LT.Description);
+            SetReturnValues(Item_LT."No.", '', '', '', CopyStr(Item_LT.Description, 1, 30));
             exit(true);
         end;
 

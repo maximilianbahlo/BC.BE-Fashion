@@ -102,7 +102,7 @@ codeunit 5138722 "BET FN Phys Invt Rec Hdr Func"
                 begin
                     EAN_LT.Get(EAN_P);
                     LastScanItemNo_P := EAN_LT."Item No.";
-                    LastScanItemDescription_P := EAN_LT.Description;
+                    LastScanItemDescription_P := CopyStr(EAN_LT.Description, 1, 50);
                     LastScanSize_P := EAN_LT.Size;
                     LastScanColour_P := EAN_LT."Colour Code";  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
                     LastEAN_P := EAN_LT.Code;
@@ -111,7 +111,7 @@ codeunit 5138722 "BET FN Phys Invt Rec Hdr Func"
                 begin
                     IdentCard_LT.Get(EAN_P);
                     LastScanItemNo_P := IdentCard_LT."Item No.";
-                    LastScanItemDescription_P := IdentCard_LT.Description;
+                    LastScanItemDescription_P := CopyStr(IdentCard_LT.Description, 1, 50);
                     LastScanSize_P := IdentCard_LT.Size;
                     LastScanColour_P := IdentCard_LT.Colour;  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
                     LastEAN_P := IdentCard_LT."No.";

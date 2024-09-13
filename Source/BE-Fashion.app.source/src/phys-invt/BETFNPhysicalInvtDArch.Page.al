@@ -83,7 +83,7 @@ page 5407532 "BET FN Physical Invt D Arch"
 
     trigger OnFindRecord(Which: Text): Boolean
     begin
-        exit(Rec.FindFirstAllowedRec(Which));
+        exit(Rec.FindFirstAllowedRec(CopyStr(Which, 1, 1024)));
     end;
 
     trigger OnNextRecord(Steps: Integer): Integer

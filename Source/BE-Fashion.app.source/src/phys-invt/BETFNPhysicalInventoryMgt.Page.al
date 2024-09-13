@@ -442,7 +442,7 @@ page 5407531 "BET FN Physical Inventory Mgt"
 
     trigger OnFindRecord(Which: Text): Boolean
     begin
-        exit(Rec.FindFirstAllowedRec(Which));//BEDAV bg LT 04.03.15
+        exit(Rec.FindFirstAllowedRec(CopyStr(Which, 1, 1024)));//BEDAV bg LT 04.03.15
     end;
 
     trigger OnNextRecord(Steps: Integer): Integer
@@ -493,8 +493,8 @@ page 5407531 "BET FN Physical Inventory Mgt"
     procedure GetRecFilters()
     begin
         if Rec.GetFilters() <> '' then begin
-            DateFilter_G := Rec.GetFilter("Phys. Inventory Date");
-            LocationFilter_G := Rec.GetFilter("Location Code");
+            DateFilter_G := CopyStr(Rec.GetFilter("Phys. Inventory Date"), 1, 30);
+            LocationFilter_G := CopyStr(Rec.GetFilter("Location Code"), 1, 250);
         end;
     end;
 

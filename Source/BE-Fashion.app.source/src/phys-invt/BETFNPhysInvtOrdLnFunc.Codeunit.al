@@ -102,11 +102,11 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
         PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Identification Nos Type", Item_LT."BET FN Identification Nos Type");
         SizeRunAssi_LT.Reset();
         SizeRunAssi_LT.SetRange("Item No.", PhysInvtOrderLine_PT."Item No.");
-        if SizeRunAssi_LT.FindFirst() and (SizeRunAssi_LT.Next() = 0) then
+        if SizeRunAssi_LT.FindSet() and (SizeRunAssi_LT.Next() = 0) then
             PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Size Run", SizeRunAssi_LT."Size Run");
         ColourAssi_LT.Reset();
         ColourAssi_LT.SetRange("Item No.", PhysInvtOrderLine_PT."Item No.");
-        if ColourAssi_LT.FindFirst() and (ColourAssi_LT.Next() = 0) then
+        if ColourAssi_LT.FindSet() and (ColourAssi_LT.Next() = 0) then
             PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Colour", ColourAssi_LT."Colour Code");
 
         PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code", PhysInvtOrderLine_PT."Location Code", '', PhysInvtOrderHeader_LT."Order Date"));

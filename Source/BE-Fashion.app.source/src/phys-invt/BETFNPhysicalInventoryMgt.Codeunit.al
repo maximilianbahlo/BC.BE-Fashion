@@ -1314,8 +1314,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
         PhysInventoryItemLocation_LQ: Query "BET FN Phys Invt Item Location";
         First_L: Boolean;
-        DateTime1_L: DateTime;
-        DateTime2_L: DateTime;
         Dia_L: Dialog;
         NextLineNo_L: Integer;
         CalculateDeviancesLbl: Label 'Calculate Deviances #1#', Comment = '%1';
@@ -1348,10 +1346,8 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         end;
 
         while PhysInventoryItemLocation_LQ.Read() do begin
-            if not First_L then begin
-                DateTime1_L := CurrentDateTime();
+            if not First_L then
                 First_L := true;
-            end;
 
             if (PhysInventoryItemLocation_LQ.ItemLedgerEntryQuantity <> 0)
                 and (PhysInventoryOrderHeader_PT.GetSamePhysInvtOrderLine(
@@ -1368,8 +1364,6 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
                 Dia_L.Update(1, PhysInventoryItemLocation_LQ.ItemNo2 + '-' + PhysInventoryItemLocation_LQ.Colour + '-' + PhysInventoryItemLocation_LQ.Size);
 
         end;
-
-        DateTime2_L := CurrentDateTime();
 
         if GuiAllowed() then
             Dia_L.Close();

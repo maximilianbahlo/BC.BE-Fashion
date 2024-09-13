@@ -407,7 +407,7 @@ report 5079375 "BET FN Physical Invt Diff Lt"
                         IdentNo_G := '';
                     "BET FN Identification Nos Type"::"Single Ident":
                         begin
-                            IdentNo_G := "Serial No.";
+                            IdentNo_G := CopyStr("Serial No.", 1, 20);
                             //BEDAV DAN 07.10.16...
                             ItemLedgerEntry_LT.Reset();
                             ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Expiration Date", "Lot No.", "Serial No.");
@@ -421,7 +421,7 @@ report 5079375 "BET FN Physical Invt Diff Lt"
 
                     "BET FN Identification Nos Type"::"Group Ident":
                         begin
-                            IdentNo_G := "Lot No.";
+                            IdentNo_G := CopyStr("Lot No.", 1, 20);
                             //BEDAV DAN 07.10.16...
                             ItemLedgerEntry_LT.Reset();
                             ItemLedgerEntry_LT.SetCurrentKey("Item No.", Open, "Variant Code", Positive, "Expiration Date", "Lot No.", "Serial No.");
