@@ -375,22 +375,6 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
     end;
 
     /// <summary>
-    /// AmountTypeFromPriceType.
-    /// </summary>
-    /// <param name="PriceType">Enum "Price Type".</param>
-    /// <returns>Return variable AmountType of type Enum "Price Amount Type".</returns>
-    [Obsolete('AmountType::Cost is replaced by the combination of AmountType::Price with PriceType::Purchase.', '17.0')]
-    procedure AmountTypeFromPriceType(PriceType: Enum "Price Type") AmountType: Enum "Price Amount Type";
-    begin
-        case PriceType of
-            PriceType::Sale:
-                AmountType := AmountType::Price;
-            PriceType::Purchase:
-                AmountType := AmountType::Cost;
-        end;
-    end;
-
-    /// <summary>
     /// FindLines.
     /// </summary>
     /// <param name="AmountType">Enum "Price Amount Type".</param>
