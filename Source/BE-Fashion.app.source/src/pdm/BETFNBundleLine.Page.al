@@ -508,7 +508,9 @@ page 5079218 "BET FN Bundle Line"
         end;
     end;
 
+#pragma warning disable AA0228
     local procedure SetFieldsEditable()
+#pragma warning restore AA0228
     begin
         if CheckVariantExists(Rec, Rec.FieldNo("Field 1")) then
             "Field 1Editable" := true
@@ -645,11 +647,6 @@ page 5079218 "BET FN Bundle Line"
     local procedure Field20OnAfterValidate()
     begin
         CurrPage.Update();
-    end;
-
-    local procedure ItemNoOnBeforeInput()
-    begin
-        "Item No.Editable" := Rec."Line Type" = Rec."Line Type"::Colour;
     end;
 
     local procedure Field1OnFormat()

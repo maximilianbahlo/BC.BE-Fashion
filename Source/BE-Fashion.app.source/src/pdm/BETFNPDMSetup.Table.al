@@ -130,4 +130,3 @@ table 5138661 "BET FN PDM Setup"
     {
     }
 }
-

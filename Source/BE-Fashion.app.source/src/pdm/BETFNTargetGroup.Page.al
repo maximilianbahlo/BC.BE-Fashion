@@ -44,4 +44,3 @@ page 5138727 "BET FN Target Group"
     {
     }
 }
-

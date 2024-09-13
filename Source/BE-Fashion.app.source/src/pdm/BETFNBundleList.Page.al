@@ -310,7 +310,9 @@ page 5079318 "BET FN Bundle List"
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Statistics Group';
                     ObsoleteTag = '21.4';
+#pragma warning disable AW0014
                     Visible = false;
+#pragma warning restore AW0014
                     Enabled = false;
                     action(Statistics)
                     {
@@ -1103,15 +1105,17 @@ page 5079318 "BET FN Bundle List"
         ItemAvailabilityFormsMgt_GC: Codeunit "Item Availability Forms Mgt";
         DimCaption_G: array[10] of Text[30];
 
+    [Obsolete('#33538 Resolve warnings - Procedure has no references.', '24.4')]
     procedure GetSelectionFilter(): Code[80]
     var
         Item: Record Item;
         More: Boolean;
         FirstItem: Code[30];
         LastItem: Code[30];
-        SelectionFilter: Code[250];
+        SelectionFilter: Code[80];
         ItemCount: Integer;
     begin
+        SelectionFilter := '';
         CurrPage.SetSelectionFilter(Item);
         ItemCount := Item.Count();
         if ItemCount > 0 then begin
@@ -1135,11 +1139,11 @@ page 5079318 "BET FN Bundle List"
                                 More := false;
                         end;
                 if SelectionFilter <> '' then
-                    SelectionFilter := SelectionFilter + '|';
+                    SelectionFilter := CopyStr(SelectionFilter + '|', 1, 80);
                 if FirstItem = LastItem then
-                    SelectionFilter := SelectionFilter + FirstItem
+                    SelectionFilter := CopyStr(SelectionFilter + FirstItem, 1, 80)
                 else
-                    SelectionFilter := SelectionFilter + FirstItem + '..' + LastItem;
+                    SelectionFilter := CopyStr(SelectionFilter + FirstItem + '..' + LastItem, 1, 80);
                 if ItemCount > 0 then begin
                     Item.MarkedOnly(true);
                     Item.Next();
@@ -1164,25 +1168,25 @@ page 5079318 "BET FN Bundle List"
         if FashionSetup.FDim1 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim1);
             if Dim_LT.Name <> '' then
-                DimCaption_G[1] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[1] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
             else
-                DimCaption_G[1] := '12,' + FashionSetup.FDim1 + ',1'
+                DimCaption_G[1] := CopyStr('12,' + FashionSetup.FDim1 + ',1', 1, 30)
         end else
-            DimCaption_G[1] := '12,' + 'Dimension 1' + ',1';
+            DimCaption_G[1] := CopyStr('12,' + 'Dimension 1' + ',1', 1, 30);
 
         if FashionSetup.FDim2 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim2);
             if Dim_LT.Name <> '' then
-                DimCaption_G[2] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[2] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
             else
-                DimCaption_G[2] := '12,' + FashionSetup.FDim2 + ',1'
+                DimCaption_G[2] := CopyStr('12,' + FashionSetup.FDim2 + ',1', 1, 30)
         end else
-            DimCaption_G[2] := '12,' + 'Dimension 2' + ',1';
+            DimCaption_G[2] := CopyStr('12,' + 'Dimension 2' + ',1', 1, 30);
 
         if FashionSetup.FDim3 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim3);
             if Dim_LT.Name <> '' then
-                DimCaption_G[3] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[3] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
             else
                 DimCaption_G[3] := '12,' + FashionSetup.FDim3 + ',1'
         end else
@@ -1191,7 +1195,7 @@ page 5079318 "BET FN Bundle List"
         if FashionSetup.FDim4 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim4);
             if Dim_LT.Name <> '' then
-                DimCaption_G[4] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[4] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
             else
                 DimCaption_G[4] := '12,' + FashionSetup.FDim4 + ',1'
         end else
@@ -1200,7 +1204,7 @@ page 5079318 "BET FN Bundle List"
         if FashionSetup.FDim5 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim5);
             if Dim_LT.Name <> '' then
-                DimCaption_G[5] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[5] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
             else
                 DimCaption_G[5] := '12,' + FashionSetup.FDim5 + ',1'
         end else
@@ -1209,7 +1213,7 @@ page 5079318 "BET FN Bundle List"
         if FashionSetup.FDim6 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim6);
             if Dim_LT.Name <> '' then
-                DimCaption_G[6] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[6] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
             else
                 DimCaption_G[6] := '12,' + FashionSetup.FDim6 + ',1'
         end else
@@ -1218,7 +1222,7 @@ page 5079318 "BET FN Bundle List"
         if FashionSetup.FDim7 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim7);
             if Dim_LT.Name <> '' then
-                DimCaption_G[7] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[7] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
             else
                 DimCaption_G[7] := '12,' + FashionSetup.FDim7 + ',1'
         end else
@@ -1227,7 +1231,7 @@ page 5079318 "BET FN Bundle List"
         if FashionSetup.FDim8 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim8);
             if Dim_LT.Name <> '' then
-                DimCaption_G[8] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[8] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
             else
                 DimCaption_G[8] := '12,' + FashionSetup.FDim8 + ',1'
         end else
@@ -1236,7 +1240,7 @@ page 5079318 "BET FN Bundle List"
         if FashionSetup.FDim9 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim9);
             if Dim_LT.Name <> '' then
-                DimCaption_G[9] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[9] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
             else
                 DimCaption_G[9] := '12,' + FashionSetup.FDim9 + ',1'
         end else
@@ -1245,7 +1249,7 @@ page 5079318 "BET FN Bundle List"
         if FashionSetup.FDim10 <> '' then begin
             Dim_LT.Get(FashionSetup.FDim10);
             if Dim_LT.Name <> '' then
-                DimCaption_G[10] := '12,' + Dim_LT.Name + ',1'
+                DimCaption_G[10] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
             else
                 DimCaption_G[10] := '12,' + FashionSetup.FDim10 + ',1'
         end else

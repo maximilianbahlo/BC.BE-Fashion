@@ -37,4 +37,3 @@ table 5138720 "BET FN Target Group"
     {
     }
 }
-

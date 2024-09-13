@@ -717,7 +717,9 @@ page 5079217 "BET FN Bundle Card"
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Statistics Group';
                     ObsoleteTag = '21.4';
+#pragma warning disable AW0014
                     Visible = false;
+#pragma warning restore AW0014
                     Enabled = false;
                     action(Statistics)
                     {
@@ -1556,21 +1558,15 @@ page 5079217 "BET FN Bundle Card"
         CalculateStandardCost_GC: Codeunit "Calculate Standard Cost";
         ItemAvailabilityFormsMgt_GC: Codeunit "Item Availability Forms Mgt";
         ItemCostMgt_GC: Codeunit ItemCostManagement;
-        DampenerPeriodEnable_G: Boolean;
-        DampenerQtyEnable_G: Boolean;
         IncludeInventoryEnable_G: Boolean;
-        LotAccumulationPeriodEnable_G: Boolean;
         MaximumInventoryEnable_G: Boolean;
         MaximumOrderQtyEnable_G: Boolean;
         MinimumOrderQtyEnable_G: Boolean;
         OrderMultipleEnable_G: Boolean;
-        OverflowLevelEnable_G: Boolean;
         ReorderPointEnable_G: Boolean;
         ReorderQtyEnable_G: Boolean;
-        ReschedulingPeriodEnable_G: Boolean;
         SafetyLeadTimeEnable_G: Boolean;
         SafetyStockQtyEnable_G: Boolean;
-        TimeBucketEnable_G: Boolean;
         DimCaption_G: array[10] of Code[30];
         AverageCostACY_G: Decimal;
         AverageCostLCY_G: Decimal;
@@ -1579,7 +1575,7 @@ page 5079217 "BET FN Bundle Card"
         PurchPriceListsText: Text;
         SalesPriceListsText: Text;
         DimName_G: array[10] of Text[50];
-        ItemCatDescription_G: Text[50];
+        ItemCatDescription_G: Text[100];
 
     procedure EnablePlanningControls()
     var
@@ -1620,7 +1616,6 @@ page 5079217 "BET FN Bundle Card"
         PlanningParameters."Overflow Level Enabled" := OverflowLevelEnabled_L;
         PlanningGetParam_LC.SetPlanningParameters(PlanningParameters);
 
-        TimeBucketEnable_G := TimeBucketEnabled_L;
         SafetyLeadTimeEnable_G := SafetyLeadTimeEnabled_L;
         SafetyStockQtyEnable_G := SafetyStockQtyEnabled_L;
         ReorderPointEnable_G := ReorderPointEnabled_L;
@@ -1630,11 +1625,6 @@ page 5079217 "BET FN Bundle Card"
         MaximumOrderQtyEnable_G := MaximumOrderQtyEnabled_L;
         OrderMultipleEnable_G := OrderMultipleEnabled_L;
         IncludeInventoryEnable_G := IncludeInventoryEnabled_L;
-        ReschedulingPeriodEnable_G := ReschedulingPeriodEnabled_L;
-        LotAccumulationPeriodEnable_G := LotAccumulationPeriodEnabled_L;
-        DampenerPeriodEnable_G := DampenerPeriodEnabled_L;
-        DampenerQtyEnable_G := DampenerQtyEnabled_L;
-        OverflowLevelEnable_G := OverflowLevelEnabled_L;
     end;
 
     procedure ShowDim()
@@ -1888,11 +1878,6 @@ page 5079217 "BET FN Bundle Card"
     local procedure ItemCategoryCodeOnAfterValidat()
     begin
         CurrPage.Update();
-    end;
-
-    local procedure AverageCostLCYGOnActivate()
-    begin
-        ItemCostMgt_GC.CalculateAverageCost(Rec, AverageCostLCY_G, AverageCostACY_G);
     end;
 
     local procedure UpdateSpecialPriceListsTxt(PriceType: Enum "Price Type")

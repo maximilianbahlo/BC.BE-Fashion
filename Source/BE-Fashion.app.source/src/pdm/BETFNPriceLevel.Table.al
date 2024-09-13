@@ -37,4 +37,3 @@ table 5138721 "BET FN Price Level"
     {
     }
 }
-

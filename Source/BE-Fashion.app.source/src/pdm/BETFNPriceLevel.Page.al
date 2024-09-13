@@ -44,4 +44,3 @@ page 5138698 "BET FN Price Level"
     {
     }
 }
-
