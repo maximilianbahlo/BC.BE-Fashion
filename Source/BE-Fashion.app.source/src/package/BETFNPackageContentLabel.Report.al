@@ -216,7 +216,7 @@ report 5079415 "BET FN Package Content Label"
 
                 TempPackageLine_GTT.Reset();
                 TempPackageLine_GTT.DeleteAll();
-                FillTempPackageLines(TempPackageLine_GTT, "No.");
+                FillTempPackageLines(TempPackageLine_GTT, CopyStr("No.", 1, 10));
 
                 // // beterna OW 01.07.20 ...
                 // TempBarcodeTenantMedia_GTT.Reset();

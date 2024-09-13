@@ -33,7 +33,7 @@ page 5407731 "BET FN Multipicking Colours"
                     ToolTip = 'Specifies the Sequence.';
                     Visible = false;
                 }
-                field(Picture; Rec.Picture)
+                field(Picture; Rec."Picture Media")
                 {
                     ToolTip = 'Specifies the Picture.';
                 }

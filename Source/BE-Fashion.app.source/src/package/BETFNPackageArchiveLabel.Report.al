@@ -137,12 +137,12 @@ report 5079462 "BET FN Package Archive Label"
                     PostedWhseShipmentHeader_GT."BET FN Destination Type"::Customer:
                         begin
                             Customer_GT.Get(PostedWhseShipmentHeader_GT."BET FN Destination No");
-                            Name_G := Customer_LT.Name;
+                            Name_G := CopyStr(Customer_LT.Name, 1, 50);
                         end;
                     PostedWhseShipmentHeader_GT."BET FN Destination Type"::Location:
                         begin
                             Location_LT.Get(PostedWhseShipmentHeader_GT."BET FN Destination No");
-                            Name_G := Location_LT.Name;
+                            Name_G := CopyStr(Location_LT.Name, 1, 50);
                         end;
                 end;
                 //...BEDAV LT 09.07.15

@@ -71,6 +71,13 @@ table 5407676 "BET FN Multipicking Colour"
         {
             Caption = 'Picture';
             Subtype = Bitmap;
+            ObsoleteState = Pending;
+            ObsoleteTag = '24.4';
+            ObsoleteReason = '#33535 Resolve warnings. Will be replaced by field "Picture Media".';
+        }
+        field(5138675; "Picture Media"; Media)
+        {
+            Caption = 'Picture Media';
         }
     }
 

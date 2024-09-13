@@ -285,8 +285,13 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             MoveWashingLabelPictures();
             UpgradeTagMgt.SetUpgradeTag(GetMoveWashingLabelPicturesTag());
         end;
-    end;
 
+        // Replace Picture Blob Field with Media Type Field
+        if not UpgradeTagMgt.HasUpgradeTag(GetMovePicturesMultiPickingColourUpgradeTag()) then begin
+            MovePicturesMultiPickingColour();
+            UpgradeTagMgt.SetUpgradeTag(GetMovePicturesMultiPickingColourUpgradeTag());
+        end;
+    end;
     #region MoveBrandPictures
 
     /// <summary>
@@ -2445,11 +2450,39 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     #endregion MovePictures
 
-    #region Washing-Labels
+    #region MovePicturesMultiPickingColour
 
     /// <summary>
     /// Move pictures from blob to media.
     /// </summary>
+    procedure MovePicturesMultiPickingColour()
+    var
+        BETFNMultiPickingColour: Record "BET FN Multipicking Colour";
+        InStr: InStream;
+    begin
+        if BETFNMultiPickingColour.FindSet() then
+            repeat
+                if BETFNMultiPickingColour."Picture".HasValue() then begin
+                    BETFNMultiPickingColour."Picture".CreateInStream(Instr);
+                    Clear(BETFNMultiPickingColour."Picture");
+                    BETFNMultiPickingColour."Picture Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                    BETFNMultiPickingColour.Modify(true);
+                end;
+            until BETFNMultiPickingColour.Next() = 0;
+    end;
+
+    // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    local procedure GetMovePicturesMultiPickingColourUpgradeTag(): Code[250]
+    begin
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('BeFashion-1-MovePicturesMultiPickingColour-20240912');
+    end;
+
+    #endregion MovePicturesMultiPickingColour
+
+    #region Washing-Labels
+
     procedure MoveWashingLabelPictures()
     var
         BETFNWashingLbl: Record "BET FN Washing Labels";
@@ -2488,7 +2521,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('BeFashion-1-MoveWashingLabelPictures-20240911');
     end;
-
 
     #endregion Washing-Labels
 
@@ -2540,7 +2572,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetCronusWhseShipmentPostingTag());
         PerCompanyUpgradeTags.Add(GetCronusOverReceiptHandlingTag());
         PerCompanyUpgradeTags.Add(GetMovePicturesUpgradeTag());
+        PerCompanyUpgradeTags.Add(GetMovePicturesMultiPickingColourUpgradeTag());
         PerCompanyUpgradeTags.Add(GetMoveWashingLabelPicturesTag());
     end;
-
 }

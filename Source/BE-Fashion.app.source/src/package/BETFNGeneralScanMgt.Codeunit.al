@@ -326,7 +326,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
         WhsShipHeader_LT: Record "Warehouse Shipment Header";
         DecimalBuffer_L: Decimal;
         MaxQtyForWhsShipLine_L: Decimal;
-        EANDoesNotExistErr: Label 'EAN %1 does not exits.', Comment = '%1';
         EANDoesNotExistInWHSShipmentErr: Label 'EAN %1 does not exits in whs. shipment %2.', Comment = '%1 %2';
         QuantityZeroErr: Label 'Quantity is less than 1.';
         ScanQtyTooHighErr: Label 'Scannmenge um %1 Einheiten zu hoch.', Comment = '%1';
@@ -578,7 +577,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
         SalesHeader_LT.Get(WhsShipHeader_PT."BET FN Source Subtype", WhsShipHeader_PT."BET FN Source No");
         //if SalesHeader_LT."IC Sales Source No." = '' then begin
         CustNo_P := SalesHeader_LT."Sell-to Customer No.";
-        InCompany_P := CompanyName();
+        InCompany_P := CopyStr(CompanyName(), 1, 30);
         /*
         end else begin
           SalesHeader_LT.TestField("IC Source Company");
