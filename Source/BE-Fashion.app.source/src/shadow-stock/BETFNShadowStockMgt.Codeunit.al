@@ -249,6 +249,7 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
                 //Abgang der Fehlmengen buchen
                 if QtyToReduce > 0 then begin
                     Clear(ItemJournalLine);
+#pragma warning disable AL0432
                     CreateItemJnlLineNegAdj(ReturnReceiptLine,
                                             ItemJournalLine,
                                             '',
@@ -256,9 +257,10 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
                                             ReturnReceiptHeader."BET FN Shadow Location Code",
                                             BETFNFashionSetup."Neg.Adj.Shadow Posting Group",
                                             BETFNFashionSetup."Neg.Adj.Shadow Inv.PostingGrp");
-
+#pragma warning restore AL0432
+#pragma warning disable AL0432
                     OnPostNegAdjFromPostedReturnReceiptAfterCreateItemJnlLine(ItemJournalLine, ReturnReceiptLine, QtyToReduce, ReturnReceiptHeader);
-
+#pragma warning restore AL0432
                     Clear(ItemJnlPostLine);
                     ItemJnlPostLine.Run(ItemJournalLine);
                 end;
