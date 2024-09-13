@@ -164,10 +164,10 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
         FromItemLedgerEntry_LT: Record "Item Ledger Entry";
         FromLocation_LT: Record Location;
         ToLocation_LT: Record Location;
-        OldTotalQuantity_L: Decimal;
-        OldTotalReductionAct_L: Decimal;
-        OldTotalReductionExp_L: Decimal;
-        OldTotalStockValue_L: Decimal;
+        //OldTotalQuantity_L: Decimal;
+        //OldTotalReductionAct_L: Decimal;
+        //OldTotalReductionExp_L: Decimal;
+        //OldTotalStockValue_L: Decimal;
         TotalQuantity_L: Decimal;
         TotalReductionAct_L: Decimal;
         TotalReductionExp_L: Decimal;
@@ -225,10 +225,11 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
 
                     FashionSetup_GT.TestField("Reduction realized by transfer");
                     // Werte von der Artikelbuchblattzeile neu holen und nicht aus den Ausgleich Lagerwertposten
-                    OldTotalQuantity_L := TotalQuantity_L;
-                    OldTotalStockValue_L := TotalStockValue_L;
-                    OldTotalReductionExp_L := TotalReductionExp_L;
-                    OldTotalReductionAct_L := TotalReductionAct_L;
+                    // Hier können zu einem späteren Zeitpunkt die Differenzen zwischengespeichert und weiter unten behandelt werden....
+                    //OldTotalQuantity_L := TotalQuantity_L;
+                    //OldTotalStockValue_L := TotalStockValue_L;
+                    //OldTotalReductionExp_L := TotalReductionExp_L;
+                    //OldTotalReductionAct_L := TotalReductionAct_L;
 
                     TotalQuantity_L := ItemLedgerEntry_PT.Quantity;
                     TotalStockValue_L := Round(ItemLedgerEntry_PT.Quantity * ItemLedgerEntry_PT."BET FN Valuation Price", 0.01);
@@ -376,7 +377,6 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
     var
         ItemApplicationEntry_LT: Record "Item Application Entry";
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
-        InsertGrossValueEntry_L: Boolean;
         ReductionPrice_L: Decimal;
         TotalReductionAct_L: Decimal;
         TotalReductionExp_L: Decimal;
@@ -385,8 +385,6 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
         // Holt Bewertungspreis und wieder freizugebende Erwartete Abschrift über die zugehörigen Artikelausgleichsposten
 
         ItemApplicationEntry_LT.Reset();
-        InsertGrossValueEntry_L := false;
-
         if ItemLedgerEntry_PT.Positive then begin
             ItemApplicationEntry_LT.Reset();
             ItemApplicationEntry_LT.SetCurrentKey("Inbound Item Entry No.", "Outbound Item Entry No.", "Cost Application");

@@ -153,12 +153,12 @@ table 5232589 "BET FN Stock Value Entry"
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
         }
-        field(41; "Serial No."; Code[20])
+        field(41; "Serial No."; Code[50])
         {
             Caption = 'Serial No.';
             Description = 'beterna MTH 15.02.17';
         }
-        field(42; "Lot No."; Code[20])
+        field(42; "Lot No."; Code[50])
         {
             Caption = 'Lot No.';
             Description = 'beterna MTH 15.02.17';

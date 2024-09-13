@@ -201,19 +201,19 @@ page 5232589 "BET FN Stock Value Entries"
         ObjTransl_LT: Record "Object Translation";
         Description_L: Text[100];
         SourceTableName_L: Text[100];
-        SourceFilter_L: Text[200];
+        SourceFilter_L: Text;
     begin
         Description_L := '';
 
         case true of
             Rec.GetFilter("Item Ledger Entry No.") <> '':
                 begin
-                    SourceTableName_L := ObjTransl_LT.TranslateObject(ObjTransl_LT."Object Type"::Table, 32);
+                    SourceTableName_L := CopyStr(ObjTransl_LT.TranslateObject(ObjTransl_LT."Object Type"::Table, 32), 1, 100);
                     SourceFilter_L := Rec.GetFilter("Item Ledger Entry No.");
                 end;
             Rec.GetFilter("Item No.") <> '':
                 begin
-                    SourceTableName_L := ObjTransl_LT.TranslateObject(ObjTransl_LT."Object Type"::Table, 27);
+                    SourceTableName_L := CopyStr(ObjTransl_LT.TranslateObject(ObjTransl_LT."Object Type"::Table, 27), 1, 100);
                     SourceFilter_L := Rec.GetFilter("Item No.");
                     if MaxStrLen(Item_LT."No.") >= StrLen(SourceFilter_L) then
                         if Item_LT.Get(SourceFilter_L) then
@@ -221,7 +221,7 @@ page 5232589 "BET FN Stock Value Entries"
                 end;
             Rec.GetFilter("Location Code") <> '':
                 begin
-                    SourceTableName_L := ObjTransl_LT.TranslateObject(ObjTransl_LT."Object Type"::Table, 14);
+                    SourceTableName_L := copystr(ObjTransl_LT.TranslateObject(ObjTransl_LT."Object Type"::Table, 14), 1, 100);
                     SourceFilter_L := Rec.GetFilter("Location Code");
                     if MaxStrLen(Location_LT.Code) >= StrLen(SourceFilter_L) then
                         if Location_LT.Get(SourceFilter_L) then
@@ -229,7 +229,7 @@ page 5232589 "BET FN Stock Value Entries"
                 end;
         end;
 
-        exit(StrSubstNo('%1 %2 %3', SourceTableName_L, SourceFilter_L, Description_L));
+        exit(CopyStr(StrSubstNo('%1 %2 %3', SourceTableName_L, SourceFilter_L, Description_L), 1, 250));
     end;
 }
 
