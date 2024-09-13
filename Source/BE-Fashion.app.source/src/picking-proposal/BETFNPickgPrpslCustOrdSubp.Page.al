@@ -417,6 +417,7 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
         CurrPage.Update();
     end;
 
+    [Obsolete('#33541 Will be removed, because of no references.', '24.4')]
     local procedure OnDeactivateForm()
     begin
         PreselectionSubActive_G := false;

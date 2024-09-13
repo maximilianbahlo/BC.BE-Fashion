@@ -53,6 +53,9 @@ report 5232714 "BET FN Picking Proposal Presel"
         PickingProposalMgt_LC: Codeunit "BET FN Picking Proposal Mgt";
     begin
         Clear(PickingProposalMgt_LC);
+        OrdersWithItemNo_G := '';
+        OrdersWithItemNo2_G := '';
+        OrdersItemCat_G := '';
         PickingProposalMgt_LC.Preselection(
           "Picking Proposal Pres. Filter", PickingProposalHeader_GT, false, OrdersWithItemNo_G, OrdersWithItemNo2_G, OrdersItemCat_G);
     end;

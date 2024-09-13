@@ -206,14 +206,12 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     procedure AllocateSalesOrderLines(var SalesLine_PT: Record "Sales Line"; PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; var NextLineNo_P: Integer; CustomerBlockReasonCode_P: Code[10])
     var
         PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
-        CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
         Item_LT: Record Item;
         SalesHeader_LT: Record "Sales Header";
         BETFNICDSShipmentMgt: Codeunit "BET FN ICDS Shipment Mgt.";
         InsertLine_L: Boolean;
         ProcessLine_L: Boolean;
         DecimalBuffer_L: Decimal;
-        PrepaymentAmountLCY_L: Decimal;
         QuantityToAllocate_L: Decimal;
         LineAlreadyExistsErr: Label 'Line already exists';
     begin
@@ -255,17 +253,9 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     PickingProposalLine_LT.Description := SalesLine_PT.Description;
                     PickingProposalLine_LT.Quantity := QuantityToAllocate_L;
 
-
-                    PrepaymentAmountLCY_L := 0;
                     if SalesLine_PT."Prepmt. Line Amount" <> 0 then
-                        if SalesLine_PT."Currency Code" <> '' then begin
+                        if SalesLine_PT."Currency Code" <> '' then
                             SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
-                            PrepaymentAmountLCY_L := CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(WorkDate(),
-                                                                                                 SalesLine_PT."Currency Code",
-                                                                                                 SalesLine_PT."Prepmt. Line Amount",
-                                                                                                 SalesHeader_LT."Currency Factor");
-                        end else
-                            PrepaymentAmountLCY_L := SalesLine_PT."Prepmt. Line Amount";
 
                     if SalesLine_PT.Quantity = 0 then
                         DecimalBuffer_L := 0
@@ -295,7 +285,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     PickingProposalLine_LT."Ship-to Country/Region Code" := SalesHeader_LT."Ship-to Country/Region Code";
                     PickingProposalLine_LT."Order Date" := SalesHeader_LT."Order Date";
                     PickingProposalLine_LT."Order Type (variable)" := SalesHeader_LT."BET FN Order Type Variable";
-                    PickingProposalLine_LT."Sell-to Customer Name" := SalesHeader_LT."Sell-to Customer Name";
+                    PickingProposalLine_LT."Sell-to Customer Name" := CopyStr(SalesHeader_LT."Sell-to Customer Name", 1, 50);
 
                     PickingProposalLine_LT."To Show" := (PickingProposalLine_LT.Quantity <> 0) and
                       (PickingProposalLine_LT."Qty. not allocated" <> 0);
@@ -526,7 +516,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
                 if QuantityToShip_L <> 0 then begin
                     if not FindWhseShpmtHeader(WhseShpmtHeader_LT, SalesLine_LT, AllocationDocumentNo_L, FilterAllocationDocNo_P, PickingProposalLine_LT."Customer Block Reason Code") then begin
-                        InsertWhseShpmtHeader(WhseShpmtHeader_LT, SalesLine_LT, PickingProposalHeader_PT."Whs. Shipments for User");
+                        InsertWhseShpmtHeader(WhseShpmtHeader_LT, SalesLine_LT, CopyStr(PickingProposalHeader_PT."Whs. Shipments for User", 1, 20));
                         WhseShpmtHeader_LT."BET FN Allocation Document No" := PickingProposalLine_LT."Document No.";
                         WhseShpmtHeader_LT."BET FN Customer Block Rsn Code" := PickingProposalLine_LT."Customer Block Reason Code"; // BEDAV FD 26.01.17
                         WhseShpmtHeader_LT.Modify();
@@ -1060,12 +1050,10 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     procedure CreatePreselectionDetail(PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; var SalesLine_PT: Record "Sales Line"; NextLineNo_P: Integer; var PickingPropQtyBuffer_PTT: Record "BET FN Picking Prop Qty Buf")
     var
         PickingProposalPreselDet_LT: Record "BET FN Pickg Prpsl Presel Dtl";
-        CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
         Customer_LT: Record Customer;
         SalesHeader_LT: Record "Sales Header";
         BETFNICDSShipmentMgt: Codeunit "BET FN ICDS Shipment Mgt.";
         DecimalBuffer_L: Decimal;
-        PrepaymentAmountLCY_L: Decimal;
         LineAlreadyExistingErr: Label 'Line already exists';
         NewFunctionMaxQuantity: Boolean;
     begin
@@ -1103,16 +1091,9 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalPreselDet_LT."Outstanding Quantity" := SalesLine_PT."Outstanding Qty. (Base)" -
                                                               SalesLine_PT."BET FN Outstd Qty In Whse Base";
 
-        PrepaymentAmountLCY_L := 0;
         if SalesLine_PT."Prepmt. Line Amount" <> 0 then
-            if SalesLine_PT."Currency Code" <> '' then begin
+            if SalesLine_PT."Currency Code" <> '' then
                 SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
-                PrepaymentAmountLCY_L := CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(WorkDate(),
-                                                                                     SalesLine_PT."Currency Code",
-                                                                                     SalesLine_PT."Prepmt. Line Amount",
-                                                                                     SalesHeader_LT."Currency Factor");
-            end else
-                PrepaymentAmountLCY_L := SalesLine_PT."Prepmt. Line Amount";
 
         // beterna MTH 26.09.18...
         Customer_LT.Get(SalesLine_PT."Sell-to Customer No.");
@@ -1276,11 +1257,11 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     PickingProposalPres2_LT."Line Type" := PickingProposalPres2_LT."Line Type"::Customer;
                     PickingProposalPres2_LT."No." := PickingProposalPreselection_LT."Sell-to Customer No.";
                     PickingProposalPres2_LT."Ship-to Code" := PickingProposalPreselection_LT."Ship-to Code";
-                    PickingProposalPres2_LT.Description := SalesHeader_LT."Ship-to Name" + '; ' +
+                    PickingProposalPres2_LT.Description := CopyStr(SalesHeader_LT."Ship-to Name" + '; ' +
                                                            SalesHeader_LT."Ship-to Address" + '; ' +
                                                            SalesHeader_LT."Ship-to Post Code" + '; ' +
                                                            SalesHeader_LT."Ship-to City" + ';' +
-                                                           SalesHeader_LT."Ship-to Country/Region Code";
+                                                           SalesHeader_LT."Ship-to Country/Region Code", 1, 200);
                     PickingProposalPres2_LT."Sell-to Customer No." := PickingProposalPreselection_LT."Sell-to Customer No.";
                     PickingProposalPres2_LT.Insert(true);
                 end;
@@ -2037,13 +2018,11 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
     procedure ToShipAmountInPercent(WhsShipHeader_PT: Record "Warehouse Shipment Header"; var AmountLCY_P: Decimal; var AmountAllocatedLCY_P: Decimal)
     var
-        CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
         SalesHeader_LT: Record "Sales Header";
         TempSalesHeader_LTT: Record "Sales Header" temporary;
         SalesLine_LT: Record "Sales Line";
         WhsShipLine_LT: Record "Warehouse Shipment Line";
         DecimalBuffer_L: Decimal;
-        PrepaymentAmountLCY_L: Decimal;
     begin
         WhsShipLine_LT.Reset();
         WhsShipLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source No.", "Source Line No.");
@@ -2074,16 +2053,10 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             repeat
                 SalesLine_LT.CalcFields("BET FN Outstd Qty In Whse Base");
 
-                PrepaymentAmountLCY_L := 0;
+
                 if SalesLine_LT."Prepmt. Line Amount" <> 0 then
-                    if SalesLine_LT."Currency Code" <> '' then begin
+                    if SalesLine_LT."Currency Code" <> '' then
                         SalesHeader_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.");
-                        PrepaymentAmountLCY_L := CurrencyExchangeRate_LT.ExchangeAmtFCYToLCY(WorkDate(),
-                                                                                             SalesLine_LT."Currency Code",
-                                                                                             SalesLine_LT."Prepmt. Line Amount",
-                                                                                             SalesHeader_LT."Currency Factor");
-                    end else
-                        PrepaymentAmountLCY_L := SalesLine_LT."Prepmt. Line Amount";
 
                 //BEDAV LT 17.03.16 bei Vorauszahlung ist der Betrag bereits gefüllt...
                 //DecimalBuffer_L := Round((SalesLine_LT."Amount (LCY)" + PrepaymentAmountLCY_L)  / SalesLine_LT.Quantity);

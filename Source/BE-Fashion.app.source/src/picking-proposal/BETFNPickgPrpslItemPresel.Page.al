@@ -136,10 +136,7 @@ page 5232724 "BET FN Pickg Prpsl Item Presel"
         Object_LT: Record AllObjWithCaption;
     begin
         if Object_LT.Get(Object_LT."Object Type"::Table, Rec."Source Type") then
-            Object_LT.CalcFields("Object Caption")
-        else
-            Clear(Object_LT);
-        SourceTypeDescr_G := Object_LT."Object Caption";
+            SourceTypeDescr_G := Object_LT."Object Caption";
     end;
 
     var

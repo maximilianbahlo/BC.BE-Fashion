@@ -456,6 +456,7 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
         CurrPage.Update();
     end;
 
+    [Obsolete('#33541 Resolve warnings. Will be removed, because of no references.', '24.4')]
     local procedure OnDeactivateForm()
     begin
         PreselectionSubActive_G := false;
