@@ -147,33 +147,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
 
     actions
     {
-        addfirst(Item)
-        {
-            action("BET FN Card")
-            {
-                ApplicationArea = All;
-                Caption = 'Card';
-                ToolTip = 'Card';
-                Image = ViewPage;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#28321 - Pending removal- This action will be removed in the future and moved to the Navigation->Item and Processing (root).';
-                ObsoleteTag = '23.0';
-                Visible = false;
 
-                trigger OnAction()
-                begin
-                    if Rec."BET FN Ingredient" then
-                        Page.Run(Page::"BET FN Ingredient Card", Rec)
-                    else
-                        case Rec."BET FN Item Type" of
-                            Rec."BET FN Item Type"::Production:
-                                Page.Run(Page::"BET FN Model Card", Rec);
-                            else
-                                Page.Run(Page::"Item Card", Rec);
-                        end;
-                end;
-            }
-        }
         addfirst(navigation)
         {
             action("BET FN Card2")
@@ -417,12 +391,6 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
         }
         addlast(Category_Process)
         {
-            actionref("BET FN Card_Promoted"; "BET FN Card")
-            {
-                ObsoleteState = Pending;
-                ObsoleteReason = '#32150 - Pending removal- This action will be removed in the future and moved to the Navigation->Item and Processing (root).';
-                ObsoleteTag = '24.2';
-            }
             actionref("BET FN AdvancedTexts_Promoted"; "BET FN AdvancedTexts")
             {
             }

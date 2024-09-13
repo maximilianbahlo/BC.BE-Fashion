@@ -1960,8 +1960,12 @@ page 5232620 "BET FN Fashion Role Center"
                     ApplicationArea = All;
                     Caption = 'Intrastat Journals';
                     ToolTip = 'Intrastat Journals';
-                    RunObject = page "Intrastat Jnl. Batches";
+                    //RunObject = page "Intrastat Jnl. Batches";
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '24.4';
+                    ObsoleteReason = '#33775 Intrastat Pages moved to extension in MS standard';
                 }
+
             }
             group(Intercompany)
             {
