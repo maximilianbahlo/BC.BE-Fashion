@@ -407,9 +407,9 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Price Mgt Entry" = RIMD,
                 tabledata "BET FN Price Mgt Header" = RIMD,
                 tabledata "BET FN Price Mgt Line" = RIMD,
-#pragma warning disable AL0432
+#pragma warning disable AL0601
                 tabledata "BET FN Price Mgt Location" = RIMD,
-#pragma warning restore AL0432
+#pragma warning restore AL0601
                 tabledata "BET FN Product Planning" = RIMD,
                 tabledata "BET FN Prod BOM Colour Mtx" = RIMD,
                 tabledata "BET FN Prod BOM Consump" = RIMD,
@@ -456,9 +456,9 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN Restacking Item Colour" = RIMD,
                 tabledata "BET FN Restacking Outbound" = RIMD,
                 tabledata "BET FN Restacking Scan Request" = RIMD,
-#pragma warning disable AL0432
+#pragma warning disable AL0601
                 tabledata "BET FN Restacking Statistic" = RIMD,
-#pragma warning restore AL0432
+#pragma warning restore AL0601
                 tabledata "BET FN Restacking To-Loc." = RIMD,
                 tabledata "BET FN Campaign Location Sched" = RIMD,
                 tabledata "BET FN Retail Action Assigned" = RIMD,
