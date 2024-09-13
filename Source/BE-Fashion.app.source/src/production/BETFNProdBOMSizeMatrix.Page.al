@@ -1286,12 +1286,21 @@ page 5079419 "BET FN Prod BOM Size Matrix"
         SizeCaptions_G: array[40] of Code[30];
         ModelColour_G: Code[35];
 
+    [Obsolete('#33543 Resolve warnings. Will be replaced by ', '24.4')]
     procedure SetHeaderInfos(ProdBomNo_P: Code[20]; ModellNo_P: Code[20]; ModellColour_P: Code[35])
     begin
         // BEDAV USC 04.11.15 ModellColour_P Code10=>Code35
         ProdBOMNo_G := ProdBomNo_P;
         ModelNo_G := ModellNo_P;
+#pragma warning disable AA0206
         ModelColour_G := ModellColour_P;
+#pragma warning restore AA0206
+    end;
+
+    procedure SetHeaderInformations(ProdBomNo: Code[20]; ModellNo: Code[20])
+    begin
+        ProdBOMNo_G := ProdBomNo;
+        ModelNo_G := ModellNo;
     end;
 
     local procedure ModifyTempRecord()

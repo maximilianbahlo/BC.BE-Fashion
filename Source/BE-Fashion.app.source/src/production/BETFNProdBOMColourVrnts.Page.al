@@ -106,7 +106,7 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                     var
                         ProdBOMMatrixSize_LP: Page "BET FN Prod BOM Size Matrix";
                     begin
-                        ProdBOMMatrixSize_LP.SetHeaderInfos(Rec."No.", Rec."BET FN Model No", '');
+                        ProdBOMMatrixSize_LP.SetHeaderInformations(Rec."No.", Rec."BET FN Model No");
                         ProdBOMMatrixSize_LP.RunModal();
                     end;
                 }
@@ -182,7 +182,7 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
 
     trigger OnAfterGetRecord()
     begin
-        CurrPage.SubPage.Page.SetBomNo(Rec."No.");
+        CurrPage.SubPage.Page.SetBomNo(CopyStr(Rec."No.", 1, 10));
     end;
 }
 

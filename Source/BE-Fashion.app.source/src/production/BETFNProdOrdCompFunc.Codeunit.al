@@ -14,7 +14,7 @@ codeunit 5138726 "BET FN Prod Ord Comp Func"
         BETFNFashionSetup.Get();
         if not BETFNFashionSetup."Use FN Production Handling" then
             exit;
-        
+
         // beterna CLI 02.08.19 aus TAB5704 Prod. Order Component
         if (ProdLine_PT."BET FN Identification Nos Type" <> ProdLine_PT."BET FN Identification Nos Type"::Default) then
             if ProdLine_PT."Item No." <> '' then
@@ -45,7 +45,7 @@ codeunit 5138726 "BET FN Prod Ord Comp Func"
         BETFNFashionSetup.Get();
         if not BETFNFashionSetup."Use FN Production Handling" then
             exit;
-        
+
         // beterna CLI 02.08.19 aus TAB5704 Prod. Order Component
         if EAN_LT.Get(EANNo_P) then begin
             ProdLine_PT."Item No." := EAN_LT."Item No.";
@@ -69,7 +69,7 @@ codeunit 5138726 "BET FN Prod Ord Comp Func"
         BETFNFashionSetup.Get();
         if not BETFNFashionSetup."Use FN Production Handling" then
             exit;
-            
+
         // beterna CLI 02.08.19 aus TAB5704 Prod. Order Component
         if Item_PT."No." <> ProdOrderComponent_PT."Item No." then
             Item_PT.Get(ProdOrderComponent_PT."Item No.");

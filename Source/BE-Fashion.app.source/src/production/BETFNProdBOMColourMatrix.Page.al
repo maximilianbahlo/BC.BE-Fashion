@@ -589,9 +589,13 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
                 begin
                     MATRIX_Rec_LT.Get(ProdBomHeader_GT."BET FN Model No", MATRIX_LeftCode);
                     if MATRIX_Rec_LT.Next() = 0 then
+#pragma warning disable AA0233
+#pragma warning disable AA0181
                         MATRIX_Rec_LT.FindFirst();
                     MATRIX_LeftCode := MATRIX_Rec_LT."Colour Code";
                     if MATRIX_Rec_LT.Next(ArrayLen(MATRIX_ColumnCaption) - 1) = 0 then
+#pragma warning restore AA0233
+#pragma warning restore AA0181
                         MATRIX_Rec_LT.FindLast();
                     MATRIX_RightCode := MATRIX_Rec_LT."Colour Code";
                     MATRIX_Rec_LT.SetRange("Colour Code", MATRIX_LeftCode, MATRIX_RightCode);

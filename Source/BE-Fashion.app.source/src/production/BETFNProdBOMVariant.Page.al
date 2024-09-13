@@ -169,7 +169,6 @@ page 5079428 "BET FN Prod BOM Variant"
 
     trigger OnAfterGetRecord()
     begin
-        ActiveVersionCode := VersionMgt.GetBOMVersion(Rec."No.", WorkDate(), true);
         ModelColourFilter := Rec.GetFilter("BET FN Model Colour Filter");
         ModelSizeFilter := Rec.GetFilter("BET FN Model Size Filter");
         ModelSizeRunFilter := Rec.GetFilter("BET FN Model Size Run Filter");
@@ -178,9 +177,7 @@ page 5079428 "BET FN Prod BOM Variant"
     end;
 
     var
-        VersionMgt: Codeunit VersionManagement;
         WithOutBasePositions_G: Boolean;
-        ActiveVersionCode: Code[20];
         ModelColourFilter: Text;
         ModelSizeFilter: Text;
         ModelSizeRunFilter: Text;
