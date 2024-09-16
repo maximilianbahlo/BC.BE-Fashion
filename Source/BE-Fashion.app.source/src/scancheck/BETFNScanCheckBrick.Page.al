@@ -507,6 +507,75 @@ page 5407685 "BET FN Scan Check Brick"
                     FilterDifferences(false);
                 end;
             }
+            action(ShowCard)
+            {
+                Caption = 'Card';
+                Image = View;
+                Scope = Repeater;
+                ToolTip = 'Opens card page for selected line to edit';
+                Visible = false;
+
+                trigger OnAction()
+                begin
+                    //BEStoreManagement_GC.OpenItemPage("Item No.");
+                end;
+            }
+            action(ChooseColour)
+            {
+                Caption = 'Choose Colour';
+                ToolTip = 'Choose Colour';
+                Image = SelectField;
+                Scope = Repeater;
+                Visible = false;
+
+                trigger OnAction()
+                begin
+                    // Colour_L := Colour;
+                    // BEStoreManagement_GC.GetItemColour("Item No.",Colour_L);
+                    // if Colour_L <> Colour then begin
+                    //  Validate(Colour,Colour_L);
+                    //  Modify();
+                    //  //CurrPage.Update();
+                    // end;
+                end;
+            }
+            action(ChooseSize)
+            {
+                Caption = 'Choose Size';
+                ToolTip = 'Choose Size';
+                Image = SelectField;
+                Scope = Repeater;
+                Visible = false;
+
+                trigger OnAction()
+                var
+                    Variant_L: Code[10];
+                begin
+                    Variant_L := Rec."Variant Code";
+                    // BEStoreManagement_GC.GetItemSize("Item No.",Colour,Variant_L);
+                    // if Variant_L <> "Variant Code" then begin
+                    //  Validate("Variant Code",Variant_L);
+                    //  Modify();
+                    //  //CurrPage.Update();
+                    // end;
+                end;
+            }
+            action(ChooseQty)
+            {
+                Caption = 'Choose Quantity';
+                ToolTip = 'Choose Quantity';
+                Image = SelectField;
+                Scope = Repeater;
+                Visible = false;
+
+                trigger OnAction()
+                begin
+                    // if BEStoreManagement_GC.GetQtyNumPad(0,Qty_L) then begin
+                    //  Validate("Qty. Recorded",Qty_L);
+                    //  Modify();
+                    // end;
+                end;
+            }
             action(CompleteConfirm)
             {
                 Caption = 'Complete Confirmation';
@@ -613,6 +682,18 @@ page 5407685 "BET FN Scan Check Brick"
                 {
                 }
                 actionref(ShowAll_Promoted; ShowAll)
+                {
+                }
+                actionref(ShowCard_Promoted; ShowCard)
+                {
+                }
+                actionref(ChooseColour_Promoted; ChooseColour)
+                {
+                }
+                actionref(ChooseSize_Promoted; ChooseSize)
+                {
+                }
+                actionref(ChooseQty_Promoted; ChooseQty)
                 {
                 }
                 actionref(CompleteConfirm_Promoted; CompleteConfirm)
