@@ -122,6 +122,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                             INSLSRPTHeader_LT."GLN Receiver/Supplier" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTHeader_LT."GLN Receiver/Supplier"));
                             INSLSRPTHeader_LT."Currency Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTHeader_LT."Currency Code"));
                             INSLSRPTHeader_LT."Purchasing Department" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTHeader_LT."Purchasing Department"));
+                            OnBeforeModifyINSLSRPTHeader(INSLSRPTHeader_LT, Line_L, ConstSeparator_L);
                             INSLSRPTHeader_LT.Modify();
                         end;
                     ConstKeyLine_L:
@@ -151,6 +152,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                             INSLSRPTLine_LT."Customer No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTLine_LT."Customer No."));
                             INSLSRPTLine_LT."Reduction Type" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTLine_LT."Reduction Type"));
                             INSLSRPTLine_LT."Origin EAN" := INSLSRPTLine_LT.EAN;
+                            OnBeforeInsertINSLSRPTLine(INSLSRPTLine_LT, Line_L, ConstSeparator_L);
                             INSLSRPTLine_LT.Insert();
                         end;
                     else begin
@@ -395,7 +397,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
                                               EDIErrorCodesSetup_LT."Document Copy", '', INSLSRPTHeader_PT.FieldCaption("Salesreport No."));
         end;
-
+        OnBeforeModifyINSLSRPTAfterCheckINSLSRPTHeader(INSLSRPTHeader_LT);
         INSLSRPTHeader_PT.Modify();
         exit(not INSLSRPTHeader_PT."Has Error");
     end;
@@ -1114,6 +1116,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             SalesHeaderCreated_LTT.SetRange("Posting Date", INSLSRPTHeader_PT."New Posting Date")
         else
             SalesHeaderCreated_LTT.SetRange("Posting Date", INSLSRPTLine_PT."Sales Period End (internal)");
+        OnAfterFilterSalesHeader(SalesHeaderCreated_LTT, INSLSRPTHeader_PT, INSLSRPTLine_PT);
         if SalesHeaderCreated_LTT.FindFirst() then begin
             SalesHeader_PT.Get(SalesHeaderCreated_LTT."Document Type", SalesHeaderCreated_LTT."No.");
             exit(true);
@@ -1130,7 +1133,12 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         CreateReturnOrder_L: Boolean;
         ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = Fieldcaption, %2 = RecordId';
         ValueMustBeEmptyErr: Label 'The value of the field "%1" of record "%2" must be empty.', Comment = '%1 = Fieldcaption, %2 = RecordId';
+        IsHandled: Boolean;
     begin
+        OnBeforeCreateSalesOrderHeader(INSLSRPTHeader_PT, INSLSRPTLine_PT, Invoice_P, SalesHeaderCreated_LTT, SalesHeader_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         EDISetup_LT.Get();
         if EDISetup_LT."Order Type Consignation" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("Order Type Consignation"));
@@ -1158,7 +1166,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         end else
             if INSLSRPTHeader_PT."Return Order Mandatory" and (INSLSRPTLine_PT."Sales Quantity (internal)" < 0) then
                 CreateReturnOrder_L := true;
-
+        OnBeforeInitSalesHeader(SalesHeader_PT, INSLSRPTHeader_PT, INSLSRPTLine_PT, CreateReturnOrder_L, Invoice_P);
         SalesHeader_PT.Init();
         if CreateReturnOrder_L then
             SalesHeader_PT."Document Type" := SalesHeader_PT."Document Type"::"Return Order"
@@ -1199,7 +1207,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         SalesHeader_PT."BET FN Source No" := INSLSRPTHeader_PT."No.";
 
         SalesHeader_PT."External Document No." := INSLSRPTHeader_PT."Salesreport No.";
-
+        OnAfterCreateSalesOrderHeaderBeforeModify(SalesHeader_PT, INSLSRPTHeader_PT, INSLSRPTLine_PT, Customer_LT);
         SalesHeader_PT.Modify();
 
         SalesHeaderCreated_LTT.Init();
@@ -1211,7 +1219,11 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     var
         INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
         CreateCreditMemo_L: Boolean;
+        IsHandled: Boolean;
     begin
+        OnBeforeCreateSalesInvoiceHeader(INSLSRPTHeader_PT, SalesInvoiceBuffer_PT, SalesHeader_PT, IsHandled);
+        if IsHandled then
+            exit;
         CreateCreditMemo_L := false;
         INSLSRPTLine_LT.Reset();
         INSLSRPTLine_LT.SetCurrentKey("Document No.", "Sell-to Customer No.");
@@ -1256,7 +1268,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         SalesHeader_PT."BET FN Source Subtype" := 0;
         SalesHeader_PT."BET FN Source No" := INSLSRPTHeader_PT."No.";
         SalesHeader_PT."External Document No." := INSLSRPTHeader_PT."Salesreport No.";
-
+        OnAfterCreateSalesInvoiceHeaderBeforeModify(SalesHeader_PT, INSLSRPTHeader_PT);
         SalesHeader_PT.Modify();
     end;
 
@@ -1264,7 +1276,12 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     var
         EDISetup_LT: Record "BET FN EDI Setup";
         SalesLine_LT: Record "Sales Line";
+        IsHandled: Boolean;
     begin
+        OnBeforeCreateSalesLine(INSLSRPTLine_PT, SalesHeader_PT, NextLineNo_P, IsHandled);
+        if IsHandled then
+            exit;
+
         if NextLineNo_P = 0 then begin
             SalesLine_LT.Reset();
             SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
@@ -1310,7 +1327,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             SalesLine_LT.Validate("Return Reason Code", EDISetup_LT."Return Reason Consignation");
         end;
         //...BEDAV BL 27.02.2017
-
+        OnAfterCreateSalesLineBeforeModify(INSLSRPTLine_PT, SalesHeader_PT, SalesLine_LT);
         SalesLine_LT.Insert(true);
 
         INSLSRPTLine_PT."Document created" := true;
@@ -1425,6 +1442,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             ItemJournalLine_PT.Validate("Inventory Posting Group", FashionSetup."Pos.Adj.Shadow Inv.PostingGrp");
         end;
         #endregion [shadow-stock]
+
+        OnAfterCreateItemJournalLine(ItemJournalLine_PT, INSLSRPTLine_PT, INSLSRPTHeader_PT);
     end;
 
     procedure UpdateSalesInvoiceBuffer(INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; var SalesInvoiceBuffer_PTT: Record "Sales Header" temporary)
@@ -1445,7 +1464,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                     SalesInvoiceBuffer_PTT.SetRange("Posting Date", INSLSRPTLine_PT."Sales Period End (internal)");
             end;
         SalesInvoiceBuffer_PTT.SetRange("Invoice Disc. Code", INSLSRPTLine_PT."Invoice Disc. Code"); //HB AxS 26.06.14
-
+        OnAfterFilterSalesInvoiceBuffer(SalesInvoiceBuffer_PTT, INSLSRPTLine_PT, INSLSRPTHeader_PT);
         if not SalesInvoiceBuffer_PTT.FindFirst() then begin
             SalesInvoiceBuffer_PTT.Init();
             SalesInvoiceBuffer_PTT."Document Type" := SalesInvoiceBuffer_PTT."Document Type"::Invoice;
@@ -1470,7 +1489,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                         SalesInvoiceBuffer_PTT."Posting Date" := INSLSRPTLine_PT."Sales Period End (internal)";
                 end;
             SalesInvoiceBuffer_PTT."Invoice Disc. Code" := INSLSRPTLine_PT."Invoice Disc. Code"; //HB AxS 26.06.14
-
+            OnBeforeInsertSalesInvoiceBuffer(SalesInvoiceBuffer_PTT, INSLSRPTLine_PT, INSLSRPTHeader_PT);
             SalesInvoiceBuffer_PTT.Insert();
         end;
     end;
@@ -1549,6 +1568,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
         INSLSRPTStatisticEntry_PT."Sell-to Customer No." := INSLSRPTLine_PT."Sell-to Customer No.";
         INSLSRPTStatisticEntry_PT."Bill-to Customer No." := INSLSRPTLine_PT."Bill-to Customer No.";
+        OnAfterFillStatisticEntry(INSLSRPTStatisticEntry_PT, INSLSRPTLine_PT, NextEntryNo_P, ItemVariant_LT);
     end;
 
     procedure InsertStatisticEntry(var INSLSRPTStatisticEntry_PT: Record "BET FN IN SLSRPT Statistic Ent")
@@ -1679,6 +1699,82 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCheckINSLSRPTLineBeforeSLSRPTLnModify(var INSLSRPTHeader: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine: Record "BET FN IN SLSRPT Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertINSLSRPTLine(var BETFNINSLSRPTLine: Record "BET FN IN SLSRPT Line"; var Line_L: Text[1024]; ConstSeparator_L: Text[1])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyINSLSRPTHeader(var BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header"; var Line_L: Text[1024]; ConstSeparator_L: Text[1])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyINSLSRPTAfterCheckINSLSRPTHeader(var BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterSalesHeader(var TempSalesHeader: Record "Sales Header" temporary; BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header"; BETFNINSLSRPTLine: Record "BET FN IN SLSRPT Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInitSalesHeader(var SalesHeader: Record "Sales Header"; var BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; var CreateReturnOrder: Boolean; var Invoice: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateSalesOrderHeaderBeforeModify(var SalesHeader: Record "Sales Header"; BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header"; BETFNINSLSRPTLine: Record "BET FN IN SLSRPT Line"; Customer: Record Customer)
+    begin
+    end;
+
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSalesOrderHeader(var BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header"; var BETFNINSLSRPTLine: Record "BET FN IN SLSRPT Line"; Invoice_P: Boolean; var TempSalesHeader: record "Sales Header" temporary; var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateSalesInvoiceHeaderBeforeModify(var SalesHeader: Record "Sales Header"; var BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSalesInvoiceHeader(var BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header"; var TEMPSalesHeader: Record "Sales Header" temporary; var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateSalesLineBeforeModify(var BETFNINSLSRPTLine: Record "BET FN IN SLSRPT Line"; SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSalesLine(var BETFNINSLSRPTLine: Record "BET FN IN SLSRPT Line"; var SalesHeader: Record "Sales Header"; var NextLineNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateItemJournalLine(var ItemJournalLine: Record "Item Journal Line"; BETFNINSLSRPTLine: Record "BET FN IN SLSRPT Line"; BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterSalesInvoiceBuffer(var TempSalesHeader: Record "Sales Header" temporary; BETFNINSLSRPTLine: Record "BET FN IN SLSRPT Line"; BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertSalesInvoiceBuffer(var TempSalesHeader: Record "Sales Header" temporary; BETFNINSLSRPTLine: Record "BET FN IN SLSRPT Line"; BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFillStatisticEntry(var BETFNINSLSRPTStatisticEntry: Record "BET FN IN SLSRPT Statistic Ent"; BETFNINSLSRPTLine: Record "BET FN IN SLSRPT Line"; var NextEntryNo: Integer; ItemVariant: Record "Item Variant")
     begin
     end;
 }
