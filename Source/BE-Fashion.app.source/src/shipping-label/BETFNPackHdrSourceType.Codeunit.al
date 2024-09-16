@@ -1,7 +1,9 @@
 codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type Handler"
 {
 
+#pragma warning disable AA0150
     procedure CheckReturnLabelCreationBySourceType(var RecordVariant: Variant; var CreateReturnLabel: Boolean)
+#pragma warning restore AA0150
     var
         PackageHeader: Record "BET FN Package Header";
     begin
@@ -93,7 +95,9 @@ codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type H
 
         if not BETSALRequestLog."Return Label" and (BETSALRequestShippingLabel."Tracking ID" <> '') then begin
             PackageHeader."Tracking ID No." := BETSALRequestShippingLabel."Tracking ID";
+#pragma warning disable AL0432
             PackageHeader."Tracking ID" := CopyStr(BETSALRequestShippingLabel."Tracking ID", 1, MaxStrLen(PackageHeader."Tracking ID"));
+#pragma warning restore AL0432
             PackageHeader.Modify();
 
             RecordVariant := PackageHeader;   // Datensatz wurde geändert und muss aktuell an die aufrufende Funktion zurückkommen
