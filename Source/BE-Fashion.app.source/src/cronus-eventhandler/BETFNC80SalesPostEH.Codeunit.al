@@ -266,7 +266,7 @@ codeunit 5407797 "BET FN C80SalesPostEH"
         BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
     begin
         // [transfer-customer] Posting function transfer customer.
-        BETFNTransferCustomerMgt.PostTransfer(SalesHeader, SalesLine, QtyToBeShipped, QtyToBeShippedBase, QtyToBeInvoiced, QtyToBeInvoicedBase, ItemLedgShptEntryNo, ItemChargeNo, TrackingSpecification, IsATO, CommitIsSuppressed, IsHandled);
+        BETFNTransferCustomerMgt.PostTransferProcess(SalesHeader, SalesLine, QtyToBeShipped, QtyToBeShippedBase, QtyToBeInvoiced, QtyToBeInvoicedBase, ItemLedgShptEntryNo, ItemChargeNo, TrackingSpecification, IsATO, CommitIsSuppressed, IsHandled);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnCheckAndUpdateOnAfterSetPostingFlags, '', false, false)]

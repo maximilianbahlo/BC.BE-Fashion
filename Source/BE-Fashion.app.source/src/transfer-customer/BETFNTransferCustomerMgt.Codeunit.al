@@ -35,6 +35,8 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
     /// <param name="IsATO"></param>
     /// <param name="CommitIsSuppressed"></param>
     /// <param name="IsHandled"></param>
+
+    [Obsolete('#33565 Resolve warnings. Method will be replaced by "PostTransferProcess"', '24.4')]
     procedure PostTransfer(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var QtyToBeShipped: Decimal; var QtyToBeShippedBase: Decimal; var QtyToBeInvoiced: Decimal; var QtyToBeInvoicedBase: Decimal; var ItemLedgShptEntryNo: Integer; var ItemChargeNo: Code[20]; var TrackingSpecification: Record "Tracking Specification"; var IsATO: Boolean; CommitIsSuppressed: Boolean; var IsHandled: Boolean)
     var
         Location_LT: Record Location;
@@ -48,7 +50,25 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
         Location_LT.Get(SalesHeader."BET FN Transfer Cust Loc Code");
         if Location_LT."BET FN Trans With Inv Cr Memo" then
             // Innercompany transfer
-            PostTransferAsInvoice(SalesHeader, SalesLine, QtyToBeShipped, QtyToBeShippedBase, QtyToBeInvoiced, QtyToBeInvoicedBase)
+            PostTransferAsInvoiceProcess(SalesHeader, SalesLine, QtyToBeShipped, QtyToBeShippedBase, QtyToBeInvoiced, QtyToBeInvoicedBase)
+        else
+            PostItemJnlLineForTransfer(SalesLine, QtyToBeShipped, QtyToBeShippedBase, QtyToBeInvoiced, QtyToBeInvoicedBase, ItemLedgShptEntryNo, ItemChargeNo, TrackingSpecification, SalesHeader, IsATO);
+    end;
+
+    procedure PostTransferProcess(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; QtyToBeShipped: Decimal; QtyToBeShippedBase: Decimal; QtyToBeInvoiced: Decimal; QtyToBeInvoicedBase: Decimal; ItemLedgShptEntryNo: Integer; ItemChargeNo: Code[20]; var TrackingSpecification: Record "Tracking Specification"; var IsATO: Boolean; CommitIsSuppressed: Boolean; var IsHandled: Boolean)
+    var
+        Location_LT: Record Location;
+    begin
+        if not IsTransferCustomerWorkingDoc(SalesHeader) then
+            exit;
+
+        IsHandled := true;
+
+        SalesHeader.TestField("BET FN Transfer Cust Loc Code");
+        Location_LT.Get(SalesHeader."BET FN Transfer Cust Loc Code");
+        if Location_LT."BET FN Trans With Inv Cr Memo" then
+            // Innercompany transfer
+            PostTransferAsInvoiceProcess(SalesHeader, SalesLine, QtyToBeShipped, QtyToBeShippedBase, QtyToBeInvoiced, QtyToBeInvoicedBase)
         else
             PostItemJnlLineForTransfer(SalesLine, QtyToBeShipped, QtyToBeShippedBase, QtyToBeInvoiced, QtyToBeInvoicedBase, ItemLedgShptEntryNo, ItemChargeNo, TrackingSpecification, SalesHeader, IsATO);
     end;
@@ -284,8 +304,7 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
         if PostTransfer_L then
             ItemJnlPostLine_LC.RunWithCheck(ItemJnlLine_LT);
 
-        if DecimalBuffer_L > 0 then
-        begin
+        if DecimalBuffer_L > 0 then begin
             //BEDAV HW nur im Falle einer Return Order kann der DecimalBuffer_L > 0 sein
             PostNegPosAdjustment_FN(TransLine3, DecimalBuffer_L, DecimalBuffer_L, DecimalBuffer_L, DecimalBuffer_L, TrackingSpecification, 1, SalesHeader);
             // Abgang
@@ -295,7 +314,45 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
 
     end;
 
+    [Obsolete('#33565 Resolve warnings. Will be replaced by "PostTransferAsInvoiceProcess".', '24.4')]
     local procedure PostTransferAsInvoice(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var QtyToBeShipped: Decimal; var QtyToBeShippedBase: Decimal; var QtyToBeInvoiced: Decimal; var QtyToBeInvoicedBase: Decimal)
+    var
+        PostAsInvoicePurchHeader_LT: Record "Purchase Header";
+        PostAsInvoicePurchLine_LT: Record "Purchase Line";
+        PostAsInvoiceSalesHeader_LT: Record "Sales Header";
+        PostAsInvoiceSalesLine_LT: Record "Sales Line";
+        InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
+        TransferCustomerBuffer_LC: Codeunit "BET FN Transfer Customer Buf";
+        HeaderCreated_L: Boolean;
+        InvoiceLineNo_L: Integer;
+    begin
+        // Get values from single instance buffer
+        TransferCustomerBuffer_LC.GetHeaderCreated(HeaderCreated_L);
+        TransferCustomerBuffer_LC.GetPostAsInvoiceSalesHeader(PostAsInvoiceSalesHeader_LT);
+        TransferCustomerBuffer_LC.GetPostAsInvoicePurchHeader(PostAsInvoicePurchHeader_LT);
+        TransferCustomerBuffer_LC.GetInvoiceLineNo(InvoiceLineNo_L);
+
+        InnercompanyPostingMgt_LC.PostTransferAsInvoiceFromSalesDocument(SalesHeader,
+                                                                        SalesLine,
+                                                                        QtyToBeShipped,
+                                                                        QtyToBeShippedBase,
+                                                                        QtyToBeInvoiced,
+                                                                        QtyToBeInvoicedBase,
+                                                                        HeaderCreated_L,
+                                                                        InvoiceLineNo_L,
+                                                                        PostAsInvoiceSalesHeader_LT,
+                                                                        PostAsInvoiceSalesLine_LT,
+                                                                        PostAsInvoicePurchHeader_LT,
+                                                                        PostAsInvoicePurchLine_LT);
+
+        // set values to single instance buffer
+        TransferCustomerBuffer_LC.SetHeaderCreated(HeaderCreated_L);
+        TransferCustomerBuffer_LC.SetPostAsInvoiceSalesHeader(PostAsInvoiceSalesHeader_LT);
+        TransferCustomerBuffer_LC.SetPostAsInvoicePurchHeader(PostAsInvoicePurchHeader_LT);
+        TransferCustomerBuffer_LC.SetInvoiceLineNo(InvoiceLineNo_L);
+    end;
+
+    local procedure PostTransferAsInvoiceProcess(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; QtyToBeShipped: Decimal; QtyToBeShippedBase: Decimal; QtyToBeInvoiced: Decimal; QtyToBeInvoicedBase: Decimal)
     var
         PostAsInvoicePurchHeader_LT: Record "Purchase Header";
         PostAsInvoicePurchLine_LT: Record "Purchase Line";
@@ -593,7 +650,6 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
         FashionItem_LT.Get(TransLine3."No.");
         ItemJnlLine_LT."BET FN Label Type" := FashionItem_LT."BET FN Label Type";
         ItemJnlLine_LT."BET FN Vendor No" := FashionItem_LT."Vendor No.";
-        ItemJnlLine_LT."BET FN Vendor Item No" := CopyStr(FashionItem_LT."Vendor Item No.", 1, MaxStrLen(ItemJnlLine_LT."BET FN Vendor Item No"));
         ItemJnlLine_LT."BET FN Vendor Item No 50" := FashionItem_LT."Vendor Item No.";
         ItemJnlLine_LT."Item Category Code" := TransLine3."Item Category Code";
         ItemJnlLine_LT."BET FN Season" := FashionItem_LT."BET FN Season";
