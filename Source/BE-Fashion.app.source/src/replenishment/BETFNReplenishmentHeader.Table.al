@@ -13,7 +13,6 @@ table 5079396 "BET FN Replenishment Header"
     DrillDownPageId = "BET FN Replenishment List";
     LookupPageId = "BET FN Replenishment List";
     DataClassification = CustomerContent;
-
     fields
     {
         field(1; "No."; Code[20])
@@ -42,13 +41,15 @@ table 5079396 "BET FN Replenishment Header"
             DateFormula = true;
 
             trigger OnValidate()
+            var
+                DateFormErr: Label 'First Sign has to be "-"';
+
             begin
                 CheckIfLinesExists(Rec, true);
 
                 if "Turnover Time Calc. Formula" <> '' then begin
                     if CopyStr("Turnover Time Calc. Formula", 1, 1) <> '-' then
-                        "Turnover Time Calc. Formula" := '-' + "Turnover Time Calc. Formula";
-
+                        Error(DateFormErr);
                     "Sales Datefilter Text" := Format(CalcDate("Turnover Time Calc. Formula", WorkDate())) + '..' + Format(WorkDate());
                 end else
                     "Sales Datefilter Text" := '';

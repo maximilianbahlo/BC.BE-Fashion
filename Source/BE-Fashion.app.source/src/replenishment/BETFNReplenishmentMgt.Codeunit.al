@@ -70,7 +70,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         SalesLineQty: Decimal;
         CalculateReplacementProposalQst: Label 'Would you like to calculate the replacement proposal?';
         CalculateValuesLbl: Label 'Calculate Values';
-        CompanyName_L: Text[30];
+        CompanyName_L: Text;
     begin
         IsHandled := false;
         OnBeforeInitProcessing(ReplenishmentHeader_PT, AskConfirm_P, IsHandled);
@@ -309,7 +309,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         ReplenishmentLocations_LT: Record "BET FN Replenishment Locations";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         IsHandled: Boolean;
-        LocationFilter_L: Code[1024];
+        LocationFilter_L: Text;
         NextLineNo_L: Integer;
         GetItemColoursAndLocationsLbl: Label 'Get item colours and locations';
     begin
@@ -417,7 +417,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         end;
     end;
 
+#pragma warning disable AA0150
     procedure CreateReplenishmentBufferLine(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; var ReplenishmentLineBuffer_PT: Record "BET FN Replenishment Line"; ItemNo_P: Code[20]; VariantCode_P: Code[10]; Location_P: Code[10]; Qty_P: Decimal; ReplenishBy_P: Enum "BET FN Replenishment By"; var NextLineNo_P: Integer)
+#pragma warning restore AA0150
     var
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
         Item_LT: Record Item;
@@ -478,7 +480,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         end;
     end;
 
-    procedure GetInventoryQty(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; Company_P: Text[30]): Decimal
+    procedure GetInventoryQty(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; Company_P: Text): Decimal
     var
         ValueEntry_LT: Record "Value Entry";
     begin
@@ -1336,6 +1338,8 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     end;
 
     [IntegrationEvent(false, false)]
+    [Obsolete('#33550 Pending removal -IntegrationEvent not used and non point to integrate in this CU', '24.4')]
+
     local procedure OnBeforeFindSalesLinesTransferCustomer(var SalesLine: Record "Sales Line"; BETFNReplenishmentLine: Record "BET FN Replenishment Line");
     begin
     end;
