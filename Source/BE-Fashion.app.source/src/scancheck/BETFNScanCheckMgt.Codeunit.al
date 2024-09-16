@@ -221,8 +221,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                     RetrieveEntriesFromShptRcpt(TempItemLedgerEntry, Database::"Transfer Receipt Line", 0, TransferReceiptLine."Document No.", '', 0, TransferReceiptLine."Line No.");
                     if TempItemLedgerEntry.FindSet() then
                         repeat
-                            if CreateSKULine(BETFNScanCheckLine, BETFNScanCheckHeader, TransferReceiptLine."Item No.", TransferReceiptLine."Variant Code", TempItemLedgerEntry."Serial No.",
-                                          TempItemLedgerEntry."Lot No.", TempItemLedgerEntry.Quantity, TransferReceiptLine."Line No.", LineNo) then begin
+                            if CreateSKULine(BETFNScanCheckLine, BETFNScanCheckHeader, TransferReceiptLine."Item No.", TransferReceiptLine."Variant Code", CopyStr(TempItemLedgerEntry."Serial No.", 1, 20),
+                                          CopyStr(TempItemLedgerEntry."Lot No.", 1, 20), TempItemLedgerEntry.Quantity, TransferReceiptLine."Line No.", LineNo) then begin
                                 AddFieldsFromItemLedgerEntry(BETFNScanCheckLine, TempItemLedgerEntry, 1);
                                 AddSumLineFields(BETFNScanCheckLine, ScanCheckLineItem."Line No.", BETFNScanCheckLineColour."Line No.", BETFNScanCheckLineVariant."Line No.", 0);
                                 BETFNScanCheckLine.Modify();
@@ -753,8 +753,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNScanCheckLine."New Location Code" := ItemLedgerEntry."Location Code";
         BETFNScanCheckLine."EAN-Code" := ItemLedgerEntry."BET FN EAN Code";
         BETFNScanCheckLine.Validate("Qty. Expected", ItemLedgerEntry.Quantity * Factor);
-        BETFNScanCheckLine."Serial No." := ItemLedgerEntry."Serial No.";
-        BETFNScanCheckLine."Lot No." := ItemLedgerEntry."Lot No.";
+        BETFNScanCheckLine."Serial No." := CopyStr(ItemLedgerEntry."Serial No.", 1, 20);
+        BETFNScanCheckLine."Lot No." := CopyStr(ItemLedgerEntry."Lot No.", 1, 20);
         BETFNScanCheckLine."Item Ledger Entry No." := ItemLedgerEntry."Entry No.";
     end;
 
@@ -1011,7 +1011,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ScanCheckLineIdent: Record "BET FN Scan Check Line";
         ScanCheckSourceTable: Record "BET FN Scan Check Source Table";
         ItemVariant_LT: Record "Item Variant";
-        EAN: Code[20];
         LotNo: Code[20];
         SerialNo: Code[20];
         LineNo: Integer;
@@ -1044,8 +1043,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                         LotNo := BETFNIdentificationCard."No.";
                     end;
                 end;
-            Database::"BET FN EAN":
-                EAN := Barcode;
         end;
 
         if CreateSKULine(BETFNScanCheckLine, BETFNScanCheckHeader, ItemNo, ItemVariant, SerialNo, LotNo, Qty, 0, LineNo) then begin
@@ -1420,7 +1417,10 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 PostScanDocWarehouseReceipt(BETFNScanCheckHeader);
             //Database::"POS Omnichannel Header": Error('Noch zu programmieren');
             Database::"BET FN Label Print Job Header":
+                //Procedure will be refactored in the future
+#pragma warning disable AL0432
                 PostScanDocPrintjob(BETFNScanCheckHeader);
+#pragma warning restore AL0432
             Database::"Phys. Invt. Record Header":
                 PostScanDocPhysInvRecording(BETFNScanCheckHeader);
             Database::"Purchase Header":
@@ -1668,7 +1668,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
         Assignable, AssignableOnLine, QtyToAssign : Decimal;
         NewLineNo: Integer;
-        NoLineFoundErr: Label 'No line found for item %1 variant %2. Please change warehouse receipt manually.', Comment = '%1 %2';
         NotScannedErr: Label 'Please Scan Items first!';
         ProcessLineTxt: Label 'Processing lines';
     begin
@@ -1765,6 +1764,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     end;
 
     // TODO refactor!
+    [Obsolete('#33558 Resolve warnings. TODO Refactor.', '24.4')]
     local procedure PostScanDocPrintjob(var BETFNScanCheckHeader: Record "BET FN Scan Check Header")
     // var
     //     Printjob_LT: Record "BET FN Label Print Job Header";
@@ -1927,7 +1927,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                                 // if Overshippment is allowed, modify total quantity and add remaining QtyToAssign to Qty. To Ship
                                 BETFNScanCheckSourceTable.Get(Database::"Purchase Header");
                                 if BETFNScanCheckSourceTable."Allow Overship" then begin
-                                    PurchaseLine.Validate("BET FN Quantity To Overship", PurchaseLine."BET FN Quantity To Overship" + QtyToAssign);
+                                    PurchaseLine.Validate("Over-Receipt Quantity", PurchaseLine."Over-Receipt Quantity" + QtyToAssign);
                                     PurchaseLine.Validate(Quantity, PurchaseLine.Quantity + QtyToAssign);
                                     QtyToAssign := 0;
                                 end;

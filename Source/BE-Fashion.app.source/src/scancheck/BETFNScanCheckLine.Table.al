@@ -332,19 +332,6 @@ table 5407679 "BET FN Scan Check Line"
                     Picture.Insert(Item_LT.Picture.Item(i_L));
     end;
 
-    local procedure SetVariantText()
-    begin
-        if "Variant Code" <> '' then begin
-            CalcFields("Colour Description");
-            "Variant Text" := CopyStr(Colour + ' - ' + "Colour Description" + ', ' + "Size Run" + ' ' + Size, 1, 50);
-        end else
-            if Colour <> '' then begin
-                CalcFields("Colour Description");
-                "Variant Text" := CopyStr(Colour + ' - ' + "Colour Description", 1, 50);
-            end else
-                "Variant Text" := '';
-    end;
-
     /// <summary>
     /// Init FN Default Fields related to ItemVariant
     /// </summary>

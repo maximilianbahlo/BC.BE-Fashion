@@ -141,7 +141,7 @@ table 5407680 "BET FN Scan Check Source Table"
 
             trigger OnValidate()
             begin
-                "Info Field Name 1" := GetFieldname("Info Field No. 1");
+                "Info Field Name 1" := CopyStr(GetFieldname("Info Field No. 1"), 1, 50);
             end;
         }
         field(31; "Info Field Name 1"; Text[50])
@@ -157,7 +157,7 @@ table 5407680 "BET FN Scan Check Source Table"
 
             trigger OnValidate()
             begin
-                "Info Field Name 2" := GetFieldname("Info Field No. 2");
+                "Info Field Name 2" := CopyStr(GetFieldname("Info Field No. 2"), 1, 50);
             end;
         }
         field(33; "Info Field Name 2"; Text[50])
@@ -172,7 +172,7 @@ table 5407680 "BET FN Scan Check Source Table"
 
             trigger OnValidate()
             begin
-                "Info Field Name 3" := GetFieldname("Info Field No. 3");
+                "Info Field Name 3" := CopyStr(GetFieldname("Info Field No. 3"), 1, 50);
             end;
         }
         field(35; "Info Field Name 3"; Text[50])
@@ -187,7 +187,7 @@ table 5407680 "BET FN Scan Check Source Table"
 
             trigger OnValidate()
             begin
-                "Info Field Name 4" := GetFieldname("Info Field No. 4");
+                "Info Field Name 4" := CopyStr(GetFieldname("Info Field No. 4"), 1, 50);
             end;
         }
         field(37; "Info Field Name 4"; Text[50])
