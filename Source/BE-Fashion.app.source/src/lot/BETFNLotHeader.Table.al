@@ -232,7 +232,7 @@ table 5079211 "BET FN Lot Header"
     begin
         if "Lot Code" = '' then begin
             LotLoc.SetRange("Item No.", "Item No.");
-            if LotLoc.Find('+') then
+            if LotLoc.Findlast() then
                 LotCode := LotLoc."Lot Code"
             else
                 LotCode := '000';  // BEDAV THK 14.04.16 statt '0'
@@ -370,7 +370,7 @@ table 5079211 "BET FN Lot Header"
 
                 LotLine_LT.SetRange("Line Type", LotLine_LT."Line Type"::Colour);
                 LotLine_LT.SetRange(Colour, ColCode_P);
-                if not LotLine_LT.Find('-') then
+                if not LotLine_LT.FindFirst() then
                     Found := false
                 else begin
                     Clear(Qty_L);
@@ -431,6 +431,7 @@ table 5079211 "BET FN Lot Header"
         CreateVariants_LC: Codeunit "BET FN Create Vrnts And More";
         NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        EANLodeLengthErr: label 'EAN Code length has to be equal than 12 characters without checksum';
     begin
         Item_LT.Get(LotHead_PT."Item No.");
         FashionSetup_LT.Get();
@@ -445,7 +446,9 @@ table 5079211 "BET FN Lot Header"
         if EAN2_LT.IsEmpty() then begin
             EAN_LT.Init();
             EAN_LT.Code := NoSeries.GetNextNo(FashionSetup_LT."EAN Codes", WorkDate(), true);
-            EAN_LT.Code := CreateVariants_LC.CreateNewEAN(EAN_LT.Code);
+            if StrLen(EAN_LT.Code) > 12 then
+                error(EANLodeLengthErr);
+            EAN_LT.Code := CreateVariants_LC.CreateNewEAN(CopyStr(EAN_LT.Code, 1, 12));
             EAN_LT."Size Run" := LotHead_PT."Size Run";
             EAN_LT."EAN Type" := EAN_LT."EAN Type"::Lot;
 
@@ -498,13 +501,15 @@ table 5079211 "BET FN Lot Header"
         if (LotCode_P = '') or (ItemNo_P = '') then
             exit;
 
+        xColour_L := '';
+
         if LotHeader_LT.Get(ItemNo_P, LotCode_P) then begin
             LotHeader_LT.CalcFields(LotHeader_LT."Quantity per Lot");
             if LotHeader_LT."Packing Units" > 1 then
                 LotDescription := CopyStr(Format(LotHeader_LT."Packing Units") + ' x ', 1, 200);
             LotDescription := CopyStr(LotDescription + Format(LotHeader_LT."Quantity per Lot") + LotTxt, 1, 200);
 
-            if LotLine_LT.Find('-') then begin
+            if LotLine_LT.FindFirst() then begin
                 LotLine2_LT.Reset();
                 LotLine2_LT.SetRange("Item No.", LotHeader_LT."Item No.");
                 LotLine2_LT.SetRange("Lot Code", LotHeader_LT."Lot Code");
@@ -517,10 +522,10 @@ table 5079211 "BET FN Lot Header"
                     LotLine2_LT.SetCurrentKey("Item No.", "Line Type", "Lot Code", Colour);
                     if LotLine2_LT.Find('-') then begin
                         repeat
-                            if LotLine2_LT.Colour <> xColour_L then
-                                ColoursTemp_L := CopyStr(ColoursTemp_L + DelChr(LotLine2_LT.Text, '>', ' ') + '/', 1, 200);
-
-                            xColour_L := LotLine2_LT.Colour;
+                            if LotLine2_LT.Colour <> xColour_L then begin
+                                ColoursTemp_L := CopyStr(ColoursTemp_L + DelChr(LotLine2_LT.Text, '>', ' ') + '/', 1, MaxStrLen(ColoursTemp_L));
+                                xColour_L := LotLine2_LT.Colour;
+                            end
                         until LotLine2_LT.Next() = 0;
 
                         ColoursTemp_L := DelChr(ColoursTemp_L, '>', '/');
