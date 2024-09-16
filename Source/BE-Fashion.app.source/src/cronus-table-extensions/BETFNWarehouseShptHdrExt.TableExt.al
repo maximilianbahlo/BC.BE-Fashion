@@ -330,8 +330,11 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
                 ConfirmManagement: Codeunit "Confirm Management";
                 CancelledByUserErr: Label 'Canceled by User.';
                 UnpaidPrepaymentInvoicesQst: Label 'There are unpaid prepayment invoices that are related to the Whse. Shipment %1.\Still Continue?', Comment = '%1';
+                IsHandled: Boolean;
             begin
-                TestField(Status, Status::Open);
+                BETFNOnBeforeCheckTestfield(Rec, xRec, CurrFieldNo, IsHandled);
+                if not IsHandled then
+                    TestField(Status, Status::Open);
                 TestField("BET FN Prepayment Invoice Pstd", true);
                 if "BET FN Advance Prepayments" then begin
                     "BET FN Advance Prepayments Frm" := BETFNHelpersGeneral.ReturnUserId();
@@ -664,4 +667,9 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
     }
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnBeforeCheckTestfield(var Rec: Record "Warehouse Shipment Header"; xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
 }
