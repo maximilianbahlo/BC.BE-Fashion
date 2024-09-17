@@ -676,36 +676,36 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
         if not EDIMgt_LC.CheckCustomerForOrderImport(Customer_LT, false, Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.") then
             INSLSRPTLine_PT."Has Error" := true;
-
-        if (Customer_LT."BET FN Transfer Cust Loc Code" = '') and (Customer_LT."BET FN Shadow Location Code" = '') then begin
-            INSLSRPTLine_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(IsNotDefinedErr, Customer_LT.FieldCaption("BET FN Transfer Cust Loc Code"));
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
-                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
-        end;
-        if not Location_LT.Get(Customer_LT."BET FN Transfer Cust Loc Code") and not Location_LT.Get(Customer_LT."BET FN Shadow Location Code") then begin
-            INSLSRPTLine_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(DoesNotExistErr, Location_LT.TableCaption(), Customer_LT."BET FN Transfer Cust Loc Code");
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
-            //BEDAV BL 27.02.2017 ... statt: end;
-        end else begin
-            EDISetup_LT.Get();
-            if EDISetup_LT."Return Reason Consignation" = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("Return Reason Consignation"));
-            ReturnReason_LT.Get(EDISetup_LT."Return Reason Consignation");
-            if (Customer_LT."BET FN Transfer Cust Loc Code" <> ReturnReason_LT."Default Location Code") and (ReturnReason_LT."Default Location Code" <> '') then begin
+        if INSLSRPTHeader_PT."SLSRPT Proccesing Type" <> INSLSRPTHeader_PT."SLSRPT Proccesing Type"::"Statistic only" then begin
+            if (Customer_LT."BET FN Transfer Cust Loc Code" = '') and (Customer_LT."BET FN Shadow Location Code" = '') then begin
                 INSLSRPTLine_PT."Has Error" := true;
-                ErrorText_L := StrSubstNo(HasToBeEmptyErr, Customer_LT.FieldCaption("BET FN Transfer Cust Loc Code"),
-                                                    Customer_LT."BET FN Transfer Cust Loc Code",
-                                                    ReturnReason_LT.TableCaption(),
-                                                    ReturnReason_LT.Code);
+                ErrorText_L := StrSubstNo(IsNotDefinedErr, Customer_LT.FieldCaption("BET FN Transfer Cust Loc Code"));
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                                  EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+            end;
+            if not Location_LT.Get(Customer_LT."BET FN Transfer Cust Loc Code") and not Location_LT.Get(Customer_LT."BET FN Shadow Location Code") then begin
+                INSLSRPTLine_PT."Has Error" := true;
+                ErrorText_L := StrSubstNo(DoesNotExistErr, Location_LT.TableCaption(), Customer_LT."BET FN Transfer Cust Loc Code");
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
                                                     EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+                //BEDAV BL 27.02.2017 ... statt: end;
+            end else begin
+                EDISetup_LT.Get();
+                if EDISetup_LT."Return Reason Consignation" = '' then
+                    BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("Return Reason Consignation"));
+                ReturnReason_LT.Get(EDISetup_LT."Return Reason Consignation");
+                if (Customer_LT."BET FN Transfer Cust Loc Code" <> ReturnReason_LT."Default Location Code") and (ReturnReason_LT."Default Location Code" <> '') then begin
+                    INSLSRPTLine_PT."Has Error" := true;
+                    ErrorText_L := StrSubstNo(HasToBeEmptyErr, Customer_LT.FieldCaption("BET FN Transfer Cust Loc Code"),
+                                                        Customer_LT."BET FN Transfer Cust Loc Code",
+                                                        ReturnReason_LT.TableCaption(),
+                                                        ReturnReason_LT.Code);
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
+                                                        EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+                end;
             end;
+            //... BEDAV BL 27.02.2017
         end;
-        //... BEDAV BL 27.02.2017
-
         // Rechnungsempfänger kann pro Zeile definiert werden
         if Customer_LT."Bill-to Customer No." <> '' then
             INSLSRPTLine_PT."Bill-to Customer No." := Customer_LT."Bill-to Customer No."
