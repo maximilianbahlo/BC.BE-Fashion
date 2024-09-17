@@ -1305,7 +1305,9 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         INPRICATLine_PT.Get(INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.");
 
         IsHandled := false;
-        OnProcessInPricatLineOnBeforeDeleteINPRICATLLines(INPRICATLine_LT, IsHandled);
+        OnProcessInPricatLineOnBeforeDeleteINPRICATLLines2(INPRICATLine_LT, ErrorText_P, FileImport_P, IsHandled);
+        if not IsHandled then
+            OnProcessInPricatLineOnBeforeDeleteINPRICATLLines(INPRICATLine_LT, IsHandled);
         if not IsHandled then begin
             INPRICATLine_LT.Reset();
             INPRICATLine_LT.SetCurrentKey("EAN (internal)", "GLN Vendor", "GLN Customer");
@@ -2265,6 +2267,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     begin
     end;
 
+    [Obsolete('#33803 Pending removal - Replaced by procedure OnProcessInPricatLineOnBeforeDeleteINPRICATLLines2', '24.4')]
     [IntegrationEvent(false, false)]
     local procedure OnProcessInPricatLineOnBeforeDeleteINPRICATLLines(BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; var IsHandled: Boolean)
     begin
@@ -2337,6 +2340,11 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeUpdatePriceTables(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnProcessInPricatLineOnBeforeDeleteINPRICATLLines2(INPRICATLine_LT: Record "BET FN IN PRICAT Line"; var ErrorText_P: Text; FileImport_P: Boolean; var IsHandled: Boolean)
     begin
     end;
 }
