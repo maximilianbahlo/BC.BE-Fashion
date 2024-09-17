@@ -200,7 +200,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
         NextLineNo: Integer;
         AlreadyScannedErr: Label 'Code %1 was already scanned.', Comment = '%1: External Document No.';
         CancellationErr: Label 'Code %1 was not scanned yet and cannot be cancelled.', Comment = '%1: External Document No.';
-        NoInhouseCollectionErr: Label 'The scanned posted warehouse shipment is not marked for in-house collection.';
+        NoInhouseCollectionErr: Label 'The scanned posted warehouse shipment %1 is not marked for in-house collection.', Comment = '%1: Scanned Number';
         OrderNotFoundErr: Label 'There is no posted warehouse shipment with no. %1.', Comment = '%1: Posted Whse. Shipment Header No.';
     begin
         if ScannedNo = '' then

@@ -35,7 +35,7 @@ page 5232575 "BET FN Package Scan"
                         ScannedNo: Code[20];
                     begin
                         Rec.Modify(true);
-                        ScannedNo := Value;
+                        ScannedNo := CopyStr(Value, 1, 20);
 
                         BETFNPackageScanMgt.CallInsertFromScanfield(ScannedNo, Rec, Cancel);
 
@@ -131,7 +131,7 @@ page 5232575 "BET FN Package Scan"
     var
         BETFNWMSMgtFunctions: Codeunit "BET FN WMS Mgt Functions";
     begin
-        Rec.SetFilter("Location Code", BETFNWMSMgtFunctions.GetLocationFilterFromWhseEmployee_FN(UserId()));
+        Rec.SetFilter("Location Code", BETFNWMSMgtFunctions.GetLocationFilterFromWhseEmployee_FN(CopyStr(UserId(), 1, 50)));
 
         CurrPage.Packages.Page.SetVisibility(Rec."Document Type");
     end;

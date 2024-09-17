@@ -74,6 +74,6 @@ page 5232681 "BET FN Package Scan Archives"
     var
         BETFNWMSMgtFunctions: Codeunit "BET FN WMS Mgt Functions";
     begin
-        Rec.SetFilter("Location Code", BETFNWMSMgtFunctions.GetLocationFilterFromWhseEmployee_FN(UserId()));
+        Rec.SetFilter("Location Code", BETFNWMSMgtFunctions.GetLocationFilterFromWhseEmployee_FN(CopyStr(UserId(), 1, 50)));
     end;
 }
