@@ -138,6 +138,8 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
             end;
         end else
             Message(NoLinesFoundMsg, PurchOrder_P);
+
+        OnAfterGetSourceDocument_FN(WarehouseReceiptHeader_PT, PurchOrder_P);
     end;
 
     /// <summary>
@@ -216,6 +218,11 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidatePurchOrderNo(var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; var WarehouseRequest_PT: Record "Warehouse Request"; var PurchOrder_P: Code[20]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetSourceDocument_FN(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var PurchOrderNo: Code[20])
     begin
     end;
 }
