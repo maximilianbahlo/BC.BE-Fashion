@@ -89,8 +89,13 @@ report 5581062 "BET FN Whse Rcpt Freight List"
                 column(HomePage_CompanyInformationCaption; HomepageLbl)
                 {
                 }
+#pragma warning disable AL0432
                 column(HomePage_CompanyInformation; CompanyInformation."Home Page")
+#pragma warning restore AL0432
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#33536 Resolve warnings. Will be removed, because of obsolete field "Home Page".';
+                    ObsoleteTag = '24.4';
                 }
                 column(EMail_CompanyInformationCaption; EmailLbl)
                 {
@@ -315,8 +320,9 @@ report 5581062 "BET FN Whse Rcpt Freight List"
     local procedure FormatDocumentFields()
     var
         PurchaseHeader: Record "Purchase Header";
+        TempTenantMedia: Record "Tenant Media" temporary;
     begin
-        FashionLayoutMgt.GetFooterFromPurchHeader(Report::"BET FN Whse Rcpt Freight List", PurchaseHeader, FooterArray);
+        FashionLayoutMgt.GetFooterAsArrayOrPictureFromPurchHeader(Report::"BET FN Whse Rcpt Freight List", PurchaseHeader, FooterArray, TempTenantMedia);
     end;
 
     local procedure CalcTotals(BETFNWhseRcptFreightH: Record "BET FN Whse. Rcpt. Freight H.")
