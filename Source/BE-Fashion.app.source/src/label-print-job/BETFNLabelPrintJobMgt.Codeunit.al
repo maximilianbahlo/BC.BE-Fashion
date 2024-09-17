@@ -1109,7 +1109,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         LabelPrintJobHeader_PT."Source Subtype" := SourceSubtype_P;
         LabelPrintJobHeader_PT."Source No." := SourceNo_P;
         LabelPrintJobHeader_PT."Label Type" := LabelTypeCode_P;
-        LabelPrintJobHeader_PT."Printer Name" := PrinterName_P;
+        LabelPrintJobHeader_PT."Printer Name" := CopyStr(PrinterName_P, 1, 250);
 
         LabelPrintJobHeader_PT."Location Code" := LocationCode_P;
         LabelPrintJobHeader_PT."Currency Code" := CurrencyCode_P;
@@ -1228,9 +1228,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                 Error(NoPrintJobFoundErr, WarehouseReceiptHeader_PT."No.");
     end;
 
-    local procedure "#####Locals#####"()
-    begin
-    end;
+    #region Locals
 
     local procedure CreateXMLRequest(LabelPrintJobNo_P: Code[20]): Text
     begin
@@ -1263,7 +1261,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
             SalesType_P::Customer:
                 SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, SalesCode_P, ItemNo_P, ItemVariant_LT, '', LabelPrintJobHeader_PT."Currency Code", '', '', SalesPriceDate_P);
             SalesType_P::"Customer Price Group":
-                SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, '', ItemNo_P, ItemVariant_LT, '', LabelPrintJobHeader_PT."Currency Code", '', SalesCode_P, SalesPriceDate_P);
+                SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT, '', ItemNo_P, ItemVariant_LT, '', LabelPrintJobHeader_PT."Currency Code", '', CopyStr(SalesCode_P, 1, 10), SalesPriceDate_P);
         end;
 
         UnitPrice_P := TempSalesLine_LTT."Unit Price";
@@ -1429,6 +1427,8 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                 end;
             until ItemEntryRelation_LT.Next() = 0;
     end;
+
+    #endregion Locals
 
     procedure CreatePrintJobFromPriceNotifications(BETFNPriceNotifBuffer: Record "BET FN Price Notif. Buffer")
     var
@@ -1753,9 +1753,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                 exit(false);
     end;
 
-    local procedure "#####Publisher Events#####"()
-    begin
-    end;
+    #region IntegrationEvents
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateLabelPrintJobFromPurchaseOrder(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean; var Release_P: Boolean; var Print_P: Boolean; var OpenCard_P: Boolean; var IsHandled_P: Boolean)
@@ -1984,5 +1982,6 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
     local procedure OnBeforeCheckIfPrintJobExistsFN(WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; Location_PT: Record Location; var IsHandled: Boolean)
     begin
     end;
-}
 
+    #endregion IntegrationEvents
+}

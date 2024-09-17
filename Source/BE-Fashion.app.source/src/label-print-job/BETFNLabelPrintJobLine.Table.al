@@ -261,21 +261,6 @@ table 5079321 "BET FN Label Print Job Line"
             Error(CantModifyErr, FieldCaption_P);
     end;
 
-    local procedure CheckItemTrackingLinesQuantity(LabelPrintJobLine_PT: Record "BET FN Label Print Job Line")
-    var
-        LabelPrintJobTrackingLine_LT: Record "BET FN Label Print Job Trkg Ln";
-        QuantityErr: Label 'The quantity of the assigned tracking lines must not be more than the quantity of the label print job line.';
-    begin
-        LabelPrintJobTrackingLine_LT.Reset();
-        LabelPrintJobTrackingLine_LT.SetRange("Document No.", LabelPrintJobLine_PT."Document No.");
-        LabelPrintJobTrackingLine_LT.SetRange("Document Line No.", LabelPrintJobLine_PT."Line No.");
-        if not LabelPrintJobTrackingLine_LT.IsEmpty() then begin
-            LabelPrintJobTrackingLine_LT.CalcSums(Quantity);
-            if LabelPrintJobLine_PT.Quantity < LabelPrintJobTrackingLine_LT.Quantity then
-                Error(QuantityErr);
-        end;
-    end;
-
     local procedure GetEAN(var LabelPrintJobLine_PT: Record "BET FN Label Print Job Line")
     var
         EAN_LT: Record "BET FN EAN";

@@ -87,7 +87,7 @@ table 5079322 "BET FN Label Print Job Trkg Ln"
 
     trigger OnDelete()
     begin
-        TestStatus(Rec);
+        StatusTest();
     end;
 
     trigger OnInsert()
@@ -97,7 +97,7 @@ table 5079322 "BET FN Label Print Job Trkg Ln"
 
     trigger OnModify()
     begin
-        TestStatus(Rec);
+        StatusTest();
     end;
 
     local procedure InitTrackingLine(var LabelPrintJobTrackingLine_PT: Record "BET FN Label Print Job Trkg Ln")
@@ -134,7 +134,16 @@ table 5079322 "BET FN Label Print Job Trkg Ln"
             ItemTrackingCode_LT.TestField("Lot Specific Tracking");
     end;
 
+    [Obsolete('#33526 Resolve warnings. Method will be replaced by "StatusTest", because of unused parameters.', '24.4')]
     local procedure TestStatus(LabelPrintJobTrackingLine_PT: Record "BET FN Label Print Job Trkg Ln")
+    var
+        LabelPrintJobLine_LT: Record "BET FN Label Print Job Line";
+    begin
+        LabelPrintJobLine_LT.Get("Document No.", "Document Line No.");
+        LabelPrintJobLine_LT.TestField(Status, LabelPrintJobLine_LT.Status::Open);
+    end;
+
+    local procedure StatusTest()
     var
         LabelPrintJobLine_LT: Record "BET FN Label Print Job Line";
     begin
@@ -152,13 +161,13 @@ table 5079322 "BET FN Label Print Job Trkg Ln"
         OnSetTrackingInfoFromLabelPrintJobLine(LabelPrintJobTrackingLine_PT, LabelPrintJobLine_PT);
     end;
 
-    local procedure "#####Publisher Events#####"()
-    begin
-    end;
+    #region IntegrationEvents
 
     [IntegrationEvent(false, false)]
     local procedure OnSetTrackingInfoFromLabelPrintJobLine(var LabelPrintJobTrackingLine_PT: Record "BET FN Label Print Job Trkg Ln"; LabelPrintJobLine_PT: Record "BET FN Label Print Job Line")
     begin
     end;
+
+    #endregion IntegrationEvents
 }
 
