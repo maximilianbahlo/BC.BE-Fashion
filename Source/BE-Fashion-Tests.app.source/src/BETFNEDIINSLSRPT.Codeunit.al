@@ -651,7 +651,7 @@ codeunit 92064 "BET FN EDI IN SLSRPT"
         // [GIVEN] Customer with EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
         BETFNEDIPartner."Process Type IN SLSRPT" := BETFNEDIPartner."Process Type IN SLSRPT"::Manual;
-        BETFNEDIPartner."IN SLSRPT Proccesing Type" := BETFNEDIPartner."IN SLSRPT Proccesing Type"::"Statistic only";
+        BETFNEDIPartner."IN SLSRPT Proccesing Type" := BETFNEDIPartner."IN SLSRPT Proccesing Type"::"Shipment and Invoice";
         BETFNEDIPartner."SLSRPT Price Type" := BETFNEDIPartner."SLSRPT Price Type"::"Customer Price Group";
         BETFNEDIPartner."Realized Sales Price incl. VAT" := true;
         BETFNEDIPartner.Modify();
