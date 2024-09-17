@@ -132,7 +132,7 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                     ToolTip = 'Specifies if Direct Shipment is used.';
                 }
                 #region [shadow-stock]
-                field("BET FN Shadow Location";Rec."BET FN Shadow Location")
+                field("BET FN Shadow Location"; Rec."BET FN Shadow Location")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Shadow Location.';
@@ -412,7 +412,7 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
 
                 trigger OnAction()
                 begin
-                    Page.RunModal(Page::"Item Attribute Value Editor", Rec);
+                    Page.RunModal(Page::"BET FN Loc Attr Value Editor", Rec);
                     CurrPage.SaveRecord();
                     CurrPage."BET FN Location Attr Factbox".Page.LoadLocationAttributesData(Rec.Code);
                 end;
