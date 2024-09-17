@@ -507,6 +507,7 @@ page 5407685 "BET FN Scan Check Brick"
                     FilterDifferences(false);
                 end;
             }
+#pragma warning disable AA0194
             action(ShowCard)
             {
                 Caption = 'Card';
@@ -515,6 +516,9 @@ page 5407685 "BET FN Scan Check Brick"
                 ToolTip = 'Opens card page for selected line to edit';
                 Visible = false;
 
+                ObsoleteState = Pending;
+                ObsoleteReason = '#33558 Resolve warnings. Code in trigger is commented out.';
+                ObsoleteTag = '24.4';
                 trigger OnAction()
                 begin
                     //BEStoreManagement_GC.OpenItemPage("Item No.");
@@ -527,6 +531,10 @@ page 5407685 "BET FN Scan Check Brick"
                 Image = SelectField;
                 Scope = Repeater;
                 Visible = false;
+
+                ObsoleteState = Pending;
+                ObsoleteReason = '#33558 Resolve warnings. Code in trigger is commented out.';
+                ObsoleteTag = '24.4';
 
                 trigger OnAction()
                 begin
@@ -547,11 +555,15 @@ page 5407685 "BET FN Scan Check Brick"
                 Scope = Repeater;
                 Visible = false;
 
+                ObsoleteState = Pending;
+                ObsoleteReason = '#33558 Resolve warnings. Code in trigger is commented out.';
+                ObsoleteTag = '24.4';
+
                 trigger OnAction()
-                var
-                    Variant_L: Code[10];
+                // var
+                //     Variant_L: Code[10];
                 begin
-                    Variant_L := Rec."Variant Code";
+                    //Variant_L := Rec."Variant Code";
                     // BEStoreManagement_GC.GetItemSize("Item No.",Colour,Variant_L);
                     // if Variant_L <> "Variant Code" then begin
                     //  Validate("Variant Code",Variant_L);
@@ -568,6 +580,10 @@ page 5407685 "BET FN Scan Check Brick"
                 Scope = Repeater;
                 Visible = false;
 
+                ObsoleteState = Pending;
+                ObsoleteReason = '#33558 Resolve warnings. Code in trigger is commented out.';
+                ObsoleteTag = '24.4';
+
                 trigger OnAction()
                 begin
                     // if BEStoreManagement_GC.GetQtyNumPad(0,Qty_L) then begin
@@ -576,6 +592,7 @@ page 5407685 "BET FN Scan Check Brick"
                     // end;
                 end;
             }
+#pragma warning restore AA0194
             action(CompleteConfirm)
             {
                 Caption = 'Complete Confirmation';
@@ -684,18 +701,32 @@ page 5407685 "BET FN Scan Check Brick"
                 actionref(ShowAll_Promoted; ShowAll)
                 {
                 }
+#pragma warning disable AL0432
                 actionref(ShowCard_Promoted; ShowCard)
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#33558 Resolve warnings. Code in trigger is commented out.';
+                    ObsoleteTag = '24.4';
                 }
                 actionref(ChooseColour_Promoted; ChooseColour)
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#33558 Resolve warnings. Code in trigger is commented out.';
+                    ObsoleteTag = '24.4';
                 }
                 actionref(ChooseSize_Promoted; ChooseSize)
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#33558 Resolve warnings. Code in trigger is commented out.';
+                    ObsoleteTag = '24.4';
                 }
                 actionref(ChooseQty_Promoted; ChooseQty)
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#33558 Resolve warnings. Code in trigger is commented out.';
+                    ObsoleteTag = '24.4';
                 }
+#pragma warning restore AL0432
                 actionref(CompleteConfirm_Promoted; CompleteConfirm)
                 {
                 }
