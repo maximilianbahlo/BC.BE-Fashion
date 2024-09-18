@@ -90,4 +90,3 @@ table 5079319 "BET FN Price Notif. Entry"
         }
     }
 }
-

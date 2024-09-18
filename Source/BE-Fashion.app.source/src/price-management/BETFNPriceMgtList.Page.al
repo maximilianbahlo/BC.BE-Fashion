@@ -118,8 +118,6 @@ page 5079251 "BET FN Price Mgt List"
     }
 
     var
-        CreatedByUserVisible: Boolean;
-        CreationDateVisible: Boolean;
         ExpectedInventorySalesValueVisible: Boolean;
         StatusVisible: Boolean;
 
@@ -132,13 +130,9 @@ page 5079251 "BET FN Price Mgt List"
     begin
         if CurrentClientType() = ClientType::Tablet then begin
             StatusVisible := false;
-            CreatedByUserVisible := false;
-            CreationDateVisible := false;
             ExpectedInventorySalesValueVisible := false;
         end else begin
             StatusVisible := true;
-            CreatedByUserVisible := true;
-            CreationDateVisible := true;
             ExpectedInventorySalesValueVisible := true;
         end;
     end;

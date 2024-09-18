@@ -336,7 +336,7 @@ table 5079251 "BET FN Price Mgt Header"
     procedure AssistEdit(PriceManagement_PT: Record "BET FN Price Mgt Header"): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        NoSeries: Codeunit "No. Series";
+        NoSeriesLcl: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
@@ -346,7 +346,7 @@ table 5079251 "BET FN Price Mgt Header"
                                               PriceManagement_PT."No. Series",
                                               "No. Series")
         then begin
-            NoSeries.GetNextNo("No.");
+            NoSeriesLcl.GetNextNo("No.");
             exit(true);
         end;
     end;

@@ -7,7 +7,6 @@ codeunit 5079252 "BET FN Price Mgt"
 
 
     var
-        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         HideDialog_G: Boolean;
         ReductionDate_G: Date;
         SourceParameter_G: Integer;
@@ -231,7 +230,7 @@ codeunit 5079252 "BET FN Price Mgt"
         RoundedPricesLine_LT.SetCurrentKey("Rounded Price Code", "Price To");
         RoundedPricesLine_LT.SetRange("Rounded Price Code", PriceManagementLine_PT."Rounded Price Code");
         RoundedPricesLine_LT.SetFilter("Price To", '>=%1', Price_P);
-        if RoundedPricesLine_LT.Find('-') then
+        if RoundedPricesLine_LT.FindFirst() then
             exit(RoundedPricesLine_LT."Price On Label")
         else
             exit(Price_P);
@@ -360,7 +359,9 @@ codeunit 5079252 "BET FN Price Mgt"
 
         NextEntryNo := 0;
 
+#pragma warning disable AL0432
         if BETFNFashionSetup."Use Price Notif. Entry" then begin
+#pragma warning restore AL0432
             BETFNPriceNotifEntry.Reset();
             BETFNPriceNotifEntry.LockTable();
 
@@ -865,7 +866,6 @@ codeunit 5079252 "BET FN Price Mgt"
         NextLineNo: Integer;
     begin
         IsHandled := false;
-        OnBeforeCreateSalesPriceListLine(PriceListHeader, ItemNo, VariantCode, UOMCode, CurrencyCode, PriceSourceType, SourceNo, StartingDate, GrSalesPrice, SuggestedRetailPrice, IsHandled, PriceIncludesVAT, BETFNSourceType, BETFNSourceNo, BETFNSourceLineNo, BETFNSourceId);
         OnBeforeCreateSalesPriceListLineEx(PriceListHeader, ItemNo, VariantCode, UOMCode, CurrencyCode, PriceSourceType, SourceNo, StartingDate, GrSalesPrice, SuggestedRetailPrice, IsHandled, PriceIncludesVAT, BETFNSourceType, BETFNSourceNo, BETFNSourceLineNo, BETFNSourceId);
         if IsHandled then
             exit;
@@ -912,7 +912,6 @@ codeunit 5079252 "BET FN Price Mgt"
         Description: Text[250];
         IsHandled: Boolean;
     begin
-        OnBeforeCreateSalesPriceListHeader(PriceListHeader, Description, PriceMgtSalesPriceList, CurrencyCode, PriceSourceType, SourceNo, StartingDate);
         OnBeforeCreateSalesPriceListHeaderEx(PriceListHeader, PriceMgtSalesPriceList, CurrencyCode, PriceSourceType, SourceNo, StartingDate, BETFNSourceType, BETFNSourceNo, BETFNSourceLineNo, BETFNSourceId, IsHandled);
         if IsHandled then
             exit;
@@ -988,7 +987,7 @@ codeunit 5079252 "BET FN Price Mgt"
         BETFNC7017PrLiManagemManEH: Codeunit "BET FN C7017PrLiManagemManEH";
         PriceListManagement: Codeunit "Price List Management";
         EndingDate: Date;
-        RecordNoTemporaryErr: Label 'The variable ''%1'' of record ''%2'' must be temporary.';
+        RecordNoTemporaryErr: Label 'The variable ''%1'' of record ''%2'' must be temporary.', Comment = '%1: TempPriceListHeader , %2: TableCaption of the TempPriceListHeader';
     begin
         PriceListLine.Reset();
         PriceListLine.SetCurrentKey("Price List Code", "Line No.");
@@ -1421,7 +1420,7 @@ codeunit 5079252 "BET FN Price Mgt"
                             PriceMgtDetailLine_LT.SetRange("Size Run", MatrixBuffer_PTT."Size Run");
                             PriceMgtDetailLine_LT.SetRange("Size Code", SizesAssigned_LT.Size);
                             PriceMgtDetailLine_LT.SetRange("Colour Code", MatrixBuffer_PTT.Colour);
-                            if PriceMgtDetailLine_LT.FindSet() then begin
+                            if PriceMgtDetailLine_LT.FindFirst() then begin
                                 PriceMgtDetailLine2_LT.Get(PriceMgtDetailLine_LT."Document No.", PriceMgtDetailLine_LT."Line No.", PriceMgtDetailLine_LT."Entry No.");
                                 if PriceMgtLine_PT."Reduction Method" <> PriceMgtLine_PT."Reduction Method"::"Reduction %" then
                                     Evaluate(PriceMgtDetailLine2_LT.Value, Format(FieldRef_L))
@@ -1556,7 +1555,9 @@ codeunit 5079252 "BET FN Price Mgt"
             PriceManagement_LT."Source Subtype" := SourceSubType_P;
             PriceManagement_LT."Source No." := SourceNo_P;
 
+#pragma warning disable AL0432 // TODO: - Delete when event is obsoleted.
             OnBeforePriceManagementInsert(PriceManagement_LT);
+#pragma warning restore AL0432 // TODO: - Delete when event is obsoleted.
             OnBeforeInsertPriceManagementHeader(PriceManagement_LT);
             PriceManagement_LT.Insert(true);
 
@@ -1590,11 +1591,9 @@ codeunit 5079252 "BET FN Price Mgt"
             PriceManagementLine_LT."Perform Reduction" := true;
             PriceManagementLine_LT."Customer Price Group" := PriceManagement_LT."Customer Price Group";
 
-            OnBeforePriceManagementLine(PriceManagementLine_LT, PriceManagement_LT);
             OnBeforeInsertPriceManagementLine(PriceManagementLine_LT, PriceManagement_LT);
             PriceManagementLine_LT.Insert(true);
         end;
-
 
         PriceManagementDetailLine_LT.Reset();
         PriceManagementDetailLine_LT.SetRange("Document No.", PriceManagement_LT."No.");
@@ -1940,12 +1939,12 @@ codeunit 5079252 "BET FN Price Mgt"
     begin
     end;
 
-#pragma warning disable AL0432
+#pragma warning disable AL0432, AA0228
     [IntegrationEvent(false, false)]
     local procedure OnAfterUpdatePriceTable(var PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
     begin
     end;
-#pragma warning restore AL0432
+#pragma warning restore AL0432, AA0228
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertNewPriceIntoPriceMatrix(var MatrixBuffer: Record "BET FN Matrix Buffer" temporary; PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")

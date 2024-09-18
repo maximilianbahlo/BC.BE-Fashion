@@ -333,8 +333,13 @@ page 5079252 "BET FN Price Mgt"
                 actionref("Price Notifications_Promoted"; "Price Notifications")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("Location Messages_Promoted"; "Location Messages")
+#pragma warning restore AL0432
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#33542 Resolve warnings. Field is obsolete.';
+                    ObsoleteTag = '24.4';
                 }
             }
         }
@@ -345,7 +350,9 @@ page 5079252 "BET FN Price Mgt"
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+#pragma warning disable AL0432
         UsePriceNotifEntry := BETFNFashionSetup."Use Price Notif. Entry";
+#pragma warning restore AL0432
 
         if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
             UseAssignedColours := true

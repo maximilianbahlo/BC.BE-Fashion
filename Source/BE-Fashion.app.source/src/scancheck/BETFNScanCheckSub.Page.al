@@ -315,4 +315,3 @@ page 5407683 "BET FN Scan Check Sub"
             end;
     end;
 }
-

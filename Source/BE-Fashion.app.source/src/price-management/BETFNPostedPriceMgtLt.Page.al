@@ -131,8 +131,14 @@ page 5232621 "BET FN Posted Price Mgt Lt"
                 actionref("Price Notifications_Promoted"; "Price Notifications")
                 {
                 }
+#pragma warning disable AL0432
                 actionref("Location Messages_Promoted"; "Location Messages")
+#pragma warning restore AL0432
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#33542 Resolve warnings. Page BET FN Price Mgt Locs has been removed.';
+                    ObsoleteTag = '24.4';
+                    Visible = false;
                 }
             }
         }
@@ -144,7 +150,9 @@ page 5232621 "BET FN Posted Price Mgt Lt"
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+#pragma warning disable AL0432
         UsePriceNotifEntry := BETFNFashionSetup."Use Price Notif. Entry";
+#pragma warning restore AL0432
     end;
 
     var

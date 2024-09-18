@@ -285,19 +285,11 @@ page 5079253 "BET FN Price Mgt Subpage"
     begin
         //BEDAV FD 18.12.15...
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-        UseColour := BETFNFashionSetup."Default Reduction Level" = BETFNFashionSetup."Default Reduction Level"::"Item Colour";
         //...BEDAV FD 18.12.15
     end;
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        UseColour: Boolean;
-
-    local procedure ReductionMethodOnAfterValidate()
-    begin
-        if Rec.Value <> 0 then
-            CurrPage.Update();
-    end;
 
     local procedure ValueOnAfterValidate()
     begin
