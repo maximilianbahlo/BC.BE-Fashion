@@ -1552,12 +1552,11 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         OnBeforeFillAssocTablesInsertEAN(INPRICATLine_PT, EAN_LT, SkipEanInsert);
         if not SkipEanInsert then begin
             EAN_LT.Insert(true);
-
-            INPRICATLine_PT."Variant Code (internal)" := EAN_LT."Variant Code";
             INPRICATLine_PT."EAN created" := true;
             INPRICATLine_PT."EAN Creation Date" := WorkDate();
             INPRICATLine_PT."EAN Creation Time" := Time();
         end;
+        INPRICATLine_PT."Variant Code (internal)" := EAN_LT."Variant Code";
 
         OnAfterCreateVariant(INPRICATLine_PT);
         //Funktion zur Anlage von VK-Preisen zu implementieren
