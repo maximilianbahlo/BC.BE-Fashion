@@ -1428,6 +1428,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 Vendor_LT.Get(INPRICATLine_PT."Vendor No.");
                 TempPurchaseLine_LTT."BET FN Retail Consignment Type" := Vendor_LT."BET FN Retail Consignment Type";
 
+                OnBeforeProcessINPricatLineForItemCreateItemFromOrderLine(INPRICATLine_PT, TempPurchaseLine_LTT, Vendor_LT);
+
                 CreateItemsFromOrder_LC.SetCalledFromEDI(true);
                 CreateItemsFromOrder_LC.CreateItemFromOrderLine(TempPurchaseLine_LTT);
 
@@ -2345,6 +2347,11 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnProcessInPricatLineOnBeforeDeleteINPRICATLLines2(INPRICATLine_LT: Record "BET FN IN PRICAT Line"; var ErrorText_P: Text; FileImport_P: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessINPricatLineForItemCreateItemFromOrderLine(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var TempPurchaseLine_LTT: Record "Purchase Line" temporary; Vendor_LT: Record Vendor)
     begin
     end;
 }
