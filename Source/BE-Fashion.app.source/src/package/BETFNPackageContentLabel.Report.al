@@ -297,7 +297,7 @@ report 5079415 "BET FN Package Content Label"
         CompanyAddr_G: array[8] of Text[50];
         ShipToAddr: array[8] of Text[50];
 
-    procedure FillTempPackageLines(var PackageLine_PT: Record "BET FN Package Line"; PackageHeaderNo_P: Code[10])
+    procedure FillTempPackageLines(var PackageLine_PT: Record "BET FN Package Line"; PackageHeaderNo_P: Code[20])
     var
         PackageLine_LT: Record "BET FN Package Line";
     begin
