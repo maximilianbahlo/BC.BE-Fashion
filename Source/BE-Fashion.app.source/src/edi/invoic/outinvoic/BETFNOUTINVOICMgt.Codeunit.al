@@ -119,7 +119,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
                 // INVKOP
                 IsHandled := false;
-                OnExportGlobalTempRecToFileBeforeINVKOP(TempOUTINVOICHeader_GTT,ExportFileList,IsHandled);
+                OnExportGlobalTempRecToFileBeforeINVKOP(TempOUTINVOICHeader_GTT, ExportFileList, IsHandled);
                 if not IsHandled then begin
                     RecRef_LTR.GetTable(TempOUTINVOICHeader_GTT);
                     LastFieldNo_L := TempOUTINVOICHeader_GTT.FieldNo("Valuta Days");
@@ -129,7 +129,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
                 // INVKO2
                 IsHandled := false;
-                OnExportGlobalTempRecToFileBeforeINVKO2(TempOUTINVOICHeader_GTT,ExportFileList,IsHandled);
+                OnExportGlobalTempRecToFileBeforeINVKO2(TempOUTINVOICHeader_GTT, ExportFileList, IsHandled);
                 if not IsHandled then
                     if OUTINVOICHeaderExtension_LT.Get(TempOUTINVOICHeader_GTT."No.") then begin
                         RecRef_LTR.GetTable(OUTINVOICHeaderExtension_LT);
@@ -140,7 +140,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
                 // Positionsdaten
                 IsHandled := false;
-                OnExportGlobalTempRecToFileBeforePositionData(TempOUTINVOICHeader_GTT,ExportFileList,IsHandled);
+                OnExportGlobalTempRecToFileBeforePositionData(TempOUTINVOICHeader_GTT, ExportFileList, IsHandled);
                 if not IsHandled then begin
                     OUTINVOICLine_LT.Reset();
                     OUTINVOICLine_LT.SetRange("Document No.", TempOUTINVOICHeader_GTT."No.");
@@ -162,7 +162,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
                 // Summensatz
                 IsHandled := false;
-                OnExportGlobalTempRecToFileBeforeINVSUM(TempOUTINVOICHeader_GTT,ExportFileList,IsHandled);
+                OnExportGlobalTempRecToFileBeforeINVSUM(TempOUTINVOICHeader_GTT, ExportFileList, IsHandled);
                 if not IsHandled then begin
                     RecRef_LTR.GetTable(TempOUTINVOICHeader_GTT);
                     LastFieldNo_L := EDIMgt_LC.GetLastFieldNo(TempOUTINVOICHeader_GTT);
@@ -192,7 +192,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                     OUTINVOICHeader2_LT.SetRange("File created", false);
                     if OUTINVOICHeader2_LT.IsEmpty() then
                         EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTINVOICHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
-                    
+
+                    OnExportGlobalTempRecToFile_OnAfterExportRec_FN(OUTINVOICHeader_LT);
                     Clear(ExportFileList);
                 end;
             until TempOUTINVOICHeader_GTT.Next() = 0;
@@ -221,6 +222,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                     OUTINVOICHeader2_LT.SetRange("File created", false);
                     if OUTINVOICHeader2_LT.IsEmpty() then
                         EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTINVOICHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
+                    OnExportGlobalTempRecToFile_OnAfterExportRec_FN(OUTINVOICHeader_LT);
                 until TempOUTINVOICHeaderTemp_LTT.Next() = 0;
             end;
             Clear(ExportFileList);
@@ -233,8 +235,13 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
     var
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
         OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
+        IsHandled: Boolean;
     begin
         if not OUTINVOICHeader_LT.Get(OUTINVOICHeader_PT."No.") then
+            exit;
+
+        OnBeforeAddINVOICToGlobalTempRec(OUTINVOICHeader_PT, IsHandled);
+        if IsHandled then
             exit;
 
         OUTINVOICHeader_LT.TestField("File created", false);
@@ -255,7 +262,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         NoLinesInErr: Label 'No %1-Lines in %2 %3.', Comment = '%1 %2 %3';
         ErrorText_L: Text;
     begin
-        //Check bevor das Dokument erstellt wird
+        // check before the document is created
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
         EDIErrorCodesSetup_LT.Get();
 
@@ -265,7 +272,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         CheckEDIInfoOnSlsInvHeader(EDIExportHandler_PT, SalesInvoiceHeader_PT, EDIMgt_LC);
 
-        //Zeilen überprüfen
+        // check lines
         SalesInvoiceLine_LT.Reset();
         SalesInvoiceLine_LT.SetRange("Document No.", SalesInvoiceHeader_PT."No.");
         SalesInvoiceLine_LT.SetRange(Type, SalesInvoiceLine_LT.Type::Item);
@@ -277,7 +284,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                 CheckEDIInfoOnSlsInvLine(EDIExportHandler_PT, SalesInvoiceHeader_PT, SalesInvoiceLine_LT, EDIMgt_LC);
             until SalesInvoiceLine_LT.Next() = 0
         else begin
-            //Keine Zeilen vorhanden
+            // no lines found
             EDIExportHandler_PT."Has Error" := true;
             ErrorText_L := StrSubstNo(NoLinesInErr, SalesInvoiceLine_LT.TableCaption(), SalesInvoiceHeader_PT.TableCaption(), SalesInvoiceHeader_PT."No.");
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.", EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
@@ -299,6 +306,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         CannotBeEmptyErr: Label '%1 in %2 %3 cannot be empty', Comment = '%1 %2 %3';
         CannotBeFoundOrIsEmptyErr: Label '%1 cannot be found or is empty', Comment = '%1';
         ErrorText_L: Text;
+        SkipCheckInvoiceRecipient: Boolean;
     begin
         EDIErrorCodesSetup_LT.Get();
         Parameter_L := ''; //muss nicht gefüllt sein
@@ -371,11 +379,15 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         end;
 
         //GLN Rechnungsempfänger
-        EDIMgt_PC.GetGLN(1, SalesInvoiceHeader_PT."Bill-to Customer No.", '', Parameter_L, ErrorText_L);
-        if ErrorText_L <> '' then begin
-            EDIExportHandler_PT."Has Error" := true;
-            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("GLN Invoice Recipient"));
+        SkipCheckInvoiceRecipient := false;
+        OnBeforeCheckInvoiceRecipientSlsInv(EDIPartner_LT, SalesInvoiceHeader_PT, SkipCheckInvoiceRecipient);
+        if not SkipCheckInvoiceRecipient then begin
+            EDIMgt_PC.GetGLN(1, SalesInvoiceHeader_PT."Bill-to Customer No.", '', Parameter_L, ErrorText_L);
+            if ErrorText_L <> '' then begin
+                EDIExportHandler_PT."Has Error" := true;
+                EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("GLN Invoice Recipient"));
+            end;
         end;
 
         //GLN Rechnungssteller
@@ -522,14 +534,14 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         //EAN
         IsHandled := false;
-        OnCheckEDIInfoOnSlsInvLineOnBeforeCheckEANCode(EDIExportHandler_PT,SalesInvoiceHeader_PT,SalesInvoiceLine_PT,IsHandled);
+        OnCheckEDIInfoOnSlsInvLineOnBeforeCheckEANCode(EDIExportHandler_PT, SalesInvoiceHeader_PT, SalesInvoiceLine_PT, IsHandled);
         if not IsHandled then
             if SalesInvoiceLine_PT."BET FN EAN Code" = '' then begin
                 EDIExportHandler_PT."Has Error" := true;
                 ErrorText_L := StrSubstNo(CannotBeEmptyErr, SalesInvoiceLine_PT.FieldCaption("BET FN EAN Code"), SalesInvoiceLine_PT.TableCaption(), SalesInvoiceLine_PT."Line No.");
                 EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                                 EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption(EAN));
-            end;        
+            end;
 
         //Berechnete Menge
         if SalesInvoiceLine_PT.Quantity = 0 then begin
@@ -541,7 +553,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         //Masseinheit
         IsHandled := false;
-        OnCheckEDIInfoOnSlsInvLineOnBeforeCheckUnitOfMeasure(EDIExportHandler_PT,SalesInvoiceHeader_PT,SalesInvoiceLine_PT,IsHandled);
+        OnCheckEDIInfoOnSlsInvLineOnBeforeCheckUnitOfMeasure(EDIExportHandler_PT, SalesInvoiceHeader_PT, SalesInvoiceLine_PT, IsHandled);
         if not IsHandled then
             if EDIMgt_PC.GetEDIUnitOfMeasure(SalesInvoiceLine_PT."Unit of Measure Code") = '' then begin
                 EDIExportHandler_PT."Has Error" := true;
@@ -552,7 +564,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         //Nettopreis
         IsHandled := false;
-        OnCheckEDIInfoOnSlsInvLineOnBeforeCheckUnitPrice(EDIExportHandler_PT,SalesInvoiceHeader_PT,SalesInvoiceLine_PT,IsHandled);
+        OnCheckEDIInfoOnSlsInvLineOnBeforeCheckUnitPrice(EDIExportHandler_PT, SalesInvoiceHeader_PT, SalesInvoiceLine_PT, IsHandled);
         if not IsHandled then
             if SalesInvoiceLine_PT."Unit Price" = 0 then begin
                 EDIExportHandler_PT."Has Error" := true;
@@ -564,7 +576,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         //Positionsbetrag (exkl. Zu-/Abschläge)
         IsHandled := false;
-        OnCheckEDIInfoOnSlsInvLineOnBeforeCheckAmountExclSurchageAndDiscount(EDIExportHandler_PT,SalesInvoiceHeader_PT,SalesInvoiceLine_PT,IsHandled);
+        OnCheckEDIInfoOnSlsInvLineOnBeforeCheckAmountExclSurchageAndDiscount(EDIExportHandler_PT, SalesInvoiceHeader_PT, SalesInvoiceLine_PT, IsHandled);
         if not IsHandled then
             if SalesInvoiceLine_PT.Quantity * SalesInvoiceLine_PT."Unit Price" = 0 then begin
                 EDIExportHandler_PT."Has Error" := true;
@@ -575,7 +587,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         //Positionsbetrag (inkl. Zu-/Abschläge)
         IsHandled := false;
-        OnCheckEDIInfoOnSlsInvLineOnBeforeCheckAmountInclSurchageAndDiscount(EDIExportHandler_PT,SalesInvoiceHeader_PT,SalesInvoiceLine_PT,IsHandled);
+        OnCheckEDIInfoOnSlsInvLineOnBeforeCheckAmountInclSurchageAndDiscount(EDIExportHandler_PT, SalesInvoiceHeader_PT, SalesInvoiceLine_PT, IsHandled);
         if not IsHandled then
             if SalesInvoiceLine_PT."Line Amount" = 0 then begin
                 EDIExportHandler_PT."Has Error" := true;
@@ -588,7 +600,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         RecRef_L.GetTable(SalesInvoiceLine_PT);
         GetShipmentInformation(RecRef_L, OUTINVOICLine_LT."Delivery Receipt No.", OUTINVOICLine_LT."Shipment Date");
         IsHandled := false;
-        OnCheckEDIInfoOnSlsInvLineOnBeforeCheckDeliveryReceiptNo(EDIExportHandler_PT,SalesInvoiceHeader_PT,SalesInvoiceLine_PT,OUTINVOICLine_LT,IsHandled);
+        OnCheckEDIInfoOnSlsInvLineOnBeforeCheckDeliveryReceiptNo(EDIExportHandler_PT, SalesInvoiceHeader_PT, SalesInvoiceLine_PT, OUTINVOICLine_LT, IsHandled);
         if not IsHandled then
             if OUTINVOICLine_LT."Delivery Receipt No." = '' then begin
                 EDIExportHandler_PT."Has Error" := true;
@@ -659,6 +671,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         CannotBeEmptyErr: Label '%1 in %2 %3 cannot be empty', Comment = '%1 %2 %3';
         CannotBeFoundOrIsEmptyErr: Label '%1 cannot be found or is empty', Comment = '%1';
         ErrorText_L: Text;
+        SkipCheckInvoiceRecipient: Boolean;
     begin
         EDIErrorCodesSetup_LT.Get();
         Parameter_L := ''; //muss nicht gefüllt sein
@@ -731,11 +744,15 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         end;
 
         //GLN Rechnungsempfänger
-        EDIMgt_PC.GetGLN(1, SalesCrMemoHeader_PT."Bill-to Customer No.", '', Parameter_L, ErrorText_L);
-        if ErrorText_L <> '' then begin
-            EDIExportHandler_PT."Has Error" := true;
-            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("GLN Invoice Recipient"));
+        SkipCheckInvoiceRecipient := false;
+        OnBeforeCheckInvoiceRecipientCrMemo(EdiPartner_LT, SalesCrMemoHeader_PT, SkipCheckInvoiceRecipient);
+        if not SkipCheckInvoiceRecipient then begin
+            EDIMgt_PC.GetGLN(1, SalesCrMemoHeader_PT."Bill-to Customer No.", '', Parameter_L, ErrorText_L);
+            if ErrorText_L <> '' then begin
+                EDIExportHandler_PT."Has Error" := true;
+                EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("GLN Invoice Recipient"));
+            end;
         end;
 
         //GLN Rechnungssteller
@@ -782,6 +799,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
         end;
+
+        OnAfterCheckEDIInfoOnSlsCrMemoHeader(EDIExportHandler_PT, SalesCrMemoHeader_PT, EDIMgt_PC);
     end;
 
     local procedure CheckEDIInfoOnSlsCrMemoHeaderExtension(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; EDIMgt_PC: Codeunit "BET FN EDI Mgt")
@@ -875,14 +894,14 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         RecRef_L: RecordRef;
         CannotBeEmptyErr: Label '%1 in %2 %3 cannot be empty', Comment = '%1 %2 %3';
         CannotBeFoundOrIsEmptyErr: Label '%1 in %2 %3 cannot be found or is empty.', Comment = '%1 %2 %3';
-        ErrorText_L: Text;        
+        ErrorText_L: Text;
         IsHandled: Boolean;
     begin
         EDIErrorCodesSetup_LT.Get();
 
         //EAN
         IsHandled := false;
-        OnCheckEDIInfoOnSlsCrLineOnBeforeCheckEANCode(EDIExportHandler_PT,SalesCrMemoHeader_PT,SalesCrMemoLine_PT,IsHandled);
+        OnCheckEDIInfoOnSlsCrLineOnBeforeCheckEANCode(EDIExportHandler_PT, SalesCrMemoHeader_PT, SalesCrMemoLine_PT, IsHandled);
         if not IsHandled then
             if SalesCrMemoLine_PT."BET FN EAN Code" = '' then begin
                 EDIExportHandler_PT."Has Error" := true;
@@ -901,7 +920,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         //Positionsbetrag (exkl. Zu-/Abschläge)
         IsHandled := false;
-        OnCheckEDIInfoOnSlsCrLineOnBeforeCheckAmountExclSurchageAndDiscount(EDIExportHandler_PT,SalesCrMemoHeader_PT,SalesCrMemoLine_PT,IsHandled);
+        OnCheckEDIInfoOnSlsCrLineOnBeforeCheckAmountExclSurchageAndDiscount(EDIExportHandler_PT, SalesCrMemoHeader_PT, SalesCrMemoLine_PT, IsHandled);
         if not IsHandled then
             if SalesCrMemoLine_PT.Quantity * SalesCrMemoLine_PT."Unit Price" = 0 then begin
                 EDIExportHandler_PT."Has Error" := true;
@@ -912,7 +931,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         //Masseinheit
         IsHandled := false;
-        OnCheckEDIInfoOnSlsCrLineOnBeforeCheckUnitOfMeasure(EDIExportHandler_PT,SalesCrMemoHeader_PT,SalesCrMemoLine_PT,IsHandled);
+        OnCheckEDIInfoOnSlsCrLineOnBeforeCheckUnitOfMeasure(EDIExportHandler_PT, SalesCrMemoHeader_PT, SalesCrMemoLine_PT, IsHandled);
         if not IsHandled then
             if EDIMgt_PC.GetEDIUnitOfMeasure(SalesCrMemoLine_PT."Unit of Measure Code") = '' then begin
                 EDIExportHandler_PT."Has Error" := true;
@@ -923,7 +942,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         //Nettopreis
         IsHandled := false;
-        OnCheckEDIInfoOnSlsCrLineOnBeforeCheckUnitPrice(EDIExportHandler_PT,SalesCrMemoHeader_PT,SalesCrMemoLine_PT,IsHandled);
+        OnCheckEDIInfoOnSlsCrLineOnBeforeCheckUnitPrice(EDIExportHandler_PT, SalesCrMemoHeader_PT, SalesCrMemoLine_PT, IsHandled);
         if not IsHandled then
             if SalesCrMemoLine_PT."Unit Price" = 0 then begin
                 EDIExportHandler_PT."Has Error" := true;
@@ -934,7 +953,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         //Positionsbetrag (inkl. Zu-/Abschläge)
         IsHandled := false;
-        OnCheckEDIInfoOnSlsCrLineOnBeforeCheckAmountInclSurchageAndDiscount(EDIExportHandler_PT,SalesCrMemoHeader_PT,SalesCrMemoLine_PT,IsHandled);
+        OnCheckEDIInfoOnSlsCrLineOnBeforeCheckAmountInclSurchageAndDiscount(EDIExportHandler_PT, SalesCrMemoHeader_PT, SalesCrMemoLine_PT, IsHandled);
         if not IsHandled then
             if SalesCrMemoLine_PT."Line Amount" = 0 then begin
                 EDIExportHandler_PT."Has Error" := true;
@@ -947,7 +966,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         RecRef_L.GetTable(SalesCrMemoLine_PT);
         GetShipmentInformation(RecRef_L, OUTINVOICLine_LT."Delivery Receipt No.", OUTINVOICLine_LT."Shipment Date");
         IsHandled := false;
-        OnCheckEDIInfoOnSlsCrLineOnBeforeCheckDeliveryReceiptNo(EDIExportHandler_PT,SalesCrMemoHeader_PT,SalesCrMemoLine_PT,OUTINVOICLine_LT,IsHandled);
+        OnCheckEDIInfoOnSlsCrLineOnBeforeCheckDeliveryReceiptNo(EDIExportHandler_PT, SalesCrMemoHeader_PT, SalesCrMemoLine_PT, OUTINVOICLine_LT, IsHandled);
         if not IsHandled then
             if OUTINVOICLine_LT."Delivery Receipt No." = '' then begin
                 EDIExportHandler_PT."Has Error" := true;
@@ -974,7 +993,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeCreateOUTINVOICFromSlsInvoice(EDIExportHandler_PT,SalesInvoiceHeader_PT,IsHandled);
+        OnBeforeCreateOUTINVOICFromSlsInvoice(EDIExportHandler_PT, SalesInvoiceHeader_PT, IsHandled);
         if IsHandled then
             exit;
 
@@ -992,7 +1011,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                 CreateOUTINVOICLineFromSlsInvoiceLine(OUTINVOICHeader_LT, NextLineNo_L, SalesInvoiceHeader_PT, SalesInvoiceLine_LT);
                 NextLineNo_L += 1;
             until SalesInvoiceLine_LT.Next() = 0;
-            OnCreateOUTINVOICFromSlsInvoiceAfterCreateOUTINVOICLineFromSlsInvoiceLine(OUTINVOICHeader_LT,SalesInvoiceHeader_PT);
+            OnCreateOUTINVOICFromSlsInvoiceAfterCreateOUTINVOICLineFromSlsInvoiceLine(OUTINVOICHeader_LT, SalesInvoiceHeader_PT);
         end;
     end;
 
@@ -1003,7 +1022,9 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         ValutaDate_L: Date;
         ErrorText_L: Text;
+        DueDate_L: Date;
     begin
+
         EDISetup_LT.Get();
 
         //interne Felder
@@ -1087,8 +1108,10 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICHeader_PT."Discount Date 2" := '';
         OUTINVOICHeader_PT."Discount Amount 2" := '';
 
-        OUTINVOICHeader_PT."Payment Target Days" := Format(CalcDateDifference(SalesInvoiceHeader_PT."Due Date", ValutaDate_L));
-        OUTINVOICHeader_PT."Payment Target Date" := EDIMgt_LC.ConvertInternalDate(SalesInvoiceHeader_PT."Due Date");
+        DueDate_L := SalesInvoiceHeader_PT."Due Date";
+        OnFindDueDateForSlsInv(SalesInvoiceHeader_PT, DueDate_L);
+        OUTINVOICHeader_PT."Payment Target Days" := Format(CalcDateDifference(DueDate_L, ValutaDate_L));
+        OUTINVOICHeader_PT."Payment Target Date" := EDIMgt_LC.ConvertInternalDate(DueDate_L);
         OUTINVOICHeader_PT."Valuta Days" := Format(CalcDateDifference(ValutaDate_L, SalesInvoiceHeader_PT."Document Date"));
         OUTINVOICHeader_PT."Bank Statement Number" := '';
 
@@ -1357,6 +1380,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         NotDefinedForExportErr: Label '%1 %2 in %3 %4 %5 is not defined for export', Comment = '%1 %2 %3 %4 %5';
         NotMoreThanThreeChargeTypesAllowedErr: Label 'Not more then 3 Charge Types allowed';
         IsHandled: Boolean;
+        ExitProcedure: Boolean;
     begin
         TempEDIChargeSign_LTT.Reset();
         TempEDIChargeSign_LTT.DeleteAll();
@@ -1378,7 +1402,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         SalesInvoiceLine_LT.SetRange("Document No.", SalesInvoiceHeader_PT."No.");
         SalesInvoiceLine_LT.SetFilter(Type, '<>%1', SalesInvoiceLine_LT.Type::Item);
         IsHandled := false;
-        OnGetResourcesFromSalesInvoiceBeforeGetResourceFromLines(TempEDIChargeSign_LTT,SalesInvoiceLine_LT,ErrorText_P,IsHandled);
+        OnGetResourcesFromSalesInvoiceBeforeGetResourceFromLines(TempEDIChargeSign_LTT, SalesInvoiceLine_LT, ErrorText_P, IsHandled);
         if IsHandled and (ErrorText_P <> '') then
             exit;
         if not IsHandled then
@@ -1387,6 +1411,10 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                     if SalesInvoiceLine_LT.Type <> SalesInvoiceLine_LT.Type::" " then
                         if SalesInvoiceLine_LT.Type = SalesInvoiceLine_LT.Type::Resource then begin
                             Resource_LT.Get(SalesInvoiceLine_LT."No.");
+                            ExitProcedure := false;
+                            OnAfterGetResourceFromSalesInvoiceLine(SalesInvoiceLine_LT, Resource_LT, ErrorText_P, ExitProcedure);
+                            if ExitProcedure then
+                                exit;
                             if not UpdateChargeSignBuffer(Resource_LT."BET FN EDI Charge Sign Code", SalesInvoiceLine_LT."Line Amount", TempEDIChargeSign_LTT, ErrorText_P) then
                                 exit;
                         end else
@@ -1400,7 +1428,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         if TempEDIChargeSign_LTT.FindSet() then begin
             Clear(ChargeIndex_L);
             repeat
-                ChargeIndex_L := ChargeIndex_L + 1;
+                ChargeIndex_L += 1;
                 case ChargeIndex_L of
                     1:
                         begin
@@ -1444,7 +1472,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeCreateOUTINVOICFromSlsCrMemo(EDIExportHandler_PT,SalesCrMemoHeader_PT,IsHandled);
+        OnBeforeCreateOUTINVOICFromSlsCrMemo(EDIExportHandler_PT, SalesCrMemoHeader_PT, IsHandled);
         if IsHandled then
             exit;
 
@@ -1462,7 +1490,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                 CreateOUTINVOICLineFromSlsCrMemoLine(OUTINVOICHeader_LT, NextLineNo_L, SalesCrMemoHeader_PT, SalesCrMemoLine_LT);
                 NextLineNo_L += 1;
             until SalesCrMemoLine_LT.Next() = 0;
-            OnCreateOUTINVOICFromSlsCrMemoAfterCreateOUTINVOICLineFromSlsCrMemoLine(OUTINVOICHeader_LT,SalesCrMemoHeader_PT);
+            OnCreateOUTINVOICFromSlsCrMemoAfterCreateOUTINVOICLineFromSlsCrMemoLine(OUTINVOICHeader_LT, SalesCrMemoHeader_PT);
         end;
     end;
 
@@ -1473,6 +1501,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         ValutaDate_L: Date;
         ErrorText_L: Text;
+        DueDate_L: Date;
     begin
         EDISetup_LT.Get();
 
@@ -1551,8 +1580,11 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICHeader_PT."Discount % 2" := '';
         OUTINVOICHeader_PT."Discount Date 2" := '';
         OUTINVOICHeader_PT."Discount Amount 2" := '';
-        OUTINVOICHeader_PT."Payment Target Days" := Format(CalcDateDifference(SalesCrMemoHeader_PT."Due Date", ValutaDate_L));
-        OUTINVOICHeader_PT."Payment Target Date" := EDIMgt_LC.ConvertInternalDate(SalesCrMemoHeader_PT."Due Date");
+
+        DueDate_L := SalesCrMemoHeader_PT."Due Date";
+        OnFindDueDateForCrMemo(SalesCrMemoHeader_PT, DueDate_L);
+        OUTINVOICHeader_PT."Payment Target Days" := Format(CalcDateDifference(DueDate_L, ValutaDate_L));
+        OUTINVOICHeader_PT."Payment Target Date" := EDIMgt_LC.ConvertInternalDate(DueDate_L);
         OUTINVOICHeader_PT."Valuta Days" := Format(CalcDateDifference(ValutaDate_L, SalesCrMemoHeader_PT."Document Date"));
         OUTINVOICHeader_PT."Bank Statement Number" := '';
 
@@ -1842,7 +1874,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         SalesCrMemoLine_LT.SetRange("Document No.", SalesCrMemoHeader_PT."No.");
         SalesCrMemoLine_LT.SetFilter(Type, '<>%1', SalesCrMemoLine_LT.Type::Item);
         IsHandled := false;
-        OnGetResourcesFromSalesCrMemoBeforeGetResourceFromLines(TempEDIChargeSign_LTT,SalesCrMemoLine_LT,ErrorText_P,IsHandled);
+        OnGetResourcesFromSalesCrMemoBeforeGetResourceFromLines(TempEDIChargeSign_LTT, SalesCrMemoLine_LT, ErrorText_P, IsHandled);
         if IsHandled and (ErrorText_P <> '') then
             exit;
         if not IsHandled then
@@ -1964,7 +1996,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeGetShipmentInformation(RecRef_P,ShipmentNo_P,ShipmentDate_P,IsHandled);
+        OnBeforeGetShipmentInformation(RecRef_P, ShipmentNo_P, ShipmentDate_P, IsHandled);
         if IsHandled then
             exit;
 
@@ -2284,7 +2316,47 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
     begin
     end;
 
-    
+    [IntegrationEvent(false, false)]
+    local procedure OnExportGlobalTempRecToFile_OnAfterExportRec_FN(OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header")
+    begin
+    end;
 
-    
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeAddINVOICToGlobalTempRec(OUTINVOICHeader_PT: Record "BET FN OUT INVOIC Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckInvoiceRecipientSlsInv(EDIPartner_LT: Record "BET FN EDI Partner"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; var SkipCheckInvoiceRecipient: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckInvoiceRecipientCrMemo(EdiPartner_LT: Record "BET FN EDI Partner"; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; var SkipCheckInvoiceRecipient: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckEDIInfoOnSlsCrMemoHeader(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; EDIMgt_PC: Codeunit "BET FN EDI Mgt")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFindDueDateForSlsInv(SalesInvoiceHeader_PT: Record "Sales Invoice Header"; var DueDate_L: Date)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetResourceFromSalesInvoiceLine(SalesInvoiceLine_LT: Record "Sales Invoice Line"; Resource_LT: Record Resource; var ErrorText_P: Text; var ExitProcedure: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFindDueDateForCrMemo(SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; var DueDate_L: Date)
+    begin
+    end;
+
+
+
+
 }
