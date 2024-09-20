@@ -5,7 +5,6 @@
 codeunit 5079410 "BET FN Item Functions"
 {
 
-
     /// <summary>
     /// OpenItemDetailsPage.
     /// </summary>
@@ -42,11 +41,14 @@ codeunit 5079410 "BET FN Item Functions"
         ItemVariant_LT: Record "Item Variant";
         ConfirmManagement: Codeunit "Confirm Management";
         UpdateWeightsOnItemVariantsQst: Label 'Do You also want to update the weights on the item variants?';
+        IsHandled: Boolean;
     begin
+        OnBeforeUpdateWeights(Item_PT, xItem_PT, CurrFieldNo_P, IsHandled);
+        if IsHandled then
+            exit;
+
         // beterna MTH 27.07.18 #1158
-
         if CurrFieldNo_P <> 0 then begin
-
             ItemVariant_LT.Reset();
             ItemVariant_LT.SetRange("Item No.", Item_PT."No.");
             if ItemVariant_LT.FindSet(true) then
@@ -832,6 +834,7 @@ codeunit 5079410 "BET FN Item Functions"
         ItemUnitOfMeasure: Record "Item Unit of Measure";
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
         BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
+        SkipVATBusPostingGrPrice: Boolean;
     begin
         // beterna KWE 09.08.2019
         // Übernommen aus TAB27 Item Category Code - OnValidate().
@@ -844,7 +847,8 @@ codeunit 5079410 "BET FN Item Functions"
                 // [consignment] BEDAV CZ 12.02.16 ...
                 BETFNConsignmentMgt.ChangePostingGroupsForItemConsignment(Item, true);
                 // ...[consignment] BEDAV CZ 12.02.16
-                Item.Validate(Item."BET FN Identification Nos Type", ItemCategory."BET FN Def Ident No Type");
+                if Item."BET FN Identification Nos Type" <> ItemCategory."BET FN Def Ident No Type" then
+                    Item.Validate(Item."BET FN Identification Nos Type", ItemCategory."BET FN Def Ident No Type");
                 BETFNFashionSetup.Get();
                 if BETFNFashionSetup."Division used" then
                     ItemCategory.TestField("BET FN Division");
@@ -852,10 +856,13 @@ codeunit 5079410 "BET FN Item Functions"
                     ItemCategory.TestField("BET FN Main Waregroup");
                 Item."BET FN Division" := ItemCategory."BET FN Division";
                 Item."BET FN Main Waregroup" := ItemCategory."BET FN Main Waregroup";
-                if Item."VAT Bus. Posting Gr. (Price)" = '' then begin
-                    ItemCategory.TestField("BET FN Def VAT Bus Post Gr Pr");
-                    Item.Validate(Item."VAT Bus. Posting Gr. (Price)", ItemCategory."BET FN Def VAT Bus Post Gr Pr");
-                end;
+                SkipVATBusPostingGrPrice := false;
+                OnBeforeValidateVATBusPostingGrPrice(Item, xItem, CurrFieldNo_P, ItemCategory, SkipVATBusPostingGrPrice);
+                if not SkipVATBusPostingGrPrice then
+                    if Item."VAT Bus. Posting Gr. (Price)" = '' then begin
+                        ItemCategory.TestField("BET FN Def VAT Bus Post Gr Pr");
+                        Item.Validate(Item."VAT Bus. Posting Gr. (Price)", ItemCategory."BET FN Def VAT Bus Post Gr Pr");
+                    end;
             end;
 
         if (Item."Item Category Code" <> xItem."Item Category Code") and (Item."Item Category Code" <> '') then begin
@@ -893,8 +900,7 @@ codeunit 5079410 "BET FN Item Functions"
                     Item.Validate(Item."Base Unit of Measure", ItemUnitOfMeasure.Code);
                 end;
         // Correction
-        if (Item."Item Category Code" <> xItem."Item Category Code") and (xItem."Item Category Code" <> '')
-        then begin
+        if (Item."Item Category Code" <> xItem."Item Category Code") and (xItem."Item Category Code" <> '') then begin
             BETFNCorrectionMgtItem.CreateEntryLine(Item, Item.FieldNo(Item."Item Category Code"), xItem."Item Category Code", Item."Item Category Code");
             BETFNCorrectionMgtItem.CreateEntryLine(Item, Item.FieldNo(Item."BET FN Main Waregroup"), xItem."BET FN Main Waregroup", Item."BET FN Main Waregroup");
             BETFNCorrectionMgtItem.CreateEntryLine(Item, Item.FieldNo(Item."BET FN Division"), xItem."BET FN Division", Item."BET FN Division");
@@ -968,6 +974,16 @@ codeunit 5079410 "BET FN Item Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckValidateFDim_FN(ItemNo_P: Code[20]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateWeights(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateVATBusPostingGrPrice(var Item: Record Item; var xItem: Record Item; CurrFieldNo_P: Integer; ItemCategory: Record "Item Category"; var SkipVATBusPostingGrPrice: Boolean)
     begin
     end;
 }
