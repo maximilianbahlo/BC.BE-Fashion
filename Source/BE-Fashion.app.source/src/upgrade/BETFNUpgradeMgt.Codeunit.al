@@ -2214,226 +2214,354 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         repeat
             if BETFNModProcTmpltLn."Picture 1".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 1".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 1");
-                BETFNModProcTmpltLn."Picture 1 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 1");
+                    BETFNModProcTmpltLn."Picture 1 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 2".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 2".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 2");
-                BETFNModProcTmpltLn."Picture 2 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 2");
+                    BETFNModProcTmpltLn."Picture 2 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 3".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 3".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 3");
-                BETFNModProcTmpltLn."Picture 3 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 3");
+                    BETFNModProcTmpltLn."Picture 3 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 4".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 4".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 4");
-                BETFNModProcTmpltLn."Picture 4 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 4");
+                    BETFNModProcTmpltLn."Picture 4 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 5".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 5".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 5");
-                BETFNModProcTmpltLn."Picture 5 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 5");
+                    BETFNModProcTmpltLn."Picture 5 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 6".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 6".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 6");
-                BETFNModProcTmpltLn."Picture 6 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 6");
+                    BETFNModProcTmpltLn."Picture 6 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 7".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 7".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 7");
-                BETFNModProcTmpltLn."Picture 7 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 7");
+                    BETFNModProcTmpltLn."Picture 7 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 8".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 8".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 8");
-                BETFNModProcTmpltLn."Picture 8 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 8");
+                    BETFNModProcTmpltLn."Picture 8 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 9".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 9".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 9");
-                BETFNModProcTmpltLn."Picture 9 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 9");
+                    BETFNModProcTmpltLn."Picture 9 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 10".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 10".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 10");
-                BETFNModProcTmpltLn."Picture 10 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 10");
+                    BETFNModProcTmpltLn."Picture 10 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 11".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 11".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 11");
-                BETFNModProcTmpltLn."Picture 11 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 11");
+                    BETFNModProcTmpltLn."Picture 11 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 12".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 12".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 12");
-                BETFNModProcTmpltLn."Picture 12 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 12");
+                    BETFNModProcTmpltLn."Picture 12 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 13".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 13".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 13");
-                BETFNModProcTmpltLn."Picture 13 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 13");
+                    BETFNModProcTmpltLn."Picture 13 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 14".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 14".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 14");
-                BETFNModProcTmpltLn."Picture 14 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 14");
+                    BETFNModProcTmpltLn."Picture 14 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 15".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 15".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 15");
-                BETFNModProcTmpltLn."Picture 15 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 15");
+                    BETFNModProcTmpltLn."Picture 15 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 16".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 16".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 16");
-                BETFNModProcTmpltLn."Picture 16 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 16");
+                    BETFNModProcTmpltLn."Picture 16 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 17".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 17".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 17");
-                BETFNModProcTmpltLn."Picture 17 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 17");
+                    BETFNModProcTmpltLn."Picture 17 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 18".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 18".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 18");
-                BETFNModProcTmpltLn."Picture 18 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 18");
+                    BETFNModProcTmpltLn."Picture 18 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 19".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 19".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 19");
-                BETFNModProcTmpltLn."Picture 19 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 19");
+                    BETFNModProcTmpltLn."Picture 19 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 20".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 20".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 20");
-                BETFNModProcTmpltLn."Picture 20 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 20");
+                    BETFNModProcTmpltLn."Picture 20 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 21".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 21".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 21");
-                BETFNModProcTmpltLn."Picture 21 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 21");
+                    BETFNModProcTmpltLn."Picture 21 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 22".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 22".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 22");
-                BETFNModProcTmpltLn."Picture 22 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 22");
+                    BETFNModProcTmpltLn."Picture 22 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 23".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 23".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 23");
-                BETFNModProcTmpltLn."Picture 23 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 23");
+                    BETFNModProcTmpltLn."Picture 23 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 24".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 24".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 24");
-                BETFNModProcTmpltLn."Picture 24 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 24");
+                    BETFNModProcTmpltLn."Picture 24 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 25".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 25".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 25");
-                BETFNModProcTmpltLn."Picture 25 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 25");
+                    BETFNModProcTmpltLn."Picture 25 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 26".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 26".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 26");
-                BETFNModProcTmpltLn."Picture 26 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 26");
+                    BETFNModProcTmpltLn."Picture 26 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 27".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 27".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 27");
-                BETFNModProcTmpltLn."Picture 27 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 27");
+                    BETFNModProcTmpltLn."Picture 27 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 28".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 28".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 28");
-                BETFNModProcTmpltLn."Picture 28 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 28");
+                    BETFNModProcTmpltLn."Picture 28 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 29".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 29".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 29");
-                BETFNModProcTmpltLn."Picture 29 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 29");
+                    BETFNModProcTmpltLn."Picture 29 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 30".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 30".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 30");
-                BETFNModProcTmpltLn."Picture 30 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 30");
+                    BETFNModProcTmpltLn."Picture 30 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 31".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 31".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 31");
-                BETFNModProcTmpltLn."Picture 31 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 31");
+                    BETFNModProcTmpltLn."Picture 31 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             if BETFNModProcTmpltLn."Picture 32".HasValue() then begin
                 BETFNModProcTmpltLn."Picture 32".CreateInStream(Instr);
-                Clear(BETFNModProcTmpltLn."Picture 32");
-                BETFNModProcTmpltLn."Picture 32 Media".ImportStream(InStr, '');
-                Clear(InStr);
+                if InStr.Length() = 0 then
+                    exit
+                else begin
+                    Clear(BETFNModProcTmpltLn."Picture 32");
+                    BETFNModProcTmpltLn."Picture 32 Media".ImportStream(InStr, '');
+                    Clear(InStr);
+                end;
             end;
 
             BETFNModProcTmpltLn.Modify(true);
@@ -2464,10 +2592,14 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             repeat
                 if BETFNMultiPickingColour."Picture".HasValue() then begin
                     BETFNMultiPickingColour."Picture".CreateInStream(Instr);
-                    Clear(BETFNMultiPickingColour."Picture");
-                    BETFNMultiPickingColour."Picture Media".ImportStream(InStr, '');
-                    Clear(InStr);
-                    BETFNMultiPickingColour.Modify(true);
+                    if InStr.Length() = 0 then
+                        exit
+                    else begin
+                        Clear(BETFNMultiPickingColour."Picture");
+                        BETFNMultiPickingColour."Picture Media".ImportStream(InStr, '');
+                        Clear(InStr);
+                        BETFNMultiPickingColour.Modify(true);
+                    end;
                 end;
             until BETFNMultiPickingColour.Next() = 0;
     end;
@@ -2496,21 +2628,29 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             repeat
                 if BETFNWashingLbl."Picture".HasValue() then begin
                     BETFNWashingLbl."Picture".CreateInStream(InStr);
-                    Clear(BETFNWashingLbl."Picture");
-                    BETFNWashingLbl."Picture Media".ImportStream(InStr, '');
-                    Clear(InStr);
-                    BETFNWashingLbl.Modify(true);
-                end
+                    if InStr.Length() = 0 then
+                        exit
+                    else begin
+                        Clear(BETFNWashingLbl."Picture");
+                        BETFNWashingLbl."Picture Media".ImportStream(InStr, '');
+                        Clear(InStr);
+                        BETFNWashingLbl.Modify(true);
+                    end;
+                end;
             until BETFNWashingLbl.Next() = 0;
 
         if BETFNWashingLblAssgnd.FindSet() then
             repeat
                 if BETFNWashingLblAssgnd."Picture".HasValue() then begin
                     BETFNWashingLblAssgnd."Picture".CreateInStream(InStr);
-                    Clear(BETFNWashingLblAssgnd."Picture");
-                    BETFNWashingLblAssgnd."Picture Media".ImportStream(InStr, '');
-                    Clear(InStr);
-                    BETFNWashingLblAssgnd.Modify(true);
+                    if InStr.Length() = 0 then
+                        exit
+                    else begin
+                        Clear(BETFNWashingLblAssgnd."Picture");
+                        BETFNWashingLblAssgnd."Picture Media".ImportStream(InStr, '');
+                        Clear(InStr);
+                        BETFNWashingLblAssgnd.Modify(true);
+                    end;
                 end;
             until BETFNWashingLblAssgnd.Next() = 0;
     end;
