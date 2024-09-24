@@ -697,11 +697,17 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         Location_LT: Record Location;
         PurchaseLine_LT: Record "Purchase Line";
         ItemsWithoutShipmentNotAllowedErr: Label 'Document with items without a shipment is not allowed (Document %1, line %2) for location %3.', Comment = '%1 %2 %3';
+        IsHandled: boolean;
+        SkipError: boolean;
     begin
         // beterna CLI 17.10.2018...
         // Fashin BEDAV FL 23.02.16...
         // Rechnungen / Gutschriften dürfen nur Artikelzeilen haben bei denen eine Lieferung wurde
         if not (PurchaseHeader_PT."Document Type" in [PurchaseHeader_PT."Document Type"::Invoice, PurchaseHeader_PT."Document Type"::"Credit Memo"]) then
+            exit;
+
+        OnBeforeCheckPurchaseInvoiceOrCRMemoItemWithoutShipment_FN(PurchaseHeader_PT, IsHandled);
+        if IsHandled then
             exit;
 
         PurchaseLine_LT.Reset();
@@ -719,7 +725,7 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
                 PurchaseLine_LT.SetRange("Return Shipment No.", '');
         end;
         if not PurchaseLine_LT.IsEmpty() then begin
-            PurchaseLine_LT.FindSet();
+            PurchaseLine_LT.FindSet(false);
             repeat
                 // Fashion BEDAV DAN 17.10.16 Beachten Service Artikel
                 Item_LT.Get(PurchaseLine_LT."No.");
@@ -731,8 +737,12 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
                     //     ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Credit Memo") and (not Location_LT."Allow Sales CrM. with ItemShip"))
                     if ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice) and (not Location_LT."BET FN Allow PurchInv ItemShpt")) or
                      ((PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Credit Memo") and (not Location_LT."BET FN Allow PurchCrM ItemShpt"))
-                    then
-                        Error(ItemsWithoutShipmentNotAllowedErr, PurchaseLine_LT."Document No.", PurchaseLine_LT."Line No.", PurchaseLine_LT."Location Code");
+                    then begin
+                        SkipError := false;
+                        OnBeforeShowErrorItemsWithoutShipmentNotAllowed(PurchaseHeader_PT, PurchaseLine_LT, SkipError);
+                        if not SkipError then
+                            Error(ItemsWithoutShipmentNotAllowedErr, PurchaseLine_LT."Document No.", PurchaseLine_LT."Line No.", PurchaseLine_LT."Location Code");
+                    end;
                 end;                   // Fashion BEDAV DAN 17.10.16
             until PurchaseLine_LT.Next() = 0;
         end;
@@ -770,6 +780,16 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     [Obsolete('will be replaced by Cronus Over-Receipt module', '24.1')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeOvershipQtyCorrection_FN(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckPurchaseInvoiceOrCRMemoItemWithoutShipment_FN(PurchaseHeader_PT: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeShowErrorItemsWithoutShipmentNotAllowed(PurchaseHeader_PT: Record "Purchase Header"; PurchaseLine_LT: Record "Purchase Line"; var SkipError: Boolean)
     begin
     end;
 }
