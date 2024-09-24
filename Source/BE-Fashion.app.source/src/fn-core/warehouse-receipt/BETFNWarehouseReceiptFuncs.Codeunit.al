@@ -14,8 +14,6 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
     var
         PurchLinSel_LP: Page "BET FN Purchase Lines Selctn";
     begin
-        // beterna KWE 25.07.2019
-        // Übernommen aus PAG5768
         Clear(PurchLinSel_LP);
         PurchLinSel_LP.SetValuesFromWhseReceipt(WhseReceiptHeader_PT);
         PurchLinSel_LP.LookupMode(true);
@@ -31,7 +29,6 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
     var
         WarehouseRequest_LT: Record "Warehouse Request";
     begin
-        // beterna KWE 25.07.2019
         // Lookup purchase order or advice no. from open warehouse requests
         WarehouseReceiptHeader_PT.TestField("BET FN Vendor No");
         WarehouseReceiptHeader_PT.TestField("Location Code");
@@ -65,13 +62,10 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
         if IsHandled then
             exit;
 
-        // beterna KWE 25.07.2019
-        // Übernommen aus PAG5768
         // Check if Purchase Order or Advice exists for entered Document No.
-
         Clear(WarehouseRequest_PT);
         if PurchOrder_P <> '' then begin
-            // check warehouse receupt
+            // check warehouse receipt
             WarehouseRequest_PT.Reset();
             WarehouseRequest_PT.SetRange(Type, WarehouseRequest_PT.Type::Inbound);
             WarehouseRequest_PT.SetRange("Source No.", PurchOrder_P);
@@ -102,8 +96,6 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
         NoLinesFoundMsg: Label 'No lines where found for %1.', Comment = '%1';
         PurchaseOrderNoMustContainValueErr: Label 'Purch. Order No./Advice No. must contain a value.';
     begin
-        // beterna KWE 25.07.2019
-        // Übernommen aus PAG5768
         if PurchOrder_P = '' then begin
             Notification_LN.Message(PurchaseOrderNoMustContainValueErr);
             Notification_LN.Send();
@@ -151,8 +143,6 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
         Matrix_LT: Record "BET FN Warehouse Rcpt Ln Mtx";
         Matrix_LP: Page "BET FN Warehouse Rcpt Ln Mtx";
     begin
-        // beterna KWE 25.07.2019
-        // Übernommen aus PAG5769
         WarehouseReceiptLine_PT.TestField("Item No.");
         WarehouseReceiptLine_PT.TestField("BET FN Colour");
         WarehouseReceiptLine_PT.TestField("BET FN Size Run");
@@ -173,12 +163,6 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
     /// <param name="WarehouseReceiptLine_PT">VAR Record "Warehouse Receipt Line".</param>
     procedure CallEnterMatrix_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line")
     begin
-        // beterna KWE 25.07.2019
-        // Übernommen aus PAG5769
-        //BEDAV CLI 27.01.16 ..
-        //if not ("Source Type" IN [39,5079407]) then
-        //  Error(Text5079000_G);
-        //.. BEDAV CLI 27.01.16
         WarehouseReceiptLine_PT.TestField("Location Code");
         WarehouseReceiptLine_PT.TestField("BET FN Vendor No");
         ShowAvailability_FN(WarehouseReceiptLine_PT);
@@ -192,8 +176,6 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
     var
         PurchLinSel_LP: Page "BET FN Purchase Lines Selctn";
     begin
-        // beterna KWE 25.07.2019
-        // Übernommen aus PAG5769
         Clear(PurchLinSel_LP);
         PurchLinSel_LP.SetValuesFromWhseReceiptLine(WarehouseReceiptLine_PT);
         PurchLinSel_LP.LookupMode(true);
@@ -208,8 +190,6 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
     var
         WhsRecInsNotOrderedPos_LR: Report "BET FN Whse Rcpt Not Ordrd Pos";
     begin
-        // beterna KWE 25.07.2019
-        // Übernommen aus PAG5769
         WarehouseReceiptLine_PT.TestField("Item No.");
         Clear(WhsRecInsNotOrderedPos_LR);
         WhsRecInsNotOrderedPos_LR.GetWhsReceiptLine(WarehouseReceiptLine_PT);

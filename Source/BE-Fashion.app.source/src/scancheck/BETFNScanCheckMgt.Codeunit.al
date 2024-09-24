@@ -2141,7 +2141,14 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     local procedure AddNewLineForWarehouseReceipt(var BETFNScanCheckLine: Record "BET FN Scan Check Line"; QtyToAssign: Decimal): Integer
     var
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        TransferHeader: Record "Transfer Header";
+        TransferLine: Record "Transfer Line";
+        PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
+        TransferWarehouseMgt: Codeunit "Transfer Warehouse Mgt.";
         NextLineNo: Integer;
         IsHandled: Boolean;
     begin
@@ -2149,6 +2156,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         if IsHandled then
             exit(NextLineNo);
 
+        // Check if Warehouse Receipt line already exists        
         Clear(WarehouseReceiptLine);
         WarehouseReceiptLine.Reset();
         WarehouseReceiptLine.SetRange("No.", BETFNScanCheckLine."Source ID");
@@ -2157,22 +2165,77 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         if not WarehouseReceiptLine.IsEmpty() then
             exit;
 
+        // Find source of Warehouse Receipt
+        WarehouseReceiptHeader.Get(BETFNScanCheckLine."Source ID");
+
+        case WarehouseReceiptHeader."BET FN Source Type" of
+            Database::"Purchase Line":
+                begin
+                    PurchaseHeader.Get(PurchaseHeader."Document Type"::Order, WarehouseReceiptHeader."BET FN Source No");
+
+                    // Insert line in Purchase Order
+                    ScanCheckLine2PurchaseLine(PurchaseHeader, BETFNScanCheckLine);
+
+                    // Insert line in Warehouse Receipt
+                    PurchaseLine.Reset();
+                    PurchaseLine.SetRange("Document Type", PurchaseLine."Document Type"::Order);
+                    PurchaseLine.SetRange("Document No.", WarehouseReceiptHeader."BET FN Source No");
+                    PurchaseLine.FindLast();
+
+                    PurchasesWarehouseMgt.PurchLine2ReceiptLine(WarehouseReceiptHeader, PurchaseLine);
+                end;
+        end;
+
+
+        // Find last Warehouse Receipt line 
         WarehouseReceiptLine.Reset();
         WarehouseReceiptLine.LockTable();
         WarehouseReceiptLine.SetRange("No.", BETFNScanCheckLine."Source ID");
-        if WarehouseReceiptLine.FindLast() then
-            NextLineNo := WarehouseReceiptLine."Line No." + 10000
+        WarehouseReceiptLine.FindLast();
+
+        // Update line
+        WarehouseReceiptHeader."BET FN Allowance Overship" := true;
+        WarehouseReceiptHeader.Modify();
+        WarehouseReceiptLine.Validate("BET FN Colour");
+        WarehouseReceiptLine.Validate("Qty. to Receive", QtyToAssign);
+        WarehouseReceiptLine.Modify();
+
+        exit(WarehouseReceiptLine."Line No.");
+    end;
+
+    local procedure ScanCheckLine2PurchaseLine(var PurchaseHeader: Record "Purchase Header"; BETFNScanCheckLine: Record "BET FN Scan Check Line")
+    var
+        PurchaseLine: Record "Purchase Line";
+        ReleasePurchaseDocument: Codeunit "Release Purchase Document";
+        NextLineNo: Integer;
+    begin
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseLine."Document Type"::Order);
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        if PurchaseLine.FindLast() then
+            NextLineNo := PurchaseLine."Line No." + 10000
         else
             NextLineNo := 10000;
 
-        WarehouseReceiptLine.Init();
-        WarehouseReceiptLine.Validate("No.", BETFNScanCheckLine."Source ID");
-        WarehouseReceiptLine.Validate("Line No.", NextLineNo);
-        WarehouseReceiptLine.Validate("Item No.", BETFNScanCheckLine."Item No.");
-        WarehouseReceiptLine.Validate("Variant Code", BETFNScanCheckLine."Variant Code");
-        WarehouseReceiptLine.Validate(Quantity, QtyToAssign);
-        WarehouseReceiptLine.Insert();
-        exit(WarehouseReceiptLine."Line No.");
+        if PurchaseHeader.Status = PurchaseHeader.Status::Released then
+            ReleasePurchaseDocument.Reopen(PurchaseHeader);
+
+        PurchaseLine.Init();
+        PurchaseLine."Document Type" := PurchaseHeader."Document Type";
+        PurchaseLine."Document No." := PurchaseHeader."No.";
+        PurchaseLine."Line No." := NextLineNo;
+        PurchaseLine.Insert(true);
+
+        PurchaseLine.Validate(Type, PurchaseLine.Type::Item);
+        PurchaseLine.Validate("No.", BETFNScanCheckLine."Item No.");
+        PurchaseLine.Validate("Location Code", BETFNScanCheckLine."Location Code");
+        PurchaseLine.Validate("BET FN Size Run", BETFNScanCheckLine."Size Run");
+        PurchaseLine.Validate("BET FN Size", BETFNScanCheckLine.Size);
+        PurchaseLine.Validate("BET FN Colour", BETFNScanCheckLine.Colour);
+
+        PurchaseLine.Modify();
+
+        ReleasePurchaseDocument.Run(PurchaseHeader);
     end;
 
     local procedure AddNewLineForPurchaseHeader(BETFNScanCheckHeader: Record "BET FN Scan Check Header"; var BETFNScanCheckLine: Record "BET FN Scan Check Line"; QtyToAssign: Decimal): Integer
