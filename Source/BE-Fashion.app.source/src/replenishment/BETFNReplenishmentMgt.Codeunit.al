@@ -695,7 +695,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         NOSSalesEntryToReplenish_LT.SetRange("Item No.", ItemNo_P);
         NOSSalesEntryToReplenish_LT.SetRange("Variant Code", VariantCode_P);
         NOSSalesEntryToReplenish_LT.SetRange("Location Code", LocationCode_P);
-        NOSSalesEntryToReplenish_LT.ReadIsolation(IsolationLevel::UpdLock)
+        NOSSalesEntryToReplenish_LT.ReadIsolation(IsolationLevel::UpdLock);
         //nur wenn letzte Mengen nicht bereits in Beleg übernommen worden, diese Mengen berücksichtigen
         if NOSSalesEntryToReplenish_LT.FindLast() then
             if NOSSalesEntryToReplenish_LT."In Replenishment No." = '' then begin
