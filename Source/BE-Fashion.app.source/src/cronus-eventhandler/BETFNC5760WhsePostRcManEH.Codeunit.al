@@ -1,7 +1,14 @@
+/// <summary>
+/// Codeunit BET FN C5760WhsePostRc Man EH (ID 5079319).
+/// </summary>
 codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
 {
     EventSubscriberInstance = Manual;
 
+    /// <summary>
+    /// SetCreateInvoice.
+    /// </summary>
+    /// <param name="NewCreateInvoice">Boolean.</param>
     procedure SetCreateInvoice(NewCreateInvoice: Boolean)
     begin
         CreateInvoice := NewCreateInvoice;
@@ -34,11 +41,11 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
 
     local procedure ClearWhseJnlBuffer()
     begin
-        if not TempWarehouseJournalLine.IsTemporary() then
+        if not TempWarehouseJournalLineGlobal.IsTemporary() then
             Error(RecordIsNotTemporaryErr, 'TempWarehouseJournalLine', 'ClearWhseJnlBuffer');
 
-        TempWarehouseJournalLine.Reset();
-        TempWarehouseJournalLine.DeleteAll();
+        TempWarehouseJournalLineGlobal.Reset();
+        TempWarehouseJournalLineGlobal.DeleteAll();
     end;
 
     /// <summary>
@@ -133,21 +140,26 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
     var
         WhseJnlRegisterLine: Codeunit "Whse. Jnl.-Register Line";
     begin
-        if not TempWarehouseJournalLine.IsTemporary() then
+        if not TempWarehouseJournalLineGlobal.IsTemporary() then
             Error(RecordIsNotTemporaryErr, 'TempWarehouseJournalLine', 'RegisterWhseJnlLines');
 
-        TempWarehouseJournalLine.Reset();
+        TempWarehouseJournalLineGlobal.Reset();
 
-        if TempWarehouseJournalLine.Find('-') then begin
+        if TempWarehouseJournalLineGlobal.Find('-') then begin
             repeat
                 Clear(WhseJnlRegisterLine);
-                WhseJnlRegisterLine.RegisterWhseJnlLine(TempWarehouseJournalLine);
-            until TempWarehouseJournalLine.Next() = 0;
+                WhseJnlRegisterLine.RegisterWhseJnlLine(TempWarehouseJournalLineGlobal);
+            until TempWarehouseJournalLineGlobal.Next() = 0;
 
             ClearWhseJnlBuffer();
         end;
     end;
 
+    /// <summary>
+    /// CreateInvoiceFromPstdWhseRcpt.
+    /// </summary>
+    /// <param name="PostedWhseRcptHeader">Record "Posted Whse. Receipt Header".</param>
+    /// <param name="OpenPage">Boolean.</param>
     procedure CreateInvoiceFromPstdWhseRcpt(PostedWhseRcptHeader: Record "Posted Whse. Receipt Header"; OpenPage: Boolean)
     var
         PostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
@@ -288,7 +300,7 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
     /// Umlagerung QS für Bestellungen und Avise
     /// [quality-check] [advice]
     /// </summary>
-    /// <param name="PostedWhsRecNo_P"></param>
+    /// <param name="PostedWhsRecNo">Code[20].</param>
     procedure Transfer2Quality(PostedWhsRecNo: Code[20])
     var
         TempAdviceHeader: Record "BET FN Advice Header" temporary;
@@ -356,7 +368,7 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
     /// QS-Beleg erstellen
     /// [quality-check]
     /// </summary>
-    /// <param name="PostedWhsRecNo_P"></param>
+    /// <param name="PostedWhsRecNo"></param>
     local procedure CreateQSDocument(PostedWhsRecNo: Code[20])
     var
         PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header";
@@ -389,12 +401,20 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
         end;
     end;
 
+    /// <summary>
+    /// FashionWhsePostingForWhseReceive.
+    /// </summary>
+    /// <param name="PostedWhseReceiptHeader">VAR Record "Posted Whse. Receipt Header".</param>
+    /// <param name="PostedWhseReceiptLine">VAR Record "Posted Whse. Receipt Line".</param>
+    /// <param name="WhseReceiptLine">VAR Record "Warehouse Receipt Line".</param>
+    /// <param name="TempTrackingSpecification">Temporary VAR Record "Tracking Specification".</param>
+    /// <param name="IsHandled">VAR Boolean.</param>
     procedure FashionWhsePostingForWhseReceive(var PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var WhseReceiptLine: Record "Warehouse Receipt Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary; var IsHandled: Boolean)
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         Location: Record Location;
-        WarehouseJournalLine: Record "Warehouse Journal Line" temporary;
-        WarehouseJournalLine2: Record "Warehouse Journal Line" temporary;
+        TempWarehouseJournalLine: Record "Warehouse Journal Line" temporary;
+        TempWarehouseJournalLine2: Record "Warehouse Journal Line" temporary;
         ItemTrackingManagement: Codeunit "Item Tracking Management";
         NextLineNo: Integer;
     begin
@@ -411,7 +431,7 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
             exit;
         end;
 
-        if not TempWarehouseJournalLine.IsTemporary() then
+        if not TempWarehouseJournalLineGlobal.IsTemporary() then
             Error(RecordIsNotTemporaryErr, 'TempWarehouseJournalLine', 'RegisterWhseJnlLines');
 
         IsHandled := true;
@@ -421,35 +441,35 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
         InsertWhseItemEntryRelation(PostedWhseReceiptHeader, PostedWhseReceiptLine, TempTrackingSpecification);
 
         if Location."Bin Mandatory" then begin
-            InsertTempWhseJnlLine(PostedWhseReceiptLine, WarehouseJournalLine);
+            InsertTempWhseJnlLine(PostedWhseReceiptLine, TempWarehouseJournalLine);
 
-            WarehouseJournalLine.Get('', '', PostedWhseReceiptLine."Location Code", PostedWhseReceiptLine."Line No.");
-            WarehouseJournalLine."Line No." := 0;
-            WarehouseJournalLine."Reference No." := PostedWhseReceiptLine."Posted Source No.";
-            WarehouseJournalLine."Registering Date" := PostedWhseReceiptLine."Posting Date";
-            WarehouseJournalLine."Whse. Document Type" := WarehouseJournalLine."Whse. Document Type"::Receipt;
-            WarehouseJournalLine."Whse. Document No." := PostedWhseReceiptLine."No.";
-            WarehouseJournalLine."Whse. Document Line No." := PostedWhseReceiptLine."Line No.";
-            WarehouseJournalLine."Registering No. Series" := PostedWhseReceiptHeader."No. Series";
-            OnBeforeRegisterWhseJnlLines(WarehouseJournalLine2, PostedWhseReceiptHeader, PostedWhseReceiptLine);
+            TempWarehouseJournalLine.Get('', '', PostedWhseReceiptLine."Location Code", PostedWhseReceiptLine."Line No.");
+            TempWarehouseJournalLine."Line No." := 0;
+            TempWarehouseJournalLine."Reference No." := PostedWhseReceiptLine."Posted Source No.";
+            TempWarehouseJournalLine."Registering Date" := PostedWhseReceiptLine."Posting Date";
+            TempWarehouseJournalLine."Whse. Document Type" := TempWarehouseJournalLine."Whse. Document Type"::Receipt;
+            TempWarehouseJournalLine."Whse. Document No." := PostedWhseReceiptLine."No.";
+            TempWarehouseJournalLine."Whse. Document Line No." := PostedWhseReceiptLine."Line No.";
+            TempWarehouseJournalLine."Registering No. Series" := PostedWhseReceiptHeader."No. Series";
+            OnBeforeRegisterWhseJnlLines(TempWarehouseJournalLine2, PostedWhseReceiptHeader, PostedWhseReceiptLine);
 
-            ItemTrackingManagement.SplitWhseJnlLine(WarehouseJournalLine, WarehouseJournalLine2, TempTrackingSpecification, false);
+            ItemTrackingManagement.SplitWhseJnlLine(TempWarehouseJournalLine, TempWarehouseJournalLine2, TempTrackingSpecification, false);
 
-            if WarehouseJournalLine2.Find('-') then begin
-                TempWarehouseJournalLine.Reset();
+            if TempWarehouseJournalLine2.Find('-') then begin
+                TempWarehouseJournalLineGlobal.Reset();
 
-                if TempWarehouseJournalLine.FindLast() then
-                    NextLineNo := TempWarehouseJournalLine."Line No." + 10000
+                if TempWarehouseJournalLineGlobal.FindLast() then
+                    NextLineNo := TempWarehouseJournalLineGlobal."Line No." + 10000
                 else
                     NextLineNo := 10000;
 
                 repeat
-                    TempWarehouseJournalLine := WarehouseJournalLine2;
-                    TempWarehouseJournalLine."Line No." := NextLineNo;
+                    TempWarehouseJournalLineGlobal := TempWarehouseJournalLine2;
+                    TempWarehouseJournalLineGlobal."Line No." := NextLineNo;
                     NextLineNo := NextLineNo + 10000;
 
-                    TempWarehouseJournalLine.Insert();
-                until WarehouseJournalLine2.Next() = 0;
+                    TempWarehouseJournalLineGlobal.Insert();
+                until TempWarehouseJournalLine2.Next() = 0;
             end;
         end;
     end;
@@ -615,8 +635,8 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
     end;
 
     var
-        TempWarehouseJournalLine: Record "Warehouse Journal Line" temporary;
+        TempWarehouseJournalLineGlobal: Record "Warehouse Journal Line" temporary;
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         CreateInvoice: Boolean;
-        RecordIsNotTemporaryErr: Label 'The record variable ''%1'' in function ''%2'' must be temporary.';
+        RecordIsNotTemporaryErr: Label 'The record variable ''%1'' in function ''%2'' must be temporary.', Comment = '%1, %2';
 }

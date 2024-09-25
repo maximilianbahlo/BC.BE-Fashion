@@ -113,6 +113,11 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
         }
     }
 
+    /// <summary>
+    /// BETFNGetItem.
+    /// </summary>
+    /// <param name="Item_PT">VAR Record Item.</param>
+    /// <param name="ItemNo_P">Code[20].</param>
     procedure BETFNGetItem(var Item_PT: Record Item; ItemNo_P: Code[20])
     begin
         if ItemNo_P <> '' then

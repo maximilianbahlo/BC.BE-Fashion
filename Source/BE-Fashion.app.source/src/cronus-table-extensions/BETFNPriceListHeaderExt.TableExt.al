@@ -1,3 +1,6 @@
+/// <summary>
+/// TableExtension BET FN Price List Header Ext (ID 5079210) extends Record Price List Header.
+/// </summary>
 tableextension 5079210 "BET FN Price List Header Ext" extends "Price List Header"
 {
     fields

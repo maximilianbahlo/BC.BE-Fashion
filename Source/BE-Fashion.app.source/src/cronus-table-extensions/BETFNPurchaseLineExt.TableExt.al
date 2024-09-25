@@ -760,7 +760,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
             begin
                 Clear(CommissionMgt_LC);
-                CommissionMgt_LC.UpdatePurchaseCommissionLines(FieldCaption("BET FN Commission Code"), Rec);  // [commission]
+                CommissionMgt_LC.UpdatePurchaseCommissionLines(CopyStr(FieldCaption("BET FN Commission Code"), 1, 100), Rec);  // [commission]
             end;
         }
         field(5079363; "BET FN No Of Commission Lines"; Integer)

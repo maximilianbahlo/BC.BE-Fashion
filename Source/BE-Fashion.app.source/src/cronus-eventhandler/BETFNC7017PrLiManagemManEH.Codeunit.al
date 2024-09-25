@@ -1,3 +1,6 @@
+/// <summary>
+/// Codeunit BET FN C7017PrLiManagemManEH (ID 5079323).
+/// </summary>
 codeunit 5079323 "BET FN C7017PrLiManagemManEH"
 {
     EventSubscriberInstance = Manual;

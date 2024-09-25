@@ -390,7 +390,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                 CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
             begin
                 // [commission]
-                CommissionMgt_LC.UpdateSalesCommissionLines(FieldName("BET FN Agent No"), Rec);
+                CommissionMgt_LC.UpdateSalesCommissionLines(CopyStr(FieldName("BET FN Agent No"), 1, 100), Rec);
             end;
         }
         #endregion [commission]
@@ -438,7 +438,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
                 CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
             begin
                 // [commission]
-                CommissionMgt_LC.UpdateSalesCommissionLines(FieldName("BET FN Commission Code"), Rec);
+                CommissionMgt_LC.UpdateSalesCommissionLines(CopyStr(FieldName("BET FN Commission Code"), 1, 100), Rec);
             end;
         }
         field(5079368; "BET FN No Of Commission Lines"; Integer)
@@ -1097,6 +1097,9 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         SalesHeader_GT: Record "Sales Header";
         UOMMgt_GC: Codeunit "Unit of Measure Management";
 
+    /// <summary>
+    /// GetSalesHeader_BETFN.
+    /// </summary>
     [Obsolete('#25904 Pending removal - replaced by procedure BETFNGetSalesHeader', '22.1')]
     procedure GetSalesHeader_BETFN()
     begin
@@ -1104,12 +1107,20 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         GetSalesHeader(SalesHeader_GT, Currency_GT);
     end;
 
+    /// <summary>
+    /// BETFNGetSalesHeader.
+    /// </summary>
     procedure BETFNGetSalesHeader()
     begin
         // beterna SKe 04.02.2020
         GetSalesHeader(SalesHeader_GT, Currency_GT);
     end;
 
+    /// <summary>
+    /// BETFNGetSalesHeader.
+    /// </summary>
+    /// <param name="OutSalesHeader">VAR Record "Sales Header".</param>
+    /// <param name="OutCurrency">VAR Record Currency.</param>
     procedure BETFNGetSalesHeader(var OutSalesHeader: Record "Sales Header"; var OutCurrency: Record Currency)
     begin
         // beterna SKe 04.02.2020

@@ -109,11 +109,11 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                         Clear(SalesLine_LT);
 
                         Rec.Modify(true);
-                        Barcode_L := Value;
+                        Barcode_L := CopyStr(Value, 1, MaxStrLen(Barcode_L));
 
                         BarcodeScanMgt_LC.InsertSalesLineFromScanfield(Barcode_L, Rec, Cancel_G, ReturnReason_G);
 
-                        Barcode_L := Value;
+                        Barcode_L := CopyStr(Value, 1, MaxStrLen(Barcode_L));
 
                         SalesHeaderFunctions_LC.GetLastScanInformation_FN(Rec, Barcode_L,
                                                                           LastScanItemNo_G,

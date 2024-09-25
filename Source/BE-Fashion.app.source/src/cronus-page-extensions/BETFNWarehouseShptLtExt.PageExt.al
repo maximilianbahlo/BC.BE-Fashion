@@ -280,17 +280,18 @@ pageextension 5079236 "BET FN Warehouse Shpt Lt Ext" extends "Warehouse Shipment
     }
 
     trigger OnAfterGetRecord()
-    var
-        WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
-        NotAllocOrdersDueLCY_L: Decimal;
-        OtherAllocatedAmtLCY_L: Decimal;
-        TotalOrderAmtLCY_L: Decimal;
-        TotalOrderAmtWorkdateLCY_L: Decimal;
     begin
-        DeliveryStatus_G := WhseShpmtHeaderFunctions_LC.CalcDeliveryStatus_FN(Rec, TotalOrderAmtLCY_L, TotalOrderAmtWorkdateLCY_L, OtherAllocatedAmtLCY_L,
-                            NotAllocOrdersDueLCY_L) * 10000;
         StatusAttention_G := (Rec.Status = Rec.Status::Open);
     end;
+
+    trigger OnOpenPage()
+    begin
+        // [licensing]
+        CheckLicence();
+    end;
+
+    var
+        StatusAttention_G: Boolean;
 
     /// <summary>
     /// Check if BE-terna Fashion is licensed.
@@ -302,8 +303,4 @@ pageextension 5079236 "BET FN Warehouse Shpt Lt Ext" extends "Warehouse Shipment
         // [licensing]
         BETFNLicenseCheckMgt.CheckLicense();
     end;
-
-    var
-        StatusAttention_G: Boolean;
-        DeliveryStatus_G: Decimal;
 }

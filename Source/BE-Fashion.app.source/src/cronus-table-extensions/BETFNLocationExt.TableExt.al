@@ -735,6 +735,9 @@ tableextension 5407866 "BET FN Location Ext" extends Location
     #endregion [location-attributes]
 
     #region [location-attributes]
+    /// <summary>
+    /// BETFNUpdateLocationCategoryId.
+    /// </summary>
     procedure BETFNUpdateLocationCategoryId()
     var
         LocationCategory: Record "BET FN Location Attr Category";
@@ -757,6 +760,9 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         "BET FN Location Category Id" := LocationCategory.SystemId;
     end;
 
+    /// <summary>
+    /// UpdateLocationCategoryId.
+    /// </summary>
     [Obsolete('#25904 Pending removal - replaced by procedure BETFNUpdateLocationCategoryId', '22.1')]
     procedure UpdateLocationCategoryId()
     var

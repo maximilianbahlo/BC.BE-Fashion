@@ -247,7 +247,6 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
                             Rec.MarkedOnly(false);
                             Rec.SetFilter(Code, FilterText);
                         end else begin
-                            RunOnTempRec := true;
                             Rec.ClearMarks();
                             Rec.Reset();
                         end;
@@ -269,7 +268,6 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
                         ClearAttributesFilter();
                         TempLocationFilteredFromAttributes.Reset();
                         TempLocationFilteredFromAttributes.DeleteAll();
-                        RunOnTempRec := false;
 
                         RestoreTempLocationFilteredFromAttributes();
                     end;
@@ -290,7 +288,6 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
         ClientTypeManagement: Codeunit "Client Type Management";
 
         RunOnPickLocation: Boolean;
-        RunOnTempRec: Boolean;
 
     #region [location-attributes]
     local procedure ClearAttributesFilter()
@@ -310,7 +307,6 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
 
         TempLocationFilteredFromAttributes.Reset();
         TempLocationFilteredFromAttributes.DeleteAll();
-        RunOnTempRec := true;
 
         if TempLocationFilteredFromPickLocation.FindSet() then
             repeat

@@ -61,7 +61,6 @@ codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH"
     local procedure OnBeforeCode_FN(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header"; var HideProgressWindow: Boolean; var SuppressCommit: Boolean)
     var
         BETFNConsPhysInvMgt: Codeunit "BET FN Cons. Phys. Inv. Mgt.";
-        PhysInvtOrderPostFunct_LC: Codeunit "BET FN Phys Invt Ord Post Func";
     begin
         // [fn-core] Show error if cronus posting codeunit is used without commit.
         // #30574 commented out: breaks preview posting. PreviewMode-Flag currently not available in event publishers.

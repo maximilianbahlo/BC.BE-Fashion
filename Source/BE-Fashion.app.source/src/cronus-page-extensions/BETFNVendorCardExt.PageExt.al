@@ -414,11 +414,6 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
         }
     }
 
-    trigger OnOpenPage()
-    begin
-        IsOfficeAddin_G := OfficeMgt_GC.IsAvailable();
-    end;
-
     trigger OnAfterGetCurrRecord()
     var
         Vendor: Record Vendor;
@@ -431,7 +426,5 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
     end;
 
     var
-        OfficeMgt_GC: Codeunit "Office Management";
         ConsignmentVendor: Boolean;
-        IsOfficeAddin_G: Boolean;
 }

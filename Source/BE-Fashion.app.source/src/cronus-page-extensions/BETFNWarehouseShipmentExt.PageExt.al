@@ -727,19 +727,6 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
         }
     }
 
-    trigger OnAfterGetRecord()
-    var
-        WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
-        NotAllocOrdersDueLCY_L: Decimal;
-        OtherAllocatedAmtLCY_L: Decimal;
-        TotalOrderAmtLCY_L: Decimal;
-        TotalOrderAmtWorkdateLCY_L: Decimal;
-    begin
-        DeliveryStatus_G := WhseShpmtHeaderFunctions_LC.CalcDeliveryStatus_FN(Rec, TotalOrderAmtLCY_L, TotalOrderAmtWorkdateLCY_L, OtherAllocatedAmtLCY_L,
-                            NotAllocOrdersDueLCY_L) * 100;
-        StatusAttention_G := Rec.Status = Rec.Status::Open;
-    end;
-
     trigger OnOpenPage()
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
@@ -764,7 +751,5 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        StatusAttention_G: Boolean;
         UseAssignedColours: Boolean;
-        DeliveryStatus_G: Decimal;
 }

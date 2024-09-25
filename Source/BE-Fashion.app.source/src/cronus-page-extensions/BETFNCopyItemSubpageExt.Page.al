@@ -98,6 +98,10 @@ page 5079231 "BET FN Copy Item Subpage Ext"
         }
     }
 
+    /// <summary>
+    /// GetSelectionFilter.
+    /// </summary>
+    /// <returns>Return value of type Text.</returns>
     procedure GetSelectionFilter(): Text
     var
         ItemVariant: Record "Item Variant";

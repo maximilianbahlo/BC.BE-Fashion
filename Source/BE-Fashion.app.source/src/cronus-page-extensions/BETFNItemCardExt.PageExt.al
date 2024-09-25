@@ -1020,6 +1020,9 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
         FDim10Editable_G: Boolean;
         MainWaregroupVisible: Boolean;
 
+    /// <summary>
+    /// BETFNShowDim.
+    /// </summary>
     procedure BETFNShowDim()
     var
         FashionDefDim_LT: Record "BET FN Fashion Default Dim";

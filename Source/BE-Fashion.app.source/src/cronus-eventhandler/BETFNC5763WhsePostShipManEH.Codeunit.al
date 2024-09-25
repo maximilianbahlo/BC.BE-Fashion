@@ -1,3 +1,6 @@
+/// <summary>
+/// Codeunit BET FN C5763WhsePostShipManEH (ID 5079477).
+/// </summary>
 codeunit 5079477 "BET FN C5763WhsePostShipManEH"
 {
     EventSubscriberInstance = Manual;
@@ -6,6 +9,10 @@ codeunit 5079477 "BET FN C5763WhsePostShipManEH"
     begin
     end;
 
+    /// <summary>
+    /// SetWarehouseShipmentHeaderNo.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeaderNo">Code[20].</param>
     procedure SetWarehouseShipmentHeaderNo(WarehouseShipmentHeaderNo: Code[20])
     begin
         Clear(WarehouseShipmentHeader);

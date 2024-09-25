@@ -83,6 +83,9 @@ pageextension 5407899 "BET FN Sales Invoice Subp Ext" extends "Sales Invoice Sub
     //         CurrPage.SaveRecord();
     // end;
 
+    /// <summary>
+    /// BETFNFindLastRecord.
+    /// </summary>
     procedure BETFNFindLastRecord()
     begin
         CurrPage.SaveRecord();

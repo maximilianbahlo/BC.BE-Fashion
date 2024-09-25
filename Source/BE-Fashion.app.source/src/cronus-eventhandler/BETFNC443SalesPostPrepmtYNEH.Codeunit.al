@@ -1,3 +1,6 @@
+/// <summary>
+/// Codeunit BET FN C443SalesPostPrepmtYNEH (ID 5079383).
+/// </summary>
 codeunit 5079383 "BET FN C443SalesPostPrepmtYNEH"
 {
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post Prepayment (Yes/No)", "OnPostPrepmtDocumentOnBeforeRunSalesPostPrepayments", '', false, false)]

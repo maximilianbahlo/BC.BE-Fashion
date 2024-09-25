@@ -1,3 +1,6 @@
+/// <summary>
+/// PageExtension BET FN Posted Trans Shpt Ext (ID 5079202) extends Record Posted Transfer Shipment.
+/// </summary>
 pageextension 5079202 "BET FN Posted Trans Shpt Ext" extends "Posted Transfer Shipment"
 {
     layout

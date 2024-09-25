@@ -141,7 +141,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
 
             trigger OnValidate()
             begin
-                UpdatePurchLines(FieldCaption("BET FN Order Season"), CurrFieldNo <> 0);
+                UpdatePurchLines(CopyStr(FieldCaption("BET FN Order Season"), 1, 100), CurrFieldNo <> 0);
             end;
         }
         field(5079257; "BET FN Discount Type"; Option)
@@ -303,7 +303,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
 
             trigger OnValidate()
             begin
-                UpdatePurchLines(FieldCaption("BET FN Order Type Variable"), CurrFieldNo <> 0);
+                UpdatePurchLines(CopyStr(FieldCaption("BET FN Order Type Variable"), 1, 100), CurrFieldNo <> 0);
             end;
         }
         #region [commission]
@@ -321,7 +321,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             trigger OnValidate()
             begin
                 TestStatusOpen();
-                UpdatePurchLines(FieldCaption("BET FN Agent No"), CurrFieldNo <> 0);
+                UpdatePurchLines(CopyStr(FieldCaption("BET FN Agent No"), 1, 100), CurrFieldNo <> 0);
             end;
         }
         #endregion [commission]
@@ -337,7 +337,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
 
             trigger OnValidate()
             begin
-                UpdatePurchLines(FieldCaption("BET FN Order Type Fix"), CurrFieldNo <> 0);
+                UpdatePurchLines(CopyStr(FieldCaption("BET FN Order Type Fix"), 1, 100), CurrFieldNo <> 0);
             end;
         }
         #region [nos]
@@ -369,7 +369,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
 
             trigger OnValidate()
             begin
-                UpdatePurchLines(FieldCaption("BET FN Purchase Type"), CurrFieldNo <> 0);
+                UpdatePurchLines(CopyStr(FieldCaption("BET FN Purchase Type"), 1, 100), CurrFieldNo <> 0);
             end;
         }
         field(5079400; "BET FN Vendor Labeling"; Boolean)
@@ -464,7 +464,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             var
                 PurchaseHeaderFunctions_LC: Codeunit "BET FN Purchase Header Funcs";
             begin
-                UpdatePurchLines(FieldCaption("BET FN Shipment Date Ex Work"), CurrFieldNo <> 0);
+                UpdatePurchLines(CopyStr(FieldCaption("BET FN Shipment Date Ex Work"), 1, 100), CurrFieldNo <> 0);
 
                 if (CurrFieldNo = FieldNo("BET FN Shipment Date Ex Work")) and ("BET FN Shipment Date Ex Work" <> 0D) then
                     PurchaseHeaderFunctions_LC.CalcLeadTime_FN(Rec, FieldNo("BET FN Shipment Date Ex Work"));
@@ -500,7 +500,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             trigger OnValidate()
             begin
                 // Fashion PK
-                UpdatePurchLines(FieldCaption("BET FN Shipping Date ETD"), CurrFieldNo <> 0);
+                UpdatePurchLines(CopyStr(FieldCaption("BET FN Shipping Date ETD"), 1, 100), CurrFieldNo <> 0);
             end;
         }
         field(5079490; "BET FN Payment Terms Desc"; Text[100])
@@ -709,7 +709,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
 
             trigger OnValidate()
             begin
-                UpdatePurchLines(FieldCaption("BET FN Component Providing D"), false);    // beterna MTH 25.07.18
+                UpdatePurchLines(CopyStr(FieldCaption("BET FN Component Providing D"), 1, 100), false);    // beterna MTH 25.07.18
             end;
         }
         field(5407832; "BET FN Component Prov Doc No"; Code[20])

@@ -599,11 +599,19 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
     var
         BETFNFromOverReceiptHandling: Boolean;
 
+    /// <summary>
+    /// BETFNSetFromOverReceiptHandling.
+    /// </summary>
+    /// <param name="FromOverReceiptHandling2">Boolean.</param>
     procedure BETFNSetFromOverReceiptHandling(FromOverReceiptHandling2: Boolean)
     begin
         BETFNFromOverReceiptHandling := FromOverReceiptHandling2;
     end;
 
+    /// <summary>
+    /// BETFNGetFromOverReceiptHandling.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure BETFNGetFromOverReceiptHandling(): Boolean
     begin
         exit(BETFNFromOverReceiptHandling);

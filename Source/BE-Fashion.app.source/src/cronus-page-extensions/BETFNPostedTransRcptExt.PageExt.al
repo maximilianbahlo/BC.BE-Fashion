@@ -1,3 +1,6 @@
+/// <summary>
+/// PageExtension BET FN Posted Trans Rcpt Ext (ID 5079263) extends Record Posted Transfer Receipt.
+/// </summary>
 pageextension 5079263 "BET FN Posted Trans Rcpt Ext" extends "Posted Transfer Receipt"
 {
     layout

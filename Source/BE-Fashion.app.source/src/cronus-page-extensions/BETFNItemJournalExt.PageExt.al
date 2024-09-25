@@ -147,7 +147,7 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
                                 begin
                                     EAN_LT.Get(Barcode_L);
                                     LastScanItemNo_G := EAN_LT."Item No.";
-                                    LastScanItemDescription_G := EAN_LT.Description;
+                                    LastScanItemDescription_G := CopyStr(EAN_LT.Description, 1, MaxStrLen(LastScanItemDescription_G));
                                     LastScanSize_G := EAN_LT.Size;
                                     LastScanColour_G := EAN_LT."Colour Code";  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
                                     LastEAN_G := EAN_LT.Code;
@@ -156,7 +156,7 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
                                 begin
                                     IdentCard_LT.Get(Barcode_L);
                                     LastScanItemNo_G := IdentCard_LT."Item No.";
-                                    LastScanItemDescription_G := IdentCard_LT.Description;
+                                    LastScanItemDescription_G := CopyStr(IdentCard_LT.Description, 1, MaxStrLen(LastScanItemDescription_G));
                                     LastScanSize_G := IdentCard_LT.Size;
                                     LastScanColour_G := IdentCard_LT.Colour;  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
                                     LastEAN_G := IdentCard_LT."No.";

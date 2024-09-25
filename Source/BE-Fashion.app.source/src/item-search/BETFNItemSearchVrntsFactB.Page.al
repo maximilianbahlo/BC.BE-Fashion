@@ -109,7 +109,7 @@ page 5407522 "BET FN Item Search Vrnts FactB"
         CalcPrice(Rec);
 
         if CalcAvailability_G then
-            CalcAvail(Rec);
+            CalcAvail();
 
         Clear(ColourText_G);
         if IsFirstColourVariant() then begin
@@ -123,11 +123,6 @@ page 5407522 "BET FN Item Search Vrnts FactB"
         end;
     end;
 
-    trigger OnOpenPage()
-    begin
-        ColourCode_G := '';
-    end;
-
     var
         ColoursAssigned_GT: Record "BET FN Colours Assigned";
         TempItemVariant_GTT: Record "BET FN Item Variant Stats Buf" temporary;
@@ -136,12 +131,14 @@ page 5407522 "BET FN Item Search Vrnts FactB"
         CalcAvailability_G: Boolean;
         ExprEmphasize_G: Boolean;
         InventoryVisible_G: Boolean;
-        ColourCode_G: Code[35];
         Availability_G: Decimal;
-        SuggestedRetailPrice_G: Decimal;
         UnitPrice_G: Decimal;
         ColourText_G: Text[60];
 
+    /// <summary>
+    /// UpdateFilters.
+    /// </summary>
+    /// <param name="SearchTable_PT">VAR Record "BET FN Item Search".</param>
     procedure UpdateFilters(var SearchTable_PT: Record "BET FN Item Search")
     var
         SeasonColour_LT: Record "BET FN Season Colour";
@@ -172,7 +169,7 @@ page 5407522 "BET FN Item Search Vrnts FactB"
                             SeasonColourFilter_L := SeasonColour_LT."Colour Code";
                             First_L := false;
                         end else
-                            SeasonColourFilter_L := SeasonColourFilter_L + '|' + SeasonColour_LT."Colour Code";
+                            SeasonColourFilter_L := CopyStr(SeasonColourFilter_L + '|' + SeasonColour_LT."Colour Code", 1, MaxStrLen(SeasonColourFilter_L));
                     until SeasonColour_LT.Next() = 0;
                 Rec.SetFilter("BET FN Colour", SeasonColourFilter_L);
             end;
@@ -181,18 +178,30 @@ page 5407522 "BET FN Item Search Vrnts FactB"
         CurrPage.Update();
     end;
 
+    /// <summary>
+    /// SetCalcInventory.
+    /// </summary>
+    /// <param name="SetCalc_P">Boolean.</param>
     procedure SetCalcInventory(SetCalc_P: Boolean)
     begin
         InventoryVisible_G := SetCalc_P;
         CurrPage.Update(false);
     end;
 
+    /// <summary>
+    /// SetCalcAvail.
+    /// </summary>
+    /// <param name="CalcAvail_P">Boolean.</param>
     procedure SetCalcAvail(CalcAvail_P: Boolean)
     begin
         CalcAvailability_G := CalcAvail_P;
         AvailCtrlVisible_G := CalcAvail_P;
     end;
 
+    /// <summary>
+    /// CalcPrice.
+    /// </summary>
+    /// <param name="ItemVariant_PT">VAR Record "Item Variant".</param>
     procedure CalcPrice(var ItemVariant_PT: Record "Item Variant")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -207,10 +216,9 @@ page 5407522 "BET FN Item Search Vrnts FactB"
                                               FashionSetup_LT."Retail Price Group",
                                               WorkDate());
         UnitPrice_G := TempSalesLine_LTT."Unit Price";
-        SuggestedRetailPrice_G := TempSalesLine_LTT."BET FN Suggested Retail Price";
     end;
 
-    local procedure CalcAvail(ItemVariant_PT: Record "Item Variant")
+    local procedure CalcAvail()
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     // ItemSearch_LT: Record "Item Search";
@@ -235,6 +243,10 @@ page 5407522 "BET FN Item Search Vrnts FactB"
         exit(false);
     end;
 
+    /// <summary>
+    /// SetCurrIndentation.
+    /// </summary>
+    /// <param name="CurrIndentation">Boolean.</param>
     procedure SetCurrIndentation(CurrIndentation: Boolean)
     begin
         TempItemVariant_GTT.Reset();

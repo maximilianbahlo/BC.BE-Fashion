@@ -292,7 +292,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
 
             trigger OnValidate()
             begin
-                UpdateSalesLines(FieldCaption("BET FN Whole Discount Pctg"), false);
+                UpdateSalesLines(CopyStr(FieldCaption("BET FN Whole Discount Pctg"), 1, 100), false);
             end;
         }
         field(5079264; "BET FN Value Date Days"; Integer)
@@ -376,7 +376,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
                         SalesHeaderFunctions_LC.ErrorIfSalesLinesExist_FN(Rec, FieldCaption("BET FN Order Type Variable"), StrSubstNo(OrderTypeRequiresInventoryCheckErr, "BET FN Order Type Variable"));
                 // ...BEDAV SF 22.04.15
 
-                UpdateSalesLines(FieldCaption("BET FN Order Type Variable"), false);
+                UpdateSalesLines(CopyStr(FieldCaption("BET FN Order Type Variable"), 1, 100), false);
             end;
         }
         #region [receiving-address]
@@ -549,7 +549,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
                 end;
 
                 if UpdateSalesLines then
-                    UpdateSalesLines(FieldCaption("BET FN Agent No"), false);
+                    UpdateSalesLines(CopyStr(FieldCaption("BET FN Agent No"), 1, 100), false);
             end;
         }
         field(5079362; "BET FN Option Order"; Boolean)
@@ -559,7 +559,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
 
             trigger OnValidate()
             begin
-                UpdateSalesLines(FieldCaption("BET FN Option Order"), false);
+                UpdateSalesLines(CopyStr(FieldCaption("BET FN Option Order"), 1, 100), false);
             end;
         }
         field(5079363; "BET FN Option Order End Date"; Date)
@@ -569,7 +569,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
 
             trigger OnValidate()
             begin
-                UpdateSalesLines(FieldCaption("BET FN Option Order End Date"), false);
+                UpdateSalesLines(CopyStr(FieldCaption("BET FN Option Order End Date"), 1, 100), false);
             end;
         }
         field(5079364; "BET FN Customer Type"; Enum "BET FN Customer Type")
@@ -579,7 +579,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
 
             trigger OnValidate()
             begin
-                UpdateSalesLines(FieldCaption("BET FN Customer Type"), false);
+                UpdateSalesLines(CopyStr(FieldCaption("BET FN Customer Type"), 1, 100), false);
             end;
         }
         field(5079365; "BET FN Business Type"; Option)
@@ -592,7 +592,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
 
             trigger OnValidate()
             begin
-                UpdateSalesLines(FieldCaption("BET FN Business Type"), false);
+                UpdateSalesLines(CopyStr(FieldCaption("BET FN Business Type"), 1, 100), false);
             end;
         }
         field(5079366; "BET FN Order Type Fix"; Option)
@@ -607,7 +607,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
 
             trigger OnValidate()
             begin
-                UpdateSalesLines(FieldCaption("BET FN Order Type Fix"), false);
+                UpdateSalesLines(CopyStr(FieldCaption("BET FN Order Type Fix"), 1, 100), false);
             end;
         }
         field(5079376; "BET FN Priority"; Integer)

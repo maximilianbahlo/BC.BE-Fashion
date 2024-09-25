@@ -114,7 +114,7 @@ pageextension 5079252 "BET FN Copy Item Ext" extends "Copy Item"
 
     trigger OnClosePage()
     begin
-        Rec."BET FN Selected Variants Fltr" := CurrPage."BET FN CopyItemSubform".Page.GetSelectionFilter();
+        Rec."BET FN Selected Variants Fltr" := CopyStr(CurrPage."BET FN CopyItemSubform".Page.GetSelectionFilter(), 1, MaxStrLen(Rec."BET FN Selected Variants Fltr"));
     end;
 
     trigger OnAfterGetRecord()

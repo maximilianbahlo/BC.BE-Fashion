@@ -100,6 +100,9 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
                         Format(WarehouseSetup_LT."Receipt Posting Policy"::"Stop and show the first posting error"));
     end;
 
+    /// <summary>
+    /// ShowErrorForWrongPostingCodeunit.
+    /// </summary>
     procedure ShowErrorForWrongPostingCodeunit()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -112,6 +115,10 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
             Error(WrongCodeunitErr);
     end;
 
+    /// <summary>
+    /// LockSourceDocument.
+    /// </summary>
+    /// <param name="SourceHeader">Variant.</param>
     procedure LockSourceDocument(SourceHeader: Variant)
     var
         RecordRef: RecordRef;
@@ -125,6 +132,10 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
         if RecordRef.Find('=') then;
     end;
 
+    /// <summary>
+    /// ShowNoSuppressCommitError.
+    /// </summary>
+    /// <param name="SuppressCommit">Boolean.</param>
     procedure ShowNoSuppressCommitError(SuppressCommit: Boolean)
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -139,6 +150,9 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
             Error(NoSuppressCommitErr);
     end;
 
+    /// <summary>
+    /// CheckManualFNWhseRcptSubscriberPresent.
+    /// </summary>
     procedure CheckManualFNWhseRcptSubscriberPresent()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -161,6 +175,10 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
             Error(MissingManualEventSubscriberErr);
     end;
 
+    /// <summary>
+    /// GetAdditionalSourceDocuments.
+    /// </summary>
+    /// <param name="WhseReceiptLine">VAR Record "Warehouse Receipt Line".</param>
     procedure GetAdditionalSourceDocuments(var WhseReceiptLine: Record "Warehouse Receipt Line")
     var
         BETFNAdviceHeader: Record "BET FN Advice Header";
@@ -179,6 +197,11 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
         end;
     end;
 
+    /// <summary>
+    /// LockPurchaseLine.
+    /// </summary>
+    /// <param name="WhseRcptLine">VAR Record "Warehouse Receipt Line".</param>
+    /// <param name="PurchaseLine">VAR Record "Purchase Line".</param>
     procedure LockPurchaseLine(var WhseRcptLine: Record "Warehouse Receipt Line"; var PurchaseLine: Record "Purchase Line")
     var
         MoreThanOneXForOneYFoundErr: Label 'More than one %1 for one %2 found.', Comment = '%1 %2';
@@ -190,18 +213,32 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
         PurchaseLine.Find('='); // must exist
     end;
 
+    /// <summary>
+    /// LockSalesLine.
+    /// </summary>
+    /// <param name="WhseRcptLine">VAR Record "Warehouse Receipt Line".</param>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
     procedure LockSalesLine(var WhseRcptLine: Record "Warehouse Receipt Line"; var SalesLine: Record "Sales Line")
     begin
         SalesLine.LockTable();
         SalesLine.Find('='); // must exist
     end;
 
+    /// <summary>
+    /// LockTransferLine.
+    /// </summary>
+    /// <param name="WhseRcptLine">VAR Record "Warehouse Receipt Line".</param>
+    /// <param name="TransferLine">VAR Record "Transfer Line".</param>
     procedure LockTransferLine(var WhseRcptLine: Record "Warehouse Receipt Line"; var TransferLine: Record "Transfer Line")
     begin
         TransferLine.LockTable();
         TransferLine.Find('='); // must exist
     end;
 
+    /// <summary>
+    /// HandleAdditionalSourceTypesOnInitDocumentLines.
+    /// </summary>
+    /// <param name="WhseReceiptLine">VAR Record "Warehouse Receipt Line".</param>
     procedure HandleAdditionalSourceTypesOnInitDocumentLines(var WhseReceiptLine: Record "Warehouse Receipt Line")
     var
         BETFNAdviceLine: Record "BET FN Advice Line";
@@ -249,6 +286,16 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
         end;
     end;
 
+    /// <summary>
+    /// PostAdditionalSourceDocument.
+    /// </summary>
+    /// <param name="WhseRcptLine">VAR Record "Warehouse Receipt Line".</param>
+    /// <param name="PurchaseHeader">Record "Purchase Header".</param>
+    /// <param name="SalesHeader">Record "Sales Header".</param>
+    /// <param name="TransferHeader">Record "Transfer Header".</param>
+    /// <param name="CounterSourceDocOK">VAR Integer.</param>
+    /// <param name="HideValidationDialog">Boolean.</param>
+    /// <param name="IsHandled">VAR Boolean.</param>
     procedure PostAdditionalSourceDocument(var WhseRcptLine: Record "Warehouse Receipt Line"; PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header"; TransferHeader: Record "Transfer Header"; var CounterSourceDocOK: Integer; HideValidationDialog: Boolean; var IsHandled: Boolean)
     var
         BETFNAdviceHeader: Record "BET FN Advice Header";

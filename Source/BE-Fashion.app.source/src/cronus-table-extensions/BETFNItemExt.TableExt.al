@@ -205,7 +205,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
 
             trigger OnValidate()
             begin
-                OnAfterValidateNOSStartingDate(Rec, xRec, CurrFieldNo);
+                OnAfterValidateNOSStartingDate(Rec);
             end;
         }
         field(5079342; "BET FN NOS Ending Date"; Date)
@@ -215,7 +215,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
 
             trigger OnValidate()
             begin
-                OnAfterValidateNOSEndingDate(Rec, xRec, CurrFieldNo);
+                OnAfterValidateNOSEndingDate(Rec);
             end;
         }
         field(5079343; "BET FN NOS"; Boolean)
@@ -225,7 +225,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
 
             trigger OnValidate()
             begin
-                OnAfterValidateNOS(Rec, xRec, CurrFieldNo);
+                OnAfterValidateNOS(Rec);
             end;
         }
         #endregion [nos]
@@ -953,7 +953,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         CorrectionMgtItem_LC.CreateCorrectionEntryLineForMainWaregroup(Item, xItem, CurrentFieldNo);
     end;
 
-    local procedure OnAfterValidateNOSStartingDate(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
+    local procedure OnAfterValidateNOSStartingDate(var Item: Record Item)
     var
         ReplenishmentMgt_LC: Codeunit "BET FN Replenishment Mgt";
     begin
@@ -964,7 +964,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Item, Item.FieldNo("BET FN NOS Starting Date"));
     end;
 
-    local procedure OnAfterValidateNOSEndingDate(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
+    local procedure OnAfterValidateNOSEndingDate(var Item: Record Item)
     var
         ReplenishmentMgt_LC: Codeunit "BET FN Replenishment Mgt";
     begin
@@ -975,7 +975,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         ReplenishmentMgt_LC.UpdateColourAssignedFromItem(Item, Item.FieldNo("BET FN NOS Ending Date"));
     end;
 
-    local procedure OnAfterValidateNOS(var Item: Record Item; var xItem: Record Item; CurrentFieldNo: Integer)
+    local procedure OnAfterValidateNOS(var Item: Record Item)
     var
         ReplenishmentMgt_LC: Codeunit "BET FN Replenishment Mgt";
     begin

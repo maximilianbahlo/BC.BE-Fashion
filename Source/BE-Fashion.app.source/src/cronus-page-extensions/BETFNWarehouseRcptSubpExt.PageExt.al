@@ -183,9 +183,19 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
             }
         }
     }
+    trigger OnOpenPage()
+    begin
+        // [licensing]
+        CheckLicence();
+    end;
+
     var
         IsQSQuantEditable: Boolean;
 
+    /// <summary>
+    /// BETFNSetQSQuantEditable.
+    /// </summary>
+    /// <param name="QSQuantEditable_P">Boolean.</param>
     procedure BETFNSetQSQuantEditable(QSQuantEditable_P: Boolean)
     begin
         IsQSQuantEditable := QSQuantEditable_P;

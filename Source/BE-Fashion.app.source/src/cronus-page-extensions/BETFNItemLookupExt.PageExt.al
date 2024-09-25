@@ -16,6 +16,10 @@ pageextension 5079267 "BET FN Item Lookup Ext" extends "Item Lookup"
             }
         }
     }
+    /// <summary>
+    /// BETFN_GetSelectionFilterItemNo2.
+    /// </summary>
+    /// <returns>Return value of type Text.</returns>
     procedure BETFN_GetSelectionFilterItemNo2(): Text
     var
         Item: Record Item;
@@ -25,6 +29,10 @@ pageextension 5079267 "BET FN Item Lookup Ext" extends "Item Lookup"
         exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilterForItemNo2_FN(Item));
     end;
 
+    /// <summary>
+    /// BETFN_GetSelectionFilterVendorItemNo.
+    /// </summary>
+    /// <returns>Return value of type Text.</returns>
     procedure BETFN_GetSelectionFilterVendorItemNo(): Text
     var
         Item: Record Item;

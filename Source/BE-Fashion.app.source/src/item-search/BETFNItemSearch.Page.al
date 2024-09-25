@@ -443,9 +443,9 @@ page 5407520 "BET FN Item Search"
                     InventoryMatrix_LP.SetSkipPurchases(true);
                     InventoryMatrix_LP.SetOnlyItemWithInv(true);
                     if Rec.GetFilter("Colour Filter") <> '' then
-                        InventoryMatrix_LP.SetColourFilter(Rec.GetFilter("Colour Filter"));
+                        InventoryMatrix_LP.SetColourFilter(CopyStr(Rec.GetFilter("Colour Filter"), 1, 250));
                     if Rec.GetFilter("Size Run Filter") <> '' then
-                        InventoryMatrix_LP.SetSizeRunFilter(Rec.GetFilter("Size Run Filter"));
+                        InventoryMatrix_LP.SetSizeRunFilter(CopyStr(Rec.GetFilter("Size Run Filter"), 1, 250));
                     InventoryMatrix_LP.RunModal();
                 end;
             }
@@ -462,9 +462,9 @@ page 5407520 "BET FN Item Search"
                     Clear(AvailabilityMatrix_LP);
                     AvailabilityMatrix_LP.SetItemNoFilter(Rec."Item No.");
                     if Rec.GetFilter("Colour Filter") <> '' then
-                        AvailabilityMatrix_LP.SetColourFilter(Rec.GetFilter("Colour Filter"));
+                        AvailabilityMatrix_LP.SetColourFilter(CopyStr(Rec.GetFilter("Colour Filter"), 1, 35));
                     if Rec.GetFilter("Size Run Filter") <> '' then
-                        AvailabilityMatrix_LP.SetSizeRunFilter(Rec.GetFilter("Size Run Filter"));
+                        AvailabilityMatrix_LP.SetSizeRunFilter(CopyStr(Rec.GetFilter("Size Run Filter"), 1, 10));
                     AvailabilityMatrix_LP.Run();
                 end;
             }
@@ -649,36 +649,64 @@ page 5407520 "BET FN Item Search"
         CurrPage.Update(false);
     end;
 
+    /// <summary>
+    /// SetItemFilter.
+    /// </summary>
+    /// <param name="ItemFilter_P">Text[1024].</param>
     procedure SetItemFilter(ItemFilter_P: Text[1024])
     begin
-        ItemSearch_GT."Item No. Filter" := ItemFilter_P;
+        ItemSearch_GT."Item No. Filter" := CopyStr(ItemFilter_P, 1, MaxStrLen(ItemSearch_GT."Item No. Filter"));
     end;
 
+    /// <summary>
+    /// SetColourFilter.
+    /// </summary>
+    /// <param name="ColourFilter_P">Text[1024].</param>
     procedure SetColourFilter(ColourFilter_P: Text[1024])
     begin
-        ItemSearch_GT."Colour Filter" := ColourFilter_P;
+        ItemSearch_GT."Colour Filter" := CopyStr(ColourFilter_P, 1, MaxStrLen(ItemSearch_GT."Colour Filter"));
     end;
 
+    /// <summary>
+    /// SetCustFilter.
+    /// </summary>
+    /// <param name="CustFilter_P">Text[1024].</param>
     procedure SetCustFilter(CustFilter_P: Text[1024])
     begin
-        ItemSearch_GT."Customer No. Filter" := CustFilter_P;
+        ItemSearch_GT."Customer No. Filter" := CopyStr(CustFilter_P, 1, MaxStrLen(ItemSearch_GT."Customer No. Filter"));
     end;
 
+    /// <summary>
+    /// SetVendFilter.
+    /// </summary>
+    /// <param name="VendFilter_P">Text[1024].</param>
     procedure SetVendFilter(VendFilter_P: Text[1024])
     begin
-        ItemSearch_GT."Vendor No. Filter" := VendFilter_P;
+        ItemSearch_GT."Vendor No. Filter" := CopyStr(VendFilter_P, 1, MaxStrLen(ItemSearch_GT."Vendor No. Filter"));
     end;
 
+    /// <summary>
+    /// SetThemeFilter.
+    /// </summary>
+    /// <param name="ThemeFilter_P">Text[1024].</param>
     procedure SetThemeFilter(ThemeFilter_P: Text[1024])
     begin
-        ItemSearch_GT."Main Collection Filter" := ThemeFilter_P;
+        ItemSearch_GT."Main Collection Filter" := CopyStr(ThemeFilter_P, 1, MaxStrLen(ItemSearch_GT."Main Collection Filter"));
     end;
 
+    /// <summary>
+    /// SetOnlyWithInventory.
+    /// </summary>
+    /// <param name="OnlyWithInventory_P">Boolean.</param>
     procedure SetOnlyWithInventory(OnlyWithInventory_P: Boolean)
     begin
         OnlyWithInventory_G := OnlyWithInventory_P;
     end;
 
+    /// <summary>
+    /// GetSelectedItemNo.
+    /// </summary>
+    /// <returns>Return value of type Code[20].</returns>
     procedure GetSelectedItemNo(): Code[20]
     begin
         exit(Rec."Item No.");

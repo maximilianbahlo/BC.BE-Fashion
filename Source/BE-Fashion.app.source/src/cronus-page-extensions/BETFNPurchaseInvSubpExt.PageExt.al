@@ -117,6 +117,9 @@ pageextension 5079392 "BET FN Purchase Inv Subp Ext" extends "Purch. Invoice Sub
         }
     }
 
+    /// <summary>
+    /// BETFNShowIDNREntries.
+    /// </summary>
     procedure BETFNShowIDNREntries()
     var
         RE_LT: Record "Reservation Entry";

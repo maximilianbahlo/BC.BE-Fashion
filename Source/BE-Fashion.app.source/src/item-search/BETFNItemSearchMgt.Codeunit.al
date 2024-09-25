@@ -18,6 +18,11 @@ codeunit 5079232 "BET FN Item Search Mgt."
         StepLbl: Label 'Step';
         SearchOption_G: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen";
 
+    /// <summary>
+    /// GetCustomers.
+    /// </summary>
+    /// <param name="SearchTable_PT">VAR Record "BET FN Item Search".</param>
+    /// <param name="RelatedCustomers_PT">VAR Record "BET FN Related Customers Buf".</param>
     procedure GetCustomers(var SearchTable_PT: Record "BET FN Item Search"; var RelatedCustomers_PT: Record "BET FN Related Customers Buf")
     var
         SalesInvLine_LT: Record "Sales Invoice Line";
@@ -86,6 +91,11 @@ codeunit 5079232 "BET FN Item Search Mgt."
             until SalesInvLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// GetOrders.
+    /// </summary>
+    /// <param name="SearchTable_PT">VAR Record "BET FN Item Search".</param>
+    /// <param name="RelatedOrders_PT">VAR Record "BET FN Related Sales Order Buf".</param>
     procedure GetOrders(var SearchTable_PT: Record "BET FN Item Search"; var RelatedOrders_PT: Record "BET FN Related Sales Order Buf")
     var
         SalesHeader_LT: Record "Sales Header";
@@ -143,6 +153,10 @@ codeunit 5079232 "BET FN Item Search Mgt."
             until SalesLine_LT.Next() = 0;
     end;
 
+    /// <summary>
+    /// ItemSearch.
+    /// </summary>
+    /// <param name="SearchTable_PT">VAR Record "BET FN Item Search".</param>
     procedure ItemSearch(var SearchTable_PT: Record "BET FN Item Search")
     var
         SearchTable_LT: Record "BET FN Item Search";
@@ -161,11 +175,21 @@ codeunit 5079232 "BET FN Item Search Mgt."
         PreSearchItems(SearchTable_PT);
     end;
 
+    /// <summary>
+    /// SetOnlyWithInventory.
+    /// </summary>
+    /// <param name="SetOnlyWithInventory_P">Boolean.</param>
     procedure SetOnlyWithInventory(SetOnlyWithInventory_P: Boolean)
     begin
         OnlyWithInventory_G := SetOnlyWithInventory_P;
     end;
 
+    /// <summary>
+    /// SetSearchOptions.
+    /// </summary>
+    /// <param name="SearchOption_P">Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen".</param>
+    /// <param name="ParaTallSmall_P">Code[10].</param>
+    /// <param name="MaxNoOfEntries_P">Integer.</param>
     procedure SetSearchOptions(SearchOption_P: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen"; ParaTallSmall_P: Code[10]; MaxNoOfEntries_P: Integer)
     begin
         SearchOption_G := SearchOption_P;
@@ -342,7 +366,7 @@ codeunit 5079232 "BET FN Item Search Mgt."
             SearchTable_PT.Init();
             SearchTable_PT."Item No." := Item_PT."No.";
             SearchTable_PT."No. 2" := Item_PT."No. 2";
-            SearchTable_PT."Vendor Item No." := Item_PT."Vendor Item No.";
+            SearchTable_PT."Vendor Item No." := CopyStr(Item_PT."Vendor Item No.", 1, MaxStrLen(SearchTable_PT."Vendor Item No."));
             SearchTable_PT."Vendor No." := Item_PT."Vendor No.";
             SearchTable_PT.Brand := Item_PT."BET FN Brand";
             SearchTable_PT."Item Category Code" := Item_PT."Item Category Code";
@@ -401,11 +425,11 @@ codeunit 5079232 "BET FN Item Search Mgt."
         if FilterString_P <> '' then
             case SearchOption_G of
                 0:
-                    exit(ParaTallSmall_G + FilterString_P);
+                    exit(CopyStr(ParaTallSmall_G + FilterString_P, 1, 1024));
                 1:
-                    exit(ParaTallSmall_G + FilterString_P + '*');
+                    exit(CopyStr(ParaTallSmall_G + FilterString_P + '*', 1, 1024));
                 2:
-                    exit(ParaTallSmall_G + '*' + FilterString_P + '*');
+                    exit(CopyStr(ParaTallSmall_G + '*' + FilterString_P + '*', 1, 1024));
             end;
     end;
 
@@ -417,37 +441,37 @@ codeunit 5079232 "BET FN Item Search Mgt."
         Item_LT.Reset();
 
         if SearchTable_PT.GetFilter("Item No. Filter") <> '' then
-            Item_LT.SetFilter("No.", GetFilterString(SearchTable_PT.GetFilter("Item No. Filter")));
+            Item_LT.SetFilter("No.", GetFilterString(CopyStr(SearchTable_PT.GetFilter("Item No. Filter"), 1, 1024)));
 
         if SearchTable_PT.GetFilter("Item No. 2 Filter") <> '' then
-            Item_LT.SetFilter("No. 2", GetFilterString(SearchTable_PT.GetFilter("Item No. 2 Filter")));
+            Item_LT.SetFilter("No. 2", GetFilterString(CopyStr(SearchTable_PT.GetFilter("Item No. 2 Filter"), 1, 1024)));
 
         if SearchTable_PT.GetFilter("Vendor Item No. Filter") <> '' then
-            Item_LT.SetFilter("Vendor Item No.", GetFilterString(SearchTable_PT.GetFilter("Vendor Item No. Filter")));
+            Item_LT.SetFilter("Vendor Item No.", GetFilterString(CopyStr(SearchTable_PT.GetFilter("Vendor Item No. Filter"), 1, 1024)));
 
         if SearchTable_PT.GetFilter("Vendor No. Filter") <> '' then
-            Item_LT.SetFilter("Vendor No.", GetFilterString(SearchTable_PT.GetFilter("Vendor No. Filter")));
+            Item_LT.SetFilter("Vendor No.", GetFilterString(CopyStr(SearchTable_PT.GetFilter("Vendor No. Filter"), 1, 1024)));
 
         if SearchTable_PT.GetFilter("Season Code Filter") <> '' then
-            Item_LT.SetFilter("BET FN Season", GetFilterString(SearchTable_PT.GetFilter("Season Code Filter")));
+            Item_LT.SetFilter("BET FN Season", GetFilterString(CopyStr(SearchTable_PT.GetFilter("Season Code Filter"), 1, 1024)));
 
         if SearchTable_PT.GetFilter("Collection No. Filter") <> '' then
-            Item_LT.SetFilter("BET FN Collection", GetFilterString(SearchTable_PT.GetFilter("Collection No. Filter")));
+            Item_LT.SetFilter("BET FN Collection", GetFilterString(CopyStr(SearchTable_PT.GetFilter("Collection No. Filter"), 1, 1024)));
 
         if SearchTable_PT.GetFilter("Brand Filter") <> '' then
-            Item_LT.SetFilter("BET FN Brand", GetFilterString(SearchTable_PT.GetFilter("Brand Filter")));
+            Item_LT.SetFilter("BET FN Brand", GetFilterString(CopyStr(SearchTable_PT.GetFilter("Brand Filter"), 1, 1024)));
 
         if SearchTable_PT.GetFilter("Item Category Filter") <> '' then
-            Item_LT.SetFilter("Item Category Code", GetFilterString(SearchTable_PT.GetFilter("Item Category Filter")));
+            Item_LT.SetFilter("Item Category Code", GetFilterString(CopyStr(SearchTable_PT.GetFilter("Item Category Filter"), 1, 1024)));
 
         if SearchTable_PT.GetFilter("Main Waregroup Filter") <> '' then
-            Item_LT.SetFilter("BET FN Main Waregroup", GetFilterString(SearchTable_PT.GetFilter("Main Waregroup Filter")));
+            Item_LT.SetFilter("BET FN Main Waregroup", GetFilterString(CopyStr(SearchTable_PT.GetFilter("Main Waregroup Filter"), 1, 1024)));
 
         if SearchTable_PT.GetFilter("Division Filter") <> '' then
-            Item_LT.SetFilter("BET FN Division", GetFilterString(SearchTable_PT.GetFilter("Division Filter")));
+            Item_LT.SetFilter("BET FN Division", GetFilterString(CopyStr(SearchTable_PT.GetFilter("Division Filter"), 1, 1024)));
 
         if SearchTable_PT.GetFilter("Item Description Filter") <> '' then
-            Item_LT.SetFilter(Description, GetFilterString(SearchTable_PT.GetFilter("Item Description Filter")));
+            Item_LT.SetFilter(Description, GetFilterString(CopyStr(SearchTable_PT.GetFilter("Item Description Filter"), 1, 1024)));
 
         OnAfterItemFilter(SearchTable_PT, Item_LT, SearchOption_G);
 
@@ -538,6 +562,11 @@ codeunit 5079232 "BET FN Item Search Mgt."
         Page.Run(Page::"BET FN Label Print Job", BETFNLabelPrintJobHeader);
     end;
 
+    /// <summary>
+    /// CreateTransferOrder.
+    /// </summary>
+    /// <param name="BETFNItemSearch">Temporary VAR Record "BET FN Item Search".</param>
+    /// <param name="TransferFromLocationCode">Code[10].</param>
     procedure CreateTransferOrder(var BETFNItemSearch: Record "BET FN Item Search" temporary; TransferFromLocationCode: Code[10])
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -612,7 +641,6 @@ codeunit 5079232 "BET FN Item Search Mgt."
         MyNotification.Message := StrSubstNo(DocCreatedMsg, BETFNLabelPrintJobHeader.TableCaption(), DocumentNo);
         MyNotification.Send();
     end;
-
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterItemFilter(var BETFNItemSearch: Record "BET FN Item Search"; var Item: Record Item; SearchOption: Integer)

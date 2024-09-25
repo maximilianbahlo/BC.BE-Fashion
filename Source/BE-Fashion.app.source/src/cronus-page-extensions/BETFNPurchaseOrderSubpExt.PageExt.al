@@ -646,6 +646,9 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         BETFNShowVendorColours: Boolean;
         ShowOvershippingFields: Boolean;
 
+    /// <summary>
+    /// BETFNCreateItem.
+    /// </summary>
     procedure BETFNCreateItem()
     var
         Item: Record Item;
@@ -688,6 +691,9 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         end;
     end;
 
+    /// <summary>
+    /// TakePicture.
+    /// </summary>
     [Obsolete('#25904 Pending removal - replaced by procedure BETFNTakePicture', '22.1')]
     procedure TakePicture()
     var
@@ -695,7 +701,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         PurchaseLine: Record "Purchase Line";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
         MyNotification: Notification;
-        ExternalDocumentErrorLbl: Label 'No external documents can be created for table %1. Please add the table in the external documents setup.';
+        ExternalDocumentErrorLbl: Label 'No external documents can be created for table %1. Please add the table in the external documents setup.', Comment = '%1';
     begin
         if not BETFNFashionDocSrcTabs.Get(Database::"Purchase Line") then begin
             MyNotification.Message := StrSubstNo(ExternalDocumentErrorLbl, PurchaseLine.TableCaption);
@@ -708,13 +714,16 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         end;
     end;
 
+    /// <summary>
+    /// BETFNTakePicture.
+    /// </summary>
     procedure BETFNTakePicture()
     var
         BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
         PurchaseLine: Record "Purchase Line";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
         MyNotification: Notification;
-        ExternalDocumentErrorLbl: Label 'No external documents can be created for table %1. Please add the table in the external documents setup.';
+        ExternalDocumentErrorLbl: Label 'No external documents can be created for table %1. Please add the table in the external documents setup.', Comment = '%1';
     begin
         if not BETFNFashionDocSrcTabs.Get(Database::"Purchase Line") then begin
             MyNotification.Message := StrSubstNo(ExternalDocumentErrorLbl, PurchaseLine.TableCaption);
@@ -727,6 +736,9 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         end;
     end;
 
+    /// <summary>
+    /// BETFNCallPurchaseLineMatrix.
+    /// </summary>
     procedure BETFNCallPurchaseLineMatrix()
     var
         Vendor: Record Vendor;
@@ -744,6 +756,9 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         CurrPage.Update();  // BEDAV USC
     end;
 
+    /// <summary>
+    /// BETFNShowIDNREntries.
+    /// </summary>
     procedure BETFNShowIDNREntries()
     var
         ReservationEntry_LT: Record "Reservation Entry";
@@ -769,6 +784,9 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         Page.RunModal(Page::"BET FN ID No Reserv Entrs", ReservationEntry_LT);
     end;
 
+    /// <summary>
+    /// BETFNDefNewVendorItem.
+    /// </summary>
     procedure BETFNDefNewVendorItem()
     var
         ConfirmManagement: Codeunit "Confirm Management";
@@ -803,6 +821,10 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         BETFNPurchLineMatrixLot.RunModal();
     end;
 
+    /// <summary>
+    /// BETFNCancelSelectedLines.
+    /// </summary>
+    /// <param name="IsCancel_P">Boolean.</param>
     procedure BETFNCancelSelectedLines(IsCancel_P: Boolean)
     var
         CancelReasonCode_LT: Record "BET FN Cancel Reason";
@@ -870,6 +892,10 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         // ..BEDAV USC 05.11.15
     end;
 
+    /// <summary>
+    /// BETFNGetOrderLines.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">Record "Purchase Line".</param>
     procedure BETFNGetOrderLines(PurchaseLine_PT: Record "Purchase Line")
     var
         PurchLinSel_LP: Page "BET FN Purchase Lines Selctn";

@@ -1,3 +1,6 @@
+/// <summary>
+/// Codeunit BET FN C8510 OverReceiptMgt EH (ID 5079476).
+/// </summary>
 codeunit 5079476 "BET FN C8510 OverReceiptMgt EH"
 {
     trigger OnRun()

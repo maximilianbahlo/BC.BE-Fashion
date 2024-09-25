@@ -14,7 +14,7 @@ codeunit 5407848 "BET FN T5071CampaignEH"
     begin
         // [retail-action]
         RetailActionMgt_LC.TestStatusOpen_CA(Rec);
-        RetailActionMgt_LC.UpdateRetailActionLinesFromCampaign(Rec, Rec.FieldCaption("BET FN Action Reduction Pctg"));
+        RetailActionMgt_LC.UpdateRetailActionLinesFromCampaign(Rec, CopyStr(Rec.FieldCaption("BET FN Action Reduction Pctg"), 1, 30));
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Campaign, OnAfterValidateEvent, 'BET FN Rounded Prices', false, false)]
@@ -24,7 +24,7 @@ codeunit 5407848 "BET FN T5071CampaignEH"
     begin
         // [retail-action]
         RetailActionMgt_LC.TestStatusOpen_CA(Rec);
-        RetailActionMgt_LC.UpdateRetailActionLinesFromCampaign(Rec, Rec.FieldCaption("BET FN Rounded Prices"));
+        RetailActionMgt_LC.UpdateRetailActionLinesFromCampaign(Rec, CopyStr(Rec.FieldCaption("BET FN Rounded Prices"), 1, 30));
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Campaign, OnAfterValidateEvent, 'BET FN Action Price Type', false, false)]
@@ -34,7 +34,7 @@ codeunit 5407848 "BET FN T5071CampaignEH"
     begin
         // [retail-action]
         RetailActionMgt_LC.TestStatusOpen_CA(Rec);
-        RetailActionMgt_LC.UpdateRetailActionLinesFromCampaign(Rec, Rec.FieldCaption("BET FN Action Price Type"));
+        RetailActionMgt_LC.UpdateRetailActionLinesFromCampaign(Rec, CopyStr(Rec.FieldCaption("BET FN Action Price Type"), 1, 30));
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Campaign, OnAfterValidateEvent, 'Starting Date', false, false)]
@@ -44,8 +44,8 @@ codeunit 5407848 "BET FN T5071CampaignEH"
     begin
         // [retail-action]
         RetailActionMgt_LC.TestStatusOpen_CA(Rec);
-        RetailActionMgt_LC.UpdateRetailActionLinesFromCampaign(Rec, Rec.FieldCaption("Starting Date"));
-        RetailActionMgt_LC.UpdateCampaignLocSchedFromCampaign(Rec, Rec.FieldCaption("Starting Date"));
+        RetailActionMgt_LC.UpdateRetailActionLinesFromCampaign(Rec, CopyStr(Rec.FieldCaption("Starting Date"), 1, 30));
+        RetailActionMgt_LC.UpdateCampaignLocSchedFromCampaign(Rec, CopyStr(Rec.FieldCaption("Starting Date"), 1, 30));
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Campaign, OnAfterValidateEvent, 'Ending Date', false, false)]
@@ -55,7 +55,7 @@ codeunit 5407848 "BET FN T5071CampaignEH"
     begin
         // [retail-action]
         RetailActionMgt_LC.TestStatusOpen_CA(Rec);
-        RetailActionMgt_LC.UpdateRetailActionLinesFromCampaign(Rec, Rec.FieldCaption("Ending Date"));
+        RetailActionMgt_LC.UpdateRetailActionLinesFromCampaign(Rec, CopyStr(Rec.FieldCaption("Ending Date"), 1, 30));
         RetailActionMgt_LC.UpdateCampaignLocSchedFromCampaign(Rec, Rec.FieldCaption("Ending Date"));
     end;
 

@@ -92,12 +92,10 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
     begin
         ShowWhseMovRequests_G := (Rec.Type = Rec.Type::Movement) and (Rec."BET FN Process Type" = Rec."BET FN Process Type"::"Whse. Replenishment");
         EditWhseMovRequests_G := ShowWhseMovRequests_G and (Rec."BET FN Warehouse Rplnsht No" = '');
-        ShowWhsePickRequests_G := (Rec.Type = Rec.Type::Movement) and (Rec."BET FN Process Type" = Rec."BET FN Process Type"::Pick);
         CurrPage.Update(false);
     end;
 
     var
         EditWhseMovRequests_G: Boolean;
         ShowWhseMovRequests_G: Boolean;
-        ShowWhsePickRequests_G: Boolean;
 }

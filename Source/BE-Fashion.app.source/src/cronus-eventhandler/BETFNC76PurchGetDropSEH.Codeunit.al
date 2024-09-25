@@ -1,3 +1,6 @@
+/// <summary>
+/// Codeunit BET FN C76PurchGetDropSEH (ID 5079372).
+/// </summary>
 codeunit 5079372 "BET FN C76PurchGetDropSEH"
 {
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Get Drop Shpt.", OnCodeOnBeforeSelectSalesHeader, '', false, false)]

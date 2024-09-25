@@ -263,7 +263,6 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, 'Location Code', false, false)]
     local procedure OnAfterValidateLocationCode_FN(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     var
-        DimensionMgtFunctions_LC: Codeunit "BET FN Dimension Mgt Funcs";
         InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
     begin
@@ -465,7 +464,7 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
         BETFNUnitCostMgt: Codeunit "BET FN Unit Cost Mgt.";
     begin
         if BETFNUnitCostMgt.GetFNUnitCost(PurchaseLine."No.",
-                                        PurchaseLine."BET FN Colour",
+                                        CopyStr(PurchaseLine."BET FN Colour", 1, 20),
                                         PurchaseLine."Variant Code",
                                         PurchaseLine."Order Date",
                                         PurchaseLine."BET FN Order Season",

@@ -744,12 +744,10 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             trigger OnValidate()
             var
                 Item_LT: Record Item;
-                CurrFieldNo_L: Integer;
                 NoIsNotUniqueErr: Label 'No. 2 is not unique.';
             begin
                 // Fashion WHS...
                 if "BET FN Item No 2" <> '' then begin
-                    CurrFieldNo_L := CurrFieldNo;
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
                     Item_LT.SetRange("No. 2", "BET FN Item No 2");

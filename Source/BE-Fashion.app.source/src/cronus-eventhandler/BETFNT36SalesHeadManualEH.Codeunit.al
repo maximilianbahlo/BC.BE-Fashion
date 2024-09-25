@@ -1,3 +1,6 @@
+/// <summary>
+/// Codeunit BET FN T36 SalesHead Manual EH (ID 5079355).
+/// </summary>
 codeunit 5079355 "BET FN T36 SalesHead Manual EH"
 {
     EventSubscriberInstance = Manual;
@@ -8,6 +11,10 @@ codeunit 5079355 "BET FN T36 SalesHead Manual EH"
         SetNoSeriesCodeForSalesHeader(NoSeriesCode);
     end;
 
+    /// <summary>
+    /// SetNoSeriesCode.
+    /// </summary>
+    /// <param name="NoSeriesCode">Code[20].</param>
     procedure SetNoSeriesCode(NoSeriesCode: Code[20])
     begin
         GlobalNoSeriesCode := NoSeriesCode;

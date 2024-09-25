@@ -107,7 +107,7 @@ page 5407521 "BET FN Item Search EAN FactBox"
             CalcInv(Rec);
 
         if CalcAvailability_G then
-            CalcAvail(Rec);
+            CalcAvail();
     end;
 
     var
@@ -120,6 +120,10 @@ page 5407521 "BET FN Item Search EAN FactBox"
         CentralWhseInv_G: Decimal;
         TotalInv_G: Decimal;
 
+    /// <summary>
+    /// UpdateFilters.
+    /// </summary>
+    /// <param name="SearchTable_PT">VAR Record "BET FN Item Search".</param>
     procedure UpdateFilters(var SearchTable_PT: Record "BET FN Item Search")
     begin
         Rec.Reset();
@@ -136,6 +140,10 @@ page 5407521 "BET FN Item Search EAN FactBox"
         CurrPage.Update();
     end;
 
+    /// <summary>
+    /// SetCalcInv.
+    /// </summary>
+    /// <param name="CalcInv_P">Boolean.</param>
     procedure SetCalcInv(CalcInv_P: Boolean)
     begin
         CalcInventory_G := CalcInv_P;
@@ -143,6 +151,10 @@ page 5407521 "BET FN Item Search EAN FactBox"
         CentralWhseInv_CtrlVisible := CalcInv_P;
     end;
 
+    /// <summary>
+    /// SetCalcAvail.
+    /// </summary>
+    /// <param name="CalcAvail_P">Boolean.</param>
     procedure SetCalcAvail(CalcAvail_P: Boolean)
     begin
         CalcAvailability_G := CalcAvail_P;
@@ -175,7 +187,7 @@ page 5407521 "BET FN Item Search EAN FactBox"
         end;
     end;
 
-    local procedure CalcAvail(EAN_PT: Record "BET FN EAN")
+    local procedure CalcAvail()
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     // ItemVariant_LT: Record "Item Variant";

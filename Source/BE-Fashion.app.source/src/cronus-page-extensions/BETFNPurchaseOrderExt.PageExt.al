@@ -987,6 +987,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
         ShowAllColours_G: Boolean;
         ShowExpRecDateMandatory: Boolean;
 
+    /// <summary>
+    /// BETFNGetQuoteLines.
+    /// </summary>
+    /// <param name="PurchaseHeader_PT">Record "Purchase Header".</param>
     procedure BETFNGetQuoteLines(PurchaseHeader_PT: Record "Purchase Header")
     var
         PurchLinSel_LP: Page "BET FN Purchase Lines Selctn";
