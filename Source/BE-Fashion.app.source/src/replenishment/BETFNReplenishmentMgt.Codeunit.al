@@ -391,7 +391,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                                         NOSSalesEntryToReplenish_LT.SetRange("Location Code", ReplenishmentLocations_LT."Location Code");
                                         NOSSalesEntryToReplenish_LT.SetRange("In Replenishment No.", '');
                                         if not NOSSalesEntryToReplenish_LT.IsEmpty() then begin
-                                            NOSSalesEntryToReplenish_LT.LockTable();
                                             NOSSalesEntryToReplenish_LT.FindSet(true);
                                             repeat
                                                 NextLineNo_L := NextLineNo_L + 10000;
@@ -479,6 +478,8 @@ codeunit 5079327 "BET FN Replenishment Mgt"
             ReplenishmentLineBuffer_PT.Insert(true);
         end;
     end;
+
+    #region CalcValues
 
     procedure GetInventoryQty(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]; Company_P: Text): Decimal
     var
@@ -694,7 +695,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         NOSSalesEntryToReplenish_LT.SetRange("Item No.", ItemNo_P);
         NOSSalesEntryToReplenish_LT.SetRange("Variant Code", VariantCode_P);
         NOSSalesEntryToReplenish_LT.SetRange("Location Code", LocationCode_P);
-        NOSSalesEntryToReplenish_LT.LockTable();
+        NOSSalesEntryToReplenish_LT.ReadIsolation(IsolationLevel::UpdLock)
         //nur wenn letzte Mengen nicht bereits in Beleg übernommen worden, diese Mengen berücksichtigen
         if NOSSalesEntryToReplenish_LT.FindLast() then
             if NOSSalesEntryToReplenish_LT."In Replenishment No." = '' then begin
@@ -704,6 +705,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                 exit(NOSSalesEntryToReplenish_LT.Quantity);
             end;
     end;
+
+    #endregion
+    #region CreateDocuments
 
     procedure CreateDocuments(var ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; AskConfirm_P: Boolean)
     var
@@ -873,7 +877,8 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         if ReplenishmentHeader_PT."Delete after Processing" then begin
             ReplenishmentLine_LT.Reset();
             ReplenishmentLine_LT.SetRange("Document No.", ReplenishmentHeader_PT."No.");
-            ReplenishmentLine_LT.DeleteAll();
+            if not ReplenishmentLine_LT.IsEmpty then
+                ReplenishmentLine_LT.DeleteAll();
         end else begin
             ReplenishmentHeader_PT.Validate("Documents Created", true);
             ReplenishmentHeader_PT.Modify();
@@ -1162,7 +1167,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         SalesLine.SetRange("Variant Code", BETFNReplenishmentLine."Variant Code");
         if not SalesLine.FindFirst() then begin
             SalesLine.Reset();
-            SalesLine.LockTable();
+            SalesLine.ReadIsolation(IsolationLevel::UpdLock);
             SalesLine.SetRange("Document Type", SalesHeader."Document Type");
             SalesLine.SetRange("Document No.", SalesHeader."No.");
             if SalesLine.FindLast() then
@@ -1195,6 +1200,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         OnAfterModifySalesLine(BETFNReplenishmentLine, SalesHeader, SalesLine);
     end;
 
+    #endregion
+    #region General
+
     procedure CheckStartEndDate(StartingDate_P: Date; EndingDate_P: Date)
     var
         EndingDateLessThanStartingDateErr: Label 'Ending Date is less than Starting Date.';
@@ -1217,6 +1225,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
         ColoursAssigned_LT.Reset();
         ColoursAssigned_LT.SetRange("Item No.", Item_PT."No.");
+
+        if ColoursAssigned_LT.IsEmpty() then
+            exit;
 
         case FieldNo_P of
             Item_PT.FieldNo("BET FN NOS"):
@@ -1257,8 +1268,8 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                 exit;
         end;
 
-        NOSSalesEntryToReplenish_LT.LockTable();
         NOSSalesEntryToReplenish_LT.Reset();
+        NOSSalesEntryToReplenish_LT.ReadIsolation(IsolationLevel::UpdLock);
         if NOSSalesEntryToReplenish_LT.FindLast() then
             NextEntryNo_L := NOSSalesEntryToReplenish_LT."Entry No." + 1
         else
@@ -1313,7 +1324,8 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         // Delete Replenishment Locations
         ReplenishmentLocations_LT.Reset();
         ReplenishmentLocations_LT.SetRange("Location Code", Location_PT.Code);
-        ReplenishmentLocations_LT.DeleteAll(true);
+        if not ReplenishmentLocations_LT.IsEmpty then
+            ReplenishmentLocations_LT.DeleteAll(true);
     end;
 
     procedure DeleteNOSCorrectionFactors(var Location_PT: Record Location)
@@ -1323,8 +1335,12 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         // Delete NOS Correction Factors
         NOSCorrectionFactor_LT.Reset();
         NOSCorrectionFactor_LT.SetRange("Location Code", Location_PT.Code);
-        NOSCorrectionFactor_LT.DeleteAll();
+        if not NOSCorrectionFactor_LT.IsEmpty then
+            NOSCorrectionFactor_LT.DeleteAll();
     end;
+
+    #endregion
+    #region events
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFindTransferCustomer_CreateSalesHeaderTransferCustomer(var Customer: Record Customer;
@@ -1546,4 +1562,6 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     local procedure OnBeforeCreatePurchaseLine(PurchaseHeader: Record "Purchase Header"; BETFNReplenishmentLine: Record "BET FN Replenishment Line"; var IsHandled: Boolean)
     begin
     end;
+
+    #endregion
 }
