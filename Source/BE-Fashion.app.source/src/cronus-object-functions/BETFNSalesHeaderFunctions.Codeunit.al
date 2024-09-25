@@ -109,15 +109,15 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-        if SalesLine_LT.Find('-') then
-            if ConfirmManagement.GetResponse(UpdatePurchaseLinesQst, true) then
-                repeat
-                    SalesLine_LT.Validate("Line Discount %", SalesHeader_PT."BET FN Whole Discount Pctg");
-                    SalesLine_LT.Modify();
-                until SalesLine_LT.Next() = 0
-            else
-                Error(DiscardChangesErr);
-
+        if SalesLine_LT.FindSet(true) then begin
+            if GuiAllowed then
+                if not ConfirmManagement.GetResponse(UpdatePurchaseLinesQst, true) then
+                    Error(DiscardChangesErr);
+            repeat
+                SalesLine_LT.Validate("Line Discount %", SalesHeader_PT."BET FN Whole Discount Pctg");
+                SalesLine_LT.Modify(false);
+            until SalesLine_LT.Next() = 0
+        end;
     end;
 
     /// <summary>
@@ -313,6 +313,8 @@ codeunit 5079400 "BET FN Sales Header Functions"
             Error(WrongDocumentTypeForPostingErr, Format(SalesHeader_PT."Document Type"));
 
         //SalesHeader_PT.SetRange("Document Type",SalesHeader_PT."Document Type"::Invoice);
+        if not GuiAllowed then
+            AskConfirm_P := false;
         if AskConfirm_P then
             if Print_P then
                 if not ConfirmManagement.GetResponse(StrSubstNo(PostAndPrintMarkedQst, SalesHeader_PT.Count(), Format(SalesHeader_PT."Document Type")), false) then
@@ -326,11 +328,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
             Clear(SalesPostPrint_LC);
             Clear(BETFNSalesPostingFunctions);
             BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader_PT);
-            Commit();
+            Commit();   // TODO make FN great again
 
             if Print_P then
                 SalesPostPrint_LC.GetReport(SalesHeader_PT);
-            Commit();
+            Commit();   // TODO make FN great again
         until SalesHeader_PT.Next() = 0;
     end;
 
@@ -399,7 +401,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
                 SalesLine_LT.SetRange("Return Receipt No.", '');
         end;
         if not SalesLine_LT.IsEmpty() then begin
-            SalesLine_LT.FindSet();
+            SalesLine_LT.FindSet(false);
             repeat
                 // BEDAV DAN 17.10.16 Beachten Service Artikel ..
                 Item_LT.Get(SalesLine_LT."No.");
@@ -438,15 +440,23 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="CustomText_P">Text.</param>
     procedure ErrorIfSalesLinesExist_FN(SalesHeader_PT: Record "Sales Header"; ChangedFieldName_P: Text; CustomText_P: Text)
     var
+        ErrInfo: ErrorInfo;
         SalesLinesExistErr: Label 'You can not change field %1 on the sales header, because sales lines exists.', Comment = '%1';
+        LineExistsLbl: Label 'Line exists';
     begin
         // beterna KWE 06.08.2019
         // Übernommen aus TAB36
         // BEDAV SF 22.04.15
         if CustomText_P <> '' then
             CustomText_P := '\\' + CustomText_P;
-        if SalesHeader_PT.SalesLinesExist() and not SalesHeader_PT.GetHideValidationDialog() then
-            Error(SalesLinesExistErr + CustomText_P, ChangedFieldName_P);
+        if SalesHeader_PT.SalesLinesExist() and not SalesHeader_PT.GetHideValidationDialog() then begin
+            Clear(ErrInfo);
+            ErrInfo.DataClassification(DataClassification::CustomerContent);
+            ErrInfo.ErrorType(ErrorType::Client);
+            ErrInfo.Title(LineExistsLbl);
+            ErrInfo.Message := StrSubstNo(SalesLinesExistErr + CustomText_P, ChangedFieldName_P);
+            Error(ErrInfo);
+        end;
     end;
 
     /// <summary>
@@ -488,7 +498,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
         if not SalesLine_LT.IsEmpty() then
-            SalesLine_LT.ModifyAll("BET FN Ship To Cntry Rgn Code", SalesHeader_PT."Ship-to Country/Region Code");
+            SalesLine_LT.ModifyAll("BET FN Ship To Cntry Rgn Code", SalesHeader_PT."Ship-to Country/Region Code", false);
 
     end;
 
@@ -553,9 +563,8 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
         SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        SalesLine_LT.LockTable();
         if not SalesLine_LT.IsEmpty() then
-            SalesLine_LT.ModifyAll("BET FN Ship To Code", SalesHeader_PT."Ship-to Code");
+            SalesLine_LT.ModifyAll("BET FN Ship To Code", SalesHeader_PT."Ship-to Code", false);
     end;
 
     /// <summary>
@@ -594,7 +603,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
     /// <param name="xSalesHeader_PT">VAR Record "Sales Header".</param>
     /// <param name="CurrFieldNo_P">Integer.</param>
-    procedure OnAfterValidateShadowLocationCustomer_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer);
+    procedure OnAfterValidateShadowLocationCustomer_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     var
         Customer: Record Customer;
         ShadowLocationCodeErr: Label 'Shadow location code must not be equal to the location code.', Comment = 'DEU=Schattenlagerort Code darf nicht gleich Lagerort Code sein.;ENU=Shadow must not be equal to the location code.';
@@ -635,7 +644,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
     /// <param name="xSalesHeader_PT">VAR Record "Sales Header".</param>
     /// <param name="CurrFieldNo_P">Integer.</param>
-    procedure OnAfterValidateShadowLocationCode_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer);
+    procedure OnAfterValidateShadowLocationCode_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     begin
         // beterna FD 27.01.2022
         if CurrFieldNo_P = SalesHeader_PT.FieldNo("BET FN Shadow Location Code") then
@@ -647,7 +656,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// </summary>
     /// <param name="SalesHeader_PT">VAR Record "Sales Header".</param>
     /// <param name="xSalesHeader_PT">VAR Record "Sales Header".</param>
-    procedure CheckTransferAndShadowCustomer(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header");
+    procedure CheckTransferAndShadowCustomer(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header")
     var
         ValueNotFalseErr: Label 'The value of the field "%1" of record "%2" must be false.', Comment = '%1 = Fieldcaption, %2 = RecordId';
     begin
@@ -1003,11 +1012,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
             repeat
                 SalesLine."BET FN Registered Quantity" := SalesLine.Quantity;
                 SalesLine.Validate(Quantity, 0);
-                SalesLine.Modify();
+                SalesLine.Modify(false);
             until SalesLine.Next() = 0;
 
         SalesHeader."BET FN Return Registered" := true;
-        SalesHeader.Modify();
+        SalesHeader.Modify(false);
     end;
 
     /// <summary>
