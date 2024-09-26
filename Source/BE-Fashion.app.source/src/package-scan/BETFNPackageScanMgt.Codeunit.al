@@ -370,6 +370,8 @@ codeunit 5079316 "BET FN Package Scan Mgt."
         end;
 
         BETFNPackageHeaderArchive.Modify();
+
+        OnAfterSetFlagOnPackageArchive(BETFNPackageHeaderArchive);
     end;
 
     /// <summary>
@@ -555,5 +557,10 @@ codeunit 5079316 "BET FN Package Scan Mgt."
             SalesInvoiceHeader.Get(SalesInvoiceLine."Document No.");
             Page.Run(Page::"Posted Sales Invoice", SalesInvoiceHeader);
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetFlagOnPackageArchive(var BETFNPackageHeaderArchive: Record "BET FN Package Header Archive")
+    begin
     end;
 }
