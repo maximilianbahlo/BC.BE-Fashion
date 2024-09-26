@@ -27,6 +27,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
         GotFashionICSetup: Boolean;
 
+    /// <summary>
+    /// CheckIfInboxTransIsSalesOrder.
+    /// </summary>
+    /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckIfInboxTransIsSalesOrder(ICInboxTransaction: Record "IC Inbox Transaction"): Boolean
     begin
         exit((ICInboxTransaction."Document Type" = ICInboxTransaction."Document Type"::Order) and
@@ -34,6 +39,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
           (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
     end;
 
+    /// <summary>
+    /// CheckIfInboxTransIsPurchRcpt.
+    /// </summary>
+    /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckIfInboxTransIsPurchRcpt(ICInboxTransaction: Record "IC Inbox Transaction"): Boolean
     begin
         // statt "Document Type" - eigene FN-Typen
@@ -42,6 +52,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
           (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
     end;
 
+    /// <summary>
+    /// CheckIfInboxTransIsInvoice.
+    /// </summary>
+    /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckIfInboxTransIsInvoice(ICInboxTransaction: Record "IC Inbox Transaction"): Boolean
     begin
         exit((ICInboxTransaction."Document Type" = ICInboxTransaction."Document Type"::Invoice) and
@@ -49,6 +64,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
           (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
     end;
 
+    /// <summary>
+    /// CheckIfInboxTransIsRetRcpt.
+    /// </summary>
+    /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckIfInboxTransIsRetRcpt(ICInboxTransaction: Record "IC Inbox Transaction"): Boolean
     begin
         // statt "Document Type" - eigene FN-Typen
@@ -57,6 +77,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
           (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
     end;
 
+    /// <summary>
+    /// CheckIfInboxTransIsRetShpmt.
+    /// </summary>
+    /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckIfInboxTransIsRetShpmt(ICInboxTransaction: Record "IC Inbox Transaction"): Boolean
     begin
         // statt "Document Type" - eigene FN-Typen
@@ -65,6 +90,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
           (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
     end;
 
+    /// <summary>
+    /// CheckIfInboxTransIsCrMemo.
+    /// </summary>
+    /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckIfInboxTransIsCrMemo(ICInboxTransaction: Record "IC Inbox Transaction"): Boolean
     begin
         exit((ICInboxTransaction."Document Type" = ICInboxTransaction."Document Type"::"Credit Memo") and
@@ -72,6 +102,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
           (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
     end;
 
+    /// <summary>
+    /// CheckIfInboxTransIsPurchOrder.
+    /// </summary>
+    /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckIfInboxTransIsPurchOrder(ICInboxTransaction: Record "IC Inbox Transaction"): Boolean
     begin
         exit((ICInboxTransaction."Document Type" = ICInboxTransaction."Document Type"::Order) and
@@ -79,6 +114,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
           (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
     end;
 
+    /// <summary>
+    /// GetICPartner.
+    /// </summary>
+    /// <param name="ICPartnerCode">Code[20].</param>
+    /// <param name="ICPartner">VAR Record "IC Partner".</param>
     procedure GetICPartner(ICPartnerCode: Code[20]; var ICPartner: Record "IC Partner")
     var
         IsHandled: boolean;
@@ -92,6 +132,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICPartner.TestField("Inbox Details");
     end;
 
+    /// <summary>
+    /// UpdateICDocsFromSourceDoc.
+    /// </summary>
+    /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
     procedure UpdateICDocsFromSourceDoc(ICInboxTransaction: Record "IC Inbox Transaction")
     var
         SalesHeader: Record "Sales Header";
@@ -108,7 +152,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ReleaseSalesDocument: Codeunit "Release Sales Document";
         SalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
-        AtLeastOneLineCreated: Boolean;
     begin
         GetICPartner(ICInboxTransaction."IC Partner Code", ICPartner);
 
@@ -184,7 +227,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
             SalesHeader."BET FN Order Season" := SourcePurchHeader."BET FN Order Season";
 
-            SalesHeader."BET FN Intercompany Source Co" := ICPartner."Inbox Details";
+            SalesHeader."BET FN Intercompany Source Co" := CopyStr(ICPartner."Inbox Details", 1, MaxStrLen(SalesHeader."BET FN Intercompany Source Co"));
             SalesHeader."BET FN Intercompany Src Subt" := SourcePurchHeader."Document Type".AsInteger();
             SalesHeader."BET FN Intercompany Source No" := SourcePurchHeader."No.";
 
@@ -198,7 +241,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             OnBeforeModifyCreatedSalesHeader_UpdateICDocsFromSourceDoc(SalesHeader, SourcePurchHeader, ICInboxTransaction);
             SalesHeader.Modify();
 
-            SourcePurchHeader."BET FN Intercompany Dest Co" := CompanyName();
+            SourcePurchHeader."BET FN Intercompany Dest Co" := CopyStr(CompanyName(), 1, MaxStrLen(SourcePurchHeader."BET FN Intercompany Dest Co"));
             SourcePurchHeader."BET FN Intercompany Dest Subt" := SalesHeader."Document Type".AsInteger();
             SourcePurchHeader."BET FN Intercompany Dest No" := SalesHeader."No.";
             SourcePurchHeader.Modify();
@@ -261,7 +304,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
                     SalesLine.Validate("Shipment Date", SourcePurchLine."Expected Receipt Date");
 
-                    SalesLine."BET FN Intercompany Source Co" := ICPartner."Inbox Details";
+                    SalesLine."BET FN Intercompany Source Co" := CopyStr(ICPartner."Inbox Details", 1, MaxStrLen(SalesLine."BET FN Intercompany Source Co"));
                     SalesLine."BET FN Intercompany Src Subt" := SourcePurchLine."Document Type".AsInteger();
                     SalesLine."BET FN Intercompany Source No" := SourcePurchLine."Document No.";
                     SalesLine."BET FN Intercompany Src Ln No" := SourcePurchLine."Line No.";
@@ -269,13 +312,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                     OnBeforeModifyCreatedSalesLine_UpdateICDocsFromSourceDoc(SalesLine, SourcePurchLine, ICInboxTransaction);
                     SalesLine.Modify();
 
-                    SourcePurchLine."BET FN Intercompany Dest Co" := CompanyName();
+                    SourcePurchLine."BET FN Intercompany Dest Co" := CopyStr(CompanyName(), 1, MaxStrLen(SourcePurchLine."BET FN Intercompany Dest Co"));
                     SourcePurchLine."BET FN Intercompany Dest Subt" := SalesLine."Document Type".AsInteger();
                     SourcePurchLine."BET FN Intercompany Dest No" := SalesLine."Document No.";
                     SourcePurchLine."BET FN Intercompany Dest Ln No" := SalesLine."Line No.";
                     SourcePurchLine.Modify();
-
-                    AtLeastOneLineCreated := true;
                 end;
 
                 // BEDAV USC 17.10.14...
@@ -289,6 +330,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ReleaseSalesDocument.Run(SalesHeader);
     end;
 
+    /// <summary>
+    /// SendICPurchOrder.
+    /// </summary>
+    /// <param name="PurchHeader">Record "Purchase Header".</param>
+    /// <param name="IsDelete">Boolean.</param>
     procedure SendICPurchOrder(PurchHeader: Record "Purchase Header"; IsDelete: Boolean)
     var
         ICOutboxTransaction: Record "IC Outbox Transaction";
@@ -321,6 +367,13 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);  // beterna CLI 13.05.19
     end;
 
+    /// <summary>
+    /// SendPurchDoc_FN.
+    /// </summary>
+    /// <param name="PurchHeader">VAR Record "Purchase Header".</param>
+    /// <param name="Post">Boolean.</param>
+    /// <param name="IsDelete">Boolean.</param>
+    /// <param name="ICOutboxTransaction">VAR Record "IC Outbox Transaction".</param>
     procedure SendPurchDoc_FN(var PurchHeader: Record "Purchase Header"; Post: Boolean; IsDelete: Boolean; var ICOutboxTransaction: Record "IC Outbox Transaction")
     var
         ICPartner: Record "IC Partner";
@@ -348,6 +401,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         CreateOutboxPurchDocTrans_FN(PurchHeader, false, Post, IsDelete, ICOutboxTransaction);
     end;
 
+    /// <summary>
+    /// CreateOutboxPurchDocTrans_FN.
+    /// </summary>
+    /// <param name="PurchaseHeader">Record "Purchase Header".</param>
+    /// <param name="Rejection">Boolean.</param>
+    /// <param name="Post">Boolean.</param>
+    /// <param name="IsDelete">Boolean.</param>
+    /// <param name="ICOutboxTransaction">VAR Record "IC Outbox Transaction".</param>
     procedure CreateOutboxPurchDocTrans_FN(PurchaseHeader: Record "Purchase Header"; Rejection: Boolean; Post: Boolean; IsDelete: Boolean; var ICOutboxTransaction: Record "IC Outbox Transaction")
     var
         Vendor: Record Vendor;
@@ -396,6 +457,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CheckForInbTransBeforeCreatePu.
+    /// </summary>
+    /// <param name="PurchaseHeader">Record "Purchase Header".</param>
     procedure CheckForInbTransBeforeCreatePu(PurchaseHeader: Record "Purchase Header")
     var
         ICInboxTransaction: Record "IC Inbox Transaction";
@@ -427,6 +492,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             Error(WaitWhileProcessingFinishesErr, ICInboxTransaction.TableCaption(), ICPartner."Inbox Details");
     end;
 
+    /// <summary>
+    /// GetNextInboxTransaction.
+    /// </summary>
+    /// <param name="ICInboxTransaction_PT">VAR Record "IC Inbox Transaction".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetNextInboxTransaction(var ICInboxTransaction_PT: Record "IC Inbox Transaction"): Boolean
     var
         ICInboxTransaction: Record "IC Inbox Transaction";
@@ -442,6 +512,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             exit(false);
     end;
 
+    /// <summary>
+    /// CallCompleteICInboxAction.
+    /// </summary>
+    /// <param name="ICInboxTransaction_PT">Record "IC Inbox Transaction".</param>
     procedure CallCompleteICInboxAction(ICInboxTransaction_PT: Record "IC Inbox Transaction")
     var
         ICInboxTransaction: Record "IC Inbox Transaction";
@@ -471,6 +545,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         end;
     end;
 
+    /// <summary>
+    /// PurchLineCheckChange.
+    /// </summary>
+    /// <param name="NewPurchaseLine">Record "Purchase Line".</param>
+    /// <param name="ChangedFieldNo">Integer.</param>
     procedure PurchLineCheckChange(NewPurchaseLine: Record "Purchase Line"; ChangedFieldNo: Integer)
     var
         SalesLine: Record "Sales Line";
@@ -547,6 +626,9 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         end;
     end;
 
+    /// <summary>
+    /// ClearErrors.
+    /// </summary>
     procedure ClearErrors()
     var
         ICInboxTransaction: Record "IC Inbox Transaction";
@@ -563,6 +645,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICInboxTransaction.ModifyAll("BET FN Has Error", false);
     end;
 
+    /// <summary>
+    /// CreateSalesShpmtTrans.
+    /// </summary>
+    /// <param name="SalesShipmentHeader">Record "Sales Shipment Header".</param>
     procedure CreateSalesShpmtTrans(SalesShipmentHeader: Record "Sales Shipment Header")
     var
         ICOutboxTransaction: Record "IC Outbox Transaction";
@@ -598,6 +684,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);  // beterna CLI 13.05.19
     end;
 
+    /// <summary>
+    /// CreateWhseRcptFromInboxTrans.
+    /// </summary>
+    /// <param name="ICInboxTransaction_PT">VAR Record "IC Inbox Transaction".</param>
     [Obsolete('#31773 Pending removal - Replaced by CreateWhseRcptFromInboxTrans(var HandledICInboxTrans, ICInboxTransaction)', '24.0')]
     procedure CreateWhseRcptFromInboxTrans(var ICInboxTransaction_PT: Record "IC Inbox Transaction")
     var
@@ -654,6 +744,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CreateWhseRcptFromInboxTrans.
+    /// </summary>
+    /// <param name="HandledICInboxTrans">VAR Record "Handled IC Inbox Trans.".</param>
+    /// <param name="ICInboxTransaction_PT">Record "IC Inbox Transaction".</param>
     procedure CreateWhseRcptFromInboxTrans(var HandledICInboxTrans: Record "Handled IC Inbox Trans."; ICInboxTransaction_PT: Record "IC Inbox Transaction")
     var
         SalesShipmentHeader: Record "Sales Shipment Header";
@@ -706,6 +801,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CreateWhseRcptHeader.
+    /// </summary>
+    /// <param name="SalesShipmentHeader">Record "Sales Shipment Header".</param>
+    /// <param name="WarehouseReceiptHeader">VAR Record "Warehouse Receipt Header".</param>
     [Obsolete('Obsolete, use CreateWhseRcptHeaderEx instead', '22.4')]
     procedure CreateWhseRcptHeader(SalesShipmentHeader: Record "Sales Shipment Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     var
@@ -729,6 +829,12 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         OnAfterModifyWarehouseReceiptHeader(SalesShipmentHeader, WarehouseReceiptHeader);
     end;
 
+    /// <summary>
+    /// CreateWhseRcptHeaderEx.
+    /// </summary>
+    /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
+    /// <param name="SalesShipmentHeader">Record "Sales Shipment Header".</param>
+    /// <param name="WarehouseReceiptHeader">VAR Record "Warehouse Receipt Header".</param>
     procedure CreateWhseRcptHeaderEx(ICInboxTransaction: Record "IC Inbox Transaction"; SalesShipmentHeader: Record "Sales Shipment Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     var
         PurchaseHeader: Record "Purchase Header";
@@ -747,13 +853,16 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         WarehouseReceiptHeader."BET FN Shipment No" := SalesShipmentHeader."No.";
         WarehouseReceiptHeader."Posting Date" := SalesShipmentHeader."Posting Date";
 
-        OnBeforeModifyWarehouseReceiptHeader(SalesShipmentHeader, WarehouseReceiptHeader);
         OnBeforeModifyWarehouseReceiptHeaderEx(ICInboxTransaction, SalesShipmentHeader, WarehouseReceiptHeader);
         WarehouseReceiptHeader.Modify();
-        OnAfterModifyWarehouseReceiptHeader(SalesShipmentHeader, WarehouseReceiptHeader);
         OnAfterModifyWarehouseReceiptHeaderEx(ICInboxTransaction, SalesShipmentHeader, WarehouseReceiptHeader);
     end;
 
+    /// <summary>
+    /// CreateWhseRcptLine.
+    /// </summary>
+    /// <param name="SalesShipmentLine">Record "Sales Shipment Line".</param>
+    /// <param name="WarehouseReceiptHeader">VAR Record "Warehouse Receipt Header".</param>
     procedure CreateWhseRcptLine(SalesShipmentLine: Record "Sales Shipment Line"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     var
         PurchaseLine: Record "Purchase Line";
@@ -794,6 +903,12 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         OnAfterModifyWarehouseReceiptLine(SalesShipmentLine, WarehouseReceiptline);
     end;
 
+    /// <summary>
+    /// ReopenOrTestPurchHeader.
+    /// </summary>
+    /// <param name="PurchaseHeader">VAR Record "Purchase Header".</param>
+    /// <param name="PurchHeaderWasReopened">VAR Boolean.</param>
+    /// <param name="PurchOrderNo">Code[20].</param>
     procedure ReopenOrTestPurchHeader(var PurchaseHeader: Record "Purchase Header"; var PurchHeaderWasReopened: Boolean; PurchOrderNo: Code[20])
     var
         ReleasePurchaseDocument: Codeunit "Release Purchase Document";
@@ -807,6 +922,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             PurchaseHeader.TestField("No.", PurchOrderNo);
     end;
 
+    /// <summary>
+    /// UpdateICSalesLine.
+    /// </summary>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    /// <param name="SourcePurchaseLine">Record "Purchase Line".</param>
     procedure UpdateICSalesLine(var SalesLine: Record "Sales Line"; SourcePurchaseLine: Record "Purchase Line")
     var
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
@@ -863,6 +983,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             SalesLine.Modify();
     end;
 
+    /// <summary>
+    /// CreateSalesInvoiceTrans.
+    /// </summary>
+    /// <param name="SalesInvoiceHeader">Record "Sales Invoice Header".</param>
     procedure CreateSalesInvoiceTrans(SalesInvoiceHeader: Record "Sales Invoice Header")
     var
         ICOutboxTransaction: Record "IC Outbox Transaction";
@@ -939,6 +1063,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             until JobQueueEntry.Next() = 0;
     end;
 
+    /// <summary>
+    /// CreatePurchInvFromInboxTrans.
+    /// </summary>
+    /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
     procedure CreatePurchInvFromInboxTrans(ICInboxTransaction: Record "IC Inbox Transaction")
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
@@ -1199,6 +1327,12 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         end;
     end;
 
+    /// <summary>
+    /// UpdateICSalesHeader.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
+    /// <param name="SourcePurchaseHeader">Record "Purchase Header".</param>
+    /// <param name="InboxDetails">Text[250].</param>
     procedure UpdateICSalesHeader(var SalesHeader: Record "Sales Header"; SourcePurchaseHeader: Record "Purchase Header"; InboxDetails: Text[250])
     var
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
@@ -1216,6 +1350,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             SalesHeader.Modify();
     end;
 
+    /// <summary>
+    /// CreateReturnShpmtTrans.
+    /// </summary>
+    /// <param name="ReturnShipmentHeader">Record "Return Shipment Header".</param>
     procedure CreateReturnShpmtTrans(ReturnShipmentHeader: Record "Return Shipment Header")
     var
         ICOutboxTransaction: Record "IC Outbox Transaction";
@@ -1253,6 +1391,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);  // beterna CLI 13.05.19
     end;
 
+    /// <summary>
+    /// CreateRetOrderFromInboxTrans.
+    /// </summary>
+    /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
     procedure CreateRetOrderFromInboxTrans(ICInboxTransaction: Record "IC Inbox Transaction")
     var
         ReturnShipmentHeader: Record "Return Shipment Header";
@@ -1306,7 +1448,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 else
                     SalesHeader.Validate("Currency Code", '');
 
-            SalesHeader."BET FN Intercompany Source Co" := ICPartner."Inbox Details";
+            SalesHeader."BET FN Intercompany Source Co" := CopyStr(ICPartner."Inbox Details", 1, MaxStrLen(SalesHeader."BET FN Intercompany Source Co"));
             SalesHeader."BET FN Intercompany Src Subt" := 0;
             SalesHeader."BET FN Intercompany Source No" := ReturnShipmentHeader."No.";
             OnBeforeModifyCreatedSalesHeader_CreateRetOrderFromInboxTrans(SalesHeader, ReturnShipmentHeader, ICInboxTransaction);
@@ -1336,7 +1478,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
                 SalesLine.Validate("Return Qty. to Receive", ReturnShipmentLine.Quantity);
                 SalesLine."Return Reason Code" := ReturnShipmentLine."Return Reason Code";
-                SalesLine."BET FN Intercompany Source Co" := ICPartner."Inbox Details";
+                SalesLine."BET FN Intercompany Source Co" := CopyStr(ICPartner."Inbox Details", 1, MaxStrLen(SalesLine."BET FN Intercompany Source Co"));
                 SalesLine."BET FN Intercompany Src Subt" := 0;
                 SalesLine."BET FN Intercompany Source No" := ReturnShipmentLine."Document No.";
                 SalesLine."BET FN Intercompany Src Ln No" := ReturnShipmentLine."Line No.";
@@ -1355,6 +1497,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CreateCanceledReturnRcptTrans.
+    /// </summary>
+    /// <param name="ReturnReceiptHeader">Record "Return Receipt Header".</param>
     procedure CreateCanceledReturnRcptTrans(ReturnReceiptHeader: Record "Return Receipt Header")
     var
         ICOutboxTransaction: Record "IC Outbox Transaction";
@@ -1391,6 +1537,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         BETFNICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);  // beterna CLI 13.05.19
     end;
 
+    /// <summary>
+    /// UndoRetShpmtFromInboxTrans.
+    /// </summary>
+    /// <param name="ICInboxTransaction_PT">Record "IC Inbox Transaction".</param>
     procedure UndoRetShpmtFromInboxTrans(ICInboxTransaction_PT: Record "IC Inbox Transaction")
     var
         ReturnShipmentLine: Record "Return Shipment Line";
@@ -1402,6 +1552,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         UndoReturnShipmentLine.Run(ReturnShipmentLine);
     end;
 
+    /// <summary>
+    /// CreateSalesCrMemoTrans.
+    /// </summary>
+    /// <param name="SalesCrMemoHeader">Record "Sales Cr.Memo Header".</param>
     procedure CreateSalesCrMemoTrans(SalesCrMemoHeader: Record "Sales Cr.Memo Header")
     var
         ICOutboxTransaction: Record "IC Outbox Transaction";
@@ -1438,6 +1592,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         BETFNICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);  // beterna CLI 13.05.19
     end;
 
+    /// <summary>
+    /// CreatePurchCrMemFromInboxTrans.
+    /// </summary>
+    /// <param name="ICInboxTransaction_PT">Record "IC Inbox Transaction".</param>
     procedure CreatePurchCrMemFromInboxTrans(ICInboxTransaction_PT: Record "IC Inbox Transaction")
     var
         SalesCrMemoHeader: Record "Sales Cr.Memo Header";
@@ -1705,6 +1863,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         // ...BEDAV THK 28.02.17
     end;
 
+    /// <summary>
+    /// CallCreateSalesShpmtTrans.
+    /// </summary>
+    /// <param name="PostedWhseDocNo">Code[20].</param>
+    /// <param name="IsCalledByReceipt">Boolean.</param>
     procedure CallCreateSalesShpmtTrans(PostedWhseDocNo: Code[20]; IsCalledByReceipt: Boolean)
     var
         PostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
@@ -1759,6 +1922,13 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             until TempSalesShipmentHeaderT.Next() = 0;
     end;
 
+    /// <summary>
+    /// CheckIfAllICShpmtsPosted.
+    /// </summary>
+    /// <param name="SalesInvoiceHeader">Record "Sales Invoice Header".</param>
+    /// <param name="CompanyName">Text[30].</param>
+    /// <param name="CurrentWhseRcptNo">Code[20].</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckIfAllICShpmtsPosted(SalesInvoiceHeader: Record "Sales Invoice Header"; CompanyName: Text[30]; CurrentWhseRcptNo: Code[20]): Boolean
     var
         SalesInvoiceLine: Record "Sales Invoice Line";
@@ -1840,6 +2010,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         exit(true);
     end;
 
+    /// <summary>
+    /// CheckIfInvoicesToUnpark.
+    /// </summary>
+    /// <param name="PostedWarehouseReceiptHeader">Record "Posted Whse. Receipt Header".</param>
     procedure CheckIfInvoicesToUnpark(PostedWarehouseReceiptHeader: Record "Posted Whse. Receipt Header")
     var
         SalesInvoiceLine: Record "Sales Invoice Line";
@@ -1876,7 +2050,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         TempSalesInvoiceHeaderT.Reset();
         if TempSalesInvoiceHeaderT.Find('-') then
             repeat
-                if CheckIfAllICShpmtsPosted(TempSalesInvoiceHeaderT, ICPartner."Inbox Details",
+                if CheckIfAllICShpmtsPosted(TempSalesInvoiceHeaderT, CopyStr(ICPartner."Inbox Details", 1, 30),
                    PostedWarehouseReceiptHeader."Whse. Receipt No.")
                 then begin
                     ICInboxTransaction.Reset();
@@ -1901,6 +2075,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             until TempSalesInvoiceHeaderT.Next() = 0;
     end;
 
+    /// <summary>
+    /// SendICSalesOrder.
+    /// </summary>
+    /// <param name="SalesHeader">Record "Sales Header".</param>
+    /// <param name="IsDelete">Boolean.</param>
     procedure SendICSalesOrder(SalesHeader: Record "Sales Header"; IsDelete: Boolean)
     var
         ICOutboxTransaction: Record "IC Outbox Transaction";
@@ -1930,6 +2109,13 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         BETFNICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);  // beterna CLI 13.05.19
     end;
 
+    /// <summary>
+    /// SendSalesDoc_FN.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
+    /// <param name="Post">Boolean.</param>
+    /// <param name="IsDelete">Boolean.</param>
+    /// <param name="ICOutboxTransaction">VAR Record "IC Outbox Transaction".</param>
     procedure SendSalesDoc_FN(var SalesHeader: Record "Sales Header"; Post: Boolean; IsDelete: Boolean; var ICOutboxTransaction: Record "IC Outbox Transaction")
     var
         ICPartner: Record "IC Partner";
@@ -1954,6 +2140,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             CreateOutboxSalesDocTrans_FN(SalesHeader, false, Post, IsDelete, ICOutboxTransaction);
     end;
 
+    /// <summary>
+    /// CreateOutboxSalesDocTrans_FN.
+    /// </summary>
+    /// <param name="SalesHeader">Record "Sales Header".</param>
+    /// <param name="Rejection">Boolean.</param>
+    /// <param name="Post">Boolean.</param>
+    /// <param name="IsDelete">Boolean.</param>
+    /// <param name="ICOutboxTransaction">VAR Record "IC Outbox Transaction".</param>
     procedure CreateOutboxSalesDocTrans_FN(SalesHeader: Record "Sales Header"; Rejection: Boolean; Post: Boolean; IsDelete: Boolean; var ICOutboxTransaction: Record "IC Outbox Transaction")
     var
         Customer: Record Customer;
@@ -2000,6 +2194,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         CreateICInboxOutboxItemChargeAss(1, SalesHeader."Document Type".AsInteger(), SalesHeader."No.", ICOutboxTransaction."Transaction No."); // BEDAV THK 17.02.17
     end;
 
+    /// <summary>
+    /// CheckForInbTransBeforeCreateSa.
+    /// </summary>
+    /// <param name="SalesHeader">Record "Sales Header".</param>
     procedure CheckForInbTransBeforeCreateSa(SalesHeader: Record "Sales Header")
     var
         ICInboxTransaction: Record "IC Inbox Transaction";
@@ -2031,6 +2229,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             Error(WaitWhileProcessingFinishesErr, ICInboxTransaction.TableCaption(), ICPartner."Inbox Details");
     end;
 
+    /// <summary>
+    /// UpdateICDocsFromDestinationDoc.
+    /// </summary>
+    /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
     procedure UpdateICDocsFromDestinationDoc(ICInboxTransaction: Record "IC Inbox Transaction")
     var
         PurchaseHeader: Record "Purchase Header";
@@ -2044,7 +2246,6 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         DestGeneralLedgerSetup: Record "General Ledger Setup";
         GeneralLedgerSetup: Record "General Ledger Setup";
         ReleasePurchaseDocument: Codeunit "Release Purchase Document";
-        AtLeastOneLineCreated_L: Boolean;
         IsHandled: Boolean;
     begin
         // ACHTUNG! Diese Funktion ist nicht für Direktlieferungen VK angepaßt (bei Bedarf siehe NB)
@@ -2123,7 +2324,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
             PurchaseHeader."BET FN Order Season" := DestSalesHeader."BET FN Order Season";
 
-            PurchaseHeader."BET FN Intercompany Dest Co" := ICPartner."Inbox Details";
+            PurchaseHeader."BET FN Intercompany Dest Co" := CopyStr(ICPartner."Inbox Details", 1, MaxStrLen(PurchaseHeader."BET FN Intercompany Dest Co"));
             PurchaseHeader."BET FN Intercompany Dest Subt" := DestSalesHeader."Document Type".AsInteger();
             PurchaseHeader."BET FN Intercompany Dest No" := DestSalesHeader."No.";
 
@@ -2140,7 +2341,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
             PurchaseHeader.Modify();
 
-            DestSalesHeader."BET FN Intercompany Source Co" := CompanyName();
+            DestSalesHeader."BET FN Intercompany Source Co" := CopyStr(CompanyName(), 1, MaxStrLen(DestSalesHeader."BET FN Intercompany Source Co"));
             DestSalesHeader."BET FN Intercompany Src Subt" := PurchaseHeader."Document Type".AsInteger();
             DestSalesHeader."BET FN Intercompany Source No" := PurchaseHeader."No.";
             DestSalesHeader.Modify();
@@ -2205,7 +2406,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
                     PurchaseLine.Validate("Expected Receipt Date", DestSalesLine."Shipment Date");
 
-                    PurchaseLine."BET FN Intercompany Dest Co" := ICPartner."Inbox Details";
+                    PurchaseLine."BET FN Intercompany Dest Co" := CopyStr(ICPartner."Inbox Details", 1, MaxStrLen(PurchaseLine."BET FN Intercompany Dest Co"));
                     PurchaseLine."BET FN Intercompany Dest Subt" := DestSalesLine."Document Type".AsInteger();
                     PurchaseLine."BET FN Intercompany Dest No" := DestSalesLine."Document No.";
                     PurchaseLine."BET FN Intercompany Dest Ln No" := DestSalesLine."Line No.";
@@ -2213,13 +2414,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
                     PurchaseLine.Modify();
 
-                    DestSalesLine."BET FN Intercompany Source Co" := CompanyName();
+                    DestSalesLine."BET FN Intercompany Source Co" := CopyStr(CompanyName(), 1, MaxStrLen(DestSalesLine."BET FN Intercompany Source Co"));
                     DestSalesLine."BET FN Intercompany Src Subt" := PurchaseLine."Document Type".AsInteger();
                     DestSalesLine."BET FN Intercompany Source No" := PurchaseLine."Document No.";
                     DestSalesLine."BET FN Intercompany Src Ln No" := PurchaseLine."Line No.";
                     DestSalesLine.Modify();
-
-                    AtLeastOneLineCreated_L := true;
                 end;
 
                 // BEDAV USC 17.10.14...
@@ -2244,6 +2443,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ReleasePurchaseDocument.Run(PurchaseHeader);
     end;
 
+    /// <summary>
+    /// UpdateICPurchLineDest.
+    /// </summary>
+    /// <param name="PurchaseLine">VAR Record "Purchase Line".</param>
+    /// <param name="DestSalesLine_PT">Record "Sales Line".</param>
     procedure UpdateICPurchLineDest(var PurchaseLine: Record "Purchase Line"; DestSalesLine_PT: Record "Sales Line")
     var
         ModifyPurchLine: Boolean;
@@ -2296,6 +2500,12 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             PurchaseLine.Modify();
     end;
 
+    /// <summary>
+    /// UpdateICPurchHeaderDest.
+    /// </summary>
+    /// <param name="PurchaseHeader">VAR Record "Purchase Header".</param>
+    /// <param name="DestSalesHeader">Record "Sales Header".</param>
+    /// <param name="InboxDetails">Text[250].</param>
     procedure UpdateICPurchHeaderDest(var PurchaseHeader: Record "Purchase Header"; DestSalesHeader: Record "Sales Header"; InboxDetails: Text[250])
     var
         ModifyPurchHeader: Boolean;
@@ -2310,6 +2520,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             PurchaseHeader.Modify();
     end;
 
+    /// <summary>
+    /// CheckBeforePurchHeaderReopen.
+    /// </summary>
+    /// <param name="PurchaseHeader">Record "Purchase Header".</param>
     procedure CheckBeforePurchHeaderReopen(PurchaseHeader: Record "Purchase Header")
     var
         ICInboxTransaction: Record "IC Inbox Transaction";
@@ -2337,6 +2551,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             Error(WaitWhileProcessingFinishesErr, ICInboxTransaction.TableCaption());
     end;
 
+    /// <summary>
+    /// CheckIfInboxIsProcessedBeforeReopen.
+    /// </summary>
+    /// <param name="SalesHeader">Record "Sales Header".</param>
     procedure CheckIfInboxIsProcessedBeforeReopen(SalesHeader: Record "Sales Header")
     var
         ICInboxTransaction: Record "IC Inbox Transaction";
@@ -2357,6 +2575,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             Error(WaitWhileProcessingFinishesErr, ICInboxTransaction.TableCaption());
     end;
 
+    /// <summary>
+    /// CheckPurchHeaderOrderType.
+    /// </summary>
+    /// <param name="PurchaseHeader">Record "Purchase Header".</param>
     procedure CheckPurchHeaderOrderType(PurchaseHeader: Record "Purchase Header")
     var
         ICPartner: Record "IC Partner";
@@ -2374,6 +2596,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             PurchaseHeader.TestField("BET FN Order Type Variable");
     end;
 
+    /// <summary>
+    /// KillICDocsFromSourceDoc.
+    /// </summary>
+    /// <param name="PurchaseHeader">VAR Record "Purchase Header".</param>
     procedure KillICDocsFromSourceDoc(var PurchaseHeader: Record "Purchase Header")
     var
         PurchaseLine: Record "Purchase Line";
@@ -2403,6 +2629,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         PurchaseHeader.Modify();
     end;
 
+    /// <summary>
+    /// KillICDocsFromDestinationDoc.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
     procedure KillICDocsFromDestinationDoc(var SalesHeader: Record "Sales Header")
     var
         SalesLine: Record "Sales Line";
@@ -2443,6 +2673,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         SalesHeader.Modify();
     end;
 
+    /// <summary>
+    /// CheckPurchHeaderLocationCode.
+    /// </summary>
+    /// <param name="PurchaseHeader">Record "Purchase Header".</param>
     procedure CheckPurchHeaderLocationCode(PurchaseHeader: Record "Purchase Header")
     var
         PurchaseLine: Record "Purchase Line";
@@ -2458,6 +2692,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             PurchaseLine.TestField("Location Code", PurchaseHeader."Location Code");
     end;
 
+    /// <summary>
+    /// CheckRetShpHeaderLocationCode.
+    /// </summary>
+    /// <param name="ReturnShpmtHeader_PT">Record "Return Shipment Header".</param>
     procedure CheckRetShpHeaderLocationCode(ReturnShpmtHeader_PT: Record "Return Shipment Header")
     var
         ReturnShpmtLine: Record "Return Shipment Line";
@@ -2472,6 +2710,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             ReturnShpmtLine.TestField("Location Code", ReturnShpmtHeader_PT."Location Code");
     end;
 
+    /// <summary>
+    /// SalesLineCheckChange.
+    /// </summary>
+    /// <param name="NewSalesLine_PT">Record "Sales Line".</param>
+    /// <param name="ChangedFieldNo_P">Integer.</param>
     procedure SalesLineCheckChange(NewSalesLine_PT: Record "Sales Line"; ChangedFieldNo_P: Integer)
     var
         SalesLine: Record "Sales Line";
@@ -2539,6 +2782,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CreateItemChargeAssPurch.
+    /// </summary>
+    /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
+    /// <param name="PurchaseLine_PT">Record "Purchase Line".</param>
     procedure CreateItemChargeAssPurch(ICInboxTransaction: Record "IC Inbox Transaction"; PurchaseLine_PT: Record "Purchase Line")
     var
         BETFNICInboxItemChargeAs: Record "BET FN IC Inbox Item Chrg";
@@ -2659,6 +2907,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CreateAssignmentPurch.
+    /// </summary>
+    /// <param name="PurchaseLine_PT">Record "Purchase Line".</param>
+    /// <param name="AppliesToDocType_P">Enum "Purchase Applies-to Document Type".</param>
+    /// <param name="AppliesToDocNo_P">Code[20].</param>
+    /// <param name="AppliesToDocLineNo_P">Integer.</param>
+    /// <param name="QtyToAssign_P">Decimal.</param>
     procedure CreateAssignmentPurch(PurchaseLine_PT: Record "Purchase Line"; AppliesToDocType_P: Enum "Purchase Applies-to Document Type"; AppliesToDocNo_P: Code[20]; AppliesToDocLineNo_P: Integer; QtyToAssign_P: Decimal)
     var
 
@@ -2679,6 +2935,13 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CreateICInboxOutboxItemChargeAss.
+    /// </summary>
+    /// <param name="Type">Integer.</param>
+    /// <param name="DocType">Integer.</param>
+    /// <param name="DocNo">Code[20].</param>
+    /// <param name="ICTransactionNo">Integer.</param>
     procedure CreateICInboxOutboxItemChargeAss(Type: Integer; DocType: Integer; DocNo: Code[20]; ICTransactionNo: Integer)
     var
         ItemChargeAssignmentSales: Record "Item Charge Assignment (Sales)";
@@ -2721,6 +2984,12 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CreateICItemChargeAssignment.
+    /// </summary>
+    /// <param name="ICOutboxItemChargeAs_PT">Record "BET FN IC Outbx Item Chrg".</param>
+    /// <param name="ICTransactionNo">Integer.</param>
+    /// <param name="Type">Integer.</param>
     procedure CreateICItemChargeAssignment(ICOutboxItemChargeAs_PT: Record "BET FN IC Outbx Item Chrg"; ICTransactionNo: Integer; Type: Integer)
     var
         ICOutboxItemChargeAs: Record "BET FN IC Outbx Item Chrg";
@@ -2758,6 +3027,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         end;
     end;
 
+    /// <summary>
+    /// ItemChargeAssBelongsToICLine.
+    /// </summary>
+    /// <param name="Type">Integer.</param>
+    /// <param name="AppliesToDocType">Integer.</param>
+    /// <param name="AppliesToDocNo">Code[20].</param>
+    /// <param name="AppliesToDocLineNo">Integer.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure ItemChargeAssBelongsToICLine(Type: Integer; AppliesToDocType: Integer; AppliesToDocNo: Code[20]; AppliesToDocLineNo: Integer): Boolean
     var
         SalesLine: Record "Sales Line";
@@ -2784,6 +3061,13 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         end;
     end;
 
+    /// <summary>
+    /// DeleteICItemChargeAssignment.
+    /// </summary>
+    /// <param name="Type">Integer.</param>
+    /// <param name="DocType">Integer.</param>
+    /// <param name="DocNo">Code[20].</param>
+    /// <param name="ICTransactionNo">Integer.</param>
     procedure DeleteICItemChargeAssignment(Type: Integer; DocType: Integer; DocNo: Code[20]; ICTransactionNo: Integer)
     var
         BETFNICOutboxItemChargeAs: Record "BET FN IC Outbx Item Chrg";
@@ -2798,6 +3082,13 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             BETFNICOutboxItemChargeAs.DeleteAll();
     end;
 
+    /// <summary>
+    /// SetICTransactionNoInItemCharge.
+    /// </summary>
+    /// <param name="Type">Integer.</param>
+    /// <param name="DocType">Integer.</param>
+    /// <param name="DocNo">Code[20].</param>
+    /// <param name="ICTransactionNo">Integer.</param>
     procedure SetICTransactionNoInItemCharge(Type: Integer; DocType: Integer; DocNo: Code[20]; ICTransactionNo: Integer)
     var
         BETFNICOutboxItemChargeAs: Record "BET FN IC Outbx Item Chrg";
@@ -2811,6 +3102,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             BETFNICOutboxItemChargeAs.ModifyAll("IC Transaction No.", ICTransactionNo);
     end;
 
+    /// <summary>
+    /// SendICSalesOrderOnSalesHeaderDelete.
+    /// </summary>
+    /// <param name="SalesHeader">Record "Sales Header".</param>
     procedure SendICSalesOrderOnSalesHeaderDelete(SalesHeader: Record "Sales Header")
     var
         ICInboxTransaction: Record "IC Inbox Transaction";
@@ -2833,6 +3128,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     end;
 
+    /// <summary>
+    /// SendICPurchOrderOnPurchHeaderDelete.
+    /// </summary>
+    /// <param name="PurchaseHeader">Record "Purchase Header".</param>
     procedure SendICPurchOrderOnPurchHeaderDelete(PurchaseHeader: Record "Purchase Header")
     var
         ICInboxTransaction: Record "IC Inbox Transaction";
@@ -2855,6 +3154,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     end;
 
+    /// <summary>
+    /// SetICInboxDocumentTypeFN.
+    /// </summary>
+    /// <param name="ICInboxTransaction_">VAR Record "IC Inbox Transaction".</param>
     procedure SetICInboxDocumentTypeFN(var ICInboxTransaction_: Record "IC Inbox Transaction")
     begin
         // beterna SKe 10.02.2020
@@ -2862,6 +3165,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             ICInboxTransaction_."Document Type" := ICInboxTransaction_."Document Type"
     end;
 
+    /// <summary>
+    /// SetICOutboxDocumentTypeFN.
+    /// </summary>
+    /// <param name="ICOutboxTransaction">VAR Record "IC Outbox Transaction".</param>
     procedure SetICOutboxDocumentTypeFN(var ICOutboxTransaction: Record "IC Outbox Transaction")
     begin
         // beterna SKe 10.02.2020
@@ -2869,6 +3176,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"
     end;
 
+    /// <summary>
+    /// ResetICSourceCompanyInSalesDoc.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
     procedure ResetICSourceCompanyInSalesDoc(var SalesHeader: Record "Sales Header")
     begin
         // beterna SKe 25.06.2019
@@ -2880,6 +3191,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     end;
 
+    /// <summary>
+    /// SendICSalesOrderOnRelease.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
     procedure SendICSalesOrderOnRelease(var SalesHeader: Record "Sales Header")
     begin
         // beterna SKe 20.06.2019
@@ -2888,6 +3203,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         CheckItemChargeForIC(SalesHeader, true); // BEDAV THK 17.02.17
     end;
 
+    /// <summary>
+    /// CheckItemChargeForIC.
+    /// </summary>
+    /// <param name="SalesHeader">Record "Sales Header".</param>
+    /// <param name="Release">Boolean.</param>
     procedure CheckItemChargeForIC(SalesHeader: Record "Sales Header"; Release: Boolean)
     var
         ICPostingMgt: Codeunit "BET FN Intercompany Post Mgt";
@@ -2907,6 +3227,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             ICPostingMgt.DeleteICItemChargeAssignment(1, SalesHeader."Document Type".AsInteger(), SalesHeader."No.", 0);
     end;
 
+    /// <summary>
+    /// CopyICFieldsToGLEntry.
+    /// </summary>
+    /// <param name="GLEntry">VAR Record "G/L Entry".</param>
+    /// <param name="GenJournalLine">VAR Record "Gen. Journal Line".</param>
     procedure CopyICFieldsToGLEntry(var GLEntry: Record "G/L Entry"; var GenJournalLine: Record "Gen. Journal Line")
     begin
         GLEntry."BET FN Intercompany Transac No" := GenJournalLine."BET FN Intercompany Transac No";
@@ -3077,31 +3402,68 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     begin
     end;
 
+    /// <summary>
+    /// OnBeforeModifyCreatedSalesHeader_UpdateICDocsFromSourceDoc.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
+    /// <param name="SourcePurchaseHeader">Record "Purchase Header".</param>
+    /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
     [IntegrationEvent(false, false)]
     procedure OnBeforeModifyCreatedSalesHeader_UpdateICDocsFromSourceDoc(var SalesHeader: Record "Sales Header"; SourcePurchaseHeader: Record "Purchase Header"; ICInboxTransaction: Record "IC Inbox Transaction")
     begin
     end;
 
+    /// <summary>
+    /// OnBeforeModifyCreatedSalesLine_UpdateICDocsFromSourceDoc.
+    /// </summary>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    /// <param name="PurchaseLine">Record "Purchase Line".</param>
+    /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
     [IntegrationEvent(false, false)]
     procedure OnBeforeModifyCreatedSalesLine_UpdateICDocsFromSourceDoc(var SalesLine: Record "Sales Line"; PurchaseLine: Record "Purchase Line"; ICInboxTransaction: Record "IC Inbox Transaction")
     begin
     end;
 
+    /// <summary>
+    /// OnBeforeModifyCreatedSalesHeader_CreateRetOrderFromInboxTrans.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
+    /// <param name="ReturnShipmentHeader">Record "Return Shipment Header".</param>
+    /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
     [IntegrationEvent(false, false)]
     procedure OnBeforeModifyCreatedSalesHeader_CreateRetOrderFromInboxTrans(var SalesHeader: Record "Sales Header"; ReturnShipmentHeader: Record "Return Shipment Header"; ICInboxTransaction: Record "IC Inbox Transaction")
     begin
     end;
 
+    /// <summary>
+    /// OnBeforeModifyCreatedSalesLine_CreateRetOrderFromInboxTrans.
+    /// </summary>
+    /// <param name="SalesLine">VAR Record "Sales Line".</param>
+    /// <param name="ReturnShipmentLine">Record "Return Shipment Line".</param>
+    /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
     [IntegrationEvent(false, false)]
     procedure OnBeforeModifyCreatedSalesLine_CreateRetOrderFromInboxTrans(var SalesLine: Record "Sales Line"; ReturnShipmentLine: Record "Return Shipment Line"; ICInboxTransaction: Record "IC Inbox Transaction")
     begin
     end;
 
+    /// <summary>
+    /// UpdateICSalesHeader_OnBeforeModifySalesHeader.
+    /// </summary>
+    /// <param name="SalesHeader">VAR Record "Sales Header".</param>
+    /// <param name="SourcePurchaseHeader">Record "Purchase Header".</param>
+    /// <param name="InBoxDetails">Text[250].</param>
+    /// <param name="ModifySalesHeader">Boolean.</param>
     [IntegrationEvent(false, false)]
     procedure UpdateICSalesHeader_OnBeforeModifySalesHeader(var SalesHeader: Record "Sales Header"; SourcePurchaseHeader: Record "Purchase Header"; InBoxDetails: Text[250]; ModifySalesHeader: Boolean)
     begin
     end;
 
+    /// <summary>
+    /// OnBeforeModifyCreatedPurchaseHeader_UpdateICDocsFromDestinationDoc.
+    /// </summary>
+    /// <param name="PurchaseHeader">VAR Record "Purchase Header".</param>
+    /// <param name="DestinationSalesHeader">Record "Sales Header".</param>
+    /// <param name="ICInboxTransaction">Record "IC Inbox Transaction".</param>
     [IntegrationEvent(false, false)]
     procedure OnBeforeModifyCreatedPurchaseHeader_UpdateICDocsFromDestinationDoc(var PurchaseHeader: Record "Purchase Header"; DestinationSalesHeader: Record "Sales Header"; ICInboxTransaction: Record "IC Inbox Transaction")
     begin

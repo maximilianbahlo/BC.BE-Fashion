@@ -179,7 +179,6 @@ page 5407802 "BET FN OLAP Setup Wizard"
         CommandTimeout: Integer;
         ConnectionTimeout: Integer;
         QuitQst: Label 'Do you want to exit and lose all progress?';
-        Description: Text[30];
         ListID: Text[30];
         OLEDBUSER: Text[30];
         OLEPWUSER: Text[30];

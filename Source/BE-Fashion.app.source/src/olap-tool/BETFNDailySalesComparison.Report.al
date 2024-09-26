@@ -422,6 +422,7 @@ report 5407618 "BET FN Daily Sales Comparison"
         StartDate: Date;
         CompanyLbl: Label 'Company';
     begin
+        ListID := 0;
         RequestID := 0;
         ReportName := CurrReport.ObjectId();
         ReportName := DelStr(ReportName, 1, 7);

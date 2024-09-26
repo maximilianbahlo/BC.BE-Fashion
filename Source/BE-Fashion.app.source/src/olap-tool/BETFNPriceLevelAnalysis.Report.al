@@ -433,6 +433,7 @@ report 5407619 "BET FN Price Level Analysis"
         Year: Date;
         CompanyTxt: Label 'Company';
     begin
+        ListID := 0;
         RequestID := 0;
         ReportName := CurrReport.ObjectId();
         ReportName := DelStr(ReportName, 1, 7);

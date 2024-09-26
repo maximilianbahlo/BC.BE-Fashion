@@ -683,6 +683,11 @@ page 5407509 "BET FN Scanpage Control Scng"
         exit((WhseShipHeader_PT."BET FN Quantity In Package" + AddQty_P) <= WhseShipHeader_PT."BET FN Total Quantity");
     end;
 
+    /// <summary>
+    /// CheckWhseShipAddr.
+    /// </summary>
+    /// <param name="WhseShipHeader_PT">VAR Record "Warehouse Shipment Header".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckWhseShipAddr(var WhseShipHeader_PT: Record "Warehouse Shipment Header"): Boolean
     begin
         // Adressprüfung
@@ -900,6 +905,9 @@ page 5407509 "BET FN Scanpage Control Scng"
         UpdateQuantities();
     end;
 
+    /// <summary>
+    /// GetCustomer.
+    /// </summary>
     procedure GetCustomer()
     var
         CommentLine_LT: Record "Comment Line";
@@ -1032,6 +1040,10 @@ page 5407509 "BET FN Scanpage Control Scng"
         exit(true);
     end;
 
+    /// <summary>
+    /// CheckPackageType.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckPackageType(): Boolean
     var
         ScanPackageTypeFirstTxt: Label 'Scan package type first or select package manually.';
@@ -1049,6 +1061,10 @@ page 5407509 "BET FN Scanpage Control Scng"
         exit(true);
     end;
 
+    /// <summary>
+    /// CheckPackage.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckPackage(): Boolean
     var
         PackageDoesNotExistTxt: Label 'Package does not exist %1', Comment = '%1';
@@ -1066,6 +1082,11 @@ page 5407509 "BET FN Scanpage Control Scng"
         exit(true);
     end;
 
+    /// <summary>
+    /// CheckWeight.
+    /// </summary>
+    /// <param name="Weight_P">Decimal.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckWeight(Weight_P: Decimal): Boolean
     var
         EnterWeightTxt: Label 'Enter the weight';
@@ -1082,6 +1103,12 @@ page 5407509 "BET FN Scanpage Control Scng"
         exit(true);
     end;
 
+    /// <summary>
+    /// CheckStep.
+    /// </summary>
+    /// <param name="Step_P">Integer.</param>
+    /// <param name="Input_P">Text.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckStep(Step_P: Integer; Input_P: Text): Boolean
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -1132,6 +1159,9 @@ page 5407509 "BET FN Scanpage Control Scng"
         exit(true);
     end;
 
+    /// <summary>
+    /// EvaluateInput.
+    /// </summary>
     procedure EvaluateInput()
     var
         EAN_LT: Record "BET FN EAN";
@@ -1316,7 +1346,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                 ItemReference.SetRange("Reference No.", Input_G);
                 ItemReference.SetFilter("Variant Code", '<>%1', '');
                 OnBeforeTryToFindScanValueInItemReferences(WarehouseShipmentHeader_GT, PackageHeader_GT, ItemReference, Input_G);
-                if ItemReference.FindFirst() and (ItemReference.Next() = 0) then begin  // the reference should be unique       
+                if ItemReference.FindSet() and (ItemReference.Next() = 0) then begin  // the reference should be unique       
                     if CheckStep(3, Input_G) then begin
                         if not GetItem(ItemReference."Item No.") then begin
                             ClearValues(2);
@@ -1416,6 +1446,11 @@ page 5407509 "BET FN Scanpage Control Scng"
         ClearValues(5);                                                          // volue not valid
     end;
 
+    /// <summary>
+    /// GetItem.
+    /// </summary>
+    /// <param name="ItemNo_P">Code[20].</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetItem(ItemNo_P: Code[20]): Boolean
     var
         ItemNotFoundTxt: Label 'Item %1 not found', Comment = '%1';
@@ -1428,6 +1463,11 @@ page 5407509 "BET FN Scanpage Control Scng"
         exit(true);
     end;
 
+    /// <summary>
+    /// GetColour.
+    /// </summary>
+    /// <param name="Colour_P">Code[35].</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetColour(Colour_P: Code[35]): Boolean
     var
         ColourNotFoundTxt: Label 'Colour %1 not found', Comment = '%1';
@@ -1440,6 +1480,11 @@ page 5407509 "BET FN Scanpage Control Scng"
             exit(true);
     end;
 
+    /// <summary>
+    /// GetSize.
+    /// </summary>
+    /// <param name="Size_P">Code[20].</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetSize(Size_P: Code[20]): Boolean
     var
         SizeNotFoundTxt: Label 'Size %1 not found', Comment = '%1';
@@ -1452,6 +1497,10 @@ page 5407509 "BET FN Scanpage Control Scng"
             exit(true);
     end;
 
+    /// <summary>
+    /// PackageLookUp.
+    /// </summary>
+    /// <param name="OpenThisPackage_P">Code[20].</param>
     procedure PackageLookUp(OpenThisPackage_P: Code[20])
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -1511,6 +1560,9 @@ page 5407509 "BET FN Scanpage Control Scng"
             ClearValues(1);
     end;
 
+    /// <summary>
+    /// OpenShipmentForPosting.
+    /// </summary>
     procedure OpenShipmentForPosting()
     begin
         if WarehouseShipmentHeader_GT."No." <> '' then begin
@@ -1521,6 +1573,9 @@ page 5407509 "BET FN Scanpage Control Scng"
             SetError(ScanWhseShipFirstTxt);
     end;
 
+    /// <summary>
+    /// OpenShipment.
+    /// </summary>
     procedure OpenShipment()
     begin
         //BEDAV bf LT 03.03.16...
@@ -1532,6 +1587,9 @@ page 5407509 "BET FN Scanpage Control Scng"
         //...BEDAV bf LT 03.03.16
     end;
 
+    /// <summary>
+    /// DirectShipmentPosting.
+    /// </summary>
     procedure DirectShipmentPosting()
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -1600,6 +1658,11 @@ page 5407509 "BET FN Scanpage Control Scng"
             SetError(ScanWhseShipFirstTxt);
     end;
 
+    /// <summary>
+    /// CheckBeforePosting.
+    /// </summary>
+    /// <param name="ShowError_P">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckBeforePosting(ShowError_P: Boolean): Boolean
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -1661,6 +1724,11 @@ page 5407509 "BET FN Scanpage Control Scng"
             exit(StrSubstNo(QtyEanTxt, QtyTotalPacked_G, QtyTotal_G));
     end;
 
+    /// <summary>
+    /// SetParameter.
+    /// </summary>
+    /// <param name="OpenShipment_P">Code[20].</param>
+    /// <param name="OpenPackage_P">Code[20].</param>
     procedure SetParameter(OpenShipment_P: Code[20]; OpenPackage_P: Code[20])
     begin
         // theses variables are used when the page opens to preload the shipment and the package
@@ -1668,6 +1736,11 @@ page 5407509 "BET FN Scanpage Control Scng"
         OpenPackage_G := OpenPackage_P;
     end;
 
+    /// <summary>
+    /// SetFormTopMost.
+    /// </summary>
+    /// <param name="NewTopMost_P">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure SetFormTopMost(NewTopMost_P: Boolean): Boolean
     begin
         // bringt die Windows Form in den Modus "always on top" - kein modales Fenster
@@ -1723,6 +1796,10 @@ page 5407509 "BET FN Scanpage Control Scng"
         BETFNValueAddedServAssLt_LP.Run();
     end;
 
+    /// <summary>
+    /// SetInput.
+    /// </summary>
+    /// <param name="ExternalInput">Text.</param>
     procedure SetInput(ExternalInput: Text)
     begin
         Input_G := ExternalInput;
@@ -1845,6 +1922,9 @@ page 5407509 "BET FN Scanpage Control Scng"
     begin
     end;
 
+    /// <summary>
+    /// OnScanCodeWeightBeforeExit.
+    /// </summary>
     [IntegrationEvent(true, false)]
     procedure OnScanCodeWeightBeforeExit()
     begin

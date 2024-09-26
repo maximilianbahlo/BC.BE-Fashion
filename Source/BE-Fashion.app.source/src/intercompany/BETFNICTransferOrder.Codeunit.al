@@ -278,6 +278,12 @@ codeunit 5079254 "BET FN IC Transfer Order"
 
     #region helper funcs
 
+    /// <summary>
+    /// CheckForConsignmentItemOnTransferLine.
+    /// </summary>
+    /// <param name="TransferLine">VAR Record "Transfer Line".</param>
+    /// <param name="xTransferLine">VAR Record "Transfer Line".</param>
+    /// <param name="CurrFieldNo">Integer.</param>
     procedure CheckForConsignmentItemOnTransferLine(var TransferLine: Record "Transfer Line"; var xTransferLine: Record "Transfer Line"; CurrFieldNo: Integer)
     var
         TransferHeader: Record "Transfer Header";

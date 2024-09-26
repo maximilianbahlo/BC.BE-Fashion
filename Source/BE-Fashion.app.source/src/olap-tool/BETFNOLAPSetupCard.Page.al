@@ -90,6 +90,10 @@ page 5407614 "BET FN OLAP Setup Card"
             }
         }
     }
+    /// <summary>
+    /// GetIP.
+    /// </summary>
+    /// <returns>Return value of type Text.</returns>
     procedure GetIP(): Text
     var
         Client: HttpClient;
@@ -105,6 +109,12 @@ page 5407614 "BET FN OLAP Setup Card"
             end
     end;
 
+    /// <summary>
+    /// GetJsonTextField.
+    /// </summary>
+    /// <param name="O">JsonObject.</param>
+    /// <param name="Member">Text.</param>
+    /// <returns>Return value of type Text.</returns>
     procedure GetJsonTextField(O: JsonObject; Member: Text): Text
     var
         Result: JsonToken;

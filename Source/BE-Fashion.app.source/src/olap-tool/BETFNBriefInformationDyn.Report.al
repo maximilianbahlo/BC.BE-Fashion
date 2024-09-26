@@ -499,6 +499,7 @@ report 5407612 "BET FN Brief InFormation Dyn"
         CompanyLbl: Label 'Company';
         ObjectIdLbl: Label '5407612';
     begin
+        ListID := 0;
         RequestID := 0;
         ReportName := ShortAnalysisLbl;
         if GroupingOptions <> GroupingOptions::"(no)" then

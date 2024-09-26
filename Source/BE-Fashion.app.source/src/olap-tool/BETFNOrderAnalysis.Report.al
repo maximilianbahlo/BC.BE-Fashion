@@ -523,6 +523,7 @@ report 5407617 "BET FN Order Analysis"
         OLAPManagement: Codeunit "BET FN OLAP Mgt";
         CompanyTxt: Label 'Company';
     begin
+        ListID := 0;
         RequestID := 0;
         ReportName := CurrReport.ObjectId();
         ReportName := DelStr(ReportName, 1, 7);

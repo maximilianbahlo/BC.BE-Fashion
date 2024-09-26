@@ -31,6 +31,10 @@ page 5407519 "BET FN Warehouse Shpt Add Info"
     {
     }
 
+    /// <summary>
+    /// SetWhsShipment.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">Record "Warehouse Shipment Header".</param>
     procedure SetWhsShipment(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     begin
         Rec.Get(WarehouseShipmentHeader_PT."No.");

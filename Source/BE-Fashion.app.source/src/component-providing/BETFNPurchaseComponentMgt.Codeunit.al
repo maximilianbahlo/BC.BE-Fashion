@@ -710,8 +710,9 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         if BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
             OverShipQtyChange := PurchaseLine."Over-Receipt Quantity" <> xPurchaseLine."Over-Receipt Quantity"
         else
+#pragma warning disable AL0432
             OverShipQtyChange := PurchaseLine."BET FN Quantity To Overship" <> xPurchaseLine."BET FN Quantity To Overship";
-
+#pragma warning restore AL0432
         IsHandled := false;
         OnBeforeUpdatePurchaseComponentValue(BETFNPurchaseComponentLine, PurchaseLine, xPurchaseLine, IsHandled);
         if IsHandled then

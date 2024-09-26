@@ -487,6 +487,7 @@ report 5407613 "BET FN Short Term Profit"
         CompanyTxt: Label 'Company';
         KerTxt: Label 'KER';
     begin
+        ListID := 0;
         RequestID := 0;
         ReportName := KerTxt;
         CompanyName := StrSubstNo('%1: %2', CompanyTxt, CompanyName());

@@ -50,6 +50,16 @@ codeunit 5232699 "BET FN OLAP Setup Wizard"
         Page.RunModal(Page::"BET FN OLAP Setup Wizard");
     end;
 
+    /// <summary>
+    /// SetOLAPData.
+    /// </summary>
+    /// <param name="GetDataDefault">Boolean.</param>
+    /// <param name="List ID">Code[10].</param>
+    /// <param name="Description">Text[30].</param>
+    /// <param name="OLEDBUser">Text[30].</param>
+    /// <param name="OLEPWUser">Text[30].</param>
+    /// <param name="Connection Timeout">Integer.</param>
+    /// <param name="Command Timeout">Integer.</param>
     procedure SetOLAPData(GetDataDefault: Boolean; "List ID": Code[10]; Description: Text[30]; OLEDBUser: Text[30];
     OLEPWUser: Text[30]; "Connection Timeout": Integer; "Command Timeout": Integer)
     var

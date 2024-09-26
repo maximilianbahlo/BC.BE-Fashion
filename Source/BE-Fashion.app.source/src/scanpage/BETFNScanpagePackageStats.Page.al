@@ -154,15 +154,21 @@ page 5407514 "BET FN Scanpage Package Stats"
         PWeight_G: Decimal;
         TotalPQuantity_G: Decimal;
         TotalWeight_G: Decimal;
-        NumberOfLines_G: Integer;
         NumberOfPackage_G: Integer;
         CustFromCompany_G: Text[30];
 
+    /// <summary>
+    /// SetPackage.
+    /// </summary>
+    /// <param name="PackageNo_P">Code[20].</param>
     procedure SetPackage(PackageNo_P: Code[20])
     begin
         PackageHeader_GT.Get(PackageNo_P);
     end;
 
+    /// <summary>
+    /// CalculateValues.
+    /// </summary>
     procedure CalculateValues()
     begin
         PackageLine_GT.Reset();
@@ -170,7 +176,6 @@ page 5407514 "BET FN Scanpage Package Stats"
         PackageLine_GT.CalcSums(Quantity);
         PQuantity_G := PackageLine_GT.Quantity;
         PWeight_G := PackageHeader_GT.Weight;
-        NumberOfLines_G := PackageLine_GT.Count();
 
         WarehouseShipmentHeader_GT.Get(PackageHeader_GT."Shipment No.");
         LogisticMgt_GC.GetCustNoForWhsShip(WarehouseShipmentHeader_GT, CustNo_G, CustFromCompany_G);

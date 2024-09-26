@@ -168,15 +168,21 @@ page 5407512 "BET FN Scnp Whse Shpt Stats"
         TotalPQuantity_G: Decimal;
         TotalWeight_G: Decimal;
         TotalWSQuantity_G: Decimal;
-        NumberOfLines_G: Integer;
         NumberOfPackage_G: Integer;
         CustFromCompany_G: Text[30];
 
+    /// <summary>
+    /// SetWhsShipNo.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">Record "Warehouse Shipment Header".</param>
     procedure SetWhsShipNo(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     begin
         WarehouseShipmentHeader_GT := WarehouseShipmentHeader_PT;
     end;
 
+    /// <summary>
+    /// CalculateValues.
+    /// </summary>
     procedure CalculateValues()
     begin
         LogisticMgt_GC.GetCustNoForWhsShip(WarehouseShipmentHeader_GT, CustNo_G, CustFromCompany_G);
@@ -186,7 +192,6 @@ page 5407512 "BET FN Scnp Whse Shpt Stats"
 
         WarehouseShipmentLine_GT.Reset();
         WarehouseShipmentLine_GT.SetRange("No.", WarehouseShipmentHeader_GT."No.");
-        NumberOfLines_G := WarehouseShipmentLine_GT.Count();
 
         PackageHeader_GT.Reset();
         PackageHeader_GT.SetCurrentKey("Shipment No.");

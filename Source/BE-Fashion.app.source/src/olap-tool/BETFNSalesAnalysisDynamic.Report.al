@@ -364,6 +364,7 @@ report 5407611 "BET FN Sales Analysis Dynamic"
         ObjectIdTxt: Label '5407611';
         TopTxt: Label 'Top';
     begin
+        ListID := 0;
         RequestID := 0;
         ReportName := StrSubstNo('%1 %2', TopTxt, TopVar);
         CompanyName := StrSubstNo('%1: %2', CompanyTxt, CompanyName());

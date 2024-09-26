@@ -1,3 +1,6 @@
+/// <summary>
+/// Report BET FN Whse Rcpt Freight List (ID 5581062).
+/// </summary>
 report 5581062 "BET FN Whse Rcpt Freight List"
 {
     ApplicationArea = Warehouse;

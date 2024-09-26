@@ -59,6 +59,9 @@ page 5407508 "BET FN Scanpage Create Package"
         LogisticMgt_GC: Codeunit "BET FN General Scan Mgt";
         WhsShipNo_G: Code[20];
 
+    /// <summary>
+    /// CreatePackage.
+    /// </summary>
     procedure CreatePackage()
     begin
         Clear(PackageHeader_GT);

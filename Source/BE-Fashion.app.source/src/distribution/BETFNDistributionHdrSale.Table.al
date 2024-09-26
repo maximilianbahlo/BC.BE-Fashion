@@ -1087,7 +1087,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
 
                                     SizeRunLine_LFR := SizeRunLine_LRR.Field(i_L);
                                     TmpCode_L := SizeRunLine_LFR.Value();
-                                    CreateSalesLine(DistribHead_PT, DistribLineBranch_LT, SalesHeader_LT, TmpDec_L, TmpCode_L);
+                                    CreateSalesLine(DistribHead_PT, DistribLineBranch_LT, SalesHeader_LT, TmpDec_L, CopyStr(TmpCode_L, 1, 10));
 
                                 end;
                             end;

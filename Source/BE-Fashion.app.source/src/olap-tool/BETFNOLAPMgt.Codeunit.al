@@ -10,6 +10,11 @@ codeunit 5407609 "BET FN OLAP Mgt"
         DialogMgt: Codeunit "BET FN Dialog Mgt";
         RecordInTableNotFoundErr: Label 'Record %1 in table %2 was not found', Comment = '%1 %2';
 
+    /// <summary>
+    /// CreateAnalysisMonthResultTable.
+    /// </summary>
+    /// <param name="BETFNResultsBrfInfoByMth">VAR Record "BET FN Results Brf Info By Mth".</param>
+    /// <param name="BETFNParamBrfInfoByMth">Record "BET FN Param Brf Info By Mth".</param>
     procedure CreateAnalysisMonthResultTable(var BETFNResultsBrfInfoByMth: Record "BET FN Results Brf Info By Mth"; BETFNParamBrfInfoByMth: Record "BET FN Param Brf Info By Mth")
     var
         EndDateMonth: Date;
@@ -56,6 +61,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
         BETFNResultsBrfInfoByMth.Insert();
     end;
 
+    /// <summary>
+    /// GetNextRecID.
+    /// </summary>
+    /// <returns>Return variable RecID of type Integer.</returns>
     procedure GetNextRecID() RecID: Integer
     var
         BETFNResultsBrfInfoByMth: Record "BET FN Results Brf Info By Mth";
@@ -67,6 +76,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
             RecID := BETFNResultsBrfInfoByMth."Rec ID" + 1;
     end;
 
+    /// <summary>
+    /// GetNextRequestID.
+    /// </summary>
+    /// <returns>Return variable RequestID of type Integer.</returns>
     procedure GetNextRequestID() RequestID: Integer
     var
         BETFNParamBrfInfoByMth: Record "BET FN Param Brf Info By Mth";
@@ -78,6 +91,11 @@ codeunit 5407609 "BET FN OLAP Mgt"
             RequestID := BETFNParamBrfInfoByMth."Request ID" + 1;
     end;
 
+    /// <summary>
+    /// SetInitDate.
+    /// </summary>
+    /// <param name="StartDate">VAR Date.</param>
+    /// <param name="EndDate">VAR Date.</param>
     procedure SetInitDate(var StartDate: Date; var EndDate: Date)
     begin
         Clear(StartDate);
@@ -86,6 +104,11 @@ codeunit 5407609 "BET FN OLAP Mgt"
         EndDate := CalcDate('<-1D>', WorkDate());
     end;
 
+    /// <summary>
+    /// CheckEndDate.
+    /// </summary>
+    /// <param name="StartDate">Date.</param>
+    /// <param name="EndDate">Date.</param>
     procedure CheckEndDate(StartDate: Date; EndDate: Date)
     var
         StartDateMustBeBeforeEndDateErr: Label 'The start date has to be before the end date';
@@ -94,6 +117,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
             Error(StartDateMustBeBeforeEndDateErr);
     end;
 
+    /// <summary>
+    /// CheckStartDate.
+    /// </summary>
+    /// <param name="StartDate">Date.</param>
     procedure CheckStartDate(StartDate: Date)
     var
         StartDateMustNotBeEmptyErr: Label 'The starting date is not allowed to be empty';
@@ -102,6 +129,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
             Error(StartDateMustNotBeEmptyErr);
     end;
 
+    /// <summary>
+    /// CheckAgentFilter.
+    /// </summary>
+    /// <param name="FilterText">Text.</param>
     procedure CheckAgentFilter(FilterText: Text)
     var
         BETFNAgent: Record "BET FN Agent";
@@ -114,6 +145,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CheckBrandFilter.
+    /// </summary>
+    /// <param name="FilterText">Text.</param>
     procedure CheckBrandFilter(FilterText: Text)
     var
         BETFNBrand: Record "BET FN Brand";
@@ -126,6 +161,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CheckCustomerFilter.
+    /// </summary>
+    /// <param name="FilterText">Text.</param>
     procedure CheckCustomerFilter(FilterText: Text)
     var
         Customer: Record Customer;
@@ -138,6 +177,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CheckDivisionFilter.
+    /// </summary>
+    /// <param name="FilterText">Text.</param>
     procedure CheckDivisionFilter(FilterText: Text)
     var
         BETFNDivision: Record "BET FN Division";
@@ -150,6 +193,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CheckItemFilter.
+    /// </summary>
+    /// <param name="FilterText">Text.</param>
     procedure CheckItemFilter(FilterText: Text)
     var
         Item: Record Item;
@@ -162,6 +209,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CheckItemCategoryFilter.
+    /// </summary>
+    /// <param name="FilterText">Text.</param>
     procedure CheckItemCategoryFilter(FilterText: Text)
     var
         ItemCategory: Record "Item Category";
@@ -174,6 +225,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CheckLocationFilter.
+    /// </summary>
+    /// <param name="FilterText">Text.</param>
     procedure CheckLocationFilter(FilterText: Text)
     var
         Location: Record Location;
@@ -186,6 +241,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CheckMainWaregroupFilter.
+    /// </summary>
+    /// <param name="FilterText">Text.</param>
     procedure CheckMainWaregroupFilter(FilterText: Text)
     var
         BETFNMainWaregroup: Record "BET FN Main Waregroup";
@@ -198,6 +257,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CheckOrderTypeFilter.
+    /// </summary>
+    /// <param name="FilterText">Text.</param>
     procedure CheckOrderTypeFilter(FilterText: Text)
     var
         BETFNOrderType: Record "BET FN Order Type";
@@ -210,6 +273,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CheckSeasonFilter.
+    /// </summary>
+    /// <param name="FilterText">Text.</param>
     procedure CheckSeasonFilter(FilterText: Text)
     var
         BETFNSeason: Record "BET FN Season";
@@ -222,6 +289,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
         end;
     end;
 
+    /// <summary>
+    /// CheckVendorFilter.
+    /// </summary>
+    /// <param name="FilterText">Text.</param>
     procedure CheckVendorFilter(FilterText: Text)
     var
         Vendor: Record Vendor;
@@ -234,6 +305,11 @@ codeunit 5407609 "BET FN OLAP Mgt"
         end;
     end;
 
+    /// <summary>
+    /// StartComparison.
+    /// </summary>
+    /// <param name="BETFNBITestToolParameter">VAR Record "BET FN BI Test Tool Parameter".</param>
+    /// <param name="BETFNBITestToolResults">VAR Record "BET FN BI Test Tool Results".</param>
     procedure StartComparison(var BETFNBITestToolParameter: Record "BET FN BI Test Tool Parameter"; var BETFNBITestToolResults: Record "BET FN BI Test Tool Results")
     var
         BITestToolResults: Record "BET FN BI Test Tool Results";
@@ -597,7 +673,7 @@ codeunit 5407609 "BET FN OLAP Mgt"
                 ItemVariant.Reset();
                 ItemVariant.SetCurrentKey("Item No.", Code);
                 ItemVariant.SetRange("Item No.", Item."No.");
-                if ItemVariant.FindFirst() then
+                if ItemVariant.FindSet() then
                     repeat
                         Location.Reset();
 
@@ -769,6 +845,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
             end;
     end;
 
+    /// <summary>
+    /// FillTable5407646WithRandomValues.
+    /// </summary>
+    /// <param name="RequestId">Integer.</param>
     procedure FillTable5407646WithRandomValues(RequestId: Integer)
     var
         BETFNAgent: Record "BET FN Agent";
@@ -848,6 +928,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
         until Customer.Next() = 0;
     end;
 
+    /// <summary>
+    /// FillTable5407648WithRandomValues.
+    /// </summary>
+    /// <param name="RequestId">Integer.</param>
     procedure FillTable5407648WithRandomValues(RequestId: Integer)
     var
         BETFNItemCategorySizeRun: Record "BET FN Item Category Size Run";
@@ -893,7 +977,7 @@ codeunit 5407609 "BET FN OLAP Mgt"
         repeat
             Item.Reset();
             Item.SetRange("Item Category Code", ItemCategory.Code);
-            if Item.Find('-') then
+            if Item.FindFirst() then
                 for ItemCounter := 1 to 4 do begin
                     //Kreditoren
                     Vendor.Reset();
@@ -1175,6 +1259,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
         until ItemCategory.Next() = 0;
     end;
 
+    /// <summary>
+    /// FillTable5407657WithRandomValues.
+    /// </summary>
+    /// <param name="RequestId">Integer.</param>
     procedure FillTable5407657WithRandomValues(RequestId: Integer)
     var
         BETFNResultsOrderAnalysis: Record "BET FN Results Order Analysis";
@@ -1254,6 +1342,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
         until Vendor.Next() = 0;
     end;
 
+    /// <summary>
+    /// FillTable5407659WithRandomValues.
+    /// </summary>
+    /// <param name="RequestId">Integer.</param>
     procedure FillTable5407659WithRandomValues(RequestId: Integer)
     var
         BETFNResultsDlySalesCmpsn: Record "BET FN Results Dly Sales Cmpsn";
@@ -1305,6 +1397,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
         until BETFNResultsDlySalesCmpsn.Next() = 0;
     end;
 
+    /// <summary>
+    /// FillTable5407661WithRandomValues.
+    /// </summary>
+    /// <param name="RequestId">Integer.</param>
     procedure FillTable5407661WithRandomValues(RequestId: Integer)
     var
         BETFNMainWaregroup: Record "BET FN Main Waregroup";
@@ -1330,6 +1426,7 @@ codeunit 5407609 "BET FN OLAP Mgt"
 
         Date := 20160131D;
         J := 0;
+        I := 0;
 
         BETFNMainWaregroup.Reset();
         BETFNMainWaregroup.Find('-');
@@ -1371,6 +1468,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
         until BETFNMainWaregroup.Next() = 0;
     end;
 
+    /// <summary>
+    /// FillTable5407663WithRandomValues.
+    /// </summary>
+    /// <param name="RequestId">Integer.</param>
     procedure FillTable5407663WithRandomValues(RequestId: Integer)
     var
         BETFNResultsNetSalesDaily: Record "BET FN Results Net Sales Daily";
@@ -1398,6 +1499,7 @@ codeunit 5407609 "BET FN OLAP Mgt"
 
         Date := 20160131D;
         J := 0;
+        I := 0;
 
         Location.Reset();
         Location.Find('-');

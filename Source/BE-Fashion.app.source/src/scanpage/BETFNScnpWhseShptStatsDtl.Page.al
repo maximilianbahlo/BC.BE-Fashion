@@ -99,6 +99,10 @@ page 5407513 "BET FN Scnp Whse Shpt StatsDtl"
         WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
         ColourAttention: Boolean;
 
+    /// <summary>
+    /// SetWhseShipmentHeader.
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader_PT">Record "Warehouse Shipment Header".</param>
     procedure SetWhseShipmentHeader(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     begin
         WarehouseShipmentHeader_GT := WarehouseShipmentHeader_PT;

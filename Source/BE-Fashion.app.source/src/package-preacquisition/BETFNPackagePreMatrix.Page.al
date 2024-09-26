@@ -534,6 +534,7 @@ page 5581068 "BET FN Package Pre. Matrix"
         Index2: Integer;
         NoOfRows: Integer;
     begin
+        NoOfRows := 0;
         // Anzahl der gefüllten Spalten im Größenarray ermitteln
         NoOfRows := 0;
         for Index := 1 to ArrayLen(Sizes, 1) do

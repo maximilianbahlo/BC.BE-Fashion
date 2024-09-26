@@ -39,7 +39,7 @@ page 5407511 "BET FN Scanpage Package Weight"
                             CompanyName_L: Text[30];
                         begin
                             case ExpectedInput_G of
-                                ExpectedInput_G::Paket:
+                                ExpectedInput_G::Package:
                                     if PackageHeader_GT.Get(Input_G) then begin
                                         WhsShipHeader_LT.Get(PackageHeader_GT."Shipment No.");
                                         WarehouseShipmentHeader_GT := WhsShipHeader_LT;
@@ -47,13 +47,13 @@ page 5407511 "BET FN Scanpage Package Weight"
                                         Clear(Customer_GT);
                                         Customer_GT.ChangeCompany(CustFromCompany_G);
                                         if Customer_GT.Get(CustNo_G) then;
-                                        ExpectedInput_G := ExpectedInput_G::Gewicht;
+                                        ExpectedInput_G := ExpectedInput_G::Weight;
                                         LastPackageNo_G := PackageHeader_GT."No.";
                                     end;
                                 // else
                                 //     if not IsServiceTier then
                                 //         Beep(2000, 1000);
-                                ExpectedInput_G::Gewicht:
+                                ExpectedInput_G::Weight:
                                     if Evaluate(DecimalBuffer_L, Input_G) then begin
                                         PackageHeader_GT.Validate(Weight, DecimalBuffer_L);
                                         PackageHeader_GT.Modify();
@@ -75,7 +75,7 @@ page 5407511 "BET FN Scanpage Package Weight"
                                             PackageHeader_GT.Reset();
                                         end;
 
-                                        ExpectedInput_G := ExpectedInput_G::Paket;
+                                        ExpectedInput_G := ExpectedInput_G::Package;
                                         Clear(PackageHeader_GT);
                                         Clear(Customer_GT);
                                         Clear(CustNo_G);
@@ -94,6 +94,7 @@ page 5407511 "BET FN Scanpage Package Weight"
                     {
                         ToolTip = 'Specifies the Expected Input.';
                         Caption = 'Expected Input';
+                        OptionCaption = 'Package,Weight';
                         Editable = false;
                     }
                 }
@@ -208,7 +209,7 @@ page 5407511 "BET FN Scanpage Package Weight"
 
     trigger OnOpenPage()
     begin
-        ExpectedInput_G := ExpectedInput_G::Paket;
+        ExpectedInput_G := ExpectedInput_G::Package;
         Input_G := '';
     end;
 
@@ -219,7 +220,7 @@ page 5407511 "BET FN Scanpage Package Weight"
         ScanpagePackageTracking_GP: Page "BET FN Scanpage Package Trkg";
         CustNo_G: Code[20];
         LastPackageNo_G: Code[20];
-        ExpectedInput_G: Option Paket,Gewicht;
+        ExpectedInput_G: Option Package,Weight;
         CustFromCompany_G: Text[30];
         Input_G: Text[30];
 

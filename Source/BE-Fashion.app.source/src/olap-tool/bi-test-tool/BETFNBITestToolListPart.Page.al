@@ -512,7 +512,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
         ErrorSaleAvgGrossPrice: Boolean;
         ErrorSaleCostAmount: Boolean;
         ErrorSaleDiscAmountGross: Boolean;
-        ErrorSaleGrossValue: Boolean;
         ErrorSaleMargin: Boolean;
         ErrorSaleQuantity: Boolean;
         SalesQtyLbl: Label 'Sales Quantity';
@@ -522,7 +521,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
     begin
         ErrorSaleQuantity := Round(Rec."NAV Sale Quantity") <> Round(Rec."BI Sale Quantity");
         ErrorSaleCostAmount := Round(Rec."NAV Sale Cost Amount") <> Round(Rec."BI Sale Cost Amount");
-        ErrorSaleGrossValue := Round(Rec."NAV Sale Gross Amount") <> Round(Rec."BI Sale Gross Amount");
         ErrorSaleMargin := Round(Rec."NAV Sale Margin") <> Round(Rec."BI Sale Margin");
         ErrorSaleAvgGrossPrice := Round(Rec."NAV Sale Average Gross Price") <> Round(Rec."BI Sale Average Gross Price");
         ErrorSaleDiscAmountGross := Round(Rec."NAV Sale Disc Amount Gross") <> Round(Rec."BI Sale Disc Amount Gross");

@@ -8,6 +8,10 @@ codeunit 5079279 "BET FN Document Sending Mgt"
     Permissions = tabledata "Sales Invoice Header" = rm,
                   tabledata "Sales Cr.Memo Header" = rm;
 
+    /// <summary>
+    /// SetPrintedOnSalesInvoiceHeader.
+    /// </summary>
+    /// <param name="SalesInvoiceHeader">VAR Record "Sales Invoice Header".</param>
     procedure SetPrintedOnSalesInvoiceHeader(var SalesInvoiceHeader: Record "Sales Invoice Header")
     begin
         // Fashion BEDAV SF 29.03.16
@@ -15,11 +19,19 @@ codeunit 5079279 "BET FN Document Sending Mgt"
             SalesInvoiceHeader."BET FN Printed" := true;
     end;
 
+    /// <summary>
+    /// SetToPrintOnSalesInvoiceHeader.
+    /// </summary>
+    /// <param name="SalesInvoiceHeader">VAR Record "Sales Invoice Header".</param>
     procedure SetToPrintOnSalesInvoiceHeader(var SalesInvoiceHeader: Record "Sales Invoice Header")
     begin
         SalesInvoiceHeader."BET FN To Print" := CheckToPrintDocument(SalesInvoiceHeader."Bill-to Customer No.", Enum::"BET FN Document Delivery Types"::"Sales Invoice");
     end;
 
+    /// <summary>
+    /// SetPrintedOnSalesCrMemoHeader.
+    /// </summary>
+    /// <param name="SalesCrMemoHeader">VAR Record "Sales Cr.Memo Header".</param>
     procedure SetPrintedOnSalesCrMemoHeader(var SalesCrMemoHeader: Record "Sales Cr.Memo Header")
     begin
         // Fashion BEDAV SF 29.03.16
@@ -27,6 +39,10 @@ codeunit 5079279 "BET FN Document Sending Mgt"
             SalesCrMemoHeader."BET FN Printed" := true;
     end;
 
+    /// <summary>
+    /// SetToPrintOnSalesCrMemoHeader.
+    /// </summary>
+    /// <param name="SalesCrMemoHeader">VAR Record "Sales Cr.Memo Header".</param>
     procedure SetToPrintOnSalesCrMemoHeader(var SalesCrMemoHeader: Record "Sales Cr.Memo Header")
     begin
         SalesCrMemoHeader."BET FN To Print" := CheckToPrintDocument(SalesCrMemoHeader."Bill-to Customer No.", Enum::"BET FN Document Delivery Types"::"Sales Cr.Memo");
@@ -172,6 +188,12 @@ codeunit 5079279 "BET FN Document Sending Mgt"
         exit(true);
     end;
 
+    /// <summary>
+    /// CheckDocumentWithEDI.
+    /// </summary>
+    /// <param name="CustomerNo">Code[20].</param>
+    /// <param name="DocumentType">Enum "BET FN Document Delivery Types".</param>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckDocumentWithEDI(CustomerNo: Code[20]; DocumentType: Enum "BET FN Document Delivery Types"): Boolean
     var
         BETFNTypeofSendDocument: Record "BET FN Type Of Send Document";
@@ -213,6 +235,13 @@ codeunit 5079279 "BET FN Document Sending Mgt"
         exit(true);
     end;
 
+    /// <summary>
+    /// OnElseCheckDocumentWithEDI.
+    /// </summary>
+    /// <param name="CustomerNo">Code[20].</param>
+    /// <param name="DocumentType">Enum "BET FN Document Delivery Types".</param>
+    /// <param name="Result">VAR Boolean.</param>
+    /// <param name="IsHandled">VAR Boolean.</param>
     [IntegrationEvent(false, false)]
     procedure OnElseCheckDocumentWithEDI(CustomerNo: Code[20]; DocumentType: Enum "BET FN Document Delivery Types"; var Result: Boolean; var IsHandled: Boolean)
     begin

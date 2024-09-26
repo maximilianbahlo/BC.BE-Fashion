@@ -1122,6 +1122,7 @@ report 5407616 "BET FN Chief Executive Info"
         BETFNOLAPMgtCodeunit: Codeunit "BET FN OLAP Mgt";
         CompanyLbl: Label 'Company';
     begin
+        ListID := 0;
         RequestID := 0;
         ReportName := DelStr(CurrReport.ObjectId(), 1, 7);
         CompanyName := StrSubstNo('%1: %2', CompanyLbl, CompanyName());

@@ -13,8 +13,6 @@ codeunit 5079207 "BET FN Email Document Mgt"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         GotFashionSetup: Boolean;
         CancelledByUserErr: Label 'Cancelled by user.';
-        EmailEmptyErr: Label 'Email address is empty.';
-        EmailInvalidErr: Label 'Email address is not valid.';
         FileTypeHtmlTxt: Label 'html', Locked = true;
         TypeIsNotDefinedErr: Label 'Type %1 is not defined.', Comment = '%1: type';
 
@@ -24,6 +22,11 @@ codeunit 5079207 "BET FN Email Document Mgt"
         SendEmailDocumentEntryNAS();
     end;
 
+    /// <summary>
+    /// CreateAndSendEmailDocumentEntryFromDocument.
+    /// </summary>
+    /// <param name="SourceType">Integer.</param>
+    /// <param name="SourceSystemId">Guid.</param>
     procedure CreateAndSendEmailDocumentEntryFromDocument(SourceType: Integer; SourceSystemId: Guid)
     var
         BETFNEmailDocumentEntry: Record "BET FN Email Document Entry";
@@ -76,7 +79,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
         //E - Mail sofort senden
         BETFNEmailDocumentEntry.Get(EntryNo);
-        SendEmailDocumentEntry(BETFNEmailDocumentEntry, false);
+        SendEmailDocumentEntry(BETFNEmailDocumentEntry);
 
         Message(EmailWasSentMsg);
     end;
@@ -153,6 +156,11 @@ codeunit 5079207 "BET FN Email Document Mgt"
         end;
     end;
 
+    /// <summary>
+    /// ResetEmailDocumentEntryBatch.
+    /// </summary>
+    /// <param name="BETFNEmailDocumentEntry">VAR Record "BET FN Email Document Entry".</param>
+    /// <param name="AskConfirm">Boolean.</param>
     procedure ResetEmailDocumentEntryBatch(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; AskConfirm: Boolean)
     var
         ConfirmManagement: Codeunit "Confirm Management";
@@ -194,33 +202,8 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
         BETFNEmailDocumentEntry.FindSet(true);
         repeat
-            SendEmailDocumentEntry(BETFNEmailDocumentEntry, true);
+            SendEmailDocumentEntry(BETFNEmailDocumentEntry);
         until BETFNEmailDocumentEntry.Next() = 0;
-    end;
-
-    local procedure CheckBeforeSendEmailDocumentEntry(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; IsTestEmail: Boolean; CalledFromNAS: Boolean; var DocTypeCaption: Text; var SendToAddress: Text; var SendToName: Text; EmailSubject: Text; var ExtendedTextLine: Record "Extended Text Line"; var SourceRecord: RecordRef): Boolean
-    var
-        EmailAccount: Codeunit "Email Account";
-    begin
-        //E-Mail vorhanden
-        if SendToAddress = '' then begin
-            BETFNEmailDocumentEntry."Error Email Sent" := true;
-            BETFNEmailDocumentEntry.Modify();
-            if not CalledFromNAS then
-                Error(EmailEmptyErr);
-            exit(false);
-        end;
-
-        //E-Mail Valide
-        if not EmailAccount.ValidateEmailAddresses(SendToAddress) then begin
-            BETFNEmailDocumentEntry."Error Email Sent" := true;
-            BETFNEmailDocumentEntry.Modify();
-            if not CalledFromNAS then
-                Error(EmailInvalidErr);
-            exit(false);
-        end;
-
-        exit(true);
     end;
 
     /// <summary>
@@ -320,7 +303,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
     end;
 
     local procedure GetEmailBodyTextForCust(var OStream: OutStream; ReportUsage: Enum "Report Selection Usage"; SourceRecord: RecordRef;
-                                                                                               CustNo: Code[20]; var CustEmailAddress: Text[250]; EmailBodyText: Text): Boolean
+                                                                                               CustNo: Code[20]): Boolean
     var
         ReportSelections: Record "Report Selections";
         TempBodyReportSelections: Record "Report Selections" temporary;
@@ -331,7 +314,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
         case ReportSelections."Email Body Layout Type" of
             ReportSelections."Email Body Layout Type"::"Custom Report Layout":
-                SaveReportAsHTML(TempBodyReportSelections."Report ID", SourceRecord, TempBodyReportSelections."Email Body Layout Code", ReportUsage, OStream);
+                SaveReportAsHTML(TempBodyReportSelections."Report ID", SourceRecord, TempBodyReportSelections."Email Body Layout Code", OStream);
         // ReportSelections."Email Body Layout Type"::"HTML Layout":
         //     ServerEmailBodyFilePath :=
         //         O365HTMLTemplMgt.CreateEmailBodyFromReportSelections(ReportSelections, RecordVariant, CustEmailAddress, EmailBodyText);
@@ -360,7 +343,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
         BETFNEmailDocumentEntry.Modify();
     end;
 
-    local procedure SaveReportAsHTML(ReportID: Integer; SourceRecord: RecordRef; LayoutCode: Code[20]; ReportUsage: Enum "Report Selection Usage"; OStream: OutStream)
+    local procedure SaveReportAsHTML(ReportID: Integer; SourceRecord: RecordRef; LayoutCode: Code[20]; OStream: OutStream)
     var
         ReportLayoutSelection: Record "Report Layout Selection";
     begin
@@ -376,8 +359,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
     /// Sends the Email document entry.
     /// </summary>
     /// <param name="BETFNEmailDocumentEntry">The Email document entry to send.</param>
-    /// <param name="CalledFromNAS">True if called from NAS, false otherwise.</param>
-    local procedure SendEmailDocumentEntry(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; CalledFromNAS: Boolean)
+    local procedure SendEmailDocumentEntry(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry")
     var
         BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
         TempEmailItem: Record "Email Item" temporary;
@@ -408,7 +390,6 @@ codeunit 5079207 "BET FN Email Document Mgt"
         RecPackageDocNameLbl: Label 'Received Package';
         BodyOutStream: OutStream;
         OStream: OutStream;
-        BodyText: Text;
         DocumentName: Text;
         SendToAddress: Text;
         SendToName: Text;
@@ -437,14 +418,14 @@ codeunit 5079207 "BET FN Email Document Mgt"
                                 ReportSelectionUsage := Enum::"Report Selection Usage"::"BET FN Req.Start";
 
                                 DocumentName := ItemReqDocNameLbl;
-                                DocumentNo := SalesHeader."External Document No.";
+                                DocumentNo := CopyStr(SalesHeader."External Document No.", 1, MaxStrLen(DocumentNo));
                             end;
                         BETFNEmailDocumentEntry."Entry Type"::"Req.Fail":
                             begin
                                 ReportSelectionUsage := Enum::"Report Selection Usage"::"BET FN Req.Fail";
 
                                 DocumentName := ItemReqDocNameLbl;
-                                DocumentNo := SalesHeader."External Document No.";
+                                DocumentNo := CopyStr(SalesHeader."External Document No.", 1, MaxStrLen(DocumentNo));
                             end;
                         else begin
                             DocumentName := SalesHeader.TableCaption();
@@ -457,12 +438,12 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
                     BETFNMultiChannelMgt.GetSendToAddressForSalesOrder(SalesHeader, CustomerNo, SendToAddress);
 
-                    EmailSubject := DocumentMailing.GetEmailSubject(DocumentNo, DocumentName, ReportSelectionUsage.AsInteger());
+                    EmailSubject := DocumentMailing.GetEmailSubject(DocumentNo, CopyStr(DocumentName, 1, 250), ReportSelectionUsage.AsInteger());
                     EmailScenario := EmailScenario::Default;
                     EmailAddress := MailManagement.GetSenderEmailAddress(EmailScenario);
                     SendToName := SalesHeader."Ship-to Name";
 
-                    DocumentMailing.GetAttachmentFileName(FileName, DocumentNo, DocumentName, ReportSelectionUsage.AsInteger());
+                    DocumentMailing.GetAttachmentFileName(FileName, DocumentNo, CopyStr(DocumentName, 1, 250), ReportSelectionUsage.AsInteger());
                 end;
             Database::"Sales Invoice Header":
                 begin
@@ -472,12 +453,12 @@ codeunit 5079207 "BET FN Email Document Mgt"
                     DocumentName := SalesInvoiceHeader.GetDefaultEmailDocumentName();
                     DocumentNo := SalesInvoiceHeader."No.";
                     CustomerNo := SalesInvoiceHeader."Bill-to Customer No.";
-                    EmailSubject := DocumentMailing.GetEmailSubject(SalesInvoiceHeader."No.", DocumentName, ReportSelectionUsage.AsInteger());
+                    EmailSubject := DocumentMailing.GetEmailSubject(SalesInvoiceHeader."No.", CopyStr(DocumentName, 1, 250), ReportSelectionUsage.AsInteger());
                     EmailScenario := EmailScenario::"Sales Invoice";
                     EmailAddress := MailManagement.GetSenderEmailAddress(EmailScenario);
                     SendToName := SalesInvoiceHeader."Bill-to Name";
                     SendToAddress := ReportSelections.GetEmailAddressForCust(SalesInvoiceHeader."Bill-to Customer No.", ReportSelectionUsage);
-                    DocumentMailing.GetAttachmentFileName(FileName, SalesInvoiceHeader."No.", DocumentName, ReportSelectionUsage.AsInteger());
+                    DocumentMailing.GetAttachmentFileName(FileName, SalesInvoiceHeader."No.", CopyStr(DocumentName, 1, 250), ReportSelectionUsage.AsInteger());
                 end;
             Database::"Sales Cr.Memo Header":
                 begin
@@ -487,12 +468,12 @@ codeunit 5079207 "BET FN Email Document Mgt"
                     DocumentName := ReportDistributionMgt.GetFullDocumentTypeText(SalesCrMemoHeader);
                     DocumentNo := SalesCrMemoHeader."No.";
                     CustomerNo := SalesCrMemoHeader."Bill-to Customer No.";
-                    EmailSubject := DocumentMailing.GetEmailSubject(SalesCrMemoHeader."No.", DocumentName, ReportSelectionUsage.AsInteger());
+                    EmailSubject := DocumentMailing.GetEmailSubject(SalesCrMemoHeader."No.", CopyStr(DocumentName, 1, 250), ReportSelectionUsage.AsInteger());
                     EmailScenario := EmailScenario::"Sales Credit Memo";
                     EmailAddress := MailManagement.GetSenderEmailAddress(EmailScenario);
                     SendToName := SalesCrMemoHeader."Bill-to Name";
                     SendToAddress := ReportSelections.GetEmailAddressForCust(SalesCrMemoHeader."Bill-to Customer No.", ReportSelectionUsage);
-                    DocumentMailing.GetAttachmentFileName(FileName, SalesInvoiceHeader."No.", DocumentName, ReportSelectionUsage.AsInteger());
+                    DocumentMailing.GetAttachmentFileName(FileName, SalesInvoiceHeader."No.", CopyStr(DocumentName, 1, 250), ReportSelectionUsage.AsInteger());
                 end;
             Database::"BET FN Package Header Archive":
                 begin
@@ -510,12 +491,12 @@ codeunit 5079207 "BET FN Email Document Mgt"
                     DocumentNo := BETFNPackageHeaderArchive."No.";
                     BETFNPackageScanMgt.GetCustomerAndSendToAddress(BETFNPackageHeaderArchive, CustomerNo, SendToAddress);
 
-                    EmailSubject := DocumentMailing.GetEmailSubject(BETFNPackageHeaderArchive."No.", DocumentName, ReportSelectionUsage.AsInteger());
+                    EmailSubject := DocumentMailing.GetEmailSubject(BETFNPackageHeaderArchive."No.", CopyStr(DocumentName, 1, 250), ReportSelectionUsage.AsInteger());
                     EmailScenario := EmailScenario::Default;
                     EmailAddress := MailManagement.GetSenderEmailAddress(EmailScenario);
                     SendToName := BETFNPackageHeaderArchive."Ship-to Name";
 
-                    DocumentMailing.GetAttachmentFileName(FileName, BETFNPackageHeaderArchive."No.", DocumentName, ReportSelectionUsage.AsInteger());
+                    DocumentMailing.GetAttachmentFileName(FileName, BETFNPackageHeaderArchive."No.", CopyStr(DocumentName, 1, 250), ReportSelectionUsage.AsInteger());
                 end;
             Database::"Posted Whse. Shipment Header":
                 begin
@@ -527,7 +508,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
                         BETFNEmailDocumentEntry."Entry Type"::"Inh.Coll.":
                             begin
                                 DocumentName := InhouseCollectionDocNameLbl;
-                                DocumentNo := PostedWhseShipmentHeader."External Document No.";
+                                DocumentNo := CopyStr(PostedWhseShipmentHeader."External Document No.", 1, MaxStrLen(DocumentNo));
                             end;
                         else begin
                             DocumentName := PostedWhseShipmentHeader.TableCaption();
@@ -537,12 +518,12 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
                     BETFNMultiChannelMgt.GetCustomerAndSendToAddress(PostedWhseShipmentHeader, CustomerNo, SendToAddress);
 
-                    EmailSubject := DocumentMailing.GetEmailSubject(DocumentNo, DocumentName, ReportSelectionUsage.AsInteger());
+                    EmailSubject := DocumentMailing.GetEmailSubject(DocumentNo, CopyStr(DocumentName, 1, 250), ReportSelectionUsage.AsInteger());
                     EmailScenario := EmailScenario::Default;
                     EmailAddress := MailManagement.GetSenderEmailAddress(EmailScenario);
                     SendToName := PostedWhseShipmentHeader."BET FN Ship To Name";
 
-                    DocumentMailing.GetAttachmentFileName(FileName, DocumentNo, DocumentName, ReportSelectionUsage.AsInteger());
+                    DocumentMailing.GetAttachmentFileName(FileName, DocumentNo, CopyStr(DocumentName, 1, 250), ReportSelectionUsage.AsInteger());
                 end;
             else
                 OnElseSendEmailDocumentEntry(BETFNEmailDocumentEntry, DocumentName, EmailSubject, EmailScenario, EmailAddress, SendToName, SendToAddress, ReportSelectionUsage, SourceRecord, DocumentNo, CustomerNo, FileName);
@@ -554,7 +535,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
                 begin
                     // Save body report as html in blob
                     TempEmailItem.Body.CreateOutStream(OStream);
-                    GetEmailBodyTextForCust(OStream, ReportSelectionUsage, SourceRecord, CustomerNo, EmailAddress, BodyText);
+                    GetEmailBodyTextForCust(OStream, ReportSelectionUsage, SourceRecord, CustomerNo);
 
                     // Save attachment report as pdf
                     if ReportSelections.FindEmailAttachmentUsageForCust(ReportSelectionUsage, CustomerNo, TempReportSelections) then begin
@@ -564,7 +545,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
                           SourceRecord, CustomerNo);
 
                         DocumentMailing.GetAttachmentFileName(
-                          FileName, DocumentNo, DocumentName, ReportSelectionUsage.AsInteger());
+                          FileName, DocumentNo, CopyStr(DocumentName, 1, 250), ReportSelectionUsage.AsInteger());
                         AttachmentBlob.CreateInStream(AttachmentStream);
                         TempEmailItem.AddAttachment(AttachmentStream, FileName);
 
@@ -576,7 +557,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
                 begin
                     // Save body report as html in blob
                     TempEmailItem.Body.CreateOutStream(OStream);
-                    GetEmailBodyTextForCust(OStream, ReportSelectionUsage, SourceRecord, CustomerNo, EmailAddress, BodyText);
+                    GetEmailBodyTextForCust(OStream, ReportSelectionUsage, SourceRecord, CustomerNo);
 
                     // Save attachment report as pdf
                     if ReportSelections.FindEmailAttachmentUsageForCust(ReportSelectionUsage, CustomerNo, TempReportSelections) then begin
@@ -586,7 +567,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
                           SourceRecord, CustomerNo);
 
                         DocumentMailing.GetAttachmentFileName(
-                          FileName, DocumentNo, DocumentName, ReportSelectionUsage.AsInteger());
+                          FileName, DocumentNo, CopyStr(DocumentName, 1, 250), ReportSelectionUsage.AsInteger());
                         AttachmentBlob.CreateInStream(AttachmentStream);
                         TempEmailItem.AddAttachment(AttachmentStream, FileName);
 
@@ -596,7 +577,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
         end;
 
         // Create email
-        TempEmailItem."Send to" := SendToAddress;
+        TempEmailItem."Send to" := CopyStr(SendToAddress, 1, MaxStrLen(TempEmailItem."Send to"));
         TempEmailItem.Subject := EmailSubject;
         AttachmentBlob.CreateInStream(AttachmentStream);
         TempEmailItem.AddAttachment(AttachmentStream, FileName);
@@ -618,7 +599,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
         TempEmailItem.Body.CreateInStream(BodyInStream);
         BodyBlob.CreateOutStream(BodyOutStream);
         CopyStream(BodyOutStream, BodyInStream);
-        StreamBlobToExtendedDoc(BETFNEmailDocumentEntry, TempReportSelections, BodyBlob, CreateHTMLFileName(FileName));
+        StreamBlobToExtendedDoc(BETFNEmailDocumentEntry, TempReportSelections, BodyBlob, CopyStr(CreateHTMLFileName(FileName), 1, 250));
     end;
 
     /// <summary>
@@ -640,15 +621,14 @@ codeunit 5079207 "BET FN Email Document Mgt"
         BETFNEmailDocumentEntry.FindSet(true);
         repeat
             BETFNEmailDocumentEntryMOD.Get(BETFNEmailDocumentEntry."Entry No.");// Fashion beterna SFI 06.07.18 EmailDocumentEntryMOD_LT statt EmailDocumentEntry_LT darauffolgend
-            SendEmailDocumentEntry(BETFNEmailDocumentEntryMOD, true);
+            SendEmailDocumentEntry(BETFNEmailDocumentEntryMOD);
         until BETFNEmailDocumentEntry.Next() = 0;
     end;
 
     /// <summary>
     /// Saves the Pdf via External Document Storage Interface.
     /// </summary>
-    /// <param name="BETFNEmailDocumentEntry">The Email document entry.</param>
-    /// <param name="ReportID">The id of the report to save.</param>
+    /// <param name="BETFNEmailDocumentEntry">The Email document entry.</param>    
     /// <param name="TempBlob">The blob that contains the printed report.</param>
     local procedure StreamBlobToExtendedDoc(BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; TempReportSelections: Record "Report Selections" temporary; TempBlob: Codeunit "Temp Blob"; FileName: Text[250])
     var

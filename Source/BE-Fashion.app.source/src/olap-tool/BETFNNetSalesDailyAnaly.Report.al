@@ -549,6 +549,7 @@ report 5407621 "BET FN Net Sales Daily Analy"
         StartDate: Date;
         ComapnyTxt: Label 'Company';
     begin
+        ListID := 0;
         RequestID := 0;
         ReportName := CurrReport.ObjectId();
         ReportName := DelStr(ReportName, 1, 7);
@@ -735,8 +736,6 @@ report 5407621 "BET FN Net Sales Daily Analy"
         CYEndMonthNo: Integer;
         CYEndWeekDayNo: Integer;
         CYEndWeekNo: Integer;
-        CYStartWeekDayNo: Integer;
-        CYStartWeekNo: Integer;
         CYYearNo: Integer;
         PYYearNo: Integer;
     begin
@@ -748,10 +747,6 @@ report 5407621 "BET FN Net Sales Daily Analy"
 
         //Determine start date of the current month
         CYStartDate := DMY2Date(1, 1, CYYearNo);
-
-        //Determine weekday and week of the start day in the current year
-        CYStartWeekDayNo := Date2DWY(CYStartDate, 1);
-        CYStartWeekNo := Date2DWY(CYStartDate, 2);
 
         //Determine weekday and week of the end day in the current year
         CYEndWeekDayNo := Date2DWY(KeyDateParam, 1);

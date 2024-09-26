@@ -38,6 +38,7 @@ page 5407517 "BET FN Scanpage Package Trkg"
                     {
                         ToolTip = 'Specifies the Expected Input.';
                         Caption = 'Expected Input';
+                        OptionCaption = 'Package Number,Tracking-ID';
                         Editable = false;
                     }
                 }
@@ -120,7 +121,7 @@ page 5407517 "BET FN Scanpage Package Trkg"
     trigger OnOpenPage()
     begin
         if Input_G = '' then
-            ExpectedInput_G := ExpectedInput_G::Paketnummer
+            ExpectedInput_G := ExpectedInput_G::"Package Number"
         else
             ExpectedInput_G := ExpectedInput_G::"Tracking-ID";
 
@@ -132,10 +133,13 @@ page 5407517 "BET FN Scanpage Package Trkg"
         Customer_GT: Record Customer;
         WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
         CustNo_G: Code[20];
-        ExpectedInput_G: Option Paketnummer,"Tracking-ID";
+        ExpectedInput_G: Option "Package Number","Tracking-ID";
         CustFromCompany_G: Text[30];
         Input_G: Text[30];
 
+    /// <summary>
+    /// ValidateInput.
+    /// </summary>
     procedure ValidateInput()
     var
         TestPackageHeader_LT: Record "BET FN Package Header";
@@ -148,7 +152,7 @@ page 5407517 "BET FN Scanpage Package Trkg"
         CompanyName_L: Text[30];
     begin
         case ExpectedInput_G of
-            ExpectedInput_G::Paketnummer:
+            ExpectedInput_G::"Package Number":
                 ValidatePackageNo();
             ExpectedInput_G::"Tracking-ID":
                 begin
@@ -169,7 +173,7 @@ page 5407517 "BET FN Scanpage Package Trkg"
                             PackageHeader_GT.Reset();
                         end;
 
-                        ExpectedInput_G := ExpectedInput_G::Paketnummer;
+                        ExpectedInput_G := ExpectedInput_G::"Package Number";
                         Clear(PackageHeader_GT);
                         Clear(Customer_GT);
                         Clear(CustNo_G);
@@ -183,6 +187,9 @@ page 5407517 "BET FN Scanpage Package Trkg"
         Input_G := '';
     end;
 
+    /// <summary>
+    /// ValidatePackageNo.
+    /// </summary>
     procedure ValidatePackageNo()
     var
         WhsShipHeader_LT: Record "Warehouse Shipment Header";
@@ -202,6 +209,10 @@ page 5407517 "BET FN Scanpage Package Trkg"
             Message(PackageNotFoundMsg, Input_G);
     end;
 
+    /// <summary>
+    /// SetPackageNo.
+    /// </summary>
+    /// <param name="PackageNo_P">Code[20].</param>
     procedure SetPackageNo(PackageNo_P: Code[20])
     begin
         Input_G := PackageNo_P;

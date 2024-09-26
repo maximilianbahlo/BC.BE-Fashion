@@ -52,6 +52,10 @@ page 5407518 "BET FN Cust Pick Cmts FactB"
         Rec.SetRange("BET FN Picking Document", true);
     end;
 
+    /// <summary>
+    /// SetCustomerFilter.
+    /// </summary>
+    /// <param name="CustomerNo_P">Code[20].</param>
     procedure SetCustomerFilter(CustomerNo_P: Code[20])
     begin
         Rec.SetRange("Table Name", Rec."Table Name"::Customer);

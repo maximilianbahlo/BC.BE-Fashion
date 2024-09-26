@@ -95,6 +95,9 @@ page 5407576 "BET FN Click Collect Activs"
         GetFilterValues();
     end;
 
+    /// <summary>
+    /// GetFilterValues.
+    /// </summary>
     procedure GetFilterValues()
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
