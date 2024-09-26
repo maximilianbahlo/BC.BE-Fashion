@@ -12,6 +12,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     /// CheckBeforePosting.
     /// </summary>
     /// <param name="WarehouseShipmentLine_PT">VAR Record "Warehouse Shipment Line".</param>
+
     procedure CheckBeforePosting(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -40,6 +41,9 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
 
         // [label-print-job] Prüfen, ob Etikettendruckauftrag erstellt wurde
         BETFNLabelPrintJobMgt.CheckPrintJobWhsShipment(WhseShptHeader_LT);
+
+        // [customer credit limit]
+        CheckIsBlocked(WhseShptHeader_LT);
 
         OnAfterCheckBeforePosting(WhseShptHeader_LT);
     end;
@@ -139,7 +143,6 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         // [freight-costs] Frachkosten berechnen
         Clear(BETFNWarehouseFrtCstMgt);
         BETFNWarehouseFrtCstMgt.CalculateFreightFromWhseDocument(Database::"Warehouse Shipment Header", WarehouseShipmentHeader."No."); // BEDAV SF 01.03.16
-        CheckIsBlocked(WarehouseShipmentHeader);
     end;
 
     /// <summary>
