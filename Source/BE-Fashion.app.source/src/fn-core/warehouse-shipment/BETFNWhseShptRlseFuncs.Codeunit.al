@@ -100,15 +100,14 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
     /// <param name="WhseShptHeader_PT">VAR Record "Warehouse Shipment Header".</param>
     procedure CheckIsBlocked(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
     var
-        MyNotification_L: Notification;
-        WhseShipmentCannotBeReleasedErr: Label 'Warehouse Shipment %1 can not be released.\Credit Limit of Customer %2 will be exceed.', Comment = '%1 %2';
+        ErrorMessage: Text;
+        WhseShipmentCannotBeReleasedErr: Label 'Warehouse Shipment %1 can not be released. Credit Limit of Customer %2 will be exceed.', Comment = '%1: Number %2: Customer name';
     begin
         // beterna SKe 11.07.2019
         // Prüfen ob durch Kreditlimit gesperrt
         if WhseShptHeader_PT."BET FN Blocked" then begin
-            MyNotification_L.Message := StrSubstNo(WhseShipmentCannotBeReleasedErr, WhseShptHeader_PT."No.", WhseShptHeader_PT."BET FN Customer Name");
-            MyNotification_L.Scope := NotificationScope::LocalScope;
-            MyNotification_L.Send();
+            ErrorMessage := 'BET FN Blocked:' + StrSubstNo(WhseShipmentCannotBeReleasedErr, WhseShptHeader_PT."No.", WhseShptHeader_PT."BET FN Customer Name");
+            Error(ErrorMessage);
         end;
     end;
 

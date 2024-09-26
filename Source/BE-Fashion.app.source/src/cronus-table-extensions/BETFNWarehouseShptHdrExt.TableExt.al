@@ -229,7 +229,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         {
             DataClassification = CustomerContent;
             Caption = 'Blocked';
-            Editable = false;
+            Editable = true;
         }
         #region [receiving-address]
         field(5079280; "BET FN Receiving Location Code"; Code[10])
