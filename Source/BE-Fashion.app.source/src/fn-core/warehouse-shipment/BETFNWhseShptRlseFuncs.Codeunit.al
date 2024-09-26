@@ -80,6 +80,7 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
                 if WhseShptHeader_PT."BET FN Credit Limit Excdg Pctg" > 0 then
                     WhseShptHeader_PT."BET FN Blocked" := true;
 
+
             if (SalesReceivablesSetup_LT."Credit Warnings" = SalesReceivablesSetup_LT."Credit Warnings"::"Both Warnings")
                 or (SalesReceivablesSetup_LT."Credit Warnings" = SalesReceivablesSetup_LT."Credit Warnings"::"Overdue Balance") then
                 if WhseShptHeader_PT."BET FN Due Balance" then
@@ -98,6 +99,7 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
     /// CheckIsBlocked.
     /// </summary>
     /// <param name="WhseShptHeader_PT">VAR Record "Warehouse Shipment Header".</param>
+    [Obsolete('Will be replaced, is moving into BETFNWhsePostShptFuncs.Codeunit.al', '24.4')]
     procedure CheckIsBlocked(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
     var
         ErrorMessage: Text;

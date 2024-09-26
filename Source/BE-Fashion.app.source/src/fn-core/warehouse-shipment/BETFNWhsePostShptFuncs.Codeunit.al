@@ -139,6 +139,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         // [freight-costs] Frachkosten berechnen
         Clear(BETFNWarehouseFrtCstMgt);
         BETFNWarehouseFrtCstMgt.CalculateFreightFromWhseDocument(Database::"Warehouse Shipment Header", WarehouseShipmentHeader."No."); // BEDAV SF 01.03.16
+        CheckIsBlocked(WarehouseShipmentHeader);
     end;
 
     /// <summary>
@@ -751,6 +752,24 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
 
         if EventSubscription.IsEmpty() then
             Error(MissingManualEventSubscriberErr);
+    end;
+
+    /// <summary>
+    /// CheckIsBlocked.
+    /// </summary>
+    /// <param name="WhseShptHeader_PT">VAR Record "Warehouse Shipment Header".</param>
+    procedure CheckIsBlocked(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    var
+        WhseShptHeader_PT: Record "Warehouse Shipment Header";
+        ErrorMessage: Text;
+        WhseShipmentCannotBeReleasedErr: Label 'Warehouse Shipment %1 can not be released. Credit Limit of Customer %2 will be exceed.', Comment = '%1: Number %2: Customer name';
+    begin
+        // beterna SKe 11.07.2019
+        // Prüfen ob durch Kreditlimit gesperrt
+        if WarehouseShipmentHeader."BET FN Blocked" then begin
+            ErrorMessage := 'BET FN Blocked:' + StrSubstNo(WhseShipmentCannotBeReleasedErr, WhseShptHeader_PT."No.", WhseShptHeader_PT."BET FN Customer Name");
+            Error(ErrorMessage);
+        end;
     end;
 
 
