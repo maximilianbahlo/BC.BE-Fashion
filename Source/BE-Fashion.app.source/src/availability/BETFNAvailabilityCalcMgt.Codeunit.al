@@ -2372,6 +2372,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
         NextLineNo_L: Integer;
         CurrentSalesSeasonErr: Label 'In the BE-terna Fashion setup, a value must be set in the "%1" field. The value cannot be empty.', Comment = '%1 = Fieldcaption of field BE-terna Setup "Current Sales Season"';
         HyphenTxt: Label '----------';
+        IsHandled: Boolean;
     begin
         if not IsCalledFromTempAvailMatrix_P then begin
             AvailMatrixLine_LT.Reset();
@@ -2419,12 +2420,16 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                         TempColoursAssigned_LTT.TransferFields(ColoursAssigned_LT);
                         TempColoursAssigned_LTT.Insert();
                     end else begin
-                        if FashionSetup_LT."Current Sales Season" = '' then
-                            Error(CurrentSalesSeasonErr, FashionSetup_LT.FieldCaption("Current Sales Season"));
-                        if SeasonColour_LT.Get(Item_LT."No.", ColoursAssigned_LT."Colour Code", FashionSetup_LT."Current Sales Season") then begin
-                            TempColoursAssigned_LTT.Init();
-                            TempColoursAssigned_LTT.TransferFields(ColoursAssigned_LT);
-                            TempColoursAssigned_LTT.Insert();
+                        IsHandled := false;
+                        OnBeforeGetSeasonColours(WholeSaleAvailabilityFilter_PT, ColoursAssigned_LT, TempColoursAssigned_LTT, IsHandled);
+                        if not IsHandled then begin
+                            if FashionSetup_LT."Current Sales Season" = '' then
+                                Error(CurrentSalesSeasonErr, FashionSetup_LT.FieldCaption("Current Sales Season"));
+                            if SeasonColour_LT.Get(Item_LT."No.", ColoursAssigned_LT."Colour Code", FashionSetup_LT."Current Sales Season") then begin
+                                TempColoursAssigned_LTT.Init();
+                                TempColoursAssigned_LTT.TransferFields(ColoursAssigned_LT);
+                                TempColoursAssigned_LTT.Insert();
+                            end;
                         end;
                     end;
                 until ColoursAssigned_LT.Next() = 0;
@@ -2837,6 +2842,11 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCreatePrecalculationOnAfterSetItemFilters(var Item: Record Item; var BETFNWholeSaleAvailability: Record "BET FN Whole Sale Availability")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetSeasonColours(var BETFNWholeSaleAvailability: Record "BET FN Whole Sale Availability"; BETFNColoursAssigned: Record "BET FN Colours Assigned"; var TempBETFNColoursAssigned: Record "BET FN Colours Assigned" temporary; var IsHandled: Boolean)
     begin
     end;
     #endregion    
