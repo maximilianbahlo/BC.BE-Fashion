@@ -169,6 +169,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
             SalesHeader.Get(SalesHeader."Document Type"::Order, ICInboxTransaction."BET FN Delete Sales Order No");
             SalesHeaderFunctions.UpdatePmtDiscDate_FN(SalesHeader);
+            OnBeforeDeleteSalesHeaderUpdateICDocsFromSourceDoc(SalesHeader);
             SalesHeader.Delete(true);
 
             exit;
@@ -3543,6 +3544,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnSendICPurchOrderBeforeModifyICOutboxTransaction(PurchaseHeader: Record "Purchase Header"; IsDelete: boolean; var ICOutboxTransaction: Record "IC Outbox Transaction"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeDeleteSalesHeaderUpdateICDocsFromSourceDoc(var SalesHeader: Record "Sales Header")
     begin
     end;
 
