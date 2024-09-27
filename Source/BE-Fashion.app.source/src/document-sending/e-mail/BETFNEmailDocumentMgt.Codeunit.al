@@ -396,16 +396,13 @@ codeunit 5079207 "BET FN Email Document Mgt"
         EmailAddress: Text[250];
         EmailSubject: Text[250];
         FileName: Text[250];
+        IsHandled: Boolean;
     begin
+        OnBeforeSendEmailDocumentEntry(BETFNEmailDocumentEntry, IsHandled);
+        if IsHandled then
+            exit;
         BETFNEmailDocumentEntry.TestField("Email Sent", false);
         BETFNEmailDocumentEntry.TestField("Reset Email Send", false);
-
-        GetFashionSetup();
-        IsTestEmail := BETFNFashionSetup."Test Database";
-        if IsTestEmail then begin
-            BETFNFashionSetup.TestField("Test E-Mail Address");
-            SendToAddress := BETFNFashionSetup."Test E-Mail Address";
-        end;
 
         TempEmailItem.Init();
 
@@ -529,6 +526,16 @@ codeunit 5079207 "BET FN Email Document Mgt"
                 OnElseSendEmailDocumentEntry(BETFNEmailDocumentEntry, DocumentName, EmailSubject, EmailScenario, EmailAddress, SendToName, SendToAddress, ReportSelectionUsage, SourceRecord, DocumentNo, CustomerNo, FileName);
         end;
 
+        OnAfterSetMailValues(BETFNEmailDocumentEntry, DocumentName, EmailSubject, EmailScenario, EmailAddress, SendToName, SendToAddress, ReportSelectionUsage, SourceRecord, DocumentNo, CustomerNo, FileName);
+
+        GetFashionSetup();
+        IsTestEmail := BETFNFashionSetup."Test Database";
+        if IsTestEmail then begin
+            BETFNFashionSetup.TestField("Test E-Mail Address");
+            SendToAddress := BETFNFashionSetup."Test E-Mail Address";
+            OnAfterSetTestSendToAddress(BETFNEmailDocumentEntry, DocumentName, EmailSubject, EmailScenario, EmailAddress, SendToName, SendToAddress, ReportSelectionUsage, SourceRecord, DocumentNo, CustomerNo, FileName);
+        end;
+
         SourceRecord.SetRecFilter();
         case true of
             ReportSelections.IsSalesDocument(SourceRecord):
@@ -547,7 +554,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
                         DocumentMailing.GetAttachmentFileName(
                           FileName, DocumentNo, CopyStr(DocumentName, 1, 250), ReportSelectionUsage.AsInteger());
                         AttachmentBlob.CreateInStream(AttachmentStream);
-                        TempEmailItem.AddAttachment(AttachmentStream, FileName);
+                        //Doppelt TempEmailItem.AddAttachment(AttachmentStream, FileName);
 
                         HasAttachment := true;
                     end;
@@ -569,7 +576,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
                         DocumentMailing.GetAttachmentFileName(
                           FileName, DocumentNo, CopyStr(DocumentName, 1, 250), ReportSelectionUsage.AsInteger());
                         AttachmentBlob.CreateInStream(AttachmentStream);
-                        TempEmailItem.AddAttachment(AttachmentStream, FileName);
+                        //Doppelt TempEmailItem.AddAttachment(AttachmentStream, FileName);
 
                         HasAttachment := true;
                     end;
@@ -669,6 +676,21 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnElseSendEmailDocumentEntry(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; var DocumentName: Text; var EmailSubject: Text[250]; var EmailScenario: Enum "Email Scenario"; var EmailAddress: Text[250]; var SendToName: Text; var SendToAddress: Text; var ReportSelectionUsage: Enum "Report Selection Usage"; var SourceRecord: RecordRef; var DocumentNo: Code[20]; var CustomerNo: Code[20]; var FileName: Text[250])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetTestSendToAddress(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; var DocumentName: Text; var EmailSubject: Text[250]; var EmailScenario: Enum System.Email."Email Scenario"; var EmailAddress: Text[250]; var SendToName: Text; var SendToAddress: Text; var ReportSelectionUsage: Enum Microsoft.Foundation.Reporting."Report Selection Usage"; var SourceRecord: RecordRef; var DocumentNo: Code[20]; var CustomerNo: Code[20]; var FileName: Text[250])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetMailValues(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; var DocumentName: Text; var EmailSubject: Text[250]; var EmailScenario: Enum System.Email."Email Scenario"; var EmailAddress: Text[250]; var SendToName: Text; var SendToAddress: Text; var ReportSelectionUsage: Enum Microsoft.Foundation.Reporting."Report Selection Usage"; var SourceRecord: RecordRef; var DocumentNo: Code[20]; var CustomerNo: Code[20]; var FileName: Text[250])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSendEmailDocumentEntry(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; var IsHandled: Boolean)
     begin
     end;
 }
