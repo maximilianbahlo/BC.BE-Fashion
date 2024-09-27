@@ -151,6 +151,12 @@ table 5407708 "BET FN Export Schedule"
                 EDIExportSchedule_LT."Earliest Export Date" := CalcDate('<+1Y>', WorkDate());
         end;
         EDIExportSchedule_LT."Last Export Date" := WorkDate();
+        OnCalcNextExportOnBeforeModifySchedule(EDIExportSchedule_LT);
         EDIExportSchedule_LT.Modify();
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcNextExportOnBeforeModifySchedule(var ExportSchedule: Record "BET FN Export Schedule")
+    begin
     end;
 }
