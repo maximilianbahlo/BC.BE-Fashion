@@ -21,7 +21,7 @@ page 5407763 "BET FN EDI Unmapped Info"
                     ToolTip = 'Specifies the number of Unmapped Item Categories.';
                     Caption = 'Unmapped Item Categories';
                     LookupPageId = "BET FN EDI Item Category Conv";
-                    TableRelation = "BET FN EDI Item Category Conv" where("Vendor No. internal" = field("Source No."),
+                    TableRelation = "BET FN EDI Item Category Con" where("Vendor No. internal" = field("Source No."),
                                                                           "Item Category Code" = const(''));
                 }
                 field("Unmapped Sizes"; UnmappedSizes_G)
@@ -103,7 +103,7 @@ page 5407763 "BET FN EDI Unmapped Info"
     var
         EDIBrandConversion_LT: Record "BET FN EDI Brand Conversion";
         EDIColourConversion_LT: Record "BET FN EDI Colour Conversion";
-        EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Conv";
+        EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Con";
         EDISeasonConversion_LT: Record "BET FN EDI Season Conversion";
         EDISizeConversion_LT: Record "BET FN EDI Size Conversion";
     begin

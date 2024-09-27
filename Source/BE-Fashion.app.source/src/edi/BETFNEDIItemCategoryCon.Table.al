@@ -1,0 +1,79 @@
+/// <summary>
+/// [edi]
+/// Modules: 
+/// </summary>
+table 5079377 "BET FN EDI Item Category Con"
+{
+
+    DataClassification = CustomerContent;
+
+    fields
+    {
+        field(1; "Vendor No. internal"; Code[20])
+        {
+            Caption = 'Vendor No. internal';
+            TableRelation = Vendor;
+        }
+        field(20; "Vendor Item Category Code"; Code[35])
+        {
+            Caption = 'Vendor Item Category Code';
+            Description = '10 -> 35 USC 02.10.13';
+        }
+        field(21; "BTE Item Category Code"; Code[35])
+        {
+            Caption = 'BTE Item Category Code';
+        }
+        field(22; "MODA Item Category Code"; Code[10])
+        {
+            Caption = 'DTB Item Category Code';
+        }
+        field(30; "Item Category Code"; Code[20])
+        {
+            Caption = 'Item Category Code';
+            Description = 'beterna USC 01.03.18 Code10 => Code20';
+            TableRelation = "Item Category";
+
+            trigger OnValidate()
+            begin
+            end;
+        }
+        field(31; "BTE Item Category Text"; Text[50])
+        {
+            Caption = 'BTE Item Category Text';
+        }
+        field(32; "BTE Standard Item Category"; Boolean)
+        {
+            Caption = 'BTE Standard Item Category';
+        }
+        field(320; "Vendor Name"; Text[100])
+        {
+
+            CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No. internal")));
+            Caption = 'Vendor Name';
+            Editable = false;
+            FieldClass = FlowField;
+        }
+        field(321; "Creation Date"; Date)
+        {
+            Caption = 'Creation Date';
+        }
+        field(5407700; "EDI Partner Code"; Code[10])
+        {
+            Caption = 'EDI Partner Code';
+            Description = 'FN EDI';
+            TableRelation = "BET FN EDI Partner";
+        }
+    }
+
+    keys
+    {
+        key(Key1; "Vendor No. internal", "Vendor Item Category Code", "BTE Item Category Code", "MODA Item Category Code")
+        {
+            Clustered = true;
+        }
+    }
+
+    fieldgroups
+    {
+    }
+}

@@ -2203,7 +2203,7 @@ codeunit 5079459 "BET FN EDI Mgt"
     var
         EDIBrandConversion_LT: Record "BET FN EDI Brand Conversion";
         EDIColourConversion_LT: Record "BET FN EDI Colour Conversion";
-        EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Conv";
+        EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Con";
         EDISeasonConversion_LT: Record "BET FN EDI Season Conversion";
         EDISizeConversion_LT: Record "BET FN EDI Size Conversion";
     begin

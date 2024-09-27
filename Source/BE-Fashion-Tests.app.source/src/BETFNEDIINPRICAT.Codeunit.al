@@ -25,7 +25,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         BETFNEDIColourConversion: Record "BET FN EDI Colour Conversion";
         BETFNColour: Record "BET FN Colour";
         ItemCategory: Record "Item Category";
-        BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv";
+        BETFNEDIItemCategoryCon: Record "BET FN EDI Item Category Con";
         BETFNEDISizeConversion: Record "BET FN EDI Size Conversion";
         BETFNSizesTotal: Record "BET FN Sizes Total";
         BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
@@ -94,7 +94,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         // Create item category and conversion
         VendorItemCatCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
         BETFNLibraryInventory.CreateFullItemCategory(ItemCategory);
-        BETFNLibraryEDI.CreateEDIItemCatConversion(BETFNEDIItemCategoryConv, Vendor."No.", VendorItemCatCode, '', '', BETFNEDIPartner.Code, ItemCategory.Code);
+        BETFNLibraryEDI.CreateEDIItemCatConversion(BETFNEDIItemCategoryCon, Vendor."No.", VendorItemCatCode, '', '', BETFNEDIPartner.Code, ItemCategory.Code);
 
         // Create size run and conversion
         VendorSizeRunCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
@@ -289,7 +289,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         BETFNEDIColourConversion: Record "BET FN EDI Colour Conversion";
         BETFNColour: Record "BET FN Colour";
         ItemCategory: Record "Item Category";
-        BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv";
+        BETFNEDIItemCategoryCon: Record "BET FN EDI Item Category Con";
         BETFNEDISizeConversion: Record "BET FN EDI Size Conversion";
         BETFNSizesTotal: Record "BET FN Sizes Total";
         BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
@@ -358,7 +358,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         // Create item category and conversion
         VendorItemCatCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
         BETFNLibraryInventory.CreateFullItemCategory(ItemCategory);
-        BETFNLibraryEDI.CreateEDIItemCatConversion(BETFNEDIItemCategoryConv, Vendor."No.", VendorItemCatCode, '', '', BETFNEDIPartner.Code, ItemCategory.Code);
+        BETFNLibraryEDI.CreateEDIItemCatConversion(BETFNEDIItemCategoryCon, Vendor."No.", VendorItemCatCode, '', '', BETFNEDIPartner.Code, ItemCategory.Code);
 
         // Create size run and conversion
         VendorSizeRunCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
@@ -565,7 +565,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         BETFNEDIColourConversion: Record "BET FN EDI Colour Conversion";
         BETFNColour: Record "BET FN Colour";
         ItemCategory: Record "Item Category";
-        BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv";
+        BETFNEDIItemCategoryCon: Record "BET FN EDI Item Category Con";
         BETFNEDISizeConversion: Record "BET FN EDI Size Conversion";
         BETFNSizesTotal: Record "BET FN Sizes Total";
         BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
@@ -636,7 +636,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         // Create item category and conversion
         VendorItemCatCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
         BETFNLibraryInventory.CreateFullItemCategory(ItemCategory);
-        BETFNLibraryEDI.CreateEDIItemCatConversion(BETFNEDIItemCategoryConv, Vendor."No.", VendorItemCatCode, '', '', BETFNEDIPartner.Code, ItemCategory.Code);
+        BETFNLibraryEDI.CreateEDIItemCatConversion(BETFNEDIItemCategoryCon, Vendor."No.", VendorItemCatCode, '', '', BETFNEDIPartner.Code, ItemCategory.Code);
 
         // Create size run and conversion
         VendorSizeRunCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
@@ -890,7 +890,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         BETFNEDIColourConversion: Record "BET FN EDI Colour Conversion";
         BETFNColour: Record "BET FN Colour";
         ItemCategory: Record "Item Category";
-        BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv";
+        BETFNEDIItemCategoryCon: Record "BET FN EDI Item Category Con";
         BETFNEDISizeConversion: Record "BET FN EDI Size Conversion";
         BETFNSizesTotal: Record "BET FN Sizes Total";
         BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
@@ -955,7 +955,7 @@ codeunit 92025 "BET FN EDI IN PRICAT"
         // Item category and conversion
         VendorItemCatCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
         BETFNLibraryInventory.CreateFullItemCategory(ItemCategory);
-        BETFNLibraryEDI.CreateEDIItemCatConversion(BETFNEDIItemCategoryConv, Vendor."No.", VendorItemCatCode, '', '', BETFNEDIPartner.Code, ItemCategory.Code);
+        BETFNLibraryEDI.CreateEDIItemCatConversion(BETFNEDIItemCategoryCon, Vendor."No.", VendorItemCatCode, '', '', BETFNEDIPartner.Code, ItemCategory.Code);
 
         // Size run and conversion
         VendorSizeRunCode := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(35, 0), 1, 35);
