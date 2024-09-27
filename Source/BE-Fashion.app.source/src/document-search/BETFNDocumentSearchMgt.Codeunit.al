@@ -277,6 +277,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
                 SalesLine_LT.SetFilter("No.", GetFilterString(DocumentSearch_PT.GetFilter("Item No. Filter")));
             end;
+
+            OnBeforeFindSalesLineArchive(SalesLine_LT, SalesHeaderArchive_PT, DocumentSearch_PT);
+
             Copy_L := not SalesLine_LT.IsEmpty();
         end;
 
@@ -648,6 +651,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 ReturnReceiptLine_LT.SetRange(Type, ReturnReceiptLine_LT.Type::Item);
                 ReturnReceiptLine_LT.SetFilter("No.", GetFilterString(DocumentSearch_PT.GetFilter("Item No. Filter")));
             end;
+
+            OnBeforeFindReturnReceiptLine(ReturnReceiptLine_LT, ReturnReceiptHeader_PT, DocumentSearch_PT);
+
             Copy_L := not ReturnReceiptLine_LT.IsEmpty();
         end;
 
@@ -721,6 +727,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 SalesInvoiceLine_LT.SetRange(Type, SalesInvoiceLine_LT.Type::Item);
                 SalesInvoiceLine_LT.SetFilter("No.", GetFilterString(DocumentSearch_PT.GetFilter("Item No. Filter")));
             end;
+
+            OnBeforeFindSalesInvoiceLine(SalesInvoiceLine_LT, SalesInvoiceHeader_PT, DocumentSearch_PT);
+
             Copy_L := not SalesInvoiceLine_LT.IsEmpty();
         end;
 
@@ -794,6 +803,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
             if DocumentSearch_PT.GetFilter("Item No. Filter") <> '' then
                 PostedWhseReceiptLine_LT.SetFilter("Item No.", GetFilterString(DocumentSearch_PT.GetFilter("Item No. Filter")));
+
+            OnBeforeFindPostedWhseReceiptLine(PostedWhseReceiptLine_LT, PostedWhseReceiptHeader_PT, DocumentSearch_PT);
 
             Copy_L := not PostedWhseReceiptLine_LT.IsEmpty();
         end;
@@ -869,6 +880,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
             if DocumentSearch_PT.GetFilter("Item No. Filter") <> '' then
                 WhseShptLine_LT.SetFilter("Item No.", GetFilterString(DocumentSearch_PT.GetFilter("Item No. Filter")));
+
+            OnBeforeFindPostedWhseShptLine(WhseShptLine_LT, PostedWhseShipmentHeader_PT, DocumentSearch_PT);
 
             Copy_L := not WhseShptLine_LT.IsEmpty();
         end;
@@ -948,6 +961,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 PurchLine_LT.SetFilter("No.", GetFilterString(DocumentSearch_PT.GetFilter("Item No. Filter")));
             end;
 
+            OnBeforeFindPurchaseLine(PurchLine_LT, PurchHeader_PT, DocumentSearch_PT);
+
             Copy_L := not PurchLine_LT.IsEmpty();
         end;
 
@@ -996,6 +1011,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
                 PurchLine_LT.SetFilter("No.", GetFilterString(DocumentSearch_PT.GetFilter("Item No. Filter")));
             end;
+
+            OnBeforeFindPurchaseLine(PurchLine_LT, PurchHeader_PT, DocumentSearch_PT);
 
             Copy_L := not PurchLine_LT.IsEmpty();
         end;
@@ -1069,6 +1086,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
             PurchLine_LT.SetFilter("No.", GetFilterString(DocumentSearch_PT.GetFilter("Item No. Filter")));
 
+            OnBeforeFindPurchaseLine(PurchLine_LT, PurchHeader_PT, DocumentSearch_PT);
+
             Copy_L := not PurchLine_LT.IsEmpty();
         end;
 
@@ -1124,6 +1143,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 PurchRcptLine_LT.SetRange(Type, PurchRcptLine_LT.Type::Item);
                 PurchRcptLine_LT.SetFilter("No.", GetFilterString(DocumentSearch_PT.GetFilter("Item No. Filter")));
             end;
+
+            OnBeforeFindPurchaseRcptLine(PurchRcptLine_LT, PurchRcptHeader_PT, DocumentSearch_PT);
 
             Copy_L := not PurchRcptLine_LT.IsEmpty();
         end;
@@ -1199,6 +1220,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 PurchLine_LT.SetFilter("No.", GetFilterString(DocumentSearch_PT.GetFilter("Item No. Filter")));
             end;
 
+            OnBeforeFindPurchaseLine(PurchLine_LT, PurchHeader_PT, DocumentSearch_PT);
+
             Copy_L := not PurchLine_LT.IsEmpty();
         end;
 
@@ -1248,6 +1271,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
                 SalesLine_LT.SetFilter("No.", GetFilterString(DocumentSearch_PT.GetFilter("Item No. Filter")));
             end;
+
+            OnBeforeFindSalesLine(SalesLine_LT, SalesHeader_PT, DocumentSearch_PT);
+
             Copy_L := not SalesLine_LT.IsEmpty();
         end;
 
@@ -1323,6 +1349,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
                 SalesLine_LT.SetFilter("No.", GetFilterString(DocumentSearch_PT.GetFilter("Item No. Filter")));
             end;
+
+            OnBeforeFindSalesLine(SalesLine_LT, SalesHeader_PT, DocumentSearch_PT);
+
             Copy_L := not SalesLine_LT.IsEmpty();
         end;
 
@@ -1397,6 +1426,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 SalesLine_LT.SetFilter("No.", GetFilterString(DocumentSearch_PT.GetFilter("Item No. Filter")));
             end;
 
+            OnBeforeFindSalesLine(SalesLine_LT, SalesHeader_PT, DocumentSearch_PT);
+
             Copy_L := not SalesLine_LT.IsEmpty();
         end;
 
@@ -1454,6 +1485,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
                 SalesLine_LT.SetFilter("No.", GetFilterString(DocumentSearch_PT.GetFilter("Item No. Filter")));
             end;
+
+            OnBeforeFindSalesLine(SalesLine_LT, SalesHeader_PT, DocumentSearch_PT);
+
             Copy_L := not SalesLine_LT.IsEmpty();
         end;
 
@@ -1528,6 +1562,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 SalesShipmentLine_LT.SetRange(Type, SalesShipmentLine_LT.Type::Item);
                 SalesShipmentLine_LT.SetFilter("No.", GetFilterString(DocumentSearch_PT.GetFilter("Item No. Filter")));
             end;
+
+            OnBeforeFindSalesShipmentLine(SalesShipmentLine_LT, SalesShipmentHeader_PT, DocumentSearch_PT);
+
             Copy_L := not SalesShipmentLine_LT.IsEmpty();
         end;
 
@@ -1601,6 +1638,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
             if DocumentSearch_PT.GetFilter("Item No. Filter") <> '' then
                 WhseRcptLine_LT.SetFilter("Item No.", GetFilterString(DocumentSearch_PT.GetFilter("Item No. Filter")));
+
+            OnBeforeFindWhseRcptLine(WhseRcptLine_LT, WhseRcptHeader_PT, DocumentSearch_PT);
 
             Copy_L := not WhseRcptLine_LT.IsEmpty();
         end;
@@ -1677,6 +1716,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
             if DocumentSearch_PT.GetFilter("Item No. Filter") <> '' then
                 WhseShptLine_LT.SetFilter("Item No.", GetFilterString(DocumentSearch_PT.GetFilter("Item No. Filter")));
+
+            OnBeforeFindWhseShptLine(WhseShptLine_LT, WhseShptHeader_PT, DocumentSearch_PT);
 
             Copy_L := not WhseShptLine_LT.IsEmpty();
         end;
@@ -3641,6 +3682,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
         DocumentSearch_PT."Originally Searched" := OriginallySearched_P;
         DocumentSearch_PT."Attached To Entry No." := AttachedToEntryNo_P;
         DocumentSearch_PT."Posting Date" := PostingDate_P;
+
+        OnBeforeInsertDocumentSearch(DocumentSearch_PT);
+
         DocumentSearch_PT.Insert();
     end;
 
@@ -3666,6 +3710,9 @@ codeunit 5407520 "BET FN Document Search Mgt."
         DocumentSearch_PT."Destination No." := PurchHeaderTemp_PT."Buy-from Vendor No.";
         DocumentSearch_PT."Destination Name" := PurchHeaderTemp_PT."Buy-from Vendor Name";
         DocumentSearch_PT."Attached To Entry No." := 0;
+
+        OnBeforeInsertPurchHeader(DocumentSearch_PT);
+
         DocumentSearch_PT.Insert();
     end;
 
@@ -4326,6 +4373,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
             if DocumentSearch_PT.GetFilter("Season Filter") <> '' then
                 SalesHeader_LT.SetFilter("BET FN Order Season", GetFilterString(DocumentSearch_PT.GetFilter("Season Filter")));
 
+            OnBeforeFindSalesHeader(SalesHeader_LT, DocumentSearch_PT);
 
             Window_G.Update(4, FilteringOrdersLbl);
             if SalesHeader_LT.FindSet() then begin
@@ -4371,6 +4419,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
                 if DocumentSearch_PT.GetFilter("Season Filter") <> '' then
                     SalesHeaderArchive_LT.SetFilter("BET FN Order Season", GetFilterString(DocumentSearch_PT.GetFilter("Season Filter")));
 
+                OnBeforeFindSalesHeaderArchive(SalesHeaderArchive_LT, DocumentSearch_PT);
 
                 Window_G.Update(4, FilteringArchivedOrdersLbl);
                 if SalesHeaderArchive_LT.FindSet() then begin
@@ -4421,6 +4470,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
             if DocumentSearch_PT.GetFilter("Season Filter") <> '' then
                 SalesHeader_LT.SetFilter("BET FN Order Season", GetFilterString(DocumentSearch_PT.GetFilter("Season Filter")));
 
+            OnBeforeFindSalesHeader(SalesHeader_LT, DocumentSearch_PT);
 
             Window_G.Update(4, FilteringInvoicesLbl);
             if SalesHeader_LT.FindSet() then begin
@@ -4466,6 +4516,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
             if DocumentSearch_PT.GetFilter("Season Filter") <> '' then
                 SalesInvoiceHeader_LT.SetFilter("BET FN Order Season", GetFilterString(DocumentSearch_PT.GetFilter("Season Filter")));
+
+            OnBeforeFindSalesInvoiceHeader(SalesInvoiceHeader_LT, DocumentSearch_PT);
 
             Window_G.Update(4, FilteringPostedInvoicesLbl);
             if SalesInvoiceHeader_LT.FindSet() then begin
@@ -4798,5 +4850,91 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
         Window_G.Close();
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertDocumentSearch(var BETFNDocumentSearch: Record "BET FN Document Search")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertPurchHeader(var BETFNDocumentSearch: Record "BET FN Document Search")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindSalesHeader(var SalesHeader: Record "Sales Header"; var BETFNDocumentSearch: Record "BET FN Document Search")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindSalesHeaderArchive(var SalesHeaderArchive: Record "Sales Header Archive"; var BETFNDocumentSearch: Record "BET FN Document Search")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindSalesLine(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header"; var BETFNDocumentSearch: Record "BET FN Document Search")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindSalesLineArchive(var SalesLineArchive: Record "Sales Line Archive"; SalesHeaderArchive: Record "Sales Header Archive"; var BETFNDocumentSearch: Record "BET FN Document Search")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindSalesInvoiceHeader(var SalesInvoiceHeader: Record "Sales Invoice Header"; var BETFNDocumentSearch: Record "BET FN Document Search")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindSalesInvoiceLine(var SalesInvoiceLine: Record "Sales Invoice Line"; SalesInvoiceHeader: Record "Sales Invoice Header"; var BETFNDocumentSearch: Record "BET FN Document Search")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindReturnReceiptLine(var ReturnReceiptLine: Record "Return Receipt Line"; ReturnReceiptHeader: Record "Return Receipt Header"; var BETFNDocumentSearch: Record "BET FN Document Search")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindPostedWhseReceiptLine(var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; var BETFNDocumentSearch: Record "BET FN Document Search")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindPostedWhseShptLine(var PostedWhseShipmentLine: Record "Posted Whse. Shipment Line"; PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; var BETFNDocumentSearch: Record "BET FN Document Search")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindPurchaseLine(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header"; var BETFNDocumentSearch: Record "BET FN Document Search")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindPurchaseRcptLine(var PurchRcptLine: Record "Purch. Rcpt. Line"; PurchRcptHeader: Record "Purch. Rcpt. Header"; var BETFNDocumentSearch: Record "BET FN Document Search")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindSalesShipmentLine(var SalesShipmentLine: Record "Sales Shipment Line"; SalesShipmentHeader: Record "Sales Shipment Header"; var BETFNDocumentSearch: Record "BET FN Document Search")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindWhseRcptLine(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; WhseRcptHeader: Record "Warehouse Receipt Header"; var BETFNDocumentSearch: Record "BET FN Document Search")
+    begin
+    end;
+
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindWhseShptLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; WhseShptHeader: Record "Warehouse Shipment Header"; var BETFNDocumentSearch: Record "BET FN Document Search")
+    begin
+    end;
+
+
+
+
+
 }
 

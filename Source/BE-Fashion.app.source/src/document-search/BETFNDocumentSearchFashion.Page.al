@@ -816,7 +816,7 @@ page 5407525 "BET FN Document Search Fashion"
         end;
     end;
 
-    local procedure FilterOnAfterValidate()
+    procedure FilterOnAfterValidate()
     begin
         if DirectSearch_G then
             CallSearch();
