@@ -977,185 +977,185 @@ table 5079291 "BET FN Distribution Hdr Sale"
     /// <summary>
     /// CreateOrders.
     /// </summary>
-    /// <param name="DistribHead_PT">Record "BET FN Distribution Hdr Sale".</param>
-    procedure CreateOrders(DistribHead_PT: Record "BET FN Distribution Hdr Sale")
+    /// <param name="DistribHead">Record "BET FN Distribution Hdr Sale".</param>
+    procedure CreateOrders(DistribHead: Record "BET FN Distribution Hdr Sale")
     var
-        DistribLineBranch_LT: Record "BET FN Distribution Line Sale";
-        DistribLineBranchTmp_LT: Record "BET FN Distribution Line Sale";
-        DistribLineSizRun_LT: Record "BET FN Distribution Line Sale";
-        DistributionLineRest_LT: Record "BET FN Distribution Line Sale";
-        SalesHeader_LT: Record "Sales Header";
+        DistribLineBranch: Record "BET FN Distribution Line Sale";
+        DistribLineBranchTmp: Record "BET FN Distribution Line Sale";
+        DistribLineSizRun: Record "BET FN Distribution Line Sale";
+        DistributionLineRest: Record "BET FN Distribution Line Sale";
+        SalesHeader: Record "Sales Header";
         ConfirmManagement: Codeunit "Confirm Management";
-        BranchLine_LRR: RecordRef;
-        RestLine_LRR: RecordRef;
-        SizeRunLine_LRR: RecordRef;
-        BranchLine_LFR: FieldRef;
-        SizeRunLine_LFR: FieldRef;
-        CreateHeaderYN_L: Boolean;
-        NegativeRestExists_L: Boolean;
-        TmpCode_L: Code[20];
+        BranchLineRecordRef: RecordRef;
+        RestLineRecordRef: RecordRef;
+        SizeRunLineRecordRef: RecordRef;
+        BranchLineFieldRef: FieldRef;
+        SizeRunLineFieldRef: FieldRef;
+        CreateHeaderYN: Boolean;
+        NegativeRestExists: Boolean;
+        TmpCode: Code[20];
         DecimalBuffer_L: Decimal;
-        TmpDec_L: Decimal;
-        Window_L: Dialog;
-        i_L: Integer;
-        k_L: Integer;
-        TmpInt_L: Integer;
+        TmpDec: Decimal;
+        Window: Dialog;
+        Index: Integer;
+        Index2: Integer;
+        TmpInt: Integer;
         CreateOrdersTxt: Label 'Create Orders \ Branch #1#### Line #2######', Comment = '%1 %2';
         IncreaseBlockOrderQtyQst: Label 'Negative Qty. exists. Increase Block Order Qty.?';
         QuantityLowerThanZeroErr: Label 'Rest quantity < 0.';
     begin
-        NegativeRestExists_L := false;
+        NegativeRestExists := false;
         // Prüfung negative Reste
-        Clear(DistributionLineRest_LT);
-        DistributionLineRest_LT.Reset();
-        DistributionLineRest_LT.SetRange("Distribution No.", DistribHead_PT."No.");
-        DistributionLineRest_LT.SetRange("Line Type", DistributionLineRest_LT."Line Type"::Rest);
-        DistributionLineRest_LT.FindFirst();
-        RestLine_LRR.GetTable(DistributionLineRest_LT);
-        for i_L := DistributionLineRest_LT.FieldNo(DistributionLineRest_LT."Field 1") to
-                   DistributionLineRest_LT.FieldNo(DistributionLineRest_LT."Field 30")
+        Clear(DistributionLineRest);
+        DistributionLineRest.Reset();
+        DistributionLineRest.SetRange("Distribution No.", DistribHead."No.");
+        DistributionLineRest.SetRange("Line Type", DistributionLineRest."Line Type"::Rest);
+        DistributionLineRest.FindFirst();
+        RestLineRecordRef.GetTable(DistributionLineRest);
+        for Index := DistributionLineRest.FieldNo(DistributionLineRest."Field 1") to
+                   DistributionLineRest.FieldNo(DistributionLineRest."Field 30")
         do begin
             DecimalBuffer_L := 0;
-            if Evaluate(DecimalBuffer_L, Format(RestLine_LRR.Field(i_L))) then;
+            if Evaluate(DecimalBuffer_L, Format(RestLineRecordRef.Field(Index))) then;
             if DecimalBuffer_L < 0 then
-                NegativeRestExists_L := true;
+                NegativeRestExists := true;
         end;
 
         // Blockmenge erhöhen oder Fehlerabbruch
-        if NegativeRestExists_L then begin
+        if NegativeRestExists then begin
             if not ConfirmManagement.GetResponse(IncreaseBlockOrderQtyQst, false) then
                 Error(QuantityLowerThanZeroErr);
-            ChangeNegRestQty(DistribHead_PT);
+            ChangeNegRestQty(DistribHead);
         end;
 
-        Window_L.Open(CreateOrdersTxt);
-        if (DistribHead_PT."Item Allocation Type" = DistribHead_PT."Item Allocation Type"::Size) or
+        Window.Open(CreateOrdersTxt);
+        if (DistribHead."Item Allocation Type" = DistribHead."Item Allocation Type"::Size) or
         (DistribHeader_GT."Item Allocation Type" = DistribHeader_GT."Item Allocation Type"::Branch)
         then begin
-            Clear(SizeRunLine_LRR);
-            SizeRunLine_LRR.Open(Database::"BET FN Distribution Line Sale");
-            Clear(DistribLineSizRun_LT);
-            DistribLineSizRun_LT.SetRange("Distribution No.", DistribHead_PT."No.");
-            DistribLineSizRun_LT.SetRange("Line Type", DistribLineSizRun_LT."Line Type"::"Size Run");
-            SizeRunLine_LRR.GetTable(DistribLineSizRun_LT);
+            Clear(SizeRunLineRecordRef);
+            SizeRunLineRecordRef.Open(Database::"BET FN Distribution Line Sale");
+            Clear(DistribLineSizRun);
+            DistribLineSizRun.SetRange("Distribution No.", DistribHead."No.");
+            DistribLineSizRun.SetRange("Line Type", DistribLineSizRun."Line Type"::"Size Run");
+            SizeRunLineRecordRef.GetTable(DistribLineSizRun);
 
-            Clear(BranchLine_LRR);
-            BranchLine_LRR.Open(Database::"BET FN Distribution Line Sale");
+            Clear(BranchLineRecordRef);
+            BranchLineRecordRef.Open(Database::"BET FN Distribution Line Sale");
 
-            if SizeRunLine_LRR.Find('-') then
+            if SizeRunLineRecordRef.Find('-') then
                 repeat
-                    Clear(DistribLineBranch_LT);
-                    DistribLineBranch_LT.SetRange("Line Type", DistribLineBranch_LT."Line Type"::Branch);
+                    Clear(DistribLineBranch);
+                    DistribLineBranch.SetRange("Line Type", DistribLineBranch."Line Type"::Branch);
 
-                    DistribLineBranch_LT.SetRange("Order Created", false);
+                    DistribLineBranch.SetRange("Order Created", false);
 
-                    SizeRunLine_LFR := SizeRunLine_LRR.Field(DistribLineSizRun_LT.FieldNo("Attached to"));
-                    TmpInt_L := SizeRunLine_LFR.Value();
-                    DistribLineBranch_LT.SetRange("Attached to", TmpInt_L);
+                    SizeRunLineFieldRef := SizeRunLineRecordRef.Field(DistribLineSizRun.FieldNo("Attached to"));
+                    TmpInt := SizeRunLineFieldRef.Value();
+                    DistribLineBranch.SetRange("Attached to", TmpInt);
 
-                    SizeRunLine_LFR := SizeRunLine_LRR.Field(DistribLineSizRun_LT.FieldNo("Distribution No."));
-                    TmpCode_L := SizeRunLine_LFR.Value();
-                    DistribLineBranch_LT.SetRange("Distribution No.", TmpCode_L);
+                    SizeRunLineFieldRef := SizeRunLineRecordRef.Field(DistribLineSizRun.FieldNo("Distribution No."));
+                    TmpCode := SizeRunLineFieldRef.Value();
+                    DistribLineBranch.SetRange("Distribution No.", TmpCode);
 
-                    if DistribLineBranch_LT.Find('-') then
+                    if DistribLineBranch.Find('-') then
                         repeat
 
-                            Window_L.Update(1, DistribLineBranch_LT."Branch No.");
+                            Window.Update(1, DistribLineBranch."Branch No.");
 
-                            CreateHeaderYN_L := true;
-                            Clear(DistribLineBranchTmp_LT);
-                            DistribLineBranchTmp_LT := DistribLineBranch_LT;
-                            DistribLineBranchTmp_LT.SetRecFilter();
-                            BranchLine_LRR.GetTable(DistribLineBranchTmp_LT);
-                            BranchLine_LRR.Find('-');
-                            k_L := 0;
-                            for i_L := DistributionLineRest_LT.FieldNo(DistributionLineRest_LT."Field 1") to
-                                       DistributionLineRest_LT.FieldNo(DistributionLineRest_LT."Field 30")
+                            CreateHeaderYN := true;
+                            Clear(DistribLineBranchTmp);
+                            DistribLineBranchTmp := DistribLineBranch;
+                            DistribLineBranchTmp.SetRecFilter();
+                            BranchLineRecordRef.GetTable(DistribLineBranchTmp);
+                            BranchLineRecordRef.Find('-');
+                            Index2 := 0;
+                            for Index := DistributionLineRest.FieldNo(DistributionLineRest."Field 1") to
+                                       DistributionLineRest.FieldNo(DistributionLineRest."Field 30")
                             do begin
-                                k_L := k_L + 1;
-                                Window_L.Update(2, k_L);
+                                Index2 := Index2 + 1;
+                                Window.Update(2, Index2);
 
-                                BranchLine_LFR := BranchLine_LRR.Field(i_L);
-                                TmpCode_L := BranchLine_LFR.Value();
+                                BranchLineFieldRef := BranchLineRecordRef.Field(Index);
+                                TmpCode := BranchLineFieldRef.Value();
 
-                                if Evaluate(TmpDec_L, TmpCode_L) then begin
+                                if Evaluate(TmpDec, TmpCode) then begin
 
-                                    if CreateHeaderYN_L then begin
-                                        CreateSalesHeader(SalesHeader_LT, DistribLineBranch_LT, DistribHead_PT);
-                                        CreateHeaderYN_L := false;
+                                    if CreateHeaderYN then begin
+                                        CreateSalesHeader(SalesHeader, DistribLineBranch, DistribHead);
+                                        CreateHeaderYN := false;
                                     end;
 
-                                    SizeRunLine_LFR := SizeRunLine_LRR.Field(i_L);
-                                    TmpCode_L := SizeRunLine_LFR.Value();
-                                    CreateSalesLine(DistribHead_PT, DistribLineBranch_LT, SalesHeader_LT, TmpDec_L, CopyStr(TmpCode_L, 1, 10));
+                                    SizeRunLineFieldRef := SizeRunLineRecordRef.Field(Index);
+                                    TmpCode := SizeRunLineFieldRef.Value();
+                                    CreateSalesLine(DistribHead, DistribLineBranch, SalesHeader, TmpDec, CopyStr(TmpCode, 1, 10));
 
                                 end;
                             end;
-                        until DistribLineBranch_LT.Next() = 0;
-                until SizeRunLine_LRR.Next() = 0;
+                        until DistribLineBranch.Next() = 0;
+                until SizeRunLineRecordRef.Next() = 0;
         end else begin
             // Lot-Orders erstellen
-            Clear(SizeRunLine_LRR);
-            SizeRunLine_LRR.Open(Database::"BET FN Distribution Line Sale");
-            Clear(DistribLineSizRun_LT);
-            DistribLineSizRun_LT.SetRange("Distribution No.", DistribHead_PT."No.");
-            DistribLineSizRun_LT.SetRange("Line Type", DistribLineSizRun_LT."Line Type"::"Size Run");
-            SizeRunLine_LRR.GetTable(DistribLineSizRun_LT);
+            Clear(SizeRunLineRecordRef);
+            SizeRunLineRecordRef.Open(Database::"BET FN Distribution Line Sale");
+            Clear(DistribLineSizRun);
+            DistribLineSizRun.SetRange("Distribution No.", DistribHead."No.");
+            DistribLineSizRun.SetRange("Line Type", DistribLineSizRun."Line Type"::"Size Run");
+            SizeRunLineRecordRef.GetTable(DistribLineSizRun);
 
-            Clear(BranchLine_LRR);
-            BranchLine_LRR.Open(Database::"BET FN Distribution Line Sale");
+            Clear(BranchLineRecordRef);
+            BranchLineRecordRef.Open(Database::"BET FN Distribution Line Sale");
 
-            if SizeRunLine_LRR.Find('-') then
+            if SizeRunLineRecordRef.Find('-') then
                 repeat
-                    Clear(DistribLineBranch_LT);
-                    DistribLineBranch_LT.SetRange("Line Type", DistribLineBranch_LT."Line Type"::Branch);
-                    SizeRunLine_LFR := SizeRunLine_LRR.Field(DistribLineSizRun_LT.FieldNo("Attached to"));
-                    TmpInt_L := SizeRunLine_LFR.Value();
-                    DistribLineBranch_LT.SetRange("Attached to", TmpInt_L);
+                    Clear(DistribLineBranch);
+                    DistribLineBranch.SetRange("Line Type", DistribLineBranch."Line Type"::Branch);
+                    SizeRunLineFieldRef := SizeRunLineRecordRef.Field(DistribLineSizRun.FieldNo("Attached to"));
+                    TmpInt := SizeRunLineFieldRef.Value();
+                    DistribLineBranch.SetRange("Attached to", TmpInt);
 
-                    SizeRunLine_LFR := SizeRunLine_LRR.Field(DistribLineSizRun_LT.FieldNo("Distribution No."));
-                    TmpCode_L := SizeRunLine_LFR.Value();
-                    DistribLineBranch_LT.SetRange("Distribution No.", TmpCode_L);
+                    SizeRunLineFieldRef := SizeRunLineRecordRef.Field(DistribLineSizRun.FieldNo("Distribution No."));
+                    TmpCode := SizeRunLineFieldRef.Value();
+                    DistribLineBranch.SetRange("Distribution No.", TmpCode);
 
-                    if DistribLineBranch_LT.Find('-') then
+                    if DistribLineBranch.Find('-') then
                         repeat
 
-                            Window_L.Update(1, DistribLineBranch_LT."Branch No.");
+                            Window.Update(1, DistribLineBranch."Branch No.");
 
-                            CreateHeaderYN_L := true;
-                            Clear(DistribLineBranchTmp_LT);
-                            DistribLineBranchTmp_LT := DistribLineBranch_LT;
-                            DistribLineBranchTmp_LT.SetRecFilter();
-                            BranchLine_LRR.GetTable(DistribLineBranchTmp_LT);
-                            BranchLine_LRR.Find('-');
-                            k_L := 0;
+                            CreateHeaderYN := true;
+                            Clear(DistribLineBranchTmp);
+                            DistribLineBranchTmp := DistribLineBranch;
+                            DistribLineBranchTmp.SetRecFilter();
+                            BranchLineRecordRef.GetTable(DistribLineBranchTmp);
+                            BranchLineRecordRef.Find('-');
+                            Index2 := 0;
 
-                            for i_L := DistributionLineRest_LT.FieldNo(DistributionLineRest_LT."Field 1") to
-                                       DistributionLineRest_LT.FieldNo(DistributionLineRest_LT."Field 30")
+                            for Index := DistributionLineRest.FieldNo(DistributionLineRest."Field 1") to
+                                       DistributionLineRest.FieldNo(DistributionLineRest."Field 30")
                             do begin
-                                k_L := k_L + 1;
-                                Window_L.Update(2, k_L);
+                                Index2 := Index2 + 1;
+                                Window.Update(2, Index2);
 
-                                BranchLine_LFR := BranchLine_LRR.Field(i_L);
-                                TmpCode_L := BranchLine_LFR.Value();
+                                BranchLineFieldRef := BranchLineRecordRef.Field(Index);
+                                TmpCode := BranchLineFieldRef.Value();
 
-                                if Evaluate(TmpDec_L, TmpCode_L) then begin
+                                if Evaluate(TmpDec, TmpCode) then begin
 
-                                    if CreateHeaderYN_L then begin
-                                        CreateSalesHeader(SalesHeader_LT, DistribLineBranch_LT, DistribHead_PT);
-                                        CreateHeaderYN_L := false;
+                                    if CreateHeaderYN then begin
+                                        CreateSalesHeader(SalesHeader, DistribLineBranch, DistribHead);
+                                        CreateHeaderYN := false;
                                     end;
 
-                                    SizeRunLine_LFR := SizeRunLine_LRR.Field(i_L);
-                                    TmpCode_L := SizeRunLine_LFR.Value();
-                                    CreateSalesLine(DistribHead_PT, DistribLineBranch_LT, SalesHeader_LT, TmpDec_L, TmpCode_L);
+                                    SizeRunLineFieldRef := SizeRunLineRecordRef.Field(Index);
+                                    TmpCode := SizeRunLineFieldRef.Value();
+                                    CreateSalesLine(DistribHead, DistribLineBranch, SalesHeader, TmpDec, CopyStr(TmpCode,1,10));
 
                                 end;
                             end;
-                        until DistribLineBranch_LT.Next() = 0;
-                until SizeRunLine_LRR.Next() = 0;
+                        until DistribLineBranch.Next() = 0;
+                until SizeRunLineRecordRef.Next() = 0;
         end;
-        Window_L.Close();
+        Window.Close();
     end;
 
     /// <summary>

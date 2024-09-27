@@ -228,7 +228,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 1" := ''
                     else begin
-                        FormatValue("Field 1", true);
+                        FormatValue2("Field 1", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -246,7 +246,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 2" := ''
                     else begin
-                        FormatValue("Field 2", true);
+                        FormatValue2("Field 2", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -264,7 +264,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 3" := ''
                     else begin
-                        FormatValue("Field 3", true);
+                        FormatValue2("Field 3", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -282,7 +282,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 4" := ''
                     else begin
-                        FormatValue("Field 4", true);
+                        FormatValue2("Field 4", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -300,7 +300,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 5" := ''
                     else begin
-                        FormatValue("Field 5", true);
+                        FormatValue2("Field 5", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -318,7 +318,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 6" := ''
                     else begin
-                        FormatValue("Field 6", true);
+                        FormatValue2("Field 6", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -336,7 +336,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 7" := ''
                     else begin
-                        FormatValue("Field 7", true);
+                        FormatValue2("Field 7", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -354,7 +354,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 8" := ''
                     else begin
-                        FormatValue("Field 8", true);
+                        FormatValue2("Field 8", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -372,7 +372,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 9" := ''
                     else begin
-                        FormatValue("Field 9", true);
+                        FormatValue2("Field 9", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -390,7 +390,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 10" := ''
                     else begin
-                        FormatValue("Field 10", true);
+                        FormatValue2("Field 10", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -408,7 +408,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 11" := ''
                     else begin
-                        FormatValue("Field 11", true);
+                        FormatValue2("Field 11", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -426,7 +426,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 12" := ''
                     else begin
-                        FormatValue("Field 12", true);
+                        FormatValue2("Field 12", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -444,7 +444,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 13" := ''
                     else begin
-                        FormatValue("Field 13", true);
+                        FormatValue2("Field 13", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -462,7 +462,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 14" := ''
                     else begin
-                        FormatValue("Field 14", true);
+                        FormatValue2("Field 14", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -480,7 +480,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 15" := ''
                     else begin
-                        FormatValue("Field 15", true);
+                        FormatValue2("Field 15", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -498,7 +498,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 16" := ''
                     else begin
-                        FormatValue("Field 16", true);
+                        FormatValue2("Field 16", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -516,7 +516,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 17" := ''
                     else begin
-                        FormatValue("Field 17", true);
+                        FormatValue2("Field 17", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -534,7 +534,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 18" := ''
                     else begin
-                        FormatValue("Field 18", true);
+                        FormatValue2("Field 18", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -552,7 +552,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 19" := ''
                     else begin
-                        FormatValue("Field 19", true);
+                        FormatValue2("Field 19", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -570,7 +570,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 20" := ''
                     else begin
-                        FormatValue("Field 20", true);
+                        FormatValue2("Field 20", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -588,7 +588,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 21" := ''
                     else begin
-                        FormatValue("Field 21", true);
+                        FormatValue2("Field 21", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -606,7 +606,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 22" := ''
                     else begin
-                        FormatValue("Field 22", true);
+                        FormatValue2("Field 22", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -624,7 +624,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 23" := ''
                     else begin
-                        FormatValue("Field 23", true);
+                        FormatValue2("Field 23", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -642,7 +642,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 24" := ''
                     else begin
-                        FormatValue("Field 24", true);
+                        FormatValue2("Field 24", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -660,7 +660,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 25" := ''
                     else begin
-                        FormatValue("Field 25", true);
+                        FormatValue2("Field 25", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -678,7 +678,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 26" := ''
                     else begin
-                        FormatValue("Field 26", true);
+                        FormatValue2("Field 26", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -696,7 +696,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 27" := ''
                     else begin
-                        FormatValue("Field 27", true);
+                        FormatValue2("Field 27", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -714,7 +714,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 28" := ''
                     else begin
-                        FormatValue("Field 28", true);
+                        FormatValue2("Field 28", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -732,7 +732,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 29" := ''
                     else begin
-                        FormatValue("Field 29", true);
+                        FormatValue2("Field 29", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -750,7 +750,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 30" := ''
                     else begin
-                        FormatValue("Field 30", true);
+                        FormatValue2("Field 30", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -768,7 +768,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 31" := ''
                     else begin
-                        FormatValue("Field 31", true);
+                        FormatValue2("Field 31", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -786,7 +786,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 32" := ''
                     else begin
-                        FormatValue("Field 32", true);
+                        FormatValue2("Field 32", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -804,7 +804,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 33" := ''
                     else begin
-                        FormatValue("Field 33", true);
+                        FormatValue2("Field 33", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -822,7 +822,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 34" := ''
                     else begin
-                        FormatValue("Field 34", true);
+                        FormatValue2("Field 34", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -840,7 +840,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 35" := ''
                     else begin
-                        FormatValue("Field 35", true);
+                        FormatValue2("Field 35", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -858,7 +858,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 36" := ''
                     else begin
-                        FormatValue("Field 36", true);
+                        FormatValue2("Field 36", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -876,7 +876,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 37" := ''
                     else begin
-                        FormatValue("Field 37", true);
+                        FormatValue2("Field 37", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -894,7 +894,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 38" := ''
                     else begin
-                        FormatValue("Field 38", true);
+                        FormatValue2("Field 38", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -912,7 +912,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 39" := ''
                     else begin
-                        FormatValue("Field 39", true);
+                        FormatValue2("Field 39", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -930,7 +930,7 @@ table 5079310 "BET FN Distribution Line Purch"
                     if "Location Code" = '' then
                         "Field 40" := ''
                     else begin
-                        FormatValue("Field 40", true);
+                        FormatValue2("Field 40", true);
                         ItemDistributionMgt_GC.CalculateRestLine(xRec, Rec);
                     end;
 
@@ -1016,7 +1016,25 @@ table 5079310 "BET FN Distribution Line Purch"
     /// </summary>
     /// <param name="Value_P">VAR Code[30].</param>
     /// <param name="IsQuantity_P">Boolean.</param>
+    [Obsolete('#33097 Pending Removal - procedure will be replaced by FormatValue2 - Local Function', '24.4')]
     procedure FormatValue(var Value_P: Code[30]; IsQuantity_P: Boolean)
+    var
+        DecimalBuffer_L: Decimal;
+    begin
+        if not Evaluate(DecimalBuffer_L, Value_P) or (DecimalBuffer_L <= 0) then
+            Value_P := ''
+        else begin
+            if IsQuantity_P then
+                Value_P := Format(DecimalBuffer_L)
+            else
+                Value_P := Format(DecimalBuffer_L, 10, '<precision,2:2><Sign><Integer><Decimals>');
+
+            if Value_P = '0' then
+                Value_P := '';
+        end;
+    end;
+
+    local procedure FormatValue2(var Value_P: Code[10]; IsQuantity_P: Boolean)
     var
         DecimalBuffer_L: Decimal;
     begin

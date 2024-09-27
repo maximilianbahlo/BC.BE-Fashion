@@ -253,7 +253,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 1" := ''
                     else begin
-                        FormatValue("Field 1", true);
+                        FormatValue2("Field 1", true);
                         CalcRestQty(FieldNo("Field 1"), "Field 1");
                     end;
             end;
@@ -268,7 +268,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 2" := ''
                     else begin
-                        FormatValue("Field 2", true);
+                        FormatValue2("Field 2", true);
                         CalcRestQty(FieldNo("Field 2"), "Field 2");
                     end;
             end;
@@ -283,7 +283,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 3" := ''
                     else begin
-                        FormatValue("Field 3", true);
+                        FormatValue2("Field 3", true);
                         CalcRestQty(FieldNo("Field 3"), "Field 3");
                     end;
             end;
@@ -298,7 +298,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 4" := ''
                     else begin
-                        FormatValue("Field 4", true);
+                        FormatValue2("Field 4", true);
                         CalcRestQty(FieldNo("Field 4"), "Field 4");
                     end;
             end;
@@ -313,7 +313,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 5" := ''
                     else begin
-                        FormatValue("Field 5", true);
+                        FormatValue2("Field 5", true);
                         CalcRestQty(FieldNo("Field 5"), "Field 5");
                     end;
             end;
@@ -328,7 +328,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 6" := ''
                     else begin
-                        FormatValue("Field 6", true);
+                        FormatValue2("Field 6", true);
                         CalcRestQty(FieldNo("Field 6"), "Field 6");
                     end;
             end;
@@ -343,7 +343,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 7" := ''
                     else begin
-                        FormatValue("Field 7", true);
+                        FormatValue2("Field 7", true);
                         CalcRestQty(FieldNo("Field 7"), "Field 7");
                     end;
             end;
@@ -358,7 +358,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 8" := ''
                     else begin
-                        FormatValue("Field 8", true);
+                        FormatValue2("Field 8", true);
                         CalcRestQty(FieldNo("Field 8"), "Field 8");
                     end;
             end;
@@ -373,7 +373,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 9" := ''
                     else begin
-                        FormatValue("Field 9", true);
+                        FormatValue2("Field 9", true);
                         CalcRestQty(FieldNo("Field 9"), "Field 9");
                     end;
             end;
@@ -388,7 +388,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 10" := ''
                     else begin
-                        FormatValue("Field 10", true);
+                        FormatValue2("Field 10", true);
                         CalcRestQty(FieldNo("Field 10"), "Field 10");
                     end;
             end;
@@ -403,7 +403,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 11" := ''
                     else begin
-                        FormatValue("Field 11", true);
+                        FormatValue2("Field 11", true);
                         CalcRestQty(FieldNo("Field 11"), "Field 11");
                     end;
             end;
@@ -418,7 +418,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 12" := ''
                     else begin
-                        FormatValue("Field 12", true);
+                        FormatValue2("Field 12", true);
                         CalcRestQty(FieldNo("Field 12"), "Field 12");
                     end;
             end;
@@ -433,7 +433,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 13" := ''
                     else begin
-                        FormatValue("Field 13", true);
+                        FormatValue2("Field 13", true);
                         CalcRestQty(FieldNo("Field 13"), "Field 13");
                     end;
             end;
@@ -448,7 +448,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 14" := ''
                     else begin
-                        FormatValue("Field 14", true);
+                        FormatValue2("Field 14", true);
                         CalcRestQty(FieldNo("Field 14"), "Field 14");
                     end;
             end;
@@ -463,7 +463,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 15" := ''
                     else begin
-                        FormatValue("Field 15", true);
+                        FormatValue2("Field 15", true);
                         CalcRestQty(FieldNo("Field 15"), "Field 15");
                     end;
             end;
@@ -478,7 +478,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 16" := ''
                     else begin
-                        FormatValue("Field 16", true);
+                        FormatValue2("Field 16", true);
                         CalcRestQty(FieldNo("Field 16"), "Field 16");
                     end;
             end;
@@ -493,7 +493,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 17" := ''
                     else begin
-                        FormatValue("Field 17", true);
+                        FormatValue2("Field 17", true);
                         CalcRestQty(FieldNo("Field 17"), "Field 17");
                     end;
             end;
@@ -508,7 +508,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 18" := ''
                     else begin
-                        FormatValue("Field 18", true);
+                        FormatValue2("Field 18", true);
                         CalcRestQty(FieldNo("Field 18"), "Field 18");
                     end;
             end;
@@ -523,7 +523,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 19" := ''
                     else begin
-                        FormatValue("Field 19", true);
+                        FormatValue2("Field 19", true);
                         CalcRestQty(FieldNo("Field 19"), "Field 19");
                     end;
             end;
@@ -538,7 +538,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 20" := ''
                     else begin
-                        FormatValue("Field 20", true);
+                        FormatValue2("Field 20", true);
                         CalcRestQty(FieldNo("Field 20"), "Field 20");
                     end;
             end;
@@ -553,7 +553,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 21" := ''
                     else begin
-                        FormatValue("Field 21", true);
+                        FormatValue2("Field 21", true);
                         CalcRestQty(FieldNo("Field 21"), "Field 21");
                     end;
             end;
@@ -568,7 +568,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 22" := ''
                     else begin
-                        FormatValue("Field 22", true);
+                        FormatValue2("Field 22", true);
                         CalcRestQty(FieldNo("Field 22"), "Field 22");
                     end;
             end;
@@ -583,7 +583,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 23" := ''
                     else begin
-                        FormatValue("Field 23", true);
+                        FormatValue2("Field 23", true);
                         CalcRestQty(FieldNo("Field 23"), "Field 23");
                     end;
             end;
@@ -598,7 +598,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 24" := ''
                     else begin
-                        FormatValue("Field 24", true);
+                        FormatValue2("Field 24", true);
                         CalcRestQty(FieldNo("Field 24"), "Field 24");
                     end;
             end;
@@ -613,7 +613,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 25" := ''
                     else begin
-                        FormatValue("Field 25", true);
+                        FormatValue2("Field 25", true);
                         CalcRestQty(FieldNo("Field 25"), "Field 25");
                     end;
             end;
@@ -628,7 +628,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 26" := ''
                     else begin
-                        FormatValue("Field 26", true);
+                        FormatValue2("Field 26", true);
                         CalcRestQty(FieldNo("Field 26"), "Field 26");
                     end;
             end;
@@ -643,7 +643,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 27" := ''
                     else begin
-                        FormatValue("Field 27", true);
+                        FormatValue2("Field 27", true);
                         CalcRestQty(FieldNo("Field 27"), "Field 27");
                     end;
             end;
@@ -658,7 +658,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 28" := ''
                     else begin
-                        FormatValue("Field 28", true);
+                        FormatValue2("Field 28", true);
                         CalcRestQty(FieldNo("Field 28"), "Field 28");
                     end;
             end;
@@ -673,7 +673,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 29" := ''
                     else begin
-                        FormatValue("Field 29", true);
+                        FormatValue2("Field 29", true);
                         CalcRestQty(FieldNo("Field 29"), "Field 29");
                     end;
             end;
@@ -688,7 +688,7 @@ table 5079292 "BET FN Distribution Line Sale"
                     if "Location Code" = '' then
                         "Field 30" := ''
                     else begin
-                        FormatValue("Field 30", true);
+                        FormatValue2("Field 30", true);
                         CalcRestQty(FieldNo("Field 30"), "Field 30");
                     end;
             end;
@@ -3943,7 +3943,29 @@ table 5079292 "BET FN Distribution Line Sale"
     /// </summary>
     /// <param name="Value_P">VAR Code[30].</param>
     /// <param name="IsQuantity_P">Boolean.</param>
+    [Obsolete('#33097 Pending Removal - procedure will be replaced by FormatValue2 - Local Function', '24.4')]
     procedure FormatValue(var Value_P: Code[30]; IsQuantity_P: Boolean)
+    var
+        DecimalBuffer_L: Decimal;
+    begin
+        if not Evaluate(DecimalBuffer_L, Value_P) or (DecimalBuffer_L <= 0) then
+            Value_P := ''
+        else begin
+            if IsQuantity_P then
+                Value_P := Format(DecimalBuffer_L)
+            else
+                Value_P := Format(DecimalBuffer_L, 10, '<precision,2:2><Sign><Integer><Decimals>');
+
+            if Value_P = '0' then
+                Value_P := '';
+        end;
+    end;
+    /// <summary>
+    /// FormatValue2.
+    /// </summary>
+    /// <param name="Value_P">VAR Code[30].</param>
+    /// <param name="IsQuantity_P">Boolean.</param>
+    local procedure FormatValue2(var Value_P: Code[10]; IsQuantity_P: Boolean)
     var
         DecimalBuffer_L: Decimal;
     begin
