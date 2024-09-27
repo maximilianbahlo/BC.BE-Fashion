@@ -769,7 +769,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                 INSLSRPTLine_PT.WriteError(StrSubstNo(NotDefinedErr, INSLSRPTLine_PT.FieldCaption("SLSRPT Price Type")));
 
         end;
-
+        OnAfterGetINSLSRPTCalculation(INSLSRPTHeader_PT, INSLSRPTLine_PT, EDIPartner_PT);
         exit(not INSLSRPTLine_PT."Has Error");
     end;
 
@@ -815,7 +815,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             INSLSRPTLine_PT."SLSRPT Price Type"::Calculation:
                 INSLSRPTLine_PT."Unit Price" := Round(INSLSRPTLine_PT."Realized Sales Price (int.)" * (INSLSRPTLine_PT."SLSRPT Price Calculation %" / 100), Currency_LT."Unit-Amount Rounding Precision");
         end;
-
+        OnAfterCalculateUnitPrice(INSLSRPTHeader_PT, INSLSRPTLine_PT, Customer_PT, Currency_LT, ItemVariant_LT);
         INSLSRPTLine_PT."Line Amount" := Round(INSLSRPTLine_PT."Sales Quantity (internal)" * INSLSRPTLine_PT."Unit Price", Currency_LT."Amount Rounding Precision");
 
         if (INSLSRPTLine_PT."Unit Price" = 0)
@@ -1775,6 +1775,16 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterFillStatisticEntry(var BETFNINSLSRPTStatisticEntry: Record "BET FN IN SLSRPT Statistic Ent"; BETFNINSLSRPTLine: Record "BET FN IN SLSRPT Line"; var NextEntryNo: Integer; ItemVariant: Record "Item Variant")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterGetINSLSRPTCalculation(var BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header"; var BETFNINSLSRPTLine: Record "BET FN IN SLSRPT Line"; var BETFNEDIPartner: Record "BET FN EDI Partner")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCalculateUnitPrice(var BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header"; var BETFNINSLSRPTLine: Record "BET FN IN SLSRPT Line"; Customer: Record Customer; Currency: Record Currency; ItemVariant_LT: Record "Item Variant")
     begin
     end;
 }
