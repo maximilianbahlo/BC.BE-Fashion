@@ -423,65 +423,65 @@ table 5079211 "BET FN Lot Header"
 
     procedure CreateEANCard(LotHead_PT: Record "BET FN Lot Header")
     var
-        EAN2_LT: Record "BET FN EAN";
-        EAN_LT: Record "BET FN EAN";
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        LotLine_LT: Record "BET FN Lot Line";
-        Item_LT: Record Item;
-        CreateVariants_LC: Codeunit "BET FN Create Vrnts And More";
+        BETFNEAN2: Record "BET FN EAN";
+        BETFNEAN: Record "BET FN EAN";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNLotDetailLine: Record "BET FN Lot Detail Line";
+        Item: Record Item;
+        BETFNCreateVrntsAndMore: Codeunit "BET FN Create Vrnts And More";
         NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         EANLodeLengthErr: label 'EAN Code length has to be equal than 12 characters without checksum';
     begin
-        Item_LT.Get(LotHead_PT."Item No.");
-        FashionSetup_LT.Get();
-        if FashionSetup_LT."EAN Codes" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("EAN Codes"));
-        EAN2_LT.Reset();
-        EAN2_LT.SetCurrentKey("Item No.");
-        EAN2_LT.SetRange("Item No.", LotHead_PT."Item No.");
-        EAN2_LT.SetRange("EAN Type", EAN2_LT."EAN Type"::Lot);
-        EAN2_LT.SetRange("Size Run", LotHead_PT."Size Run");
-        EAN2_LT.SetRange("Lot Code", LotHead_PT."Lot Code");
-        if EAN2_LT.IsEmpty() then begin
-            EAN_LT.Init();
-            EAN_LT.Code := NoSeries.GetNextNo(FashionSetup_LT."EAN Codes", WorkDate(), true);
-            if StrLen(EAN_LT.Code) > 12 then
+        Item.Get(LotHead_PT."Item No.");
+        BETFNFashionSetup.Get();
+        if BETFNFashionSetup."EAN Codes" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("EAN Codes"));
+        BETFNEAN2.Reset();
+        BETFNEAN2.SetCurrentKey("Item No.");
+        BETFNEAN2.SetRange("Item No.", LotHead_PT."Item No.");
+        BETFNEAN2.SetRange("EAN Type", BETFNEAN2."EAN Type"::Lot);
+        BETFNEAN2.SetRange("Size Run", LotHead_PT."Size Run");
+        BETFNEAN2.SetRange("Lot Code", LotHead_PT."Lot Code");
+        if BETFNEAN2.IsEmpty() then begin
+            BETFNEAN.Init();
+            BETFNEAN.Code := NoSeries.GetNextNo(BETFNFashionSetup."EAN Codes", WorkDate(), true);
+            if StrLen(BETFNEAN.Code) > 12 then
                 error(EANLodeLengthErr);
-            EAN_LT.Code := CreateVariants_LC.CreateNewEAN(CopyStr(EAN_LT.Code, 1, 12));
-            EAN_LT."Size Run" := LotHead_PT."Size Run";
-            EAN_LT."EAN Type" := EAN_LT."EAN Type"::Lot;
+            BETFNEAN.Code := BETFNCreateVrntsAndMore.CreateNewEAN(CopyStr(BETFNEAN.Code, 1, 12));
+            BETFNEAN."Size Run" := LotHead_PT."Size Run";
+            BETFNEAN."EAN Type" := BETFNEAN."EAN Type"::Lot;
 
-            EAN_LT."Lot Code" := LotHead_PT."Lot Code";
+            BETFNEAN."Lot Code" := LotHead_PT."Lot Code";
 
             LotHead_PT.CalcFields(LotHead_PT."No. of Colours");
             if LotHead_PT."No. of Colours" = 1 then begin
-                LotLine_LT.Reset();
-                LotLine_LT.SetRange("Item No.", LotHead_PT."Item No.");
-                LotLine_LT.SetRange("Lot Code", LotHead_PT."Lot Code");
-                LotLine_LT.SetRange("Line Type", LotLine_LT."Line Type"::Colour);
-                LotLine_LT.FindFirst();
-                EAN_LT."Colour Code" := LotLine_LT.Colour;  // BEDAV USC 15.10.15
+                BETFNLotDetailLine.Reset();
+                BETFNLotDetailLine.SetRange("Item No.", LotHead_PT."Item No.");
+                BETFNLotDetailLine.SetRange("Lot Code", LotHead_PT."Lot Code");
+                BETFNLotDetailLine.SetRange("QM Lot Type",BETFNLotDetailLine."QM Lot Type"::"Normal Lot");
+                BETFNLotDetailLine.FindFirst();
+                BETFNEAN."Colour Code" := BETFNLotDetailLine.Colour;  // BEDAV USC 15.10.15
             end;
-            EAN_LT."Item No." := Item_LT."No.";
-            EAN_LT."Vendor No." := Item_LT."Vendor No.";
+            BETFNEAN."Item No." := Item."No.";
+            BETFNEAN."Vendor No." := Item."Vendor No.";
 #pragma warning disable AL0432
-            EAN_LT."Vendor Item No." := CopyStr(Item_LT."Vendor Item No.", 1, 35);
+            BETFNEAN."Vendor Item No." := CopyStr(Item."Vendor Item No.", 1, 35);
 #pragma warning restore AL0432
-            EAN_LT."Vendor Item No. 50" := Item_LT."Vendor Item No.";
+            BETFNEAN."Vendor Item No. 50" := Item."Vendor Item No.";
 
-            EAN_LT.Description := Item_LT.Description;
-            EAN_LT.Season := Item_LT."BET FN Season";
+            BETFNEAN.Description := Item.Description;
+            BETFNEAN.Season := Item."BET FN Season";
             // EAN_LT."Product Group Code"  := Item_LT."Product Group Code";  // beterna CLI 09.12.2018
-            EAN_LT."Item Category Code" := Item_LT."Item Category Code";
-            EAN_LT."Label Type" := Item_LT."BET FN Label Type";
-            EAN_LT."No. Series" := FashionSetup_LT."EAN Codes";
+            BETFNEAN."Item Category Code" := Item."Item Category Code";
+            BETFNEAN."Label Type" := Item."BET FN Label Type";
+            BETFNEAN."No. Series" := BETFNFashionSetup."EAN Codes";
 
-            EAN_LT.Description := Item_LT.Description;
-            EAN_LT.Season := Item_LT."BET FN Season";
+            BETFNEAN.Description := Item.Description;
+            BETFNEAN.Season := Item."BET FN Season";
 
-            EAN_LT.Insert();
-            "EAN-Code" := EAN_LT.Code;
+            BETFNEAN.Insert();
+            "EAN-Code" := BETFNEAN.Code;
             Modify();
         end;
     end;
