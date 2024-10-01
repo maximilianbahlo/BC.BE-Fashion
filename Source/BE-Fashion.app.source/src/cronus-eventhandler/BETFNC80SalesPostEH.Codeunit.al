@@ -12,8 +12,9 @@ codeunit 5407797 "BET FN C80SalesPostEH"
         BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
         // [fn-core] Show error if cronus posting codeunit is used without commit.
-        if not PreviewMode then
-            BETFNSalesPostFunctions.ShowNoSuppressCommitError(CommitIsSuppressed);
+        // does not work, since BE-Fashion does not suppress the commit in all cases where it would be necessary.        
+        //if not PreviewMode then
+        //    BETFNSalesPostFunctions.ShowNoSuppressCommitError(CommitIsSuppressed);
 
         // [cronus-object-functions] General FN checks.
         BETFNSalesPostFunctions.CheckBeforeSalesPost_FN(SalesHeader);
@@ -23,6 +24,15 @@ codeunit 5407797 "BET FN C80SalesPostEH"
 
         // [consignment]
         BETFNConsgtReturnMgt.ClearBuffer();
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforePostCommitSalesDoc, '', false, false)]
+    local procedure OnBeforePostCommitSalesDoc(var SalesHeader: Record "Sales Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; PreviewMode: Boolean; var ModifyHeader: Boolean; var CommitIsSuppressed: Boolean; var TempSalesLineGlobal: Record "Sales Line" temporary)
+    var
+        BETFNSalesPostFunctions: Codeunit "BET FN Sales Posting Functions";
+    begin
+        if not PreviewMode then
+            BETFNSalesPostFunctions.SuppressCommit(CommitIsSuppressed);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnAfterPostSalesDoc, '', false, false)]

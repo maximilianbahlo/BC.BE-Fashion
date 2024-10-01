@@ -881,6 +881,23 @@ codeunit 5079437 "BET FN Sales Posting Functions"
             Error(NoSuppressCommitErr);
     end;
 
+    /// <summary>
+    /// suppress commit if set up so in the be-fashion setup
+    /// </summary>
+    /// <param name="SuppressCommit">gets the value true if the commit should be suppressed, otherwise the value won't be changed</param>
+    procedure SuppressCommit(var SuppressCommit: Boolean)
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+
+        if not BETFNFashionSetup."Suppress Commit" then
+            exit;   // use default value
+
+        SuppressCommit := true;
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnCreateSalesCrMemo_FNBeforeModifySalesHeader(var SalesHeader: Record "Sales Header"; ReturnReceiptHeader_PT: Record "Return Receipt Header")
     begin
