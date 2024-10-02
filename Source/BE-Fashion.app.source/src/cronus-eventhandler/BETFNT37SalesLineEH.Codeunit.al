@@ -33,6 +33,7 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
+        WhseFreightCostMgt_LC: Codeunit "BET FN Warehouse Frt Cst Mgt";
     begin
         if RunTrigger and not Rec.IsTemporary() then begin
             // [distribution] Set block order quantity if sales order is a block order.
@@ -50,6 +51,9 @@ codeunit 5407826 "BET FN T37SalesLineEH"
             // [ic-drop-shipping] Check if no purch. return order is assigned.
             BETFNICDSSalesMgt.UpdateAssocPurchaseReturnOrder(Rec);
             BETFNICDSSalesMgt.CheckAssocPurchaseReturnOrder(Rec, '');
+
+            // [freight-costs] Menge in Rechnung auf Frachtkosten setzen.
+            WhseFreightCostMgt_LC.UpdateQtyInInvInPostedWhseAdditionalCostsDelete(Rec);
         end;
     end;
 
@@ -61,7 +65,6 @@ codeunit 5407826 "BET FN T37SalesLineEH"
         LotMgt_LC: Codeunit "BET FN Lot Mgt";
         SubstituteOrderMgt_LC: Codeunit "BET FN Substitute Order Mgt";
         BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
-        WhseFreightCostMgt_LC: Codeunit "BET FN Warehouse Frt Cst Mgt";
     begin
         if RunTrigger and not Rec.IsTemporary() then begin
             // [commission] Delete sales commission lines for sales line.
@@ -71,8 +74,6 @@ codeunit 5407826 "BET FN T37SalesLineEH"
             SubstituteOrderMgt_LC.DeleteLinksForOrderSalesLines(Rec);
             SubstituteOrderMgt_LC.DeleteLinksForReturnOrderSalesLines(Rec);
 
-            // [freight-costs] Menge in Rechnung auf Frachtkosten setzen.
-            WhseFreightCostMgt_LC.UpdateQtyInInvInPostedWhseAdditionalCostsDelete(Rec);
 
             // [lot] Delete all sales lines with same lot code.
             LotMgt_LC.DeleteLotFromSalesLine_FN(Rec);
