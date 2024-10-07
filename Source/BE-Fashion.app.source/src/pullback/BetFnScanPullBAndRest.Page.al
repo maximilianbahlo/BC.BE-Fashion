@@ -327,11 +327,11 @@ page 5594109 "BET FN Scan Pull B. and Rest."
         BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
         BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
     begin
-        BETFNPullBackMgt.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType_G, SourceDocumentNo_G, FromLocation_GT.Code, ToLocation_GT.Code, TransferHeader, false);
+        BETFNPullBackMgt.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType_G, CopyStr(SourceDocumentNo_G,1,20), FromLocation_GT.Code, ToLocation_GT.Code, TransferHeader, false);
         Commit();
 
         if TransferHeader."No." <> '' then
-            BETFNScanCheckMgt.CreateScanDocument(TransferHeader, true);        //Runmodal funktioniert nicht, da in dieser Page ein Scanfeld ist und dieses springt nur in sich selbst, wenn die Page mit Run aufgerufen wird!!!
+            BETFNScanCheckMgt.CreateScanDocument(TransferHeader, true);   
 
         CurrPage.Close();
     end;
@@ -341,7 +341,7 @@ page 5594109 "BET FN Scan Pull B. and Rest."
         PurchaseHeader: Record "Purchase Header";
         BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
     begin
-        BETFNPullBackMgt.CreatePurchaseReturnOrderToPullBackOrRestackingDocument(SourceDocumentType_G, SourceDocumentNo_G, FromLocation_GT.Code, ToLocation_GT.Code, PurchaseHeader, true);
+        BETFNPullBackMgt.CreatePurchaseReturnOrderToPullBackOrRestackingDocument(SourceDocumentType_G, CopyStr(SourceDocumentNo_G,1,20), FromLocation_GT.Code, ToLocation_GT.Code, PurchaseHeader, true);
         Commit();
 
         if PurchaseHeader."No." <> '' then
@@ -354,7 +354,7 @@ page 5594109 "BET FN Scan Pull B. and Rest."
     var
         BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
     begin
-        BETFNPullBackMgt.FinishPullBackOrRestackingDocument(SourceDocumentType_G, SourceDocumentNo_G, FromLocation_GT.Code, ToLocation_GT.Code, true, true);
+        BETFNPullBackMgt.FinishPullBackOrRestackingDocument(SourceDocumentType_G, CopyStr(SourceDocumentNo_G,1,20), FromLocation_GT.Code, ToLocation_GT.Code, true, true);
         CurrPage.Close();
     end;
 
@@ -365,13 +365,15 @@ page 5594109 "BET FN Scan Pull B. and Rest."
     begin
         SetIsEditable();
 
-        BETFNPullBackMgt.FindSourcePullBackOrRestackingDocument(SourceDocumentType_G,
-                                                              SourceDocumentNo_G,
-                                                              FromLocation_GT.Code,
-                                                              ToLocation_GT.Code,
-                                                              PullBackScanRequest_GT,
-                                                              RestackingScanRequest_GT,
-                                                              true);
+        BETFNPullBackMgt.FindSourcePullBackOrRestackingDocument(
+            SourceDocumentType_G,
+            CopyStr(SourceDocumentNo_G,1,20),
+            FromLocation_GT.Code,
+            ToLocation_GT.Code,
+            PullBackScanRequest_GT,
+            RestackingScanRequest_GT,
+            true
+        );
 
         if (PullBackScanRequest_GT."Document No." <> '') and (ActionType_G <> ActionType_G::"Finish Document") then begin
             BETFNPullBackHeader.Get(PullBackScanRequest_GT."Document No.");

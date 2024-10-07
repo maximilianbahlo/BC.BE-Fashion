@@ -4,28 +4,6 @@
 /// </summary>
 table 5079330 "BET FN Purchase Line Matrix"
 {
-    // BEDAV   MTH 25.04.13 Kein löschen von Einkaufszeilen, wenn Menge "0" eingegeben wurde
-    // BEDAV   USC 13.05.14 Colour Text => Colour Description
-    // BEDAV   SF  26.03.15 Preise 5 Stellig anzeigen!
-    // BEDAV   CLI 07.08.15 Fkt. PickQuantity erweitert => Nicht vorhandene Varianten mit eingerichteter Zeichenfolge belegen
-    // BEDAV   CLI 13.08.15 Fkt. PickPrice geändert
-    // BEDAV   CLI 14.08.15 Colour - OnValidate und OnLookup erweitert => Prüfung auf Fashion Setup "Einkauf nur erlaubte Varianten"
-    // BEDAV   CLI 21.09.15 Colour - OnLookup und Fkt. TestCell => Prüfung auf Kennzeichen "Use Vendor Colours"
-    // BEDAV   CLI 22.09.15 Fkt. CreateColourLines erweitert
-    //                      Fkt. WriteOrderLine erweitert
-    //                      Fkt. SetVendorColours eingefügt
-    // BEDAV   CLI 30.09.15 Colour - OnValidate angepasst
-    // BEDAV   USC 15.10.15    + 05.11.15 Anpassungen an neues Farbdatenmodell
-    // beterna USC 01.03.2018  - #1074 Code10 => Code20 bei Item Category Code
-    // beterna ROP 11.06.2018  - #1141 Fields 421..440, Anp. Fkt. AddUp, CreateColourLinesFromLot, PickPrice, CheckLotIncludesVariant, PriceToRightSide, CheckItemVariant, PickQuantity, DisbandMatrixlineOrder
-    // beterna ROP 27.06.2018  - #1139 "Line Type" um Referenzgröße erweitert
-    // beterna SFI 29.06.18 Anp. das auch alle Farben angezeigt werden, wenn keine Farbe in Bestellzeile vorhanden
-    // beterna CLI 06.08.19 Funktionsaufruf angepasst
-    // beterna CLI 08.08.19 Code-Isolierung: - setzen "Stop Create Variants" auf EK-Zeile in Fkt. PickPrice
-    //                                       - setzen "No Price Actualization" auf EK-Zeile in Fkt. WriteOrderline
-    //                                       - setzen "Whse. Allow Overship" auf EK-Zeile in Fkt. WriteOrderline
-    //                                       - setzen "Whse. Allow Change Qty." auf EK-Zeile in Fkt. WriteOrderline
-
     Caption = 'Purchase Line Matrix';
     DataCaptionFields = "Document Type", "Document No.";
     DrillDownPageId = "BET FN Purchase Line Matrix";
@@ -96,7 +74,6 @@ table 5079330 "BET FN Purchase Line Matrix"
                     ColourAss_LT."Statistic Colour Code" := "Statistic Colour Code";
                     ColourAss_LT.Insert();
                 end;
-                // ..BEDAV USC 06.11.15
             end;
         }
         field(7; Number; Decimal)
@@ -113,13 +90,11 @@ table 5079330 "BET FN Purchase Line Matrix"
             var
                 ColoursAssigned_LT: Record "BET FN Colours Assigned";
             begin
-                // BEDAV USC 06.11.15..
                 if "Colour Description" <> xRec."Colour Description" then
                     if ColoursAssigned_LT.Get("Item No.", Colour) then begin
                         ColoursAssigned_LT."Colour Description" := "Colour Description";
                         ColoursAssigned_LT.Modify();
                     end;
-                // ..BEDAV USC 06.11.15
             end;
         }
         field(9; Transmitted; Boolean)
@@ -239,7 +214,6 @@ table 5079330 "BET FN Purchase Line Matrix"
                 VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
                 Vendor_LT: Record Vendor;
             begin
-                // BEDAV USC 08.11.15..
                 if "Vendor Colour Code" = '' then
                     "Vendor Colour Description" := ''
                 else  // "Vendor Colour Code" <> ''
@@ -278,7 +252,6 @@ table 5079330 "BET FN Purchase Line Matrix"
                         VendorColour_LT."Statistic Colour Code" := "Statistic Colour Code";
                         VendorColour_LT.Insert();
                     end;
-                // ..BEDAV USC 08.11.15
             end;
         }
         field(62; "Vendor Colour Description"; Text[50])
@@ -292,7 +265,6 @@ table 5079330 "BET FN Purchase Line Matrix"
                 VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
                 Vendor_LT: Record Vendor;
             begin
-                // BEDAV USC 06.11.15
                 if "Vendor Colour Description" <> xRec."Vendor Colour Description" then begin
                     Vendor_LT.Get("Buy-from Vendor No.");
                     if Vendor_LT."BET FN Unified Vend Colour Lt" then
@@ -632,7 +604,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
             begin
-                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 21"));//FN ROP 11.06.18
+                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 21"));
             end;
         }
         field(422; "Field 22"; Code[10])
@@ -647,7 +619,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
             begin
-                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 22"));//FN ROP 11.06.18
+                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 22"));
             end;
         }
         field(423; "Field 23"; Code[10])
@@ -662,7 +634,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
             begin
-                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 23"));//FN ROP 11.06.18
+                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 23"));
             end;
         }
         field(424; "Field 24"; Code[10])
@@ -677,7 +649,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
             begin
-                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 24"));//FN ROP 11.06.18
+                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 24"));
             end;
         }
         field(425; "Field 25"; Code[10])
@@ -692,7 +664,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
             begin
-                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 25"));//FN ROP 11.06.18
+                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 25"));
             end;
         }
         field(426; "Field 26"; Code[10])
@@ -707,7 +679,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
             begin
-                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 26"));//FN ROP 11.06.18
+                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 26"));
             end;
         }
         field(427; "Field 27"; Code[10])
@@ -722,7 +694,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
             begin
-                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 27"));//FN ROP 11.06.18
+                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 27"));
             end;
         }
         field(428; "Field 28"; Code[10])
@@ -737,7 +709,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
             begin
-                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 28"));//FN ROP 11.06.18
+                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 28"));
             end;
         }
         field(429; "Field 29"; Code[10])
@@ -752,7 +724,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
             begin
-                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 29"));//FN ROP 11.06.18
+                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 29"));
             end;
         }
         field(430; "Field 30"; Code[10])
@@ -767,7 +739,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
             begin
-                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 30"));//FN ROP 11.06.18
+                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 30"));
             end;
         }
         field(431; "Field 31"; Code[10])
@@ -782,7 +754,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
             begin
-                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 31"));//FN ROP 11.06.18
+                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 31"));
             end;
         }
         field(432; "Field 32"; Code[10])
@@ -797,7 +769,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
             begin
-                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 32"));//FN ROP 11.06.18
+                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 32"));
             end;
         }
         field(433; "Field 33"; Code[10])
@@ -812,7 +784,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
             begin
-                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 33"));//FN ROP 11.06.18
+                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 33"));
             end;
         }
         field(434; "Field 34"; Code[10])
@@ -827,7 +799,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
             begin
-                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 34"));//FN ROP 11.06.18
+                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 34"));
             end;
         }
         field(435; "Field 35"; Code[10])
@@ -842,7 +814,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
             begin
-                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 35"));//FN ROP 11.06.18
+                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 35"));
             end;
         }
         field(436; "Field 36"; Code[10])
@@ -857,7 +829,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
             begin
-                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 36"));//FN ROP 11.06.18
+                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 36"));
             end;
         }
         field(437; "Field 37"; Code[10])
@@ -872,7 +844,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
             begin
-                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 37"));//FN ROP 11.06.18
+                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 37"));
             end;
         }
         field(438; "Field 38"; Code[10])
@@ -887,7 +859,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
             begin
-                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 38"));//FN ROP 11.06.18
+                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 38"));
             end;
         }
         field(439; "Field 39"; Code[10])
@@ -902,7 +874,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
             begin
-                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 39"));//FN ROP 11.06.18
+                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 39"));
             end;
         }
         field(440; "Field 40"; Code[10])
@@ -917,7 +889,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
             begin
-                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 40"));//FN ROP 11.06.18
+                BETFNPurchLnMatrixMgt.TestCell(Rec, FieldNo("Field 40"));
             end;
         }
     }

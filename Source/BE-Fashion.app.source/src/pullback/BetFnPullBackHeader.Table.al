@@ -13,7 +13,7 @@ table 5594100 "BET FN Pull Back Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            
             trigger OnValidate()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -127,7 +127,7 @@ table 5594100 "BET FN Pull Back Header"
                 end;
             end;
         }
-        field(15; "No. Series"; Code[10])
+        field(15; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
             TableRelation = "No. Series";
@@ -170,24 +170,6 @@ table 5594100 "BET FN Pull Back Header"
             Editable = false;
             FieldClass = FlowField;
         }
-        // beterna CLI 10.11.21 Feld nach Absprache mit FDE auskommentiert...
-        // field(21; Comment; Boolean)
-        // {
-        //     CalcFormula = exist ("Comment Line" where("Table Name" = const("17"),
-        //                                               "No." = field("No.")));
-        //     CaptionML = DEU = 'Bemerkung',
-        //                 ENU = 'Comment',
-        //                 ESP = 'Comentario',
-        //                 FRA = 'Commentaires',
-        //                 HUN = 'Megjegyzés',
-        //                 ITA = 'Commento',
-        //                 NLD = 'Opmerking',
-        //                 ITS = 'Commento',
-        //                 FRS = 'Commentaires';
-        //     Editable = false;
-        //     FieldClass = FlowField;
-        // }
-        // ...beterna CLI 10.11.21
         field(22; "All Sizes"; Boolean)
         {
             Caption = 'All Sizes send back';

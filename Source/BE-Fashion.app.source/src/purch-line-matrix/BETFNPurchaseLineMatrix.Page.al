@@ -929,8 +929,7 @@ page 5079330 "BET FN Purchase Line Matrix"
     begin
         Clear(ItemDescr_G);
         if Item_LT.Get(Rec."Item No.") then begin
-            ItemNo_G := Item_LT."No.";
-            ItemDescr_G[1] := Item_LT.Description;
+            ItemDescr_G[1] := CopyStr(Item_LT.Description, 1, 50);
             ItemDescr_G[2] := Item_LT."Description 2";
             ItemDescr_G[4] := Item_LT."Vendor No.";
             ItemDescr_G[5] := Item_LT."Vendor Item No.";
@@ -1122,7 +1121,6 @@ page 5079330 "BET FN Purchase Line Matrix"
         StatisticColourEditable: Boolean;
         UseAssignedColours: Boolean;
         VendorItemNoVisible_G: Boolean;
-        ItemNo_G: Code[20];
         SizeCaption_G: array[40] of Code[30];
         ItemDescr_G: array[5] of Text[50];
 
@@ -1390,7 +1388,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 1" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 1"));
+        Rec."Field 1" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 1")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 1"));
         CurrPage.Update(false);
     end;
@@ -1400,7 +1398,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 2" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 2"));
+        Rec."Field 2" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 2")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 2"));
         CurrPage.Update(false);
     end;
@@ -1410,7 +1408,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 3" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 3"));
+        Rec."Field 3" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 3")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 3"));
         CurrPage.Update(false);
     end;
@@ -1420,7 +1418,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 4" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 4"));
+        Rec."Field 4" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 4")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 4"));
         CurrPage.Update(false);
     end;
@@ -1430,7 +1428,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 5" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 5"));
+        Rec."Field 5" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 5")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 5"));
 
         CurrPage.Update(false);
@@ -1441,7 +1439,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 6" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 6"));
+        Rec."Field 6" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 6")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 6"));
         CurrPage.Update(false);
     end;
@@ -1451,7 +1449,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 7" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 7"));
+        Rec."Field 7" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 7")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 7"));
         CurrPage.Update(false);
     end;
@@ -1461,7 +1459,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 8" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 8"));
+        Rec."Field 8" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 8")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 8"));
         CurrPage.Update(false);
     end;
@@ -1471,7 +1469,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 9" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 9"));
+        Rec."Field 9" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 9")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 9"));
         CurrPage.Update(false);
     end;
@@ -1481,7 +1479,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 10" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 10"));
+        Rec."Field 10" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 10")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 10"));
         CurrPage.Update(false);
     end;
@@ -1491,7 +1489,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 11" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 11"));
+        Rec."Field 11" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 11")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 11"));
         CurrPage.Update(false);
     end;
@@ -1501,7 +1499,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 12" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 12"));
+        Rec."Field 12" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 12")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 12"));
         CurrPage.Update(false);
     end;
@@ -1511,7 +1509,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 13" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 13"));
+        Rec."Field 13" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 13")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 13"));
         CurrPage.Update(false);
     end;
@@ -1521,7 +1519,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 14" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 14"));
+        Rec."Field 14" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 14")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 14"));
         CurrPage.Update(false);
     end;
@@ -1531,7 +1529,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 15" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 15"));
+        Rec."Field 15" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 15")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 15"));
         CurrPage.Update(false);
     end;
@@ -1541,7 +1539,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 16" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 16"));
+        Rec."Field 16" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 16")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 16"));
         CurrPage.Update(false);
     end;
@@ -1551,7 +1549,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 17" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 17"));
+        Rec."Field 17" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 17")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 17"));
         CurrPage.Update(false);
     end;
@@ -1561,7 +1559,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 18" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 18"));
+        Rec."Field 18" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 18")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 18"));
         CurrPage.Update(false);
     end;
@@ -1571,7 +1569,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 19" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 19"));
+        Rec."Field 19" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 19")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 19"));
         CurrPage.Update(false);
     end;
@@ -1581,7 +1579,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 20" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 20"));
+        Rec."Field 20" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 20")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 20"));
         CurrPage.Update(false);
     end;
@@ -1591,7 +1589,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 21" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 21"));
+        Rec."Field 21" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 21")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 21"));
         CurrPage.Update(false);
     end;
@@ -1601,7 +1599,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 22" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 22"));
+        Rec."Field 22" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 22")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 22"));
         CurrPage.Update(false);
     end;
@@ -1611,7 +1609,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 23" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 23"));
+        Rec."Field 23" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 23")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 23"));
         CurrPage.Update(false);
     end;
@@ -1621,7 +1619,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 24" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 24"));
+        Rec."Field 24" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 24")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 24"));
         CurrPage.Update(false);
     end;
@@ -1631,7 +1629,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 25" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 25"));
+        Rec."Field 25" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 25")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 25"));
 
         CurrPage.Update(false);
@@ -1642,7 +1640,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 26" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 26"));
+        Rec."Field 26" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 26")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 26"));
         CurrPage.Update(false);
     end;
@@ -1652,7 +1650,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 27" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 27"));
+        Rec."Field 27" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 27")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 27"));
         CurrPage.Update(false);
     end;
@@ -1662,7 +1660,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 28" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 28"));
+        Rec."Field 28" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 28")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 28"));
         CurrPage.Update(false);
     end;
@@ -1672,7 +1670,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 29" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 29"));
+        Rec."Field 29" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 29")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 29"));
         CurrPage.Update(false);
     end;
@@ -1682,7 +1680,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 30" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 30"));
+        Rec."Field 30" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 30")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 30"));
         CurrPage.Update(false);
     end;
@@ -1692,7 +1690,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 31" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 31"));
+        Rec."Field 31" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 31")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 31"));
         CurrPage.Update(false);
     end;
@@ -1702,7 +1700,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 32" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 32"));
+        Rec."Field 32" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 32")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 32"));
         CurrPage.Update(false);
     end;
@@ -1712,7 +1710,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 33" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 33"));
+        Rec."Field 33" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 33")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 33"));
         CurrPage.Update(false);
     end;
@@ -1722,7 +1720,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 34" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 34"));
+        Rec."Field 34" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 34")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 34"));
         CurrPage.Update(false);
     end;
@@ -1732,7 +1730,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 35" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 35"));
+        Rec."Field 35" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 35")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 35"));
         CurrPage.Update(false);
     end;
@@ -1742,7 +1740,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 36" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 36"));
+        Rec."Field 36" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 36")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 36"));
         CurrPage.Update(false);
     end;
@@ -1752,7 +1750,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 37" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 37"));
+        Rec."Field 37" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 37")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 37"));
         CurrPage.Update(false);
     end;
@@ -1762,7 +1760,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 38" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 38"));
+        Rec."Field 38" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 38")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 38"));
         CurrPage.Update(false);
     end;
@@ -1772,7 +1770,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 39" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 39"));
+        Rec."Field 39" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 39")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 39"));
         CurrPage.Update(false);
     end;
@@ -1782,7 +1780,7 @@ page 5079330 "BET FN Purchase Line Matrix"
         BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
     begin
         BETFNPurchLnMatrixMgt.AddUp(Rec);
-        Rec."Field 40" := BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 40"));
+        Rec."Field 40" := CopyStr(BETFNPurchLnMatrixMgt.FormatCell(Rec, Rec.FieldNo("Field 40")), 1, 10);
         BETFNPurchLnMatrixMgt.PriceToRightSide(Rec, Rec.FieldNo("Field 40"));
         CurrPage.Update(false);
     end;

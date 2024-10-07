@@ -461,7 +461,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     Editable = Field17Editable_G;
                     Style = Strong;
                     StyleExpr = Field17Emphasize_G;
-                    Visible = Field16Visible_G;
+                    Visible = Field17Visible_G;
                     Width = 8;
 
                     trigger OnValidate()
@@ -941,30 +941,9 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
                     trigger OnAction()
                     begin
-                        //ML FD 29.01.13...
-                        // Bedav LW 31.05.2013 auskommentiert -> Farbthema  ...
-                        /*
-                        CurrPage.ColourBuffer_Ctrl.Page.GetColours(ColoursAssigned_GTT);
-                        MatrixMgt_LC.SetColours(ColoursAssigned_GTT);
-                         */
-                        // ... Bedav LW 31.05.2013
-                        //...ML FD 29.01.13
-
-
-                        //BEDAV SF 18.03.16...
                         DisbandMatrix(false);
                         DisbandMatrixFromActionMenue_G := true;
-                        //...BEDAV SF 18.03.16
-                        //STATT:
-                        /*
-                        MatrixMgt_LC.SetPurchaseHeader(PurchaseHeader_GT); //BEDAV THK 17.12.15
-                        MatrixMgt_LC.DisbandMatrixIntoPurchaseLine(Rec,PurchaseLine_GT);
-                        */
-                        //MatrixBufferTemp_GTT.Reset(); //ML FD 16.01.13
-                        //MatrixBufferTemp_GTT.DeleteAll(); //ML FD 16.01.13
-                        //CurrPage.Editable(false); //ML FD 16.01.13
                         CurrPage.Close();
-
                     end;
                 }
             }
@@ -1180,11 +1159,10 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         Field38Editable_G := true;
         Field39Editable_G := true;
         Field40Editable_G := true;
-        // ...FN ROP 27.06.18
         ItemDescriptionVisible_G := true;
         ItemNoVisible_G := true;
-        ItemLineNoVisible_G := true;          // BEDAV THK 22.01.16
-        ItemLineDescriptionVisible_G := true; // BEDAV THK 22.01.16
+        ItemLineNoVisible_G := true;
+        ItemLineDescriptionVisible_G := true;
     end;
 
     trigger OnOpenPage()
@@ -1195,15 +1173,12 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         TempColourEntryBuffer_GTT.Reset();
         GetItemColours(PurchaseLine_GT);
 
-        MatrixMgt_GC.SetPurchaseHeader(PurchaseHeader_GT); // BEDAV THK 29.12.15
-        MatrixMgt_GC.SetColours(TempColourEntryBuffer_GTT);    // BEDAV THK 30.12.15
+        MatrixMgt_GC.SetPurchaseHeader(PurchaseHeader_GT);
+        MatrixMgt_GC.SetColours(TempColourEntryBuffer_GTT);
         if IsCompleteDocument_G then
             MatrixMgt_GC.CreateMatrixCompleteDocument(Rec, Database::"Purchase Line", PurchaseLine_GT."Document Type",
               PurchaseLine_GT."Document No.")
         else
-            //BEDAV CLI 09.03.16 ...
-            //statt:  if PurchLinesExist() then
-            //statt:  MatrixMgt_GC.CreateMatrixFromPurchaseLine(PurchaseLine_GT,Rec,IsCompleteDocument_G,ShowAllColours_G)
             if PurchLinesExist() then begin
                 MatrixMgt_GC.CreateMatrixFromPurchaseLineSize(PurchaseLine_GT, Rec, NextExtryNo_L);
                 LotHeader_LT.Reset();
@@ -1211,14 +1186,13 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                 if not LotHeader_LT.IsEmpty() then
                     MatrixMgt_GC.GetLotHeader(PurchaseLine_GT, Rec);
             end;
-        //... BEDAV CLI 09.03.16
 
         TempMatrixBuffer_GTT.Copy(Rec, true);
         SetupMatrixForm();
         if PurchLinesExist() then
             DisplaySizes();
 
-        DisbandMatrixFromActionMenue_G := false;//BEDAV SF 18.03.16
+        DisbandMatrixFromActionMenue_G := false;
     end;
 
     var
@@ -1359,7 +1333,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         LotCountEditable_G: Boolean;
         QuantityTotalEmphasize_G: Boolean;
         QuantityTotalVisible_G: Boolean;
-        ShowAllColours_G: Boolean;
         SizeRunHide_G: Boolean;
         SizeCaptions_G: array[40] of Code[30];
 
@@ -1372,10 +1345,10 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         PurchaseHeader_GT.Get(PurchaseLine_GT."Document Type", PurchaseLine_GT."Document No.");
         CurrPage.Editable(PurchaseHeader_GT.Status = PurchaseHeader_GT.Status::Open);
 
-        ItemNoVisible_G := not IsCompleteDocument_G;          // BEDAV THK 22.01.16 NOT
-        ItemDescriptionVisible_G := not IsCompleteDocument_G; // BEDAV THK 22.01.16 NOT
-        ItemLineNoVisible_G := IsCompleteDocument_G;          // BEDAV THK 22.01.16
-        ItemLineDescriptionVisible_G := IsCompleteDocument_G; // BEDAV THK 22.01.16
+        ItemNoVisible_G := not IsCompleteDocument_G;
+        ItemDescriptionVisible_G := not IsCompleteDocument_G;
+        ItemLineNoVisible_G := IsCompleteDocument_G;
+        ItemLineDescriptionVisible_G := IsCompleteDocument_G;
     end;
 
     procedure CheckIfLineTypeBold(MatrixBuffer_PT: Record "BET FN Matrix Buffer"): Boolean
@@ -1445,8 +1418,7 @@ page 5079373 "BET FN Purch Line Matrix Lot"
     begin
         PurchaseLine_GT := PurchaseLine_PT;
         IsCompleteDocument_G := IsCompleteDocument_P;
-        ShowAllColours_G := ShowAllColours_P;
-        PurchaseHeader_GT.Get(PurchaseLine_PT."Document Type", PurchaseLine_PT."Document No."); // BEDAV THK 29.12.15
+        PurchaseHeader_GT.Get(PurchaseLine_PT."Document Type", PurchaseLine_PT."Document No.");
     end;
 
     procedure UpdateTotals(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; EntryNoSize_P: Integer)
@@ -1588,7 +1560,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         NextExtryNo_L: Integer;
         CreationLbl: Label 'Single Quantity,Used Lots,New Lot single colour,New Lot multi colour,New Lot per colour';
     begin
-        // BEDAV THK 29.12.15 überarbeitet
         if not CurrPage.Editable() then
             exit;
 
@@ -1630,12 +1601,12 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         TempMatrixBuffer_GTT.Reset();
         TempMatrixBuffer_GTT.SetRange(Colour, Rec_PT.Colour);
 
-        if Colours_LT.Get(Rec_PT.Colour) then  // BEDAV USC 16.10.15
-            ColourDescription_L := Colours_LT.Description;
+        if Colours_LT.Get(Rec_PT.Colour) then
+            ColourDescription_L := CopyStr(Colours_LT.Description, 1, 30);
 
         if TempMatrixBuffer_GTT.Find('-') and (TempMatrixBuffer_GTT.Count() > 1) then begin
             repeat
-                TempMatrixBuffer_GTT."Statistic Colour Code" := Rec_PT."Statistic Colour Code";  // BEDAV USC 16.10.15
+                TempMatrixBuffer_GTT."Statistic Colour Code" := Rec_PT."Statistic Colour Code";
                 TempMatrixBuffer_GTT."Description 2" := ColourDescription_L;
 
                 TempMatrixBuffer_GTT.Modify();
@@ -1675,11 +1646,9 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                 TempColourEntryBuffer_GTT.Init();
                 TempColourEntryBuffer_GTT.TransferFields(ColoursAssigned_LT);
 
-                TempColourEntryBuffer_GTT.Validate("Statistic Colour Code", ColoursAssigned_LT."Statistic Colour Code"); // BEDAV THK 29.12.15
-                                                                                                                         //ColourEntryBuffer_GTT.Validate("Statistic Colour Code");  // BEDAV USC 16.10.15                   // BEDAV THK 29.12.15
+                TempColourEntryBuffer_GTT.Validate("Statistic Colour Code", ColoursAssigned_LT."Statistic Colour Code");
                 TempColourEntryBuffer_GTT."Colour Description" := ColoursAssigned_LT."Colour Description";
 
-                // BEDAV THK 30.12.15...
                 TempColourEntryBuffer_GTT."Vendor No." := PurchLine_PT."Buy-from Vendor No.";
                 VendorColoursAssigned_LT.Reset();
                 VendorColoursAssigned_LT.SetRange("Item No.", ColoursAssigned_LT."Item No.");
@@ -1689,7 +1658,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
                     TempColourEntryBuffer_GTT."Vendor Colour Code" := VendorColoursAssigned_LT."Vendor Colour Code";
                     TempColourEntryBuffer_GTT."Vendor Colour Description" := VendorColoursAssigned_LT."Vendor Colour Description";
                 end;
-                // ...BEDAV THK 30.12.15
 
                 TempColourEntryBuffer_GTT.Insert();
             until ColoursAssigned_LT.Next() = 0;
@@ -1697,7 +1665,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
 
         CurrPage.ColourBuffer_Ctrl.Page.SetItem(PurchLine_PT."No.");
         CurrPage.ColourBuffer_Ctrl.Page.SetColours(TempColourEntryBuffer_GTT);
-        CurrPage.ColourBuffer_Ctrl.Page.SetOrderNo(PurchLine_PT."Document No.");
     end;
 
     procedure PurchLinesExist(): Boolean
@@ -1709,7 +1676,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         PurchLine_LT.SetRange("Document No.", PurchaseLine_GT."Document No.");
         PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
         PurchLine_LT.SetRange("No.", PurchaseLine_GT."No.");
-        //PurchLine_LT.SetFilter("Variant Code",'<>%1',''); // BEDAV THK 22.01.16
         exit(not PurchLine_LT.IsEmpty());
     end;
 
@@ -1727,7 +1693,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
         ConfirmManagement: Codeunit "Confirm Management";
         DisbandMatrixQst: Label 'Would you like to disband the Matrix?';
     begin
-        //BEDAV SF 18.03.16
         if AskConfirm_P then
             if not ConfirmManagement.GetResponse(DisbandMatrixQst, false) then
                 exit;

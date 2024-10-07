@@ -17,7 +17,6 @@ page 5232699 "BET FN Scan PB and Rest. MDE"
 
             usercontrol(BETADDButton; "BET ADD Button")
             {
-
                 trigger OnReady()
                 begin
                     InitializeButton();
@@ -39,9 +38,9 @@ page 5232699 "BET FN Scan PB and Rest. MDE"
 
                 trigger OnValidate(Value: Text)
                 var
-                    InvalidSourceDocumentNoErr: Label 'The source document no. %1 is invalid.';
+                    InvalidSourceDocumentNoErr: Label 'The source document no. %1 is invalid.', Comment = '%1';
                 begin
-                    SourceDocumentNo_G := Value;
+                    SourceDocumentNo_G := CopyStr(Value, 1, 35);
 
                     if DeactivateScan then
                         PlaySound(Enum::"BET ADD AudioType"::Error, '')
@@ -55,8 +54,6 @@ page 5232699 "BET FN Scan PB and Rest. MDE"
                     DeactivateScan := false;
                     CurrPage.BETFNScanField.Focus();
                     ClearPutBox();
-
-                    //CurrPage.BETFNFocusHandler.Focus(UpperCase('betadd-scanfield'));
                 end;
             }
 
@@ -123,7 +120,7 @@ page 5232699 "BET FN Scan PB and Rest. MDE"
         FromLocationEditable_G: Boolean;
         IsEditable_G: Boolean;
         SourceDocumentNo_G: Code[35];
-        InvalidSourceTypeErr: Label 'The source type %1 is invalid.';
+        InvalidSourceTypeErr: Label 'The source type %1 is invalid.', Comment = '%1';
         ActionType_G: Option ,"Create Transfer","Finish Document";
         SourceDocumentType_G: Option " ","Pull Back Document","Restacking Document","Price Labeling";
 
@@ -190,7 +187,7 @@ page 5232699 "BET FN Scan PB and Rest. MDE"
         ScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
         NoTransferDocumentErr: Label 'No Transfer Document was created.';
     begin
-        PullBackMgt.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType_G, SourceDocumentNo_G, FromLocation_GT.Code, ToLocation_GT.Code, TransferHeader, false);
+        PullBackMgt.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType_G, CopyStr(SourceDocumentNo_G, 1, 20), FromLocation_GT.Code, ToLocation_GT.Code, TransferHeader, false);
         Commit();
 
         if TransferHeader."No." <> '' then begin
@@ -206,7 +203,7 @@ page 5232699 "BET FN Scan PB and Rest. MDE"
     var
         PullBackMgt_LC: Codeunit "BET FN Pull Back Mgt.";
     begin
-        PullBackMgt_LC.FinishPullBackOrRestackingDocument(SourceDocumentType_G, SourceDocumentNo_G, FromLocation_GT.Code, ToLocation_GT.Code, true, true);
+        PullBackMgt_LC.FinishPullBackOrRestackingDocument(SourceDocumentType_G, CopyStr(SourceDocumentNo_G, 1, 20), FromLocation_GT.Code, ToLocation_GT.Code, true, true);
         CurrPage.Close();
     end;
 
@@ -216,13 +213,15 @@ page 5232699 "BET FN Scan PB and Rest. MDE"
     begin
         SetIsEditable();
 
-        BETFNPullBackMgt.FindSourcePullBackOrRestackingDocument(SourceDocumentType_G,
-                                                              SourceDocumentNo_G,
-                                                              FromLocation_GT.Code,
-                                                              ToLocation_GT.Code,
-                                                              PullBackScanRequest_GT,
-                                                              RestackingScanRequest_GT,
-                                                              false);
+        BETFNPullBackMgt.FindSourcePullBackOrRestackingDocument(
+            SourceDocumentType_G,
+            CopyStr(SourceDocumentNo_G, 1, 20),
+            FromLocation_GT.Code,
+            ToLocation_GT.Code,
+            PullBackScanRequest_GT,
+            RestackingScanRequest_GT,
+            false
+        );
 
         if ((SourceDocumentType_G = SourceDocumentType_G::"Pull Back Document") and (PullBackScanRequest_GT."Document No." = '')) or
            ((SourceDocumentType_G = SourceDocumentType_G::"Restacking Document") and (RestackingScanRequest_GT."Document No." = '')) then

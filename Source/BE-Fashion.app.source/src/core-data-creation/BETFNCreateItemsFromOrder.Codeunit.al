@@ -4,24 +4,6 @@
 /// </summary>
 codeunit 5079300 "BET FN Create Items From Order"
 {
-    // BEDAV LW Testfield auf Colour + House Colour ausgebaut
-    //          keine Farbanlage -> erfolgt in Einkaufsmatrix
-    // BEDAV THK 25.03.14 - Preisanlage bei Artikelanlage
-    //                    - Preisanlage ohne GET auf PurchHeader -> EDI-tauglich
-    // BEDAV USC 24.06.14 - Farbe aus Tabelle Sales Price entfernt => Anpassungen in Fkt. CreateItems
-    //                                                           => Fkt. CreateItemColourPriceFromPurchLine entfernt
-    //                    - Fkt. GetFashDimCaption in Tabelle Fashion Dimensions umgelagert
-    // BEDAV FG 30.06.15 - Aktualisierung Artikelerrichtung Fkt. "CreateItemFromOrderLine"
-    // BEDAV CLI 30.09.15 - Fkt. CreateItemFromOrderLine -> anlegen von Kreditorenfarben nach Prüfung auf Kennzeichen Vendor_LT."Use Vendor Colours"
-    //                    - Fkt. CreateItemFromOrderLine -> anlegen zugeordneter Kreditorenfarben
-    // BEDAV USC 16.10.15 + 05.11.15 - Anpassungen an neues Farbdatenmodell
-    // 
-    // BEDAV CZ 11.03.16 EDI
-    //                     - Lagerbuchungsgruppe wird über Artikelkategorie gezogen
-    //                     - Keine Preisanlage bei Aufruf aus EDI
-    // beterna DAN 15.11.17 Kreditorfarben
-    // beterna CLI 09.12.2018 Code im Zuge Upgrade BC 130 CU1 auskommentiert
-
     TableNo = "Purchase Header";
 
     trigger OnRun()
@@ -126,7 +108,9 @@ codeunit 5079300 "BET FN Create Items From Order"
         else begin
             Item.Init();
             Item."No." := NewNoItemNo;
+#pragma warning disable AL0432
             OnAfterInitNewItemFromOrderLine(Item, PurchaseLine);
+#pragma warning restore AL0432
             OnAfterInitNewItemFromOrderLine2(Item, PurchaseLine);
             Item.Validate("Vendor No.", PurchaseLine."Buy-from Vendor No.");         // BEDAV CZ 11.03.16    --> Validierung der Retail Konsignationsart
             Item.Validate(Description, PurchaseLine.Description);
@@ -447,23 +431,6 @@ codeunit 5079300 "BET FN Create Items From Order"
         if IsHandled then
             exit;
 
-        // NextLineNo := 0;
-        // PriceListLine.Reset();
-        // PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
-        // PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
-        // PriceListLine.SetRange("Source No.", BETFNFashionSetup."Retail Price Group");
-        // PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
-        // PriceListLine.SetRange("Asset No.", PurchaseLine."No.");
-        // PriceListLine.SetRange("Starting Date", 0D);
-        // PriceListLine.SetRange("Ending Date", 0D);
-        // PriceListLine.SetRange("Unit Price", PurchaseLine."BET FN Gross Sales Price LCY");
-        // PriceListLine.SetRange("Line Discount %", 0);
-        // PriceListLine.SetFilter("Currency Code", ''); // -> always LCY
-        // PriceListLine.SetRange("BET FN Suggested Retail Price", PurchaseLine."BET FN Gross Sales Price LCY");
-        // PriceListLine.SetRange("Unit of Measure Code", PurchaseLine."Unit of Measure Code");
-        // PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
-        // OnAfterSetPriceListLineFilter(PriceListLine, PriceListHeader, PurchaseLine);
-        // if PriceListLine.IsEmpty() then begin
         BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine,
                                     NextLineNo, // LineNo = 0
                                     PriceListHeader.Code, // PriceListCode

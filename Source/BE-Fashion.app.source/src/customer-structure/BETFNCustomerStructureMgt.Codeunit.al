@@ -565,7 +565,9 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         DestinationShipToAddress_PT."Post Code" := SourceShipToAddress_PT."Post Code";
         DestinationShipToAddress_PT.County := SourceShipToAddress_PT.County;
         DestinationShipToAddress_PT."E-Mail" := SourceShipToAddress_PT."E-Mail";
+#pragma warning disable AL0432
         DestinationShipToAddress_PT."Home Page" := SourceShipToAddress_PT."Home Page";
+#pragma warning restore AL0432
         DestinationShipToAddress_PT."Tax Area Code" := SourceShipToAddress_PT."Tax Area Code";
         DestinationShipToAddress_PT."Tax Liable" := SourceShipToAddress_PT."Tax Liable";
         DestinationShipToAddress_PT."Service Zone Code" := SourceShipToAddress_PT."Service Zone Code";

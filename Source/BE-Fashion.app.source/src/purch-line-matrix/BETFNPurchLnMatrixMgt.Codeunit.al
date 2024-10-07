@@ -130,6 +130,8 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         FieldNo_L: Integer;
         xSizeLine_L: Integer;
     begin
+        xSizeLine_L := 0;
+
         // Column Sum
         SumMatrixLine_LT.Reset();
         SumMatrixLine_LT.SetRange("Document Class", MatrixLine_PT."Document Class");
@@ -139,10 +141,7 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         if SumMatrixLine_LT.Find('-') then
             repeat
                 SumMatrixLineRef_LTR.GetTable(SumMatrixLine_LT);
-                //FN ROP 11.06.18...
                 for FieldNo_L := MatrixLine_PT.FieldNo("Field 1") to MatrixLine_PT.FieldNo("Field 40") do begin
-                    //statt:for FieldNo_L := 401 to 420 do begin
-                    // ...FN ROP 11.06.18
                     SumMatrixLineFieldRef_L := SumMatrixLineRef_LTR.Field(FieldNo_L);
                     SumMatrixLineFieldRef_L.Value('');
                 end;
@@ -182,10 +181,7 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
 
                 xSizeLine_L := MatrixLine_LT."Size Line Line No.";
 
-                //FN ROP 11.06.18...
                 for FieldNo_L := MatrixLine_PT.FieldNo("Field 1") to MatrixLine_PT.FieldNo("Field 40") do begin
-                    //statt:for FieldNo_L := 401 to 420 do begin
-                    // ...FN ROP 11.06.18
                     SumMatrixLineFieldRef_L := SumMatrixLineRef_LTR.Field(FieldNo_L);
                     MatrixLineFieldRef_G := MatrixLineRef_GTR.Field(FieldNo_L);
                     if not Evaluate(Quantity_L, Format(MatrixLineFieldRef_G.Value())) then
@@ -240,10 +236,8 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         PurchLine_PT.TestField("No.");
         Clear(SizeLineNo_L);
 
-        // Fashion beterna SFI 29.06.18 ...
         Prefacing_G := Prefacing_P;
         CurrentColour_G := PurchLine_PT."BET FN Colour";
-        // ... Fashion beterna SFI 29.06.18
 
         PurchHeader_LT.Get(PurchLine_PT."Document Type", PurchLine_PT."Document No.");
         MatrixLine_LT.Reset();
@@ -294,7 +288,7 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                             MatrixLine_LT."Item No." := PurchLine_LT."No.";
                             MatrixLine_LT."Buy-from Vendor No." := PurchLine_LT."Buy-from Vendor No.";
 #pragma warning disable AL0432
-                            MatrixLine_LT."Vendor Item No." := PurchLine_LT."Vendor Item No.";
+                            MatrixLine_LT."Vendor Item No." := CopyStr(PurchLine_LT."Vendor Item No.", 1, 35);
 #pragma warning restore AL0432
                             MatrixLine_LT."Vendor Item No. 50" := PurchLine_LT."Vendor Item No.";
                             MatrixLine_LT."Assigned Order Line No." := PurchLine_LT."Line No.";
@@ -392,18 +386,6 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                             MatrixLine_LT."Size Line Line No." := SizeLineNo_L;
                             MatrixLine_LT.Insert();
 
-                            // USC ???
-                            //BEDAV CLI 10.08.15 ..
-                            //          MatrixLine_LT.Reset();
-                            //          MatrixLine_LT.SetRange("Document Class",MatrixLine_LT."Document Class"::Purchase);
-                            //          MatrixLine_LT.SetRange("Document Type",PurchLine_PT."Document Type");
-                            //          MatrixLine_LT.SetRange("Document No.",PurchLine_PT."Document No.");
-                            //          MatrixLine_LT.SetRange("Item No.",PurchLine_PT."No.");
-                            //          MatrixLine_LT.SetRange("Line Type",MatrixLine_LT."Line Type"::"Qty.");
-                            //          MatrixLine_LT.SetRange(Colour,PurchLine_PT.Colour);
-                            //          MatrixLine_LT.Find('-');
-                            //.. BEDAV CLI 10.08.15
-
                             PickPrice(MatrixLine_LT, PurchLine_PT);
                             AddUp(MatrixLine_LT);
 
@@ -432,10 +414,7 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         SizesAssigned_LT.SetCurrentKey("Size Run", Sequence, Size);
         SizesAssigned_LT.SetRange("Size Run", SizeRunsAssigned_PT."Size Run");
         if SizesAssigned_LT.Find('-') then begin
-            //FN ROP 11.06.18...
             FieldNo_L := MatrixLine_PT.FieldNo("Field 1");
-            //statt:FieldNo_L := 401;
-            // ...FN ROP 11.06.18
 
             MatrixLineRef_GTR.GetTable(MatrixLine_PT);
             repeat
@@ -490,10 +469,10 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                     MatrixLine_LT."Vendor Item No." := CopyStr(PurchLine_PT."Vendor Item No.", 1, 35);
 #pragma warning restore AL0432
                     MatrixLine_LT."Vendor Item No. 50" := PurchLine_PT."Vendor Item No.";
-                    MatrixLine_LT."Statistic Colour Code" := PurchLine_PT."BET FN Statistic Colour Code";  // BEDAV USC 05.11.15
-                    MatrixLine_LT."Colour Description" := PurchLine_PT."BET FN Colour Description";  // BEDAV USC 05.11.15
-                    MatrixLine_LT."Vendor Colour Code" := PurchLine_PT."BET FN Vendor Colour Code";  // BEDAV USC 05.11.15
-                    MatrixLine_LT."Vendor Colour Description" := PurchLine_PT."BET FN Vendor Colour Desc";  // BEDAV USC 05.11.15
+                    MatrixLine_LT."Statistic Colour Code" := PurchLine_PT."BET FN Statistic Colour Code";
+                    MatrixLine_LT."Colour Description" := PurchLine_PT."BET FN Colour Description";
+                    MatrixLine_LT."Vendor Colour Code" := PurchLine_PT."BET FN Vendor Colour Code";
+                    MatrixLine_LT."Vendor Colour Description" := PurchLine_PT."BET FN Vendor Colour Desc";
                     MatrixLine_LT."Assigned Order Line No." := PurchLine_PT."Line No.";
                     MatrixLine_LT."Line Type" := MatrixLine_LT."Line Type"::"Qty.";
                     MatrixLine_LT.Colour := LotLines_LT.Colour;
@@ -509,18 +488,16 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                     MatrixLine_LT."Field 8" := LotLines_LT."Field 8";
                     MatrixLine_LT."Field 9" := LotLines_LT."Field 9";
                     MatrixLine_LT."Field 10" := LotLines_LT."Field 10";
-                    MatrixLine_LT."Field 11" := LotLines_LT."Field 11";//FN ROP 11.06.18...LotLines_LT."Field 14";
-                    MatrixLine_LT."Field 12" := LotLines_LT."Field 12";//FN ROP 11.06.18...LotLines_LT."Field 15";
-                    MatrixLine_LT."Field 13" := LotLines_LT."Field 13";//FN ROP 11.06.18...LotLines_LT."Field 16";
-                    MatrixLine_LT."Field 14" := LotLines_LT."Field 14";//FN ROP 11.06.18...LotLines_LT."Field 17";
-                    MatrixLine_LT."Field 15" := LotLines_LT."Field 15";//FN ROP 11.06.18...LotLines_LT."Field 18";
-                    MatrixLine_LT."Field 16" := LotLines_LT."Field 16";//FN ROP 11.06.18...LotLines_LT."Field 19";
-                    MatrixLine_LT."Field 17" := LotLines_LT."Field 17";//FN ROP 11.06.18...LotLines_LT."Field 20";
+                    MatrixLine_LT."Field 11" := LotLines_LT."Field 11";
+                    MatrixLine_LT."Field 12" := LotLines_LT."Field 12";
+                    MatrixLine_LT."Field 13" := LotLines_LT."Field 13";
+                    MatrixLine_LT."Field 14" := LotLines_LT."Field 14";
+                    MatrixLine_LT."Field 15" := LotLines_LT."Field 15";
+                    MatrixLine_LT."Field 16" := LotLines_LT."Field 16";
+                    MatrixLine_LT."Field 17" := LotLines_LT."Field 17";
                     MatrixLine_LT."Field 18" := LotLines_LT."Field 18";
                     MatrixLine_LT."Field 19" := LotLines_LT."Field 19";
                     MatrixLine_LT."Field 20" := LotLines_LT."Field 20";
-
-                    //FN ROP 11.06.18...
                     MatrixLine_LT."Field 21" := LotLines_LT."Field 21";
                     MatrixLine_LT."Field 22" := LotLines_LT."Field 22";
                     MatrixLine_LT."Field 23" := LotLines_LT."Field 23";
@@ -571,7 +548,7 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
             repeat
                 // kontrolliere, ob Farbe in Einkaufszeile vorkommt, sonst keine Anzeige
                 ShowLine_L := true;
-                if not Prefacing_G then begin // Fashion beterna SFI 29.06.18
+                if not Prefacing_G then begin
                     PurchLineColour_LT.Reset();
                     PurchLineColour_LT.SetRange("Document Type", PurchLine_PT."Document Type");
                     PurchLineColour_LT.SetRange("Document No.", PurchLine_PT."Document No.");
@@ -580,8 +557,7 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                     PurchLineColour_LT.SetRange("BET FN Colour", ColoursAssigned_LT."Colour Code");
                     if PurchLineColour_LT.IsEmpty() then
                         ShowLine_L := false;
-                end;// Fashion beterna SFI 29.06.18
-
+                end;
                 if ShowLine_L then begin
                     MatrixLine_LT.Reset();
                     MatrixLine_LT.SetRange("Document Class", MatrixLine_LT."Document Class"::Purchase);
@@ -607,13 +583,12 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                         MatrixLine_LT."Vendor Item No." := CopyStr(PurchLine_PT."Vendor Item No.", 1, 35);
 #pragma warning restore AL0432
                         MatrixLine_LT."Vendor Item No. 50" := PurchLine_PT."Vendor Item No.";
-                        MatrixLine_LT."Statistic Colour Code" := ColoursAssigned_LT."Statistic Colour Code";  // BEDAV USC 15.10.15
+                        MatrixLine_LT."Statistic Colour Code" := ColoursAssigned_LT."Statistic Colour Code";
                         MatrixLine_LT."Colour Description" := ColoursAssigned_LT."Colour Description";
                         MatrixLine_LT."Assigned Order Line No." := PurchLine_PT."Line No.";
                         MatrixLine_LT."Line Type" := MatrixLine_LT."Line Type"::"Source Qty.";
                         MatrixLine_LT.Colour := ColoursAssigned_LT."Colour Code";
                         MatrixLine_LT."Colour Description" := ColoursAssigned_LT."Colour Description";
-                        //BEDAV CLI 22.09.15 ..
                         if UseVendorColours_G then begin
                             VendorColoursAssigned_LT.Reset();
                             VendorColoursAssigned_LT.SetRange("Item No.", MatrixLine_LT."Item No.");
@@ -627,7 +602,6 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                                 MatrixLine_LT."Vendor Colour Description" := '';
                             end;
                         end;
-                        //.. BEDAV CLI 22.09.15
                         MatrixLine_LT."Size Run" := SizeRunsAssigned_PT."Size Run";
                         MatrixLine_LT."Size Line Line No." := SizeLineNo_L;
                         MatrixLine_LT.Insert();
@@ -644,9 +618,11 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                         MatrixLine_LT."Lot Code" := PurchLine_PT."BET FN Lot Code";
                         MatrixLine_LT."Lot Quantity" := 1;
                         MatrixLine_LT."Buy-from Vendor No." := PurchLine_PT."Buy-from Vendor No.";
-                        MatrixLine_LT."Vendor Item No." := PurchLine_PT."Vendor Item No.";
+#pragma warning disable AL0432
+                        MatrixLine_LT."Vendor Item No." := CopyStr(PurchLine_PT."Vendor Item No.", 1, 35);
+#pragma warning restore  AL0432
                         MatrixLine_LT."Vendor Item No. 50" := PurchLine_PT."Vendor Item No.";
-                        MatrixLine_LT."Statistic Colour Code" := ColoursAssigned_LT."Statistic Colour Code";  // BEDAV USC 15.10.15
+                        MatrixLine_LT."Statistic Colour Code" := ColoursAssigned_LT."Statistic Colour Code";
                         MatrixLine_LT."Colour Description" := ColoursAssigned_LT."Colour Description";
                         MatrixLine_LT."Assigned Order Line No." := PurchLine_PT."Line No.";
                         MatrixLine_LT."Line Type" := MatrixLine_LT."Line Type"::"Qty.";
@@ -750,10 +726,7 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
 
             MatrixLineRef_GTR.GetTable(MatrixLine_LT);
 
-            //FN ROP 11.06.18...
             for FieldNo_L := MatrixLine_PT.FieldNo("Field 1") to MatrixLine_PT.FieldNo("Field 40") do begin
-                //statt:for FieldNo_L := 401 to 420 do begin
-                // ...FN ROP 11.06.18
                 MatrixLineFieldRefSize_G := MatrixLineRef_GTR.Field(FieldNo_L);
                 Clear(Quantity_L);
 
@@ -882,14 +855,11 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
 
         MatrixLineRef_GTR.GetTable(MatrixLine_PT);
 
-        //FN ROP 11.06.18...
         for FieldNo_L := MatrixLine_LT.FieldNo("Field 1") to MatrixLine_LT.FieldNo("Field 40") do begin
-            //statt:for FieldNo_L := 401 to 420 do begin
-            // ...FN ROP 11.06.18
             MatrixLineFieldRefSize_G := MatrixLineRefSize_GTR.Field(FieldNo_L);
             if Format(MatrixLineFieldRefSize_G.Value()) <> '' then begin
                 PurchLine_LT.SetRange("BET FN Size", Format(MatrixLineFieldRefSize_G.Value()));
-                if PurchLine_LT.Find('-') then begin
+                if PurchLine_LT.FindFirst() then begin
                     MatrixLineFieldEKRefPrice_L := MatrixLineRefEKPrice_LTR.Field(FieldNo_L);
                     MatrixLineFieldEKRefPrice_L.Value(Format(PurchLine_LT."Direct Unit Cost", 10, '<precision,2:2><Sign><Integer><Decimals>'));
 
@@ -939,27 +909,7 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                     TempPurchLine2_LT."BET FN Colour" := MatrixLine_PT.Colour;
                     TempPurchLine2_LT."BET FN Size" := Format(MatrixLineFieldRefSize_G.Value());
 
-                    //BEDAV CLI 13.08.15 ..
-                    //TempPurchLine2_LT.Validate(Size);
-                    //.. BEDAV CLI 13.08.15
-
-                    // !!! Funktion gibt es nicht mehr: TempPurchLine2_LT.UpdateDirectUnitCost(TempPurchLine2_LT.FieldNo(Size));   // wg. EK-Übergrößen
-
-                    //BEDAV HW 10.11.15...
-                    //      TempPurchLine2_LT.Validate(Size);
-                    //      TempPurchLine2_LT."Gross Sales Price (LCY)" := SalesPriceCalcMgt_LC.GetGrossSalesPriceForLocation_FN(
-                    //                                                                              TempPurchLine2_LT.Type,
-                    //                                                                              TempPurchLine2_LT."No.",
-                    //                                                                              TempPurchLine2_LT."Variant Code",
-                    //                                                                              TempPurchLine2_LT."Location Code",
-                    //                                                                              TempPurchLine2_LT."Expected Receipt Date");
-                    //      if TempPurchLine2_LT."Gross Sales Price (LCY)" > 0 then
-                    //        TempPurchLine2_LT.Validate("Gross Sales Price (LCY)");
-                    //...HB HW 10.11.15
-                    // beterna CLI 06.08.19...
-                    // TempPurchLine2_LT.CalcGrossSalesPrice_FN();                       // wg. VK-Übergrößen
                     PurchaseLineFunctions_LC.CalcGrossSalesPrice_FN(TempPurchLine2_LT);  // wg. VK-Übergrößen
-                                                                                         // ...beterna CLI 06.08.19
 
                     MatrixLineFieldEKRefPrice_L := MatrixLineRefEKPrice_LTR.Field(FieldNo_L);
                     MatrixLineFieldEKRefPrice_L.Value(Format(TempPurchLine2_LT."Direct Unit Cost", 10,
@@ -1016,32 +966,25 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
 
         MatrixLineRef_GTR.GetTable(MatrixLine_PT);
 
-        //BEDAV CLI 07.08.15 ..
         FashionSetup_LT.Get();
         ItemVariant_LT.Reset();
         ItemVariant_LT.SetRange("Item No.", MatrixLine_PT."Item No.");
         ItemVariant_LT.SetRange("BET FN Size Run", MatrixLine_PT."Size Run");
         ItemVariant_LT.SetRange("BET FN Colour", MatrixLine_PT.Colour);
-        //.. BEDAV CLI 07.08.15
 
-        //FN ROP 11.06.18...
         for FieldNo_L := MatrixLine_PT.FieldNo("Field 1") to MatrixLine_PT.FieldNo("Field 40") do begin
-            //statt:for FieldNo_L := MatrixLine_PT.FieldNo("Field 1") to MatrixLine_PT.FieldNo("Field 20") do begin
-            // ...FN ROP 11.06.18
             SizeCode_L := '';
             MatrixLineFieldRefSize_G := MatrixLineRefSize_GTR.Field(FieldNo_L);
             SizeCode_L := Format(MatrixLineFieldRefSize_G.Value());
             if SizeCode_L <> '' then begin
                 PurchLine_LT.SetRange("BET FN Size", SizeCode_L);
 
-                //BEDAV CLI 07.08.15 ..
                 ItemVariant_LT.SetRange("BET FN Size", SizeCode_L);
-                Vendor_LT.Get(PurchLine_PT."Buy-from Vendor No.");   // BEDAV USC 08.11.15
+                Vendor_LT.Get(PurchLine_PT."Buy-from Vendor No.");
                 if (ItemVariant_LT.IsEmpty()) and (Vendor_LT."BET FN Purch Only Allowd Vrnts") then begin
                     MatrixLineFieldRef_G := MatrixLineRef_GTR.Field(FieldNo_L);
                     MatrixLineFieldRef_G.Value(Format(FashionSetup_LT."Symb. Invalid Variants Matrix"));
                 end else begin
-                    //.. BEDAV CLI 07.08.15
 
                     LotConsistency_L := CheckLotIncludesVariant(MatrixLine_PT, SizeCode_L);
                     if LotConsistency_L then
@@ -1113,7 +1056,6 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         if MatrixLine_PT."Line Type" = MatrixLine_PT."Line Type"::"Qty." then begin
             MatrixLine_PT.TestField(Colour);
             if UseVendorColours_G then
-                // BEDAV USC 15.10.15...
                 if not VendorColours_LT.Get(MatrixLine_PT."Buy-from Vendor No.", MatrixLine_PT."Vendor Colour Code") then begin
                     VendorColours_LT."Vendor No." := MatrixLine_PT."Buy-from Vendor No.";
                     VendorColours_LT."Vendor Colour Code" := MatrixLine_PT."Vendor Colour Code";
@@ -1122,7 +1064,6 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                     VendorColours_LT."Statistic Colour Code" := MatrixLine_PT."Statistic Colour Code";
                     VendorColours_LT.Insert();
                 end;
-            // ...BEDAV USC 15.10.15
             if not ColoursAssigned_LT.Get(MatrixLine_PT."Item No.", MatrixLine_PT.Colour) then begin
                 ColoursAssigned_LT.Init();
                 ColoursAssigned_LT."Item No." := MatrixLine_PT."Item No.";
@@ -1143,7 +1084,6 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";
         QuantBase_L: Decimal;
     begin
-        MatrixLine_PT.Find();
         TempOldPurchLine_GT.Get(MatrixLine_PT."Document Type", MatrixLine_PT."Document No.", MatrixLine_PT."Assigned Order Line No.");
 
         if not DisbandAtCurrPos_P then begin
@@ -1172,12 +1112,6 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         PurchLine_LT.SetRange("BET FN Colour", MatrixLine_PT.Colour);
         PurchLine_LT.SetRange("BET FN Lot Code", MatrixLine_PT."Lot Code");
         if PurchLine_LT.Find('-') then begin    // Lot there -> change Values
-
-            // BEDAV MTH 25.04.13
-            //BEDAV CLI 12.08.15 ..
-            //statt: if SizeLine_PT.Prefacing then
-            //statt: PurchLine_LT.Validate(Quantity,Quant_P)
-            //statt:   else begin
             if SizeLine_PT.Prefacing then begin
                 PurchLine_LT.Validate(Quantity, Quant_P);
                 PurchLine_LT.Validate("BET FN Colour", MatrixLine_PT.Colour);
@@ -1185,19 +1119,9 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
             end else begin
                 //.. BEDAV CLI 12.08.15
                 if Abs(Quant_P) > Abs(PurchLine_LT."Outstanding Quantity") then begin
-                    // beterna CLI 08.08.19...
-                    // PurchLine_LT.NonPriceActualization_FN(true);
-                    // PurchLine_LT.WareHouseAllowOvership_FN(true);
-                    //PurchLine_LT.WareHouseAllowChangeQty_FN(true);
-                    //PurchaseHeader_LT.Get(PurchLine_LT."Document Type", "Document No.");
-                    //PurchaseHeader_LT."No Price Actualization" := true;
-                    //PurchaseHeader_LT."Whse. Allow Overship" := true;
-                    //PurchaseHeader_LT."Whse. Allow Change Qty." := true;
-                    //PurchaseHeader_LT.Modify();
                     PurchaseLineFlags_LC.SetFashNoPriceActualizing(true);
                     PurchaseLineFlags_LC.SetWhseAllowOvership(true);
                     PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(true);
-                    // ...beterna CLI 08.08.19
                 end;
                 PurchLine_LT.Validate("Qty. to Receive", Quant_P);
             end;
@@ -1206,25 +1130,15 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
             if SizeLine_PT.Prefacing then
                 PurchLine_LT."BET FN Lot Quantity" := MatrixLine_PT."Lot Quantity";
 
-            //BEDAV CLI 12.08.15 ..
-            //statt: PurchLine_LT."Lot Quantity (Base)" := QuantBase_L;
-            //statt: PurchLine_LT.Validate("Direct Unit Cost",DirectCost_P);
-            //statt: PurchLine_LT.Validate("Gross Sales Price (LCY)",VKPrice_P);
-            //statt: PurchLine_LT.Validate("Label Price (LCY)",LPrice_P);
-            //statt: PurchLine_LT.Modify();
             if Quant_P = 0 then
                 PurchLine_LT.Delete()
             else begin
                 PurchLine_LT."BET FN Lot Quantity Base" := QuantBase_L;
-                // PurchLine_LT.Validate("Direct Unit Cost", DirectCost_P);
-                // PurchLine_LT.Validate("BET FN Gross Sales Price LCY", VKPrice_P);
-                // PurchLine_LT.Validate("BET FN Label Price LCY", LPrice_P);
 
                 OnBeforeModifyPurchLineAtDisband(PurchLine_LT);
 
                 PurchLine_LT.Modify();
             end;
-            //.. BEDAV CLI 12.08.15
 
             PurchaseLineFlags_LC.SetFashNoPriceActualizing(false);
             PurchaseLineFlags_LC.SetWhseAllowOvership(false);
@@ -1256,14 +1170,10 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                 NewPurchLine_LT."BET FN Lot Quantity" := MatrixLine_PT."Lot Quantity";
                 NewPurchLine_LT."BET FN Lot Quantity Base" := QuantBase_L;
                 NewPurchLine_LT.Validate(Quantity, Quant_P);
-                NewPurchLine_LT."BET FN Statistic Colour Code" := MatrixLine_PT."Statistic Colour Code";  // BEDAV USC 15.10.15
+                NewPurchLine_LT."BET FN Statistic Colour Code" := MatrixLine_PT."Statistic Colour Code";
                 NewPurchLine_LT."BET FN Colour Description" := MatrixLine_PT."Colour Description";
-                NewPurchLine_LT."BET FN Vendor Colour Code" := MatrixLine_PT."Vendor Colour Code";  // BEDAV USC 15.10.15
-                NewPurchLine_LT."BET FN Vendor Colour Desc" := MatrixLine_PT."Vendor Colour Description";  // BEDAV USC 15.10.15
-
-                // NewPurchLine_LT.Validate("Direct Unit Cost", DirectCost_P);
-                // NewPurchLine_LT.Validate("BET FN Gross Sales Price LCY", VKPrice_P);
-                // NewPurchLine_LT.Validate("BET FN Label Price LCY", LPrice_P);
+                NewPurchLine_LT."BET FN Vendor Colour Code" := MatrixLine_PT."Vendor Colour Code";
+                NewPurchLine_LT."BET FN Vendor Colour Desc" := MatrixLine_PT."Vendor Colour Description";
 
                 NewPurchLine_LT."BET FN Brand" := TempOldPurchLine_GT."BET FN Brand";
                 NewPurchLine_LT."BET FN Division" := TempOldPurchLine_GT."BET FN Division";
@@ -1274,10 +1184,10 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                     ItemIdentifier_LT.Reset();
                     ItemIdentifier_LT.SetCurrentKey("Item No.", "Vendor Colour", "Size Run", Size);
                     ItemIdentifier_LT.SetRange("Item No.", SizeLine_PT."Item No.");
-                    ItemIdentifier_LT.SetRange("Colour Code", MatrixLine_PT.Colour);  // BEDAV USC 15.10.15
+                    ItemIdentifier_LT.SetRange("Colour Code", MatrixLine_PT.Colour);
                     ItemIdentifier_LT.SetRange("Size Run", MatrixLine_PT."Size Run");
                     ItemIdentifier_LT.SetRange(Size, Size_P);
-                    if ItemIdentifier_LT.FindFirst() then  // BEDAV USC 15.10.15
+                    if ItemIdentifier_LT.FindFirst() then
                         NewPurchLine_LT."BET FN EAN Code" := ItemIdentifier_LT.Code;
                 end;
 
@@ -1310,10 +1220,8 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
             LotSizeLine_LT.SetRange("Line Type", LotSizeLine_LT."Line Type"::Size);
             LotSizeLine_LT.Find('-');
             LotSizeLineRef_LTR.GetTable(LotSizeLine_LT);
-            //FN ROP 11.06.18...
+
             for i_L := LotSizeLine_LT.FieldNo(LotSizeLine_LT."Field 1") to LotSizeLine_LT.FieldNo(LotSizeLine_LT."Field 40") do begin
-                //statt:for i_L := LotSizeLine_LT.FieldNo(LotSizeLine_LT."Field 1") to  LotSizeLine_LT.FieldNo(LotSizeLine_LT."Field 20") do begin
-                // ...FN ROP 11.06.18
                 SizeCode_L := '';
                 SizeQty_L := 0;
                 LotSizeFieldRef_L := LotSizeLineRef_LTR.Field(i_L);
@@ -1368,10 +1276,8 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
             MatrixLine_LRR.GetTable(MatrixLine_LT);
             MatrixLine_LFR := MatrixLine_LRR.Field(FieldNr_P);
             FieldVal_L := MatrixLine_LFR.Value();
-            //FN ROP 11.06.18...
+
             for k := FieldNr_P to MatrixLine_LT.FieldNo("Field 40") do begin
-                //statt:for k := FieldNr_P to FieldNo("Field 20") do begin
-                // ...FN ROP 11.06.18
 
                 Size_L := '';
                 SizeMxLine_LFR := SizeMxLine_LRR.Field(k);
@@ -1398,7 +1304,6 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         Size_L: Code[10];
         Index_L: Integer;
     begin
-        // BEDAV CLI 14.08.15 ..
         FashionSetup_LT.Get();
         PurchMatrixSizeLine_LT.Reset();
         PurchMatrixSizeLine_LT.SetRange("Document Class", PurchLineMatrix_PT."Document Class");
@@ -1411,10 +1316,7 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         RecRefSizeLine_LRR.GetTable(PurchMatrixSizeLine_LT);
         RecRefSize_LRR.GetTable(PurchLineMatrix_PT);
 
-        //FN ROP 11.06.18...
         for Index_L := PurchMatrixSizeLine_LT.FieldNo("Field 1") to PurchMatrixSizeLine_LT.FieldNo("Field 40") do begin
-            //statt:for Index_L := PurchMatrixSizeLine_LT.FieldNo("Field 1") to PurchMatrixSizeLine_LT.FieldNo("Field 20") do begin
-            // ...FN ROP 11.06.18
             Clear(Size_L);
             FieldRefSizeLine_LFR := RecRefSizeLine_LRR.Field(Index_L);
             FieldRefSize_LFR := RecRefSize_LRR.Field(Index_L);
@@ -1434,7 +1336,6 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         end;
         if HasChanged_L then
             RecRefSize_LRR.Modify();
-        //.. BEDAV CLI 14.08.15
     end;
 
     procedure SetVendorColours(UseVendorColours: Boolean)
@@ -1456,14 +1357,13 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         ColourDescription: Text[50];
         VendorColourDescription: Text[50];
     begin
-        // BEDAV USC 06.11.15 ..
         BETFNPurchaseLineMatrixSize.Reset();
         BETFNPurchaseLineMatrixSize.SetRange("Document Class", xBETFNPurchaseLineMatrix."Document Class");
         BETFNPurchaseLineMatrixSize.SetRange("Document Type", xBETFNPurchaseLineMatrix."Document Type");
         BETFNPurchaseLineMatrixSize.SetRange("Document No.", xBETFNPurchaseLineMatrix."Document No.");
         BETFNPurchaseLineMatrixSize.SetRange("Line Type", BETFNPurchaseLineMatrixSize."Line Type"::Size);
         BETFNPurchaseLineMatrixSize.SetRange("Entry No.", xBETFNPurchaseLineMatrix."Size Line Line No.");
-        BETFNPurchaseLineMatrixSize.Find('-');
+        BETFNPurchaseLineMatrixSize.FindFirst();
 
         BETFNPurchaseLineMatrix.Reset();
         BETFNPurchaseLineMatrix.SetRange("Document Class", BETFNPurchaseLineMatrix."Document Class"::Purchase);
@@ -1493,7 +1393,9 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
             BETFNPurchaseLineMatrix."Size Run" := BETFNPurchaseLineMatrixSize."Size Run";
             BETFNPurchaseLineMatrix."Size Line Line No." := BETFNPurchaseLineMatrixSize."Size Line Line No.";
             BETFNPurchaseLineMatrix."Buy-from Vendor No." := BETFNPurchaseLineMatrixSize."Buy-from Vendor No.";
+#pragma warning disable AL0432
             BETFNPurchaseLineMatrix."Vendor Item No." := BETFNPurchaseLineMatrixSize."Vendor Item No.";
+#pragma warning restore AL0432
             BETFNPurchaseLineMatrix."Vendor Item No. 50" := BETFNPurchaseLineMatrixSize."Vendor Item No. 50";
             BETFNPurchaseLineMatrix.Colour := ColourCode;
             BETFNPurchaseLineMatrix."Colour Description" := ColourDescription;
@@ -1507,7 +1409,6 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         Vendor.Get(BETFNPurchaseLineMatrix."Buy-from Vendor No.");
         if Vendor."BET FN Purch Only Allowd Vrnts" then
             CheckItemVariant(BETFNPurchaseLineMatrix);
-        //..BEDAV USC 06.11.15
     end;
 
     [IntegrationEvent(false, false)]
