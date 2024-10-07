@@ -47,10 +47,8 @@ page 5079211 "BET FN Lot Card"
 
                         trigger OnValidate()
                         begin
-                            // BEDAV THK 14.04.16...
                             if (Rec."Size Run Group" <> '') and (Rec."Size Run Group" <> xRec."Size Run Group") then
                                 CheckSizeRun(Rec."Item No.", Rec."Size Run Group", Rec."Size Run");
-                            // ...BEDAV THK 14.04.16
                         end;
                     }
                     field("Size Run"; Rec."Size Run")
@@ -59,10 +57,8 @@ page 5079211 "BET FN Lot Card"
 
                         trigger OnValidate()
                         begin
-                            // BEDAV THK 14.04.16...
                             if (Rec."Size Run" <> '') and (Rec."Size Run" <> xRec."Size Run") then
                                 CheckSizeRun(Rec."Item No.", Rec."Size Run Group", Rec."Size Run");
-                            // ...BEDAV THK 14.04.16
                         end;
                     }
                 }
@@ -198,14 +194,12 @@ page 5079211 "BET FN Lot Card"
 
     trigger OnAfterGetCurrRecord()
     begin
-        // BEDAV THK 14.04.16...
         if (Rec."Item No." <> ItemNo_G) or (Rec."Lot Code" <> LotCode_G) then begin
             ItemNo_G := Rec."Item No.";
             LotCode_G := Rec."Lot Code";
-            AllColours_G := false;  //BEDAV DAN 21.10.16
+            AllColours_G := false;
             CurrPage.SubForm.Page.CallTempLotMatrix(Rec, false);
         end;
-        // ...BEDAV THK 14.04.16
     end;
 
     var
@@ -219,7 +213,6 @@ page 5079211 "BET FN Lot Card"
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
         SizeRunMustBeAssignedErr: Label 'Size run must be assigned to item.';
     begin
-        // BEDAV THK 14.04.16
         SizeRunsAssigned_LT.Reset();
         SizeRunsAssigned_LT.SetRange("Item No.", ItemNo_P);
         if SizeRun_P <> '' then

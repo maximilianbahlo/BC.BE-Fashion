@@ -775,6 +775,7 @@ page 5138671 "BET FN Model Card"
             group("&Item")
             {
                 Caption = 'Item';
+                Image = Item;
                 action("&Item Card")
                 {
                     ApplicationArea = All;

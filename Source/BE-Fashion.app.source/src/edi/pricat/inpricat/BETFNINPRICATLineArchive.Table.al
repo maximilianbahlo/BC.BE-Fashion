@@ -71,7 +71,7 @@ table 5079452 "BET FN IN PRICAT Line Archive"
             //TestTableRelation = true;
             ValidateTableRelation = true;
         }
-        field(102; "Vendor Item No. (internal)"; Code[35])
+        field(102; "Vendor Item No. (internal)"; Code[50])
         {
             Caption = 'Vendor Item No. (internal)';
         }

@@ -32,18 +32,18 @@ table 5079210 "BET FN Lot Detail Line"
 
             trigger OnValidate()
             var
-                ItemVariant_LT: Record "Item Variant";
+                ItemVariant: Record "Item Variant";
             begin
                 Colour := '';
                 "Size Run" := '';
                 Size := '';
                 "Size Sequence" := 0;
 
-                if ItemVariant_LT.Get("Item No.", "Variant Code") then begin
-                    Colour := ItemVariant_LT."BET FN Colour";
-                    "Size Run" := ItemVariant_LT."BET FN Size Run";
-                    Size := ItemVariant_LT."BET FN Size";
-                    "Size Sequence" := ItemVariant_LT."BET FN Sequence Size";
+                if ItemVariant.Get("Item No.", "Variant Code") then begin
+                    Colour := ItemVariant."BET FN Colour";
+                    "Size Run" := ItemVariant."BET FN Size Run";
+                    Size := ItemVariant."BET FN Size";
+                    "Size Sequence" := ItemVariant."BET FN Sequence Size";
                 end;
             end;
         }
@@ -121,44 +121,42 @@ table 5079210 "BET FN Lot Detail Line"
 
     trigger OnDelete()
     var
-        LotDetailLine_LT: Record "BET FN Lot Detail Line";
-        FashCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
-        RecRefToCheck_LTR: RecordRef;
+        BETFNLotDetailLine: Record "BET FN Lot Detail Line";
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+        RecRefToCheck: RecordRef;
     begin
-        RecRefToCheck_LTR.GetTable(Rec);
-        FashCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
+        RecRefToCheck.GetTable(Rec);
+        BETFNFashionCheckMgt.CheckDelete(RecRefToCheck);
 
-        // BEDAV DAN 21.10.16
         if ("Colour Counter" = 1) and not IsTemporary() then begin
-            LotDetailLine_LT.Reset();
-            LotDetailLine_LT.SetRange("Item No.", "Item No.");
-            LotDetailLine_LT.SetRange("Lot Code", "Lot Code");
-            LotDetailLine_LT.SetRange(Colour, Colour);
-            LotDetailLine_LT.SetRange("Colour Counter", 0);
-            if LotDetailLine_LT.Find('-') then begin
-                LotDetailLine_LT."Colour Counter" := 1;
-                LotDetailLine_LT.Modify();
+            BETFNLotDetailLine.Reset();
+            BETFNLotDetailLine.SetRange("Item No.", "Item No.");
+            BETFNLotDetailLine.SetRange("Lot Code", "Lot Code");
+            BETFNLotDetailLine.SetRange(Colour, Colour);
+            BETFNLotDetailLine.SetRange("Colour Counter", 0);
+            if BETFNLotDetailLine.Find('-') then begin
+                BETFNLotDetailLine."Colour Counter" := 1;
+                BETFNLotDetailLine.Modify();
             end;
         end;
-        // ..BEDAV DAN 21.10.16
     end;
 
     trigger OnInsert()
     var
-        FashCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
-        RecRefToCheck_LTR: RecordRef;
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+        RecRefToCheck: RecordRef;
     begin
-        RecRefToCheck_LTR.GetTable(Rec);
-        FashCheckMgt_LC.CheckModify(RecRefToCheck_LTR);
+        RecRefToCheck.GetTable(Rec);
+        BETFNFashionCheckMgt.CheckModify(RecRefToCheck);
     end;
 
     trigger OnModify()
     var
-        FashCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
-        RecRefToCheck_LTR: RecordRef;
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+        RecRefToCheck: RecordRef;
     begin
-        RecRefToCheck_LTR.GetTable(Rec);
-        FashCheckMgt_LC.CheckModify(RecRefToCheck_LTR);
+        RecRefToCheck.GetTable(Rec);
+        BETFNFashionCheckMgt.CheckModify(RecRefToCheck);
     end;
 
     trigger OnRename()

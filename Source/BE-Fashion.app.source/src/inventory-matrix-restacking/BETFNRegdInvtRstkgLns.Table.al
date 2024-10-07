@@ -59,7 +59,7 @@ table 5407804 "BET FN Regd Invt Rstkg Lns"
             Editable = false;
             TableRelation = Vendor;
         }
-        field(13; "Vendor Item No."; Text[35])
+        field(13; "Vendor Item No."; Text[50])
         {
             Caption = 'Vendor Item No.';
             Description = 'AC FLB 220207';

@@ -34,12 +34,12 @@ table 5079211 "BET FN Lot Header"
 
             trigger OnValidate()
             var
-                SizeRunAssi: Record "BET FN Size Runs Assigned";
+                BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
             begin
                 if ("Lot Code" <> '') and ("Item No." <> '') then begin
-                    SizeRunAssi.SetRange("Item No.", "Item No.");
-                    if SizeRunAssi.Find('-') and (SizeRunAssi.Count() = 1) then
-                        "Size Run" := SizeRunAssi."Size Run";
+                    BETFNSizeRunsAssigned.SetRange("Item No.", "Item No.");
+                    if BETFNSizeRunsAssigned.Find('-') and (BETFNSizeRunsAssigned.Count() = 1) then
+                        "Size Run" := BETFNSizeRunsAssigned."Size Run";
                     Validate("Size Run");
                 end;
             end;
@@ -51,7 +51,7 @@ table 5079211 "BET FN Lot Header"
 
             trigger OnValidate()
             begin
-                CheckLotDetailLines(Rec); // BEDAV THK 14.04.16
+                CheckLotDetailLines(Rec);
             end;
         }
         field(4; "Packing Units"; Integer)
@@ -79,7 +79,7 @@ table 5079211 "BET FN Lot Header"
 
             trigger OnValidate()
             begin
-                CheckLotDetailLines(Rec);  // BEDAV THK 14.04.16
+                CheckLotDetailLines(Rec);
             end;
         }
         field(8; "Source Type"; Integer)
@@ -178,11 +178,11 @@ table 5079211 "BET FN Lot Header"
 
             trigger OnValidate()
             var
-                Ean_LT: Record "BET FN EAN";
+                BETFNEAN: Record "BET FN EAN";
             begin
                 if "EAN-Code" <> '' then begin
-                    Ean_LT.Get("EAN-Code");
-                    Ean_LT.TestField("EAN Type", Ean_LT."EAN Type"::Lot);
+                    BETFNEAN.Get("EAN-Code");
+                    BETFNEAN.TestField("EAN Type", BETFNEAN."EAN Type"::Lot);
                 end;
             end;
         }
@@ -214,28 +214,26 @@ table 5079211 "BET FN Lot Header"
 
     trigger OnDelete()
     var
-        LotDetailLine_LT: Record "BET FN Lot Detail Line";
+        BETFNLotDetailLine: Record "BET FN Lot Detail Line";
     begin
-        // BEDAV THK 14.04.16...
-        LotDetailLine_LT.Reset();
-        LotDetailLine_LT.SetRange("Item No.", "Item No.");
-        LotDetailLine_LT.SetRange("Lot Code", "Lot Code");
-        if not LotDetailLine_LT.IsEmpty() then
-            LotDetailLine_LT.DeleteAll(true);
-        // ...BEDAV THK 14.04.16
+        BETFNLotDetailLine.Reset();
+        BETFNLotDetailLine.SetRange("Item No.", "Item No.");
+        BETFNLotDetailLine.SetRange("Lot Code", "Lot Code");
+        if not BETFNLotDetailLine.IsEmpty() then
+            BETFNLotDetailLine.DeleteAll(true);
     end;
 
     trigger OnInsert()
     var
-        LotLoc: Record "BET FN Lot Header";
+        BETFNLotHeader: Record "BET FN Lot Header";
         LotCode: Code[10];
     begin
         if "Lot Code" = '' then begin
-            LotLoc.SetRange("Item No.", "Item No.");
-            if LotLoc.Findlast() then
-                LotCode := LotLoc."Lot Code"
+            BETFNLotHeader.SetRange("Item No.", "Item No.");
+            if BETFNLotHeader.Findlast() then
+                LotCode := BETFNLotHeader."Lot Code"
             else
-                LotCode := '000';  // BEDAV THK 14.04.16 statt '0'
+                LotCode := '000';
             LotCode := IncStr(LotCode);
             Validate("Lot Code", LotCode);
         end;
@@ -243,8 +241,8 @@ table 5079211 "BET FN Lot Header"
 
     trigger OnModify()
     var
-        SalesLine: Record "Purchase Line";
-        PurchLine: Record "Sales Line";
+        PurchLine: Record "Purchase Line";
+        SalesLine: Record "Sales Line";
         LotNoChangeNotAllowedErr: Label 'Change Lot No. %1 is not allowed because Orders exists for item %2', Comment = '%1 %2';
     begin
         PurchLine.SetRange(Type, PurchLine.Type::Item);
@@ -290,7 +288,7 @@ table 5079211 "BET FN Lot Header"
 
     procedure DescriptionCreate(LotHead_PT: Record "BET FN Lot Header") LotDescription: Text[200]
     var
-        LotLine_LT: Record "BET FN Lot Line";
+        BETFNLotLine: Record "BET FN Lot Line";
         ColoursTxt: Label ' Colours (';
         InTxt: Label ' in ';
         LotTxt: Label '-th Lot';
@@ -301,19 +299,19 @@ table 5079211 "BET FN Lot Header"
             if LotHead_PT."Packing Units" > 1 then
                 LotDescription := CopyStr(Format(LotHead_PT."Packing Units") + ' x ', 1, 200);
             LotDescription := CopyStr(LotDescription + Format(LotHead_PT."Quantity per Lot") + LotTxt, 1, 200);
-            LotLine_LT.SetRange("Item No.", LotHead_PT."Item No.");
-            LotLine_LT.SetRange("Lot Code", LotHead_PT."Lot Code");
-            LotLine_LT.SetRange("Line Type", LotLine_LT."Line Type"::Colour);
+            BETFNLotLine.SetRange("Item No.", LotHead_PT."Item No.");
+            BETFNLotLine.SetRange("Lot Code", LotHead_PT."Lot Code");
+            BETFNLotLine.SetRange("Line Type", BETFNLotLine."Line Type"::Colour);
 
             if LotHead_PT."No. of Colours" = 1 then begin
-                if LotLine_LT.Find('-') then
-                    LotDescription := CopyStr(LotDescription + InTxt + DelChr(LotLine_LT.Text, '>', ' '), 1, 200);
+                if BETFNLotLine.Find('-') then
+                    LotDescription := CopyStr(LotDescription + InTxt + DelChr(BETFNLotLine.Text, '>', ' '), 1, 200);
             end else
-                if LotLine_LT.Find('-') then begin
+                if BETFNLotLine.Find('-') then begin
                     LotDescription := CopyStr(LotDescription + InTxt + Format(LotHead_PT."No. of Colours") + ColoursTxt, 1, 200);
                     repeat
-                        LotDescription := CopyStr(LotDescription + DelChr(LotLine_LT.Text, '>', ' ') + '/', 1, 200);
-                    until LotLine_LT.Next() = 0;
+                        LotDescription := CopyStr(LotDescription + DelChr(BETFNLotLine.Text, '>', ' ') + '/', 1, 200);
+                    until BETFNLotLine.Next() = 0;
                     LotDescription := DelChr(LotDescription, '>', '/');
                     LotDescription := CopyStr(LotDescription + ')', 1, 200);
                 end;
@@ -322,99 +320,99 @@ table 5079211 "BET FN Lot Header"
 
     procedure TestOfIncluding(LotHead_PT: Record "BET FN Lot Header"; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColCode_P: Code[10]) Found: Boolean
     var
-        LotLine_LT: Record "BET FN Lot Line";
-        Size_L: array[20] of Code[10];
-        Qty_L: array[20] of Decimal;
-        i_L: Integer;
-        SizeCounter_L: Integer;
+        BETFNLotLine: Record "BET FN Lot Line";
+        Size: array[20] of Code[10];
+        Qty: array[20] of Decimal;
+        i: Integer;
+        SizeCounter: Integer;
     begin
         Found := true;
 
         if LotHead_PT."Size Run" <> SizeRunCode_P then
             Found := false
         else begin
-            LotLine_LT.SetRange(LotLine_LT."Item No.", LotHead_PT."Item No.");
-            LotLine_LT.SetRange(LotLine_LT."Lot Code", LotHead_PT."Lot Code");
-            LotLine_LT.SetRange(LotLine_LT."Line Type", LotLine_LT."Line Type"::Size);
-            if not LotLine_LT.Find('-') then
+            BETFNLotLine.SetRange(BETFNLotLine."Item No.", LotHead_PT."Item No.");
+            BETFNLotLine.SetRange(BETFNLotLine."Lot Code", LotHead_PT."Lot Code");
+            BETFNLotLine.SetRange(BETFNLotLine."Line Type", BETFNLotLine."Line Type"::Size);
+            if not BETFNLotLine.Find('-') then
                 Found := false
             else begin
-                Clear(Size_L);
-                Size_L[1] := LotLine_LT."Field 1";
-                Size_L[2] := LotLine_LT."Field 2";
-                Size_L[3] := LotLine_LT."Field 3";
-                Size_L[4] := LotLine_LT."Field 4";
-                Size_L[5] := LotLine_LT."Field 5";
-                Size_L[6] := LotLine_LT."Field 6";
-                Size_L[7] := LotLine_LT."Field 7";
-                Size_L[8] := LotLine_LT."Field 8";
-                Size_L[9] := LotLine_LT."Field 9";
-                Size_L[10] := LotLine_LT."Field 10";
-                Size_L[11] := LotLine_LT."Field 11";
-                Size_L[12] := LotLine_LT."Field 12";
-                Size_L[13] := LotLine_LT."Field 13";
-                Size_L[14] := LotLine_LT."Field 14";
-                Size_L[15] := LotLine_LT."Field 15";
-                Size_L[16] := LotLine_LT."Field 16";
-                Size_L[17] := LotLine_LT."Field 17";
-                Size_L[18] := LotLine_LT."Field 18";
-                Size_L[19] := LotLine_LT."Field 19";
-                Size_L[20] := LotLine_LT."Field 20";
-                SizeCounter_L := 0;
-                for i_L := 1 to 20 do
-                    if Size_L[i_L] = SizeCode_P then
-                        SizeCounter_L := i_L;
+                Clear(Size);
+                Size[1] := BETFNLotLine."Field 1";
+                Size[2] := BETFNLotLine."Field 2";
+                Size[3] := BETFNLotLine."Field 3";
+                Size[4] := BETFNLotLine."Field 4";
+                Size[5] := BETFNLotLine."Field 5";
+                Size[6] := BETFNLotLine."Field 6";
+                Size[7] := BETFNLotLine."Field 7";
+                Size[8] := BETFNLotLine."Field 8";
+                Size[9] := BETFNLotLine."Field 9";
+                Size[10] := BETFNLotLine."Field 10";
+                Size[11] := BETFNLotLine."Field 11";
+                Size[12] := BETFNLotLine."Field 12";
+                Size[13] := BETFNLotLine."Field 13";
+                Size[14] := BETFNLotLine."Field 14";
+                Size[15] := BETFNLotLine."Field 15";
+                Size[16] := BETFNLotLine."Field 16";
+                Size[17] := BETFNLotLine."Field 17";
+                Size[18] := BETFNLotLine."Field 18";
+                Size[19] := BETFNLotLine."Field 19";
+                Size[20] := BETFNLotLine."Field 20";
+                SizeCounter := 0;
+                for i := 1 to 20 do
+                    if Size[i] = SizeCode_P then
+                        SizeCounter := i;
 
-                if SizeCounter_L = 0 then
+                if SizeCounter = 0 then
                     exit(false);
 
-                LotLine_LT.SetRange("Line Type", LotLine_LT."Line Type"::Colour);
-                LotLine_LT.SetRange(Colour, ColCode_P);
-                if not LotLine_LT.FindFirst() then
+                BETFNLotLine.SetRange("Line Type", BETFNLotLine."Line Type"::Colour);
+                BETFNLotLine.SetRange(Colour, ColCode_P);
+                if not BETFNLotLine.FindFirst() then
                     Found := false
                 else begin
-                    Clear(Qty_L);
-                    if not Evaluate(Qty_L[1], LotLine_LT."Field 1") then
-                        Qty_L[1] := 0;
-                    if not Evaluate(Qty_L[2], LotLine_LT."Field 2") then
-                        Qty_L[2] := 0;
-                    if not Evaluate(Qty_L[3], LotLine_LT."Field 3") then
-                        Qty_L[3] := 0;
-                    if not Evaluate(Qty_L[4], LotLine_LT."Field 4") then
-                        Qty_L[4] := 0;
-                    if not Evaluate(Qty_L[5], LotLine_LT."Field 5") then
-                        Qty_L[5] := 0;
-                    if not Evaluate(Qty_L[6], LotLine_LT."Field 6") then
-                        Qty_L[6] := 0;
-                    if not Evaluate(Qty_L[7], LotLine_LT."Field 7") then
-                        Qty_L[7] := 0;
-                    if not Evaluate(Qty_L[8], LotLine_LT."Field 8") then
-                        Qty_L[8] := 0;
-                    if not Evaluate(Qty_L[9], LotLine_LT."Field 9") then
-                        Qty_L[9] := 0;
-                    if not Evaluate(Qty_L[10], LotLine_LT."Field 10") then
-                        Qty_L[10] := 0;
-                    if not Evaluate(Qty_L[11], LotLine_LT."Field 11") then
-                        Qty_L[11] := 0;
-                    if not Evaluate(Qty_L[12], LotLine_LT."Field 12") then
-                        Qty_L[12] := 0;
-                    if not Evaluate(Qty_L[13], LotLine_LT."Field 13") then
-                        Qty_L[13] := 0;
-                    if not Evaluate(Qty_L[14], LotLine_LT."Field 14") then
-                        Qty_L[14] := 0;
-                    if not Evaluate(Qty_L[15], LotLine_LT."Field 15") then
-                        Qty_L[15] := 0;
-                    if not Evaluate(Qty_L[16], LotLine_LT."Field 16") then
-                        Qty_L[16] := 0;
-                    if not Evaluate(Qty_L[17], LotLine_LT."Field 17") then
-                        Qty_L[17] := 0;
-                    if not Evaluate(Qty_L[18], LotLine_LT."Field 18") then
-                        Qty_L[18] := 0;
-                    if not Evaluate(Qty_L[19], LotLine_LT."Field 19") then
-                        Qty_L[19] := 0;
-                    if not Evaluate(Qty_L[20], LotLine_LT."Field 20") then
-                        Qty_L[20] := 0;
-                    if Qty_L[SizeCounter_L] = 0 then
+                    Clear(Qty);
+                    if not Evaluate(Qty[1], BETFNLotLine."Field 1") then
+                        Qty[1] := 0;
+                    if not Evaluate(Qty[2], BETFNLotLine."Field 2") then
+                        Qty[2] := 0;
+                    if not Evaluate(Qty[3], BETFNLotLine."Field 3") then
+                        Qty[3] := 0;
+                    if not Evaluate(Qty[4], BETFNLotLine."Field 4") then
+                        Qty[4] := 0;
+                    if not Evaluate(Qty[5], BETFNLotLine."Field 5") then
+                        Qty[5] := 0;
+                    if not Evaluate(Qty[6], BETFNLotLine."Field 6") then
+                        Qty[6] := 0;
+                    if not Evaluate(Qty[7], BETFNLotLine."Field 7") then
+                        Qty[7] := 0;
+                    if not Evaluate(Qty[8], BETFNLotLine."Field 8") then
+                        Qty[8] := 0;
+                    if not Evaluate(Qty[9], BETFNLotLine."Field 9") then
+                        Qty[9] := 0;
+                    if not Evaluate(Qty[10], BETFNLotLine."Field 10") then
+                        Qty[10] := 0;
+                    if not Evaluate(Qty[11], BETFNLotLine."Field 11") then
+                        Qty[11] := 0;
+                    if not Evaluate(Qty[12], BETFNLotLine."Field 12") then
+                        Qty[12] := 0;
+                    if not Evaluate(Qty[13], BETFNLotLine."Field 13") then
+                        Qty[13] := 0;
+                    if not Evaluate(Qty[14], BETFNLotLine."Field 14") then
+                        Qty[14] := 0;
+                    if not Evaluate(Qty[15], BETFNLotLine."Field 15") then
+                        Qty[15] := 0;
+                    if not Evaluate(Qty[16], BETFNLotLine."Field 16") then
+                        Qty[16] := 0;
+                    if not Evaluate(Qty[17], BETFNLotLine."Field 17") then
+                        Qty[17] := 0;
+                    if not Evaluate(Qty[18], BETFNLotLine."Field 18") then
+                        Qty[18] := 0;
+                    if not Evaluate(Qty[19], BETFNLotLine."Field 19") then
+                        Qty[19] := 0;
+                    if not Evaluate(Qty[20], BETFNLotLine."Field 20") then
+                        Qty[20] := 0;
+                    if Qty[SizeCounter] = 0 then
                         Found := false;
                 end;
             end;
@@ -459,9 +457,8 @@ table 5079211 "BET FN Lot Header"
                 BETFNLotDetailLine.Reset();
                 BETFNLotDetailLine.SetRange("Item No.", LotHead_PT."Item No.");
                 BETFNLotDetailLine.SetRange("Lot Code", LotHead_PT."Lot Code");
-                BETFNLotDetailLine.SetRange("QM Lot Type",BETFNLotDetailLine."QM Lot Type"::"Normal Lot");
                 BETFNLotDetailLine.FindFirst();
-                BETFNEAN."Colour Code" := BETFNLotDetailLine.Colour;  // BEDAV USC 15.10.15
+                BETFNEAN."Colour Code" := BETFNLotDetailLine.Colour;
             end;
             BETFNEAN."Item No." := Item."No.";
             BETFNEAN."Vendor No." := Item."Vendor No.";
@@ -472,7 +469,6 @@ table 5079211 "BET FN Lot Header"
 
             BETFNEAN.Description := Item.Description;
             BETFNEAN.Season := Item."BET FN Season";
-            // EAN_LT."Product Group Code"  := Item_LT."Product Group Code";  // beterna CLI 09.12.2018
             BETFNEAN."Item Category Code" := Item."Item Category Code";
             BETFNEAN."Label Type" := Item."BET FN Label Type";
             BETFNEAN."No. Series" := BETFNFashionSetup."EAN Codes";
@@ -488,48 +484,46 @@ table 5079211 "BET FN Lot Header"
 
     procedure ShortDescriptionCreate(ItemNo_P: Code[20]; LotCode_P: Code[10]) LotDescription: Text[200]
     var
-        LotHeader_LT: Record "BET FN Lot Header";
-        LotLine2_LT: Record "BET FN Lot Line";
-        LotLine_LT: Record "BET FN Lot Line";
-        xColour_L: Code[35];
+        BETFNLotHeader: Record "BET FN Lot Header";
+        BETFNLotLine2: Record "BET FN Lot Line";
+        BETFNLotLine: Record "BET FN Lot Line";
+        xColour: Code[35];
         LotTxt: Label '-th Lot';
-        ColoursTemp_L: Text[200];
+        ColoursDescription: Text[200];
     begin
-        // Fashion EKM
-        // BEDAV USC 27.10.15 xColour_L Code10 => Code35
         LotDescription := '';
         if (LotCode_P = '') or (ItemNo_P = '') then
             exit;
 
-        xColour_L := '';
+        xColour := '';
 
-        if LotHeader_LT.Get(ItemNo_P, LotCode_P) then begin
-            LotHeader_LT.CalcFields(LotHeader_LT."Quantity per Lot");
-            if LotHeader_LT."Packing Units" > 1 then
-                LotDescription := CopyStr(Format(LotHeader_LT."Packing Units") + ' x ', 1, 200);
-            LotDescription := CopyStr(LotDescription + Format(LotHeader_LT."Quantity per Lot") + LotTxt, 1, 200);
+        if BETFNLotHeader.Get(ItemNo_P, LotCode_P) then begin
+            BETFNLotHeader.CalcFields(BETFNLotHeader."Quantity per Lot");
+            if BETFNLotHeader."Packing Units" > 1 then
+                LotDescription := CopyStr(Format(BETFNLotHeader."Packing Units") + ' x ', 1, 200);
+            LotDescription := CopyStr(LotDescription + Format(BETFNLotHeader."Quantity per Lot") + LotTxt, 1, 200);
 
-            if LotLine_LT.FindFirst() then begin
-                LotLine2_LT.Reset();
-                LotLine2_LT.SetRange("Item No.", LotHeader_LT."Item No.");
-                LotLine2_LT.SetRange("Lot Code", LotHeader_LT."Lot Code");
-                LotLine2_LT.SetRange("Line Type", LotLine2_LT."Line Type"::Colour);
-                LotLine2_LT.SetFilter(Colour, '<>%1', LotLine_LT.Colour);
-                if LotLine2_LT.IsEmpty() then
-                    LotDescription := CopyStr(LotDescription + DelChr(LotLine_LT.Text, '>', ' '), 1, 200)
+            if BETFNLotLine.FindFirst() then begin
+                BETFNLotLine2.Reset();
+                BETFNLotLine2.SetRange("Item No.", BETFNLotHeader."Item No.");
+                BETFNLotLine2.SetRange("Lot Code", BETFNLotHeader."Lot Code");
+                BETFNLotLine2.SetRange("Line Type", BETFNLotLine2."Line Type"::Colour);
+                BETFNLotLine2.SetFilter(Colour, '<>%1', BETFNLotLine.Colour);
+                if BETFNLotLine2.IsEmpty() then
+                    LotDescription := CopyStr(LotDescription + DelChr(BETFNLotLine.Text, '>', ' '), 1, 200)
                 else begin
-                    LotLine2_LT.SetRange(Colour);
-                    LotLine2_LT.SetCurrentKey("Item No.", "Line Type", "Lot Code", Colour);
-                    if LotLine2_LT.Find('-') then begin
+                    BETFNLotLine2.SetRange(Colour);
+                    BETFNLotLine2.SetCurrentKey("Item No.", "Line Type", "Lot Code", Colour);
+                    if BETFNLotLine2.Find('-') then begin
                         repeat
-                            if LotLine2_LT.Colour <> xColour_L then begin
-                                ColoursTemp_L := CopyStr(ColoursTemp_L + DelChr(LotLine2_LT.Text, '>', ' ') + '/', 1, MaxStrLen(ColoursTemp_L));
-                                xColour_L := LotLine2_LT.Colour;
+                            if BETFNLotLine2.Colour <> xColour then begin
+                                ColoursDescription := CopyStr(ColoursDescription + DelChr(BETFNLotLine2.Text, '>', ' ') + '/', 1, MaxStrLen(ColoursDescription));
+                                xColour := BETFNLotLine2.Colour;
                             end
-                        until LotLine2_LT.Next() = 0;
+                        until BETFNLotLine2.Next() = 0;
 
-                        ColoursTemp_L := DelChr(ColoursTemp_L, '>', '/');
-                        LotDescription := CopyStr(LotDescription + ' ' + ColoursTemp_L, 1, 200);
+                        ColoursDescription := DelChr(ColoursDescription, '>', '/');
+                        LotDescription := CopyStr(LotDescription + ' ' + ColoursDescription, 1, 200);
                     end;
                 end;
             end;
@@ -540,15 +534,15 @@ table 5079211 "BET FN Lot Header"
 
     local procedure CheckLotDetailLines(LotHeader_PT: Record "BET FN Lot Header")
     var
-        LotDetailLine_LT: Record "BET FN Lot Detail Line";
+        BETFNLotDetailLine: Record "BET FN Lot Detail Line";
         SizeRangeDeletionErr: Label 'You can not delete the size range. Ther are still lot lines.';
     begin
         // BEDAV THK 14.04.16
         if (LotHeader_PT."Size Run" = '') and (LotHeader_PT."Size Run Group" = '') then begin
-            LotDetailLine_LT.Reset();
-            LotDetailLine_LT.SetRange("Item No.", LotHeader_PT."Item No.");
-            LotDetailLine_LT.SetRange("Lot Code", LotHeader_PT."Lot Code");
-            if not LotDetailLine_LT.IsEmpty() then
+            BETFNLotDetailLine.Reset();
+            BETFNLotDetailLine.SetRange("Item No.", LotHeader_PT."Item No.");
+            BETFNLotDetailLine.SetRange("Lot Code", LotHeader_PT."Lot Code");
+            if not BETFNLotDetailLine.IsEmpty() then
                 Error(SizeRangeDeletionErr);
         end;
     end;

@@ -21,7 +21,7 @@ table 5407520 "BET FN Item Search"
         {
             Caption = 'Item No. 2';
         }
-        field(4; "Vendor Item No."; Text[35])
+        field(4; "Vendor Item No."; Text[50])
         {
             Caption = 'Vendor Item No.';
         }

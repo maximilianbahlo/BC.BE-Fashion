@@ -41,7 +41,7 @@ table 5138705 "BET FN Material Producer"
         {
             Caption = 'Search Name';
         }
-        field(7; "Vendor Item No."; Text[35])
+        field(7; "Vendor Item No."; Text[50])
         {
             Caption = 'Vendor Item No.';
         }

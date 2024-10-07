@@ -165,7 +165,7 @@ codeunit 5232585 "BET FN Production BOM Ln Funcs"
         ProductionBOMLine."BET FN Item Category Code" := Item."Item Category Code";
         //"Product Group"      := Item."Product Group Code";  // beterna CLI 09.12.2018
         ProductionBOMLine."BET FN Ingredient Vendor No" := Item."Vendor No.";
-        ProductionBOMLine."BET FN Ingredient Vend Item No" := CopyStr(Item."Vendor Item No.", 1, MaxStrLen(ProductionBOMLine."BET FN Ingredient Vend Item No"));
+        ProductionBOMLine."BET FN Ingredient Vend Item No" := Item."Vendor Item No.";
         ProductionBOMLine."BET FN Description 2" := Item."Description 2";
         ProductionBOMLine."BET FN Description 3" := Item."BET FN Description 3";
         ProductionBOMLine."BET FN No 2" := Item."No. 2";

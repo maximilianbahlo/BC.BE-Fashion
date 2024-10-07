@@ -129,7 +129,7 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
             Editable = false;
             TableRelation = Vendor;
         }
-        field(5138678; "BET FN Ingredient Vend Item No"; Text[35])
+        field(5138678; "BET FN Ingredient Vend Item No"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Ingredient Vendor Item No.';
