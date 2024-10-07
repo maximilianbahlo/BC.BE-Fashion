@@ -603,6 +603,9 @@ codeunit 5079459 "BET FN EDI Mgt"
         // Setzt die Belegart auf den EDI Eventjournalposten
         EDIEventJournal."Document Type" := Enum::"BET FN EDI Ev. Jnl. Doc. Type".FromInteger(DocumentType);
 
+        // procedure CreateEventJournalEntry2 is only used for exports
+        EDIEventJournal."Event Type" := EDIEventJournal."Event Type"::Export;
+
         EDIEventJournal.Modify();
     end;
 
