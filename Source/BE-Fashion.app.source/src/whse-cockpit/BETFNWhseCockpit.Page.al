@@ -366,7 +366,9 @@ page 5594062 "BET FN Whse. Cockpit"
                 actionref(ScanPage_Promoted; ScanPage)
                 {
                 }
+#pragma warning disable AL0432
                 actionref(MDEActivities_Promoted; MDEActivities)
+#pragma warning restore AL0432
                 {
                     ObsoleteState = Pending;
                     ObsoleteReason = '#32150 - Pending removal - action will be removed in the future';

@@ -2145,10 +2145,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
-        TransferHeader: Record "Transfer Header";
-        TransferLine: Record "Transfer Line";
         PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
-        TransferWarehouseMgt: Codeunit "Transfer Warehouse Mgt.";
         NextLineNo: Integer;
         IsHandled: Boolean;
     begin
