@@ -153,6 +153,9 @@ codeunit 5138681 "BET FN Undo PurchRcpt Ln Funcs"
         if not BETFNEDISetup.Get() then
             exit;
 
+        if (PurchRcptLine_PT."BET FN Order Type Variable" = '') and (BETFNEDISetup."Def. Order Type Purch. Diff" = '') then
+            exit;
+
         if PurchRcptLine_PT."BET FN Order Type Variable" = BETFNEDISetup."Def. Order Type Purch. Diff" then
             Error(AutoRepostingErr);
     end;
