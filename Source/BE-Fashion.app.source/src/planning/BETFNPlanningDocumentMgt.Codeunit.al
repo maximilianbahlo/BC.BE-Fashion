@@ -2187,11 +2187,11 @@ codeunit 5138633 "BET FN Planning Document Mgt"
                     exit
                 else begin
                     while selection_L > 1 do begin
-                        StrMenuText_L := CopyStr(StrMenuText_L, StrPos(StrMenuText_L, ',') + 1);
+                        StrMenuText_L := CopyStr(CopyStr(StrMenuText_L, StrPos(StrMenuText_L, ',') + 1), 1, MaxStrLen(StrMenuText_L));
                         selection_L -= 1;
                     end;
                     if StrPos(StrMenuText_L, ',') <> 0 then
-                        StrMenuText_L := PadStr(StrMenuText_L, StrPos(StrMenuText_L, ',') - 1);
+                        StrMenuText_L := CopyStr(PadStr(StrMenuText_L, StrPos(StrMenuText_L, ',') - 1), 1, MaxStrLen(StrMenuText_L));
                 end;
             end;
             PlanDocLevel_LT.Reset();
@@ -2271,6 +2271,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         UpdateDescriptionsLbl: Label 'Update descriptions\@1@@@@@@@@@@@@@@@@@@@@@';
     begin
         //### BEDAV ASH 141104...
+        i_L := 0;
         PlanDocLevel_LT.Reset();
         PlanDocLevel_LT.SetRange("Planning Document No.", DocNo_P);
         PlanDocLevel_LT.SetFilter("Planning Document Level Index", '>0');

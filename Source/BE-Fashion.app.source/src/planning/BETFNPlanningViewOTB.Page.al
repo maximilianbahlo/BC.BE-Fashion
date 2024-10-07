@@ -1995,7 +1995,9 @@ page 5138669 "BET FN Planning View OTB"
     var
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
     begin
+#pragma warning disable AA0139
         PlanFunctions_LC.UpdateFilterText(FilterText_G, IndexTextArray_G, IndexFilterArray_G, Rec.FieldCaption(Date), DateFilter_G, DateFilterActivated_G);
+#pragma warning restore AA0139
     end;
 
     /// <summary>
@@ -2147,6 +2149,7 @@ page 5138669 "BET FN Planning View OTB"
     var
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
     begin
+#pragma warning disable AA0139
         if PlanFunctions_LC.SetQuickAccessFilter(Rec, QuickAccess_G, Direction_P, IndexFilterArray_G, DateFilter_G) then begin
             Rec.FilterGroup(2);
             SetfilterValues();
@@ -2158,6 +2161,7 @@ page 5138669 "BET FN Planning View OTB"
             Rec.FindFirst();
             CurrPage.Update(false);
             Rec.FilterGroup(0);
+#pragma warning restore AA0139
         end;
     end;
 
@@ -2402,6 +2406,7 @@ page 5138669 "BET FN Planning View OTB"
     [Obsolete('#32685 Pending removal - procedure will be removed in future', '24.4')]
     procedure SetQuantityEditable(Editable_P: Boolean)
     begin
+#pragma warning disable AA0206
         Editable001_G := Editable_P;    //"PlanMengeUmsatzEntw%
         Editable002_G := Editable_P;    //"Plan Menge Umsatz
         Editable003_G := Editable_P;    //"Plan Menge WE (Limit)
@@ -2410,6 +2415,7 @@ page 5138669 "BET FN Planning View OTB"
         Editable006_G := Editable_P;    //PlanMengeLageränderung
         Editable007_G := Editable_P;    //"PlanMengeEndbestand%
         Editable008_G := Editable_P;    //"Plan Menge DS-Bestand
+#pragma warning restore AA0206
     end;
 
     /// <summary>
@@ -2419,11 +2425,13 @@ page 5138669 "BET FN Planning View OTB"
     [Obsolete('#32685 Pending removal - procedure will be removed in future', '24.4')]
     procedure SetSalesPriceEditable(Editable_P: Boolean)
     begin
+#pragma warning disable AA0206
         Editable009_G := Editable_P;    //"Plan d.VKP Umsatz
         Editable010_G := Editable_P;    //PlandVKPUmsatzmitPÄ
         Editable011_G := Editable_P;    //"Plan d.VKP WE (Limit)
         Editable012_G := Editable_P;    //PlandVKPAnfangsbestand
         Editable013_G := Editable_P;    //"Plan d.VKP Endbestand
+#pragma warning restore AA0206
     end;
 
     /// <summary>
@@ -2433,10 +2441,12 @@ page 5138669 "BET FN Planning View OTB"
     [Obsolete('#32685 Pending removal - procedure will be removed in future', '24.4')]
     procedure SetUnitPriceEditable(Editable_P: Boolean)
     begin
+#pragma warning disable AA0206
         Editable014_G := Editable_P;    //PlandEKPAnfangsbestand
         Editable015_G := Editable_P;    //"Plan d.EKP Endbestand
         Editable016_G := Editable_P;    //"Plan d.EKP WE (Limit)
         Editable017_G := Editable_P;    //"Plan d.EKP Umsatz
+#pragma warning restore AA0206
     end;
 
     /// <summary>
@@ -2446,6 +2456,7 @@ page 5138669 "BET FN Planning View OTB"
     [Obsolete('#32685 Pending removal - procedure will be removed in future', '24.4')]
     procedure SetSalesValueEditable(Editable_P: Boolean)
     begin
+#pragma warning disable AA0206
         Editable018_G := Editable_P;    //"Plan VK Lageränderung
         Editable019_G := Editable_P;    //"Plan VK Endbestand
         Editable020_G := Editable_P;    //"Plan VK Anfangsbestand
@@ -2457,6 +2468,7 @@ page 5138669 "BET FN Planning View OTB"
         Editable026_G := Editable_P;    //"Plan VK Umsatz mit PÄ
         Editable027_G := Editable_P;    //"Plan VK Umsatz
         Editable028_G := Editable_P;    //"Plan VK DS-Bestand
+#pragma warning restore AA0206
     end;
 
     /// <summary>
@@ -2466,6 +2478,7 @@ page 5138669 "BET FN Planning View OTB"
     [Obsolete('#32685 Pending removal - procedure will be removed in future', '24.4')]
     procedure SetCostValueEditable(Editable_P: Boolean)
     begin
+#pragma warning disable AA0206
         Editable029_G := Editable_P;    //"Plan EK Anfangsbestand
         Editable030_G := Editable_P;    //"Plan EK Endbestand
         Editable031_G := Editable_P;    //"Plan EK Lageränderung
@@ -2473,6 +2486,7 @@ page 5138669 "BET FN Planning View OTB"
         Editable033_G := Editable_P;    //"Plan EK Umsatz
         Editable034_G := Editable_P;    //"Plan EK Umsatz Entw. %
         Editable035_G := Editable_P;    //"Plan EK DS-Bestand
+#pragma warning restore AA0206
     end;
 
     /// <summary>
@@ -2482,6 +2496,7 @@ page 5138669 "BET FN Planning View OTB"
     [Obsolete('#32685 Pending removal - procedure will be removed in future', '24.4')]
     procedure SetMarginEditable(Editable_P: Boolean)
     begin
+#pragma warning disable AA0206
         Editable036_G := Editable_P;    //"Plan Sp% Umsatz mit PÄ
         Editable037_G := Editable_P;    //"Plan Sp% Umsatz
         Editable038_G := Editable_P;    //"PlanSp%Anfangsbestand
@@ -2489,6 +2504,7 @@ page 5138669 "BET FN Planning View OTB"
         Editable040_G := Editable_P;    //"Plan Sp% Endbestand
         Editable041_G := Editable_P;    //"PlanSp%UmsatzVorgabe
         Editable042_G := Editable_P;    //"Plan Sp% Umsatz Abw.
+#pragma warning restore AA0206
     end;
 
     /// <summary>

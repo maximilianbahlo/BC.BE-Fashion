@@ -1146,7 +1146,7 @@ codeunit 5138647 "BET FN Planning Functions"
     /// <param name="DateFilter_P">Text[1024].</param>
     /// <param name="QuickAccess_R">VAR Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6.</param>
     /// <returns>Return value of type Boolean.</returns>
-    procedure ChangeLevel(Direction_P: Integer; var CurrentView_PT: Record "BET FN Planning View"; var PlanView_RT: Record "BET FN Planning View"; PlanDoc_PT: Record "BET FN Planning Document"; var IndexFilter1_R: Text[1024]; var IndexFilter2_R: Text[1024]; var IndexFilter3_R: Text[1024]; var IndexFilter4_R: Text[1024]; var IndexFilter5_R: Text[1024]; var IndexFilter6_R: Text[1024]; var DateFilterActivated_R: Boolean; DateFilter_P: Text[1024]; var QuickAccess_R: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6): Boolean
+    procedure ChangeLevel(Direction_P: Integer; var CurrentView_PT: Record "BET FN Planning View"; var PlanView_RT: Record "BET FN Planning View"; PlanDoc_PT: Record "BET FN Planning Document"; var IndexFilter1_R: Text[1024]; var IndexFilter2_R: Text[1024]; var IndexFilter3_R: Text[1024]; var IndexFilter4_R: Text[1024]; var IndexFilter5_R: Text[1024]; var IndexFilter6_R: Text[1024]; var DateFilterActivated_R: Boolean; DateFilter_P: Text; var QuickAccess_R: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6): Boolean
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         DocNo_L: Code[20];

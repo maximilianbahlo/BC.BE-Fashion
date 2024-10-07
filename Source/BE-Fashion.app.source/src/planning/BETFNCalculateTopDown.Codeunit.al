@@ -36,6 +36,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
         PlanningDocumentNotFoundErr: Label 'Planning document not found.';
     begin
         datetime_L := CurrentDateTime();
+        i_L := 0;
 
         //### alle geänderten Views runterbrechen
         PlanView_RT.SetRange(Changed, true);
@@ -299,7 +300,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
             if PlanDocDateRef_LT.FindFirst() then begin
                 pos_L := StrPos(Filtertext_L, PlanStat_LT.FieldCaption(DateFilter));
                 if pos_L > 0 then
-                    Filtertext_L := PadStr(Filtertext_L, pos_L - 1);
+                    Filtertext_L := CopyStr(PadStr(Filtertext_L, pos_L - 1), 1, MaxStrLen(Filtertext_L));
                 Filtertext_L := Filtertext_L + PlanStat_LT.FieldCaption(DateFilter) + '=FILTER(' +
                                     Format(PlanDocDateRef_LT."Reference Date") + '),';
                 Filtertext_L := DelChr(Filtertext_L, '>', ',');
@@ -324,7 +325,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
                                                //### Filter neu erstellen
             pos_L := StrPos(Filtertext2_L, PlanStat_LT.FieldCaption(DateFilter));
             if pos_L > 0 then
-                Filtertext2_L := PadStr(Filtertext2_L, pos_L - 1);
+                Filtertext2_L := CopyStr(PadStr(Filtertext2_L, pos_L - 1), 1, MaxStrLen(Filtertext2_L));
             Filtertext2_L := Filtertext2_L + PlanStat_LT.FieldCaption(DateFilter) + '=FILTER(' +
                                 Format(PlanDoc_PT."Start Date Ref. Period") + '),';
             Filtertext2_L := DelChr(Filtertext2_L, '>', ',');
@@ -935,7 +936,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
             Filtertext_L := Filtertext2_L;
             pos_L := StrPos(Filtertext_L, PlanStat_LT.FieldCaption(DateFilter));
             if pos_L > 0 then
-                Filtertext_L := PadStr(Filtertext_L, pos_L - 1);
+                Filtertext_L := CopyStr(PadStr(Filtertext_L, pos_L - 1), 1, MaxStrLen(Filtertext_L));
 
             Filtertext_L := Filtertext_L + PlanStat_LT.FieldCaption(DateFilter) + '=FILTER(' + Format(PlanDoc_PT."Start Date") + '),';
             Filtertext_L := DelChr(Filtertext_L, '>', ',');
@@ -1055,7 +1056,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
             //### Filter neu erstellen
             pos_L := StrPos(Filtertext_L, PlanStat_LT.FieldCaption(DateFilter));
             if pos_L > 0 then
-                Filtertext_L := PadStr(Filtertext_L, pos_L - 1);
+                Filtertext_L := CopyStr(PadStr(Filtertext_L, pos_L - 1), 1, MaxStrLen(Filtertext_L));
 
             Filtertext_L := Filtertext_L + PlanStat_LT.FieldCaption(DateFilter) + '=FILTER(' + Format(PlanDoc_PT."Start Date") + '),';
             Filtertext_L := DelChr(Filtertext_L, '>', ',');

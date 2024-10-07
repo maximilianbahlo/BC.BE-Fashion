@@ -1326,7 +1326,7 @@ page 5138653 "BET FN Planning View"
         FixedBlock_G: Option "Wertplanung (VK fix)","Wertplanung (EK fix)","Wertplanung (Kalk. fix)","Mengenplanung (Werte fix)","Mengenplanung (Preise fix)";
         BaseCaption_G: Text;
         DateDescription_G: Text;
-        DateFilter_G: Text[1024];
+        DateFilter_G: Text;
         DescrArray_G: array[6] of Text;
         FilterText_G: Text[1024];
         IndexFilterArray_G: array[10] of Text;
@@ -1601,10 +1601,12 @@ page 5138653 "BET FN Planning View"
     /// </summary>
     procedure SetfilterValues()
     begin
+#pragma warning disable AA0139
         PlanDocFilterMgt_GC.SetFilterValues(IndexFilterArray_G,
                                              DateFilterActivated_G,
                                             DateFilter_G,
                                              QuickAccess_G);
+#pragma warning restore AA0139
     end;
 
     /// <summary>
@@ -1615,11 +1617,12 @@ page 5138653 "BET FN Planning View"
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
     begin
         //### globale Filter ermitteln und anwenden:
+#pragma warning disable AA0139
         PlanDocFilterMgt_GC.GetFilterValues(IndexFilterArray_G,
                                              DateFilterActivated_G,
                                             DateFilter_G,
                                              QuickAccess_G);
-
+#pragma warning restore AA0139
         PlanFunctions_LC.SetCurrentFiltersToRec(Rec, IndexFilterArray_G, DateFilterActivated_G, DateFilter_G);
     end;
 
@@ -1653,7 +1656,6 @@ page 5138653 "BET FN Planning View"
     var
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
     begin
-
         if PlanFunctions_LC.SetQuickAccessFilter(Rec, QuickAccess_G, Direction_P, IndexFilterArray_G, DateFilter_G) then begin
             Rec.FilterGroup(2);
             SetfilterValues();

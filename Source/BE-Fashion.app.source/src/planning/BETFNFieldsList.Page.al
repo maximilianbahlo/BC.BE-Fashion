@@ -93,10 +93,8 @@ page 5138667 "BET FN Fields List"
         Rec.FilterGroup(2);
         Object_LT.SetFilter("Object ID", Rec.GetFilter(TableNo));
         Rec.FilterGroup(0);
-        if Object_LT.FindFirst() then begin
-            Object_LT.CalcFields("Object Caption");
+        if Object_LT.FindFirst() then
             CurrPage.Caption('Tabelle:   ' + Object_LT."Object Caption");
-        end;
     end;
 }
 

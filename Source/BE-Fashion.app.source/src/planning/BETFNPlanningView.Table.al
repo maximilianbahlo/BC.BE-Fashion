@@ -1318,6 +1318,7 @@ table 5138649 "BET FN Planning View"
         exit;
 
         //### wenn Datumsebene, dann Lager berechnen
+#pragma warning disable AA0136
         if Date <> 0D then begin
             PlanView_LT.Reset();
             PlanView_LT.SetCurrentKey("Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
@@ -1353,6 +1354,7 @@ table 5138649 "BET FN Planning View"
                 until PlanView_LT.Next() = 0;
             end;
         end;
+#pragma warning restore AA0136
     end;
 
     [IntegrationEvent(false, false)]

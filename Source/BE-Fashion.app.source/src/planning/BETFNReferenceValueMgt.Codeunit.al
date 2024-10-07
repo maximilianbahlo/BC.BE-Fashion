@@ -210,7 +210,7 @@ codeunit 5138637 "BET FN Reference Value Mgt"
                 FieldRef_L := RecRef_L.Field(2);
                 pos_L := StrPos(Filtertext_L, FieldRef_L.Caption());
                 if pos_L > 0 then
-                    Filtertext_L := PadStr(Filtertext_L, pos_L - 1);
+                    Filtertext_L := CopyStr(PadStr(Filtertext_L, pos_L - 1), 1, MaxStrLen(Filtertext_L));
 
                 //###########################
                 //### Endbestand Vorjahr: ###
@@ -245,7 +245,7 @@ codeunit 5138637 "BET FN Reference Value Mgt"
                 FieldRef_L := RecRef_L.Field(2);
                 pos_L := StrPos(Filtertext_L, FieldRef_L.Caption());
                 if pos_L > 0 then
-                    Filtertext_L := PadStr(Filtertext_L, pos_L - 1);
+                    Filtertext_L := CopyStr(PadStr(Filtertext_L, pos_L - 1), 1, MaxStrLen(Filtertext_L));
 
                 //### Datumsebene aktiv?
                 Date_LT.Reset();
