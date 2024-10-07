@@ -13,7 +13,7 @@ param (
 $githubPackageName = "AL-Go-9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a"
 
 # wait
-Start-Sleep -Seconds 180
+Start-Sleep -Seconds 240
 
 # read secrets
 $secrets = $env:Secrets | ConvertFrom-Json
