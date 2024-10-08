@@ -29,7 +29,7 @@ New-BcNuGetPackage `
     -appfile $parameters.appsFolder `
     -packageId "{id}" `
     -dependencyIdTemplate "{id}" `
-    -OutFile $archiveDir
+    -destinationFolder $archiveDir
 
 # Push the NuGet package to the NuGet feed
 $package = Get-ChildItem "$archiveDir\*.nupkg" 
