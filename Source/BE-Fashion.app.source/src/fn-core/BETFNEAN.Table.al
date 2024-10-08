@@ -4,19 +4,6 @@
 /// </summary>
 table 5079220 "BET FN EAN"
 {
-    // BEDAV USC 30.07.15 Korrektur in Variant Code - OnValidate
-    // BEDAV USC 14.10.15 - Feld Vendor Colour: Code10 => Code35, TableRealtion geändert
-    //                    - Feld Vendor Colour Description: Text30 => Text50, deutsche Caption geändert
-    //                    - neues Feld Colour Code
-    //                    - neues Feld Statistic Colour Code
-    //                    - diverse Anpassungen an neues Farbdatenmodell
-    // BEDAV THK 29.01.16 - Ticket 600: Löschung von EANs überprüfen
-    // BEDAV SF 22.02.16 Zentrale GetEAN Fkt. GetEAN_FN
-    // BEDAV FD 31.01.17 #656 CaptionClass bei FDim1 .. FDim10
-    // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
-    // beterna CLI 09.12.2018 - Feld 11 Product Group Code im Zuge Upgrade auf BC130 gelöscht
-    // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 5 No. Series
-
     Caption = 'EAN Code';
     DataCaptionFields = "Code", "Item No.";
     DrillDownPageId = "BET FN EAN List";
@@ -40,12 +27,12 @@ table 5079220 "BET FN EAN"
                     exit;
 
                 if Code = '' then begin
-                    FashSetup_GT.Get();
-                    FashSetup_GT.TestField(FashSetup_GT."EAN Codes");
-                    if NoSeries.AreRelated(FashSetup_GT."EAN Codes", CopyStr(xRec."Vendor Item No. 50", 1, 20)) then
+                    BETFNFashionSetup.Get();
+                    BETFNFashionSetup.TestField(BETFNFashionSetup."EAN Codes");
+                    if NoSeries.AreRelated(BETFNFashionSetup."EAN Codes", CopyStr(xRec."Vendor Item No. 50", 1, 20)) then
                         "No. Series" := xRec."No. Series"
                     else
-                        "No. Series" := FashSetup_GT."EAN Codes";
+                        "No. Series" := BETFNFashionSetup."EAN Codes";
                     Code := NoSeries.GetNextNo("No. Series", WorkDate());
                 end;
 
@@ -64,30 +51,26 @@ table 5079220 "BET FN EAN"
             begin
                 GetItem();
 
-                "Item Category Code" := Item_GT."Item Category Code";
-                "Vendor No." := Item_GT."Vendor No.";
+                "Item Category Code" := Item."Item Category Code";
+                "Vendor No." := Item."Vendor No.";
 #pragma warning disable AL0432
-                "Vendor Item No." := CopyStr(Item_GT."Vendor Item No.", 1, MaxStrLen("Vendor Item No."));
+                "Vendor Item No." := CopyStr(Item."Vendor Item No.", 1, MaxStrLen("Vendor Item No."));
 #pragma warning restore AL0432
-                "Vendor Item No. 50" := Item_GT."Vendor Item No.";
-                Description := Item_GT.Description;
-                Season := Item_GT."BET FN Season";
-                "Unit Cost (LCY)" := Item_GT."Standard Cost";
-                Brand := Item_GT."BET FN Brand";
-                if Item_GT."Price Includes VAT" then
-                    "Gross Sales Price (LCY)" := Item_GT."Unit Price";
-
-                // BEDAV USC 14.10.15...
-                ColoursAssigned_GT.SetRange("Item No.", "Item No.");
-                if ColoursAssigned_GT.Find('-') and (ColoursAssigned_GT.Next() = 0) then begin
-                    "Colour Code" := ColoursAssigned_GT."Colour Code";
-                    "Statistic Colour Code" := ColoursAssigned_GT."Statistic Colour Code";
+                "Vendor Item No. 50" := Item."Vendor Item No.";
+                Description := Item.Description;
+                Season := Item."BET FN Season";
+                "Unit Cost (LCY)" := Item."Standard Cost";
+                Brand := Item."BET FN Brand";
+                if Item."Price Includes VAT" then
+                    "Gross Sales Price (LCY)" := Item."Unit Price";
+                BETFNColoursAssigned.SetRange("Item No.", "Item No.");
+                if BETFNColoursAssigned.Find('-') and (BETFNColoursAssigned.Next() = 0) then begin
+                    "Colour Code" := BETFNColoursAssigned."Colour Code";
+                    "Statistic Colour Code" := BETFNColoursAssigned."Statistic Colour Code";
                 end;
-                // ...BEDAV USC 14.10.15
-
-                SizeRunsAssigned_GT.SetRange("Item No.", "Item No.");
-                if SizeRunsAssigned_GT.Find('-') and (SizeRunsAssigned_GT.Next() = 0) then
-                    "Size Run" := SizeRunsAssigned_GT."Size Run";
+                BETFNSizeRunsAssigned.SetRange("Item No.", "Item No.");
+                if BETFNSizeRunsAssigned.Find('-') and (BETFNSizeRunsAssigned.Next() = 0) then
+                    "Size Run" := BETFNSizeRunsAssigned."Size Run";
             end;
         }
         field(3; "Variant Code"; Code[10])
@@ -97,7 +80,7 @@ table 5079220 "BET FN EAN"
 
             trigger OnValidate()
             var
-                ColoursAssigned_LT: Record "BET FN Colours Assigned";
+                BETFNColoursAssigned: Record "BET FN Colours Assigned";
                 ItemVariant: Record "Item Variant";
             begin
                 if "Variant Code" <> '' then
@@ -106,15 +89,13 @@ table 5079220 "BET FN EAN"
                 "Size Run" := ItemVariant."BET FN Size Run";
                 Size := ItemVariant."BET FN Size";
 
-                // BEDAV USC 30.07.15...
-                ColoursAssigned_LT.Reset();
-                ColoursAssigned_LT.SetRange("Item No.", ItemVariant."Item No.");
-                ColoursAssigned_LT.SetRange("Colour Code", ItemVariant."BET FN Colour");
-                if ColoursAssigned_LT.FindFirst() then begin
-                    "Colour Code" := ColoursAssigned_LT."Colour Code";  // BEDAV USC 14.10.15
-                    "Statistic Colour Code" := ColoursAssigned_LT."Statistic Colour Code";  // BEDAV USC 14.10.15
+                BETFNColoursAssigned.Reset();
+                BETFNColoursAssigned.SetRange("Item No.", ItemVariant."Item No.");
+                BETFNColoursAssigned.SetRange("Colour Code", ItemVariant."BET FN Colour");
+                if BETFNColoursAssigned.FindFirst() then begin
+                    "Colour Code" := BETFNColoursAssigned."Colour Code";
+                    "Statistic Colour Code" := BETFNColoursAssigned."Statistic Colour Code";
                 end;
-                // ...BEDAV USC 30.07.15
             end;
         }
         field(4; "Unit of Measure Code"; Code[10])
@@ -210,15 +191,13 @@ table 5079220 "BET FN EAN"
 
             trigger OnValidate()
             var
-                VendorColourAss_LT: Record "BET FN Vendor Colours Assigned";
+                BETFNVendorColoursAssigned: Record "BET FN Vendor Colours Assigned";
             begin
-                // BEDAV USC 14.10.15 ..
                 if "Vendor Colour" = '' then
                     "Vendor Colour Desription" := ''
                 else
-                    if VendorColourAss_LT.Get("Item No.", "Colour Code", "Vendor No.", "Vendor Colour") then
-                        "Vendor Colour Desription" := VendorColourAss_LT."Vendor Colour Description";
-                // .. BEDAV USC 14.10.15
+                    if BETFNVendorColoursAssigned.Get("Item No.", "Colour Code", "Vendor No.", "Vendor Colour") then
+                        "Vendor Colour Desription" := BETFNVendorColoursAssigned."Vendor Colour Description";
             end;
         }
         field(23; "Vendor Name"; Text[100])
@@ -447,10 +426,16 @@ table 5079220 "BET FN EAN"
         field(5079207; Tmp2; Code[10])
         {
             Caption = 'Tmp2';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33947 - field not used';
+            ObsoleteTag = '24.5';
         }
         field(5079225; Tmp; Code[10])
         {
             Caption = 'Tmp';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33947 - field not used';
+            ObsoleteTag = '24.5';
         }
     }
 
@@ -482,12 +467,12 @@ table 5079220 "BET FN EAN"
 
     trigger OnDelete()
     var
-        FashCheckMgt_GC: Codeunit "BET FN Fashion Check Mgt";
-        RecRefToCheck_GTR: RecordRef;
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+        RecordRefToCheck: RecordRef;
     begin
         // BEDAV THK 29.01.16...
-        RecRefToCheck_GTR.GetTable(Rec);
-        FashCheckMgt_GC.CheckDelete(RecRefToCheck_GTR);
+        RecordRefToCheck.GetTable(Rec);
+        BETFNFashionCheckMgt.CheckDelete(RecordRefToCheck);
         // ...BEDAV THK 29.01.16
     end;
 
@@ -516,19 +501,19 @@ table 5079220 "BET FN EAN"
     end;
 
     var
-        ColoursAssigned_GT: Record "BET FN Colours Assigned";
-        EAN2_GT: Record "BET FN EAN";
-        FashSetup_GT: Record "BET FN Fashion Setup";
-        SizeRunsAssigned_GT: Record "BET FN Size Runs Assigned";
-        Item_GT: Record Item;
-        ItemUnitOfMeasure_GT: Record "Item Unit of Measure";
-        CreateEAN_GC: Codeunit "BET FN Create Vrnts And More";
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNEAN: Record "BET FN EAN";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+        Item: Record Item;
+        ItemUnitOfMeasure: Record "Item Unit of Measure";
+        BETFNCreateVrntsAndMore: Codeunit "BET FN Create Vrnts And More";
         NoSeries: Codeunit "No. Series";
 
     local procedure GetItem()
     begin
-        if Item_GT."No." <> "Item No." then
-            Item_GT.Get("Item No.");
+        if Item."No." <> "Item No." then
+            Item.Get("Item No.");
     end;
 
     /// <summary>
@@ -537,12 +522,12 @@ table 5079220 "BET FN EAN"
     procedure GetItemUnitOfMeasure()
     begin
         GetItem();
-        Item_GT.TestField("No.");
-        if (Item_GT."No." <> ItemUnitOfMeasure_GT."Item No.") or
-           ("Unit of Measure Code" <> ItemUnitOfMeasure_GT.Code)
+        Item.TestField("No.");
+        if (Item."No." <> ItemUnitOfMeasure."Item No.") or
+           ("Unit of Measure Code" <> ItemUnitOfMeasure.Code)
         then
-            if not ItemUnitOfMeasure_GT.Get(Item_GT."No.", "Unit of Measure Code") then
-                ItemUnitOfMeasure_GT.Get(Item_GT."No.", Item_GT."Base Unit of Measure");
+            if not ItemUnitOfMeasure.Get(Item."No.", "Unit of Measure Code") then
+                ItemUnitOfMeasure.Get(Item."No.", Item."Base Unit of Measure");
     end;
 
     /// <summary>
@@ -551,13 +536,13 @@ table 5079220 "BET FN EAN"
     /// <returns>Return value of type Boolean.</returns>
     procedure VerifyItem(): Boolean
     var
-        ItemIdent_LT: Record "BET FN EAN";
+        BETFNEAN_LT: Record "BET FN EAN";
     begin
-        ItemIdent_LT.SetCurrentKey("Item No.");
-        ItemIdent_LT.SetRange("Item No.", "Item No.");
-        ItemIdent_LT.SetRange("Variant Code", "Variant Code");
-        ItemIdent_LT.SetRange("Unit of Measure Code", "Unit of Measure Code");
-        if not ItemIdent_LT.IsEmpty() then
+        BETFNEAN_LT.SetCurrentKey("Item No.");
+        BETFNEAN_LT.SetRange("Item No.", "Item No.");
+        BETFNEAN_LT.SetRange("Variant Code", "Variant Code");
+        BETFNEAN_LT.SetRange("Unit of Measure Code", "Unit of Measure Code");
+        if not BETFNEAN_LT.IsEmpty() then
             exit(false)
         else
             exit(true);
@@ -566,23 +551,21 @@ table 5079220 "BET FN EAN"
     /// <summary>
     /// AssistEdit.
     /// </summary>
-    /// <param name="OldEAN_PT">Record "BET FN EAN".</param>
+    /// <param name="OldBETFNEAN">Record "BET FN EAN".</param>
     /// <returns>Return value of type Boolean.</returns>
-    procedure AssistEdit(OldEAN_PT: Record "BET FN EAN"): Boolean
+    procedure AssistEdit(OldBETFNEAN: Record "BET FN EAN"): Boolean
     begin
-        EAN2_GT.Reset();
-        EAN2_GT := Rec;
-        FashSetup_GT.Get();
-        FashSetup_GT.TestField("EAN Codes");
-        if NoSeries.LookupRelatedNoSeries(FashSetup_GT."EAN Codes", CopyStr(OldEAN_PT."Vendor Item No. 50", 1, 20), EAN2_GT."Vendor Item No. 50")
-        then begin
-            FashSetup_GT.Get();
-            FashSetup_GT.TestField("EAN Codes");
-            NoSeries.GetNextNo(EAN2_GT.Code);
-            Rec := EAN2_GT;
+        BETFNEAN.Reset();
+        BETFNEAN := Rec;
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup.TestField("EAN Codes");
+        if NoSeries.LookupRelatedNoSeries(BETFNFashionSetup."EAN Codes", OldBETFNEAN."No. Series", BETFNEAN."No. Series") then begin
+            BETFNFashionSetup.Get();
+            BETFNFashionSetup.TestField("EAN Codes");
+            BETFNEAN.Code := NoSeries.GetNextNo(BETFNFashionSetup."EAN Codes");
+            Rec := BETFNEAN;
             exit(true);
         end;
-
     end;
 
     /// <summary>
@@ -592,34 +575,34 @@ table 5079220 "BET FN EAN"
     var
         EANAlreadyExistsErr: Label 'EAN %1 already exists.', Comment = '%1';
     begin
-        Code := CreateEAN_GC.CreateNewEAN(CopyStr(Code, 1, 12));
-        EAN2_GT.Reset();
-        EAN2_GT.SetRange(EAN2_GT.Code, Code);
-        if EAN2_GT.Find('-') then
+        Code := BETFNCreateVrntsAndMore.CreateNewEAN(CopyStr(Code, 1, 12));
+        BETFNEAN.Reset();
+        BETFNEAN.SetRange(BETFNEAN.Code, Code);
+        if BETFNEAN.Find('-') then
             Error(EANAlreadyExistsErr, Code);
     end;
 
     /// <summary>
     /// GetEAN_FN.
     /// </summary>
-    /// <param name="ItemNo_P">Code[20].</param>
-    /// <param name="ItemVariantCode_P">Code[10].</param>
-    /// <param name="EAN_PT">VAR Record "BET FN EAN".</param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="ItemVariantCode">Code[10].</param>
+    /// <param name="BETFNEAN">VAR Record "BET FN EAN".</param>
     /// <returns>Return value of type Boolean.</returns>
-    procedure GetEAN_FN(ItemNo_P: Code[20]; ItemVariantCode_P: Code[10]; var EAN_PT: Record "BET FN EAN"): Boolean
+    procedure GetEAN_FN(ItemNo: Code[20]; ItemVariantCode: Code[10]; var BETFNEAN: Record "BET FN EAN"): Boolean
     begin
         // BEDAV SF 22.02.16
-        if ItemNo_P = '' then
+        if ItemNo = '' then
             exit(false);
 
-        if ItemVariantCode_P = '' then
+        if ItemVariantCode = '' then
             exit(false);
 
-        EAN_PT.Reset();
-        EAN_PT.SetCurrentKey("Item No.", "Variant Code");
-        EAN_PT.SetRange("Item No.", ItemNo_P);
-        EAN_PT.SetRange("Variant Code", ItemVariantCode_P);
-        if EAN_PT.Find('-') and (EAN_PT.Next() = 0) then
+        BETFNEAN.Reset();
+        BETFNEAN.SetCurrentKey("Item No.", "Variant Code");
+        BETFNEAN.SetRange("Item No.", ItemNo);
+        BETFNEAN.SetRange("Variant Code", ItemVariantCode);
+        if BETFNEAN.Find('-') and (BETFNEAN.Next() = 0) then
             exit(true);
 
         exit(false);
