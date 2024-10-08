@@ -26,7 +26,7 @@ $secrets = $env:Secrets | ConvertFrom-Json
 $azureDevopsArtifactsCredential = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($secrets.AzureDevopsNugetContext )) | ConvertFrom-Json
 
 New-BcNuGetPackage `
-    -appfile $parameters.appsFolder `
+    -appfile "$($parameters.appsFolder).app" ` # we need to add the file type 
     -packageId "AL-GO-{id}" `
     -dependencyIdTemplate "AL-GO-{id}" `
     -destinationFolder $archiveDir
