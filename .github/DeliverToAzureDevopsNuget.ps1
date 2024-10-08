@@ -27,8 +27,8 @@ $azureDevopsArtifactsCredential = [System.Text.Encoding]::UTF8.GetString([System
 
 New-BcNuGetPackage `
     -appfile $parameters.appsFolder `
-    -packageId "{id}" `
-    -dependencyIdTemplate "{id}" `
+    -packageId "AL-GO-{id}" `
+    -dependencyIdTemplate "AL-GO-{id}" `
     -destinationFolder $archiveDir
 
 # Push the NuGet package to the NuGet feed
