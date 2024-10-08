@@ -92,6 +92,7 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
         BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
         Item: Record Item;
         BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
+        IsHandled: Boolean;
     begin
         Item.Get(ItemVariant."Item No.");
         BETFNColoursAssigned.Get(ItemVariant."Item No.", ItemVariant."BET FN Colour");
@@ -125,11 +126,13 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
         BETFNMobileItemInfo."Size Run Description" := CopyStr(ItemVariant."BET FN Size Run" + ' ' + BETFNSizeRunsAssigned.Description, 1, 250);
         BETFNMobileItemInfo."Size Code" := ItemVariant."BET FN Size";
 
-        if Item."BET FN Main Material" <> '' then begin
-            BETFNMaterial.Get(Item."BET FN Main Material");
-            BETFNMobileItemInfo."Material Code" := BETFNMaterial.Code;
-            BETFNMobileItemInfo."Material Description" := CopyStr(BETFNMaterial.Code + ' ' + BETFNMaterial.Description, 1, 100);
-        end;
+        OnBeforeGetMaterial(BETFNMobileItemInfo, Item, IsHandled);
+        if not IsHandled then
+            if Item."BET FN Main Material" <> '' then begin
+                BETFNMaterial.Get(Item."BET FN Main Material");
+                BETFNMobileItemInfo."Material Code" := BETFNMaterial.Code;
+                BETFNMobileItemInfo."Material Description" := CopyStr(BETFNMaterial.Code + ' ' + BETFNMaterial.Description, 1, 100);
+            end;
 
         BETFNMobileItemInfo."Brand Code" := Item."BET FN Brand";
 
@@ -237,5 +240,10 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
         ValueEntry.SetRange("Location Code", BETFNMobileItemInfo."Location Code");
         ValueEntry.CalcSums("Item Ledger Entry Quantity");
         exit(ValueEntry."Item Ledger Entry Quantity");
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetMaterial(var BETFNMobileItemInfo: Record "BET FN Mobile Item Info" temporary; Item: Record Item; var IsHandled: Boolean)
+    begin
     end;
 }
