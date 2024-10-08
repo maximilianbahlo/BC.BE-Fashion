@@ -56,6 +56,7 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
                 Country_LT: Record "Country/Region";
                 ShipMeth_LT: Record "Shipment Method";
                 Vend_LT: Record Vendor;
+                IsHandled: Boolean;
             begin
                 // ,Vendor,Material,Colour,Country,Shipping Method
 
@@ -67,9 +68,13 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
                                 "Description Calculation 1" := Vend_LT.Name;
                             end;
                         "Compare Type"::Material:
-                            if "Compare Code 1" <> '' then begin
-                                Mat_LT.Get("Compare Code 1");
-                                "Description Calculation 1" := Mat_LT.Description;
+                            begin
+                                OnBeforeGetMaterial("Description Calculation 1", "Compare Code 1", Mat_LT, IsHandled);
+                                if not IsHandled then
+                                    if "Compare Code 1" <> '' then begin
+                                        Mat_LT.Get("Compare Code 1");
+                                        "Description Calculation 1" := Mat_LT.Description;
+                                    end;
                             end;
                         "Compare Type"::Colour:
                             if "Compare Code 1" <> '' then begin
@@ -109,6 +114,7 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
                 Country_LT: Record "Country/Region";
                 ShipMeth_LT: Record "Shipment Method";
                 Vend_LT: Record Vendor;
+                IsHandled: Boolean;
             begin
                 // ,Vendor,Material,Colour,Country,Shipping Method
 
@@ -120,9 +126,13 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
                                 "Description Calculation 2" := Vend_LT.Name;
                             end;
                         "Compare Type"::Material:
-                            if "Compare Code 2" <> '' then begin
-                                Mat_LT.Get("Compare Code 2");
-                                "Description Calculation 2" := Mat_LT.Description;
+                            begin
+                                OnBeforeGetMaterial("Description Calculation 2", "Compare Code 2", Mat_LT, IsHandled);
+                                if not IsHandled then
+                                    if "Compare Code 2" <> '' then begin
+                                        Mat_LT.Get("Compare Code 2");
+                                        "Description Calculation 2" := Mat_LT.Description;
+                                    end;
                             end;
                         "Compare Type"::Colour:
                             if "Compare Code 2" <> '' then begin
@@ -162,6 +172,7 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
                 Country_LT: Record "Country/Region";
                 ShipMeth_LT: Record "Shipment Method";
                 Vend_LT: Record Vendor;
+                IsHandled: Boolean;
             begin
                 // ,Vendor,Material,Colour,Country,Shipping Method
 
@@ -173,9 +184,13 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
                                 "Description Calculation 3" := Vend_LT.Name;
                             end;
                         "Compare Type"::Material:
-                            if "Compare Code 3" <> '' then begin
-                                Mat_LT.Get("Compare Code 3");
-                                "Description Calculation 3" := Mat_LT.Description;
+                            begin
+                                OnBeforeGetMaterial("Description Calculation 3", "Compare Code 3", Mat_LT, IsHandled);
+                                if not IsHandled then
+                                    if "Compare Code 3" <> '' then begin
+                                        Mat_LT.Get("Compare Code 3");
+                                        "Description Calculation 3" := Mat_LT.Description;
+                                    end;
                             end;
                         "Compare Type"::Colour:
                             if "Compare Code 3" <> '' then begin
@@ -215,6 +230,7 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
                 Country_LT: Record "Country/Region";
                 ShipMeth_LT: Record "Shipment Method";
                 Vend_LT: Record Vendor;
+                IsHandled: Boolean;
             begin
                 // ,Vendor,Material,Colour,Country,Shipping Method
 
@@ -226,9 +242,13 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
                                 "Description Calculation 4" := Vend_LT.Name;
                             end;
                         "Compare Type"::Material:
-                            if "Compare Code 4" <> '' then begin
-                                Mat_LT.Get("Compare Code 4");
-                                "Description Calculation 4" := Mat_LT.Description;
+                            begin
+                                OnBeforeGetMaterial("Description Calculation 4", "Compare Code 4", Mat_LT, IsHandled);
+                                if not IsHandled then
+                                    if "Compare Code 4" <> '' then begin
+                                        Mat_LT.Get("Compare Code 4");
+                                        "Description Calculation 4" := Mat_LT.Description;
+                                    end;
                             end;
                         "Compare Type"::Colour:
                             if "Compare Code 4" <> '' then begin
@@ -268,6 +288,7 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
                 Country_LT: Record "Country/Region";
                 ShipMeth_LT: Record "Shipment Method";
                 Vend_LT: Record Vendor;
+                IsHandled: Boolean;
             begin
                 // ,Vendor,Material,Colour,Country,Shipping Method
 
@@ -279,9 +300,13 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
                                 "Description Calculation 5" := Vend_LT.Name;
                             end;
                         "Compare Type"::Material:
-                            if "Compare Code 5" <> '' then begin
-                                Mat_LT.Get("Compare Code 5");
-                                "Description Calculation 5" := Mat_LT.Description;
+                            begin
+                                OnBeforeGetMaterial("Description Calculation 5", "Compare Code 5", Mat_LT, IsHandled);
+                                if not IsHandled then
+                                    if "Compare Code 5" <> '' then begin
+                                        Mat_LT.Get("Compare Code 5");
+                                        "Description Calculation 5" := Mat_LT.Description;
+                                    end;
                             end;
                         "Compare Type"::Colour:
                             if "Compare Code 5" <> '' then begin
@@ -349,6 +374,11 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
         RenameNotAllowedErr: Label 'Rename not allowed.';
     begin
         Error(RenameNotAllowedErr);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetMaterial(var DescriptionCalculation: Text[100]; CompareCode: Code[20]; Material: Record "BET FN Material"; var IsHandled: Boolean)
+    begin
     end;
 }
 
