@@ -79,10 +79,10 @@ table 5138666 "BET FN Calculation Header"
                 CalculationActiveErr: Label 'Calculation %1 is active. Each modell can only have one active calculation.', Comment = '%1';
                 IsHandled: Boolean;
             begin
-                OnBeforeValidateStatusChange(Rec,xRec,IsHandled);
+                OnBeforeValidateStatusChange(Rec, xRec, IsHandled);
                 if IsHandled then
                     exit;
-                    
+
                 if (xRec.Status <> Status) then
                     if (Status = Status::Active) then begin
                         CalcHeader_LT.Reset();
@@ -136,6 +136,7 @@ table 5138666 "BET FN Calculation Header"
                 Country_LT: Record "Country/Region";
                 ShipMeth_LT: Record "Shipment Method";
                 Vend_LT: Record Vendor;
+                IsHandled: Boolean;
             begin
                 // ,Vendor,Material,Colour,Country,Shipping Method
 
@@ -148,10 +149,13 @@ table 5138666 "BET FN Calculation Header"
                                 "Description Calculation 1" := Vend_LT.Name;
                             end;
                         "Compare Type"::Material:
-
-                            if "Compare Code 1" <> '' then begin
-                                Mat_LT.Get("Compare Code 1");
-                                "Description Calculation 1" := Mat_LT.Description;
+                            begin
+                                OnBeforeGetMaterial("Description Calculation 1", "Compare Code 1", Mat_LT, IsHandled);
+                                if not IsHandled then
+                                    if "Compare Code 1" <> '' then begin
+                                        Mat_LT.Get("Compare Code 1");
+                                        "Description Calculation 1" := Mat_LT.Description;
+                                    end;
                             end;
                         "Compare Type"::Colour:
 
@@ -194,6 +198,7 @@ table 5138666 "BET FN Calculation Header"
                 Country_LT: Record "Country/Region";
                 ShipMeth_LT: Record "Shipment Method";
                 Vend_LT: Record Vendor;
+                IsHandled: Boolean;
             begin
                 // ,Vendor,Material,Colour,Country,Shipping Method
 
@@ -206,10 +211,13 @@ table 5138666 "BET FN Calculation Header"
                                 "Description Calculation 2" := Vend_LT.Name;
                             end;
                         "Compare Type"::Material:
-
-                            if "Compare Code 2" <> '' then begin
-                                Mat_LT.Get("Compare Code 2");
-                                "Description Calculation 2" := Mat_LT.Description;
+                            begin
+                                OnBeforeGetMaterial("Description Calculation 2", "Compare Code 2", Mat_LT, IsHandled);
+                                if not IsHandled then
+                                    if "Compare Code 2" <> '' then begin
+                                        Mat_LT.Get("Compare Code 2");
+                                        "Description Calculation 2" := Mat_LT.Description;
+                                    end;
                             end;
                         "Compare Type"::Colour:
 
@@ -252,6 +260,7 @@ table 5138666 "BET FN Calculation Header"
                 Country_LT: Record "Country/Region";
                 ShipMeth_LT: Record "Shipment Method";
                 Vend_LT: Record Vendor;
+                IsHandled: Boolean;
             begin
                 // ,Vendor,Material,Colour,Country,Shipping Method
 
@@ -264,10 +273,13 @@ table 5138666 "BET FN Calculation Header"
                                 "Description Calculation 3" := Vend_LT.Name;
                             end;
                         "Compare Type"::Material:
-
-                            if "Compare Code 3" <> '' then begin
-                                Mat_LT.Get("Compare Code 3");
-                                "Description Calculation 3" := Mat_LT.Description;
+                            begin
+                                OnBeforeGetMaterial("Description Calculation 3", "Compare Code 3", Mat_LT, IsHandled);
+                                if not IsHandled then
+                                    if "Compare Code 3" <> '' then begin
+                                        Mat_LT.Get("Compare Code 3");
+                                        "Description Calculation 3" := Mat_LT.Description;
+                                    end;
                             end;
                         "Compare Type"::Colour:
 
@@ -310,6 +322,7 @@ table 5138666 "BET FN Calculation Header"
                 Country_LT: Record "Country/Region";
                 ShipMeth_LT: Record "Shipment Method";
                 Vend_LT: Record Vendor;
+                IsHandled: Boolean;
             begin
                 // ,Vendor,Material,Colour,Country,Shipping Method
 
@@ -322,10 +335,13 @@ table 5138666 "BET FN Calculation Header"
                                 "Description Calculation 4" := Vend_LT.Name;
                             end;
                         "Compare Type"::Material:
-
-                            if "Compare Code 4" <> '' then begin
-                                Mat_LT.Get("Compare Code 4");
-                                "Description Calculation 4" := Mat_LT.Description;
+                            begin
+                                OnBeforeGetMaterial("Description Calculation 4", "Compare Code 4", Mat_LT, IsHandled);
+                                if not IsHandled then
+                                    if "Compare Code 4" <> '' then begin
+                                        Mat_LT.Get("Compare Code 4");
+                                        "Description Calculation 4" := Mat_LT.Description;
+                                    end;
                             end;
                         "Compare Type"::Colour:
 
@@ -368,6 +384,7 @@ table 5138666 "BET FN Calculation Header"
                 Country_LT: Record "Country/Region";
                 ShipMeth_LT: Record "Shipment Method";
                 Vend_LT: Record Vendor;
+                IsHandled: Boolean;
             begin
                 // ,Vendor,Material,Colour,Country,Shipping Method
 
@@ -380,10 +397,13 @@ table 5138666 "BET FN Calculation Header"
                                 "Description Calculation 5" := Vend_LT.Name;
                             end;
                         "Compare Type"::Material:
-
-                            if "Compare Code 5" <> '' then begin
-                                Mat_LT.Get("Compare Code 5");
-                                "Description Calculation 5" := Mat_LT.Description;
+                            begin
+                                OnBeforeGetMaterial("Description Calculation 5", "Compare Code 5", Mat_LT, IsHandled);
+                                if not IsHandled then
+                                    if "Compare Code 5" <> '' then begin
+                                        Mat_LT.Get("Compare Code 5");
+                                        "Description Calculation 5" := Mat_LT.Description;
+                                    end;
                             end;
                         "Compare Type"::Colour:
 
@@ -673,6 +693,11 @@ table 5138666 "BET FN Calculation Header"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateStatusChange(var FNCalculationHeader: Record "BET FN Calculation Header"; xFNCalculationHeader: Record "BET FN Calculation Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetMaterial(var DescriptionCalculation: Text[100]; CompareCode: Code[20]; Material: Record "BET FN Material"; var IsHandled: Boolean)
     begin
     end;
 }
