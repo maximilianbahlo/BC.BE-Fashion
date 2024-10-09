@@ -146,6 +146,10 @@ page 5232650 "BET FN BE Warehouse Setup"
                 {
                     ToolTip = 'Specifies that a sound feedback should appear after scanning.';
                 }
+                field("Skip SumWhseRegDocument"; Rec."Skip SumWhseRegDocument")
+                {
+                    ToolTip = 'Specifies the value of the Skip Summarize Whse. Registered Document field.', Comment = '%';
+                }
                 group(Single)
                 {
                     Caption = 'Single';

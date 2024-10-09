@@ -80,8 +80,12 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
 
     local procedure ExistsRegisteredDocument(var WhseActivityHeader_PT: Record "Warehouse Activity Header"; var IsHandled_P: Boolean; var RegisteredWhseActivityHdr_PT: Record "Registered Whse. Activity Hdr."; var RegisteredInvtMovementHdr_PT: Record "Registered Invt. Movement Hdr.")
     var
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         InsertNewHeader_L: Boolean;
     begin
+        if BETFNBEWarehouseSetup.get() then
+            if BETFNBEWarehouseSetup."Skip SumWhseRegDocument" then
+                exit;
         //für einen Komm Beleg nur einen registrierten Beleg generieren!
         //Wenn für den Komm Beleg bereits ein registrierter Beleg existiert, dann auf isHandled = ja stellen, dann wird keiner mehr erstellt
         if WhseActivityHeader_PT.Type = WhseActivityHeader_PT.Type::"Invt. Movement" then begin
@@ -105,8 +109,12 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
     local procedure FindLastRegisteredActLine(var RegisteredWhseActivityLine_PT: Record "Registered Whse. Activity Line")
     var
         RegisteredWhseActivityLine_LT: Record "Registered Whse. Activity Line";
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         LineNo_L: Integer;
     begin
+        if BETFNBEWarehouseSetup.get() then
+            if BETFNBEWarehouseSetup."Skip SumWhseRegDocument" then
+                exit;
         LineNo_L := 10000;
         RegisteredWhseActivityLine_LT.Reset();
         RegisteredWhseActivityLine_LT.SetRange("No.", RegisteredWhseActivityLine_PT."No.");
@@ -119,8 +127,12 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
     local procedure FindLastRegisteredInvtMovementLine(var RegisteredInvtMovementLine_PT: Record "Registered Invt. Movement Line")
     var
         RegisteredInvtMovementLine_LT: Record "Registered Invt. Movement Line";
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         LineNo_L: Integer;
     begin
+        if BETFNBEWarehouseSetup.get() then
+            if BETFNBEWarehouseSetup."Skip SumWhseRegDocument" then
+                exit;
         LineNo_L := 10000;
         RegisteredInvtMovementLine_LT.Reset();
         RegisteredInvtMovementLine_LT.SetRange("No.", RegisteredInvtMovementLine_PT."No.");
@@ -131,7 +143,12 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
     end;
 
     local procedure SetRegisteringNoFromLast(var WarehouseActivityHeader: Record "Warehouse Activity Header")
+    var
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
+        if BETFNBEWarehouseSetup.get() then
+            if BETFNBEWarehouseSetup."Skip SumWhseRegDocument" then
+                exit;
         // beterna SFI 16.04.20
         if WarehouseActivityHeader."Last Registering No." <> '' then
             WarehouseActivityHeader."Registering No." := WarehouseActivityHeader."Last Registering No.";

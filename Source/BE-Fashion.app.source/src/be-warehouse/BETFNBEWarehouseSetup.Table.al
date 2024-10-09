@@ -315,6 +315,11 @@ table 5232650 "BET FN BE Warehouse Setup"
             Caption = 'MDE Error as Confirm';
         }
 
+        field(609; "Skip SumWhseRegDocument"; Boolean)
+        {
+            Caption = 'Skip Summarize Whse. Registered Document';
+        }
+
         #endregion [pmde]
     }
 
