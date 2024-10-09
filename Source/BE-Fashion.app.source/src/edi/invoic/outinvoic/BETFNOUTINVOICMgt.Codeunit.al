@@ -1992,6 +1992,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
         SalesShipmentLine_LT: Record "Sales Shipment Line";
+        TempReturnReceiptLine: Record "Return Receipt Line" temporary;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         IsHandled: Boolean;
     begin
@@ -2046,6 +2047,13 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                     ShipmentNo_P := SalesCrMemoLine_LT."Return Receipt No.";
                     if ReturnReceiptLine_LT.Get(SalesCrMemoLine_LT."Return Receipt No.", SalesCrMemoLine_LT."Return Receipt Line No.") then
                         ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(ReturnReceiptLine_LT."Shipment Date");
+                    if ShipmentNo_P = '' then begin
+                        SalesCrMemoLine_LT.GetReturnRcptLines(TempReturnReceiptLine);
+                        if TempReturnReceiptLine.FindFirst() then begin
+                            ShipmentNo_P := TempReturnReceiptLine."Document No.";
+                            ShipmentDate_P := EDIMgt_LC.ConvertInternalDate(TempReturnReceiptLine."Shipment Date");
+                        end;
+                    end;
                     /*statt:
                     ReturnReceiptLine_LT.Get(SalesCrMemoLine_LT."Return Receipt No.",SalesCrMemoLine_LT."Return Receipt Line No.");
                     ShipmentNo_P := ReturnReceiptLine_LT."Document No.";
