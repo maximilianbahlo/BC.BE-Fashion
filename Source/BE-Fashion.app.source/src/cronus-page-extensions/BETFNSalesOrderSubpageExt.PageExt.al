@@ -543,7 +543,9 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             //...BEDAV LT 20.04.15
             repeat
                 DialogMgt_LC.UpdateDialog(50); //BEDAV LT 20.04.15
-                SalesLine2_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.", SalesLine_LT."Line No.");// Fashion beterna SFI 06.07.18 alle nachfolgenden Variablen von SalesLine_LT auf SalesLine2_LT
+                SalesLine2_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.", SalesLine_LT."Line No.");
+                BETFNOnCancelSelectedLineAfterSalesLine2Get(SalesHeader_LT, SalesLine2_LT, IsCancel_P);
+                // Fashion beterna SFI 06.07.18 alle nachfolgenden Variablen von SalesLine_LT auf SalesLine2_LT
                 if IsCancel_P then begin
                     SalesLine2_LT.Validate("BET FN Canceled", true);
                     if SalesLine2_LT."BET FN Canceled Quantity" > 0 then //BEDAV LT 20.04.15
@@ -552,8 +554,8 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     SalesLine2_LT.Validate("BET FN Canceled", false);
                     SalesLine2_LT."BET FN Cancel Reason Code" := '';
                 end;
-
                 SalesLine2_LT.Modify();
+                BETFNOnCancelSelectedLineAfterSalesLine2Modify(SalesHeader_LT, SalesLine2_LT, IsCancel_P);
             until SalesLine_LT.Next() = 0;
             DialogMgt_LC.CloseDialog();  //BEDAV 20.04.15
         end;
@@ -641,4 +643,17 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
     local procedure BETFNOnCancelSelectedLinesBeforeSlsHdrTestStatusOpen(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; IsCancel: Boolean)
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnCancelSelectedLineAfterSalesLine2Modify(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; IsCancel: boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnCancelSelectedLineAfterSalesLine2Get(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; IsCancel: boolean)
+    begin
+    end;
+
+
+
 }
