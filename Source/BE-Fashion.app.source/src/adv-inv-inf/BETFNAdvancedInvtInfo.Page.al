@@ -541,7 +541,9 @@ page 5407625 "BET FN Advanced Invt Info"
         if FilterSetGlobal then
             CallCreation()
         else begin
+#pragma warning disable AA0139
             OnBeforeSetLocationFilter(LocationFilterGlobal, Ishandled);
+#pragma warning restore AA0139
             if not IsHandled then
                 if LocationFilterGlobal = '' then
                     BETFNAdvancedInvtInfoMgtGlobal.SetLocationFilter(LocationFilterGlobal);

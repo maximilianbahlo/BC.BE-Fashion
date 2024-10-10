@@ -54,7 +54,9 @@ table 5407837 "BET FN Collective Inv Lt Hdr"
             begin
                 CheckIfLineExists(Rec, true);
 
-                FilterTokens_LC.MakeDateFilter("Date Filter");  //beterna CLI 07.12.18
+#pragma warning disable AA0139
+                FilterTokens_LC.MakeDateFilter("Date Filter");
+#pragma warning restore AA0139
                 Date_LT.SetRange("Period Type", Date_LT."Period Type"::Date);
                 Date_LT.SetFilter("Period Start", "Date Filter");
                 "Date Filter" := CopyStr(Date_LT.GetFilter("Period Start"), 1, MaxStrLen("Date Filter"));

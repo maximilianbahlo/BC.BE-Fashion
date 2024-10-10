@@ -41,7 +41,7 @@ codeunit 5407511 "BET FN Top Ten Items Chart Mgt"
             DrillDownOtherItemList();
     end;
 
-    local procedure CalcTopTenSalesItems(var ItemDescription_P: array[11] of Text[50]; var SalesLCY_P: array[11] of Decimal)
+    local procedure CalcTopTenSalesItems(var ItemDescription_P: array[11] of Text[100]; var SalesLCY_P: array[11] of Decimal)
     var
         Item_LT: Record Item;
         ColumnIndex_L: Integer;
