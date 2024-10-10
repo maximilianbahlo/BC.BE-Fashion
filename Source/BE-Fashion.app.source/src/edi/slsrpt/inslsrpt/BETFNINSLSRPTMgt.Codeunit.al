@@ -1502,6 +1502,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         GLSetup_LT: Record "General Ledger Setup";
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
+        Customer_LT: Record "Customer";
     begin
         INSLSRPTHeader_LT.Get(INSLSRPTLine_PT."Document No.");
         GLSetup_LT.Get();
@@ -1568,6 +1569,15 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
         INSLSRPTStatisticEntry_PT."Sell-to Customer No." := INSLSRPTLine_PT."Sell-to Customer No.";
         INSLSRPTStatisticEntry_PT."Bill-to Customer No." := INSLSRPTLine_PT."Bill-to Customer No.";
+
+
+        if Customer_LT.GET(INSLSRPTStatisticEntry_PT."Sell-to Customer No.") then begin
+            if Customer_LT."BET FN Transfer Customer" then
+                INSLSRPTStatisticEntry_PT."Location Code" := Customer_LT."BET FN Transfer Cust Loc Code";
+            if Customer_LT."BET FN Shadow Loc Customer" then
+                INSLSRPTStatisticEntry_PT."Location Code" := Customer_LT."BET FN Shadow Location Code";
+        end;
+
         OnAfterFillStatisticEntry(INSLSRPTStatisticEntry_PT, INSLSRPTLine_PT, NextEntryNo_P, ItemVariant_LT);
     end;
 
