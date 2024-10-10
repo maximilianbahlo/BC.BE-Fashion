@@ -152,7 +152,7 @@ page 5594120 "BET FN Restacking Col. To-Loca"
                 Caption = 'Functions';
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Functions Group';
-                ObsoleteTag = '21.4';
+                ObsoleteTag = '24.0';
 #pragma warning disable AW0014
                 Visible = false;
 #pragma warning restore AW0014
@@ -164,7 +164,7 @@ page 5594120 "BET FN Restacking Col. To-Loca"
                     ToolTip = 'Update sales rate & sequence.';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action UpdateSalesRateSequence2';
-                    ObsoleteTag = '21.4';
+                    ObsoleteTag = '24.0';
                     Visible = false;
                     Enabled = false;
 

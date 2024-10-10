@@ -112,7 +112,7 @@ page 5407726 "BET FN MDE Picking Stats Info"
                 Image = WarehouseRegisters;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Positions';
-                ObsoleteTag = '21.4';
+                ObsoleteTag = '24.0';
                 Visible = false;
                 Enabled = false;
 

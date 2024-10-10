@@ -26,18 +26,6 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
         }
-        field(5232655; "BET FN Transport Medium Desc"; Text[30])
-        {
-
-            CalcFormula = lookup("BET FN Transport Medium".Description where(Code = field("BET FN Transport Medium")));
-            Caption = 'Transport Medium Description';
-            Description = 'FN MDE';
-            Editable = false;
-            FieldClass = FlowField;
-            ObsoleteState = Removed;
-            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-            ObsoleteTag = '21.1';
-        }
         field(5232656; "BET FN Warehouse Status"; Option)
         {
             DataClassification = CustomerContent;
@@ -45,19 +33,6 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
             Description = 'FN MDE';
             OptionCaption = ' ,Released for De-Stacking';
             OptionMembers = " ","Released for De-Stacking";
-            ObsoleteState = Removed;
-            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-            ObsoleteTag = '21.1';
-        }
-        field(5232657; "BET FN No Of Whse Activ Rqsts"; Integer)
-        {
-            BlankZero = true;
-            CalcFormula = count("BET FN Regd Whse Activ Rqst" where("Activity Type" = field(Type),
-                                                                        "No." = field("No.")));
-            Caption = 'No. of Whse. Activity Requests';
-            Description = 'FN MDE';
-            Editable = false;
-            FieldClass = FlowField;
             ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
@@ -108,17 +83,6 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
             AccessByPermission = tabledata "Warehouse Source Filter" = R;
             Caption = 'Pick to Bin Code';
             TableRelation = Bin.Code where("Location Code" = field("Location Code"));
-        }
-        field(5407528; "BET FN No Of 2MP Whse Shpt Doc"; Integer)
-        {
-            BlankZero = true;
-            CalcFormula = count("Warehouse Shipment Header" where("BET FN 2MP Whse Activ Doc" = field("Whse. Activity No.")));
-            Caption = 'No. of 2. Step Whse. Shpt. Doc';
-            Editable = false;
-            FieldClass = FlowField;
-            ObsoleteState = Removed;
-            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-            ObsoleteTag = '21.1';
         }
         #region [pmde]
         field(5407530; "BET FN Picking Type"; Option)

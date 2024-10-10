@@ -69,7 +69,7 @@ page 5594121 "BET FN Restacking Qty. Stat."
                     ToolTip = 'Edit Quantities.';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action EditQuantities2';
-                    ObsoleteTag = '21.4';
+                    ObsoleteTag = '24.0';
                     Visible = false;
                     Enabled = false;
 

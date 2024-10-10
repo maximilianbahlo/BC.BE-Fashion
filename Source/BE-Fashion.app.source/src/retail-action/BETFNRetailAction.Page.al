@@ -341,7 +341,7 @@ page 5079257 "BET FN Retail Action"
                     Image = ResetStatus;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Reset Status';
-                    ObsoleteTag = '21.4';
+                    ObsoleteTag = '24.0';
                     Visible = false;
                     Enabled = false;
 

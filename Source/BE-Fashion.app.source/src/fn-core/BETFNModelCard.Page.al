@@ -795,7 +795,7 @@ page 5138671 "BET FN Model Card"
                     Enabled = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#15365 Pending removal - action will be removed in future.';
-                    ObsoleteTag = '21.1';
+                    ObsoleteTag = '24.0';
 
                     trigger OnAction()
                     begin

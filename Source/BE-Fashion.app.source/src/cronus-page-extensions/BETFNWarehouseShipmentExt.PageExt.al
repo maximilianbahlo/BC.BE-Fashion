@@ -222,52 +222,23 @@ pageextension 5079235 "BET FN Warehouse Shipment Ext" extends "Warehouse Shipmen
             group("BET FN 1 Step Multipicking")
             {
                 Caption = '1 Step Multipicking';
-                field("BET FN 1MP Document No"; Rec."BET FN 1MP Document No")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the "1 Step Multip. Doc. No.".';
-                    Editable = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-                    ObsoleteTag = '21.1';
-                }
+                ObsoleteState = Pending;
+                ObsoleteReason = '#34101 Pending removal - group will be removed in future.';
+                ObsoleteTag = '24.5';
+                Visible = false;
+                Enabled = false;
             }
             group("BET FN 2 Step Multipicking")
             {
                 Caption = '2 Step Multipicking';
-                field("BET FN 2MP Whse Activ Doc"; Rec."BET FN 2MP Whse Activ Doc")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the "2 Step Multip. Whse. Act. Doc.".';
-                    Editable = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-                    ObsoleteTag = '21.1';
-                }
-                field("BET FN 2MP Pstd Whse Activ Doc"; Rec."BET FN 2MP Pstd Whse Activ Doc")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the "2 Step Multip. P. W. Act. Doc.".';
-                    Editable = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-                    ObsoleteTag = '21.1';
-                }
-                field("BET FN 2MP Pick From Bin"; Rec."BET FN 2MP Pick From Bin")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the "2 Step Multip. Pick From Bin".';
-                    Editable = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-                    ObsoleteTag = '21.1';
-                }
+                ObsoleteState = Pending;
+                ObsoleteReason = '#34101 Pending removal - group will be removed in future.';
+                ObsoleteTag = '24.5';
+                Visible = false;
+                Enabled = false;
             }
         }
+
 
         addafter(Shipping)
         {

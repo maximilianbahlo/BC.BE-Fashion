@@ -109,7 +109,7 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
                 Enabled = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#20204 Pending removal - action will be removed in future updates';
-                ObsoleteTag = '21.4';
+                ObsoleteTag = '24.0';
             }
         }
         area(Promoted)

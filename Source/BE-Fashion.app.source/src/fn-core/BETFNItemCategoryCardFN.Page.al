@@ -159,7 +159,7 @@ page 5079410 "BET FN Item Category Card FN"
                 Caption = 'Hierarchie';
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Hierarchy Group';
-                ObsoleteTag = '21.4';
+                ObsoleteTag = '24.0';
 #pragma warning disable AW0014
                 Visible = false;
 #pragma warning restore AW0014
@@ -171,7 +171,7 @@ page 5079410 "BET FN Item Category Card FN"
                     Image = Hierarchy;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action &Hierarchy2';
-                    ObsoleteTag = '21.4';
+                    ObsoleteTag = '24.0';
                     Visible = false;
                     Enabled = false;
 

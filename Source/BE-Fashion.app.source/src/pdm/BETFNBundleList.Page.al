@@ -309,7 +309,7 @@ page 5079318 "BET FN Bundle List"
                     Image = Statistics;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Statistics Group';
-                    ObsoleteTag = '21.4';
+                    ObsoleteTag = '24.0';
 #pragma warning disable AW0014
                     Visible = false;
 #pragma warning restore AW0014
@@ -322,7 +322,7 @@ page 5079318 "BET FN Bundle List"
                         ShortcutKey = 'F7';
                         ObsoleteState = Pending;
                         ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Statistics2';
-                        ObsoleteTag = '21.4';
+                        ObsoleteTag = '24.0';
                         Visible = false;
                         Enabled = false;
 
@@ -341,7 +341,7 @@ page 5079318 "BET FN Bundle List"
                         Image = EntryStatistics;
                         ObsoleteState = Pending;
                         ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Entry Statistics2';
-                        ObsoleteTag = '21.4';
+                        ObsoleteTag = '24.0';
                         Visible = false;
                         Enabled = false;
                         RunObject = page "Item Entry Statistics";
@@ -360,7 +360,7 @@ page 5079318 "BET FN Bundle List"
                         Image = Turnover;
                         ObsoleteState = Pending;
                         ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action T&urnover2';
-                        ObsoleteTag = '21.4';
+                        ObsoleteTag = '24.0';
                         Visible = false;
                         Enabled = false;
                         RunObject = page "Item Turnover";

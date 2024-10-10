@@ -367,7 +367,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                     RunPageLink = "No." = field("Item No.");
                     ObsoleteState = Pending;
                     ObsoleteReason = '#21336 Pending removal - field will be removed in future updates';
-                    ObsoleteTag = '21.3';
+                    ObsoleteTag = '24.0';
                 }
                 action("Item Card2")
                 {

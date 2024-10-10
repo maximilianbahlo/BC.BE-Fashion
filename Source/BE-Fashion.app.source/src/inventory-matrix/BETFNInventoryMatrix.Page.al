@@ -652,7 +652,7 @@ page 5079316 "BET FN Inventory Matrix"
                 Image = Copy;
                 ObsoleteState = Pending;
                 ObsoleteReason = 'Replaced by new action Copy Keep in Stock Qties.';
-                ObsoleteTag = '21.5';
+                ObsoleteTag = '24.0';
 
                 trigger OnAction()
                 begin

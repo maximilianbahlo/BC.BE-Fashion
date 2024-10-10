@@ -148,7 +148,7 @@ page 5079242 "BET FN Item Category Tree List"
                 Caption = 'Item Category';
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Item Category Group';
-                ObsoleteTag = '21.4';
+                ObsoleteTag = '24.0';
 #pragma warning disable AW0014
                 Visible = false;
 #pragma warning restore AW0014
@@ -161,7 +161,7 @@ page 5079242 "BET FN Item Category Tree List"
                     Image = ShowMatrix;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Size Runs2';
-                    ObsoleteTag = '21.4';
+                    ObsoleteTag = '24.0';
                     Visible = false;
                     Enabled = false;
                     RunObject = page "BET FN Item Category Size Runs";
@@ -174,7 +174,7 @@ page 5079242 "BET FN Item Category Tree List"
                     Image = Shipment;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Vendors2';
-                    ObsoleteTag = '21.4';
+                    ObsoleteTag = '24.0';
                     Visible = false;
                     Enabled = false;
                     RunObject = page "BET FN Item Category Vendor";

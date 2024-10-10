@@ -11,7 +11,7 @@ tableextension 5407849 "BET FN Contact Ext" extends Contact
     fields
     {
         #region FN CRM
-        field(5079203; "BET FN Salesperson"; Boolean)
+                field(5079203; "BET FN Salesperson"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Salesperson';

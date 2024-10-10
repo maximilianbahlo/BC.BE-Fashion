@@ -58,7 +58,7 @@ page 5079243 "BET FN Division"
                 Caption = 'Hierarchie';
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Hierarchy Group';
-                ObsoleteTag = '21.4';
+                ObsoleteTag = '24.0';
 #pragma warning disable AW0014
                 Visible = false;
 #pragma warning restore AW0014
@@ -70,7 +70,7 @@ page 5079243 "BET FN Division"
                     Image = Hierarchy;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action &Hierarchy2';
-                    ObsoleteTag = '21.4';
+                    ObsoleteTag = '24.0';
                     Visible = false;
                     Enabled = false;
 
@@ -90,7 +90,7 @@ page 5079243 "BET FN Division"
                     ToolTip = 'Inventory Valuation';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action InventoryValuation2';
-                    ObsoleteTag = '21.4';
+                    ObsoleteTag = '24.0';
                     Visible = false;
                     Enabled = false;
                     RunObject = page "BET FN Inventory Val. Ind. Lev";

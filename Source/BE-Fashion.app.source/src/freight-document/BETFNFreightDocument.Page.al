@@ -364,7 +364,7 @@ page 5079332 "BET FN Freight Document"
                 Image = ReleaseDoc;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Release Group';
-                ObsoleteTag = '21.4';
+                ObsoleteTag = '24.0';
                 Enabled = false;
                 action(Release)
                 {
@@ -375,7 +375,7 @@ page 5079332 "BET FN Freight Document"
                     ShortcutKey = 'Ctrl+F9';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Release2';
-                    ObsoleteTag = '21.4';
+                    ObsoleteTag = '24.0';
                     Visible = false;
                     Enabled = false;
                     trigger OnAction()
@@ -393,7 +393,7 @@ page 5079332 "BET FN Freight Document"
                     Image = ReOpen;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Re&open2';
-                    ObsoleteTag = '21.4';
+                    ObsoleteTag = '24.0';
                     Visible = false;
                     Enabled = false;
                     trigger OnAction()

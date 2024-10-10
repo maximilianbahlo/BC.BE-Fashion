@@ -429,7 +429,7 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 ToolTip = 'Create a warehouse receipt to start a receive and put-away process according to an advanced warehouse configuration.';
                 ObsoleteState = Pending;
                 ObsoleteReason = '#24274 - Pending removal - action will be replaced in the future';
-                ObsoleteTag = '21.5';
+                ObsoleteTag = '24.0';
                 Visible = false;
                 Enabled = false;
 

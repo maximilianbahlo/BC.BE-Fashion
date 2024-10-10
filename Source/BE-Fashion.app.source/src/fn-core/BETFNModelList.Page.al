@@ -4,13 +4,6 @@
 /// </summary>
 page 5138689 "BET FN Model List"
 {
-    // Fashion TB (Textbausteine)
-    // BEDAV DAN 15.04.2014 Anpassung für [fashion-documents]
-    // BEDAV LT 02.03.16 Lagerplatzinhalte
-    // BEDAV DAN 11.11.16 Bild umgestellt auf Page Item Picture Part
-    // beterna DAN 27.07.17 #896 Überarbeitung FN-Dokumentverwaltung - Anzeige Artikel- oder Farbbild
-    // beterna KWE 26.07.2019 - Create &EAN Numbers.OnAction() ItemFunctions_LC verwendet
-
     ApplicationArea = All;
     Caption = 'Models';
     CardPageId = "BET FN Model Card";
@@ -470,7 +463,7 @@ page 5138689 "BET FN Model List"
                     Enabled = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#15365 Pending removal - action will be removed in future.';
-                    ObsoleteTag = '21.1';
+                    ObsoleteTag = '24.0';
 
                     trigger OnAction()
                     begin

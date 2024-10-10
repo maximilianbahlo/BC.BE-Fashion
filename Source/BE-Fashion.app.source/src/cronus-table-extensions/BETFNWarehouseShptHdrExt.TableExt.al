@@ -4,40 +4,6 @@
 /// </summary>
 tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipment Header"
 {
-
-    // Fashion FK,MDE,SAL,WHS
-    // 
-    // BEDAV USC 15.10.14 Fehler in Fkt. FillWhseShpmtHeaderFieldsTrans_FN korrigiert
-    // BEDAV USC 17.10.14 Performanceoptimierung in Fkt. CalcDeliveryStatus_FN vorgenommen
-    // BEDAV LT 27.04.15 Field 5407517; FillWhseShpmtHeaderFields_FN
-    // BEDAV SF 26.02.16 DeleteWhseShipFreightCost_FN  + Aufruf Delete Trigger
-    // BEDAV MDE FL 09.03.16 Feld  5407518 "MDE Sorting Sequence" --> FN BEDAV MDE FL 09.03.16 --> nur in Temp. Fkt. verwenden!!!
-    //                             Key "MDE Sorting Sequence"
-    // Fashion WHS 14.03.16 Fkt. GetPickingZone(rec);
-    // BEDAV SF 15.03.16 new fields 5079300..5079307, Vorauszahlung
-    // BEDAV FL 24.06.15 Feld 5079201, inkl. Zuweisung
-    // BEDAV FL 29.03.16 Fkt. GetAddInfoCommentsForWeightPage
-    // BEDAV CLI 06.04.16 Prüfung Lagermitarbeiter
-    // FN WHS Multipicking 2 Step FL 08.04.16 Felder 5407523f
-    // BEDAV FL 26.04.16 Felder vom WA auf das Paket vererben
-    // BEDAV DAN 17.11.16 Feld 5407519 Shipping Agent Name Feldlänge 30 -> 50
-    // BEDAV FD 26.01.17 Field 5407528 Customer Block Reason Code
-    //                   Field 5407529 Customer Block Reason Descript
-    // BEDAV FD 30.01.17 Kommentierung bei Feld 5407529 korrigiert
-    // beterna CLI 21.03.19 Code-Isolierung: - FN-Events OnBeforeErrorIfUserIsNotWhseEmployee_FN eingefügt
-    //                                       - FN-Code in COD5079433 ausgelagert
-    // beterna CLI 15.05.19 Code-Isolierung: - FN-Events vom 21.03.19 durch Standard-Events aus zukünftigem Release ersetzt
-    // beterna CLI 30.07.19 Code-Isolierung: - FN-Funktionen in COD5079426 "Whse. Shpt. Header Functions" ausgelagert, Funktionsaufrufe angepasst:
-    //                                             - FillWhseShpmtHeaderFields_FN
-    //                                             - DeletePackages_FN
-    //                                             - CalcDeliveryStatus_FN
-    //                                             - FillWhseShpmtHeaderFieldsTrans_FN
-    //                                             - UpdateWhsShptLines_FN
-    //                                             - DeleteWhseShipFreightCost_FN
-    //                                             - GetPickingZone_FN
-    // beterna KWE 26.08.2019 - Shipping Agent Code - OnValidate(), Shipping Agent Service Code - OnValidate(),
-    //                          OnDelete() in COD5407807 ausgelagert
-
     fields
     {
         field(5079200; "BET FN Allocation Document No"; Code[20])
@@ -476,30 +442,6 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
         }
-        field(5407519; "BET FN Shipping Agent Name"; Text[50])
-        {
-
-            CalcFormula = lookup("Shipping Agent".Name where(Code = field("Shipping Agent Code")));
-            Caption = 'Shipping Agent Name';
-            Description = 'FN MDE BEDAV FL 10.03.16';
-            Editable = false;
-            FieldClass = FlowField;
-            ObsoleteState = Removed;
-            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-            ObsoleteTag = '21.1';
-        }
-        field(5407520; "BET FN Shipment Method Desc"; Text[100])
-        {
-
-            CalcFormula = lookup("Shipment Method".Description where(Code = field("Shipment Method Code")));
-            Caption = 'Shipment Method Description';
-            Description = 'FN MDE BEDAV FL 10.03.16';
-            Editable = false;
-            FieldClass = FlowField;
-            ObsoleteState = Removed;
-            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-            ObsoleteTag = '21.1';
-        }
         field(5407521; "BET FN Scan Complete"; Boolean)
         {
             DataClassification = CustomerContent;
@@ -509,50 +451,12 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
         }
-        field(5407522; "BET FN Scan Started"; Boolean)
-        {
-            CalcFormula = exist("BET FN Package Line" where("Shipment No." = field("No.")));
-            Caption = 'Scan Started';
-            Description = 'FN MDE BEDAV FL 11.03.16';
-            Editable = false;
-            FieldClass = FlowField;
-            ObsoleteState = Removed;
-            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-            ObsoleteTag = '21.1';
-
-        }
         field(5407523; "BET FN 2MP Whse Activ Doc"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = '2 Step Multip. Whse. Act. Doc.';
             Description = 'FN MDE Multipicking 2 Stufig';
             TableRelation = "Warehouse Activity Header"."No." where(Type = const(Movement));
-            ObsoleteState = Pending;
-            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-            ObsoleteTag = '21.1';
-        }
-        field(5407524; "BET FN 2MP Pstd Whse Activ Doc"; Integer)
-        {
-
-            BlankZero = true;
-            CalcFormula = count("Registered Whse. Activity Hdr." where("Whse. Activity No." = field("BET FN 2MP Whse Activ Doc")));
-            Caption = '2 Step Multip. - No. of posted Whse. Act. Doc.';
-            Description = 'FN MDE Multipicking 2 Stufig';
-            Editable = false;
-            FieldClass = FlowField;
-            ObsoleteState = Pending;
-            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-            ObsoleteTag = '21.1';
-        }
-        field(5407525; "BET FN No Of Lines"; Integer)
-        {
-
-            BlankZero = true;
-            CalcFormula = count("Warehouse Shipment Line" where("No." = field("No.")));
-            Caption = 'No. of Lines';
-            Description = 'FN MDE Multipicking 2 Stufig';
-            Editable = false;
-            FieldClass = FlowField;
             ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
@@ -565,14 +469,14 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             TableRelation = Bin.Code where("Location Code" = field("Location Code"));
             ObsoleteState = Pending;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-            ObsoleteTag = '21.1';
+            ObsoleteTag = '23.0';
         }
         field(5407527; "BET FN 1MP Document No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = '1 Step Multip. Doc. No.';
             Description = 'FN MDE Multipicking 1 Stufig';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
         }
@@ -623,29 +527,6 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
 
     keys
     {
-        // Fashion Keys:
-        // key(Key3; "Destination Type", "Destination No.")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key4; "Allocation Document No.")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key5; "Shipping Agent Code")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key6; "Source Type", "Source Subtype", "Source No.")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key7; "MDE Sorting Sequence")
-        // {
-        // }
-        // key(Key8; "Shipment Date", "Document Status")
-        // {
-        // }
         key("BET FN Key1"; "BET FN Destination Type", "BET FN Destination No")
         {
             MaintainSiftIndex = false;
@@ -657,12 +538,6 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         key("BET FN Key3"; "BET FN Source Type", "BET FN Source Subtype", "BET FN Source No")
         {
             MaintainSiftIndex = false;
-        }
-        key("BET FN Key4"; "BET FN MDE Sorting Sequence")
-        {
-            ObsoleteState = Removed;
-            ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-            ObsoleteTag = '21.1';
         }
     }
     var

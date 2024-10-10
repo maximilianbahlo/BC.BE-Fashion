@@ -116,7 +116,7 @@ page 5079202 "BET FN Identification Nos Lt"
                     Image = Entries;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Entries';
-                    ObsoleteTag = '21.4';
+                    ObsoleteTag = '24.0';
 #pragma warning disable AW0014
                     Visible = false;
 #pragma warning restore AW0014
@@ -128,7 +128,7 @@ page 5079202 "BET FN Identification Nos Lt"
                         Image = ItemLedger;
                         ObsoleteState = Pending;
                         ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action &Remaining Quantity2';
-                        ObsoleteTag = '21.4';
+                        ObsoleteTag = '24.0';
                         Visible = false;
                         Enabled = false;
 
@@ -144,7 +144,7 @@ page 5079202 "BET FN Identification Nos Lt"
                         Image = ItemLedger;
                         ObsoleteState = Pending;
                         ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action &All Entries2';
-                        ObsoleteTag = '21.4';
+                        ObsoleteTag = '24.0';
                         Visible = false;
                         Enabled = false;
 

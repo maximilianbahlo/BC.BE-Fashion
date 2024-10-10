@@ -345,60 +345,8 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
 
     keys
     {
-        // Alte Fashion Keys:
-        // key(Key9; "Source Type", "Source Subtype", "Source No.", "Source Line No.", "Assemble to Order")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = "Qty. Outstanding", "Qty. Outstanding (Base)", Amount, "Amount (LCY)", "Amount Qty. to Ship", "Amount (LCY) Qty. to Ship";
-        // }
-        // key(Key10; "No.", "Source Type", "Source Subtype", "Source No.", "Source Line No.")
-        // {
-        //     MaintainSQLIndex = false;
-        //     SumIndexFields = Quantity, "Qty. to Ship", "Qty. Shipped";
-        // }
-        // key(Key11; "Item No.", "Location Code", "Variant Code", "Due Date")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = "Qty. Outstanding (Base)", "Qty. Picked (Base)", "Qty. Shipped (Base)";
-        // }
-        // key(Key12; "Bin Code", "Location Code")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = Cubage, Weight;
-        // }
-        // key(Key13; "Item No.", "Location Code", "Size Run", Size, Colour, "Header Status", "Shipment Date")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = "Qty. Outstanding", "Qty. Outstanding (Base)", "Qty. to Ship";
-        // }
-        // key(Key14; "Header Status")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = "Qty. to Ship";
-        // }
-        // key(Key15; "Source No.", "Source Line No.", "Source Subtype", "Source Type")
-        // {
-        //     MaintainSIFTIndex = false;
-        // }
-        // key(Key16; "Item No.", "Variant Code", "Location Code")
-        // {
-        // }
-        // key(Key17; "Allocation Document No.")
-        // {
-        //     SumIndexFields = Quantity;
-        // }
-        // key(Key18; "Item No.", "Location Code", "Variant Code", "Header Status", "Shipment Date")
-        // {
-        //     SumIndexFields = "Qty. Outstanding", "Qty. Outstanding (Base)", "Qty. to Ship";
-        // }
-        // key(Key19; "Destination No.", "Destination Type", "Source Type", "Source Subtype", "Header Status")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     SumIndexFields = "Amount (LCY)";
-        // }
         key("BET FN Key1"; "BET FN Allocation Document No")
         {
-            // SumIndexFields = Quantity;
         }
     }
 }

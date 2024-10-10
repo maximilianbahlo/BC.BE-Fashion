@@ -145,7 +145,7 @@ page 5407627 "BET FN Item CategoryTree List2"
                 Caption = 'Item Category';
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Item Category Group';
-                ObsoleteTag = '21.4';
+                ObsoleteTag = '24.0';
                 Visible = false;
                 Enabled = false;
                 action("&Dimensions")
@@ -155,7 +155,7 @@ page 5407627 "BET FN Item CategoryTree List2"
                     Image = Dimensions;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Dimensions2';
-                    ObsoleteTag = '21.4';
+                    ObsoleteTag = '24.0';
                     Visible = false;
                     Enabled = false;
                     RunObject = page "Default Dimensions";
@@ -169,7 +169,7 @@ page 5407627 "BET FN Item CategoryTree List2"
                     Image = DimensionSets;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Properties2';
-                    ObsoleteTag = '21.4';
+                    ObsoleteTag = '24.0';
                     Visible = false;
                     Enabled = false;
                     RunObject = page "BET FN Fashion Default Dims";
@@ -184,7 +184,7 @@ page 5407627 "BET FN Item CategoryTree List2"
                     Image = ShowMatrix;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Size Runs2';
-                    ObsoleteTag = '21.4';
+                    ObsoleteTag = '24.0';
                     Visible = false;
                     Enabled = false;
                     RunObject = page "BET FN Item Category Size Runs";
@@ -197,7 +197,7 @@ page 5407627 "BET FN Item CategoryTree List2"
                     Image = Shipment;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Vendors2';
-                    ObsoleteTag = '21.4';
+                    ObsoleteTag = '24.0';
                     Visible = false;
                     Enabled = false;
                     RunObject = page "BET FN Item Category Vendor";
