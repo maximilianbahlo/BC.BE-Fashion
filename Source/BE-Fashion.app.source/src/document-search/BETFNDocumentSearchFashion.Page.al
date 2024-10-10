@@ -85,7 +85,9 @@ page 5407525 "BET FN Document Search Fashion"
                         var
                             FilterTokens_LC: Codeunit "Filter Tokens";
                         begin
+#pragma warning disable AA0139
                             FilterTokens_LC.MakeDateFilter(TempDocumentSearch_GTT."Document Date Filter");
+#pragma warning restore AA0139
 
                             SetFlowFilters(Rec.FieldNo("Document Date Filter"), Format(TempDocumentSearch_GTT."Document Date Filter"));
                             FilterOnAfterValidate();

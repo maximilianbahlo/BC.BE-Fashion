@@ -86,7 +86,6 @@ page 5594094 "BET FN Deficiency Tmplt Subp"
     begin
         UnitPriceLCYHideValue := false;
         BaseQuantityHideValue := false;
-        DescriptionIndent := 0;
         DescriptionOnFormat();
         DescriptionEnglOnFormat();
         BaseQuantityOnFormat();
@@ -100,7 +99,6 @@ page 5594094 "BET FN Deficiency Tmplt Subp"
         DescriptionEnglEmphasize: Boolean;
         UnitPriceLCYHideValue: Boolean;
         DescriptionEnglIndent: Integer;
-        DescriptionIndent: Integer;
 
     procedure UpdateIndentForForm(Direction: Option " ",Left,Right)
     begin
@@ -112,7 +110,6 @@ page 5594094 "BET FN Deficiency Tmplt Subp"
     local procedure DescriptionOnFormat()
     begin
         DescriptionEmphasize := Rec.Type = Rec.Type::Headline;
-        DescriptionIndent := Rec.Indentation;
     end;
 
     local procedure DescriptionEnglOnFormat()

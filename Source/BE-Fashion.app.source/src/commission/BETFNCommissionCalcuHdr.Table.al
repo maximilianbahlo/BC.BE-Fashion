@@ -284,7 +284,9 @@ table 5079327 "BET FN Commission Calcu Hdr"
             begin
                 TestField(Status, Status::open);
 
+#pragma warning disable AA0139
                 TextManagement_LC.CreateDateFilter_FN("Calculation Period");
+#pragma warning restore AA0139
             end;
         }
         field(21; "Calculated Automatically"; Boolean)

@@ -77,7 +77,6 @@ page 5594091 "BET FN Deficiency Subpage"
         QuantityHideValue := false;
         if BETFNDeficiencyTask.Get(Rec."Task No.") then;
         QuantityEditable := Rec.Fault and (BETFNDeficiencyTask."Base Quantity" = 0);
-        DescriptionIndent := 0;
         DescriptionOnFormat();
         DescriptionEnglOnFormat();
         QuantityOnFormat();
@@ -98,7 +97,6 @@ page 5594091 "BET FN Deficiency Subpage"
     local procedure DescriptionOnFormat()
     begin
         DescriptionEmphasize := Rec.Type = Rec.Type::Headline;
-        DescriptionIndent := Rec.Indentation;
     end;
 
     local procedure DescriptionEnglOnFormat()
