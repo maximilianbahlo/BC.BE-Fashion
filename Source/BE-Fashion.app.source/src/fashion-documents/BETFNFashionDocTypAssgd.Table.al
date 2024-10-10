@@ -40,21 +40,9 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         field(4; "Storage Type"; Enum "BET FN FN Doc Stg Provider")
         {
             Caption = 'Storage Type';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'replaced by field "Storage Type Ex"';
             ObsoleteTag = '20.4';
-
-            trigger OnValidate()
-            var
-                BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
-                RecordRef: RecordRef;
-            begin
-                if Rec."Storage Type" = Rec."Storage Type"::"Azure Blob Storage" then
-                    if BETFNFashionDocSrcTabs.Get(Rec."Source Table") then begin
-                        RecordRef.Open(Rec."Source Table");
-                        Rec."Az Storage Directory" := CopyStr(LowerCase(RecordRef.Caption()), 1, MaxStrLen(Rec."Az Storage Directory"));
-                    end;
-            end;
         }
 #pragma warning restore AL0432
         field(5; "Attachment Type Description"; Text[50])

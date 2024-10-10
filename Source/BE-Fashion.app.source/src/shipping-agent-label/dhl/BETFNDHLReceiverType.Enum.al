@@ -6,7 +6,7 @@ enum 5079218 "BET FN DHL Receiver Type"
     Extensible = true;
     ObsoleteState = Pending;
     ObsoleteReason = 'Pending removal';
-    ObsoleteTag = '20.2';
+    ObsoleteTag = '23.0';
 
     /// <summary>
     /// Ship-to address.

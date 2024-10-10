@@ -9,7 +9,7 @@ codeunit 5079269 "BET FN FN Doc Database Storage" implements "BET FN Fashion Doc
 {
     ObsoleteState = Pending;
     ObsoleteReason = 'replaced by codeunit "BET FN FN Doc DB Storage Ex"';
-    ObsoleteTag = '20.4';
+    ObsoleteTag = '23.0';
 
     procedure FetchFileFromRemote(BETFNFashionDocument: Record "BET FN Fashion Document"; var TempBlob: Codeunit "Temp Blob")
     var

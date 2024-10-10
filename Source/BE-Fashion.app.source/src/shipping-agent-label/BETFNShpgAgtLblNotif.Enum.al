@@ -8,7 +8,7 @@ enum 5079217 "BET FN Shpg Agt Lbl Notif"
     Extensible = true;
     ObsoleteState = Pending;
     ObsoleteReason = 'Pending removal';
-    ObsoleteTag = '20.2';
+    ObsoleteTag = '23.0';
 
     /// <summary>
     /// Do not send a notification.

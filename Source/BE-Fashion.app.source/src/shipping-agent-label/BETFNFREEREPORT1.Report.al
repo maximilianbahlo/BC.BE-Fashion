@@ -8,6 +8,9 @@ report 5079461 "BET FN FREE REPORT 1"
     UsageCategory = None;
     Caption = 'FASHION FREIER Report 1';
     ProcessingOnly = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Pending removal';
+    ObsoleteTag = '24.5';
 
     dataset
     {

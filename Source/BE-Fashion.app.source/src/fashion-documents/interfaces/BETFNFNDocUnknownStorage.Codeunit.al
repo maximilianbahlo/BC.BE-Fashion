@@ -9,7 +9,7 @@ codeunit 5079274 "BET FN FN Doc Unknown Storage" implements "BET FN Fashion Doc 
 {
     ObsoleteState = Pending;
     ObsoleteReason = 'replaced by codeunit "BET FN FN Doc Unknown Stor. Ex"';
-    ObsoleteTag = '20.4';
+    ObsoleteTag = '23.0';
 
     var
         InvalidValueErr: Label 'Invalid value assigned for %1. Please assign a new value in %2.', Comment = '%1 = Interface name, %2 = Setup table name';
@@ -62,7 +62,7 @@ codeunit 5079274 "BET FN FN Doc Unknown Storage" implements "BET FN Fashion Doc 
     var
         BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
     begin
-        Message(StrSubstNo(InvalidValueErr, BETFNFashionDocTypAssgd.FieldCaption("Storage Type"), BETFNFashionDocTypAssgd.TableCaption()));
+        Message(StrSubstNo(InvalidValueErr, BETFNFashionDocTypAssgd.FieldCaption("Storage Type Ex"), BETFNFashionDocTypAssgd.TableCaption()));
     end;
 
     #endregion helper

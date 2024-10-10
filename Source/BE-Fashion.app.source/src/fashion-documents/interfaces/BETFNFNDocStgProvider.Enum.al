@@ -13,7 +13,7 @@ enum 5079208 "BET FN FN Doc Stg Provider" implements "BET FN Fashion Doc Storage
 
     ObsoleteState = Pending;
     ObsoleteReason = 'replaced by enum "BET FN FN Doc Stg Provider Ex"';
-    ObsoleteTag = '20.4';
+    ObsoleteTag = '23.0';
 
     /// <summary>
     /// The default fashion document storage provider (store files in database).

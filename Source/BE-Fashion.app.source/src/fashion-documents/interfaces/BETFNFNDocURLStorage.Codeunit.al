@@ -9,7 +9,7 @@ codeunit 5079273 "BET FN FN Doc URL Storage" implements "BET FN Fashion Doc Stor
 {
     ObsoleteState = Pending;
     ObsoleteReason = 'replaced by codeunit "BET FN FN Doc URL Storage Ex"';
-    ObsoleteTag = '20.4';
+    ObsoleteTag = '23.0';
 
     procedure OpenFile(BETFNFashionDocument: Record "BET FN Fashion Document")
     begin

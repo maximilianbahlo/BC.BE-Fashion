@@ -8,7 +8,7 @@ enum 5079209 "BET FN DHL Exps Data Staging"
     Extensible = true;
     ObsoleteState = Pending;
     ObsoleteReason = 'Pending removal';
-    ObsoleteTag = '20.2';
+    ObsoleteTag = '23.0';
 
     value(0; Default)
     {

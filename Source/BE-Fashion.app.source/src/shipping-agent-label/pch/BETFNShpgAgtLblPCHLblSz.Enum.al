@@ -8,7 +8,7 @@ enum 5079214 "BET FN Shpg Agt Lbl PCH Lbl Sz"
     Extensible = true;
     ObsoleteState = Pending;
     ObsoleteReason = 'Pending removal';
-    ObsoleteTag = '20.2';
+    ObsoleteTag = '23.0';
 
     /// <summary>
     /// Swiss Post Label Size 200.

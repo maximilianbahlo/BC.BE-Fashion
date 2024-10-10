@@ -8,7 +8,7 @@ enum 5079207 "BET FN Shipping Agent"
     Extensible = true;
     ObsoleteState = Pending;
     ObsoleteReason = 'Pending removal';
-    ObsoleteTag = '20.2';
+    ObsoleteTag = '23.0';
 
     /// <summary>
     /// The default shipping agent (not implemented).
