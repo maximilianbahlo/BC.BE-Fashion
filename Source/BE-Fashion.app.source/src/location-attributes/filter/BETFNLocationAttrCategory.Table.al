@@ -54,13 +54,6 @@ table 5079274 "BET FN Location Attr Category"
             Caption = 'Last Modified Date Time';
             Editable = false;
         }
-        // field(8000; Id; Guid)
-        // {
-        //     Caption = 'Id';
-        //     ObsoleteState = Pending;
-        //     ObsoleteReason = 'This functionality will be replaced by the systemID field';
-        //     ObsoleteTag = '15.0';
-        // }
     }
 
     keys

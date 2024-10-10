@@ -253,26 +253,6 @@ page 5407563 "BET FN Mobile Contact List"
                         ToolTip = 'Specify date ranges that apply to the contact''s alternate address.';
                     }
                 }
-#if not CLEAN19
-                action(SentEmails)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Action SentEmails moved under history';
-                    ObsoleteTag = '19.0';
-                    ApplicationArea = Basic, Suite;
-                    Caption = 'Sent Emails';
-                    Image = ShowList;
-                    ToolTip = 'View a list of emails that you have sent to this contact.';
-                    Visible = false;
-
-                    trigger OnAction()
-                    var
-                        Email: Codeunit Email;
-                    begin
-                        Email.OpenSentEmails(Database::Contact, Rec.SystemId);
-                    end;
-                }
-#endif
             }
             group(ActionGroupCRM)
             {
@@ -583,28 +563,6 @@ page 5407563 "BET FN Mobile Contact List"
                         PriceUXManagement.ShowPriceListLines(PriceSource, "Price Amount Type"::Discount);
                     end;
                 }
-#if not CLEAN21
-                action(PriceListsDiscounts)
-                {
-                    ApplicationArea = Basic, Suite;
-                    Caption = 'Price Lists (Discounts)';
-                    Image = LineDiscount;
-                    Visible = false;
-                    ToolTip = 'View or set up different discounts for products that you sell to the customer. A product line discount is automatically granted on invoice lines when the specified criteria are met, such as customer, quantity, or ending date.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Action PriceLists shows all sales price lists with prices and discounts';
-                    ObsoleteTag = '18.0';
-
-                    trigger OnAction()
-                    var
-                        PriceUXManagement: Codeunit "Price UX Management";
-                        AmountType: Enum "Price Amount Type";
-                        PriceType: Enum "Price Type";
-                    begin
-                        PriceUXManagement.ShowPriceLists(Rec, PriceType::Sale, AmountType::Discount);
-                    end;
-                }
-#endif
             }
             group(Tasks)
             {
