@@ -165,9 +165,6 @@ codeunit 5079305 "BET FN Create Vrnts And More"
 #pragma warning restore AL0432
                         EAN2_LT."Vendor Item No. 50" := ItemJournalLine_PT."BET FN Vendor Item No 50";
                         EAN2_LT."Vendor No." := ItemJournalLine_PT."Source No.";
-                        EAN2_LT."Unit Cost (LCY)" := ItemJournalLine_PT."Unit Cost";
-                        EAN2_LT."Gross Sales Price (LCY)" := ItemJournalLine_PT."BET FN Gross Sales Price LCY";
-                        EAN2_LT."Label Price (LCY)" := ItemJournalLine_PT."BET FN Label Price LCY";
                         EAN2_LT."Document No." := ItemJournalLine_PT."Document No.";
                         EAN2_LT."Posting Date" := ItemJournalLine_PT."Posting Date";
                         EAN2_LT.Brand := ItemJournalLine_PT."BET FN Brand";

@@ -1508,8 +1508,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         EAN_LT.Brand := Item_PT."BET FN Brand";
         EAN_LT."Label Type" := Item_PT."BET FN Label Type";
         EAN_LT."Unit of Measure Code" := Item_PT."Base Unit of Measure";
-        EAN_LT."Gross Sales Price (LCY)" := Item_PT."Unit Price";
-        EAN_LT."Label Price (LCY)" := Item_PT."BET FN Label Price LCY";
 
         EAN_LT."From EDI Import" := true;
 

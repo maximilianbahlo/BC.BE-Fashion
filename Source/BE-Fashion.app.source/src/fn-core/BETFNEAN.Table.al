@@ -42,15 +42,13 @@ table 5079220 "BET FN EAN"
                     CreateNewEAN();
             end;
         }
-        field(2; "Item No."; Code[20])
+             field(2; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
-
             trigger OnValidate()
             begin
                 GetItem();
-
                 "Item Category Code" := Item."Item Category Code";
                 "Vendor No." := Item."Vendor No.";
 #pragma warning disable AL0432
@@ -63,11 +61,13 @@ table 5079220 "BET FN EAN"
                 Brand := Item."BET FN Brand";
                 if Item."Price Includes VAT" then
                     "Gross Sales Price (LCY)" := Item."Unit Price";
+
                 BETFNColoursAssigned.SetRange("Item No.", "Item No.");
                 if BETFNColoursAssigned.Find('-') and (BETFNColoursAssigned.Next() = 0) then begin
                     "Colour Code" := BETFNColoursAssigned."Colour Code";
                     "Statistic Colour Code" := BETFNColoursAssigned."Statistic Colour Code";
                 end;
+                
                 BETFNSizeRunsAssigned.SetRange("Item No.", "Item No.");
                 if BETFNSizeRunsAssigned.Find('-') and (BETFNSizeRunsAssigned.Next() = 0) then
                     "Size Run" := BETFNSizeRunsAssigned."Size Run";
@@ -229,14 +229,23 @@ table 5079220 "BET FN EAN"
         field(30; "Unit Cost (LCY)"; Decimal)
         {
             Caption = 'Unit Cost (LCY)';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33693 Pending removal - field not used anymore';
+            ObsoleteTag = '24.5';
         }
         field(31; "Gross Sales Price (LCY)"; Decimal)
         {
             Caption = 'Gross Sales Amount (LCY)';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33693 Pending removal - field not used anymore';
+            ObsoleteTag = '24.5';
         }
         field(32; "Label Price (LCY)"; Decimal)
         {
             Caption = 'Label Price (LCY)';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#33693 Pending removal - field not used anymore';
+            ObsoleteTag = '24.5';
         }
         field(40; "First Possible Order Date"; Date)
         {

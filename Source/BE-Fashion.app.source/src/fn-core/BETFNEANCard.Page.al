@@ -134,10 +134,21 @@ page 5079220 "BET FN EAN Card"
                     field("Unit Cost (LCY)"; Rec."Unit Cost (LCY)")
                     {
                         ToolTip = 'Specifies the Unit Cost (LCY).';
+                        Visible = false;
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#33693 Pending removal - field not used anymore';
+                        ObsoleteTag = '24.5';
+
                     }
                     field("Gross Sales Price (LCY)"; Rec."Gross Sales Price (LCY)")
                     {
                         ToolTip = 'Specifies the Gross Sales Price (LCY).';
+                        Visible = false;
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#33693 Pending removal - field not used anymore';
+                        ObsoleteTag = '24.5';
                     }
                 }
                 group(Control5079205)
