@@ -470,7 +470,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
                     EmailAddress := MailManagement.GetSenderEmailAddress(EmailScenario);
                     SendToName := SalesCrMemoHeader."Bill-to Name";
                     SendToAddress := ReportSelections.GetEmailAddressForCust(SalesCrMemoHeader."Bill-to Customer No.", ReportSelectionUsage);
-                    DocumentMailing.GetAttachmentFileName(FileName, SalesInvoiceHeader."No.", CopyStr(DocumentName, 1, 250), ReportSelectionUsage.AsInteger());
+                    DocumentMailing.GetAttachmentFileName(FileName, SalesCrMemoHeader."No.", CopyStr(DocumentName, 1, 250), ReportSelectionUsage.AsInteger());
                 end;
             Database::"BET FN Package Header Archive":
                 begin
