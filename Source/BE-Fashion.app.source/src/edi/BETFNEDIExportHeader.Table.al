@@ -172,8 +172,8 @@ table 5407711 "BET FN EDI Export Header"
         if EDISetup_LT."EDI Export Nos." = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("EDI Export Nos."));
         if NoSeries.LookupRelatedNoSeries(EDISetup_LT."EDI Export Nos.", OldEDIExportHeader_PT."No. Series", EDIExportHeader_LT."No. Series") then begin
-            NoSeries.GetNextNo(EDIExportHeader_LT."No.");
             Rec := EDIExportHeader_LT;
+            Rec."No." := NoSeries.GetNextNo(EDIExportHeader_LT."No. Series");
             exit(true);
         end;
 

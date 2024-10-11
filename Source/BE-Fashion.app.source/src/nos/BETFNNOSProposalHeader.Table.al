@@ -62,7 +62,7 @@ table 5079374 "BET FN NOS Proposal Header"
                 end;
             end;
         }
-        field(7; "No. Series"; Code[10])
+        field(7; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
         }
@@ -202,8 +202,8 @@ table 5079374 "BET FN NOS Proposal Header"
         then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField("NOS Proposal");
-            NoSeries.GetNextNo(NOSHeader_GT."No.");
             Rec := NOSHeader_GT;
+            Rec."No." := NoSeries.GetNextNo(NOSHeader_GT."No. Series");
             exit(true);
         end;
 

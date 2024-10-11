@@ -256,8 +256,8 @@ table 5079261 "BET FN Order Correction Header"
         then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField("Sales Order Corrections");
-            NoSeries.GetNextNo(CorrectionDoc_GT."No.");
             Rec := CorrectionDoc_GT;
+            Rec."No." := NoSeries.GetNextNo(CorrectionDoc_GT."No. Series");
             exit(true);
         end;
 

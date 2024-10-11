@@ -381,7 +381,7 @@ table 5079327 "BET FN Commission Calcu Hdr"
         if NoSeries.LookupRelatedNoSeries(CommissionSetup_LT."Commission Nos.",
                                               CommisionHeader_PT."No. Series",
                                               "No. Series") then begin
-            NoSeries.GetNextNo("No.");
+            Rec."No." := NoSeries.GetNextNo("No. Series");
             exit(true);
         end;
     end;

@@ -513,8 +513,8 @@ table 5079415 "BET FN Package Header"
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Packages"));
         if NoSeries.LookupRelatedNoSeries(FashionSetup_LT.Packages, OldPackageHeader_PT."No. Series", PackageHeader_LT."No. Series")
         then begin
-            NoSeries.GetNextNo(PackageHeader_LT."No.");
             Rec := PackageHeader_LT;
+            Rec."No." := NoSeries.GetNextNo(PackageHeader_LT."No. Series");
             exit(true);
         end;
 

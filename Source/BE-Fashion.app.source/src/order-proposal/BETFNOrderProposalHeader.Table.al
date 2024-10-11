@@ -307,10 +307,8 @@ table 5232710 "BET FN Order Proposal Header"
         FashionSetup_GT.Get();
         FashionSetup_GT.TestField("Order Proposal Nos.");
         if NoSeries.LookupRelatedNoSeries(FashionSetup_GT."Order Proposal Nos.", OldOrderProposalHeader_PT."No. Series", OrderProposalHeader_LT."No. Series") then begin
-            FashionSetup_GT.Get();
-            FashionSetup_GT.TestField("Order Proposal Nos.");
-            NoSeries.GetNextNo(OrderProposalHeader_LT."No.");
             Rec := OrderProposalHeader_LT;
+            Rec."No." := NoSeries.GetNextNo(OrderProposalHeader_LT."No. Series");
             exit(true);
         end;
 

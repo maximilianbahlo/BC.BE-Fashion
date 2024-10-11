@@ -254,8 +254,8 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         FashionSetup_GT.Get();
         FashionSetup_GT.TestField("Delivery Distribution Nos.");
         if NoSeries.LookupRelatedNoSeries(FashionSetup_GT."Delivery Distribution Nos.", OldPurchaseOrderSplitHeader_PT."No. Series", PurchaseOrderSplitHeader_LT."No. Series") then begin
-            NoSeries.GetNextNo(PurchaseOrderSplitHeader_LT."No.");
             Rec := PurchaseOrderSplitHeader_LT;
+            Rec."No." := NoSeries.GetNextNo(PurchaseOrderSplitHeader_LT."No. Series");
             exit(true);
         end;
     end;

@@ -262,8 +262,8 @@ table 5079396 "BET FN Replenishment Header"
             FashionSetup_LT.Get();
             if FashionSetup_LT."Replenishments" = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Replenishments"));
-            NoSeries.GetNextNo(ReplenishmentHeader_GT."No.");
             Rec := ReplenishmentHeader_GT;
+            Rec."No." := NoSeries.GetNextNo(ReplenishmentHeader_GT."No. Series");
             exit(true);
         end;
 

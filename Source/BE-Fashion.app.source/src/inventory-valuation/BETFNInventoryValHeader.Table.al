@@ -271,7 +271,7 @@ table 5594080 "BET FN Inventory Val. Header"
         FashionSetup_GT.Get();
         FashionSetup_GT.TestField("Inventory Valuation Nos.");
         if NoSeries.LookupRelatedNoSeries(FashionSetup_GT."Inventory Valuation Nos.", xRec."No. Series", "No. Series") then begin
-            NoSeries.GetNextNo("No.");
+            Rec."No." := NoSeries.GetNextNo("No. Series");
             exit(true);
         end;
     end;

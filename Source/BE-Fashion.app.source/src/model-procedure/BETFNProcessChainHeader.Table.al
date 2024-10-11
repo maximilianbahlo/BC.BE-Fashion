@@ -305,7 +305,7 @@ table 5138688 "BET FN Process Chain Header"
         FashionSetup_GT.TestField("Process Chain Nos.");
         if NoSeries.LookupRelatedNoSeries(FashionSetup_GT."Process Chain Nos.", xRec."No. Series", "No. Series")
         then begin
-            NoSeries.GetNextNo("No.");
+            Rec."No." := NoSeries.GetNextNo("No. Series");
             exit(true);
         end;
     end;

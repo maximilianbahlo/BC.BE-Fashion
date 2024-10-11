@@ -403,7 +403,7 @@ table 5079418 "BET FN Advice Header"
         if NoSeries.LookupRelatedNoSeries(FashionSetup_LT.Advices,
            OldQualityControlHeader_PT."No. Series", "No. Series")
         then begin
-            NoSeries.GetNextNo("No.");
+            Rec."No." := NoSeries.GetNextNo("No. Series");
             exit(true);
         end;
     end;

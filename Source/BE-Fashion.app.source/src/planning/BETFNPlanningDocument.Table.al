@@ -1691,7 +1691,7 @@ table 5138642 "BET FN Planning Document"
         PlanSetup_LT.FindFirst();
         if PlanSetup_LT."No. Series" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Planning Setup", PlanSetup_LT.FieldNo("No. Series"));
-        "No." := NoSeries.GetNextNo(PlanSetup_LT."No. Series", 0D, true);
+        "No." := NoSeries.GetNextNo(PlanSetup_LT."No. Series", WorkDate(), true);
         "Use Global Layout" := true;
         "Layout Template" := PlanSetup_LT."Default Layout Template";
         "Owner ID" := BETFNHelpersGeneral.ReturnUserId();
@@ -1769,8 +1769,8 @@ table 5138642 "BET FN Planning Document"
             PlanSetup_LT.Get();
             if PlanSetup_LT."No. Series" = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN Planning Setup", PlanSetup_LT.FieldNo("No. Series"));
-            NoSeries.GetNextNo(PlanDoc_LT."No.");
             Rec := PlanDoc_LT;
+            Rec."No." := NoSeries.GetNextNo(PlanSetup_LT."No. Series");
             exit(true);
         end;
 

@@ -46,7 +46,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
         PlanSetup_LT.Get();
         if PlanSetup_LT."No. Series" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Planning Setup", PlanSetup_LT.FieldNo("No. Series"));
-        NewDocNo_L := NoSeries.GetNextNo(PlanSetup_LT."No. Series", 0D, true);
+        NewDocNo_L := NoSeries.GetNextNo(PlanSetup_LT."No. Series", WorkDate(), true);
 
         //### wenn nicht gespeicherte Views existieren, dann Warnmeldung!
         //if PlanDocMgmt_LC.ExistUnsavedLines(DocNo_P) then

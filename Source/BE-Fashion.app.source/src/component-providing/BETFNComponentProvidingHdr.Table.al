@@ -136,9 +136,9 @@ table 5407832 "BET FN Component Providing Hdr"
         if "No." = '' then begin
             TestNoSeries();
             if NoSeries.AreRelated(GetNoSeriesCode(), xRec."No. Series") then
-                Rec."No. Series" := xRec."No. Series"
+                Rec."No." := xRec."No. Series"
             else
-                Rec."No. Series" := GetNoSeriesCode();
+                Rec."No." := GetNoSeriesCode();
             Rec."No." := NoSeries.GetNextNo(Rec."No. Series", WorkDate());
         end;
     end;
@@ -153,7 +153,7 @@ table 5407832 "BET FN Component Providing Hdr"
     begin
         TestNoSeries();
         if NoSeries.LookupRelatedNoSeries(GetNoSeriesCode(), xRec."No. Series", "No. Series") then begin
-            NoSeries.GetNextNo("No.");
+            Rec."No." := NoSeries.GetNextNo("No. Series");
             exit(true);
         end;
     end;

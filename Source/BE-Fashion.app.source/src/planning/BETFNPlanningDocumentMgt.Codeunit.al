@@ -2602,7 +2602,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanSetup_LT.Get();
         if PlanSetup_LT."No. Series" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Planning Setup", PlanSetup_LT.FieldNo("No. Series"));
-        PlanDocNoNew_L := NoSeries.GetNextNo(PlanSetup_LT."No. Series", 0D, true);
+        PlanDocNoNew_L := NoSeries.GetNextNo(PlanSetup_LT."No. Series", WorkDate(), true);
 
         //### Beleg selber erstellen:
         Window_L.Update(1, Round(windowcounter_L / TotalLines_L * 9999, 1));
@@ -3165,7 +3165,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanSetup_LT.Get();
         if PlanSetup_LT."No. Series" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Planning Setup", PlanSetup_LT.FieldNo("No. Series"));
-        PlanDocNoNew_L := NoSeries.GetNextNo(PlanSetup_LT."No. Series", 0D, true);
+        PlanDocNoNew_L := NoSeries.GetNextNo(PlanSetup_LT."No. Series", WorkDate(), true);
 
         //### Beleg selber erstellen:
         DialogMgt_LC.UpdateDialog(0);

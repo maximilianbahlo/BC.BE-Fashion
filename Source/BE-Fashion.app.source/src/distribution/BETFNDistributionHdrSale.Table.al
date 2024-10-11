@@ -372,8 +372,8 @@ table 5079291 "BET FN Distribution Hdr Sale"
         then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField(Distributions);
-            NoSeries.GetNextNo(DistributionHeader_GT."No.");
             Rec := DistributionHeader_GT;
+            Rec."No." := NoSeries.GetNextNo(DistributionHeader_GT."No. Series");
             exit(true);
         end;
 
@@ -1148,7 +1148,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
 
                                     SizeRunLineFieldRef := SizeRunLineRecordRef.Field(Index);
                                     TmpCode := SizeRunLineFieldRef.Value();
-                                    CreateSalesLine(DistribHead, DistribLineBranch, SalesHeader, TmpDec, CopyStr(TmpCode,1,10));
+                                    CreateSalesLine(DistribHead, DistribLineBranch, SalesHeader, TmpDec, CopyStr(TmpCode, 1, 10));
 
                                 end;
                             end;

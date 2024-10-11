@@ -13,7 +13,7 @@ table 5594100 "BET FN Pull Back Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-            
+
             trigger OnValidate()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -370,8 +370,8 @@ table 5594100 "BET FN Pull Back Header"
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Pull Back Nos."));
         if NoSeries.LookupRelatedNoSeries(FashionSetup_LT."Pull Back Nos.", OldPullBackHeader_PT."No. Series", PullBackHeader_LT."No. Series")
         then begin
-            NoSeries.GetNextNo(PullBackHeader_LT."No.");
             Rec := PullBackHeader_LT;
+            Rec."No." := NoSeries.GetNextNo(PullBackHeader_LT."No. Series");
             exit(true);
         end;
 

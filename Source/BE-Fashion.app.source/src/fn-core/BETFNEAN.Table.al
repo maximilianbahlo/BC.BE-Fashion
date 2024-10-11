@@ -569,10 +569,8 @@ table 5079220 "BET FN EAN"
         BETFNFashionSetup.Get();
         BETFNFashionSetup.TestField("EAN Codes");
         if NoSeries.LookupRelatedNoSeries(BETFNFashionSetup."EAN Codes", OldBETFNEAN."No. Series", BETFNEAN."No. Series") then begin
-            BETFNFashionSetup.Get();
-            BETFNFashionSetup.TestField("EAN Codes");
-            BETFNEAN.Code := NoSeries.GetNextNo(BETFNFashionSetup."EAN Codes");
             Rec := BETFNEAN;
+            Rec.Code := NoSeries.GetNextNo(BETFNFashionSetup."EAN Codes");
             exit(true);
         end;
     end;

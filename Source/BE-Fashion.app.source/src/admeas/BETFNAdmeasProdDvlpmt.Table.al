@@ -272,7 +272,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
     begin
         // beterna FD 21.06.17
         if NoSeries.LookupRelatedNoSeries(GetNoSeriesCode(), xRec."No. Series", "No. Series") then begin
-            NoSeries.GetNextNo("No.");
+            Rec."No." := NoSeries.GetNextNo("No. Series");
             exit(true);
         end;
     end;

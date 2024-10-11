@@ -422,8 +422,8 @@ table 5079305 "BET FN Product Planning"
         FashSetup_GT.Get();
         FashSetup_GT.TestField(Productplanning);
         if NoSeries.LookupRelatedNoSeries(FashSetup_GT.Productplanning, OldPlanning_PT."No. Series", ProdPlanning_LT."No. Series") then begin
-            NoSeries.GetNextNo(ProdPlanning_LT.Code);
             Rec := ProdPlanning_LT;
+            Rec.Code := NoSeries.GetNextNo(ProdPlanning_LT."No. Series");
             exit(true);
         end;
 

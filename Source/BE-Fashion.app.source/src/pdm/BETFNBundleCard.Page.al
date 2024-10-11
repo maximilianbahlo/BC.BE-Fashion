@@ -1870,7 +1870,7 @@ page 5079217 "BET FN Bundle Card"
         if FashionSetup_LT."Bundle" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Bundle"));
         if NoSeries.LookupRelatedNoSeries(FashionSetup_LT.Bundle, xRec."No. Series", Rec."No. Series") then begin
-            NoSeries.GetNextNo(Rec."No.");
+            Rec."No." := NoSeries.GetNextNo(Rec."No. Series");
             exit(true);
         end;
     end;

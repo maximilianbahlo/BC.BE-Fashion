@@ -372,8 +372,8 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
         if NoSeries.LookupRelatedNoSeries(FashionSetup_LT."Freight List Nos.", OldFreightDocumentHeaderArchive_PT."No. Series",
            FreightDocumentHeaderArchive_LT."No. Series")
         then begin
-            NoSeries.GetNextNo(FreightDocumentHeaderArchive_LT."No.");
             Rec := FreightDocumentHeaderArchive_LT;
+            Rec."No." := NoSeries.GetNextNo(FreightDocumentHeaderArchive_LT."No. Series");
             exit(true);
         end;
 

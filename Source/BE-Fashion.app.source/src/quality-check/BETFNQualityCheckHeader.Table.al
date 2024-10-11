@@ -485,7 +485,7 @@ table 5407590 "BET FN Quality Check Header"
         QualityCheckSetup_GT.Get();
         QualityCheckSetup_GT.TestField("Quality Check Document Nos.");
         if NoSeries.LookupRelatedNoSeries(QualityCheckSetup_GT."Quality Check Document Nos.", xRec."No. Series", "No. Series") then begin
-            NoSeries.GetNextNo("No.");
+            Rec."No." := NoSeries.GetNextNo("No. Series");
             exit(true);
         end;
     end;

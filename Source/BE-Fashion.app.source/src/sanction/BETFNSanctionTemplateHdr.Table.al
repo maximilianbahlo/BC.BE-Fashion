@@ -99,7 +99,7 @@ table 5407667 "BET FN Sanction Template Hdr"
         FashionSetup_GT.Get();
         FashionSetup_GT.TestField("Sanction Templ. Nos.");
         if NoSeries.LookupRelatedNoSeries(FashionSetup_GT."Sanction Templ. Nos.", xRec."No. Series", "No. Series") then begin
-            NoSeries.GetNextNo("No.");
+            Rec."No." := NoSeries.GetNextNo("No. Series");
             exit(true);
         end;
     end;

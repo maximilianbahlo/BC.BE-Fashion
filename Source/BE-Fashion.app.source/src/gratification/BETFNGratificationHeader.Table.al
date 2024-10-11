@@ -174,8 +174,8 @@ table 5079247 "BET FN Gratification Header"
         then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField(Gratifications);
-            NoSeries.GetNextNo(GratificationHeader_GT."No.");
             Rec := GratificationHeader_GT;
+            Rec."No." := NoSeries.GetNextNo(GratificationHeader_GT."No. Series");
             exit(true);
         end;
 

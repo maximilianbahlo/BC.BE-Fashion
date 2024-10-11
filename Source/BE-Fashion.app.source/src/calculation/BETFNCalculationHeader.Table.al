@@ -684,7 +684,7 @@ table 5138666 "BET FN Calculation Header"
         PDM_Prod_Setup_GT.TestField(Calculations);
         if NoSeries.LookupRelatedNoSeries(PDM_Prod_Setup_GT.Calculations, OldCalcHeader."No. Series", CalcHeader_LT."No. Series")
         then begin
-            NoSeries.GetNextNo(CalcHeader_LT."No.");
+            Rec."No." := NoSeries.GetNextNo(CalcHeader_LT."No. Series");
             Rec := CalcHeader_LT;
             exit(true);
         end;

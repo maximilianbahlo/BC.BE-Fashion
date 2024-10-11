@@ -211,7 +211,7 @@ table 5594090 "BET FN Deficiency Header"
         FashionSetup.Get();
         FashionSetup.TestField("Deficiency Nos.");
         if NoSeries.LookupRelatedNoSeries(FashionSetup."Deficiency Nos.", xRec."No. Series", "No. Series") then begin
-            NoSeries.GetNextNo("No.");
+            Rec."No." := NoSeries.GetNextNo("No. Series");
             exit(true);
         end;
     end;

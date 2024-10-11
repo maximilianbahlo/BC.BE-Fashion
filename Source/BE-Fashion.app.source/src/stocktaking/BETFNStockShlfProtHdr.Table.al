@@ -136,8 +136,8 @@ table 5079285 "BET FN Stock Shlf Prot Hdr"
         then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField(FashionSetup_GT."Stocktaking Bin Check");
-            NoSeries.GetNextNo(StocktakingAreaHeader_GT."No.");
             Rec := StocktakingAreaHeader_GT;
+            Rec."No." := NoSeries.GetNextNo(StocktakingAreaHeader_GT."No. Series");
             exit(true);
         end;
 

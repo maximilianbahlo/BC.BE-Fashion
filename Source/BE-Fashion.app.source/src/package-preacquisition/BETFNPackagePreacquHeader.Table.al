@@ -315,7 +315,7 @@ table 5581070 "BET FN Package Preacqu. Header"
     begin
         TestNoSeries();
         if NoSeries.LookupRelatedNoSeries(GetNoSeriesCode(), xBETFNPackagePreacquHeader."No. Series", BETFNPackagePreacquHeader."No. Series") then begin
-            NoSeries.GetNextNo(BETFNPackagePreacquHeader."No.");
+            Rec."No." := NoSeries.GetNextNo(BETFNPackagePreacquHeader."No. Series");
             exit(true);
         end;
     end;

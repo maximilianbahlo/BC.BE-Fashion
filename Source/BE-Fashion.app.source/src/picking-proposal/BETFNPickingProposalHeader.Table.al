@@ -350,7 +350,7 @@ table 5232714 "BET FN Picking Proposal Header"
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Allocations"));
         if NoSeries.LookupRelatedNoSeries(FashionSetup_LT.Allocations,
            OldPickingProposalHeader_PT."No. Series", "No. Series") then begin
-            NoSeries.GetNextNo("No.");
+            Rec."No." := NoSeries.GetNextNo("No. Series");
             exit(true);
         end;
     end;

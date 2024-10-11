@@ -170,8 +170,8 @@ table 5138708 "BET FN Collection Header"
             PDMSetup_GT.Get();
             if PDMSetup_GT.Collections = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN PDM Setup", PDMSetup_GT.FieldNo(Collections));
-            NoSeries.GetNextNo(OldColl_PT."No.");
             Rec := Collection_GT;
+            Rec."No." := NoSeries.GetNextNo(OldColl_PT."No. Series");
             exit(true);
         end;
 

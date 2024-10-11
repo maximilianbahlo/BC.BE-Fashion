@@ -217,7 +217,7 @@ table 5407665 "BET FN Sanction Header"
         FashionSetup_GT.Get();
         FashionSetup_GT.TestField("Sanction Nos.");
         if NoSeries.LookupRelatedNoSeries(FashionSetup_GT."Sanction Nos.", xRec."No. Series", "No. Series") then begin
-            NoSeries.GetNextNo("No.");
+            Rec."No." := NoSeries.GetNextNo("No. Series");
             exit(true);
         end;
     end;

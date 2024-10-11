@@ -221,8 +221,8 @@ table 5079350 "BET FN Stocktaking Depr"
         then begin
             FashionSetup_GT.Get();
             FashionSetup_GT.TestField(Stocktakings);
-            NoSeries.GetNextNo(StocktakingAmortise_GT."No.");
             Rec := StocktakingAmortise_GT;
+            Rec."No." := NoSeries.GetNextNo(StocktakingAmortise_GT."No. Series");
             exit(true);
         end;
 

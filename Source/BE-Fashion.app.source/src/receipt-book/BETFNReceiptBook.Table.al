@@ -249,10 +249,8 @@ table 5079390 "BET FN Receipt Book"
         if NoSeries.LookupRelatedNoSeries(FashionSetup_GT."Receipt Book", OldReceiptBook_PT."No. Series",
            ReceiptBook_GT."No. Series")
         then begin
-            FashionSetup_GT.Get();
-            FashionSetup_GT.TestField("Receipt Book");
-            NoSeries.GetNextNo(ReceiptBook_GT."No.");
             Rec := ReceiptBook_GT;
+            Rec."No." := NoSeries.GetNextNo(ReceiptBook_GT."No. Series");
             exit(true);
         end;
 

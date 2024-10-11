@@ -262,8 +262,8 @@ table 5407653 "BET FN Logistic Correction Hdr"
         if NoSeries.LookupRelatedNoSeries(
              GetNoSeriesCode(), OldLogisticCorrectionHeader_PT."No. Series", LogisticCorrectionHeader_GT."No. Series")
         then begin
-            NoSeries.GetNextNo(LogisticCorrectionHeader_GT."No.");
             Rec := LogisticCorrectionHeader_GT;
+            Rec."No." := NoSeries.GetNextNo(LogisticCorrectionHeader_GT."No. Series");
             exit(true);
         end;
 

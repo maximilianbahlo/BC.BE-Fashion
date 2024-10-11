@@ -389,10 +389,8 @@ table 5079311 "BET FN Distribution Hdr Purch"
         FashionSetup_GT.Get();
         FashionSetup_GT.TestField(Distributions);
         if NoSeries.LookupRelatedNoSeries(FashionSetup_GT.Distributions, OldDistributionHeader_PT."No. Series", DistributionHeader_GT."No. Series") then begin
-            FashionSetup_GT.Get();
-            FashionSetup_GT.TestField(Distributions);
-            NoSeries.GetNextNo(DistributionHeader_GT."No.");
             Rec := DistributionHeader_GT;
+            Rec."No." := NoSeries.GetNextNo(DistributionHeader_GT."No. Series");
             exit(true);
         end;
 

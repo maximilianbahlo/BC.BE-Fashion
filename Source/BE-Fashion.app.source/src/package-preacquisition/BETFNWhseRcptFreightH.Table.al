@@ -153,7 +153,7 @@ table 5581074 "BET FN Whse. Rcpt. Freight H."
     begin
         TestNoSeries();
         if NoSeries.LookupRelatedNoSeries(GetNoSeriesCode(), xBETFNWhseRcptFreightH."No. Series", BETFNWhseRcptFreightH."No. Series") then begin
-            NoSeries.GetNextNo(BETFNWhseRcptFreightH."No.");
+            Rec."No." := NoSeries.GetNextNo(BETFNWhseRcptFreightH."No. Series");
             exit(true);
         end;
     end;

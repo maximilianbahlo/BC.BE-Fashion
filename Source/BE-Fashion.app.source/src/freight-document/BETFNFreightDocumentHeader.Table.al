@@ -452,8 +452,8 @@ table 5079332 "BET FN Freight Document Header"
         if NoSeries.LookupRelatedNoSeries(FashionSetup_LT."Freight List Nos.", OldFreightDocHeader_PT."No. Series",
            FreightDocumentHeader_LT."No. Series")
         then begin
-            NoSeries.GetNextNo(FreightDocumentHeader_LT."No.");
             Rec := FreightDocumentHeader_LT;
+            Rec."No." := NoSeries.GetNextNo(FreightDocumentHeader_LT."No. Series");
             exit(true);
         end;
 

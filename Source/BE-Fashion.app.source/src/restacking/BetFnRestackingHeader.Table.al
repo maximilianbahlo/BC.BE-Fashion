@@ -472,8 +472,8 @@ table 5594111 "BET FN Restacking Header"
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Restacking Nos."));
         if NoSeries.LookupRelatedNoSeries(FashionSetup_LT."Restacking Nos.", RestackingHeader_PT."No. Series", RestackingHeader_LT."No. Series")
         then begin
-            NoSeries.GetNextNo(RestackingHeader_LT."No.");
             Rec := RestackingHeader_LT;
+            Rec."No." := NoSeries.GetNextNo(RestackingHeader_LT."No. Series");
             exit(true);
         end;
 

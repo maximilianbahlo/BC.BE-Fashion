@@ -255,7 +255,7 @@ table 5138689 "BET FN Admeasurement Scale"
     begin
         // beterna FD 21.06.17
         if NoSeries.LookupRelatedNoSeries(GetNoSeriesCode(), xRec."No. Series", "No. Series") then begin
-            NoSeries.GetNextNo("No.");
+            Rec."No." := NoSeries.GetNextNo("No. Series");
             exit(true);
         end;
     end;

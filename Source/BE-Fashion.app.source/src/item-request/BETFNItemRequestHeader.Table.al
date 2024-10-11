@@ -510,7 +510,7 @@ table 5079283 "BET FN Item Request Header"
         Copy(Rec);
         BETFNItemRequestSetup.Get();
         if NoSeries.LookupRelatedNoSeries(BETFNItemRequestSetup."Item Request Nos.", OldItemRequest."No. Series", "No. Series") then begin
-            NoSeries.GetNextNo("No.");
+            Rec."No." := NoSeries.GetNextNo("No. Series");
             exit(true);
         end;
     end;
