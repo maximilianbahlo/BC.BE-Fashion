@@ -78,7 +78,7 @@ table 5079235 "BET FN Rounded Prices Header"
         RoundedPricesLine_LT.SetCurrentKey("Rounded Price Code", "Price To");
         RoundedPricesLine_LT.SetRange("Rounded Price Code", RPCode_P);
         RoundedPricesLine_LT.SetFilter("Price To", '>=%1', CalcPrice_P);
-        if RoundedPricesLine_LT.Find('-') then
+        if RoundedPricesLine_LT.FindFirst() then
             RoundedPriceChosed := RoundedPricesLine_LT."Price On Label"
         else
             RoundedPriceChosed := CalcPrice_P;

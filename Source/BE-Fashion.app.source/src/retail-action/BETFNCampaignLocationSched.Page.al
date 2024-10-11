@@ -59,7 +59,7 @@ page 5407859 "BET FN Campaign Location Sched"
                                     Areas_LF.LookupMode := true;
                                     Areas_LF.SetTableView(Area_LT);
                                     if Areas_LF.RunModal() = Action::LookupOK then
-                                        FilterString_G := SelectionFilterManagement_LC.GetSelectionFilterForArea_FN(Area_LT);
+                                        FilterString_G := CopyStr(SelectionFilterManagement_LC.GetSelectionFilterForArea_FN(Area_LT), 1, MaxStrLen(FilterString_G));
                                 end;
                             // FilterOption_G::Region:
                             //     begin
@@ -71,7 +71,7 @@ page 5407859 "BET FN Campaign Location Sched"
                                     BranchDistribDistrictList_LF.LookupMode := true;
                                     BranchDistribDistrictList_LF.SetTableView(BranchDistribDistrict_LT);
                                     if BranchDistribDistrictList_LF.RunModal() = Action::LookupOK then
-                                        FilterString_G := SelectionFilterManagement_LC.GetSelectionFilterForLocationGroup_FN(BranchDistribDistrict_LT);
+                                        FilterString_G := CopyStr(SelectionFilterManagement_LC.GetSelectionFilterForLocationGroup_FN(BranchDistribDistrict_LT), 1, MaxStrLen(FilterString_G));
                                 end;
                         end;
                     end;

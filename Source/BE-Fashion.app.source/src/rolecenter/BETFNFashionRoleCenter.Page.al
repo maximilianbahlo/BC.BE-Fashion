@@ -1955,6 +1955,7 @@ page 5232620 "BET FN Fashion Role Center"
                     RunPageView = where("Template Type" = const(General),
                                         Recurring = const(false));
                 }
+#pragma warning disable AA0194
                 action("Intrastat Journals")
                 {
                     ApplicationArea = All;
@@ -1965,6 +1966,7 @@ page 5232620 "BET FN Fashion Role Center"
                     ObsoleteTag = '24.4';
                     ObsoleteReason = '#33775 Intrastat Pages moved to extension in MS standard';
                 }
+#pragma warning restore AA0194
 
             }
             group(Intercompany)

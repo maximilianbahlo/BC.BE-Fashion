@@ -223,7 +223,7 @@ page 5594125 "BET FN Store Act. Requests"
         OnBeforeGetFilterValues(Rec, IsHandled);
         if IsHandled then
             exit;
-        Rec.SetFilter("Location Filter", WMSManagementFunctions_LC.GetLocationFilterFromWhseEmployee_FN(UserId()));
+        Rec.SetFilter("Location Filter", WMSManagementFunctions_LC.GetLocationFilterFromWhseEmployee_FN(CopyStr(UserId(), 1, 50)));
     end;
 
     [IntegrationEvent(false, false)]

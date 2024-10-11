@@ -1202,9 +1202,7 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         ItemVariant_LT.SetRange("BET FN Size Run", WarehouseReceiptLineMatrix_PT."Size Run");
         ItemVariant_LT.SetRange("BET FN Size", Size_P);
         ItemVariant_LT.SetRange("BET FN Colour", WarehouseReceiptLineMatrix_PT.Colour);
-        if (not ItemVariant_LT.FindFirst()) or
-           (ItemVariant_LT.Next() <> 0)
-        then
+        if not ItemVariant_LT.FindFirst() then
             Error(NoVariantsFoundForItemErr, WarehouseReceiptLineMatrix_PT."Item No.", WarehouseReceiptLineMatrix_PT."Size Run", Size_P,
                    WarehouseReceiptLineMatrix_PT.Colour);
         // Prüfe, ob Purchase Line bereits existiert

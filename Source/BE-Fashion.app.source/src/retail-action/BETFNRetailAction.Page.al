@@ -428,14 +428,6 @@ page 5079257 "BET FN Retail Action"
         PurchPriceListsText: Text;
         SalesPriceListsText: Text;
 
-    local procedure UpdateSpecialPriceListsTxt(PriceType: Enum "Price Type")
-    begin
-        if PriceType in [PriceType::Any, PriceType::Sale] then
-            SalesPriceListsText := GetPriceActionText(PriceType::Sale);
-        if PriceType in [PriceType::Any, PriceType::Purchase] then
-            PurchPriceListsText := GetPriceActionText(PriceType::Purchase);
-    end;
-
     local procedure GetPriceActionText(PriceType: Enum "Price Type"): Text
     var
         PriceListLine: Record "Price List Line";

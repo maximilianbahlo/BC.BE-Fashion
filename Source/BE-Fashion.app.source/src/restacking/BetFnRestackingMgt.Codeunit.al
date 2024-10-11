@@ -142,9 +142,11 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
         Clear(PullBackGetLocations_LR);
         Clear(Location_LT);
+#pragma warning disable AA0210
         Location_LT.SetRange("BET FN Active", true);
         Location_LT.SetRange(Location_LT."BET FN Posting Not Allowed", false);
         Location_LT.SetRange("BET FN Shop", true);
+#pragma warning restore AA0210
 
         PullBackGetLocations_LR.SetTableView(Location_LT);
         PullBackGetLocations_LR.RunModal();
@@ -164,7 +166,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
             Error(InsertLocationFilter_Err);
 
         if LocationGroupFilter_L <> '' then begin
-            LocationFilter_L := LocationGroup_LT.GetLocationFilter(LocationGroupFilter_L, '');
+            LocationFilter_L := LocationGroup_LT.GetLocationFilter(CopyStr(LocationGroupFilter_L, 1, 10), '');
             Location_LT.SetFilter(Code, LocationFilter_L);
         end;
 
@@ -185,7 +187,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         RestackingHeader_PT.Get(RestackingHeader_PT."No.");
         SetStatus(RestackingHeader_PT);
         RestackingHeader_PT."From-Location Filtertext" := CopyStr(Location_LT.GetFilters, 1, MaxStrLen(RestackingHeader_PT."From-Location Filtertext"));
-        RestackingHeader_PT."From-Locationgroup Filter" := LocationGroupFilter_L;
+        RestackingHeader_PT."From-Locationgroup Filter" := CopyStr(LocationGroupFilter_L, 1, MaxStrLen(RestackingHeader_PT."From-Locationgroup Filter"));
         RestackingHeader_PT.Modify();
 
     end;
@@ -219,9 +221,11 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
         Clear(PullBackGetLocations_LR);
         Clear(Location_LT);
+#pragma warning disable AA0210
         Location_LT.SetRange("BET FN Active", true);
         Location_LT.SetRange("BET FN Posting Not Allowed", false);
         Location_LT.SetRange("BET FN Shop", true);
+#pragma warning restore AA0210
 
         PullBackGetLocations_LR.SetTableView(Location_LT);
         PullBackGetLocations_LR.RunModal();
@@ -241,7 +245,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
             Error(InsertLocationFilter_Err);
 
         if LocationGroupFilter_L <> '' then begin
-            LocationFilter_L := LocationGroup_LT.GetLocationFilter(LocationGroupFilter_L, '');
+            LocationFilter_L := CopyStr(LocationGroup_LT.GetLocationFilter(CopyStr(LocationGroupFilter_L, 1, 10), ''), 1, MaxStrLen(LocationFilter_L));
             Location_LT.SetFilter(Code, LocationFilter_L);
         end;
 
@@ -262,7 +266,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         RestackingHeader_PT.Get(RestackingHeader_PT."No.");
         SetStatus(RestackingHeader_PT);
         RestackingHeader_PT."To-Location Filtertext" := CopyStr(Location_LT.GetFilters, 1, MaxStrLen(RestackingHeader_PT."From-Location Filtertext"));
-        RestackingHeader_PT."To-Locationgroup Filter" := LocationGroupFilter_L;
+        RestackingHeader_PT."To-Locationgroup Filter" := CopyStr(LocationGroupFilter_L, 1, MaxStrLen(RestackingHeader_PT."To-Locationgroup Filter"));
         RestackingHeader_PT.Modify();
 
     end;
@@ -1207,7 +1211,9 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
         TransferQty_LT.Reset();
         TransferQty_LT.SetRange("Document No.", RestackingHeader_PT."No.");
+#pragma warning disable AA0210
         TransferQty_LT.SetRange("To Ignore", false);
+#pragma warning restore AA0210
         TransferQty_LT.SetFilter("Variant Code", '');    // only sizes
         TransferQty_LT.FindSet();
 
@@ -1269,13 +1275,13 @@ codeunit 5594111 "BET FN Restacking Mgt."
         if RestackingLocation_LT.FindSet() then
             repeat
                 if StrLen(LocationFilter_R) + StrLen(RestackingLocation_LT."From-Location Code") + 1 < 1024 then
-                    LocationFilter_R := LocationFilter_R + RestackingLocation_LT."From-Location Code" + '|'
+                    LocationFilter_R := CopyStr(LocationFilter_R + RestackingLocation_LT."From-Location Code" + '|', 1, MaxStrLen(LocationFilter_R))
                 else
                     RestackingLocation_LT.Find('+');
             until RestackingLocation_LT.Next() = 0;
 
         if StrLen(LocationFilter_R) > 0 then
-            LocationFilter_R := CopyStr(LocationFilter_R, 1, StrLen(LocationFilter_R) - 1);
+            LocationFilter_R := CopyStr(CopyStr(LocationFilter_R, 1, StrLen(LocationFilter_R) - 1), 1, MaxStrLen(LocationFilter_R));
 
     end;
 
@@ -2014,20 +2020,6 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     end;
 
-    local procedure GetCurrentInventory(ItemNo_P: Code[20]; LocationCode_P: Code[10]; ColourCode_P: Code[35]): Decimal
-    var
-        Item_LT: Record Item;
-    begin
-        if not Item_LT.Get(ItemNo_P) then
-            exit(0);
-
-        Item_LT.SetRange("Location Filter", LocationCode_P);
-        if ColourCode_P <> '' then
-            Item_LT.SetRange("BET FN Colour Filter", ColourCode_P);
-        Item_LT.CalcFields(Inventory);
-        exit(Item_LT.Inventory);
-    end;
-
     procedure AddTransferLines(BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request"; var TransferHeader: Record "Transfer Header")
     var
         BETFNRestackingHeader: Record "BET FN Restacking Header";
@@ -2055,8 +2047,10 @@ codeunit 5594111 "BET FN Restacking Mgt."
         BETFNRestackingInbound.SetRange("From-Location Code", BETFNRestackingScanRequest."From Location Code");
         BETFNRestackingInbound.SetRange("To-Location Code", BETFNRestackingScanRequest."To Location Code");
         BETFNRestackingInbound.SetFilter("Variant Code", '<>%1', '');
+#pragma warning disable AA0210
         BETFNRestackingInbound.SetRange("To Ignore", false);
         BETFNRestackingInbound.SetFilter(Quantity, '<>%1', 0);
+#pragma warning restore AA0210
         BETFNRestackingInbound.FindSet(false);    // must exist
 
         LineNo := 10000;
@@ -2082,9 +2076,10 @@ codeunit 5594111 "BET FN Restacking Mgt."
     procedure ScanIntoTransferQtytoShip(var TransferHeader: Record "Transfer Header"; ItemNo: Code[20]; VariantCode: Code[10]; IsCancel: Boolean): Boolean
     var
         TransferLine: Record "Transfer Line";
-        LineDoesNotExistErr: Label 'There is no transfer line with Item No. %1 and Variant Code %2 in the transfer document %3.';
+
+        LineDoesNotExistErr: Label 'There is no transfer line with Item No. %1 and Variant Code %2 in the transfer document %3.', Comment = '%1 = Item No., %2 = Variant Code, %3 = Transfer Header No.';
         QtyToShipIsZeroErr: Label 'The minimum Qty. to Ship is 0.';
-        QtyToShipTooHigh: Label 'The maximum Qty. to Ship is %1.';
+        QtyToShipTooHighErr: Label 'The maximum Qty. to Ship is %1.', Comment = '%1 = Outstanding Quantity';
     begin
         if not TransferHeader."BET FN Scan into Qty. to Ship" then
             exit(false);
@@ -2108,7 +2103,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
             TransferLine.Validate("Qty. to Ship", TransferLine."Qty. to Ship" - 1);
         end else begin
             if TransferLine."Qty. to Ship" >= TransferLine."Outstanding Quantity" then
-                Error(QtyToShipTooHigh, TransferLine."Outstanding Quantity");
+                Error(QtyToShipTooHighErr, TransferLine."Outstanding Quantity");
 
             TransferLine.Validate("Qty. to Ship", TransferLine."Qty. to Ship" + 1);
         end;
