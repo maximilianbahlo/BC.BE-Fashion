@@ -287,7 +287,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
     var
         PhysInventoryMgt_LT: Record "BET FN Physical Inventory Mgt";
         Location_LT: Record Location;
-        NothingToPostErr: Label 'Es gibt nichts zu buchen.';
+        NothingToPostErr: Label 'There is nothing to post.';
     begin
         PhysInventoryMgt_LT.Reset();
         if not PostAll_P then begin
@@ -860,7 +860,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
         PstdPhysInvtOrderHdr_LT: Record "Pstd. Phys. Invt. Order Hdr";
         TempPhysInventoryDeviances_LP: Page "BET FN Physical Inventory Devs";
-        NoInventoryDocumentCreatedMsg: Label 'Es wurde kein Inventurauftrag erstellt.';
+        NoInventoryDocumentCreatedMsg: Label 'No inventory order has been created.';
     begin
         if not PhysInventoryManagement_PT."Journal Created" then begin
             Message(NoInventoryDocumentCreatedMsg);

@@ -96,7 +96,7 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 {
                     ToolTip = 'Specifies the Difference.';
                     BlankZero = true;
-                    Caption = 'Differenz';
+                    Caption = 'Difference';
                     DecimalPlaces = 0 : 5;
                     Editable = false;
                 }
