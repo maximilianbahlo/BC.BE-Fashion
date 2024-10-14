@@ -209,6 +209,7 @@ page 5232650 "BET FN BE Warehouse Setup"
                     {
                         Caption = 'MDE Warehouse Journal Template';
                         ToolTip = 'Specifies the MDE Warehouse Journal Template.';
+                        LookupPageId = "Whse. Journal Templates";
                     }
                     field("MDE Whse. J. Batch Name"; Rec."MDE Whse. J. Batch Name")
                     {

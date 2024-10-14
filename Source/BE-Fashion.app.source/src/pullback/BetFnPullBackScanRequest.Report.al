@@ -257,11 +257,10 @@ report 5594102 "BET FN Pull Back Scan Request"
 
                         TempPullBackSKUperLocation_GTT.CalcFields("From Location Name", "To Location Name");
 
-
-                        OnAfterSetDescriptionFromItem(LineDescription_G, Item_GT);
-
                         if LineDescription_G = '' then
                             LineDescription_G := Item_GT.Description;
+
+                        OnAfterSetDescriptionFromItem(LineDescription_G, Item_GT);
 
                         if ShowVendor_G then
                             TempPullBackSKUperLocation_GTT.CalcFields("Vendor Name");

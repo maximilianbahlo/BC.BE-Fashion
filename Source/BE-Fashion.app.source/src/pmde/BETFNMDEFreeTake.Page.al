@@ -152,6 +152,11 @@ page 5407677 "BET FN MDE Free Take"
         }
     }
 
+    trigger OnOpenPage()
+    begin
+        TempBETFNMDEProcess."Location Code" := BETFNMDEGeneralMgtGlobal.GetUserLocation();
+    end;
+
     var
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
         BETFNMDEFreeMovementMgt: Codeunit "BET FN MDE Free Movement Mgt";

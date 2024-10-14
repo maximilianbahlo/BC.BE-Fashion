@@ -1711,6 +1711,11 @@ report 5079403 "BET FN Sales Credit Memo FN"
             var
                 Language_LC: Codeunit Language;
             begin
+                if not Customer_GT.Get("Bill-to Customer No.") then
+                    Clear(Customer_GT);
+
+                "Language Code" := Customer_GT."Language Code";
+
                 CurrReport.Language := Language_LC.GetLanguageIdOrDefault("Language Code");
 
                 //beterna LS 20.06.2018...
