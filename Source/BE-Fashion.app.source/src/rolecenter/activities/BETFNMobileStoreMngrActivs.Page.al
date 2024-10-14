@@ -625,7 +625,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNMobileStoremanagerMgt: Codeunit "BET FN Mobile Storemanager Mgt";
         PullBacksComplDateFilter, RestackingComplDateFilter : Date;
-        PriceMgtComplDateFilter, RejectionDateFilter : DateTime;
+        PriceMgtComplDateFilter, RejectionDateFilter, CompleteItemRequestDateFilter : DateTime;
         MissingSetupMsg: Label '%1 is missing.', Comment = '%1';
         MissingWhseEmployMsg: Label 'Default location could not be found for user %1. Please define a default location in the warehouse employee list.', Comment = '%1';
         ReplenishmentFilter: Text;
@@ -648,6 +648,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
 
         // Get Date Filter Values for Completed Cues
         RejectionDateFilter := CreateDateTime(CalcDate(BETFNMobStoremanagerSetup."Rejected Items Date Formula", WorkDate()), 0T);
+        CompleteItemRequestDateFilter := CreateDateTime(CalcDate(BETFNMobStoremanagerSetup."ItemRequest Compl Date Formula", WorkDate()), 0T);
         PriceMgtComplDateFilter := CreateDateTime(CalcDate(BETFNMobStoremanagerSetup."Price Mgt Compl Date Formula", WorkDate()), 0T);
         PullBacksComplDateFilter := CalcDate(BETFNMobStoremanagerSetup."Pull Backs Compl Date Formula", WorkDate());
         RestackingComplDateFilter := CalcDate(BETFNMobStoremanagerSetup."Restacking Compl Date Formula", WorkDate());
@@ -659,6 +660,7 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         Rec.SetFilter("Price Mgt Compl Date Filter", '>%1', PriceMgtComplDateFilter);
         Rec.SetFilter("Pull Backs Compl Date Filter", '>%1', PullBacksComplDateFilter);
         Rec.SetFilter("Restacking Compl Date Filter", '>%1', RestackingComplDateFilter);
+        Rec.SetFilter("ItemRequest Compl Date Filter", '>%1', CompleteItemRequestDateFilter);
 
         // Set Visibilities for Cues
         WhseRcptVisible := BETFNMobStoremanagerSetup."Show Warehouse Receipt tiles";
@@ -673,7 +675,9 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         MultiChannelVisible := BETFNMobStoremanagerSetup."Show Multi-Channel tiles";
 
         // [price-management]
+#pragma warning disable AL0432
         UsePriceNotifEntry := BETFNFashionSetup."Use Price Notif. Entry";
+#pragma warning restore AL0432
 
         // CentralLocationFilter := BETFNFashionSetup."Central Warehouse Retail";
         // Rec.SetFilter("Central Location Filter", CentralLocationFilter); 

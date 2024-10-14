@@ -68,6 +68,7 @@ page 5407542 "BET FN Mob Storemanager Setup"
                 {
                     ToolTip = 'Specifies the Rejected Items Date Formula to control the visibility of the records inside the cue in the store manager role center.';
                 }
+                field("ItemRequest Compl Date Formula"; Rec."ItemRequest Compl Date Formula") { }
             }
             group("Job Queues Group")
             {

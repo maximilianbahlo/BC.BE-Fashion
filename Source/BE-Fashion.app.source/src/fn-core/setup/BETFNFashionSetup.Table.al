@@ -1004,7 +1004,9 @@ table 5079200 "BET FN Fashion Setup"
             begin
                 if Rec."Use Price Notif. Entry" = true then
                     if ConfirmManagement.GetResponse(UsePriceNotifEntryQst, false) then
+#pragma warning disable AL0432
                         BETFNPriceMgt.UpdatePriceMgtLocation();
+#pragma warning restore AL0432
             end;
         }
         #endregion [price-management]

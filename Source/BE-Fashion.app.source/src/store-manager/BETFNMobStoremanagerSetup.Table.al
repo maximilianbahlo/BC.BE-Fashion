@@ -57,6 +57,12 @@ table 5079317 "BET FN Mob Storemanager Setup"
             Caption = 'Restacking Completed Date Formula';
             InitValue = '-30D';
         }
+        field(6; "ItemRequest Compl Date Formula"; DateFormula)
+        {
+            Caption = 'Item Request Completed Date Formula';
+            ToolTip = 'This is the formula that will be used to calculate the date for the Item Request tile. It specifies the number of days in the past that the tile will show data for.';
+            InitValue = '-30D';
+        }
         field(20; "Rejected Items Date Formula"; DateFormula)
         {
             Caption = 'Rejected Items Date Formula';

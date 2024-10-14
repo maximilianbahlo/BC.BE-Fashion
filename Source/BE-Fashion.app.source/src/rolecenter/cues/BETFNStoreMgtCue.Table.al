@@ -67,6 +67,12 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowFilter;
         }
+        field(4; "ItemRequest Compl Date Filter"; DateTime)
+        {
+            Caption = 'ItemRequest Completed Date Filter';
+            Editable = false;
+            FieldClass = FlowFilter;
+        }
         field(50; "Sales Orders"; Integer)
         {
             CalcFormula = count("Sales Header" where("Document Type" = const(Order),
@@ -211,7 +217,12 @@ table 5079234 "BET FN Store Mgt Cue"
         #endregion Multi-Channel
         field(3; "Item Requests not received"; Integer)
         {
-            CalcFormula = count("BET FN Item Request Header" where("Location Code" = field("Location Filter"), "Contact informed" = const(false)));
+            CalcFormula = count("BET FN Item Request Header" where(
+                "Location Code" = field("Location Filter"),
+                "Contact informed" = const(false),
+                SystemModifiedAt = field("ItemRequest Compl Date Filter")
+                )
+            );
             Caption = 'Item Requests';
             Editable = false;
             FieldClass = FlowField;
