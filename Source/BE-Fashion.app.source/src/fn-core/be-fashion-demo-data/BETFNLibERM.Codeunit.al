@@ -3,6 +3,10 @@
 /// </summary>
 codeunit 5079220 "BET FN Lib. ERM"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#34140 - Replaced by Fashion Demo Data app.';
+    ObsoleteTag = '24.5';
+
     var
         LibraryUtility: Codeunit "BET FN Lib. Utility";
         SearchPostingType: Option All,Sales,Purchase;

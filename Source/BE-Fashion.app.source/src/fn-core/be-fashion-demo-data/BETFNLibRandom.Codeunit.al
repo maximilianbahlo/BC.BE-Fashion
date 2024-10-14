@@ -3,6 +3,10 @@
 /// </summary>
 codeunit 5079272 "BET FN Lib. Random"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#34140 - Replaced by Fashion Demo Data app.';
+    ObsoleteTag = '24.5';
+
     // Pseudo random number generator.
 
     SingleInstance = true;
@@ -87,7 +91,9 @@ codeunit 5079272 "BET FN Lib. Random"
     begin
         if Delta = 0 then
             exit(WorkDate());
+#pragma warning disable AA0217
         exit(CalcDate(StrSubstNo('<%1D>', Delta / Abs(Delta) * RandInt(Abs(Delta))), WorkDate()));
+#pragma warning restore AA0217
     end;
 
     /// <summary>
@@ -100,7 +106,9 @@ codeunit 5079272 "BET FN Lib. Random"
     begin
         if Range = 0 then
             exit(FromDate);
+#pragma warning disable AA0217
         exit(CalcDate(StrSubstNo('<%1D>', Range / Abs(Range) * RandInt(Range)), FromDate));
+#pragma warning restore AA0217
     end;
 
     /// <summary>

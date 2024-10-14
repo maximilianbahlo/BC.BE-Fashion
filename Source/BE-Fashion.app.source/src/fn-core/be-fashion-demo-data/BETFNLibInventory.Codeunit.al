@@ -3,6 +3,10 @@
 /// </summary>
 codeunit 5079289 "BET FN Lib. Inventory"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#34140 - Replaced by Fashion Demo Data app.';
+    ObsoleteTag = '24.5';
+
     var
         LibraryERM: Codeunit "BET FN Lib. ERM";
         LibraryUtility: Codeunit "BET FN Lib. Utility";

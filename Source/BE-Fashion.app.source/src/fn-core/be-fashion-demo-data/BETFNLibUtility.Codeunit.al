@@ -3,7 +3,9 @@
 /// </summary>
 codeunit 5079249 "BET FN Lib. Utility"
 {
-
+    ObsoleteState = Pending;
+    ObsoleteReason = '#34140 - Replaced by Fashion Demo Data app.';
+    ObsoleteTag = '24.5';
 
     var
         KeyNotFoundErr: Label 'Field "%1" must be part of the primary key in the Table "%2".', Comment = '%1: field, %2: table';

@@ -3,6 +3,10 @@
 /// </summary>
 codeunit 5079290 "BET FN Lib. Price Calc."
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = '#34140 - Replaced by Fashion Demo Data app.';
+    ObsoleteTag = '24.5';
+
     var
         LibraryRandom: Codeunit "BET FN Lib. Random";
         LibraryUtility: Codeunit "BET FN Lib. Utility";
