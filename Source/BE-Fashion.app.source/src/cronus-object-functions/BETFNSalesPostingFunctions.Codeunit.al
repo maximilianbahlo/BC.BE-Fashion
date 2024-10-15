@@ -399,7 +399,11 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         SalesGetReceipts: Codeunit "Sales-Get Return Receipts";
         Notification: Notification;
         SalesCreditMemoCreatedTxt: Label 'Sales Credit Memo %1 created.', Comment = '%1';
+        IsHandled: Boolean;
     begin
+        OnBeforeCreateSalesCrMemo_FN(ReturnRecHeader, IsHandled);
+        if IsHandled then
+            exit;
         // beterna SKe 25.04.2019
         // Erstellung einer Verkaufsgutschrift aus Rücksendung. Ausgelagert aus COD80.
         if ReturnRecHeader."BET FN Intercompany Source No" <> '' then
@@ -905,6 +909,11 @@ codeunit 5079437 "BET FN Sales Posting Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnCheckReturnReasonFNOnBeforeSlsLneIsEmpty(var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSalesCrMemo_FN(ReturnRecHeader: Record "Return Receipt Header"; var IsHandled: Boolean)
     begin
     end;
 

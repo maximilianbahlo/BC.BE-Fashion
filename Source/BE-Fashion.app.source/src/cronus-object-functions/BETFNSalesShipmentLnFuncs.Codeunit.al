@@ -266,6 +266,26 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
         end;
     end;
 
+    internal procedure InsertDescriptionLineForAllDocs(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: Integer)
+    var
+        IsHandled: Boolean;
+    begin
+        OnBeforeInsertDescriptionLineForAllDocs(SalesShipmentLine, SalesLine, TempSalesLine, SalesInvHeader, NextLineNo, IsHandled);
+        if IsHandled then
+            exit;
+        // [cronus-object-functions] Insert Description Line With Shipment No./ Whse. Shipment No. to invoice.        
+        InsertDescriptionLineWithShipmentNo(SalesShipmentLine, SalesLine, TempSalesLine, SalesInvHeader, NextLineNo);
+
+        // [cronus-object-functions] Insert Description line With External Document No. from Sales Order.
+        InsertDescriptionLineWithExternalDocNo(SalesShipmentLine, SalesLine, TempSalesLine, SalesInvHeader, NextLineNo);
+
+        // [cronus-object-functions] Insert Description line with Ship-to infos.
+        InsertDescriptionLineWithShipToAddr(SalesShipmentLine, SalesLine, TempSalesLine, SalesInvHeader, NextLineNo);
+
+        // [cronus-object-functions] Insert Description Line With Order No. to invoice.
+        InsertDescriptionLineWithOrderNo(SalesShipmentLine, SalesLine, TempSalesLine, SalesInvHeader, NextLineNo);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnInsertInvLineFromShptLineOnBeforeInsertDescriptionLine_FN(var SalesLine: Record "Sales Line"; SalesShipmentLine: Record "Sales Shipment Line"; var IsHandled: Boolean)
     begin
@@ -278,6 +298,11 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnInsertInvLineFromWhseShptLineOnBeforeInsertDescriptionLineWithOrderNo_FN(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertDescriptionLineForAllDocs(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: Integer; var IsHandled: Boolean)
     begin
     end;
 }

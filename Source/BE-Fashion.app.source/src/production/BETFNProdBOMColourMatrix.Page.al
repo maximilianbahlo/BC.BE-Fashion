@@ -478,8 +478,12 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
     local procedure MATRIX_OnLookUp(ColumnID_P: Integer)
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        IsHandled: Boolean;
     begin
         if ColumnID_P > MATRIX_ColCount then
+            exit;
+        OnBeforeMATRIX_OnLookUp(Rec, ProdBomHeader_GT, ColumnID_P, MATRIX_CellData, xColour_G, IsHandled);
+        if IsHandled then
             exit;
         xColour_G := MATRIX_CellData[ColumnID_P] [1];
         ColoursAssigned_LT.Reset();
@@ -653,6 +657,11 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
             12:
                 MATRIX_CellEditable12 := NewEditable_P;
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeMATRIX_OnLookUp(ProdBomLine: Record "Production BOM Line"; ProdBomHeader: Record "Production BOM Header"; ColumnID_P: Integer; var MATRIX_CellData_P: array[12, 2] of Code[35]; var xColour_P: Code[35]; var IsHandled: Boolean)
+    begin
     end;
 }
 

@@ -53,17 +53,8 @@ codeunit 5407831 "BET FN T111SalesShipmentLineEH"
         SalesCommentLineFunctions_LC.CopyDiffDocsCommentLines_FN(SalesCommentLine_LT."Document Type"::Order, SalesLine."Document Type",
              SalesShipmentLine."Order No.", SalesLine."Document No.");
 
-        // [cronus-object-functions] Insert Description Line With Shipment No./ Whse. Shipment No. to invoice.        
-        SalesShipmentLineFunctions_LC.InsertDescriptionLineWithShipmentNo(SalesShipmentLine, SalesLine, TempSalesLine, SalesInvHeader, NextLineNo);
+        SalesShipmentLineFunctions_LC.InsertDescriptionLineForAllDocs(SalesShipmentLine, SalesLine, TempSalesLine, SalesInvHeader, NextLineNo);
 
-        // [cronus-object-functions] Insert Description line With External Document No. from Sales Order.
-        SalesShipmentLineFunctions_LC.InsertDescriptionLineWithExternalDocNo(SalesShipmentLine, SalesLine, TempSalesLine, SalesInvHeader, NextLineNo);
-
-        // [cronus-object-functions] Insert Description line with Ship-to infos.
-        SalesShipmentLineFunctions_LC.InsertDescriptionLineWithShipToAddr(SalesShipmentLine, SalesLine, TempSalesLine, SalesInvHeader, NextLineNo);
-
-        // [cronus-object-functions] Insert Description Line With Order No. to invoice.
-        SalesShipmentLineFunctions_LC.InsertDescriptionLineWithOrderNo(SalesShipmentLine, SalesLine, TempSalesLine, SalesInvHeader, NextLineNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", OnInsertInvLineFromShptLineOnBeforeValidateQuantity, '', false, false)]

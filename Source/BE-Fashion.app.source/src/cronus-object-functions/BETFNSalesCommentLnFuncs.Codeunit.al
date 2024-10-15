@@ -18,7 +18,12 @@ codeunit 5138708 "BET FN Sales Comment Ln Funcs"
         NewSalesCommentLine_LT: Record "Sales Comment Line";
         SalesCommentLine_LT: Record "Sales Comment Line";
         NextLineNo_L: Integer;
+        IsHandled: Boolean;
     begin
+        OnBeforeCopyDiffDocsCommentLines_FN(FromDocumentType_P, ToDocumentType_P, FromNo_P, ToNo_P, IsHandled);
+        if IsHandled then
+            exit;
+
         // beterna KWE 05.08.2019
         // Übernommen aus TAB44
         NewSalesCommentLine_LT.Reset();
@@ -121,6 +126,11 @@ codeunit 5138708 "BET FN Sales Comment Ln Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeOnInsertEvent(var SalesCommentLine: Record "Sales Comment Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCopyDiffDocsCommentLines_FN(FromDocumentType_P: Enum Microsoft.Sales.Comment."Sales Comment Document Type"; ToDocumentType_P: Enum Microsoft.Sales.Comment."Sales Comment Document Type"; FromNo_P: Code[20]; ToNo_P: Code[20]; var IsHandled: Boolean)
     begin
     end;
 }
