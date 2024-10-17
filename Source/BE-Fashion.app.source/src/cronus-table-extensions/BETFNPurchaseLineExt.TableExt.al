@@ -127,11 +127,8 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = if (Type = const(Item),
-                                "No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("No."))
-            else
-            if (Type = const(Item),
-                                         "No." = filter(= '')) "BET FN Size Runs Total";
+            TableRelation = if (Type = const(Item), "No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("No."))
+            else if (Type = const(Item), "No." = filter(= '')) "BET FN Size Runs Total";
 
             trigger OnValidate()
             var
@@ -224,8 +221,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 FashSetup_LT: Record "BET FN Fashion Setup";
                 StatisticColour_LT: Record "BET FN Statistic Colour";
             begin
-
-                //beterna MTH 15.02.17...
                 FashSetup_LT.Get();
                 if FashSetup_LT."Source for Colour Description" = FashSetup_LT."Source for Colour Description"::"Statistic Colour" then
                     if "BET FN Statistic Colour Code" <> '' then begin
@@ -233,7 +228,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                         "BET FN Colour Description" := StatisticColour_LT.Description;
                     end else
                         "BET FN Colour Description" := '';
-                //...beterna MTH 15.02.17
             end;
         }
         field(5079215; "BET FN Colour"; Code[35])
@@ -243,8 +237,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             TableRelation = if ("No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("No."))
             else
             if ("No." = filter('')) "BET FN Colour".Code;
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
 
             trigger OnValidate()
@@ -310,12 +302,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             var
                 PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
             begin
-                // beterna FD 19.07.18 #1176...
                 PurchaseLineFunctions_LC.UpdateLotQuantity_FN(Rec);
-                // PurchaseLineCopy_LT := Rec;
-                // PurchaseLineCopy_LT.Validate(Quantity,"Lot Quantity (Base)" * "Lot Quantity");
-                // Rec := PurchaseLineCopy_LT;
-                // ...beterna FD 19.07.18
             end;
         }
         field(5079219; "BET FN Colour Description"; Text[50])
@@ -329,7 +316,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 ColoursAssigned_LT: Record "BET FN Colours Assigned";
                 PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
             begin
-                // BEDAV USC 06.11.15
                 if ("Document Type" <> "Document Type"::Order)
                   or (Type <> Type::Item)
                   or (not PurchaseLineFunctions_LC.CheckItemExists_FN(Rec))
@@ -373,18 +359,10 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                             begin
                                 PurchaseLineBuffer_LT := Rec;
                                 Validate("No.", EAN_LT."Item No.");
-                                //BEDAV MTH 08.08.16...
                                 Validate("Variant Code", EAN_LT."Variant Code");
                                 UpdateDirectUnitCost(FieldNo("BET FN EAN Code"));
                                 "BET FN EAN Code" := PurchaseLineBuffer_LT."BET FN EAN Code";
-                                //statt:
-                                /*
-                                "Variant Code" := EAN_LT."Variant Code";
-                                UpdateDirectUnitCost(FieldNo("EAN-Code"));
-                                VerifyFashionAttributes_FN(Rec,FieldNo("EAN-Code"));
-                                "EAN-Code" := PurchaseLineBuffer_LT."EAN-Code";
-                                */
-                                //...BEDAV MTH 08.08.16
+
                             end;
                         EAN_LT."EAN Type"::Lot:
                             begin
@@ -406,9 +384,9 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
 
             CalcFormula = sum("Warehouse Receipt Line"."Qty. to Receive" where("Source Type" = const(39),
-                                                                                "Source Subtype" = const("1"),
-                                                                                "Source No." = field("Document No."),
-                                                                                "Source Line No." = field("Line No.")));
+                "Source Subtype" = const("1"),
+                "Source No." = field("Document No."),
+                "Source Line No." = field("Line No.")));
             Caption = 'Advertised Quantity';
             DecimalPlaces = 0 : 3;
             Editable = false;
@@ -743,10 +721,8 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             var
                 CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
             begin
-                // [commission] ...
                 Clear(CommissionMgt_LC);
                 CommissionMgt_LC.CreatePurchaseCommissionLines(Rec);
-                // ... [commission]
             end;
         }
         field(5079362; "BET FN Commission Code"; Code[20])
@@ -768,9 +744,9 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
             BlankZero = true;
             CalcFormula = count("BET FN Document Commission Ln" where(Type = const(Purchase),
-                                                                  "Document Type" = field("Document Type"),
-                                                                  "Document No." = field("Document No."),
-                                                                  "Document Line No." = field("Line No.")));
+                "Document Type" = field("Document Type"),
+                "Document No." = field("Document No."),
+                "Document Line No." = field("Line No.")));
             Caption = 'No. of Commission Lines';
             Editable = false;
             FieldClass = FlowField;
@@ -813,17 +789,17 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 PurchaseHeader_LT: Record "Purchase Header";
             begin
                 GetPurchHeader_BETFN(PurchaseHeader_LT, Rec);
-                Currency2.InitRoundingPrecision();                // BEDAV DAN 19.10.16 eigene lokale Variable statt Currency
+                Currency2.InitRoundingPrecision();
                 if PurchaseHeader_LT."Currency Code" <> '' then
                     "BET FN Net Outstanding Amt LCY" :=
                       Round(
                         CurrExchRate_LT.ExchangeAmtFCYToLCY(
                           GetDate(), "Currency Code",
                           "BET FN Net Outstanding Amount", PurchaseHeader_LT."Currency Factor"),
-                        Currency2."Amount Rounding Precision")    // BEDAV DAN 19.10.16 eigene lokale Variable statt Currency
+                        Currency2."Amount Rounding Precision")
                 else
                     "BET FN Net Outstanding Amt LCY" :=
-                      Round("BET FN Net Outstanding Amount", Currency2."Amount Rounding Precision");  // BEDAV DAN 19.10.16 eigene lokale Variable statt Currency
+                      Round("BET FN Net Outstanding Amount", Currency2."Amount Rounding Precision");
             end;
         }
         field(5079371; "BET FN Net Outstanding Amt LCY"; Decimal)
@@ -897,13 +873,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Shipment Date Ex Work';
-
-            trigger OnValidate()
-            begin
-                // Funktionalität muss für BC15 komplett neu implementiert werden
-                //if ("Shipment Date Ex Work" <> 0D) then
-                //    Validate("Expected Receipt Date", CalcDate("Lead Time Calculation", "Shipment Date Ex Work"));
-            end;
         }
         field(5079387; "BET FN No 2"; Code[20])
         {
@@ -996,9 +965,9 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
 
             CalcFormula = sum("Warehouse Receipt Line"."Qty. Outstanding" where("Source Type" = const(39),
-                                                                                 "Source Subtype" = const("1"),
-                                                                                 "Source No." = field("Document No."),
-                                                                                 "Source Line No." = field("Line No.")));
+                "Source Subtype" = const("1"),
+                "Source No." = field("Document No."),
+                "Source Line No." = field("Line No.")));
             Caption = 'Outst. Qty. in Warehouse';
             Editable = false;
             FieldClass = FlowField;
@@ -1021,15 +990,12 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             Caption = 'Vendor Colour Code';
             Editable = true;
             TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" where("Vendor No." = field("Buy-from Vendor No."));
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
 
             trigger OnValidate()
             var
                 PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
             begin
-                // BEDAV USC 15.10.15
                 if (CurrFieldNo = FieldNo("BET FN Vendor Colour Code")) and ("BET FN Vendor Colour Code" <> xRec."BET FN Vendor Colour Code") then
                     PurchaseLineFunctions_LC.VendorColourMgmt_FN(Rec, CurrFieldNo);
             end;
@@ -1295,14 +1261,12 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
             begin
 
-                // beterna MTH 25.07.18...
                 PurchaseComponentLine_LT.Reset();
                 PurchaseComponentLine_LT.SetRange("Document Type", "Document Type");
                 PurchaseComponentLine_LT.SetRange("Document No.", "Document No.");
                 PurchaseComponentLine_LT.SetRange("Document Line No.", "Line No.");
                 if not PurchaseComponentLine_LT.IsEmpty() then
                     PurchaseComponentLine_LT.ModifyAll("Providing Date", "BET FN Component Providing D");
-                // ...beterna MTH 25.07.18
             end;
         }
         field(5407831; "BET FN Component Price LCY"; Decimal)
@@ -1389,7 +1353,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             MaintainSiftIndex = false;
         }
 
-
         key("BET FN Key25"; "Receipt No.", "Receipt Line No.", "Document Type", "Document No.", "Line No.")
         {
             MaintainSiftIndex = false;
@@ -1403,7 +1366,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         key("BET FN Key28"; "BET FN EAN Code")
         {
             MaintainSiftIndex = true;
-            //SumIndexFields = "Quantity Received", "Outstanding Quantity";
         }
 
         key("BET FN Key30"; "No.", "Variant Code", "Document Type", Type, "Location Code", "Expected Receipt Date")
@@ -1412,12 +1374,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         key("BET FN Key31"; "Document No.", Type, "No.", "Variant Code", "Location Code", "Expected Receipt Date", "Direct Unit Cost", "Line Discount %")
         {
         }
-        // key(Key32; "Document No.", Status, "Document Type", Type, "No.", Colour, "Size Run", Size, "Outstanding Quantity")
-        // {
-        //     MaintainSIFTIndex = false;
-        //     MaintainSQLIndex = false;
-        //     SumIndexFields = "Outstanding Quantity";
-        // }
+
         key("BET FN Key33"; "BET FN Order Season", "BET FN Status", "BET FN Main Waregroup", "BET FN Brand")
         {
         }

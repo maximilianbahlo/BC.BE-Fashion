@@ -180,12 +180,14 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         // beterna CLI 06.08.2019 aus TAB39 Purchase Line
         // beterna MTH 26.07.18 Analaog T37
         Clear(SalesPriceCalcFunctions_LC);
-        PurchaseLine_PT.Validate("BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(PurchaseLine_PT.Type,
-                                                                                                                       PurchaseLine_PT."No.",
-                                                                                                                       PurchaseLine_PT."Variant Code",
-                                                                                                                       PurchaseLine_PT."Location Code",
-                                                                                                                       PurchaseLine_PT."Unit of Measure Code",
-                                                                                                                       PurchaseLine_PT."Expected Receipt Date"));
+        PurchaseLine_PT.Validate(
+            "BET FN Gross Sales Price LCY",
+            SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(PurchaseLine_PT.Type,
+            PurchaseLine_PT."No.",
+            PurchaseLine_PT."Variant Code",
+            PurchaseLine_PT."Location Code",
+            PurchaseLine_PT."Unit of Measure Code",
+            PurchaseLine_PT."Expected Receipt Date"));
     end;
 
     /// <summary>
@@ -471,7 +473,6 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         SizesAssi_LT: Record "BET FN Sizes Assigned";
         ItemVariant_LT: Record "Item Variant";
     begin
-        // beterna CLI 07.08.2019 aus TAB39 Purchase Line
         if (PurchLine_PT.Type <> PurchLine_PT.Type::Item) or (PurchLine_PT."No." = '') then
             exit;
 
@@ -823,75 +824,75 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     /// <summary>
     /// VerifyFashionAttributes_FN.
     /// </summary>
-    /// <param name="PurchaseLine_PT">VAR Record "Purchase Line".</param>
-    /// <param name="PurchHeader_PT">Record "Purchase Header".</param>
-    /// <param name="CalledByFieldNo_P">Integer.</param>
-    procedure VerifyFashionAttributes_FN(var PurchaseLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header"; CalledByFieldNo_P: Integer)
+    /// <param name="PurchaseLine">VAR Record "Purchase Line".</param>
+    /// <param name="PurchHeader">Record "Purchase Header".</param>
+    /// <param name="CalledByFieldNo">Integer.</param>
+    procedure VerifyFashionAttributes_FN(var PurchaseLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header"; CalledByFieldNo: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
         Vendor_LT: Record Vendor;
         CreateVariantsAndMore_LC: Codeunit "BET FN Create Vrnts And More";
     begin
-        // beterna CLI 09.08.2019 aus TAB39 Purchase Line
-        Vendor_LT.Get(PurchaseLine_PT."Buy-from Vendor No.");  // BEDAV USC 08.11.15
+        Vendor_LT.Get(PurchaseLine."Buy-from Vendor No.");
 
-        if PurchaseLine_PT.Type <> PurchaseLine_PT.Type::Item then
-            exit;
-        if PurchaseLine_PT."No." = '' then
+        if PurchaseLine.Type <> PurchaseLine.Type::Item then
             exit;
 
-        if PurchaseLine_PT."BET FN Identification Nos Type" = PurchaseLine_PT."BET FN Identification Nos Type"::Default then
+        if PurchaseLine."No." = '' then
+            exit;
+
+        if PurchaseLine."BET FN Identification Nos Type" = PurchaseLine."BET FN Identification Nos Type"::Default then
             exit;
 
         case true of
-            CalledByFieldNo_P in [PurchaseLine_PT.FieldNo("Variant Code"), PurchaseLine_PT.FieldNo("BET FN EAN Code")]:
-                if PurchaseLine_PT."Variant Code" <> '' then begin
-                    ItemVariant_LT.Get(PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code");
+            CalledByFieldNo in [PurchaseLine.FieldNo("Variant Code"), PurchaseLine.FieldNo("BET FN EAN Code")]:
+                if PurchaseLine."Variant Code" <> '' then begin
+                    ItemVariant_LT.Get(PurchaseLine."No.", PurchaseLine."Variant Code");
                     ItemVariant_LT.TestField("BET FN Blocked For Purchase", false);
-                    PurchaseLine_PT."BET FN Size Run" := ItemVariant_LT."BET FN Size Run";
-                    PurchaseLine_PT."BET FN Size" := ItemVariant_LT."BET FN Size";
-                    PurchaseLine_PT."BET FN Colour" := ItemVariant_LT."BET FN Colour";
-                    PurchaseLine_PT."BET FN Statistic Colour Code" := ItemVariant_LT."BET FN Statistic Colour Code";  // BEDAV USC 15.10.15
-                    ItemVariant_LT.CalcFields("BET FN Colour Description");  // BEDAV THK 14.12.15
-                    PurchaseLine_PT."BET FN Colour Description" := ItemVariant_LT."BET FN Colour Description";  // BEDAV THK 14.12.15
+                    PurchaseLine."BET FN Size Run" := ItemVariant_LT."BET FN Size Run";
+                    PurchaseLine."BET FN Size" := ItemVariant_LT."BET FN Size";
+                    PurchaseLine."BET FN Colour" := ItemVariant_LT."BET FN Colour";
+                    PurchaseLine."BET FN Statistic Colour Code" := ItemVariant_LT."BET FN Statistic Colour Code";
+                    ItemVariant_LT.CalcFields("BET FN Colour Description");
+                    PurchaseLine."BET FN Colour Description" := ItemVariant_LT."BET FN Colour Description";
                 end else begin
-                    PurchaseLine_PT.Validate("BET FN Size Run", '');
-                    PurchaseLine_PT.Validate("BET FN Size", '');
-                    PurchaseLine_PT.Validate("BET FN Colour", '');
+                    PurchaseLine.Validate("BET FN Size Run", '');
+                    PurchaseLine.Validate("BET FN Size", '');
+                    PurchaseLine.Validate("BET FN Colour", '');
                 end;
-            (CalledByFieldNo_P = PurchaseLine_PT.FieldNo("BET FN Size Run")) or
-            (CalledByFieldNo_P = PurchaseLine_PT.FieldNo("BET FN Size")) or
-            (CalledByFieldNo_P = PurchaseLine_PT.FieldNo("BET FN Colour")):
-                if (PurchaseLine_PT."BET FN Size Run" <> '') and
-                    (PurchaseLine_PT."BET FN Size" <> '') and
-                    (PurchaseLine_PT."BET FN Colour" <> '')
+            (CalledByFieldNo = PurchaseLine.FieldNo("BET FN Size Run")) or
+            (CalledByFieldNo = PurchaseLine.FieldNo("BET FN Size")) or
+            (CalledByFieldNo = PurchaseLine.FieldNo("BET FN Colour")):
+                if (PurchaseLine."BET FN Size Run" <> '') and
+                    (PurchaseLine."BET FN Size" <> '') and
+                    (PurchaseLine."BET FN Colour" <> '')
                 then begin
                     if not Vendor_LT."BET FN Purch Only Allowd Vrnts" then begin
                         // wenn bsbw. unbekannte Größe eingtragen, dann Fehler, wenn unbekannte Varianten nicht erlaubt
                         if not CheckItemVariantExists_FN(ItemVariant_LT,
-                                                            PurchaseLine_PT."No.",
-                                                            PurchaseLine_PT."BET FN Size Run",
-                                                            PurchaseLine_PT."BET FN Size",
-                                                            PurchaseLine_PT."BET FN Colour",
+                                                            PurchaseLine."No.",
+                                                            PurchaseLine."BET FN Size Run",
+                                                            PurchaseLine."BET FN Size",
+                                                            PurchaseLine."BET FN Colour",
                                                             Vendor_LT."BET FN Purch Only Allowd Vrnts")
                         then
-                            ItemVariant_LT.Code := CreateVariantsAndMore_LC.CreateNewVariant(PurchaseLine_PT."No.", PurchaseLine_PT."BET FN Colour", PurchaseLine_PT."BET FN Size Run", PurchaseLine_PT."BET FN Size");
+                            ItemVariant_LT.Code := CreateVariantsAndMore_LC.CreateNewVariant(PurchaseLine."No.", PurchaseLine."BET FN Colour", PurchaseLine."BET FN Size Run", PurchaseLine."BET FN Size");
                     end else
-                        CheckItemVariantExists_FN(ItemVariant_LT, PurchaseLine_PT."No.", PurchaseLine_PT."BET FN Size Run", PurchaseLine_PT."BET FN Size", PurchaseLine_PT."BET FN Colour", true);
+                        CheckItemVariantExists_FN(ItemVariant_LT, PurchaseLine."No.", PurchaseLine."BET FN Size Run", PurchaseLine."BET FN Size", PurchaseLine."BET FN Colour", true);
 
-                    if ItemVariant_LT.Code <> PurchaseLine_PT."Variant Code" then
+                    if ItemVariant_LT.Code <> PurchaseLine."Variant Code" then
                         ItemVariant_LT.TestField("BET FN Blocked For Purchase", false);
 
-                    PurchaseLine_PT.Validate("Variant Code", ItemVariant_LT.Code);
+                    PurchaseLine.Validate("Variant Code", ItemVariant_LT.Code);
                 end else
-                    if PurchaseLine_PT."Variant Code" <> '' then
-                        PurchaseLine_PT.Validate("Variant Code", '');
+                    if PurchaseLine."Variant Code" <> '' then
+                        PurchaseLine.Validate("Variant Code", '');
         end;
-        GetVendorColourFields_FN(PurchaseLine_PT); // beterna DAN 15.11.17 Kreditorfarbe
+        GetVendorColourFields_FN(PurchaseLine); // beterna DAN 15.11.17 Kreditorfarbe
 
-        GetWeights_FN(PurchaseLine_PT);    // beterna MTH 27.07.18 #1158
+        GetWeights_FN(PurchaseLine);    // beterna MTH 27.07.18 #1158
 
-        OnAfterVerifyFashionAttributes_FN(PurchaseLine_PT, CalledByFieldNo_P);
+        OnAfterVerifyFashionAttributes_FN(PurchaseLine, CalledByFieldNo);
     end;
 
     /// <summary>
@@ -1036,14 +1037,13 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     end;
 
     /// <summary>
-    /// CopyFromItem_FN.
+    /// Copies specific fields from the Item record to the Purchase Line record.
     /// </summary>
-    /// <param name="PurchLine">VAR Record "Purchase Line".</param>
-    /// <param name="Item">Record Item.</param>
+    /// <param name="PurchLine">The Purchase Line record to which the fields will be copied.</param>
+    /// <param name="Item">The Item record from which the fields will be copied.</param>
     procedure CopyFromItem_FN(var PurchLine: Record "Purchase Line"; Item: Record Item)
     begin
-        // beterna SKe 17.01.2020
-        // Copy FN Fields
+        // Copy fields from Item to PurchLine
         PurchLine."BET FN Season Type" := Item."BET FN Season Type";
         PurchLine."Vendor Item No." := Item."Vendor Item No.";
         PurchLine."BET FN Label Type" := Item."BET FN Label Type";
@@ -1054,14 +1054,17 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         PurchLine."BET FN Sales Zone" := Item."BET FN Sales Zone";
         PurchLine.Validate(PurchLine."BET FN Identification Nos Type", Item."BET FN Identification Nos Type");
         PurchLine."BET FN No 2" := Item."No. 2";
-        // if CurrFieldNo = FieldNo("No.") then
+
+        // Get additional fashion attributes
         GetSingleFashionAttributes_FN(PurchLine);
 
+        // Set label price
         if Item."BET FN Label Price LCY" <> 0 then
             PurchLine."BET FN Label Price LCY" := Item."BET FN Label Price LCY"
         else
             PurchLine."BET FN Label Price LCY" := Item."Unit Price";
 
+        // Copy dimension fields from Item to PurchLine
         PurchLine."BET FN FDim1" := Item."BET FN FDim1";
         PurchLine."BET FN FDim2" := Item."BET FN FDim2";
         PurchLine."BET FN FDim3" := Item."BET FN FDim3";
@@ -1072,9 +1075,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         PurchLine."BET FN FDim8" := Item."BET FN FDim8";
         PurchLine."BET FN FDim9" := Item."BET FN FDim9";
         PurchLine."BET FN FDim10" := Item."BET FN FDim10";
+
+        // Validate and copy purchase type if the document type is Order or Return Order
         if (PurchLine."Document Type" = PurchLine."Document Type"::Order) or (PurchLine."Document Type" = PurchLine."Document Type"::"Return Order") then begin
             Item.TestField("BET FN Purchase Type", PurchLine."BET FN Purchase Type");
-            // statt PurchHeader."Purchase Type"
             PurchLine."BET FN Purchase Type" := Item."BET FN Purchase Type";
         end;
 
@@ -1556,6 +1560,60 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             PurchaseLine."Inbound Whse. Handling Time" := TargetLocation."Inbound Whse. Handling Time";
     end;
 
+    /// <summary>
+    /// Copy of CopyFromItem_FN(PurchaseLine, Item);
+    /// because of recursion in CopyFromItem_FN from call GetSingleFashionAttributes_FN
+    /// </summary>
+    /// <param name="PurchaseLine"></param>
+    /// <param name="xPurchaseLine"></param>
+    internal procedure OnAfterValidateVendorItemNo(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line")
+    var
+        Item: Record Item;
+    begin
+        if (xPurchaseLine."Vendor Item No." = PurchaseLine."Vendor Item No.") then
+            exit;
+
+        if (PurchaseLine."Vendor Item No." = '') then
+            exit;
+
+        Item.Reset();
+        Item.SetRange("Vendor Item No.", PurchaseLine."Vendor Item No.");
+        if Item.FindFirst() then begin
+            PurchaseLine."No." := Item."No.";
+            PurchaseLine."BET FN Season Type" := Item."BET FN Season Type";
+            PurchaseLine."Vendor Item No." := Item."Vendor Item No.";
+            PurchaseLine."BET FN Label Type" := Item."BET FN Label Type";
+            PurchaseLine."BET FN Season" := Item."BET FN Season";
+            PurchaseLine."BET FN Brand" := Item."BET FN Brand";
+            PurchaseLine."BET FN Division" := Item."BET FN Division";
+            PurchaseLine."BET FN Main Waregroup" := Item."BET FN Main Waregroup";
+            PurchaseLine."BET FN Sales Zone" := Item."BET FN Sales Zone";
+            PurchaseLine.Validate("BET FN Identification Nos Type", Item."BET FN Identification Nos Type");
+            PurchaseLine."BET FN No 2" := Item."No. 2";
+
+            PurchaseLine."BET FN FDim1" := Item."BET FN FDim1";
+            PurchaseLine."BET FN FDim2" := Item."BET FN FDim2";
+            PurchaseLine."BET FN FDim3" := Item."BET FN FDim3";
+            PurchaseLine."BET FN FDim4" := Item."BET FN FDim4";
+            PurchaseLine."BET FN FDim5" := Item."BET FN FDim5";
+            PurchaseLine."BET FN FDim6" := Item."BET FN FDim6";
+            PurchaseLine."BET FN FDim7" := Item."BET FN FDim7";
+            PurchaseLine."BET FN FDim8" := Item."BET FN FDim8";
+            PurchaseLine."BET FN FDim9" := Item."BET FN FDim9";
+            PurchaseLine."BET FN FDim10" := Item."BET FN FDim10";
+
+            if Item."BET FN Label Price LCY" <> 0 then
+                PurchaseLine."BET FN Label Price LCY" := Item."BET FN Label Price LCY"
+            else
+                PurchaseLine."BET FN Label Price LCY" := Item."Unit Price";
+
+            if (PurchaseLine."Document Type" = PurchaseLine."Document Type"::Order) or (PurchaseLine."Document Type" = PurchaseLine."Document Type"::"Return Order") then begin
+                Item.TestField("BET FN Purchase Type", PurchaseLine."BET FN Purchase Type");
+                PurchaseLine."BET FN Purchase Type" := Item."BET FN Purchase Type";
+            end;
+        end
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterInitRecord_FN(var PurchaseLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header")
     begin
@@ -1571,4 +1629,3 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     begin
     end;
 }
-
