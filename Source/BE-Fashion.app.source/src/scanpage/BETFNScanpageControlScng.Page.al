@@ -1594,6 +1594,7 @@ page 5407509 "BET FN Scanpage Control Scng"
     var
         PackageHeader_LT: Record "BET FN Package Header";
         WhseShptLine_LT: Record "Warehouse Shipment Line";
+        BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         WhsePostShipment: Codeunit "Whse.-Post Shipment";
@@ -1610,13 +1611,17 @@ page 5407509 "BET FN Scanpage Control Scng"
                 SetError(StrSubstNo(NopackagesAvailForShipTxt, WarehouseShipmentHeader_GT."No."));
                 exit;
             end;
-            repeat
-                if PackageHeader_LT.Weight = 0 then
-                    PackWithNoWeight_L += 1;
-            until PackageHeader_LT.Next() = 0;
-            if PackWithNoWeight_L > 0 then begin
-                SetError(StrSubstNo(PacketsWithoutWeightTxt, PackWithNoWeight_L));
-                exit;
+
+            BEWarehouseSetup_LT.Get();
+            if not BEWarehouseSetup_LT."Weight Shipment No Weight Che." then begin
+                repeat
+                    if PackageHeader_LT.Weight = 0 then
+                        PackWithNoWeight_L += 1;
+                until PackageHeader_LT.Next() = 0;
+                if PackWithNoWeight_L > 0 then begin
+                    SetError(StrSubstNo(PacketsWithoutWeightTxt, PackWithNoWeight_L));
+                    exit;
+                end;
             end;
             if not CheckBeforePosting(true) then
                 exit;
@@ -1666,6 +1671,7 @@ page 5407509 "BET FN Scanpage Control Scng"
     procedure CheckBeforePosting(ShowError_P: Boolean): Boolean
     var
         PackageHeader_LT: Record "BET FN Package Header";
+        BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
         ConfirmManagement: Codeunit "Confirm Management";
         PackWithNoWeight_L: Integer;
         NoPackageScannedForWhseShipQst: Label 'There was no package scanned for Whse. Shipment %1.\Do you want to continue?', Comment = '%1';
@@ -1685,20 +1691,23 @@ page 5407509 "BET FN Scanpage Control Scng"
             if not ConfirmManagement.GetResponse(StrSubstNo(WhseShipNotFullyScannedQst, WarehouseShipmentHeader_GT."No.", QtyTotalToPack_G), false) then
                 exit(false);
 
-        PackageHeader_LT.SetCurrentKey("Shipment No.");
-        PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_GT."No.");
-        if PackageHeader_LT.FindSet(false) then
-            repeat
-                if PackageHeader_LT.Weight = 0 then
-                    PackWithNoWeight_L += 1;
-            until PackageHeader_LT.Next() = 0;
-        if PackWithNoWeight_L > 0 then
-            if ShowError_P then begin
-                SetError(StrSubstNo(PacketsWithoutWeightTxt, WarehouseShipmentHeader_GT."No."));
-                exit(false);
-            end else
-                if ConfirmManagement.GetResponse(StrSubstNo(PacketsWithoutWeightQst, PackWithNoWeight_L), true) then
+        BEWarehouseSetup_LT.Get();
+        if not BEWarehouseSetup_LT."Weight Shipment No Weight Che." then begin
+            PackageHeader_LT.SetCurrentKey("Shipment No.");
+            PackageHeader_LT.SetRange("Shipment No.", WarehouseShipmentHeader_GT."No.");
+            if PackageHeader_LT.FindSet(false) then
+                repeat
+                    if PackageHeader_LT.Weight = 0 then
+                        PackWithNoWeight_L += 1;
+                until PackageHeader_LT.Next() = 0;
+            if PackWithNoWeight_L > 0 then
+                if ShowError_P then begin
+                    SetError(StrSubstNo(PacketsWithoutWeightTxt, WarehouseShipmentHeader_GT."No."));
                     exit(false);
+                end else
+                    if ConfirmManagement.GetResponse(StrSubstNo(PacketsWithoutWeightQst, PackWithNoWeight_L), true) then
+                        exit(false);
+        end;
 
         exit(true);
 
