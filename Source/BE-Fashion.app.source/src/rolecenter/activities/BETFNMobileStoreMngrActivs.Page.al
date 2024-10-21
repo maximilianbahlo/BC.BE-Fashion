@@ -604,18 +604,24 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         RestackingVisible: Boolean;
         ScanChecksTOVisible: Boolean;
         ScanChecksWRVisible: Boolean;
+#pragma warning disable AA0137
         [Obsolete('#26677 Pending removal - Variable will be replaced in future updates', '22.2')]
         TabletClientUsed: Boolean;
+#pragma warning restore AA0137        
         TransOrdsVisible: Boolean;
         UsePriceNotifEntry: Boolean;
         WhseRcptVisible: Boolean;
+#pragma warning disable AA0137        
         [Obsolete('#26677 Pending removal - Variable will be replaced in future updates', '22.2')]
         LocationFilterGlobal: Code[10];
         [Obsolete('#26677 Pending removal - Variable will be replaced in future updates', '22.2')]
         CentralLocationFilter: Text;
+#pragma warning restore AA0137        
         LocationFilter: Text;
+#pragma warning disable AA0137        
         [Obsolete('#26677 Pending removal - Variable will be replaced in future updates', '22.2')]
         StyleTest: Text;
+#pragma warning restore AA0137        
 
     procedure GetFilterValues()
     var
@@ -630,8 +636,9 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         MissingWhseEmployMsg: Label 'Default location could not be found for user %1. Please define a default location in the warehouse employee list.', Comment = '%1';
         ReplenishmentFilter: Text;
     begin
-
+#pragma warning disable AA0206
         IsTabletClient := BETFNMobileStoremanagerMgt.CheckTabletClient(); //TODO not used yet!
+#pragma warning restore AA0206        
         LocationFilter := BETFNMobileStoremanagerMgt.GetStore(false);
         ReplenishmentFilter := Format(Database::"BET FN Replenishment Header");
 
