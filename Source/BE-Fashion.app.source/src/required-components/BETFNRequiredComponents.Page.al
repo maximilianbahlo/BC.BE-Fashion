@@ -12,7 +12,7 @@ page 5079485 "BET FN Required Components"
     DeleteAllowed = false;
     InsertAllowed = false;
     ModifyAllowed = false;
-    PageType = ListPlus;
+    PageType = Worksheet;
     SourceTable = "BET FN Required Components";
     UsageCategory = ReportsAndAnalysis;
 
@@ -897,6 +897,8 @@ page 5079485 "BET FN Required Components"
     end;
 
     trigger OnOpenPage()
+    var
+        DateFormulaTxt: Label '<+%1W>', Locked = true;
     begin
         Name[1] := '11,HG,1,' + HeadLineLbl + Format(Date2DWY(CalcDate('<-1W>', Today()), 2)) + WarehouseLbl;
         Name[2] := '11,HG,1,' + HeadLineLbl + Format(Date2DWY(CalcDate('<-1W>', Today()), 2)) + OrderedLbl;
@@ -905,10 +907,10 @@ page 5079485 "BET FN Required Components"
 
         for i := 1 to 25 do begin
             a := i * 4;
-            Name[a + 1] := '11,HG,1,' + Format(Date2DWY(CalcDate(StrSubstNo('<+%1W>', i - 1), Today()), 2)) + ' L';
-            Name[a + 2] := '11,HG,1,' + Format(Date2DWY(CalcDate(StrSubstNo('<+%1W>', i - 1), Today()), 2)) + ' B';
-            Name[a + 3] := '11,HG,1,' + Format(Date2DWY(CalcDate(StrSubstNo('<+%1W>', i - 1), Today()), 2)) + ' FA';
-            Name[a + 4] := '11,HG,1,' + Format(Date2DWY(CalcDate(StrSubstNo('<+%1W>', i - 1), Today()), 2)) + ' S';
+            Name[a + 1] := '11,HG,1,' + Format(Date2DWY(CalcDate(StrSubstNo(DateFormulaTxt, i - 1), Today()), 2)) + ' L';
+            Name[a + 2] := '11,HG,1,' + Format(Date2DWY(CalcDate(StrSubstNo(DateFormulaTxt, i - 1), Today()), 2)) + ' B';
+            Name[a + 3] := '11,HG,1,' + Format(Date2DWY(CalcDate(StrSubstNo(DateFormulaTxt, i - 1), Today()), 2)) + ' FA';
+            Name[a + 4] := '11,HG,1,' + Format(Date2DWY(CalcDate(StrSubstNo(DateFormulaTxt, i - 1), Today()), 2)) + ' S';
         end;
 
         ShowOnlyItemsFromFA := true;
@@ -998,15 +1000,7 @@ page 5079485 "BET FN Required Components"
     end;
 
     procedure SetForeColor(L_FieldName: Text[80])
-    var
-        L_Wert: Integer;
     begin
-        if Rec."Negative Total" then
-            L_Wert := 255
-        else
-            L_Wert := 0;
-
-
         case L_FieldName of
             '1.':
                 ;
