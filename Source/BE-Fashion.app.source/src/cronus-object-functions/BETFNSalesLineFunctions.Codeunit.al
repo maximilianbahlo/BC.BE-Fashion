@@ -341,6 +341,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesInvoiceLine_LT.SetRange("Variant Code", SalesLine_PT."Variant Code");
         SalesInvoiceLine_LT.SetRange("BET FN Currency Code", SalesLine_PT."Currency Code");
         SalesInvoiceLine_LT.SetFilter(Quantity, '>%1', 0);  // BEDAV LT 30.10.14
+        OnBeforeFindLastInvoicePrice(SalesLine_PT, SalesInvoiceLine_LT);
         if SalesInvoiceLine_LT.FindLast() then begin
 
             // BEDAV TK 07.08.2015 Ticket 29
@@ -1246,6 +1247,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterVerifyFashionAttributes_FN(var SalesLine_PT: Record "Sales Line"; CalledByFieldNo_P: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindLastInvoicePrice(var SalesLine: Record "Sales Line"; var SalesInvoiceLine: Record "Sales Invoice Line")
     begin
     end;
 }
