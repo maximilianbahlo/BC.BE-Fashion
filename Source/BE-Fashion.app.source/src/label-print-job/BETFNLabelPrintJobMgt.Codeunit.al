@@ -691,7 +691,6 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         end;
 
         LabelPrintJobHeader_PT.TestField("Label Type");
-        LabelPrintJobHeader_PT.TestField("Printer Name");
 
         LabelPrintJobLine_LT.Reset();
         LabelPrintJobLine_LT.SetRange("Document No.", LabelPrintJobHeader_PT."No.");
