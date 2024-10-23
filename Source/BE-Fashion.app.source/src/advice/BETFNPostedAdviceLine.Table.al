@@ -4,11 +4,6 @@
 /// </summary>
 table 5079420 "BET FN Posted Advice Line"
 {
-    // BEDAV USC 13.05.14 Colour Text => Colour Description
-    // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV DAN 18.11.16 Felder 45,49,50 zugefügt                                                       ^
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-
     Caption = 'Posted Advice Line';
     DataClassification = CustomerContent;
 
@@ -39,7 +34,7 @@ table 5079420 "BET FN Posted Advice Line"
         }
         field(7; "EAN-Code"; Code[20])
         {
-            Caption = 'Barode';
+            Caption = 'Barcode';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
         }
@@ -165,21 +160,20 @@ table 5079420 "BET FN Posted Advice Line"
         }
         field(39; Canceled; Boolean)
         {
-            Caption = 'Storniert';
+            Caption = 'Canceled';
         }
         field(40; "Canceled Qty."; Decimal)
         {
-            Caption = 'Menge storniert';
+            Caption = 'Qty. Canceled';
             DecimalPlaces = 0 : 5;
         }
         field(41; "Origin Order No."; Code[20])
         {
-            Caption = 'Ursprungsbestellnr.';
+            Caption = 'Origin Order No.';
         }
         field(42; "Gen. Bus. Posting Group"; Code[20])
         {
             Caption = 'Gen. Bus. Posting Group';
-            Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Gen. Business Posting Group";
         }
         field(43; "Reason Code"; Code[10])
@@ -211,6 +205,25 @@ table 5079420 "BET FN Posted Advice Line"
             DecimalPlaces = 0 : 5;
             Editable = false;
             InitValue = 1;
+        }
+        field(51; "Miss. Qty. in Adv. Fin. (Base)"; Decimal)
+        {
+            BlankZero = true;
+            Caption = 'Miss. Qty. in Adv. Fin. (Base)';
+            Editable = false;
+            DecimalPlaces = 0 : 2;
+        }
+        field(53; "Qty. Received Part QM (Base)"; Decimal)
+        {
+            Caption = 'Qty. Received Part QM (Base)';
+            Editable = false;
+            DecimalPlaces = 0 : 2;
+        }
+        field(54; "Canceled Qty. (Base)"; Decimal)
+        {
+            Caption = 'Canceled Qty. (Base)';
+            Editable = false;
+            DecimalPlaces = 0 : 5;
         }
         field(200; Finished; Boolean)
         {
