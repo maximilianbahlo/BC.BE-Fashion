@@ -109,13 +109,13 @@ codeunit 5079251 "BET FN Posting Price Mgt"
                     PriceMgtDetailLine_LT."Ident Numbers Type"::"Single Ident":
                         begin
                             ItemLedgerEntry_LT.SetRange("Variant Code", PriceMgtDetailLine_LT."Variant Code");
-                            ItemLedgerEntry_LT.SetRange("Serial No.", PriceMgtDetailLine_LT."Serial No.");
+                            ItemLedgerEntry_LT.SetFilter("Serial No.", PriceMgtDetailLine_LT."Serial No.");
                         end;
 
                     PriceMgtDetailLine_LT."Ident Numbers Type"::"Group Ident":
                         begin
                             ItemLedgerEntry_LT.SetRange("Variant Code", PriceMgtDetailLine_LT."Variant Code");
-                            ItemLedgerEntry_LT.SetRange("Lot No.", PriceMgtDetailLine_LT."Lot No.");
+                            ItemLedgerEntry_LT.SetFilter("Lot No.", PriceMgtDetailLine_LT."Lot No.");
                         end;
 
                     PriceMgtDetailLine_LT."Ident Numbers Type"::Default, PriceMgtDetailLine_LT."Ident Numbers Type"::EAN:
