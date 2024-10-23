@@ -256,8 +256,12 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
         Item_LT: Record Item;
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        ReturnReceiptHeader: Record "Return Receipt Header";
+        SalesLine: Record "Sales Line";
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
+        GrossSalesPriceLCY: Decimal;
         NextEntryNo_L: Integer;
     begin
         // [consignment] BEDAV CZ 17.02.16 ...
@@ -304,20 +308,55 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         EDIExportEntry_LT."Item Ledger Entry No." := ItemLedgerEntry_PT."Entry No.";
         EDIExportEntry_LT."Realized Gross Sales Price" := ItemJournalLine_PT."BET FN Real Gs Sales Pr LCY";
         EDIExportEntry_LT."Realized Gross Sales Amount" := ItemLedgerEntry_PT."BET FN Realized Gs Sales Amt";
-        EDIExportEntry_LT.Quantity := ItemLedgerEntry_PT.Quantity;
+        GrossSalesPriceLCY := ItemLedgerEntry_PT."BET FN Gross Sales Price LCY";
 
+        if (EDIExportEntry_LT."Realized Gross Sales Price" = 0) and (ItemLedgerEntry_PT."Document Type" in [ItemLedgerEntry_PT."Document Type"::"Sales Shipment", ItemLedgerEntry_PT."Document Type"::"Sales Return Receipt"]) then
+            case ItemLedgerEntry_PT."Document Type" of
+                "Item Ledger Document Type"::"Sales Shipment":
+                    begin
+                        // the sales shipment line does not yet exist here since it is inserted after item posting in C80
+                        SalesShipmentHeader.SetLoadFields("Order No.");
+
+                        if SalesShipmentHeader.Get(ItemLedgerEntry_PT."Document No.") then
+                            if SalesShipmentHeader."Order No." <> '' then begin
+                                SalesLine.SetLoadFields("BET FN Real Gs Sales Pr LCY", "BET FN Gross Sales Price LCY");
+
+                                if SalesLine.Get(SalesLine."Document Type"::Order, SalesShipmentHeader."Order No.", ItemLedgerEntry_PT."Document Line No.") then begin
+                                    EDIExportEntry_LT."Realized Gross Sales Price" := SalesLine."BET FN Real Gs Sales Pr LCY";
+                                    GrossSalesPriceLCY := SalesLine."BET FN Gross Sales Price LCY";
+                                end;
+                            end;
+                    end;
+
+                "Item Ledger Document Type"::"Sales Return Receipt":
+                    begin
+                        // the return receipt line does not yet exist here since it is inserted after item posting in C80
+                        ReturnReceiptHeader.SetLoadFields("Return Order No.");
+
+                        if ReturnReceiptHeader.Get(ItemLedgerEntry_PT."Document No.") then
+                            if ReturnReceiptHeader."Return Order No." <> '' then begin
+                                SalesLine.SetLoadFields("BET FN Real Gs Sales Pr LCY", "BET FN Gross Sales Price LCY");
+
+                                if SalesLine.Get(SalesLine."Document Type"::"Return Order", ReturnReceiptHeader."Return Order No.", ItemLedgerEntry_PT."Document Line No.") then begin
+                                    EDIExportEntry_LT."Realized Gross Sales Price" := SalesLine."BET FN Real Gs Sales Pr LCY";
+                                    GrossSalesPriceLCY := SalesLine."BET FN Gross Sales Price LCY";
+                                end;
+                            end;
+                    end;
+            end;
+
+        EDIExportEntry_LT.Quantity := ItemLedgerEntry_PT.Quantity;
         EDIExportEntry_LT."VAT Bus. Posting Gr. (Price)" := ItemJournalLine_PT."BET FN VAT Bus Posting Gr Pr";
         EDIExportEntry_LT."VAT Prod. Posting Group" := ItemJournalLine_PT."BET FN VAT Prod Posting Group";
         EDIExportEntry_LT."Retail Consigment Type" := ItemLedgerEntry_PT."BET FN Retail Consignment Type";
 
         EDIExportEntry_LT."Phys. Inventory" := ItemLedgerEntry_PT."BET FN Physical Inventory";
         // Prüfen, ob EK-Diff-Bestellung zu erstellen + EK-Preis zu berechnen
-        ConsignmentMgt_LC.CalcPropertiesOutSlsrptEntry(EDIExportEntry_LT);
+        ConsignmentMgt_LC.CalcPropertiesOutSlsrptEntryEx(EDIExportEntry_LT, GrossSalesPriceLCY);
 
         OnBeforeInsertEDIExportEntryFromItemLedgerEntryForSLSRPT(ItemLedgerEntry_PT, EDIExportEntry_LT);
 
         EDIExportEntry_LT.Insert();
-
     end;
 
     procedure CheckIfOutSlsrptEntryShouldBeCreateFromItemLedgerEntry(var ItemLedgerEntry_PT: Record "Item Ledger Entry"; ItemNo_P: Code[20]; LocationCode_P: Code[10]): Boolean
@@ -442,7 +481,7 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
 
         EDIExportEntry_LT.Insert();
         // Prüfen, ob EK-Diff-Bestellung zu erstellen + EK-Preis zu berechnen
-        ConsignmentMgt_LC.CalcPropertiesOutSlsrptEntry(EDIExportEntry_LT);
+        ConsignmentMgt_LC.CalcPropertiesOutSlsrptEntryEx(EDIExportEntry_LT, ValueEntry_PT."BET FN Gross Sales Price LCY");
 
         EDIExportEntry_LT.Modify();
 
