@@ -23,14 +23,16 @@ codeunit 5079304 "BET FN Pack Hdr Ar S Type" implements "BET SAL Source Type Han
         BETSALShLabelBufHeader."Entry No." := 1;
 
         PostedWhseShipmentHeader.Get(PackageHeaderArchive."Posted Ship. No.");  // must exist
-
+        OnBeforeUpdateBETSALShLabelBufHeader(PostedWhseShipmentHeader, PackageHeaderArchive, BETSALShLabelBufHeader);
         BETSALShippingLabelMgt.FillAddressFieldsFromLocationOrCompanyInformation(PostedWhseShipmentHeader."Location Code", BETSALShLabelBufHeader);
 
         GetAddressDateFromWhseShpmtHeader(PostedWhseShipmentHeader, BETSALShLabelBufHeader);
-
+        OnBeforeInsertBETSALShLabelBufHeader(PostedWhseShipmentHeader, PackageHeaderArchive, BETSALShLabelBufHeader);
         BETSALShLabelBufHeader.Insert();
 
         BETSALShippingLabelMgt.SetBufferLineFields(BETSALShipLabelBufLine, BETSALShLabelBufHeader, PackageHeaderArchive."No.", 0, '', '', '', '', 0, 0);
+
+        OnAfterFillLabelDataFromRecord(BETSALShipLabelBufLine, BETSALShLabelBufHeader, PackageHeaderArchive);
 
         exit(true);
     end;
@@ -125,7 +127,11 @@ codeunit 5079304 "BET FN Pack Hdr Ar S Type" implements "BET SAL Source Type Han
         TransferShipmentHeader: Record "Transfer Shipment Header";
         BETSALShippingLabelMgt: Codeunit "BET SAL Shipping Label Mgt.";
         InvalidSourceDocumentErr: Label 'The posted source document ''%1'' of posted warehouse shipment ''%2'' is invalid.', Comment = '%1 source type, %2 warehouse shipment no.';
+        IsHandled: Boolean;
     begin
+        OnBeforeGetAddressDateFromWhseShpmtHeader(PostedWhseShipmentHeader, TempBETSALShLabelBufHeader, IsHandled);
+        if IsHandled then
+            exit;
         PostedWhseShipmentHeader.TestField("No.");
 
         PostedWhseShipmentLine.Reset();
@@ -149,6 +155,9 @@ codeunit 5079304 "BET FN Pack Hdr Ar S Type" implements "BET SAL Source Type Han
                     TempBETSALShLabelBufHeader."To Contact" := SalesShipmentHeader."Ship-to Contact";
 
                     BETSALShippingLabelMgt.SetBufferHeaderToAdressPhoneNo(Database::Customer, SalesShipmentHeader."Sell-to Customer No.", SalesShipmentHeader."Ship-to Code", TempBETSALShLabelBufHeader."To Phone", TempBETSALShLabelBufHeader."To Fax. No.", TempBETSALShLabelBufHeader."To Email");
+
+                    //Set from address phone no if empty
+                    BETSALShippingLabelMgt.SetBufferHeaderToAdressPhoneNo(Database::Location, SalesShipmentHeader."Location Code", '', TempBETSALShLabelBufHeader."From Phone", TempBETSALShLabelBufHeader."From Fax. No.", TempBETSALShLabelBufHeader."From Email");
                 end;
 
             PostedWhseShipmentLine."Posted Source Document"::"Posted Return Shipment":
@@ -200,6 +209,26 @@ codeunit 5079304 "BET FN Pack Hdr Ar S Type" implements "BET SAL Source Type Han
 
     [IntegrationEvent(false, false)]
     local procedure OnCalcCustomsDeclarationAmountFromPackageHeaderArchive(PackageHeaderArchive: Record "BET FN Package Header Archive"; BETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header"; var CustomsDeclarationAmount: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetAddressDateFromWhseShpmtHeader(PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; var TempBETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header" temporary; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFillLabelDataFromRecord(var BETSALShipLabelBufLine: Record "BET SAL Ship. Label Buf. Line" temporary; var BETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header" temporary; PackageHeaderArchive: Record "BET FN Package Header Archive")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertBETSALShLabelBufHeader(PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; PackageHeaderArchive: Record "BET FN Package Header Archive"; var BETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateBETSALShLabelBufHeader(PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; PackageHeaderArchive: Record "BET FN Package Header Archive"; var BETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header" temporary)
     begin
     end;
 }

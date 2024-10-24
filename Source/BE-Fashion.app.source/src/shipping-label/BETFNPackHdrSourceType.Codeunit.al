@@ -165,6 +165,9 @@ codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type H
                     TempBETSALShLabelBufHeader."To Contact" := SalesHeader."Ship-to Contact";
 
                     BETSALShippingLabelMgt.SetBufferHeaderToAdressPhoneNo(Database::Customer, SalesHeader."Sell-to Customer No.", SalesHeader."Ship-to Code", TempBETSALShLabelBufHeader."To Phone", TempBETSALShLabelBufHeader."To Fax. No.", TempBETSALShLabelBufHeader."To Email");
+
+                    //Set from address phone no if empty
+                    BETSALShippingLabelMgt.SetBufferHeaderToAdressPhoneNo(Database::Location, SalesHeader."Location Code", '', TempBETSALShLabelBufHeader."From Phone", TempBETSALShLabelBufHeader."From Fax. No.", TempBETSALShLabelBufHeader."From Email");
                 end;
 
             WarehouseShipmentLine."Source Document"::"Purchase Return Order":
