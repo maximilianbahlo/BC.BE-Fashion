@@ -897,12 +897,18 @@ codeunit 5079400 "BET FN Sales Header Functions"
         ShiptoAddress_LT: Record "Ship-to Address";
         MyNotification_L: Notification;
         MultipleShippingAddressesExistMsg: Label 'Multiple shipping addresses exist for customer %1.', Comment = '%1';
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCheckIfShipToAddressesExist(Customer_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         // beterna SKe 03.09.2019
         // check if additional shipping adresses exist
         ShiptoAddress_LT.Reset();
         ShiptoAddress_LT.SetRange("Customer No.", Customer_PT."No.");
-        if not ShiptoAddress_LT.IsEmpty() then begin
+        if ShiptoAddress_LT.Find('-') and (ShiptoAddress_LT.Next() <> 0) then begin
             MyNotification_L.Message := StrSubstNo(MultipleShippingAddressesExistMsg, Customer_PT."No.");
             MyNotification_L.Scope := NotificationScope::LocalScope;
             MyNotification_L.Send();
@@ -1155,6 +1161,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterInitSalesHeader(var SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckIfShipToAddressesExist(Customer: Record Customer; var IsHandled: Boolean)
     begin
     end;
 }

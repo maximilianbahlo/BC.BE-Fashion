@@ -212,7 +212,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterCheckSellToCust, '', false, false)]
-    local procedure OnAfterCheckSellToCust_FN(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; Customer: Record Customer)
+    local procedure OnAfterCheckSellToCust_FN(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; Customer: Record Customer; CurrentFieldNo: Integer)
     var
         BETFNBlockOrderMgt: Codeunit "BET FN Block Order Mgt";
         CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
@@ -257,7 +257,8 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC.SetWhseShipSettingsFromCustomer(SalesHeader, Customer);
 
         // [cronus-object-functions] Check if additional shipping adresses exist.
-        SalesHeaderFunctions_LC.CheckIfShipToAddressesExist(Customer);
+        if CurrentFieldNo <> 0 then
+            SalesHeaderFunctions_LC.CheckIfShipToAddressesExist(Customer);
 
         // [cronus-object-functions] Clear "Supplier Condition"
         // Bei nachträglichem Wechsel Debitor, Kondition zurücksetzen, da sonst ggf. falsche Rabatte im Kopf.
@@ -327,7 +328,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
     begin
         // [value-added-services]
         BETFNValueAddedServMgt_LC.TraceSalesHeaderValidates(Rec, xRec, CurrFieldNo);
-        
+
         // [adv-text] Adv Text Mgt.
         FashionExtendedTextMgt_LC.TraceSalesHeaderValidates(Rec, xRec, Rec.FieldNo("Sell-to Customer No."));
     end;
