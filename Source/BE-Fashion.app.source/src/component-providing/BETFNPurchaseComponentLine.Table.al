@@ -474,16 +474,18 @@ table 5407831 "BET FN Purchase Component Line"
         {
             Clustered = true;
         }
-        key(Key2; "Item No.", "Variant Code", "Providing Date")
-        {
-            SumIndexFields = Quantity, "Quantity (Base)", "Outstanding Quantity", "Outstanding Quantity (Base)", "Quantity Provided", "Quantity Provided (Base)", "Consumed Quantity", "Consumed Quantity (Base)", "Quantity Provided not Consumed", "Qty. Prov. not Consumed (Base)";
-        }
         key(Key3; "Vendor Component Location Code", "In Providing Document")
         {
         }
-        key(Key4; "Item No.", "Variant Code", "Vendor Component Location Code")
+
+        key(Key5; "Item No.", "Variant Code", "Providing Date")
         {
-            SumIndexFields = "Quantity Provided not Consumed", "Qty. Prov. not Consumed (Base)";
+            IncludedFields = Quantity, "Quantity (Base)", "Outstanding Quantity", "Outstanding Quantity (Base)", "Quantity Provided", "Quantity Provided (Base)", "Consumed Quantity", "Consumed Quantity (Base)", "Quantity Provided not Consumed", "Qty. Prov. not Consumed (Base)";
+        }
+        key(Key6; "Item No.", "Variant Code", "Vendor Component Location Code")
+        {
+            Enabled = false;
+            IncludedFields = "Quantity Provided not Consumed", "Qty. Prov. not Consumed (Base)";
         }
     }
 

@@ -140,6 +140,11 @@ table 5232719 "BET FN Pickg Prpsl Presel Dtl"
         key(Key2; "Source No.", "Source Line No.", "Source Type", "Source Subtype")
         {
         }
+        key(Key3; "Document No.", "Source No.", "Ship-to Code", "Source Document")
+        {
+            IncludedFields = "Outstanding Quantity", "Outstanding Amount (LCY)";
+        }
+
     }
 
     fieldgroups
