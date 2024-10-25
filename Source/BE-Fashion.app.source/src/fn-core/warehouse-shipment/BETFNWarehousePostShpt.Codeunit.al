@@ -1804,6 +1804,8 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                     if SalesHeader_LT."Bill-to Customer No." <> SalesShipmentHeader_LT."Bill-to Customer No." then
                         SalesHeader_LT.Validate("Bill-to Customer No.", SalesShipmentHeader_LT."Bill-to Customer No.");
 
+                    OnBeforeModifySalesInvoice(SalesHeader_LT, SalesShipmentHeader_LT);
+
                     SalesHeader_LT.Modify();
                     SalesGetShipmentFunctions_LC.FillSalesHeaderInvFieldsFromSaleShpHeader_FN(SalesHeader_LT, SalesShipmentHeader_LT);
 
@@ -1811,6 +1813,8 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                     TempSalesHeaderCreated_LTT.Init();
                     TempSalesHeaderCreated_LTT.TransferFields(SalesHeader_LT);
                     TempSalesHeaderCreated_LTT.Insert();
+
+                    OnAfterInsertTempSalesInvoice(SalesHeader_LT, TempSalesHeaderCreated_LTT, HeaderInserted_L);
                 end else
                     SalesHeader_LT.Get(TempSalesHeaderCreated_LTT."Document Type", TempSalesHeaderCreated_LTT."No.");
 
@@ -2004,6 +2008,16 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     local procedure OnBeforeBETFNCreatePostedWhseAdditionalCosts_v2(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var IsHandled: Boolean)
     begin
 
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifySalesInvoice(var SalesHeader: Record "Sales Header"; SalesShipmentHeader: Record "Sales Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertTempSalesInvoice(var SalesHeader: Record "Sales Header"; var TempSalesHeaderCreated: Record "Sales Header" temporary; var HeaderInserted_L: Boolean)
+    begin
     end;
 }
 
