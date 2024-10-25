@@ -74,7 +74,9 @@ page 5232670 "BET FN Quality Checksum"
                 {
                     ToolTip = 'Specifies the First Shipment Date.';
                 }
+#pragma warning disable AL0432
                 field("Creation Date"; Rec."Creation Date")
+#pragma warning restore AL0432
                 {
                     ToolTip = 'Specifies the Creation Date.';
                 }

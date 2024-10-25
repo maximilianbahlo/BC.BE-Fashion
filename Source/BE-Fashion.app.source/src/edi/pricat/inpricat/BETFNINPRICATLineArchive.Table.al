@@ -71,7 +71,9 @@ table 5079452 "BET FN IN PRICAT Line Archive"
             //TestTableRelation = true;
             ValidateTableRelation = true;
         }
+#pragma warning disable AS0086
         field(102; "Vendor Item No. (internal)"; Code[50])
+#pragma warning restore AS0086
         {
             Caption = 'Vendor Item No. (internal)';
         }

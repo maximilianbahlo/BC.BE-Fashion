@@ -202,7 +202,7 @@ report 5079301 "BET FN Quality Check Report"
 
                         Criteria_G := '';
                         CalcFields("Quality Check Criteria Descr.");
-                        Criteria_G := "Quality Check Criteria Descr.";
+                        Criteria_G := CopyStr("Quality Check Criteria Descr.", 1, MaxStrLen(Criteria_G));
                     end;
                 }
 

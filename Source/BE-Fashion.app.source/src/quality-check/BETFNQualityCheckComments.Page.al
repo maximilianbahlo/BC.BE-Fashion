@@ -9,6 +9,9 @@ page 5232680 "BET FN Quality Check Comments"
     AutoSplitKey = true;
     Caption = 'Quality Check Comments';
     SourceTable = "BET FN Quality Check Cmt Ln";
+#pragma warning disable AS0035 // TODO: - Remove Pragma when setting PageType to list went through AppSource
+    PageType = List;
+#pragma warning restore AS0035 // TODO: - Remove Pragma when setting PageType to list went through AppSource
 
     layout
     {

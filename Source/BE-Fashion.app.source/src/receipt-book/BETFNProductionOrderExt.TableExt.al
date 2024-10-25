@@ -46,7 +46,7 @@ tableextension 5079207 "BET FN Production Order Ext" extends "Production Order"
             begin
                 // Fashion..
                 if "Source No." <> xRec."Source No." then
-                    CheckProdOrderStatus(FieldCaption("Source No."));
+                    CheckProdOrderStatus(CopyStr(FieldCaption("Source No."), 1, 80));
 
                 if "Source No." = '' then
                     exit;

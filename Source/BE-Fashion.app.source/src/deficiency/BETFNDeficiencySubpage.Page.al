@@ -92,7 +92,6 @@ page 5594091 "BET FN Deficiency Subpage"
         TotalLCYHideValue: Boolean;
         UnitPriceLCYHideValue: Boolean;
         DescriptionEnglIndent: Integer;
-        DescriptionIndent: Integer;
 
     local procedure DescriptionOnFormat()
     begin

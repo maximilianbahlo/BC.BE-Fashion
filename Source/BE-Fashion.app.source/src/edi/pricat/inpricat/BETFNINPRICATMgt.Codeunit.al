@@ -1489,7 +1489,9 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         EAN_LT."Colour Code" := INPRICATLine_PT."Colour (internal)";
         EAN_LT."Vendor Colour" := INPRICATLine_PT."Vendor Colour (int.)";
 #pragma warning disable AL0432
+#pragma warning disable AA0139
         EAN_LT."Vendor Item No." := INPRICATLine_PT."Vendor Item No. (internal)";
+#pragma warning restore AA0139
 #pragma warning restore AL0432
         EAN_LT."Vendor Item No. 50" := INPRICATLine_PT."Vendor Item No. (internal)";
         EAN_LT.Description := CopyStr(INPRICATLine_PT."Vendor Item Description", 1, 30);

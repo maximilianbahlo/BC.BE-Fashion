@@ -143,11 +143,6 @@ report 5079390 "BET FN Receipt Book"
                 if Vendor_GT.Get("Receipt Book1"."Vendor/Customer No.") then
                     VendorCity_G := Vendor_GT.City;
             end;
-
-            trigger OnPreDataItem()
-            begin
-                LastFieldNo_G := FieldNo("No.");
-            end;
         }
     }
 
@@ -172,7 +167,6 @@ report 5079390 "BET FN Receipt Book"
         AnzJahr_G: Decimal;
         AnzMonat_G: Decimal;
         AnzTag_G: Decimal;
-        LastFieldNo_G: Integer;
         CityCaptionLbl: Label 'City';
         CurrReport_PAGENOCaptionLbl: Label 'Page';
         Packungs__einheitCaptionLbl: Label 'Packaging Unit';

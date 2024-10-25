@@ -668,11 +668,13 @@ codeunit 5079207 "BET FN Email Document Mgt"
     begin
     end;
 
+#pragma warning disable AA0228
     // BETFNEmailDocumentEntry, ReportID, DocumentNoAsText, SourceRecord
     [IntegrationEvent(false, false)]
     local procedure OnElsePrintDocument(BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; var ReportID: Integer; var DocumentNoAsText: Text; var SourceRecord: RecordRef)
     begin
     end;
+#pragma warning restore AA0228
 
     [IntegrationEvent(false, false)]
     local procedure OnElseSendEmailDocumentEntry(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; var DocumentName: Text; var EmailSubject: Text[250]; var EmailScenario: Enum "Email Scenario"; var EmailAddress: Text[250]; var SendToName: Text; var SendToAddress: Text; var ReportSelectionUsage: Enum "Report Selection Usage"; var SourceRecord: RecordRef; var DocumentNo: Code[20]; var CustomerNo: Code[20]; var FileName: Text[250])

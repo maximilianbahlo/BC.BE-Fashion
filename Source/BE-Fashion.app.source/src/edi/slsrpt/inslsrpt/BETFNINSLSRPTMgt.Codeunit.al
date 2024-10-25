@@ -122,7 +122,9 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                             INSLSRPTHeader_LT."GLN Receiver/Supplier" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTHeader_LT."GLN Receiver/Supplier"));
                             INSLSRPTHeader_LT."Currency Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTHeader_LT."Currency Code"));
                             INSLSRPTHeader_LT."Purchasing Department" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTHeader_LT."Purchasing Department"));
+#pragma warning disable AA0139
                             OnBeforeModifyINSLSRPTHeader(INSLSRPTHeader_LT, Line_L, ConstSeparator_L);
+#pragma warning restore AA0139
                             INSLSRPTHeader_LT.Modify();
                         end;
                     ConstKeyLine_L:
@@ -152,7 +154,9 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                             INSLSRPTLine_LT."Customer No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTLine_LT."Customer No."));
                             INSLSRPTLine_LT."Reduction Type" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INSLSRPTLine_LT."Reduction Type"));
                             INSLSRPTLine_LT."Origin EAN" := INSLSRPTLine_LT.EAN;
+#pragma warning disable AA0139
                             OnBeforeInsertINSLSRPTLine(INSLSRPTLine_LT, Line_L, ConstSeparator_L);
+#pragma warning restore AA0139
                             INSLSRPTLine_LT.Insert();
                         end;
                     else begin

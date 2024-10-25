@@ -127,7 +127,9 @@ page 5232660 "BET FN Warehouse Jnl Bat Inv"
 
             until WarehouseJournalTemplate_LT.Next() = 0;
         if StrLen(TemplateFilter_L) > 0 then
+#pragma warning disable AA0139
             TemplateFilter_L := CopyStr(TemplateFilter_L, 1, StrLen(TemplateFilter_L) - 1);
+#pragma warning restore AA0139
 
         Rec.SetFilter("Journal Template Name", StrSubstNo('=%1', TemplateFilter_L));
         // ...Fashion WHS

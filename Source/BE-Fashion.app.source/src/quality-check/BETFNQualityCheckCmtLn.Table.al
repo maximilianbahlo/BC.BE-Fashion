@@ -99,7 +99,7 @@ table 5407598 "BET FN Quality Check Cmt Ln"
                 repeat
                     NextLineNo_L := NextLineNo_L + 10000;
                     QualityCheckCommentLine_LT.Init();
-                    QualityCheckCommentLine_LT."No." := QualityCheckCommentLine_PT.GetFilter("No.");
+                    QualityCheckCommentLine_LT."No." := CopyStr(QualityCheckCommentLine_PT.GetFilter("No."), 1, MaxStrLen(QualityCheckCommentLine_LT."No."));
                     Evaluate(QualityCheckCommentLine_LT."Document Line No.", QualityCheckCommentLine_PT.GetFilter("Document Line No."));
                     QualityCheckCommentLine_LT."Line No." := NextLineNo_L;
                     QualityCheckCommentLine_LT.Comment := TempCommentLine_LTT.Comment;
