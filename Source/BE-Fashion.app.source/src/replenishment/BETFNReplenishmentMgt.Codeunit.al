@@ -121,7 +121,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
 
                 case TempReplenishmentLineBuffer_LTT."Restocking by" of
+#pragma warning disable AL0432
                     TempReplenishmentLineBuffer_LTT."Restocking by"::"Keep in Stock Quantities", TempReplenishmentLineBuffer_LTT."Restocking by"::"Keep on Stock Quantities":
+#pragma warning restore AL0432
                         begin
                             IsHandled := false;
 
@@ -238,7 +240,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
                 //tatsächliche Bedarsmenge berechnen                
                 case TempReplenishmentLineBuffer_LTT."Restocking by" of
+#pragma warning disable AL0432
                     TempReplenishmentLineBuffer_LTT."Restocking by"::"Keep in Stock Quantities", TempReplenishmentLineBuffer_LTT."Restocking by"::"Keep on Stock Quantities":
+#pragma warning restore AL0432
                         begin
                             IsHandled := false;
 
@@ -350,7 +354,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                             case ColoursAssigned_PT."Restocking by" of
 
                                 //Sollmengen
+#pragma warning disable AL0432
                                 ColoursAssigned_PT."Restocking by"::"Keep in Stock Quantities", ColoursAssigned_PT."Restocking by"::"Keep on Stock Quantities":
+#pragma warning restore AL0432
                                     begin
                                         KeepInStockQuantities_LT.Reset();
                                         KeepInStockQuantities_LT.SetCurrentKey("Item No.", Colour, "Location Code");

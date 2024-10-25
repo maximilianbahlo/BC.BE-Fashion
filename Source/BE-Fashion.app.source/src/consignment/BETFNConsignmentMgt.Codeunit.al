@@ -657,7 +657,9 @@ codeunit 5407705 "BET FN Consignment Mgt"
                     EDIExportEntry_PT."Exp. Direct Unit Cost" := TempPurchaseLine."Direct Unit Cost";
                 end;
             else
+#pragma warning disable AL0432
                 OnCalcExpDirectUnitCost(EDIExportEntry_PT, ItemLedgerEntry, BETFNVendorConsgtCondition);
+#pragma warning restore AL0432
         end;
 
         UpdateCostAmountExpected(EDIExportEntry_PT);

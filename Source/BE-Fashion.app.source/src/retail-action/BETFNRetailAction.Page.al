@@ -423,24 +423,5 @@ page 5079257 "BET FN Retail Action"
         Campaign_GT: Record Campaign;
         RetailActionMgt_GC: Codeunit "BET FN Retail Action Mgt";
         UseAssignedColours: Boolean;
-        CreateNewTxt: Label 'Create New...';
-        ViewExistingTxt: Label 'View Existing Prices and Discounts...';
-        PurchPriceListsText: Text;
-        SalesPriceListsText: Text;
-
-    local procedure GetPriceActionText(PriceType: Enum "Price Type"): Text
-    var
-        PriceListLine: Record "Price List Line";
-        PriceAssetList: Codeunit "Price Asset List";
-        PriceUXManagement: Codeunit "Price UX Management";
-        AmountType: Enum "Price Amount Type";
-        AssetType: Enum "Price Asset Type";
-    begin
-        PriceAssetList.Add(AssetType::Item, Rec."No.");
-        PriceUXManagement.SetPriceListLineFilters(PriceListLine, PriceAssetList, PriceType, AmountType::Any);
-        if PriceListLine.IsEmpty() then
-            exit(CreateNewTxt);
-        exit(ViewExistingTxt);
-    end;
 }
 
