@@ -30,7 +30,9 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
 
         ABSOperationResponse := ABSBlobClient.GetBlobAsStream(BETFNFashionDocument."File Name", FileInStream);
         if (ABSOperationResponse.IsSuccessful()) then
+#pragma warning disable AA0139
             DownloadFromStream(FileInStream, DialogTitleTxt, '', '', BETFNFashionDocument."File Name")
+#pragma warning restore AA0139
         else
             Error(ABSOperationResponse.GetError());
     end;

@@ -442,7 +442,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         DecimalBuffer_L: Decimal;
         ExistingINORDRSPTxt: Label 'Existing IN ORDRSP Documents. Vendor No. %1, Vendor Order No. %2.', Comment = '%1 %2';
         InvalidValueInFieldErr: Label 'The value of field %1 is not valid.', Comment = '%1';
-        NoRemainingQtyForWhseRcpt: Label 'There is no remaining quantity for a whse. receipt in order no. %1 and line no. %2.', Comment = '%1 order no., %2 order line no.';
+        NoRemainingQtyForWhseRcptErr: Label 'There is no remaining quantity for a whse. receipt in order no. %1 and line no. %2.', Comment = '%1 order no., %2 order line no.';
         ErrorText_L: Text;
     begin
         // beterna BL 30.07.2018 ...
@@ -526,7 +526,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
             if PurchaseLine."BET FN Outstanding Qty In Whse" >= PurchaseLine."Outstanding Quantity" then begin
                 INDESADVLine_PT."Has Error" := true;
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN DESADV Line", INDESADVLine_PT."Document No.", INDESADVLine_PT."Line No.", EDIErrorCodesSetup_LT."Order Quantity not Valid", StrSubstNo(NoRemainingQtyForWhseRcpt, INDESADVLine_PT."Purchase Order No. (int.)", INDESADVLine_PT."Purchase Order Line No. (int.)"), '');
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN DESADV Line", INDESADVLine_PT."Document No.", INDESADVLine_PT."Line No.", EDIErrorCodesSetup_LT."Order Quantity not Valid", StrSubstNo(NoRemainingQtyForWhseRcptErr, INDESADVLine_PT."Purchase Order No. (int.)", INDESADVLine_PT."Purchase Order Line No. (int.)"), '');
             end;
         end;
 

@@ -165,7 +165,9 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         ValueMustBeErr: Label 'Value for %1 is %2 (%3 %4). The value must be %5.', Comment = '%1 %2 %3 %4 %5';
         DoesNotExist3Err: Label '%1 does not exist for %2.', Comment = '%1 %2';
     begin
+#pragma warning disable AL0432
         OnBeforeCheckSendEdiDocument(SourceType_P, SourceSubtype_P, SourceNo_P, EDIDocumentType_P, IsManualCall_P, CalledBy_P, ErrorText_P, IsHandled);
+#pragma warning restore AL0432
         if IsHandled then
             exit;
 
