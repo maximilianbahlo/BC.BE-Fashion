@@ -22,13 +22,15 @@ if (Test-Path -Path $archiveDir -PathType Container) {
 # New archive directory
 New-Item -Type Directory $archiveDir
 
-$fileNameRegex = "([^\\]+)$"
+$fileNameRegex = "([^\\]+)$" # This pattern matches and captures the last segment of a string that is separated by backslashes
 if ($parameters.appsFolder -match $fileNameRegex) {
     $filename = $matches[1]
 }
 $zipFileName = "$filename-src.zip"
 
 # Zip the source code
+Write-Host "Creating source code zip..."
+Write-Host "Source code directory: $env:GITHUB_WORKSPACE"
 $zipFilePath = Join-Path -Path $archiveDir -ChildPath $zipFileName
 Compress-Archive -Path $env:GITHUB_WORKSPACE -DestinationPath $zipFilePath
 Write-Host "Source code zip created: $zipFilePath"
@@ -40,7 +42,7 @@ if ($parameters.appsFolder -match $versionRegex) {
 }
 
 # Create NuGet package
-$nugetSpecFile = "$env:GITHUB_WORKSPACE\package-src.nuspec"
+$nugetSpecFile = "$env:GITHUB_WORKSPACE\.nuget\nugetSpec.src.nuspec"
 nuget pack $nugetSpecFile -OutputDirectory $archiveDir -Version $version
 
 # Push the NuGet package to the NuGet feed
