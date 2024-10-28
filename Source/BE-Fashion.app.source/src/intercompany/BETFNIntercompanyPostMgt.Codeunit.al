@@ -825,9 +825,13 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         WarehouseReceiptHeader."BET FN Shipment No" := SalesShipmentHeader."No.";
         WarehouseReceiptHeader."Posting Date" := SalesShipmentHeader."Posting Date";
 
+#pragma warning disable AL0432
         OnBeforeModifyWarehouseReceiptHeader(SalesShipmentHeader, WarehouseReceiptHeader);
+#pragma warning restore AL0432
         WarehouseReceiptHeader.Modify();
+#pragma warning disable AL0432
         OnAfterModifyWarehouseReceiptHeader(SalesShipmentHeader, WarehouseReceiptHeader);
+#pragma warning restore AL0432
     end;
 
     /// <summary>

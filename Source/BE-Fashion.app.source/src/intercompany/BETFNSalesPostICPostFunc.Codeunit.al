@@ -35,7 +35,9 @@ codeunit 5079225 "BET FN Sales Post IC Post Func"
     /// <param name="SalesHeader"></param>
     /// <param name="ModifyHeader"></param>
     /// <param name="IsHandled"></param>
+#pragma warning disable AA0150
     procedure DeactivateSendICDocument(var SalesHeader: Record "Sales Header"; var ModifyHeader: Boolean; var IsHandled: Boolean)
+#pragma warning restore AA0150
     var
         ICSetup_LT: Record "BET FN Intercompany Setup";
     begin

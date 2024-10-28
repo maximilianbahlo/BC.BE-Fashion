@@ -60,7 +60,9 @@ report 5079387 "BET FN NOS Proposal Create"
                                     end;
                                 end;
                                 Item_LT.Get(NOSPropLin_GT."Item No.");
+#pragma warning disable AL0432
                                 if (not Item_LT."BET FN NOS") or ((Item_LT."BET FN Replenishment By" <> Item_LT."BET FN Replenishment By"::"Keep in Stock Quantities") and (Item_LT."BET FN Replenishment By" <> Item_LT."BET FN Replenishment By"::"Keep on Stock Quantities")) then begin
+#pragma warning restore AL0432
                                     case true of
                                         (not Item_LT."BET FN NOS"):
                                             Item_LT.Validate("BET FN NOS", true);

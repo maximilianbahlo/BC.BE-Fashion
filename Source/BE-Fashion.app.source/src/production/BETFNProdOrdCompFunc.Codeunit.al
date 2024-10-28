@@ -55,7 +55,9 @@ codeunit 5138726 "BET FN Prod Ord Comp Func"
             // BEDAV USC 15.10.15
             ProdLine_PT."BET FN Size Run" := EAN_LT."Size Run";
             ProdLine_PT."BET FN Size" := EAN_LT.Size;
+#pragma warning disable AL0432
             ProdLine_PT."Unit Cost" := EAN_LT."Unit Cost (LCY)";
+#pragma warning restore AL0432
             ProdLine_PT."BET FN Identification Nos Type" := ProdLine_PT."BET FN Identification Nos Type"::EAN;
 
             ProdLine_PT.Validate("BET FN Size");

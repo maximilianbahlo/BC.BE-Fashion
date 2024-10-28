@@ -28,7 +28,9 @@ codeunit 5079226 "BET FN Purch Post IC Post Func"
     /// <param name="PurchaseHeader_PT"></param>
     /// <param name="ModifyHeader_PT"></param>
     /// <param name="IsHandled_P">true</param>
+#pragma warning disable AA0150
     procedure DeactivateSendICDocument(var PurchaseHeader_PT: Record "Purchase Header"; var ModifyHeader_PT: Boolean; var IsHandled_P: Boolean)
+#pragma warning restore AA0150
     var
         ICSetup_LT: Record "BET FN Intercompany Setup";
     begin

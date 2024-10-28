@@ -146,7 +146,9 @@ page 5232543 "BET FN Purchase Lines Stats"
                 if BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
                     OvershippedQuantity_G := OvershippedQuantity_G + PurchaseLine_PT."Over-Receipt Quantity"
                 else
+#pragma warning disable AL0432
                     OvershippedQuantity_G := OvershippedQuantity_G + PurchaseLine_PT."BET FN Quantity Overshipped";
+#pragma warning restore AL0432
 
                 if PurchaseLine_PT.Quantity <> 0 then
                     Price_L := PurchaseLine_PT."BET FN Amount LCY" / PurchaseLine_PT.Quantity
@@ -161,7 +163,9 @@ page 5232543 "BET FN Purchase Lines Stats"
                 if BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
                     OvershippedAmountLCY_G := OvershippedAmountLCY_G + Price_L * PurchaseLine_PT."Over-Receipt Quantity"
                 else
+#pragma warning disable AL0432
                     OvershippedAmountLCY_G := OvershippedAmountLCY_G + Price_L * PurchaseLine_PT."BET FN Quantity Overshipped";
+#pragma warning restore AL0432
 
                 Index_L := Index_L + 1;
                 Window_L.Update(1, Round(Index_L / Count_L * 10000, 1));
