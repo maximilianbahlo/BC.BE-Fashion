@@ -325,7 +325,9 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
 
                         Validate(Quantity, "Qty. to Receive" + "Qty. Received");
 
+#pragma warning disable AL0432
                         WhseRcptLineFunctions_LC.ChangeOutstandQty_FN(Rec);
+#pragma warning restore AL0432
                         "BET FN Change Outstanding Qty" := true;
 
                         if ("Source Type" = 39) and PurchaseLine_LT.Get("Source Subtype", "Source No.", "Source Line No.") then begin
@@ -340,9 +342,13 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                             PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(true);
                             // ...beterna CLI 09.08.19
                             if Abs(Quantity) < Abs(PurchaseLine_LT.Quantity) then
+#pragma warning disable AL0432
                                 PurchaseLine_LT."BET FN Quantity To Overship" := PurchaseLine_LT."BET FN Quantity To Overship" + (Abs(Quantity) - Abs(PurchaseLine_LT.Quantity))
+#pragma warning restore AL0432
                             else
+#pragma warning disable AL0432
                                 PurchaseLine_LT."BET FN Quantity To Overship" := PurchaseLine_LT."BET FN Quantity To Overship" - (Abs(Quantity) - Abs(PurchaseLine_LT.Quantity));
+#pragma warning restore AL0432
 
                             PurchaseLineBuffer_LT := PurchaseLine_LT;
                             PurchaseLine_LT.Validate(Quantity, Quantity);

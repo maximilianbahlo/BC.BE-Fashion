@@ -488,7 +488,9 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Image = ReceiptLines;
                 RunObject = page "Whse. Receipt Lines";
                 RunPageLink = "Source Type" = const(39),
+#pragma warning disable AL0603
                                   "Source Subtype" = field("Document Type"),
+#pragma warning restore AL0603
                                   "Source No." = field("No.");
                 RunPageView = sorting("Source Type", "Source Subtype", "Source No.", "Source Line No.");
             }
@@ -561,7 +563,9 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 Image = Document;
                 RunObject = page "BET FN EDI Export Handler List";
                 RunPageLink = "Source Type" = const(38),
+#pragma warning disable AL0603
                                   "Source Subtype" = field("Document Type"),
+#pragma warning restore AL0603
                                   "Source No." = field("No.");
                 RunPageView = sorting("Source No.", "Source Type", "Source Subtype");
             }

@@ -141,7 +141,9 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
                     RunObject = page "BET FN EDI Export Handler List";
                     RunPageLink = "Source Type" = const(36),
                                   "Source No." = field("No."),
+#pragma warning disable AL0603
                                   "Source Subtype" = field("Document Type");
+#pragma warning restore AL0603
                     RunPageView = sorting("Entry No.");
                 }
             }
