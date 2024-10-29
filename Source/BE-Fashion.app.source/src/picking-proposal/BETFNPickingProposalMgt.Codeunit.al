@@ -1771,6 +1771,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     procedure ShowSalesLineFromPresel(var PickingProposalPreselection_PT: Record "BET FN Picking Proposal Presel")
     var
         SalesLine_LT: Record "Sales Line";
+        SalesHeader: Record "Sales Header";
         SalesLines_LF: Page "Sales Lines";
         WrongLineTypeErr: Label 'Wrong line type.';
     begin
@@ -1778,6 +1779,11 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         SalesLine_LT.Reset();
         SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
         SalesLine_LT.SetRange("Sell-to Customer No.", PickingProposalPreselection_PT."Sell-to Customer No.");
+
+        // #29888 - IC
+        if SalesHeader.Get(SalesHeader."Document Type"::Order, PickingProposalPreselection_PT."No.") and SalesHeader."BET FN IC Drop Shipping" and (SalesHeader."BET FN Final Customer No." <> '') then
+            SalesLine_LT.SetRange("Sell-to Customer No.", SalesHeader."Sell-to Customer No.");
+
         case PickingProposalPreselection_PT."Line Type" of
             PickingProposalPreselection_PT."Line Type"::"Sales Order":
                 SalesLine_LT.SetRange("Document No.", PickingProposalPreselection_PT."No.");
@@ -1793,6 +1799,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     procedure ShowPickPropLinesFromPresel(var PickingProposalPreselection_PT: Record "BET FN Picking Proposal Presel"; ViewOption_P: Option OnlyAllocated,OnlyNotAllocated,All)
     var
         PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
+        SalesHeader: Record "Sales Header";
         PickingProposalLines_LF: Page "BET FN Picking Proposal Lines";
         WrongLineTypeErr: Label 'Wrong line type.';
     begin
@@ -1803,6 +1810,11 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalLine_LT.SetRange("Source Document", PickingProposalLine_LT."Source Document"::"Sales Order");
 
         PickingProposalLine_LT.SetRange("Sell-to Customer No.", PickingProposalPreselection_PT."Sell-to Customer No.");
+
+        // #29888 - IC
+        if SalesHeader.Get(SalesHeader."Document Type"::Order, PickingProposalPreselection_PT."No.") and SalesHeader."BET FN IC Drop Shipping" and (SalesHeader."BET FN Final Customer No." <> '') then
+            PickingProposalLine_LT.SetRange("Sell-to Customer No.", SalesHeader."Sell-to Customer No.");
+
         PickingProposalLine_LT.SetRange("Ship-to Code", PickingProposalPreselection_PT."Ship-to Code");
 
         case PickingProposalPreselection_PT."Line Type" of
