@@ -42,9 +42,9 @@ table 5079270 "BET FN Loc Attr Value Mapping"
 
     trigger OnDelete()
     var
-        LocationAttribute: Record "BET FN Location Attribute";
-        LocationAttributeValue: Record "BET FN Loc Attr Value";
-        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
+        BETFNLocationAttribute: Record "BET FN Location Attribute";
+        BETFNLocAttrValue: Record "BET FN Loc Attr Value";
+        BETFNLocAttrValueMapping: Record "BET FN Loc Attr Value Mapping";
         IsHandled: Boolean;
     begin
         IsHandled := false;
@@ -52,36 +52,36 @@ table 5079270 "BET FN Loc Attr Value Mapping"
         if IsHandled then
             exit;
 
-        LocationAttribute.Get("Location Attribute ID");
-        if LocationAttribute.Type = LocationAttribute.Type::Option then
+        BETFNLocationAttribute.Get("Location Attribute ID");
+        if BETFNLocationAttribute.Type = BETFNLocationAttribute.Type::Option then
             exit;
 
-        if not LocationAttributeValue.Get("Location Attribute ID", "Location Attribute Value ID") then
+        if not BETFNLocAttrValue.Get("Location Attribute ID", "Location Attribute Value ID") then
             exit;
 
-        LocationAttributeValueMapping.SetRange("Location Attribute ID", "Location Attribute ID");
-        LocationAttributeValueMapping.SetRange("Location Attribute Value ID", "Location Attribute Value ID");
-        if LocationAttributeValueMapping.Count <> 1 then
+        BETFNLocAttrValueMapping.SetRange("Location Attribute ID", "Location Attribute ID");
+        BETFNLocAttrValueMapping.SetRange("Location Attribute Value ID", "Location Attribute Value ID");
+        if BETFNLocAttrValueMapping.Count <> 1 then
             exit;
 
-        LocationAttributeValueMapping := Rec;
-        if not LocationAttributeValueMapping.IsEmpty() then
-            LocationAttributeValue.Delete();
+        BETFNLocAttrValueMapping := Rec;
+        if not BETFNLocAttrValueMapping.IsEmpty() then
+            BETFNLocAttrValue.Delete();
     end;
 
     trigger OnInsert()
     var
-        LocationAttributeValue: Record "BET FN Location Attribute";
-        RecRef: RecordRef;
+        BETFNLocAttrValue: Record "BET FN Loc Attr Value";
+        RecordRef: RecordRef;
         FieldRef: FieldRef;
     begin
-        RecRef.Open("Table ID");
-        FieldRef := RecRef.Field(1);
+        RecordRef.Open("Table ID");
+        FieldRef := RecordRef.Field(1);
         FieldRef.SetRange(Code);
-        RecRef.FindFirst();
+        RecordRef.FindFirst();
 
         if "Location Attribute Value ID" <> 0 then
-            LocationAttributeValue.Get("Location Attribute ID", "Location Attribute Value ID");
+            BETFNLocAttrValue.Get("Location Attribute ID", "Location Attribute Value ID");
     end;
 
     /// <summary>
@@ -91,14 +91,14 @@ table 5079270 "BET FN Loc Attr Value Mapping"
     /// <param name="NewNo">Rec of Location Code</param>
     procedure RenameLocationAttributeValueMapping(PrevNo: Code[10]; NewNo: Code[10])
     var
-        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
+        BETFNLocAttrValueMapping: Record "BET FN Loc Attr Value Mapping";
     begin
         SetRange("Table ID", Database::Location);
         SetRange(Code, PrevNo);
         if FindSet() then
             repeat
-                LocationAttributeValueMapping := Rec;
-                LocationAttributeValueMapping.Rename("Table ID", NewNo, "Location Attribute ID");
+                BETFNLocAttrValueMapping := Rec;
+                BETFNLocAttrValueMapping.Rename("Table ID", NewNo, "Location Attribute ID");
             until Next() = 0;
     end;
 
