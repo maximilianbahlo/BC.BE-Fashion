@@ -83,7 +83,7 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
         SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        SalesLine_LT.SetRange("BET FN Posted Whse Shpt No2", PostWhsShipHeader_PT."No.");//Damit Fracht pro Geb. WA bei Sammelrechnung in die Zeilen geschrieben wird (sonst alle Frachten am ENDE)
+        SalesLine_LT.SetRange("BET FN Posted Whse Shpt No", PostWhsShipHeader_PT."No.");
         if SalesLine_LT.FindLast() then
             NextLineNo_L := SalesLine_LT."Line No.";
 
@@ -110,7 +110,7 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
 
             SalesLine_LT.Validate(Quantity, QtyOpenToInvoice_L);
             SalesLine_LT.Validate("Unit Price", PostedWhseAdditionalCosts_LT."Unit Price");
-            SalesLine_LT."BET FN Posted Whse Shpt No2" := PostWhsShipHeader_PT."No.";
+            SalesLine_LT."BET FN Posted Whse Shpt No" := PostWhsShipHeader_PT."No.";
             SalesLine_LT."BET FN Post Whse Shpt FrtCstLn" := PostedWhseAdditionalCosts_LT."Line No.";
             SalesLine_LT.Modify(true);
 
@@ -155,9 +155,9 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
     begin
         //Aufruf T37
         //Menge in Rechnung auf Frachtkosten setzen
-        if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Invoice) and (SalesLine_PT."BET FN Posted Whse Shpt No2" <> '') and (SalesLine_PT."BET FN Post Whse Shpt FrtCstLn" <> 0) then begin
+        if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Invoice) and (SalesLine_PT."BET FN Posted Whse Shpt No" <> '') and (SalesLine_PT."BET FN Post Whse Shpt FrtCstLn" <> 0) then begin
             PostedWhseAdditionalCosts_LT.LockTable();
-            if PostedWhseAdditionalCosts_LT.Get(SalesLine_PT."BET FN Posted Whse Shpt No2", SalesLine_PT."BET FN Post Whse Shpt FrtCstLn") then begin
+            if PostedWhseAdditionalCosts_LT.Get(SalesLine_PT."BET FN Posted Whse Shpt No", SalesLine_PT."BET FN Post Whse Shpt FrtCstLn") then begin
                 PostedWhseAdditionalCosts_LT.Validate("Quantity in Invoice", PostedWhseAdditionalCosts_LT."Quantity in Invoice" - SalesLine_PT.Quantity);
 
                 if PostedWhseAdditionalCosts_LT."Quantity in Invoice" < 0 then
@@ -181,8 +181,8 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         if IsHandled then
             exit;
 
-        if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Invoice) and (SalesLine_PT."BET FN Posted Whse Shpt No2" <> '') and (SalesLine_PT."BET FN Post Whse Shpt FrtCstLn" <> 0) and
-          PostedWhseAdditionalCosts_LT.Get(SalesLine_PT."BET FN Posted Whse Shpt No2", SalesLine_PT."BET FN Post Whse Shpt FrtCstLn") then begin
+        if (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Invoice) and (SalesLine_PT."BET FN Posted Whse Shpt No" <> '') and (SalesLine_PT."BET FN Post Whse Shpt FrtCstLn" <> 0) and
+          PostedWhseAdditionalCosts_LT.Get(SalesLine_PT."BET FN Posted Whse Shpt No", SalesLine_PT."BET FN Post Whse Shpt FrtCstLn") then begin
             if PostedWhseAdditionalCosts_LT.Quantity < 0 then begin
                 if SalesLine_PT.Quantity > 0 then
                     SalesLine_PT.FieldError(Quantity, MustBeNegativeErr);
@@ -770,12 +770,12 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
         SalesLine_LT.Reset();
         SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        SalesLine_LT.SetFilter("BET FN Posted Whse Shpt No2", '<>%1', '');
+        SalesLine_LT.SetFilter("BET FN Posted Whse Shpt No", '<>%1', '');
         if SalesLine_LT.FindSet(true) then
             repeat
-                if not PostWhsShipHeader_PTT.Get(SalesLine_LT."BET FN Posted Whse Shpt No2") then begin
+                if not PostWhsShipHeader_PTT.Get(SalesLine_LT."BET FN Posted Whse Shpt No") then begin
                     PostWhsShipHeader_PTT.Init();
-                    PostWhsShipHeader_PTT."No." := SalesLine_LT."BET FN Posted Whse Shpt No2";
+                    PostWhsShipHeader_PTT."No." := SalesLine_LT."BET FN Posted Whse Shpt No";
                     PostWhsShipHeader_PTT.Insert();
                 end;
             until SalesLine_LT.Next() = 0;

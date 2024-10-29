@@ -63,7 +63,6 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
         SalesInvHeader: Record "Sales Header";
     begin
         // beterna USC 01.02.2018
-        SalesLine_PT."BET FN Posted Whse Shpt No2" := SalesShipmentLine_PT."BET FN Posted Whse Shpt No";  // BEDAV SF 26.02.16
         SalesLine_PT."BET FN Posted Whse Shpt No" := SalesShipmentLine_PT."BET FN Posted Whse Shpt No";  // BEDAV FD 31.01.17
         SalesLine_PT."BET FN Posted Whse Shpt Ln No" := SalesShipmentLine_PT."BET FN Posted Whse Shpt Ln No";  // BEDAV FD 31.01.17
 
