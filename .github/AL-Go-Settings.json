@@ -30,10 +30,10 @@
     "continuousDelivery": false,
     "mainAppFolder": "Source/BE-Fashion.app.source",
     "includeDependencies": [
-      "BE-terna_BE-License-Management_24.0.*.app",
-      "BE-terna_BE-terna Barcode Service_24.0.*.app",
-      "BE-terna_BE-terna Controladdins_24.0.*.app",
-      "BE-terna_BE-terna Shipping Labels_24.0.*.app"
+      "BE-terna_BE-License-Management_25.0.*.app",
+      "BE-terna_BE-terna Barcode Service_25.0.*.app",
+      "BE-terna_BE-terna Controladdins_25.0.*.app",
+      "BE-terna_BE-terna Shipping Labels_25.0.*.app"
     ]
   },
   "generateDependencyArtifact": true,

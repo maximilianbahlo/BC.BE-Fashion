@@ -2,7 +2,7 @@
   "id": "776916b8-9ccb-4b66-9272-c0542e6290de",
   "name": "BE-terna Fashion Tests",
   "publisher": "BE-terna",
-  "version": "24.5.0.0",
+  "version": "25.0.0.0",
   "brief": "BE-terna Fashion Tests",
   "applicationInsightsConnectionString": "",
   "description": "BE-terna Fashion Tests",
@@ -16,24 +16,24 @@
       "id": "5095f467-0a01-4b99-99d1-9ff1237d286f",
       "publisher": "Microsoft",
       "name": "Library Variable Storage",
-      "version": "24.0.0.0"
+      "version": "25.0.0.0"
     },
     {
       "id": "5d86850b-0d76-4eca-bd7b-951ad998e997",
       "publisher": "Microsoft",
       "name": "Tests-TestLibraries",
-      "version": "24.0.0.0"
+      "version": "25.0.0.0"
     },
     {
       "id": "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
       "publisher": "BE-terna",
       "name": "BE-terna Fashion",
-      "version": "24.5.0.0"
+      "version": "25.0.0.0"
     }
   ],
   "screenshots": [],
-  "platform": "24.0.0.0",
-  "application": "24.5.0.0",
+  "platform": "25.0.0.0",
+  "application": "25.0.0.0",
   "idRanges": [
     {
       "from": 92000,
@@ -50,5 +50,5 @@
     "allowDownloadingSource": false,
     "includeSourceInSymbolFile": false
   },
-  "runtime": "13.0"
+  "runtime": "14.0"
 }
