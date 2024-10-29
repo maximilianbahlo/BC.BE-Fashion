@@ -25,6 +25,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
     begin
         SalesHeader_PT.TestStatusOpen();
 
+        IsHandled := false;
         OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
         IF not IsHandled then begin
             // beterna DAN 27.09.17..
@@ -161,15 +162,20 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         SourceTable_L: Integer;
         CancellationNotPossibleErr: Label 'Cancelation not possible.';
         NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
+        IsHandled: Boolean;
     begin
         TransferHeader_PT.TestField(Status, TransferHeader_PT.Status::Open);
 
-        // beterna DAN 27.09.17..
-        SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
-        if SourceTable_L = 0 then
-            Error(NoMasterDataFoundErr, Barcode_P);
-        //EAN_LT.Get(Barcode_P);
-        // ..beterna DAN 27.09.17
+        IsHandled := false;
+        OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
+        IF not IsHandled then begin
+            // beterna DAN 27.09.17..
+            SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
+            if SourceTable_L = 0 then
+                Error(NoMasterDataFoundErr, Barcode_P);
+            //EAN_LT.Get(Barcode_P);
+            // ..beterna DAN 27.09.17
+        end;
 
         BETFNPullBackMgt_LC.CheckPullBackTransferScan(TransferHeader_PT, ItemNo_L, VariantCode_L, IsCancel_P); // beterna MM FD 29.10.2021
 
@@ -180,6 +186,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         TransferLine_LT.SetRange("Variant Code", VariantCode_L);
         //TransferLine_LT.SetRange("EAN-Code",EAN_LT.Code);
         // ..beterna DAN 27.09.17
+
+        OnAfterFilterTransferLine(TransferLine_LT, TransferHeader_PT, Barcode_P, ItemNo_L, VariantCode_L);
+
         TransferLine_LT.LockTable();
         if TransferLine_LT.Find('-') then begin
             if not IsCancel_P then
@@ -196,6 +205,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
                 else
                     Error(CancellationNotPossibleErr);
             end;
+
+            OnBeforeUpdateTransferLine(TransferLine_LT, TransferHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, false);
+
             TransferLine_LT.Modify();
 
             if TransferLine_LT.Quantity = 0 then
@@ -225,6 +237,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             //TransferLine_LT.Validate("EAN-Code",EAN_LT.Code);
             // ..beterna DAN 27.09.17
             TransferLine_LT.Validate(Quantity, 1);
+
+            OnBeforeUpdateTransferLine(TransferLine_LT, TransferHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, true);
+
             TransferLine_LT.Modify();
         end;
 
@@ -263,15 +278,20 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         SourceTable_L: Integer;
         CancellationNotPossibleErr: Label 'Cancelation not possible.';
         NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
+        IsHandled: Boolean;
     begin
         PurchHeader_PT.TestStatusOpen();
 
-        // beterna DAN 27.09.17..
-        SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
-        if SourceTable_L = 0 then
-            Error(NoMasterDataFoundErr, Barcode_P);
-        //EAN_LT.Get(Barcode_P);
-        // ..beterna DAN 27.09.17
+        IsHandled := false;
+        OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
+        IF not IsHandled then begin
+            // beterna DAN 27.09.17..
+            SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
+            if SourceTable_L = 0 then
+                Error(NoMasterDataFoundErr, Barcode_P);
+            //EAN_LT.Get(Barcode_P);
+            // ..beterna DAN 27.09.17
+        end;
 
         PurchaseLine_LT.Reset();
         PurchaseLine_LT.SetRange("Document Type", PurchHeader_PT."Document Type");
@@ -297,6 +317,8 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
                 end;
         end;
 
+        OnAfterFilterPurchaseLine(PurchaseLine_LT, PurchHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P);
+
         PurchaseLine_LT.LockTable();
         if PurchaseLine_LT.Find('-') then begin
             if not IsCancel_P then
@@ -313,6 +335,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
                 else
                     Error(CancellationNotPossibleErr);
             end;
+
+            OnBeforeUpdatePurchaseLine(PurchaseLine_LT, PurchHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P, false);
+
             PurchaseLine_LT.Modify();
 
             if PurchaseLine_LT.Quantity = 0 then
@@ -348,6 +373,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
             if ReturnReason_P <> '' then
                 PurchaseLine_LT.Validate("Return Reason Code", ReturnReason_P);
+
+            OnBeforeUpdatePurchaseLine(PurchaseLine_LT, PurchHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P, true);
+
             PurchaseLine_LT.Modify();
         end;
 
@@ -358,6 +386,8 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
                 IdentNoMgt_LC.InsertReservationEntry(PurchaseLine_LT, IdentCard_LT, 1);
             end;
         // ..beterna DAN 27.09.17
+
+        OnAfterInsertEANFromBarcodeToPurch(PurchaseLine_LT, PurchHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P);
 
         Barcode_P := '';
     end;
@@ -454,14 +484,19 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         SourceTable_L: Integer;
         CancellationNotPossibleErr: Label 'Cancelation not possible.';
         NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
+        IsHandled: Boolean;
     begin
-        // BEDAV USC 16.03.15
-        // beterna DAN 27.09.17..
-        SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
-        if SourceTable_L = 0 then
-            Error(NoMasterDataFoundErr, Barcode_P);
-        //EAN_LT.Get(Barcode_P);
-        // ..beterna DAN 27.09.17
+        IsHandled := false;
+        OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
+        IF not IsHandled then begin
+            // BEDAV USC 16.03.15
+            // beterna DAN 27.09.17..
+            SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
+            if SourceTable_L = 0 then
+                Error(NoMasterDataFoundErr, Barcode_P);
+            //EAN_LT.Get(Barcode_P);
+            // ..beterna DAN 27.09.17
+        end;
 
         ItemJournalLine_LT.Reset();
         ItemJournalLine_LT.SetRange("Journal Template Name", ItemJournalLine_PT."Journal Template Name");
@@ -476,6 +511,8 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         ItemJournalLine_LT.SetRange("Entry Type", EntryType_P);
         ItemJournalLine_LT.SetRange("Document No.", DocumentNo_P);
         ItemJournalLine_LT.SetRange("Location Code", LocationCode_P);
+
+        OnAfterFilterItemJournalLine(ItemJournalLine_LT, ItemJournalLine_PT, Barcode_P, ItemNo_L, VariantCode_L, LocationCode_P, PostingDate_P, DocumentNo_P, EntryType_P);
 
         ItemJournalLine_LT.LockTable();
         if ItemJournalLine_LT.Find('-') then begin
@@ -493,6 +530,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
                 else
                     Error(CancellationNotPossibleErr);
             end;
+
+            OnBeforeUpdateItemJournalLine(ItemJournalLine_LT, ItemJournalLine_PT, Barcode_P, ItemNo_L, VariantCode_L, LocationCode_P, PostingDate_P, DocumentNo_P, EntryType_P, false);
+
             ItemJournalLine_LT.Modify();
 
             if ItemJournalLine_LT.Quantity = 0 then
@@ -530,6 +570,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             //ItemJournalLine_LT.Validate("EAN-Code",EAN_LT.Code);
             ItemJournalLine_LT.Validate("Location Code", LocationCode_P);
             ItemJournalLine_LT.Validate(Quantity, 1);
+
+            OnBeforeUpdateItemJournalLine(ItemJournalLine_LT, ItemJournalLine_PT, Barcode_P, ItemNo_L, VariantCode_L, LocationCode_P, PostingDate_P, DocumentNo_P, EntryType_P, true);
+
             ItemJournalLine_LT.Modify();
         end;
 
@@ -560,15 +603,22 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         SourceTable_L: Integer;
         CancellationNotPossibleErr: Label 'Cancelation not possible.';
         NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
+        IsHandled: Boolean;
     begin
         //beterna DAN 07.11.17 Funktion für Identnummern und besseres Handling Storno überarbeitet
 
         //BEDAV SF 29.03.15
         PhysInvtRecordingHeader_PT.TestField(Status, PhysInvtRecordingHeader_PT.Status::Open);
-        // beterna DAN 27.09.17..
-        SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
-        if SourceTable_L = 0 then
-            Error(NoMasterDataFoundErr, Barcode_P);
+
+        IsHandled := false;
+        OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
+        IF not IsHandled then begin
+            // beterna DAN 27.09.17..
+            SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
+            if SourceTable_L = 0 then
+                Error(NoMasterDataFoundErr, Barcode_P);
+        end;
+
         if SourceTable_L = Database::"BET FN Identification Card" then
             IdentCard_LT.Get(Barcode_P);
         //EAN_LT.Get(Barcode_P);
@@ -589,6 +639,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
                 PhysInvtRecordingLine_LT.SetRange("Serial No.", Barcode_P)
             else
                 PhysInvtRecordingLine_LT.SetRange("Lot No.", Barcode_P);
+
+        OnAfterFilterPhysInvtRecordLine(PhysInvtRecordingLine_LT, PhysInvtRecordingHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P);
+
         PhysInvtRecordingLine_LT.LockTable();
         if PhysInvtRecordingLine_LT.Find('-') then begin
             if not IsCancel_P then
@@ -598,6 +651,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
                     PhysInvtRecordingLine_LT.Validate(Quantity, PhysInvtRecordingLine_LT.Quantity - Factor_P)
                 else
                     Error(CancellationNotPossibleErr);
+
+            OnBeforeUpdatePhysInvtRecordLine(PhysInvtRecordingLine_LT, PhysInvtRecordingHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P, false);
+
             PhysInvtRecordingLine_LT.Modify();
 
             if PhysInvtRecordingLine_LT.Quantity = 0 then
@@ -630,6 +686,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
                 PhysInvtRecordingLine_LT."BET FN EAN Code" := Barcode_P;
 
             PhysInvtRecordingLine_LT.Validate(Quantity, Factor_P);
+
+            OnBeforeUpdatePhysInvtRecordLine(PhysInvtRecordingLine_LT, PhysInvtRecordingHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P, true);
+
             PhysInvtRecordingLine_LT.Insert(true);
         end;
 
@@ -692,6 +751,51 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterEANFromBarcodeToSalesLine(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; var Barcode: Code[20]; var ItemNo: Code[20]; var VariantCode: Code[10]; var ReturnReason: Code[10])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterTransferLine(var TransferLine: Record "Transfer Line"; var TransferHeader: Record "Transfer Header"; var Barcode: Code[20]; ItemNo: Code[20]; VariantCode: Code[10])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateTransferLine(var TransferLine: Record "Transfer Line"; var TransferHeader: Record "Transfer Header"; var Barcode: Code[20]; ItemNo: Code[20]; VariantCode: Code[10]; FromInsert: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterPurchaseLine(var PurchaseLine: Record "Purchase Line"; var PurchaseHeader: Record "Purchase Header"; var Barcode: Code[20]; ItemNo: Code[20]; VariantCode: Code[10]; var ReturnReason: Code[10])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdatePurchaseLine(var PurchaseLine: Record "Purchase Line"; var PurchaseHeader: Record "Purchase Header"; var Barcode: Code[20]; ItemNo: Code[20]; VariantCode: Code[10]; var ReturnReason: Code[10]; FromInsert: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertEANFromBarcodeToPurch(var PurchaseLine: Record "Purchase Line"; var PurchaseHeader: Record "Purchase Header"; var Barcode: Code[20]; ItemNo: Code[20]; VariantCode: Code[10]; ReturnReason: Code[10])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterItemJournalLine(var ItemJournalLine: Record "Item Journal Line"; var ItemJournalLine_PT: Record "Item Journal Line"; var Barcode: Code[20]; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; PostingDate: Date; DocumentNo: Code[20]; EntryType: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateItemJournalLine(var ItemJournalLine: Record "Item Journal Line"; var ItemJournalLine_PT: Record "Item Journal Line"; var Barcode: Code[20]; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; PostingDate: Date; DocumentNo: Code[20]; EntryType: Integer; FromInsert: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterPhysInvtRecordLine(var PhysInvtRecordLine: Record "Phys. Invt. Record Line"; var PhysInvtRecordHeader: Record "Phys. Invt. Record Header"; var Barcode: Code[20]; ItemNo: Code[20]; VariantCode: Code[10]; ReturnReason: Code[10])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdatePhysInvtRecordLine(var PhysInvtRecordLine: Record "Phys. Invt. Record Line"; PhysInvtRecordHeader: Record "Phys. Invt. Record Header"; var Barcode: Code[20]; ItemNo: Code[20]; VariantCode: Code[10]; ReturnReason: Code[10]; FromInsert: Boolean)
     begin
     end;
 
