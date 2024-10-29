@@ -647,6 +647,7 @@ table 5079415 "BET FN Package Header"
     procedure PrintShippingAgentLabel(PackageHeader: Record "BET FN Package Header"; CheckPackageHeader: Boolean)
     var
         BETSALShipAgServSetup: Record "BET SAL Ship. Ag. Serv. Setup";
+        BETFNPackageHeader: Record "BET FN Package Header";
         BETSALShipLabelPrintMgt: Codeunit "BET SAL Ship. Label Print Mgt.";
         IsHandled: Boolean;
         RecordVariant: Variant;
@@ -670,7 +671,9 @@ table 5079415 "BET FN Package Header"
             RecordVariant := PackageHeader;
             BETSALShipLabelPrintMgt.PrintShippingLabelFromSourceTable(RecordVariant, true);
         end;
-
+        BETFNPackageHeader.Get(PackageHeader."No.");
+        BETFNPackageHeader.Validate("Label Printed", true);
+        BETFNPackageHeader.Modify();
         OnAfterPrintShippingAgentLabel(PackageHeader, CheckPackageHeader, RecordVariant, BETSALShipAgServSetup);
     end;
 
