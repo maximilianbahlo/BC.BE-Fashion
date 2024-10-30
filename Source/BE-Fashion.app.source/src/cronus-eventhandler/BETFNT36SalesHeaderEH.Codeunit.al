@@ -265,15 +265,6 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC.ClearSupplierCondition(SalesHeader, xSalesHeader, Customer);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterCheckBillToCust, '', false, false)]
-    local procedure OnAfterCheckBillToCust_FN(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; Customer: Record Customer)
-    var
-        CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
-    begin
-        // [customer-block] Set "Customer Block Reason Code".
-        CustomerBlockReasonMgt_LC.SetBlockReasonFromCustomer(SalesHeader, Customer);
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnBeforeUpdateSalesLineAmounts, '', false, false)]
     local procedure OnBeforeUpdateSalesLineAmounts(SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; CurrentFieldNo: Integer; var IsHandled: Boolean)
     var
