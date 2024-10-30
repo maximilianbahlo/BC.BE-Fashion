@@ -95,12 +95,12 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Create EAN card automatically';
             InitValue = true;
         }
-        field(8; "Tracking Code Group Ident"; Code[10])
+        field(8; "Tracking Code Group Ident"; Code[20])
         {
             Caption = 'Tracking Code Group Ident';
             TableRelation = "Item Tracking Code";
         }
-        field(9; "Tracking Code Single Ident"; Code[10])
+        field(9; "Tracking Code Single Ident"; Code[20])
         {
             Caption = 'Tracking Code Single Ident';
             TableRelation = "Item Tracking Code";
@@ -128,6 +128,9 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Redistribution';
             TableRelation = "No. Series";
+            ObsoleteState = Pending;
+            ObsoleteTag = '25.0';
+            ObsoleteReason = '#33434 Field will be removed, because of usage.';
         }
         field(17; "Label Print Job Nos."; Code[20])
         {

@@ -410,7 +410,6 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         Clear(NoSeries);
         CreateNoSeriesCode(NoSeries, 'UMSCHICHT', 'Nummernserie UMSCHICHT', true, false, 'UMSCHICHT00001', '');
         BETFNFashionSetup."Restacking Nos." := NoSeries.Code;
-        BETFNFashionSetup.Redistribution := NoSeries.Code;
         BETFNFashionSetup."Reg. Inv. Restacking Nos." := NoSeries.Code;
 
         Clear(NoSeries);

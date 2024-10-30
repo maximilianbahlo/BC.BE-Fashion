@@ -43,7 +43,6 @@ codeunit 5079200 "BET FN Fashion Initialize"
         PriceReduTxt: Label 'PriceRedu';
         ProdPlanTxt: Label 'ProdPlan';
         RecBookTxt: Label 'Rec_Book';
-        RedistribuTxt: Label 'Redistribu';
         SalDistribTxt: Label 'SalDistrib';
         SalOrdCorrTxt: Label 'SalOrdCorr';
         SIDNOTxt: Label 'S-IDNO';
@@ -332,22 +331,6 @@ codeunit 5079200 "BET FN Fashion Initialize"
             NoSeries_LT.Insert();
             NoSeriesLine_LT.Init();
             NoSeriesLine_LT."Series Code" := ProdPlanTxt;
-            NoSeriesLine_LT."Line No." := 10000;
-            NoSeriesLine_LT."Starting No." := 'PP00000';
-            NoSeriesLine_LT."Increment-by No." := 1;
-            NoSeriesLine_LT.Insert();
-        end;
-
-        FashionSetup_GT.Redistribution := RedistribuTxt;
-        if not NoSeries_LT.Get(RedistribuTxt) then begin
-            NoSeries_LT.Init();
-            NoSeries_LT.Code := RedistribuTxt;
-            NoSeries_LT.Description := NoSeriesTxt + ' ' + RedistribuTxt;
-            NoSeries_LT."Default Nos." := true;
-            NoSeries_LT."Manual Nos." := true;
-            NoSeries_LT.Insert();
-            NoSeriesLine_LT.Init();
-            NoSeriesLine_LT."Series Code" := RedistribuTxt;
             NoSeriesLine_LT."Line No." := 10000;
             NoSeriesLine_LT."Starting No." := 'PP00000';
             NoSeriesLine_LT."Increment-by No." := 1;

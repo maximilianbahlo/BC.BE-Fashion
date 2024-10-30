@@ -641,6 +641,10 @@ page 5079200 "BET FN Fashion Setup"
                 field(Redistribution; Rec.Redistribution)
                 {
                     ToolTip = 'Specifies the number-series for Redistributions.';
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '25.0';
+                    ObsoleteReason = '#33434 Field will be removed, because of usage.';
+                    Visible = false;
                 }
                 field("Reg. Inv. Restacking Nos."; Rec."Reg. Inv. Restacking Nos.")
                 {
@@ -1032,7 +1036,9 @@ page 5079200 "BET FN Fashion Setup"
         end;
 
         // [price-management]
+#pragma warning disable AL0432
         UsePriceNotifEntryEnabled := not Rec."Use Price Notif. Entry";
+#pragma warning restore AL0432
         ShowOverReceiptFields := BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled();
     end;
 

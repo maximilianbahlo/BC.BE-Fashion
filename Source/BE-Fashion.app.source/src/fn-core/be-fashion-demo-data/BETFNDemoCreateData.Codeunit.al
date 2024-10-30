@@ -681,7 +681,6 @@ codeunit 5079287 "BET FN Demo Create Data"
         Clear(NoSeries);
         BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'UMSCHICHT', 'Umschichtungsbelege', true, false, 'UMSCHICHT00001', '');
         BETFNFashionSetup."Restacking Nos." := NoSeries.Code;
-        BETFNFashionSetup.Redistribution := NoSeries.Code;
 
         Clear(NoSeries);
         BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'LIEFERKETT', '', true, false, 'L000001', '');
