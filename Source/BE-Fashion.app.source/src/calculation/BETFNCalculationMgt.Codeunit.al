@@ -20,7 +20,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
         CalcLineTemplate_LT: Record "BET FN Calculation Template Ln";
         IsHandled: Boolean;
     begin
-        OnBeforeCalculateTemplImpToCalculation(CalcHead_PT,CalcTempl_PT,IsHandled);
+        OnBeforeCalculateTemplImpToCalculation(CalcHead_PT, CalcTempl_PT, IsHandled);
         if IsHandled then
             exit;
 
@@ -28,7 +28,8 @@ codeunit 5138651 "BET FN Calculation Mgt"
 
         CalcLine_LT.Reset();
         CalcLine_LT.SetRange("No.", CalcHead_PT."No.");
-        CalcLine_LT.DeleteAll(true);
+        if not CalcLine_LT.IsEmpty() then
+            CalcLine_LT.DeleteAll(true);
 
         CalcLineTemplate_LT.Reset();
         CalcLineTemplate_LT.SetRange(Code, CalcTempl_PT.Code);
@@ -98,10 +99,10 @@ codeunit 5138651 "BET FN Calculation Mgt"
         F_L: Dialog;
         Ges_L: Integer;
         I_L: Integer;
-        CalculationLbl: Label 'Calculation #1####################\', Comment = '%1';
+        CalculationLbl: Label 'Calculation #1####################\', Comment = 'Label for calculation progress. Placeholder #1 is for the calculation number.';
         IsHandled: Boolean;
     begin
-        OnBeforeActualizeTemplateAtItem(CalcHeader_PT,IsHandled);
+        OnBeforeActualizeTemplateAtItem(CalcHeader_PT, IsHandled);
         if IsHandled then
             exit;
 
@@ -188,7 +189,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
         i: Integer;
         IsHandled: Boolean;
     begin
-        OnBeforeCalculateTopDown(CalcHeader_PT,IsHandled);
+        OnBeforeCalculateTopDown(CalcHeader_PT, IsHandled);
         if IsHandled then
             exit;
 
@@ -378,7 +379,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
         CalcLine_LT: Record "BET FN Calculation Line";
         IsHandled: Boolean;
     begin
-        OnBeforeResetAmounts(CalculationLine_PT,IsHandled);
+        OnBeforeResetAmounts(CalculationLine_PT, IsHandled);
         if IsHandled then
             exit;
 
@@ -451,7 +452,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
         i: Integer;
         IsHandled: Boolean;
     begin
-        OnBeforeTransferMatCostToLine(CalculationHeader_PT,IsHandled);
+        OnBeforeTransferMatCostToLine(CalculationHeader_PT, IsHandled);
         if IsHandled then
             exit;
 
@@ -664,7 +665,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
         SalesPriceForTypeCreatedMsg: Label 'Sales Prices for type %1 have been created.', Comment = '%1';
         IsHandled: Boolean;
     begin
-        OnBeforeCreateSalesPrice(CalculationHeader_PT,AskConfirm_P,IsHandled);
+        OnBeforeCreateSalesPrice(CalculationHeader_PT, AskConfirm_P, IsHandled);
         if IsHandled then
             exit;
 
@@ -677,7 +678,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
            (CalculationHeader_PT."Create Sales Price Calc 2" = false) and
            (CalculationHeader_PT."Create Sales Price Calc 3" = false) and
            (CalculationHeader_PT."Create Sales Price Calc 4" = false) and
-           (CalculationHeader_PT."Create Sales Price Calc 4" = false)
+           (CalculationHeader_PT."Create Sales Price Calc 5" = false)
         then
             Error(PriceFromCalcTypeNotActivatedErr);
 

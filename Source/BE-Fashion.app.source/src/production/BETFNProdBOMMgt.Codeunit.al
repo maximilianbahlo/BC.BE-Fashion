@@ -602,7 +602,7 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
         I_L: Integer;
         LineNo_L: Integer;
         CreateVariantPieceListLbl: Label 'Create Variant Piece List        \';
-        ElementLbl: Label 'Element        #1###################\', Comment = '%1';
+        ElementLbl: Label 'Element        #1###################\', Comment = 'Placeholder #1 represents the element number';
         IsHandled_L: Boolean;
     begin
         OnBeforeCreateProdBOMVariant(ProdBOMHeader_PT, IsHandled_L);

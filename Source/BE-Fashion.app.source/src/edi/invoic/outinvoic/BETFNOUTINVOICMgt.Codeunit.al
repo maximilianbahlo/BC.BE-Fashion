@@ -307,7 +307,13 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         CannotBeFoundOrIsEmptyErr: Label '%1 cannot be found or is empty', Comment = '%1';
         ErrorText_L: Text;
         SkipCheckInvoiceRecipient: Boolean;
+        IsHandled: Boolean;
+        SkipCheckGoodsRecipient: Boolean;
     begin
+        OnBeforeCheckEDIInfoOnSlsInvHeader(EDIExportHandler_PT, SalesInvoiceHeader_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         EDIErrorCodesSetup_LT.Get();
         Parameter_L := ''; //muss nicht gefüllt sein
         EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesInvoiceHeader_PT."Sell-to Customer No.", 0);
@@ -367,15 +373,19 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         end;
 
         //GLN Warenempfänger
-        if SalesInvoiceHeader_PT."Ship-to Code" <> '' then
-            EDIMgt_PC.GetGLN(3, SalesInvoiceHeader_PT."Sell-to Customer No.", SalesInvoiceHeader_PT."Ship-to Code", Parameter_L, ErrorText_L)
-        else
-            EDIMgt_PC.GetGLN(1, SalesInvoiceHeader_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
+        SkipCheckGoodsRecipient := false;
+        OnBeforeCheckGoodsRecipientSlsInv(EDIPartner_LT, SalesInvoiceHeader_PT, SkipCheckGoodsRecipient);
+        if not SkipCheckGoodsRecipient then begin
+            if SalesInvoiceHeader_PT."Ship-to Code" <> '' then
+                EDIMgt_PC.GetGLN(3, SalesInvoiceHeader_PT."Sell-to Customer No.", SalesInvoiceHeader_PT."Ship-to Code", Parameter_L, ErrorText_L)
+            else
+                EDIMgt_PC.GetGLN(1, SalesInvoiceHeader_PT."Sell-to Customer No.", '', Parameter_L, ErrorText_L);
 
-        if ErrorText_L <> '' then begin
-            EDIExportHandler_PT."Has Error" := true;
-            EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("GLN Consignee"));
+            if ErrorText_L <> '' then begin
+                EDIExportHandler_PT."Has Error" := true;
+                EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                                                  EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTINVOICHeader_LT.FieldCaption("GLN Consignee"));
+            end;
         end;
 
         //GLN Rechnungsempfänger
@@ -434,6 +444,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
         end;
+
+        OnAfterCheckEDIInfoOnSlsInvHeader(EDIExportHandler_PT, SalesInvoiceHeader_PT, EdiMgt_PC);
     end;
 
     local procedure CheckEDIInfoOnSlsInvHeaderExtension(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; EDIMgt_PC: Codeunit "BET FN EDI Mgt")
@@ -572,7 +584,6 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                 EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                                 EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTINVOICLine_LT.FieldCaption("Net Price"));
             end;
-
 
         //Positionsbetrag (exkl. Zu-/Abschläge)
         IsHandled := false;
@@ -1166,8 +1177,10 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICLine_LT."Source Type" := Database::"Sales Invoice Line";
         OUTINVOICLine_LT."Source Line No." := SalesInvoiceLine_PT."Line No.";
 
-        Item_LT.Get(SalesInvoiceLine_PT."No.");
-        ColoursAssigned_LT.Get(SalesInvoiceLine_PT."No.", SalesInvoiceLine_PT."BET FN Colour");
+        if SalesInvoiceLine_PT.Type = SalesInvoiceLine_PT.Type::Item then begin
+            Item_LT.Get(SalesInvoiceLine_PT."No.");
+            ColoursAssigned_LT.Get(SalesInvoiceLine_PT."No.", SalesInvoiceLine_PT."BET FN Colour");
+        end;
 
         OUTINVOICLine_LT."Record Key" := 'INVPOS';
         OUTINVOICLine_LT."Position No." := Format(NextLineNo_P); // beterna BL 30.07.2018 statt: Format(SalesInvoiceLine_PT."Line No.");
@@ -1183,7 +1196,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICLine_LT."Tariff No." := '';
         OUTINVOICLine_LT."Product Group Code" := SalesInvoiceLine_PT."Item Category Code";
         OUTINVOICLine_LT."Invoiced Quantity" := CopyStr(EDIMgt_LC.ConvertInternalQuantity(SalesInvoiceLine_PT.Quantity), 1, MaxStrLen(OUTINVOICLine_LT."Invoiced Quantity"));
-        OUTINVOICLine_LT."Unit of Measure" := EDIMgt_LC.GetEDIUnitOfMeasure(SalesInvoiceLine_PT."Unit of Measure Code");
+        if SalesInvoiceLine_PT.Type = SalesInvoiceLine_PT.Type::Item then
+            OUTINVOICLine_LT."Unit of Measure" := EDIMgt_LC.GetEDIUnitOfMeasure(SalesInvoiceLine_PT."Unit of Measure Code");
         OUTINVOICLine_LT."Not Invoiced Quantity" := '';
         OUTINVOICLine_LT."Net Weight" := EDIMgt_LC.ConvertInternalWeight(SalesInvoiceLine_PT."Net Weight");
         OUTINVOICLine_LT."Origin Country Code" := EDIMgt_LC.GetEDICountry(Item_LT."Country/Region of Origin Code");
@@ -1639,8 +1653,10 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICLine_LT."Source Type" := OUTINVOICHeader_PT."Source Type";
         OUTINVOICLine_LT."Source Line No." := SalesCreditMemoLine_PT."Line No.";
 
-        Item_LT.Get(SalesCreditMemoLine_PT."No.");
-        ColoursAssigned_LT.Get(SalesCreditMemoLine_PT."No.", SalesCreditMemoLine_PT."BET FN Colour");
+        if SalesCreditMemoLine_PT.Type = SalesCreditMemoLine_PT.Type::Item then begin
+            Item_LT.Get(SalesCreditMemoLine_PT."No.");
+            ColoursAssigned_LT.Get(SalesCreditMemoLine_PT."No.", SalesCreditMemoLine_PT."BET FN Colour");
+        end;
 
         OUTINVOICLine_LT."Record Key" := 'INVPOS';
         OUTINVOICLine_LT."Position No." := Format(NextLineNo_P); // beterna BL 30.07.2018 statt: Format(SalesCreditMemoLine_PT."Line No.");
@@ -1655,7 +1671,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         OUTINVOICLine_LT."Tariff No." := '';
         OUTINVOICLine_LT."Product Group Code" := SalesCreditMemoLine_PT."Item Category Code";
         OUTINVOICLine_LT."Invoiced Quantity" := CopyStr(EDIMgt_LC.ConvertInternalQuantity(SalesCreditMemoLine_PT.Quantity), 1, MaxStrLen(OUTINVOICLine_LT."Invoiced Quantity"));
-        OUTINVOICLine_LT."Unit of Measure" := CopyStr(EDIMgt_LC.GetEDIUnitOfMeasure(SalesCreditMemoLine_PT."Unit of Measure Code"), 1, MaxStrLen(OUTINVOICLine_LT."Unit of Measure"));
+        if SalesCreditMemoLine_PT.Type = SalesCreditMemoLine_PT.Type::Item then
+            OUTINVOICLine_LT."Unit of Measure" := CopyStr(EDIMgt_LC.GetEDIUnitOfMeasure(SalesCreditMemoLine_PT."Unit of Measure Code"), 1, MaxStrLen(OUTINVOICLine_LT."Unit of Measure"));
         OUTINVOICLine_LT."Not Invoiced Quantity" := '';
         OUTINVOICLine_LT."Net Weight" := EDIMgt_LC.ConvertInternalWeight(SalesCreditMemoLine_PT."Net Weight");
         OUTINVOICLine_LT."Origin Country Code" := EDIMgt_LC.GetEDICountry(Item_LT."Country/Region of Origin Code");
@@ -2361,6 +2378,21 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnFindDueDateForCrMemo(SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; var DueDate_L: Date)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckEDIInfoOnSlsInvHeader(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckGoodsRecipientSlsInv(EDIPartner_LT: Record "BET FN EDI Partner"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; SkipCheckGoodsRecipient: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckEDIInfoOnSlsInvHeader(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; var EdiMgt_PC: Codeunit "BET FN EDI Mgt")
     begin
     end;
 

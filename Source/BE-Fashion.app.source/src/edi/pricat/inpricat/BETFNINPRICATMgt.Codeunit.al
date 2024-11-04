@@ -381,6 +381,12 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         ErrorText_L: Text;
         IsHandled: Boolean;
         ReturnValue: Boolean;
+        SkipVendorFromGlnVendorError: Boolean;
+        SkipSetEdiPartnerCode: Boolean;
+        SkipCheckEAN: Boolean;
+        SkipCheckEanFromOtherVendItemNo: Boolean;
+        SkipCheckSalesPrice: Boolean;
+        SkipCalcGrossWeightInternal: Boolean;
     begin
         OnBeforeCheckINPRICATLine(INPRICATHeader_PT, INPRICATLine_PT, ReturnValue, IsHandled);
         if IsHandled then
@@ -412,17 +418,24 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         ErrorText_L := GetVendorFromGlnVendor(INPRICATLine_PT);
 
         if ErrorText_L <> '' then begin
-            INPRICATLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."No Internal Participant", ErrorText_L, INPRICATLine_PT.FieldCaption("GLN Vendor"));
+            SkipVendorFromGlnVendorError := false;
+            OnBeforeThrowVendorFromGlnVendorError(INPRICATLine_PT, ErrorText_L, SkipVendorFromGlnVendorError);
+            if not SkipVendorFromGlnVendorError then begin
+                INPRICATLine_PT."Has Error" := true;
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
+                                                    EDIErrorCodesSetup_LT."No Internal Participant", ErrorText_L, INPRICATLine_PT.FieldCaption("GLN Vendor"));
 
-            INPRICATLine_PT.Modify();
-            exit(not INPRICATLine_PT."Has Error");
+                INPRICATLine_PT.Modify();
+                exit(not INPRICATLine_PT."Has Error");
+            end;
         end;
 
         // 3.) Sollte bei der Pflichtfeldprüfung Fehler auftreten, keine weitere Verarbeitung...
         //Holen des EDI Partner Codes + Pflichtfeldprüfung...
-        INPRICATLine_PT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(INPRICATLine_PT."Vendor No.", 1);
+        SkipSetEdiPartnerCode := false;
+        OnBeforeGetEdiPartnerCode(INPRICATLine_PT, SkipSetEdiPartnerCode);
+        if not SkipSetEdiPartnerCode then
+            INPRICATLine_PT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(INPRICATLine_PT."Vendor No.", 1);
 
         if CheckFields(INPRICATLine_PT) then begin
             INPRICATLine_PT.Modify();
@@ -433,11 +446,14 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         CreateConversions(INPRICATLine_PT);
 
         //EAN überprüfen
-        if not FashionCheckMgt_LC.CheckEANCode(INPRICATLine_PT.EAN, false) then begin
-            INPRICATLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."EAN not Valid", '', INPRICATLine_PT.FieldCaption(EAN));
-        end;
+        SkipCheckEAN := false;
+        OnBeforeCheckEAN(INPRICATLine_PT, SkipCheckEAN);
+        if not SkipCheckEAN then
+            if not FashionCheckMgt_LC.CheckEANCode(INPRICATLine_PT.EAN, false) then begin
+                INPRICATLine_PT."Has Error" := true;
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
+                                                    EDIErrorCodesSetup_LT."EAN not Valid", '', INPRICATLine_PT.FieldCaption(EAN));
+            end;
 
         INPRICATLine_PT."EAN (internal)" := INPRICATLine_PT.EAN;
 
@@ -455,37 +471,40 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         INPRICATLine_PT."EAN existing" := false;
 
         //Prüfen, ob EAN einer anderen Kred.-Artikelnr. zugeordnet ist
-        if EAN_LT.Get(INPRICATLine_PT."EAN (internal)") then begin
-            INPRICATLine_PT."EAN existing" := true;
-            Item_LT.Get(EAN_LT."Item No.");
-            if Item_LT."Vendor Item No." <> INPRICATLine_PT."Vendor Item No. (internal)" then begin
-                INPRICATLine_PT."Has Error" := true;
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                    EDIErrorCodesSetup_LT."IN PRICAT EAN Diff. V. Item No", '', INPRICATLine_PT.FieldCaption("Vendor Item No."));
+        SkipCheckEanFromOtherVendItemNo := false;
+        OnBeforeCheckEanFromOtherVendItemNo(INPRICATLine_PT, SkipCheckEanFromOtherVendItemNo);
+        if not SkipCheckEanFromOtherVendItemNo then
+            if EAN_LT.Get(INPRICATLine_PT."EAN (internal)") then begin
+                INPRICATLine_PT."EAN existing" := true;
+                Item_LT.Get(EAN_LT."Item No.");
+                if Item_LT."Vendor Item No." <> INPRICATLine_PT."Vendor Item No. (internal)" then begin
+                    INPRICATLine_PT."Has Error" := true;
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
+                                                        EDIErrorCodesSetup_LT."IN PRICAT EAN Diff. V. Item No", '', INPRICATLine_PT.FieldCaption("Vendor Item No."));
 
-                INPRICATLine_PT."New Vendor Item No." := INPRICATLine_PT."Vendor Item No. (internal)" <> Item_LT."Vendor Item No.";
+                    INPRICATLine_PT."New Vendor Item No." := INPRICATLine_PT."Vendor Item No. (internal)" <> Item_LT."Vendor Item No.";
+                end;
+
+                //int. Artikelnr./Variante merken...
+                INPRICATLine_PT."Item No. (internal)" := EAN_LT."Item No.";
+                INPRICATLine_PT."Variant Code (internal)" := EAN_LT."Variant Code";
+
+            end else begin
+                INPRICATLine_PT."EAN existing" := false;
+                INPRICATLine_PT."New Vendor Item No." := false;
+
+                //Prüfen ob Stammdatenanlage erlaubt ist...
+                if not EDISetup_LT."Create Master Data" then begin
+                    INPRICATLine_PT."Has Error" := true;
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
+                                                        EDIErrorCodesSetup_LT."Default Error Code", MasterDataCreationNotAllowedErr, '');
+                end;
+
+                //int. Artikelnr./Variante zurücksetzen...
+                INPRICATLine_PT."Item No. (internal)" := '';
+                INPRICATLine_PT."Variant Code (internal)" := '';
+
             end;
-
-            //int. Artikelnr./Variante merken...
-            INPRICATLine_PT."Item No. (internal)" := EAN_LT."Item No.";
-            INPRICATLine_PT."Variant Code (internal)" := EAN_LT."Variant Code";
-
-        end else begin
-            INPRICATLine_PT."EAN existing" := false;
-            INPRICATLine_PT."New Vendor Item No." := false;
-
-            //Prüfen ob Stammdatenanlage erlaubt ist...
-            if not EDISetup_LT."Create Master Data" then begin
-                INPRICATLine_PT."Has Error" := true;
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                    EDIErrorCodesSetup_LT."Default Error Code", MasterDataCreationNotAllowedErr, '');
-            end;
-
-            //int. Artikelnr./Variante zurücksetzen...
-            INPRICATLine_PT."Item No. (internal)" := '';
-            INPRICATLine_PT."Variant Code (internal)" := '';
-
-        end;
 
         //Prüfen, ob für gemappte Informationen eine Artikelvariante existiert und ob diese bereits eine EAN hat
         CheckEanItemVariantExists(INPRICATLine_PT);
@@ -505,15 +524,18 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
 
         //Überprüfen des VK-Preises
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INPRICATLine_PT."Suggested Retail Price", 0))
-            and ((DecimalBuffer_L > 0) or (INPRICATLine_PT."EAN existing" and (DecimalBuffer_L > 0)))
-        then
-            INPRICATLine_PT."Suggested Retail Price (int.)" := DecimalBuffer_L
-        else begin
-            INPRICATLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."IN PRICAT No Gr. Sales Price", '', INPRICATLine_PT.FieldCaption("Suggested Retail Price"));
-        end;
+        SkipCheckSalesPrice := false;
+        OnBeforeCheckSalesPrice(INPRICATLine_PT, SkipCheckSalesPrice);
+        if not SkipCheckSalesPrice then
+            if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INPRICATLine_PT."Suggested Retail Price", 0))
+                and ((DecimalBuffer_L > 0) or (INPRICATLine_PT."EAN existing" and (DecimalBuffer_L > 0)))
+            then
+                INPRICATLine_PT."Suggested Retail Price (int.)" := DecimalBuffer_L
+            else begin
+                INPRICATLine_PT."Has Error" := true;
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
+                                                    EDIErrorCodesSetup_LT."IN PRICAT No Gr. Sales Price", '', INPRICATLine_PT.FieldCaption("Suggested Retail Price"));
+            end;
 
         //Überprüfen des Etikettenpreises
         if INPRICATLine_PT."Label Price (LCY)" <> '' then
@@ -554,8 +576,11 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         */
 
         // Falls Bruttogewicht gefüllt ist dann entsprechend auf interne Informationen übertragen ...
-        if INPRICATLine_PT."Gross Weight" <> '' then
-            CalcGrossWeightInternal(INPRICATLine_PT);
+        SkipCalcGrossWeightInternal := false;
+        OnBeforeCalcGrossWeightInternal(INPRICATLine_PT, SkipCalcGrossWeightInternal);
+        if not SkipCalcGrossWeightInternal then
+            if INPRICATLine_PT."Gross Weight" <> '' then
+                CalcGrossWeightInternal(INPRICATLine_PT);
 
         // Ursprungsland befüllen ... (wird eins zu eins aus der PRICAT übernommen)
         INPRICATLine_PT."Country of Origin Code (int.)" := GetOrginCountryCode(INPRICATLine_PT, EDIErrorCodesSetup_LT);
@@ -590,8 +615,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         EDIPartner_LT: Record "BET FN EDI Partner";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         HasAtLeastOneError_L: Boolean;
-        FieldIsEmptyErr: Label 'Field %1 is empty.', Comment = '%1';
-        NoEdiPartnerForVendorErr: Label 'No EDI Partner for Vendor %1.', Comment = '%1';
+        FieldIsEmptyErr: Label 'Field %1 is empty.', Comment = '%1: Field name';
+        NoEdiPartnerForVendorErr: Label 'No EDI Partner for Vendor %1.', Comment = '%1: Vendor';
         ErrorText_L: Text;
         ReturnValue: Boolean;
         IsHandled: Boolean;
@@ -865,6 +890,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         ReturnValue: Text[250];
         IsHandled: Boolean;
         ApplyColourConversion: Boolean;
+        SkipSizeConversionError: Boolean;
     begin
         OnBeforeCreateConversions(INPRICATLine_PT, ReturnValue, IsHandled);
         if IsHandled then
@@ -1032,15 +1058,19 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                                                 EDIErrorCodesSetup_LT."IN PRICAT No Size Conversion", '', INPRICATLine_PT.FieldCaption("Size 1"));
             INPRICATLine_PT."Has Error" := true;
 
-        end else
-            //Fehlertext, da Konvertierung nicht vorhanden
-            if (EDISizeConversion_LT."Size Run (internal)" = '') or
-               (EDISizeConversion_LT."Size (internal)" = '')
-            then begin
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                    EDIErrorCodesSetup_LT."IN PRICAT No Size Conversion", '', INPRICATLine_PT.FieldCaption("Size 1"));
-                INPRICATLine_PT."Has Error" := true;
-            end;
+        end else begin
+            SkipSizeConversionError := false;
+            OnBeforeThrowSizeConversionError(INPRICATLine_PT, EDISizeConversion_LT, EDIItemCategoryConversion_LT, SkipSizeConversionError);
+            if not SkipSizeConversionError then
+                //Fehlertext, da Konvertierung nicht vorhanden
+                if (EDISizeConversion_LT."Size Run (internal)" = '') or
+                (EDISizeConversion_LT."Size (internal)" = '')
+                then begin
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
+                                                        EDIErrorCodesSetup_LT."IN PRICAT No Size Conversion", '', INPRICATLine_PT.FieldCaption("Size 1"));
+                    INPRICATLine_PT."Has Error" := true;
+                end;
+        end;
 #pragma warning disable AL0432
         OnAfterCreateConversionsSizeConversation(INPRICATLine_PT, EDISizeConversion_LT, EDIItemCategoryConversion_LT);
 #pragma warning restore AL0432
@@ -1252,10 +1282,9 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         if INPRICATLine_LT.FindSet(true) then begin
 
             //Prüfen, ob bei File-Import Pricat automatisch verarbeitet werden darf
-            if FileImport_P and
-               not EDIPartnerMgt_LC.CheckEdiPartnerAdhocImport(Database::"BET FN IN PRICAT Line", INPRICATLine_LT."EDI Partner Code")
-            then
-                exit;
+            if FileImport_P then
+                if not EDIPartnerMgt_LC.CheckEdiPartnerAdhocImport(Database::"BET FN IN PRICAT Line", INPRICATLine_LT."EDI Partner Code") then
+                    exit;
 
             if not HideDialog_G then
                 DialogMgt_LC.OpenDialog(INPRICATLine_LT.Count(), ProcessPricatLinesLbl);
@@ -2367,6 +2396,41 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeProcessINPricatLineForItemCreateItemFromOrderLine(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var TempPurchaseLine_LTT: Record "Purchase Line" temporary; Vendor_LT: Record Vendor)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeThrowVendorFromGlnVendorError(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var ErrorText_L: Text; var SkipVendorFromGlnVendorError: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetEdiPartnerCode(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var SkipSetEdiPartnerCode: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckEAN(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var SkipCheckEAN: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckEanFromOtherVendItemNo(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var SkipCheckEanFromOtherVendItemNo: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckSalesPrice(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var SkipCheckSalesPrice: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcGrossWeightInternal(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var SkipCalcGrossWeightInternal: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeThrowSizeConversionError(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; EDISizeConversion_LT: Record "BET FN EDI Size Conversion"; EDIItemCatConversion_LT: Record "BET FN EDI Item Category Conv"; var SkipSizeConversionError: boolean);
     begin
     end;
 }

@@ -30,7 +30,6 @@ codeunit 5079300 "BET FN Create Items From Order"
         CustomerPriceGroup: Record "Customer Price Group";
         GeneralLedgerSetup: Record "General Ledger Setup";
         Item: Record Item;
-        ItemCategory: Record "Item Category";
         PurchaseHeader: Record "Purchase Header";
         xPurchaseLine: Record "Purchase Line";
         CalledFromEDI: Boolean;
@@ -50,6 +49,7 @@ codeunit 5079300 "BET FN Create Items From Order"
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
         BETFNVendorColoursAssigned: Record "BET FN Vendor Colours Assigned";
+        ItemCategory: Record "Item Category";
         Vendor: Record Vendor;
         BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
         IsHandled: Boolean;
@@ -59,41 +59,17 @@ codeunit 5079300 "BET FN Create Items From Order"
         OnBeforeCreateItemFromOrderLine(PurchaseLine, IsHandled);
         if IsHandled then
             exit;
-
-        PurchaseLine.TestField(Description);
-        PurchaseLine.TestField("Buy-from Vendor No.");
-        PurchaseLine.TestField("Item Category Code");
-
-        if not CalledFromEDI then     // BEDAV CZ 11.03.16
-            PurchaseLine.TestField("Posting Group");
-
-        PurchaseLine.TestField("BET FN Season");
-        PurchaseLine.TestField("Unit Cost (LCY)");
-        PurchaseLine.TestField("BET FN Gross Sales Price LCY");
-        PurchaseLine.TestField("BET FN Label Price LCY");
-        ItemCategory.Get(PurchaseLine."Item Category Code");
-        // beterna CLI 09.12.2018...
-        // ItemCat_GT.CalcFields("Manage Product Groups");
-        // if ItemCat_GT."Manage Product Groups" then begin
-        //  PurchaseLine_PT.TestField("Product Group Code");  //BEDAV FG 30.06.15
-        //  ProductGroup_GT.Get(PurchaseLine_PT."Item Category Code",PurchaseLine_PT."Product Group Code");
-        // end;
-        // ... beterna CLI 09.12.2018
-        // BEDAV USC 16.10.15..
-        Vendor.Get(PurchaseLine."Buy-from Vendor No.");
-        if Vendor."BET FN Use Vendor Colours" then begin
-            PurchaseLine.TestField("BET FN Vendor Colour Code");
-            PurchaseLine.TestField("BET FN Vendor Colour Desc");
-        end;
-        // ...BEDAV USC 16.10.15
+        IsHandled := false;
+        OnBeforeCreateItemFromOrderLine2(PurchaseLine, IsHandled, CalledFromEDI, SkipPriceCreation);
+        if IsHandled then
+            exit;
 
         BETFNFashionSetup.Get();
-        if BETFNFashionSetup."Division used" then
-            PurchaseLine.TestField("BET FN Division");
-        if BETFNFashionSetup."Main Waregroups used" then
-            PurchaseLine.TestField("BET FN Main Waregroup");
-        if BETFNFashionSetup."Brands used" then
-            PurchaseLine.TestField("BET FN Brand");
+
+        PurchaseLine.TestField("Buy-from Vendor No.");
+        Vendor.Get(PurchaseLine."Buy-from Vendor No.");
+        TestPurchLineFields(PurchaseLine, Vendor);
+        ItemCategory.Get(PurchaseLine."Item Category Code");
 
         if PurchaseLine."No." = '' then begin
             PurchaseLine.TestField("Vendor Item No.");
@@ -648,8 +624,50 @@ codeunit 5079300 "BET FN Create Items From Order"
         OnAfterInsertPurchasePrice(PriceListHeader, PriceListLine, PurchaseLine);
     end;
 
+    local procedure TestPurchLineFields(var PurchaseLine: Record "Purchase Line"; Vendor: Record Vendor)
+    var
+        IsHandled: Boolean;
+    begin
+        OnBeforeTestPurchLineFields(PurchaseLine, Vendor, IsHandled);
+        if IsHandled then
+            exit;
+
+        PurchaseLine.TestField(Description);
+        PurchaseLine.TestField("Item Category Code");
+
+        if not CalledFromEDI then     // BEDAV CZ 11.03.16
+            PurchaseLine.TestField("Posting Group");
+
+        PurchaseLine.TestField("BET FN Season");
+        PurchaseLine.TestField("Unit Cost (LCY)");
+        PurchaseLine.TestField("BET FN Gross Sales Price LCY");
+        PurchaseLine.TestField("BET FN Label Price LCY");
+
+        // BEDAV USC 16.10.15..
+        if Vendor."BET FN Use Vendor Colours" then begin
+            PurchaseLine.TestField("BET FN Vendor Colour Code");
+            PurchaseLine.TestField("BET FN Vendor Colour Desc");
+        end;
+        // ...BEDAV USC 16.10.15
+
+        if BETFNFashionSetup."Division used" then
+            PurchaseLine.TestField("BET FN Division");
+        if BETFNFashionSetup."Main Waregroups used" then
+            PurchaseLine.TestField("BET FN Main Waregroup");
+        if BETFNFashionSetup."Brands used" then
+            PurchaseLine.TestField("BET FN Brand");
+
+        OnAfterTestPurchLineFields(PurchaseLine, Vendor);
+    end;
+
+    [Obsolete('#4734 procedure will be removed in future updates', '25.0.')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateItemFromOrderLine(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(true, false)]
+    local procedure OnBeforeCreateItemFromOrderLine2(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean; CalledFromEDI: Boolean; SkipPriceCreation: Boolean)
     begin
     end;
 
@@ -793,5 +811,16 @@ codeunit 5079300 "BET FN Create Items From Order"
     local procedure OnAfterInitNewItemFromOrderLine2(var Item: Record Item; PurchaseLine: Record "Purchase Line")
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeTestPurchLineFields(var PurchaseLine: Record "Purchase Line"; Vendor: Record Vendor; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterTestPurchLineFields(var PurchaseLine: Record "Purchase Line"; Vendor: Record Vendor)
+    begin
+    end;
+
 }
 

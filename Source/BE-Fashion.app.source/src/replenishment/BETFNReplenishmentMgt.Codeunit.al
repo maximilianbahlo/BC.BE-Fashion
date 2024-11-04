@@ -1226,14 +1226,13 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         ConfirmManagement: Codeunit "Confirm Management";
         UpdateColoursAssignedQst: Label 'Would you like to update the colours assigned?';
     begin
-        if not ConfirmManagement.GetResponse(UpdateColoursAssignedQst, false) then
-            exit;
-
         ColoursAssigned_LT.Reset();
         ColoursAssigned_LT.SetRange("Item No.", Item_PT."No.");
-
         if ColoursAssigned_LT.IsEmpty() then
             exit;
+        if GuiAllowed() then
+            if not ConfirmManagement.GetResponse(UpdateColoursAssignedQst, false) then
+                exit;
 
         case FieldNo_P of
             Item_PT.FieldNo("BET FN NOS"):

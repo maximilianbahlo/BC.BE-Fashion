@@ -85,7 +85,12 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         CorrectionEntry_LT: Record "BET FN Correction Entry Item";
         Field_LT: Record "Field";
         EntryNo_L: Integer;
+        IsHandled: Boolean;
     begin
+        OnBeforeCreateEntryLine(Item_PT, FieldNo_P, OldValue_P, NewValue_P, IsHandled);
+        if IsHandled then
+            exit;
+
         CorrectionEntry_LT.Reset();
         if CorrectionEntry_LT.FindLast() then
             EntryNo_L := CorrectionEntry_LT."Entry No." + 1
@@ -106,6 +111,8 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         CorrectionEntry_LT.Insert(true);
 
         Item_PT."BET FN To Correct" := true;
+
+        OnAfterCreateEntryLine(Item_PT, FieldNo_P, OldValue_P, NewValue_P);
     end;
 
     procedure CreateEntryLine(var ItemVariant: Record "Item Variant"; FieldNo: Integer; OldValue: Code[100]; NewValue: Code[100])
@@ -1322,6 +1329,11 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateEntryLine(var Item: Record Item; FieldNo: Integer; OldValue: Code[100]; NewValue: Code[100]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
     local procedure OnAfterCorrectPurchaseLineItemVariantDesc(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PurchaseLine: Record "Purchase Line"; Item: Record Item; ItemVariant: Record "Item Variant");
     begin
     end;
@@ -1623,6 +1635,11 @@ codeunit 5079311 "BET FN Correction Mgt Item"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCorrectPostedPriceMgtLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var BETFNPostedPriceMgtLn: Record "BET FN Posted Price Mgt Ln"; Item: Record Item; ItemVariant: Record "Item Variant");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateEntryLine(var Item_PT: Record Item; FieldNo_P: Integer; OldValue_P: Code[100]; NewValue_P: Code[100])
     begin
     end;
 }
