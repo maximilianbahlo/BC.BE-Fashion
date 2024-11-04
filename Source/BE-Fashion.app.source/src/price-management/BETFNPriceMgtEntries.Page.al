@@ -71,7 +71,6 @@ page 5232624 "BET FN Price Mgt Entries"
                 }
                 field(PriceCorrection; Rec."Price Correction")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies if entry have price correction.';
                 }
                 field("Remaining Quantity"; Rec."Remaining Quantity")

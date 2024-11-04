@@ -32,21 +32,18 @@ page 5232591 "BET FN Item Request"
                 }
                 field(OrderDate; Rec."Order Date")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the order date of the item request. Is automatically the day on which the document was created.';
                     Editable = false;
                     Importance = Additional;
                 }
                 field(LastReceiptDate; Rec."Last Receipt Date")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the last receipt date.';
                     Editable = false;
                     Importance = Additional;
                 }
                 field(Status; Rec.Status)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the status of the document';
                     Importance = Promoted;
                     Style = "None";
@@ -54,7 +51,6 @@ page 5232591 "BET FN Item Request"
                 }
                 field(LineAmountLCY; Rec."Line Amount (LCY)")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the line amount (LCY) of the entire item request.';
                     Importance = Additional;
                     Style = Strong;
@@ -62,7 +58,6 @@ page 5232591 "BET FN Item Request"
                 }
                 field("Quantity Received"; Rec."Quantity Received")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the total amount of received items.';
                     Editable = false;
                     Style = Favorable;
@@ -72,12 +67,10 @@ page 5232591 "BET FN Item Request"
                 }
                 field("Contact informed"; Rec."Contact informed")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies if the Contact is already informed.';
                 }
                 field(Canceled; Rec.Canceled)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies if the item request is canceled.';
                     Editable = false;
                     Importance = Additional;
@@ -85,7 +78,6 @@ page 5232591 "BET FN Item Request"
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the location where the item request was accepted.';
                     Importance = Additional;
                     Editable = true;
@@ -98,7 +90,6 @@ page 5232591 "BET FN Item Request"
                 field("Salesperson Code"; Rec."Salesperson Code")
                 {
                     ToolTip = 'Specifies the salesperson who created the item request.';
-                    ApplicationArea = All;
                     ShowMandatory = SalespersonIsMandatory;
 
 
@@ -110,7 +101,6 @@ page 5232591 "BET FN Item Request"
 
                 field(IsNewContact; Rec."Is New Contact")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies whether it is a new contact that may have to be created.';
                     Importance = Additional;
 
@@ -123,7 +113,6 @@ page 5232591 "BET FN Item Request"
 
                 field(ContactNo; Rec."Contact No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the contact person that will receive the item request document.';
                     Editable = ContactEditable;
                     Importance = Promoted;
@@ -137,7 +126,6 @@ page 5232591 "BET FN Item Request"
                 }
                 field(Name; Rec.Name)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the name of the customer who will receive the items.';
                     Editable = false;
                     Importance = Promoted;
@@ -156,7 +144,6 @@ page 5232591 "BET FN Item Request"
 
                     field(FirstName; Rec."First Name")
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the first name of the customer.';
                         Editable = ContactFieldsEditable;
                         ShowMandatory = true;
@@ -168,7 +155,6 @@ page 5232591 "BET FN Item Request"
                     }
                     field(Surname; Rec.Surname)
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the surname of the customer.';
                         Editable = ContactFieldsEditable;
                         ShowMandatory = true;
@@ -180,7 +166,6 @@ page 5232591 "BET FN Item Request"
                     }
                     field(MiddleName; Rec."Middle Name")
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the middle name of the customer.';
                         Editable = ContactFieldsEditable;
                         Importance = Additional;
@@ -192,7 +177,6 @@ page 5232591 "BET FN Item Request"
                     }
                     field(Name2; Rec."Name 2")
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies additional name information.';
                         Editable = ContactFieldsEditable;
                         Importance = Additional;
@@ -204,7 +188,6 @@ page 5232591 "BET FN Item Request"
                     }
                     field(Address; Rec.Address)
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the address where the customer is located.';
                         Editable = ContactFieldsEditable;
                         Importance = Promoted;
@@ -217,7 +200,6 @@ page 5232591 "BET FN Item Request"
                     }
                     field(Address2; Rec."Address 2")
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies additional address information.';
                         Editable = ContactFieldsEditable;
                         Importance = Additional;
@@ -229,7 +211,6 @@ page 5232591 "BET FN Item Request"
                     }
                     field(County; Rec.County)
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the state, province or county of the address.';
                         Editable = ContactFieldsEditable;
                         Importance = Standard;
@@ -242,7 +223,6 @@ page 5232591 "BET FN Item Request"
                     }
                     field(PostCode; Rec."Post Code")
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the postal code.';
                         Editable = ContactFieldsEditable;
                         Importance = Promoted;
@@ -255,7 +235,6 @@ page 5232591 "BET FN Item Request"
                     }
                     field(City; Rec.City)
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the city of the customer on the sales document.';
                         Editable = ContactFieldsEditable;
                         Importance = Promoted;
@@ -268,7 +247,6 @@ page 5232591 "BET FN Item Request"
                     }
                     field(CountryRegionCode; Rec."Country/Region Code")
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the country or region of the address.';
                         Editable = ContactFieldsEditable;
                         Importance = Additional;
@@ -281,7 +259,6 @@ page 5232591 "BET FN Item Request"
                     }
                     field(EMail; Rec."E-Mail")
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the E-Mail of the customer.';
                         Editable = ContactFieldsEditable;
                         ShowMandatory = EMailIsMandatory;
@@ -297,7 +274,6 @@ page 5232591 "BET FN Item Request"
                     }
                     field(PhoneNo; Rec."Phone No.")
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the phone number of the customer.';
                         Editable = ContactFieldsEditable;
                         ShowMandatory = PhoneNoIsMandatory;
@@ -318,8 +294,6 @@ page 5232591 "BET FN Item Request"
                 }
                 usercontrol("BET FN ScanField"; "BET ADD ScanField")
                 {
-                    ApplicationArea = All;
-
                     trigger OnReady()
                     var
                         CaptionLbl: Label 'Scanfield';
@@ -367,49 +341,41 @@ page 5232591 "BET FN Item Request"
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies an Item. This is required to open the matrix action.';
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Item Description field.';
                     Editable = false;
                     Visible = false;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies a colour of an item. This is optional to open the matrix.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Colour field.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies a size run of an item. This is optional to open the matrix.';
                 }
                 field(Size; Rec.Size)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size field.';
                     Visible = false;
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Variant Code field.';
                     Visible = false;
                 }
 
                 field("BET FNLastEAN"; LastEAN)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the EAN of the scanned item.';
                     Caption = 'Barcode';
                     Editable = false;
@@ -417,7 +383,6 @@ page 5232591 "BET FN Item Request"
                 }
                 field("BET FN QtyScannedLastSKU"; QtyScannedLastSKU)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the quantity of the scanned item.';
                     BlankZero = true;
                     Caption = 'Qty. last SKU scanned from User';
@@ -427,7 +392,6 @@ page 5232591 "BET FN Item Request"
                 }
                 field("BET FN QtyTotalScanned"; QtyTotalScanned)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the total scanned quantity.';
                     BlankZero = true;
                     Caption = 'Total Qty. scanned';
@@ -440,7 +404,6 @@ page 5232591 "BET FN Item Request"
 
             part(ItemRequestLines; "BET FN Item Request Subpage")
             {
-                ApplicationArea = All;
                 Caption = 'Lines';
                 SubPageLink = "Document No." = field("No.");
                 UpdatePropagation = Both;
@@ -450,11 +413,9 @@ page 5232591 "BET FN Item Request"
         {
             systempart(Control73713; Links)
             {
-                ApplicationArea = All;
             }
             systempart(Control73712; Notes)
             {
-                ApplicationArea = All;
             }
         }
     }

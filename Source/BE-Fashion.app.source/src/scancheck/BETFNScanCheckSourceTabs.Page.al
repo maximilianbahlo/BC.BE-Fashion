@@ -92,7 +92,6 @@ page 5407684 "BET FN Scan Check Source Tabs"
                 }
                 field("Print after Posting"; Rec."Auto. Print after Posting")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies if the posted lines from the source document will be printed automatically.';
                 }
                 field("Info Field No. 1"; Rec."Info Field No. 1")

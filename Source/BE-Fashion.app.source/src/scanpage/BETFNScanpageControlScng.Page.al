@@ -84,7 +84,6 @@ page 5407509 "BET FN Scanpage Control Scng"
                 }
                 field(Hint; Hint_G)
                 {
-                    ApplicationArea = All;
                     QuickEntry = false;
                     Tooltip = 'Specifies the Hint.';
                     Caption = 'Hint';

@@ -139,7 +139,6 @@ page 5407827 "BET FN Document Foo Setup Crd"
 
                 field("Picture MS"; Rec."Picture MS")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Picture field.';
 
                     trigger OnValidate()
@@ -149,13 +148,11 @@ page 5407827 "BET FN Document Foo Setup Crd"
                 }
                 field("Picture Updated"; Rec."Picture Updated")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Picture Updated field.';
                     Editable = false;
                 }
                 field("Picture Exists"; Rec."Picture Exists")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Picture Exists field.';
                     Editable = false;
                 }
@@ -166,7 +163,6 @@ page 5407827 "BET FN Document Foo Setup Crd"
                 Visible = (Rec.type = Rec.type::Picture);
                 part("Preview"; "BET FN Document Foo Set Prev")
                 {
-                    ApplicationArea = All;
                     Editable = false;
                     SubPageLink = "Report ID" = field("Report ID"), "Language Code" = field("Language Code"), "Country/Region Code" = field("Country/Region Code");
                 }

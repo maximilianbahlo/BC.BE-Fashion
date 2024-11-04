@@ -108,8 +108,6 @@ page 5079321 "BET FN Label Print Job"
                 }
                 usercontrol(BETFNScanField; "BET ADD ScanField")
                 {
-                    ApplicationArea = All;
-
                     trigger OnReady()
                     var
                         BarcodeScanCapLbl: Label 'Scan';

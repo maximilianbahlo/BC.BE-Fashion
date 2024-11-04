@@ -250,19 +250,16 @@ page 5079200 "BET FN Fashion Setup"
                     field("Over-Receipt Percent Handling"; Rec."Over-Receipt Percent Handling")
                     {
                         ToolTip = 'Specifies the value of the Over-Receipt Percent Handling field.';
-                        ApplicationArea = All;
                     }
                     field("Max. Over-Receipt %"; Rec."Max. Over-Receipt %")
                     {
                         ToolTip = 'Specifies the value of the Maximum Over-Receipt % field.';
                         //Visible = Rec."Over-Receipt Percent Handling" = Rec."Over-Receipt Percent Handling"::Limited;
                         Enabled = Rec."Over-Receipt Percent Handling" = Rec."Over-Receipt Percent Handling"::Limited;
-                        ApplicationArea = All;
                     }
                     field("Allow O.-Rec. without Wh. Rec."; Rec."Allow O.-Rec. without Wh. Rec.")
                     {
                         ToolTip = 'Specifies the value of the Allow Over-Receipt without Whse. Rec. field.';
-                        ApplicationArea = All;
                     }
                     field("Under-Rec. Cancel Reason Code"; Rec."Under-Rec. Cancel Reason Code")
                     {

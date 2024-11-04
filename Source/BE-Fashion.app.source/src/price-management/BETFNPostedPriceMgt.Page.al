@@ -61,7 +61,6 @@ page 5232622 "BET FN Posted Price Mgt"
                 }
                 field(PriceCorrection; Rec."Price Correction")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the price correction.';
                 }
                 field("Use Rounded Prices"; Rec."Use Rounded Prices")

@@ -26,7 +26,6 @@ page 5232645 "BET FN Intercompany Setup FN"
                 }
                 field("Use IC Transfer Order"; Rec."Use IC Transfer Order")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Use IC Transfer Order field.';
                 }
                 field("Post Sales Invoice"; Rec."Post Sales invoice")
