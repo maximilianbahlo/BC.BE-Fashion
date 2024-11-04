@@ -127,6 +127,7 @@ table 5594113 "BET FN Restacking From-Loc."
             Caption = 'Outbound Qty.';
             DecimalPlaces = 0 : 2;
             FieldClass = FlowField;
+            Editable = false;
         }
         field(307; "Outbound Qty. (calc.)"; Decimal)
         {

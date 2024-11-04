@@ -55,6 +55,7 @@ table 5407700 "BET FN EDI Partner"
             CalcFormula = count(Vendor where("BET FN EDI Partner Code" = field(Code)));
             Caption = 'No. of Vendors Assigned';
             FieldClass = FlowField;
+            Editable = false;
         }
         field(6; "Message Receiver"; Code[20])
         {

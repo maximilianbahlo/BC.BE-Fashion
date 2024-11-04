@@ -207,6 +207,7 @@ table 5407679 "BET FN Scan Check Line"
                                                                                 "Colour Code" = field(Colour)));
             Caption = 'Farbtext';
             FieldClass = FlowField;
+            Editable = false;
         }
         field(102; Picture; MediaSet)
         {

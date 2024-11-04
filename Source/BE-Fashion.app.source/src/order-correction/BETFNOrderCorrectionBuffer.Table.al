@@ -181,6 +181,7 @@ table 5079254 "BET FN Order Correction Buffer"
             CalcFormula = lookup(Customer.Name where("No." = field("Source No.")));
             Caption = 'Customer Name';
             FieldClass = FlowField;
+            Editable = false;
         }
     }
 

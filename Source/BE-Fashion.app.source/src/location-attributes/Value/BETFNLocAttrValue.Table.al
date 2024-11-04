@@ -22,6 +22,7 @@ table 5079225 "BET FN Loc Attr Value"
         {
             Caption = 'Attribute Name';
             FieldClass = FlowField;
+            Editable = false;
             CalcFormula = lookup("BET FN Location Attribute".Name where(ID = field("Attribute ID")));
         }
         field(4; Value; Text[250])

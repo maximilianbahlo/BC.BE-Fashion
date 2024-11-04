@@ -123,6 +123,7 @@ tableextension 5407871 "BET FN Phys Invt Rec Hdr Ext" extends "Phys. Invt. Recor
                                                                  "Recording No." = field("Recording No.")));
             Caption = 'No. of Lines';
             FieldClass = FlowField;
+            Editable = false;
         }
         field(5407894; "BET FN MDE Recording Completed"; Boolean)
         {

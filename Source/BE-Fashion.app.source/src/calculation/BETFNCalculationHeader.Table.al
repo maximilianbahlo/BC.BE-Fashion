@@ -600,6 +600,7 @@ table 5138666 "BET FN Calculation Header"
             Caption = 'Margin';
             Description = 'BEDAV SF 18.07.16';
             FieldClass = FlowField;
+            Editable = false;
         }
     }
 

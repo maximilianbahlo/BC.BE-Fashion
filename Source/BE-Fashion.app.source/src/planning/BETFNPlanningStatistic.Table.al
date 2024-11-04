@@ -851,6 +851,7 @@ table 5138652 "BET FN Planning Statistic"
             Caption = 'OTB Qty. Init. Inv.';
             Description = 'Planungsposten';
             FieldClass = FlowField;
+            Editable = false;
         }
         field(212; "OTB Cost Init. Inv."; Decimal)
         {
@@ -880,6 +881,7 @@ table 5138652 "BET FN Planning Statistic"
             Caption = 'OTB Cost Init. Inv.';
             Description = 'Planungsposten';
             FieldClass = FlowField;
+            Editable = false;
         }
         field(213; "OTB Sales Init. Inv."; Decimal)
         {
@@ -909,6 +911,7 @@ table 5138652 "BET FN Planning Statistic"
             Caption = 'OTB Sales Init. Inv.';
             Description = 'Planungsposten';
             FieldClass = FlowField;
+            Editable = false;
         }
         field(214; "OTB Sales Amount Net"; Decimal)
         {

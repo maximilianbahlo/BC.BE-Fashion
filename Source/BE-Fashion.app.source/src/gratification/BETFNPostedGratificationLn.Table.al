@@ -107,6 +107,7 @@ table 5079243 "BET FN Posted Gratification Ln"
                                                                                          "Contact No." = field("Contact No.")));
             Caption = 'Calculated Grat. Amount (LCY)';
             FieldClass = FlowField;
+            Editable = false;
         }
         field(29; "Given Gratification (Expected)"; Decimal)
         {

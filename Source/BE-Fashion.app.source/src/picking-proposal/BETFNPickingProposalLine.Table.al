@@ -247,8 +247,8 @@ table 5232715 "BET FN Picking Proposal Line"
 
             CalcFormula = lookup("Item Category".Description where(Code = field("Item Category Code")));
             Caption = 'Item Category Description';
-            Editable = true;
             FieldClass = FlowField;
+            Editable = false;
         }
         field(81; "Whs. Shipment No."; Code[20])
         {

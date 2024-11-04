@@ -145,6 +145,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
             CalcFormula = lookup(Item."No. 2" where("No." = field("Parent Item No.")));
             Caption = 'Parent Item No. 2';
             FieldClass = FlowField;
+            Editable = false;
 
             trigger OnLookup()
             var

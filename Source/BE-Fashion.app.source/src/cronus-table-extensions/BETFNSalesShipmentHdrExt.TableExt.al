@@ -41,6 +41,7 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
                                                              "Qty. Shipped Not Invoiced" = filter(<> 0)));
             Caption = 'Not Complete in Invoice';
             FieldClass = FlowField;
+            Editable = false;
         }
         #region [distribution]
         field(5079241; "BET FN Block Order"; Boolean)
