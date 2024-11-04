@@ -162,6 +162,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
 
     local procedure GetPostedPackageDocument(FreightDocumentHeader_PT: Record "BET FN Freight Document Header"; PackageHeaderArchive_PT: Record "BET FN Package Header Archive"; SingleCall_P: Boolean; var NextLineNo_P: Integer)
     var
+        IsHandled: Boolean;
         DocumentNotAddedErr: Label 'Document was not added.\It already exists in a packing list.';
         ShipmentDateNotEqualToDateFilterErr: Label 'Shipment Date (%1) from Posted Package is not equal to Date Filter (%2) from Freight List Document.', Comment = '%1 %2';
     begin
@@ -175,6 +176,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
             PackageHeaderArchive_PT.TestField("Destination No.", FreightDocumentHeader_PT."Customer No.");
 
         PackageHeaderArchive_PT.SetFilter("Shipment Date", FreightDocumentHeader_PT."Shipment Date Filter");
+        OnBeforeCheckPackageHeaderArchive(PackageHeaderArchive_PT, FreightDocumentHeader_PT, SingleCall_P, NextLineNo_P);
         if PackageHeaderArchive_PT.IsEmpty() then
             Error(ShipmentDateNotEqualToDateFilterErr, PackageHeaderArchive_PT."Shipment Date", FreightDocumentHeader_PT."Shipment Date Filter");
 
@@ -182,18 +184,21 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         if not ExitsSourceDocumentInFreightDocument(Database::"BET FN Package Header Archive", 0, PackageHeaderArchive_PT."No.") and
            not ExitsSourceDocumentInFreightDocumentArchive(Database::"BET FN Package Header Archive", 0, PackageHeaderArchive_PT."No.")
         then begin
+            OnBeforeInsertSourceDocument(FreightDocumentHeader_PT, PackageHeaderArchive_PT, NextLineNo_P, IsHandled);
+            if IsHandled then
+                exit;
             InsertSourceDocument(FreightDocumentHeader_PT,
-                                 2,
-                                 Database::"BET FN Package Header Archive",
-                                 0,
-                                 PackageHeaderArchive_PT."No.",
-                                 PackageHeaderArchive_PT."Destination No.",
-                                 PackageHeaderArchive_PT.Weight, //Gewicht
-                                 PackageHeaderArchive_PT.Quantity,
-                                 PackageHeaderArchive_PT."Shipment Date",
-                                 PackageHeaderArchive_PT."Posted Ship. No.",
-                                 NextLineNo_P
-                                 );
+                                  2,
+                                  Database::"BET FN Package Header Archive",
+                                  0,
+                                  PackageHeaderArchive_PT."No.",
+                                  PackageHeaderArchive_PT."Destination No.",
+                                  PackageHeaderArchive_PT.Weight, //Gewicht
+                                  PackageHeaderArchive_PT.Quantity,
+                                  PackageHeaderArchive_PT."Shipment Date",
+                                  PackageHeaderArchive_PT."Posted Ship. No.",
+                                  NextLineNo_P
+                                  );
             exit;
         end;
 
@@ -803,6 +808,16 @@ codeunit 5407716 "BET FN Freight Document Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSelection(var BETFNFreightDocumentHeader: Record "BET FN Freight Document Header"; var Selection: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckPackageHeaderArchive(var BETFNPackageHeaderArchive: Record "BET FN Package Header Archive"; var BETFNFreightDocumentHeader: Record "BET FN Freight Document Header"; SingleCall: Boolean; var NextLineNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertSourceDocument(var BETFNFreightDocumentHeader: Record "BET FN Freight Document Header"; var BETFNPackageHeaderArchive: Record "BET FN Package Header Archive"; var NextLineNo_P: Integer; var IsHandled: Boolean)
     begin
     end;
 }
