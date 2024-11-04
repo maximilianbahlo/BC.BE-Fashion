@@ -42,7 +42,7 @@ codeunit 5079307 "BET FN Save Label Impl" implements "BET SAL Save Label"
             if BETSALRequestShippingLabel."Return Tracking ID" = '' then
                 BETFNFashionDocumentMgt.UploadFromStream(BETFNFashionDocument, InStream, BETSALRequestShippingLabel."Tracking ID" + '_R.' + Format(BETSALRequestShippingLabel."File Extension"))
             else
-                BETFNFashionDocumentMgt.UploadFromStream(BETFNFashionDocument, InStream, BETSALRequestShippingLabel."Return Tracking ID" + '.' + Format(BETSALRequestShippingLabel."File Extension"));
+                BETFNFashionDocumentMgt.UploadFromStream(BETFNFashionDocument, InStream, BETSALRequestShippingLabel."Return Tracking ID" + '_R.' + Format(BETSALRequestShippingLabel."File Extension"));
 
             Clear(BETSALRequestShippingLabel."Return Shipping Label"); // do not save to database
         end;
@@ -57,9 +57,9 @@ codeunit 5079307 "BET FN Save Label Impl" implements "BET SAL Save Label"
             BETFNFashionDocument.Validate("Attachment Type", BETSALShippingLabelSetup."BET FN Exp. D. Att. Type Code");   // Fkt. UploadFromStream does a Modify
 
             if BETSALRequestShippingLabel."Tracking ID" <> '' then
-                BETFNFashionDocumentMgt.UploadFromStream(BETFNFashionDocument, InStream, BETSALRequestShippingLabel."Tracking ID" + '.' + Format(BETSALRequestShippingLabel."File Extension"))
+                BETFNFashionDocumentMgt.UploadFromStream(BETFNFashionDocument, InStream, BETSALRequestShippingLabel."Tracking ID" + '_D.' + Format(BETSALRequestShippingLabel."File Extension"))
             else
-                BETFNFashionDocumentMgt.UploadFromStream(BETFNFashionDocument, InStream, BETSALRequestShippingLabel."Return Tracking ID" + '.' + Format(BETSALRequestShippingLabel."File Extension"));
+                BETFNFashionDocumentMgt.UploadFromStream(BETFNFashionDocument, InStream, BETSALRequestShippingLabel."Return Tracking ID" + '_D.' + Format(BETSALRequestShippingLabel."File Extension"));
 
             Clear(BETSALRequestShippingLabel."Export Document"); // do not save to database
         end;
