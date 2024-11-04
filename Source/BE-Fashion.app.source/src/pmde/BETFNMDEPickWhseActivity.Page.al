@@ -373,7 +373,9 @@ page 5407679 "BET FN MDE Pick Whse Activity"
             then begin
                 PlaySound(Enum::"BET ADD AudioType"::Error, ErrorText);
                 exit;
-            end;
+            end else
+                PlaySound(Enum::"BET ADD AudioType"::Success, '');
+
             //FInish Kommissionierung
             FinishedPicking();
             BETFNMDEPickWhseMgt.GetScanQuantitiesFromWarehouseActivity(WarehouseActivityHeader, TotalQty_G, ScanQty_G);
@@ -411,8 +413,10 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     var
         MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
     begin
-        CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
-        Sleep(50); // Sound vollständig abspielen
+        if BETFNMDEGeneralMgt.PlaySound() then begin
+            CurrPage.BETADDSoundHandler.Play(BETFNAudioType);
+            Sleep(50); // Sound vollständig abspielen
+        end;
 
         if Message_P <> '' then begin
             DeactivateScan_G := true;
