@@ -7,7 +7,7 @@
   "applicationInsightsConnectionString": "",
   "description": "BE-terna Fashion Tests",
   "privacyStatement": "https://www.be-terna.com/de/datenschutz/",
-  "EULA": "https://fashion.help.be-terna.com/About/License-Agreement/",
+  "EULA": "https://www.be-terna.com/eula",
   "help": "https://fashion.help.be-terna.com/",
   "url": "https://www.be-terna.com/be-fashion/",
   "logo": "logo.png",
@@ -41,7 +41,7 @@
     }
   ],
   "target": "Cloud",
-  "contextSensitiveHelpUrl": "https://www.be-terna.com/en/services/support/",
+  "contextSensitiveHelpUrl": "https://fashion.help.be-terna.com/",
   "supportedLocales": [
     "de-DE"
   ],
