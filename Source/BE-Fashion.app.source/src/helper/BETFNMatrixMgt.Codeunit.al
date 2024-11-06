@@ -5747,11 +5747,17 @@ codeunit 5079202 "BET FN Matrix Mgt"
         RecRef_LTR: RecordRef;
         CreateNewLine_L: Boolean;
         MoreLines_L: Boolean;
+        IsHandled: boolean;
         CountryCode_L: Code[10];
         QuantityBuffer_L: Decimal;
         NextEntryNo_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
+        clear(IsHandled);
+        OnBeforeFillPrintContainerFromT112(SalesInvoiceHeader_PT, PrintMatrixContainer_PT, PrintMatrixContainerEntry_PT, TariffnoBuffer_PT, PrintAllSizes_P, CompressSizes_P, PrintReferenceSize_P, IsHandled);
+        if IsHandled then
+            exit;
+
         PrintMatrixContainer_PT.Reset();
         if PrintMatrixContainer_PT.FindLast() then
             NextEntryNo_L := PrintMatrixContainer_PT."Entry No.";
@@ -5857,7 +5863,10 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                               );
 
                 // Menge eintragen
-                QuantityBuffer_L := SalesInvoiceLine_LT.Quantity;
+                clear(IsHandled);
+                OnFillPrintContainerFromT112BeforeFillQtyBuffer(SalesInvoiceHeader_PT, SalesInvoiceLine_LT, QuantityBuffer_L, IsHandled);
+                if not IsHandled then
+                    QuantityBuffer_L := SalesInvoiceLine_LT.Quantity;
 
                 PrintMatrixContainer_PT.Get(PrintMatrixContainer_PT."Entry No.");
                 if PrintMatrixContainer_PT.Type = PrintMatrixContainer_PT.Type::Item then
@@ -8647,5 +8656,16 @@ codeunit 5079202 "BET FN Matrix Mgt"
     local procedure OnBeforeCreateTotals(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; EntryNoSize_P: Integer; var IsHandled: Boolean)
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFillPrintContainerFromT112(SalesInvoiceHeader: Record "Sales Invoice Header"; var BETFNPrintMatrixContainer: Record "BET FN Print Matrix Container"; var BETFNPrintMatrixCntrEnt: Record "BET FN Print Matrix Cntr Ent"; var BETFNPrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintAllSizes: Boolean; var CompressSizes: Boolean; var PrintReferenceSize: Boolean; var IsHandled: boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnFillPrintContainerFromT112BeforeFillQtyBuffer(SalesInvoiceHeader: Record "Sales Invoice Header"; var SalesInvoiceLine: record "Sales Invoice Line"; var QuantityBuffer: decimal; var IsHandled: boolean)
+    begin
+    end;
+
 }
 
