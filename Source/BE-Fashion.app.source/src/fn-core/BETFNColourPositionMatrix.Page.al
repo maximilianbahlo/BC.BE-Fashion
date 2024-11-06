@@ -375,23 +375,26 @@ page 5138680 "BET FN Colour Position Matrix"
         FashItem_LT: Record Item;
         MatCode_L: Code[10];
         SeasCode_L: Code[10];
+        IsHandled: Boolean;
     begin
         // BEDAV USC 04.11.15 OldColour_P Code10=>Code35
         if FashItem_LT.Get(Rec."Item No.") then
             SeasCode_L := FashItem_LT."BET FN Season";
         MatCode_L := '';
         ColourText_L := '';
-        if ColourPos_LT.Get(Rec."Item No.", PosCode_P) then begin
-            ColourPos_LT.CalcFields(Material);
-            if ColourPos_LT.Material <> '' then
-                MatCode_L := ColourPos_LT.Material;
-            if (MatCode_L <> '') and (SeasCode_L <> '') then begin
-                MatSeasCol_LT.SetRange("Material Code", MatCode_L);
-                MatSeasCol_LT.SetRange(Season, SeasCode_L);
-                if Page.RunModal(0, MatSeasCol_LT) = Action::LookupOK then
-                    ColourText_L := MatSeasCol_LT."Colour Description";
+        OnBeforeGetColourPosition(Rec, MatCode_L, ColourText_L, PosCode_P, SeasCode_L, IsHandled);
+        if not IsHandled then
+            if ColourPos_LT.Get(Rec."Item No.", PosCode_P) then begin
+                ColourPos_LT.CalcFields(Material);
+                if ColourPos_LT.Material <> '' then
+                    MatCode_L := ColourPos_LT.Material;
+                if (MatCode_L <> '') and (SeasCode_L <> '') then begin
+                    MatSeasCol_LT.SetRange("Material Code", MatCode_L);
+                    MatSeasCol_LT.SetRange(Season, SeasCode_L);
+                    if Page.RunModal(0, MatSeasCol_LT) = Action::LookupOK then
+                        ColourText_L := MatSeasCol_LT."Colour Description";
+                end;
             end;
-        end;
         if ColourText_L = '' then
             ColourText_L := CopyStr(OldColour_P, 1, MaxStrLen(ColourText_L));
     end;
@@ -552,6 +555,11 @@ page 5138680 "BET FN Colour Position Matrix"
     begin
         for I := 1 to 10 do
             ColourPosDescArray[I] := Format(I);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetColourPosition(Rec: Record "BET FN Colour Position Matrix"; var MatCode_L: Code[10]; var ColourText_L: Text[30]; PosCode_P: Code[10]; SeasCode_L: Code[10]; var IsHandled: Boolean)
+    begin
     end;
 }
 
