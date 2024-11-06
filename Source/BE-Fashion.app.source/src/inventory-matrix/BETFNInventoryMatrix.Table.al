@@ -89,163 +89,163 @@ table 5079315 "BET FN Inventory Matrix"
         {
             Caption = 'End Date Keep in Stock Qty.';
         }
-        field(30; "Field 1"; Code[10])
+        field(30; "Field 1"; Code[20])
         {
             Caption = 'Size 1';
         }
-        field(31; "Field 2"; Code[10])
+        field(31; "Field 2"; Code[20])
         {
             Caption = 'Size 2';
         }
-        field(32; "Field 3"; Code[10])
+        field(32; "Field 3"; Code[20])
         {
             Caption = 'Size 3';
         }
-        field(33; "Field 4"; Code[10])
+        field(33; "Field 4"; Code[20])
         {
             Caption = 'Size 4';
         }
-        field(34; "Field 5"; Code[10])
+        field(34; "Field 5"; Code[20])
         {
             Caption = 'Size 5';
         }
-        field(35; "Field 6"; Code[10])
+        field(35; "Field 6"; Code[20])
         {
             Caption = 'Size 6';
         }
-        field(36; "Field 7"; Code[10])
+        field(36; "Field 7"; Code[20])
         {
             Caption = 'Size 7';
         }
-        field(37; "Field 8"; Code[10])
+        field(37; "Field 8"; Code[20])
         {
             Caption = 'Size 8';
         }
-        field(38; "Field 9"; Code[10])
+        field(38; "Field 9"; Code[20])
         {
             Caption = 'Size 9';
         }
-        field(39; "Field 10"; Code[10])
+        field(39; "Field 10"; Code[20])
         {
             Caption = 'Size 10';
         }
-        field(40; "Field 11"; Code[10])
+        field(40; "Field 11"; Code[20])
         {
             Caption = 'Size 11';
         }
-        field(41; "Field 12"; Code[10])
+        field(41; "Field 12"; Code[20])
         {
             Caption = 'Size 12';
         }
-        field(42; "Field 13"; Code[10])
+        field(42; "Field 13"; Code[20])
         {
             Caption = 'Size 13';
         }
-        field(43; "Field 14"; Code[10])
+        field(43; "Field 14"; Code[20])
         {
             Caption = 'Size 14';
         }
-        field(44; "Field 15"; Code[10])
+        field(44; "Field 15"; Code[20])
         {
             Caption = 'Size 15';
         }
-        field(45; "Field 16"; Code[10])
+        field(45; "Field 16"; Code[20])
         {
             Caption = 'Size 16';
         }
-        field(46; "Field 17"; Code[10])
+        field(46; "Field 17"; Code[20])
         {
             Caption = 'Size 17';
         }
-        field(47; "Field 18"; Code[10])
+        field(47; "Field 18"; Code[20])
         {
             Caption = 'Size 18';
         }
-        field(48; "Field 19"; Code[10])
+        field(48; "Field 19"; Code[20])
         {
             Caption = 'Size 19';
         }
-        field(49; "Field 20"; Code[10])
+        field(49; "Field 20"; Code[20])
         {
             Caption = 'Size 20';
         }
-        field(50; "Field 21"; Code[10])
+        field(50; "Field 21"; Code[20])
         {
             Caption = 'Size 21';
         }
-        field(51; "Field 22"; Code[10])
+        field(51; "Field 22"; Code[20])
         {
             Caption = 'Size 22';
         }
-        field(52; "Field 23"; Code[10])
+        field(52; "Field 23"; Code[20])
         {
             Caption = 'Size 23';
         }
-        field(53; "Field 24"; Code[10])
+        field(53; "Field 24"; Code[20])
         {
             Caption = 'Size 24';
         }
-        field(54; "Field 25"; Code[10])
+        field(54; "Field 25"; Code[20])
         {
             Caption = 'Size 25';
         }
-        field(55; "Field 26"; Code[10])
+        field(55; "Field 26"; Code[20])
         {
             Caption = 'Size 26';
         }
-        field(56; "Field 27"; Code[10])
+        field(56; "Field 27"; Code[20])
         {
             Caption = 'Size 27';
         }
-        field(57; "Field 28"; Code[10])
+        field(57; "Field 28"; Code[20])
         {
             Caption = 'Size 28';
         }
-        field(58; "Field 29"; Code[10])
+        field(58; "Field 29"; Code[20])
         {
             Caption = 'Size 29';
         }
-        field(59; "Field 30"; Code[10])
+        field(59; "Field 30"; Code[20])
         {
             Caption = 'Size 30';
         }
-        field(60; "Field 31"; Code[10])
+        field(60; "Field 31"; Code[20])
         {
             Caption = 'Size 31';
         }
-        field(61; "Field 32"; Code[10])
+        field(61; "Field 32"; Code[20])
         {
             Caption = 'Size 32';
         }
-        field(62; "Field 33"; Code[10])
+        field(62; "Field 33"; Code[20])
         {
             Caption = 'Size 33';
         }
-        field(63; "Field 34"; Code[10])
+        field(63; "Field 34"; Code[20])
         {
             Caption = 'Size 34';
         }
-        field(64; "Field 35"; Code[10])
+        field(64; "Field 35"; Code[20])
         {
             Caption = 'Size 35';
         }
-        field(65; "Field 36"; Code[10])
+        field(65; "Field 36"; Code[20])
         {
             Caption = 'Size 36';
         }
-        field(66; "Field 37"; Code[10])
+        field(66; "Field 37"; Code[20])
         {
             Caption = 'Size 37';
         }
-        field(67; "Field 38"; Code[10])
+        field(67; "Field 38"; Code[20])
         {
             Caption = 'Size 38';
         }
-        field(68; "Field 39"; Code[10])
+        field(68; "Field 39"; Code[20])
         {
             Caption = 'Size 39';
         }
-        field(69; "Field 40"; Code[10])
+        field(69; "Field 40"; Code[20])
         {
             Caption = 'Size 40';
         }
