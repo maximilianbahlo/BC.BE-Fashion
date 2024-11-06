@@ -9,7 +9,12 @@ codeunit 5079371 "BET FN ICDS Purchase Mgt."
         ReleasePurchaseDocument: Codeunit "Release Purchase Document";
         ModifyLine: Boolean;
         RunDropShipment: Boolean;
+        IsHandled: Boolean;
     begin
+        OnBeforeSynchICDropShippingPurchase(SalesHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         if not (SalesHeader."Document Type" in [SalesHeader."Document Type"::Order, SalesHeader."Document Type"::"Return Order"]) then
             exit;
 
@@ -373,6 +378,11 @@ codeunit 5079371 "BET FN ICDS Purchase Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnCreatePurchaseHeader(var PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSynchICDropShippingPurchase(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     begin
     end;
 }
