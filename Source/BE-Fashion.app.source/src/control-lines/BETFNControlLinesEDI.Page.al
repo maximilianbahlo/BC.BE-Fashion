@@ -52,6 +52,15 @@ page 5232707 "BET FN Control Lines EDI"
                     StyleExpr = true;
                     Visible = ShowError_G;
                 }
+                field("IN ORDERS Error"; Rec."IN ORDERS Error")
+                {
+                    ToolTip = 'Specifies the value of the IN ORDERS Error field.', Comment = '%';
+                }
+                field("IN ORDERS Without Error"; Rec."IN ORDERS Without Error")
+                {
+                    ToolTip = 'Specifies the value of the IN ORDERS Without Error field.', Comment = '%';
+                }
+
                 field("IN DESADV Without Error"; Rec."IN DESADV Without Error")
                 {
                     ToolTip = 'Specifies the number of incoming DESADV-documents without error.';
