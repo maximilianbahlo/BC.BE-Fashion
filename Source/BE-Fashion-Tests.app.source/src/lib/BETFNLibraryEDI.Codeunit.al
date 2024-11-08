@@ -83,17 +83,17 @@ codeunit 92012 "BET FN Library - EDI"
         BETFNEDIColourConversion.Insert(true);
     end;
 
-    procedure CreateEDIItemCatConversion(var BETFNEDIItemCategoryCon: Record "BET FN EDI Item Category Con"; VendorNo: Code[20]; VendorItemCatCode: Code[35]; BTEItemCatCode: Code[10]; MODAItemCatCode: Code[10]; EDIPartnerCode: Code[10]; ItemCategoryCodeInternal: Code[20])
+    procedure CreateEDIItemCatConversion(var BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv"; VendorNo: Code[20]; VendorItemCatCode: Code[35]; BTEItemCatCode: Code[10]; MODAItemCatCode: Code[10]; EDIPartnerCode: Code[10]; ItemCategoryCodeInternal: Code[20])
     begin
-        BETFNEDIItemCategoryCon.Init();
-        BETFNEDIItemCategoryCon."Vendor No. internal" := VendorNo;
-        BETFNEDIItemCategoryCon."Vendor Item Category Code" := VendorItemCatCode;
-        BETFNEDIItemCategoryCon."BTE Item Category Code" := BTEItemCatCode;
-        BETFNEDIItemCategoryCon."MODA Item Category Code" := MODAItemCatCode;
-        BETFNEDIItemCategoryCon."Creation Date" := WorkDate();
-        BETFNEDIItemCategoryCon."EDI Partner Code" := EDIPartnerCode;
-        BETFNEDIItemCategoryCon.Validate("Item Category Code", ItemCategoryCodeInternal);
-        BETFNEDIItemCategoryCon.Insert(true);
+        BETFNEDIItemCategoryConv.Init();
+        BETFNEDIItemCategoryConv."Vendor No. internal" := VendorNo;
+        BETFNEDIItemCategoryConv."Vendor Item Category Code" := VendorItemCatCode;
+        BETFNEDIItemCategoryConv."BTE Item Category Code" := BTEItemCatCode;
+        BETFNEDIItemCategoryConv."MODA Item Category Code" := MODAItemCatCode;
+        BETFNEDIItemCategoryConv."Creation Date" := WorkDate();
+        BETFNEDIItemCategoryConv."EDI Partner Code" := EDIPartnerCode;
+        BETFNEDIItemCategoryConv.Validate("Item Category Code", ItemCategoryCodeInternal);
+        BETFNEDIItemCategoryConv.Insert(true);
     end;
 
     procedure CreateEDISizeConversion(BETFNEDISizeConversion: Record "BET FN EDI Size Conversion"; VendorNo: Code[20]; VendorSizeRunCode: Code[35]; VendorSizeCode: Code[35]; VendorItemCatCode: Code[35]; BTEItemCatCode: Code[10]; MODAItemCatCode: Code[10]; EDIPartnerCode: Code[10]; ItemCategoryCodeInternal: Code[20]; SizeRunCodeInternal: Code[10]; SizeCodeInternal: Code[10])

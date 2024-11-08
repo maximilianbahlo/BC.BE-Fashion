@@ -70,7 +70,7 @@ page 5407761 "BET FN EDI PRICAT FactBox"
     procedure CalcValues()
     var
         EDIBrandConversion_LT: Record "BET FN EDI Brand Conversion";
-        EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Con";
+        EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Conv";
         EDISeasonConversion_LT: Record "BET FN EDI Season Conversion";
         EDISizeConversion_LT: Record "BET FN EDI Size Conversion";
     begin

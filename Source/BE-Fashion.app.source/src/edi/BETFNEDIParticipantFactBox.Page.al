@@ -49,7 +49,7 @@ page 5407760 "BET FN EDI Participant FactBox"
                     ToolTip = 'Specifies the Unmapped Item Category.';
                     Caption = 'Unmapped Item Categories';
                     LookupPageId = "BET FN EDI Item Category Conv";
-                    TableRelation = "BET FN EDI Item Category Con" where("Vendor No. internal" = field("Source No."),
+                    TableRelation = "BET FN EDI Item Category Conv" where("Vendor No. internal" = field("Source No."),
                                                                           "Item Category Code" = const(''));
                 }
                 field("Unmapped Sizes"; UnmappedSizes_G)
@@ -115,7 +115,7 @@ page 5407760 "BET FN EDI Participant FactBox"
     var
         EDIBrandConversion_LT: Record "BET FN EDI Brand Conversion";
         EDIColourConversion_LT: Record "BET FN EDI Colour Conversion";
-        EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Con";
+        EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Conv";
         EDISeasonConversion_LT: Record "BET FN EDI Season Conversion";
         EDISizeConversion_LT: Record "BET FN EDI Size Conversion";
     begin

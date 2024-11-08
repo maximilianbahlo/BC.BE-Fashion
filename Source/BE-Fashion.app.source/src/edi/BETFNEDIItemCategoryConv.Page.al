@@ -9,7 +9,7 @@ page 5079443 "BET FN EDI Item Category Conv"
     ApplicationArea = All;
     Caption = 'EDI Item Category Conversion';
     PageType = List;
-    SourceTable = "BET FN EDI Item Category Con";
+    SourceTable = "BET FN EDI Item Category Conv";
     UsageCategory = Lists;
 
     layout
