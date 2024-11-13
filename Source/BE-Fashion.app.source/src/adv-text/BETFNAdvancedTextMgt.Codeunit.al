@@ -137,6 +137,8 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
                         AutoText_L := false;
         end;
 
+        OnBeforeAttachAdvancedText(SrcRecordRef, DstRecordRefParam, Date_L, LanguageCode_L, UnconditionallyParam, FieldNoParam, DeleteManuallyTextsParam, AutoText_L);
+
         if AutoText_L then
             AttachAdvancedText(SrcRecordRef, DstRecordRefParam, Date_L, LanguageCode_L, UnconditionallyParam, DeleteManuallyTextsParam);
     end;
@@ -266,6 +268,7 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         i: Integer;
+        IsHandled: Boolean;
     begin
         //Quelltexte abfiltern...
         BETFNAdvancedTextMgtHdrParamT.Reset();
@@ -351,8 +354,13 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
                         else
                             exit(false);
                     end;
-                end else
-                        exit(false);
+                end;
+            else begin
+                IsHandled := false;
+                OnBeforeExitTableFilter(BETFNAdvancedTextMgtHdrParamT, SrcRecordRefParam, DstRecordRefParam, IsHandled);
+                if not IsHandled then
+                    exit(false);
+            end;
         end;
 
         BETFNAdvancedTextMgtHdrParamT.SetRange("Starting Date", 0D, DateParam);
@@ -768,6 +776,16 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
                     BETFNAdvancedTextMgt.TraceRecordChange(xRecordRef, RecordRef, FieldNoParam, true, Database::Item);
             end;
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeAttachAdvancedText(var SrcRecordRef: RecordRef; var DstRecordRefParam: RecordRef; var Date: Date; var LanguageCode: Code[10]; var UnconditionallyParam: Boolean; var FieldNoParam: Integer; var DeleteManuallyTextsParam: Boolean; var Autotext: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeExitTableFilter(var BETFNAdvancedTextMgtHdrParamT: Record "BET FN Advanced Text Mgt Hdr"; SrcRecordRefParam: RecordRef; DstRecordRefParam: RecordRef; var IsHandled: Boolean)
+    begin
     end;
 }
 
