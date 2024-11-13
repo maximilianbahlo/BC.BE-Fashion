@@ -105,6 +105,7 @@ codeunit 5079373 "BET FN ICDS Sales Mgt."
                 SalesLine2."BET FN ICDS Company Name" := CopyStr(CompanyName(), 1, 30);
                 SalesLine2."BET FN ICDS Sales Doc. No." := SalesLine."Document No.";
                 SalesLine2."BET FN ICDS Sales Doc. L. No." := SalesLine."Line No.";
+                OnSetSalesLineFieldsFromSourceSalesLineBeforeModifySalesLine2(SalesHeader, SalesLine, SalesLine2, PurchaseLine, ModifySalesLine);
                 SalesLine2.Modify();
 
                 SalesLine."BET FN ICDS Company Name" := SalesHeader."BET FN Intercompany Source Co";
@@ -339,6 +340,11 @@ codeunit 5079373 "BET FN ICDS Sales Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnCopySalesHeaderFields(var SalesHeader: Record "Sales Header"; var SalesHeader2: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnSetSalesLineFieldsFromSourceSalesLineBeforeModifySalesLine2(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var SalesLine2: Record "Sales Line"; PurchaseLine: Record "Purchase Line"; var ModifySalesLine: Boolean)
     begin
     end;
 }
