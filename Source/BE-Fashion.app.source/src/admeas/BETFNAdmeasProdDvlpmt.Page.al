@@ -247,7 +247,6 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     trigger OnAction()
                     begin
                         Rec.SetStatus(Rec, Rec.Status::Released);
-                        CurrPage.Update();
                     end;
                 }
                 action("Reset Status")
@@ -260,7 +259,6 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     begin
                         CurrPage.Editable(true);
                         Rec.SetStatus(Rec, Rec.Status::Open);
-                        CurrPage.Update();
                     end;
                 }
             }

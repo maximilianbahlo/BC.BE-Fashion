@@ -459,7 +459,7 @@ page 5407526 "BET FN Customer Search"
         Rec.Reset();
         Rec.DeleteAll();
         Clear(CustomerSearch_GT);
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 
     procedure GetSelectedCustomerNo(): Code[20]

@@ -186,7 +186,7 @@ page 5079428 "BET FN Prod BOM Variant"
     local procedure WithOutBasePositionsGOnAfterValidate()
     begin
         CurrPage.ProdBOMLine.Page.WithOutBasePositions(WithOutBasePositions_G);
-        //CurrPage.Update(false);
+        //(false);
         CurrPage.ProdBOMLine.Page.UpdateSubPage();
     end;
 }

@@ -220,7 +220,7 @@ pageextension 5079236 "BET FN Warehouse Shpt Lt Ext" extends "Warehouse Shipment
                 begin
                     CurrPage.SetSelectionFilter(WarehouseShipmentHeader_LT);
                     WhseShipmentReleFunctions_LC.ReleaseWhsShipmInBatch_FN(WarehouseShipmentHeader_LT, true);
-                    CurrPage.Update(true);
+                    CurrPage.Update(false);
                 end;
             }
             action("BET FN Re&open (Selection)")
@@ -237,7 +237,7 @@ pageextension 5079236 "BET FN Warehouse Shpt Lt Ext" extends "Warehouse Shipment
                 begin
                     CurrPage.SetSelectionFilter(WarehouseShipmentHeader_LT);
                     WhseShipmentReleFunctions_LC.ReopenWhsShipmInBatch_FN(WarehouseShipmentHeader_LT, true);
-                    CurrPage.Update(true);
+                    CurrPage.Update(false);
                 end;
             }
         }

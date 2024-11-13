@@ -39,11 +39,6 @@ pageextension 5079233 "BET FN Warehouse Receipt Ext" extends "Warehouse Receipt"
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Destination No.';
                 ShowMandatory = true;
-
-                trigger OnValidate()
-                begin
-                    CurrPage.Update();
-                end;
             }
             field("BET FN Destination Name"; Rec."BET FN Destination Name")
             {

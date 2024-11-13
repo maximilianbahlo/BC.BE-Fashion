@@ -693,7 +693,7 @@ page 5079314 "BET FN Availability Info"
         Rec.Reset();
         Rec.DeleteAll();
 
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 
     procedure UpdateSizeCaptions(var SizeCaptions_P: array[40] of Code[30]; AvailMatrixLine_PT: Record "BET FN Availability Matrix Ln")

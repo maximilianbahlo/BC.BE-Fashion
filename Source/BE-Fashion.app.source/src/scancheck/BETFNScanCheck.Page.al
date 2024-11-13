@@ -299,7 +299,7 @@ page 5407682 "BET FN Scan Check"
                     ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
                 begin
                     ScanCheckMgt_LC.StartCompleteConfirmation(Rec, true);
-                    CurrPage.Update();
+                    CurrPage.Update(false);
                 end;
             }
             action(FinishScan)
@@ -331,7 +331,7 @@ page 5407682 "BET FN Scan Check"
                 begin
                     Clear(ScanCheckMgt);
                     ScanCheckMgt.ReOpenScanCheck(Rec, true);
-                    CurrPage.Update();
+                    CurrPage.Update(false);
                 end;
             }
             action(ApproveDoc)

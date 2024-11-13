@@ -55,7 +55,7 @@ page 5138693 "BET FN Admeasurement Scale Txt"
                 trigger OnAction()
                 begin
                     // beterna FD 21.06.17
-                    CurrPage.Update();
+                    CurrPage.SaveRecord();
                     Rec.EditTextLines();
                 end;
             }

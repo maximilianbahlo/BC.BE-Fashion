@@ -42,11 +42,6 @@ page 5079266 "BET FN Shop Classification"
                     Editable = ShareVisible_G;
                     Enabled = ShareVisible_G;
                     Visible = ShareVisible_G;
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update();
-                    end;
                 }
                 field("Share Total %"; Rec."Share Total %")
                 {

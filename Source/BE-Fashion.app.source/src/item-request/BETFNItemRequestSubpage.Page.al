@@ -85,7 +85,7 @@ page 5232646 "BET FN Item Request Subpage"
                     trigger OnValidate()
                     begin
                         CurrPage.SaveRecord();
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 field(Brand; Rec.Brand)
@@ -107,7 +107,7 @@ page 5232646 "BET FN Item Request Subpage"
                     trigger OnValidate()
                     begin
                         CurrPage.SaveRecord();
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 field(UnitPrice; Rec."Unit Price")
@@ -116,7 +116,8 @@ page 5232646 "BET FN Item Request Subpage"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();
+                        CurrPage.SaveRecord();
+                        CurrPage.Update(false);
                     end;
                 }
                 field("Line Amount"; Rec."Line Amount")
@@ -124,10 +125,6 @@ page 5232646 "BET FN Item Request Subpage"
                     ToolTip = 'Specifies the whole price of the line.';
                     Editable = false;
                     Style = Strong;
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update();
-                    end;
                 }
                 field("Outstanding Quantity"; Rec."Outstanding Quantity")
                 {
@@ -143,11 +140,6 @@ page 5232646 "BET FN Item Request Subpage"
                 {
                     ToolTip = 'Specifies how much of the quantity has already been received.';
                     Editable = false;
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update();
-                    end;
                 }
                 field("Quantity In Transfer Orders"; Rec."Quantity In Transfer Orders")
                 {
@@ -178,12 +170,6 @@ page 5232646 "BET FN Item Request Subpage"
                     Editable = false;
                     Style = StrongAccent;
                     StyleExpr = true;
-
-                    trigger OnValidate()
-                    begin
-
-                        CurrPage.Update();
-                    end;
 
                     trigger OnDrillDown()
                     var
@@ -264,7 +250,7 @@ page 5232646 "BET FN Item Request Subpage"
                     BETFNItemRequestMgt: Codeunit "BET FN Item Request Mgt";
                 begin
                     BETFNItemRequestMgt.OpenMatrixFromItemRequestLine(Rec, Rec."Item No.");
-                    CurrPage.Update();
+                    CurrPage.Update(false);
                 end;
             }
             action(TransferOrders)

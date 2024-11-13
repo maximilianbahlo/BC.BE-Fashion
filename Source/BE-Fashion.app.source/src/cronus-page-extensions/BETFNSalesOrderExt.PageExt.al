@@ -175,11 +175,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Bill-to Customer No.';
                 Importance = Promoted;
-
-                trigger OnValidate()
-                begin
-                    CurrPage.Update();
-                end;
             }
         }
 
@@ -931,7 +926,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                                 SalesLine_LT.Validate("Qty. to Ship", SalesLine_LT."Outstanding Quantity");
                                 SalesLine_LT.Modify();
                             until SalesLine_LT.Next() = 0;
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 action("BET FN Quantity To &receive To Zero")
@@ -956,7 +951,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                                 SalesLine_LT.Validate("Qty. to Ship", 0);
                                 SalesLine_LT.Modify();
                             until SalesLine_LT.Next() = 0;
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 action("BET FN Quantity To &invoice= Quantity Received Not Invoiced")
@@ -1029,7 +1024,7 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                                 SalesLine_LT.Validate("Qty. to Invoice", SalesLine_LT."Qty. to Ship");
                                 SalesLine_LT.Modify();
                             until SalesLine_LT.Next() = 0;
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
             }

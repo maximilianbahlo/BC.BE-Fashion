@@ -1211,7 +1211,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
         // beterna DAN 05.05.17 nur so funktioniert TAB und ENTER
         Rec.Get(Rec."Entry No.");
-        //CurrPage.Update(false);
         // ..beterna DAN 05.05.17
     end;
 

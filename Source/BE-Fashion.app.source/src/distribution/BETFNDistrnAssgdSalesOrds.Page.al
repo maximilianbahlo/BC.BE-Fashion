@@ -51,11 +51,6 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                 {
                     ToolTip = 'Specifies the Sell-to Customer No.';
                     Importance = Promoted;
-
-                    trigger OnValidate()
-                    begin
-                        SelltoCustomerNoOnAfterValidat();
-                    end;
                 }
                 field("Sell-to Customer Name"; Rec."Sell-to Customer Name")
                 {
@@ -142,11 +137,6 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                 {
                     ToolTip = 'Specifies the Bill-to Customer No.';
                     Importance = Promoted;
-
-                    trigger OnValidate()
-                    begin
-                        BilltoCustomerNoOnAfterValidat();
-                    end;
                 }
                 field("Bill-to Contact No."; Rec."Bill-to Contact No.")
                 {
@@ -195,11 +185,6 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                 field("Prices Including VAT"; Rec."Prices Including VAT")
                 {
                     ToolTip = 'Specifies if the prices include VAT.';
-
-                    trigger OnValidate()
-                    begin
-                        PricesIncludingVATOnAfterValid();
-                    end;
                 }
             }
             group(Shipping)
@@ -448,21 +433,6 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
         if CurrPage.Editable() = false then
             Error(UnableToExecuteErr);
         exit(true);
-    end;
-
-    local procedure SelltoCustomerNoOnAfterValidat()
-    begin
-        CurrPage.Update();
-    end;
-
-    local procedure BilltoCustomerNoOnAfterValidat()
-    begin
-        CurrPage.Update();
-    end;
-
-    local procedure PricesIncludingVATOnAfterValid()
-    begin
-        CurrPage.Update();
     end;
 }
 

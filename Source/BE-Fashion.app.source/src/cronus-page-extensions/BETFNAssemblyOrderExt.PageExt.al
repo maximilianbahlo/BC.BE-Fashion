@@ -24,7 +24,7 @@ pageextension 5407683 "BET FN Assembly Order Ext" extends "Assembly Order"
 
                 trigger OnValidate()
                 begin
-                    CurrPage.Update();
+                    CurrPage.Update(false);
                 end;
             }
             field("BET FN Colour Description"; Rec."BET FN Colour Description")

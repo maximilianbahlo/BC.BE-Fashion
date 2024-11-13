@@ -175,7 +175,7 @@ page 5407725 "BET FN MDE Picking Carrg Info"
             Rec.TransferFields(PickingCarriageHeader_GT);
             Rec.Insert();
             Rec.Get(PickingCarriageHeader_GT."No.");
-            CurrPage.Update();
+            CurrPage.Update(false);
         end;
     end;
 }

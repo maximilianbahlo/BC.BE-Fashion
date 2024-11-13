@@ -19,11 +19,6 @@ page 5232640 "BET FN Advanced Text Mgt Tabs"
                 field("Table No."; Rec."Table No.")
                 {
                     ToolTip = 'Specifies the Table No.';
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update();
-                    end;
                 }
                 field(TableCaption; TableCaption_G)
                 {

@@ -51,7 +51,7 @@ page 5594064 "BET FN Whse. Shpt. Statistics"
         WarehouseShipmentHeader_GT := WarehouseShipmentHeader_PT;
 
         CalcShptSums();
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 
     procedure SetEnableTotaling(Set_P: Boolean)

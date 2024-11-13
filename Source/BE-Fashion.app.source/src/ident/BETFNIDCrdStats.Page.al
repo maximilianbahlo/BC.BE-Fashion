@@ -95,7 +95,7 @@ page 5079279 "BET FN ID Crd Stats"
                             exit(false)
                         else begin
                             Text := LocationList_LP.GetSelectionFilter();
-                            CurrPage.Update();
+                            CurrPage.Update(false);
                         end;
                         exit(true);
                     end;
@@ -411,7 +411,7 @@ page 5079279 "BET FN ID Crd Stats"
     local procedure LocationFilterGOnAfterValidate()
     begin
         Rec.SetFilter("Location Filter", LocationFilter_G);
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 }
 

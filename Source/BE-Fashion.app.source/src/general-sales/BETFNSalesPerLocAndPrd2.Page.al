@@ -144,7 +144,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
             }
@@ -411,7 +411,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                 trigger OnAction()
                 begin
                     StartCalculation_G := true;
-                    CurrPage.Update(true);
+                    CurrPage.Update(false);
                     StartCalculation_G := false;
 
                     //StartCalculation;

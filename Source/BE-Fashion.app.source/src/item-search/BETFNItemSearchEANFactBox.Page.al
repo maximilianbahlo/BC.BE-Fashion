@@ -137,7 +137,7 @@ page 5407521 "BET FN Item Search EAN FactBox"
                 Rec.SetFilter(Size, SearchTable_PT.GetFilter("Size Filter"));
         end else
             Rec.SetRange("Item No.", '');
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 
     /// <summary>

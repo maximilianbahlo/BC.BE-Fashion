@@ -175,7 +175,7 @@ page 5407522 "BET FN Item Search Vrnts FactB"
             end;
         end else
             Rec.SetRange("Item No.", '');
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 
     /// <summary>

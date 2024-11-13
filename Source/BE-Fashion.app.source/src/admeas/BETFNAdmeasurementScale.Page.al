@@ -223,7 +223,6 @@ page 5138691 "BET FN Admeasurement Scale"
                     trigger OnAction()
                     begin
                         Rec.SetStatus(Rec, Rec.Status::Released);
-                        CurrPage.Update();
                     end;
                 }
                 action("Reset Status")
@@ -236,7 +235,6 @@ page 5138691 "BET FN Admeasurement Scale"
                     begin
                         CurrPage.Editable(true);
                         Rec.SetStatus(Rec, Rec.Status::Open);
-                        CurrPage.Update();
                     end;
                 }
             }

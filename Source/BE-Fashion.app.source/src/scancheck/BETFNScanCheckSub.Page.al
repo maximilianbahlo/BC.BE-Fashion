@@ -238,7 +238,7 @@ page 5407683 "BET FN Scan Check Sub"
         Rec.FilterGroup(0);
         LineView_G := LineType_P;
         if Update_P then
-            CurrPage.Update();
+            CurrPage.Update(false);
     end;
 
     local procedure FilterDifferences(FilterDifference_P: Boolean)
@@ -251,7 +251,7 @@ page 5407683 "BET FN Scan Check Sub"
         Rec.FilterGroup(0);
         ShowDifferenceFct_G := not FilterDifference_P;
         ShowAllFct_G := FilterDifference_P;
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 
     local procedure SetVisibility(SourceType_P: Integer)
@@ -279,7 +279,7 @@ page 5407683 "BET FN Scan Check Sub"
         SetVisibility(SourceType_P);
         ShowDifferenceFct_G := true;
         ShowAllFct_G := false;
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 
     procedure UpdateSubPage()

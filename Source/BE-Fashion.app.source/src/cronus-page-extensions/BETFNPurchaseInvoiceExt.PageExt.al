@@ -107,11 +107,6 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Pay-to Vendor No.';
                 Importance = Promoted;
-
-                trigger OnValidate()
-                begin
-                    CurrPage.Update();
-                end;
             }
         }
 

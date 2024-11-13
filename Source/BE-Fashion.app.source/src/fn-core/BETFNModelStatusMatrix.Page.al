@@ -41,7 +41,7 @@ page 5138690 "BET FN Model Status Matrix"
                             MatrixRecord_GT.SetRange("BET FN Collection");
 
                         SetColumns(MATRIX_SetWanted::Initial);
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
 
                     trigger OnValidate()
@@ -52,7 +52,7 @@ page 5138690 "BET FN Model Status Matrix"
                             MatrixRecord_GT.SetRange("BET FN Collection");
 
                         SetColumns(MATRIX_SetWanted::Initial);
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 field("Model Filter"; ModelFilter_G)
@@ -73,7 +73,7 @@ page 5138690 "BET FN Model Status Matrix"
                             MatrixRecord_GT.SetFilter("No.", ModelFilter_G)
                         else
                             MatrixRecord_GT.SetRange("No.");
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                         SetColumns(MATRIX_SetWanted::Initial);
                     end;
 
@@ -85,7 +85,7 @@ page 5138690 "BET FN Model Status Matrix"
                             MatrixRecord_GT.SetRange("No.");
 
                         SetColumns(MATRIX_SetWanted::Initial);
-                        CurrPage.Update(true);
+                        CurrPage.Update(false);
                     end;
                 }
                 field("Season Filter"; SeasonFilter_G)
@@ -105,7 +105,7 @@ page 5138690 "BET FN Model Status Matrix"
                             MatrixRecord_GT.SetRange("BET FN Season");
 
                         SetColumns(MATRIX_SetWanted::Initial);
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
 
                     trigger OnValidate()
@@ -116,7 +116,7 @@ page 5138690 "BET FN Model Status Matrix"
                             MatrixRecord_GT.SetRange("BET FN Season");
 
                         SetColumns(MATRIX_SetWanted::Initial);
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 field("Template Filter"; TemplateFilter_G)
@@ -137,7 +137,7 @@ page 5138690 "BET FN Model Status Matrix"
                         else
                             Rec.SetRange(Code);
 
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
 
                     trigger OnValidate()
@@ -147,7 +147,7 @@ page 5138690 "BET FN Model Status Matrix"
                         else
                             Rec.SetRange(Code);
 
-                        CurrPage.Update(true);
+                        CurrPage.Update(false);
                     end;
                 }
                 field("Task Filter"; TaskFilter_G)
@@ -168,7 +168,7 @@ page 5138690 "BET FN Model Status Matrix"
                         else
                             Rec.SetRange("Task Code");
 
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
 
                     trigger OnValidate()
@@ -178,7 +178,7 @@ page 5138690 "BET FN Model Status Matrix"
                         else
                             Rec.SetRange("Task Code");
 
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
             }

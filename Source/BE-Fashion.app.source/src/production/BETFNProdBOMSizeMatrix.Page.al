@@ -1307,8 +1307,6 @@ page 5079419 "BET FN Prod BOM Size Matrix"
     begin
         TempProdBOMMatrixSize_GT := Rec;
         TempProdBOMMatrixSize_GT.Modify();
-
-        //CurrPage.Update(false);
     end;
 
     local procedure SetFieldsEditable()

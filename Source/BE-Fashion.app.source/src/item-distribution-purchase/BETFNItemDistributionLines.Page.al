@@ -49,21 +49,11 @@ page 5079311 "BET FN Item Distribution Lines"
                     ToolTip = 'Specifies the quantity proposal.';
                     Editable = ProposalColumnEditable;
                     Visible = ProposalColumnVisible;
-
-                    trigger OnValidate()
-                    begin
-                        QtyProposalOnAfterValidate();
-                    end;
                 }
                 field(NosOfProposalColumn; Rec."Numbers Of Qty. Proposal")
                 {
                     ToolTip = 'Specifies the Numbers Of quantity proposals.';
                     Visible = NosOfProposalColumnVisible;
-
-                    trigger OnValidate()
-                    begin
-                        NumbersOfQtyProposalOnAfterVal();
-                    end;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
@@ -88,11 +78,6 @@ page 5079311 "BET FN Item Distribution Lines"
                     DecimalPlaces = 0 : 3;
                     Editable = RankingColumnEditable;
                     Visible = RankingColumnVisible;
-
-                    trigger OnValidate()
-                    begin
-                        RankingOnAfterValidate();
-                    end;
                 }
                 field(RankingTotalColumn; Rec."Ranking Total")
                 {
@@ -109,11 +94,6 @@ page 5079311 "BET FN Item Distribution Lines"
                 {
                     ToolTip = 'Specifies the Packing Units.';
                     Visible = PackingUnitsColumnVisible;
-
-                    trigger OnValidate()
-                    begin
-                        PackingUnitsOnAfterValidate();
-                    end;
                 }
                 field("Lot Code"; Rec."Lot Code")
                 {
@@ -781,26 +761,6 @@ page 5079311 "BET FN Item Distribution Lines"
         // ..BEDAV DAN #790
     end;
 
-    local procedure QtyProposalOnAfterValidate()
-    begin
-        CurrPage.Update(false);
-    end;
-
-    local procedure NumbersOfQtyProposalOnAfterVal()
-    begin
-        CurrPage.Update(false);
-    end;
-
-    local procedure RankingOnAfterValidate()
-    begin
-        CurrPage.Update(true);
-    end;
-
-    local procedure PackingUnitsOnAfterValidate()
-    begin
-        CurrPage.Update(false);
-    end;
-
     local procedure FieldsOnFormat()
     begin
         if Rec."Line Type" = Rec."Line Type"::Size then
@@ -812,6 +772,7 @@ page 5079311 "BET FN Item Distribution Lines"
     /// <summary>
     /// FieldsOnAfterValidate.
     /// </summary>
+    [Obsolete('#32763 remove currpage.update, there will be no public replacement', '25.0')]
     procedure FieldsOnAfterValidate()
     begin
         CurrPage.Update(true);

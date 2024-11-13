@@ -54,7 +54,7 @@ page 5079248 "BET FN Gratification Lns Subp"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 field("Gratification Amount (LCY)"; Rec."Gratification Amount (LCY)")
@@ -64,7 +64,7 @@ page 5079248 "BET FN Gratification Lns Subp"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 field("Calculated Gratification %"; Rec."Calculated Gratification %")

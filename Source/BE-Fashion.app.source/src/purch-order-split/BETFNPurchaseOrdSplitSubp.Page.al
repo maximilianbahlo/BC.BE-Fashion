@@ -117,11 +117,6 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                     Editable = false;
                     Style = Strong;
                     StyleExpr = true;
-
-                    trigger OnValidate()
-                    begin
-                        //PostValue(Rec,"Variant 1",ValueSet_G[1]);
-                    end;
                 }
                 field(Value1; ValueSet_G[1])
                 {
@@ -804,7 +799,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                         Error(NegativeValuesNotAllowedErr);
 
                     OrderSplitMgt_GC.SaveValueFromMatrix(PurchaseOrderSplitLine_PT, Variant_P, NewValue_P);
-                    CurrPage.Update();
+                    CurrPage.Update(false);
                 end;
         end;
     end;

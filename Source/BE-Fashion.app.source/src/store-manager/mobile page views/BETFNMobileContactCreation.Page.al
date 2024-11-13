@@ -86,7 +86,7 @@ page 5232731 "BET FN Mobile Contact Creation"
 
                         trigger OnDrillDown()
                         begin
-                            CurrPage.Update(true);
+                            CurrPage.SaveRecord();
                             Rec.DisplayMap();
                         end;
                     }

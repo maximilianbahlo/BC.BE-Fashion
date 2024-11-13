@@ -36,9 +36,8 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
                         if GlobalLayout_G then begin
                             if ConfirmManagement.GetResponse(TransferGlobalLayoutQst, false) then begin
                                 Rec.SetLevelLayoutToGlobal(Rec."Planning Document No.");
-                                CurrPage.Update();
-                            end
-                            else
+                                CurrPage.Update(false);
+                            end else
                                 GlobalLayout_G := false;
                         end else
                             if AllControlsEmpty() then

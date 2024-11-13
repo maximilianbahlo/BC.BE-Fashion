@@ -62,7 +62,7 @@ page 5138656 "BET FN Scenario Dimension Line"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 field("Avg. Price"; Rec."Avg. Price")

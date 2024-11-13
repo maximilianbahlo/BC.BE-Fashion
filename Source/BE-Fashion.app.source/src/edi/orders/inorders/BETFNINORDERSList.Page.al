@@ -308,7 +308,6 @@ page 5079460 "BET FN IN ORDERS List"
                         if INORDERSHeader_LT.FindSet(true) then
                             if ConfirmManagement.GetResponse(StrSubstNo(CheckQst, INORDERSHeader_LT.Count(), Rec.TableCaption()), false) then
                                 INORDERSMgt_LC.BatchCheckINORDERS(INORDERSHeader_LT);
-                        CurrPage.Update(false);
 
                         /*statt:
                         if Confirm(Text001_L,false,TABLECAPTION) then begin
@@ -318,8 +317,7 @@ page 5079460 "BET FN IN ORDERS List"
                               INORDERSMgt_LC.CheckINORDERS(INORDERSHeader_LT);
                             until INORDERSHeader_LT.Next() = 0;
                           end;
-                        end;
-                        CurrPage.Update(false);
+                        end;                        
                         */
 
                     end;
@@ -343,7 +341,6 @@ page 5079460 "BET FN IN ORDERS List"
                         if INORDERSHeader_LT.FindSet(true) then
                             if ConfirmManagement.GetResponse(StrSubstNo(CreateSalesOrderQst, INORDERSHeader_LT.Count()), false) then
                                 INORDERSMgt_LC.BatchProcessInORDERS(INORDERSHeader_LT, false);
-                        CurrPage.Update(false);
 
                         /*statt:
                         if Confirm(Text001_L,false,TABLECAPTION) then begin
@@ -354,7 +351,6 @@ page 5079460 "BET FN IN ORDERS List"
                             until INORDERSHeader_LT.Next() = 0;
                           end;
                         end;
-                        CurrPage.Update(false);
                         */
 
                     end;

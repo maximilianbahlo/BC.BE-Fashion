@@ -91,7 +91,7 @@ page 5079374 "BET FN NOS Proposal"
                     begin
                         Numbering(false);
 
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 action("Create NOS Proposal Lines")

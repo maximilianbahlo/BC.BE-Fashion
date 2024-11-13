@@ -101,7 +101,7 @@ page 5407561 "BET FN Price Notif. Entries"
                     BETFNPriceNotifEntry.Reset();
                     CurrPage.SetSelectionFilter(BETFNPriceNotifEntry);
                     BETFNPriceMgt.CompleteOpenSelection(BETFNPriceNotifEntry, true);
-                    CurrPage.Update(true);
+                    CurrPage.Update(false);
                 end;
             }
             action(Open)
@@ -120,7 +120,7 @@ page 5407561 "BET FN Price Notif. Entries"
                     BETFNPriceNotifEntry.Reset();
                     CurrPage.SetSelectionFilter(BETFNPriceNotifEntry);
                     BETFNPriceMgt.CompleteOpenSelection(BETFNPriceNotifEntry, false);
-                    CurrPage.Update(true);
+                    CurrPage.Update(false);
                 end;
             }
         }

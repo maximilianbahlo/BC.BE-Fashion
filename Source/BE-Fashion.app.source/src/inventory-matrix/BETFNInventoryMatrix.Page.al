@@ -506,8 +506,9 @@ page 5079316 "BET FN Inventory Matrix"
                             if ShowKeepInStockQty_G then begin
                                 Rec."Start Date Keep in Stock Qty." := Today();
                                 Rec."Ending Date Keep in Stock Qty." := 0D;
+                                Rec.Modify();
                             end;
-                            CurrPage.Update();
+                            CurrPage.Update(false);
                         end;
                     }
                     group("")
@@ -523,7 +524,7 @@ page 5079316 "BET FN Inventory Matrix"
                             trigger OnValidate()
                             begin
                                 ShowOnPush();
-                                CurrPage.Update();
+                                CurrPage.Update(false);
                             end;
                         }
                         field("End Date Keep in Stock Qty."; Rec."Ending Date Keep in Stock Qty.")
@@ -533,7 +534,7 @@ page 5079316 "BET FN Inventory Matrix"
 
                             trigger OnValidate()
                             begin
-                                CurrPage.Update();
+                                CurrPage.Update(false);
                             end;
                         }
                     }

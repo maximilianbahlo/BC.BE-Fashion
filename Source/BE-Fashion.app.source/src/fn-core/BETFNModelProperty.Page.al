@@ -95,7 +95,7 @@ page 5138708 "BET FN Model Property"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 field("Description 2"; Rec."Description 2")
@@ -268,13 +268,13 @@ page 5138708 "BET FN Model Property"
 
     local procedure PropertyOnAfterValidate()
     begin
-        CurrPage.Update();
         Rec.CalcFields("Description Property");
+        CurrPage.Update(false);
     end;
 
     local procedure ValueOnAfterValidate()
     begin
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 
     local procedure TypeOnFormat()

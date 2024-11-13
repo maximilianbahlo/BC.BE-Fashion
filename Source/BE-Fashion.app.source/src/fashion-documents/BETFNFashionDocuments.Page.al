@@ -190,7 +190,7 @@ page 5138707 "BET FN Fashion Documents"
                     BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 begin
                     BETFNFashionDocumentMgt.UploadFileEx(Rec);
-                    CurrPage.Update();
+                    CurrPage.Update(false);
                 end;
             }
             action(OpenEx)

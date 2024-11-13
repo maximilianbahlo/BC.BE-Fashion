@@ -196,7 +196,7 @@ page 5407827 "BET FN Document Foo Setup Crd"
                     BETFNFashionLayoutMgt: Codeunit "BET FN Fashion Layout Mgt";
                 begin
                     BETFNFashionLayoutMgt.UploadFileEx(Rec);
-                    CurrPage.Update();
+                    CurrPage.Update(false);
                 end;
             }
             action("Delete Footer Picture")
@@ -212,7 +212,7 @@ page 5407827 "BET FN Document Foo Setup Crd"
                     BETFNFashionLayoutMgt: Codeunit "BET FN Fashion Layout Mgt";
                 begin
                     BETFNFashionLayoutMgt.DeleteMedia(Rec);
-                    CurrPage.Update();
+                    CurrPage.Update(false);
                 end;
             }
         }

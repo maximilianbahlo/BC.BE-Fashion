@@ -213,7 +213,6 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                     trigger OnAction()
                     begin
                         Rec.SetStatus(Rec, Rec.Status::Finished);
-                        CurrPage.Update();
                     end;
                 }
                 action("Reset Status")
@@ -226,7 +225,6 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                     begin
                         CurrPage.Editable(true);
                         Rec.SetStatus(Rec, Rec.Status::Open);
-                        CurrPage.Update();
                     end;
                 }
             }

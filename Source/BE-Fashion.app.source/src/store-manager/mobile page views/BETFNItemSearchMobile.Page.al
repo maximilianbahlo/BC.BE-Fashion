@@ -894,7 +894,7 @@ page 5407555 "BET FN Item Search Mobile"
         Rec.Reset();
         Rec.DeleteAll();
         Clear(ItemSearch_GT);
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 
     local procedure CallSearch()

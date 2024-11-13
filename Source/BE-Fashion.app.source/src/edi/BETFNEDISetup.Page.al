@@ -537,11 +537,6 @@ page 5079440 "BET FN EDI Setup"
                     field("Del. Date For. Error C. Arch."; Rec."Del. Date For. Error C. Arch.")
                     {
                         ToolTip = 'Specifies the Date Formular';
-
-                        trigger OnValidate()
-                        begin
-                            CurrPage.Update();
-                        end;
                     }
                     field(CalcDateArchiv_EDIErrorCodes; Rec.CalcDateArchiv_EDIErrorCodes())
                     {
@@ -556,11 +551,6 @@ page 5079440 "BET FN EDI Setup"
                     field("Del. Date For. IN PRICAT Arch."; Rec."Del. Date For. IN PRICAT Arch.")
                     {
                         ToolTip = 'Specifies the Deletion Date for the IN PRICAT-archive.';
-
-                        trigger OnValidate()
-                        begin
-                            CurrPage.Update();
-                        end;
                     }
                     field(CalcDateArchiv_INPRICAT; Rec.CalcDateArchiv_INPRICAT())
                     {
@@ -575,11 +565,6 @@ page 5079440 "BET FN EDI Setup"
                     field("Del. Date For. IN ORDRSP Arch."; Rec."Del. Date For. IN ORDRSP Arch.")
                     {
                         ToolTip = 'Specifies the Deletion Date.';
-
-                        trigger OnValidate()
-                        begin
-                            CurrPage.Update();
-                        end;
                     }
                     field(CalcDateArchiv_INORDRSP; Rec.CalcDateArchiv_INORDRSP())
                     {
@@ -594,11 +579,6 @@ page 5079440 "BET FN EDI Setup"
                     field("Del. Date For. IN DESADV Arch."; Rec."Del. Date For. IN DESADV Arch.")
                     {
                         ToolTip = 'Specifies the Deletion Date.';
-
-                        trigger OnValidate()
-                        begin
-                            CurrPage.Update();
-                        end;
                     }
                     field(CalcDateArchiv_INDESADV; Rec.CalcDateArchiv_INDESADV())
                     {
@@ -613,11 +593,6 @@ page 5079440 "BET FN EDI Setup"
                     field("Del. Date For. IN REMADV Arch."; Rec."Del. Date For. IN REMADV Arch.")
                     {
                         ToolTip = 'Specifies the Deletion Date.';
-
-                        trigger OnValidate()
-                        begin
-                            CurrPage.Update();
-                        end;
                     }
                     field(CalcDateArchiv_INREMADV; Rec.CalcDateArchiv_INREMADV())
                     {
@@ -632,11 +607,6 @@ page 5079440 "BET FN EDI Setup"
                     field("Del. Date For. IN SLSRPT Arch."; Rec."Del. Date For. IN SLSRPT Arch.")
                     {
                         ToolTip = 'Specifies the Deletion Date.';
-
-                        trigger OnValidate()
-                        begin
-                            CurrPage.Update();
-                        end;
                     }
                     field(CalcDateArchiv_INSLSRPT; Rec.CalcDateArchiv_INSLSRPT())
                     {
@@ -651,11 +621,6 @@ page 5079440 "BET FN EDI Setup"
                     field("Del. Date For. IN INVOICE Arch"; Rec."Del. Date For. IN INVOICE Arch")
                     {
                         ToolTip = 'Specifies the Deletion Date.';
-
-                        trigger OnValidate()
-                        begin
-                            CurrPage.Update();
-                        end;
                     }
                     field(CalcDateArchiv_ININVOICE; Rec.CalcDateArchiv_ININVOICE())
                     {
@@ -670,11 +635,6 @@ page 5079440 "BET FN EDI Setup"
                     field("Del. Date For. IN INVRPT Arch."; Rec."Del. Date For. IN INVRPT Arch.")
                     {
                         ToolTip = 'Specifies the Deletion Date.';
-
-                        trigger OnValidate()
-                        begin
-                            CurrPage.Update();
-                        end;
                     }
                     field(CalcDateArchiv_INSINVRPT; Rec.CalcDateArchiv_INSINVRPT())
                     {
@@ -689,11 +649,6 @@ page 5079440 "BET FN EDI Setup"
                     field("Del. Date For. IN ORDERS Arch."; Rec."Del. Date For. IN ORDERS Arch.")
                     {
                         ToolTip = 'Specifies the Deletion Date.';
-
-                        trigger OnValidate()
-                        begin
-                            CurrPage.Update();
-                        end;
                     }
                     field(CalcDateArchiv_INORDERS; Rec.CalcDateArchiv_INORDERS())
                     {

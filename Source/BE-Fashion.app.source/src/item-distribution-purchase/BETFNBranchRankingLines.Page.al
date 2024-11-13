@@ -106,7 +106,7 @@ page 5079278 "BET FN Branch Ranking Lines"
                                 RankingLine_GT.Sequence := RankingLine_GT.Ranking;
                                 RankingLine_GT.Modify();
                             until RankingLine_GT.Next() = 0;
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 separator(Action1117300003)
@@ -133,7 +133,7 @@ page 5079278 "BET FN Branch Ranking Lines"
                                 RankingLine_GT.Sequence := Location_GT."BET FN Sequence";
                                 RankingLine_GT.Modify();
                             until RankingLine_GT.Next() = 0;
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
             }

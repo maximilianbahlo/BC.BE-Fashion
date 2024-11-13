@@ -39,7 +39,7 @@ page 5407797 "BET FN Admeas Prod Rec Txt"
 
                 trigger OnAction()
                 begin
-                    CurrPage.Update();
+                    CurrPage.SaveRecord();
                     Rec.EditTextLines();
                 end;
             }

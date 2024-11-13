@@ -34,11 +34,6 @@ page 5138722 "BET FN Calculation Template"
                 field("Compare Code 1"; Rec."Compare Code 1")
                 {
                     ToolTip = 'Specifies the Compare Code 1.';
-
-                    trigger OnValidate()
-                    begin
-                        CompareCode1OnAfterValidate();
-                    end;
                 }
                 field("Description Calculation 1"; Rec."Description Calculation 1")
                 {
@@ -47,11 +42,6 @@ page 5138722 "BET FN Calculation Template"
                 field("Compare Code 2"; Rec."Compare Code 2")
                 {
                     ToolTip = 'Specifies the Compare Code 2.';
-
-                    trigger OnValidate()
-                    begin
-                        CompareCode2OnAfterValidate();
-                    end;
                 }
                 field("Description Calculation 2"; Rec."Description Calculation 2")
                 {
@@ -60,11 +50,6 @@ page 5138722 "BET FN Calculation Template"
                 field("Compare Code 3"; Rec."Compare Code 3")
                 {
                     ToolTip = 'Specifies the Compare Code 3.';
-
-                    trigger OnValidate()
-                    begin
-                        CompareCode3OnAfterValidate();
-                    end;
                 }
                 field("Description Calculation 3"; Rec."Description Calculation 3")
                 {
@@ -73,11 +58,6 @@ page 5138722 "BET FN Calculation Template"
                 field("Compare Code 4"; Rec."Compare Code 4")
                 {
                     ToolTip = 'Specifies the Compare Code 4.';
-
-                    trigger OnValidate()
-                    begin
-                        CompareCode4OnAfterValidate();
-                    end;
                 }
                 field("Description Calculation 4"; Rec."Description Calculation 4")
                 {
@@ -86,11 +66,6 @@ page 5138722 "BET FN Calculation Template"
                 field("Compare Code 5"; Rec."Compare Code 5")
                 {
                     ToolTip = 'Specifies the Compare Code 5.';
-
-                    trigger OnValidate()
-                    begin
-                        CompareCode5OnAfterValidate();
-                    end;
                 }
                 field("Description Calculation 5"; Rec."Description Calculation 5")
                 {
@@ -119,30 +94,5 @@ page 5138722 "BET FN Calculation Template"
     actions
     {
     }
-
-    local procedure CompareCode1OnAfterValidate()
-    begin
-        CurrPage.Update();
-    end;
-
-    local procedure CompareCode2OnAfterValidate()
-    begin
-        CurrPage.Update();
-    end;
-
-    local procedure CompareCode3OnAfterValidate()
-    begin
-        CurrPage.Update();
-    end;
-
-    local procedure CompareCode4OnAfterValidate()
-    begin
-        CurrPage.Update();
-    end;
-
-    local procedure CompareCode5OnAfterValidate()
-    begin
-        CurrPage.Update();
-    end;
 }
 

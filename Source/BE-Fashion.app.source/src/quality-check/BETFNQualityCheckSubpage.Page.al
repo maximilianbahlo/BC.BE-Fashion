@@ -110,11 +110,6 @@ page 5232672 "BET FN Quality Check Subpage"
                 field("Neg. Adj. Reason Code"; Rec."Neg. Adj. Reason Code")
                 {
                     ToolTip = 'Specifies the Reason Code for posting a negative adjustment.';
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update();
-                    end;
                 }
                 field("Neg. Adj. Reason Descr."; Rec."Neg. Adj. Reason Descr.")
                 {

@@ -211,7 +211,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                     trigger OnValidate()
                     begin
                         SetDifferenceFilter();
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 field("Difference Quantity"; DifferenceQuantity_G)
@@ -224,7 +224,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                     trigger OnValidate()
                     begin
                         SetDifferenceFilter();
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 field("Difference Value"; DifferenceValue_G)
@@ -237,7 +237,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                     trigger OnValidate()
                     begin
                         SetDifferenceFilter();
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 field("Has Difference"; HasDifference_G)

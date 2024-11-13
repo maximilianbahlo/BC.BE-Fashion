@@ -176,8 +176,8 @@ page 5079407 "BET FN Loc Category Attributes"
                 CurrentCategoryCode := '';
         until CurrentCategoryCode = '';
         Rec.Reset();
-        CurrPage.Update(false);
         SortByInheritance();
+        CurrPage.Update(false);
     end;
 
     procedure SaveAttributes(CategoryCode: Code[20])

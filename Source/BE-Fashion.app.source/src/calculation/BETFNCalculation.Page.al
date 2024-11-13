@@ -43,11 +43,6 @@ page 5138673 "BET FN Calculation"
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Season.';
-
-                    trigger OnValidate()
-                    begin
-                        SeasonOnAfterValidate();
-                    end;
                 }
                 field("Season Description"; Rec."Season Description")
                 {
@@ -204,10 +199,6 @@ page 5138673 "BET FN Calculation"
                             ApplicationArea = All;
                             ToolTip = 'Specifies the Compare Type.';
 
-                            trigger OnValidate()
-                            begin
-                                CompareTypeOnAfterValidate();
-                            end;
                         }
                         field("Base Amount Source"; Rec."Base Amount Source")
                         {
@@ -719,17 +710,6 @@ page 5138673 "BET FN Calculation"
     local procedure ItemNoOnAfterValidate()
     begin
         SetTextValues();
-        CurrPage.Update();
-    end;
-
-    local procedure SeasonOnAfterValidate()
-    begin
-        CurrPage.Update();
-    end;
-
-    local procedure CompareTypeOnAfterValidate()
-    begin
-        CurrPage.Update();
     end;
 
     local procedure UpdateUserDisplayName()

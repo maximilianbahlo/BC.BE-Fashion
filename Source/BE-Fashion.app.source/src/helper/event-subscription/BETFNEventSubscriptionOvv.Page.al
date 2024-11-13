@@ -112,7 +112,7 @@ page 5079203 "BET FN Event Subscription Ovv"
                 trigger OnAction()
                 begin
                     Rec.Create(Rec);
-                    CurrPage.Update();
+                    CurrPage.Update(false);
                 end;
             }
         }

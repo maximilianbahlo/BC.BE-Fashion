@@ -161,7 +161,7 @@ page 5594123 "BET FN Restacking Inbound Sub"
                     RestackingMgt_LC: Codeunit "BET FN Restacking Mgt.";
                 begin
                     RestackingMgt_LC.SplitInboundQty(Rec);
-                    CurrPage.Update();
+                    CurrPage.Update(false);
                 end;
             }
             action(ChangeToLocation)
@@ -175,7 +175,7 @@ page 5594123 "BET FN Restacking Inbound Sub"
                     RestackingMgt_LC: Codeunit "BET FN Restacking Mgt.";
                 begin
                     RestackingMgt_LC.ChangeInboundLocation(Rec);
-                    CurrPage.Update();
+                    CurrPage.Update(false);
                 end;
             }
         }

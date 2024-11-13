@@ -56,7 +56,7 @@ page 5079214 "BET FN Vendor Colours"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update(true);
+                        Rec.CalcFields("Statistic Colour Description");
                     end;
                 }
                 field("Statistic Colour Description"; Rec."Statistic Colour Description")

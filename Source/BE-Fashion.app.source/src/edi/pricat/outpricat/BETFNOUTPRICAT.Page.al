@@ -183,9 +183,4 @@ page 5079453 "BET FN OUT PRICAT"
             }
         }
     }
-
-    trigger OnDeleteRecord(): Boolean
-    begin
-        CurrPage.Update();
-    end;
 }

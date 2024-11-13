@@ -414,7 +414,7 @@ page 5232719 "BET FN PickgPrpsl CustOrd Subp"
 
     local procedure BlockAllocationOnAfterValidate()
     begin
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 
     [Obsolete('#33541 Will be removed, because of no references.', '24.4')]

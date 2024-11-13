@@ -268,7 +268,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
                 TempLine_GTT.Copy(NewLine_LT);
                 TempLine_GTT.Insert();
             until NewLine_LT.Next() = 0;
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 
     /// <summary>
@@ -308,7 +308,7 @@ page 5138635 "BET FN OTB Statistic Subpage"
         LevelControl2Visible_G := LevelText_G[2] <> '';
         LevelControl3Visible_G := LevelText_G[3] <> '';
         LevelControl4Visible_G := LevelText_G[4] <> '';
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 
     /// <summary>

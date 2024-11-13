@@ -40,7 +40,7 @@ page 5594100 "BET FN Pull Back"
                     Enabled = Rec."Document Type" = Rec."Document Type"::"Pull back-to Location";
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 field(PullBackToLocationName; Rec."Pull Back to Location Name")
@@ -63,11 +63,6 @@ page 5594100 "BET FN Pull Back"
                 {
                     ShowMandatory = true;
                     ToolTip = 'Specifies the Return Reason Code.';
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update();
-                    end;
                 }
                 field(ReturnReasonDescription; Rec."Return Reason Description")
                 {

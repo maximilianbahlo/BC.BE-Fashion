@@ -107,9 +107,10 @@ pageextension 5407705 "BET FN IC Inbox Transacs Ext" extends "IC Inbox Transacti
                 var
                     ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
                 begin
+                    CurrPage.SaveRecord();
                     Clear(ICPostingMgt_LC);
                     ICPostingMgt_LC.Run(Rec);
-                    CurrPage.Update(true);
+                    CurrPage.Update(false);
                 end;
             }
         }

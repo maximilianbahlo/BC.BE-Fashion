@@ -826,7 +826,7 @@ page 5232545 "BET FN Item Availability Mtx"
         TempWholeSaleAvailability_GTT.Reset();
         TempWholeSaleAvailability_GTT.DeleteAll();
 
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 
     procedure IsRed(FieldValue_P: Code[10]): Boolean

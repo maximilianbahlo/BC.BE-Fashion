@@ -83,7 +83,7 @@ page 5079351 "BET FN Stock Depr Item Cat Prd"
 
     local procedure Depreciation37OnAfterValidate()
     begin
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 }
 

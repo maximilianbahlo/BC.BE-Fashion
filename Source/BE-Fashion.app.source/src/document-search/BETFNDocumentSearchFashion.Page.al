@@ -442,7 +442,7 @@ page 5407525 "BET FN Document Search Fashion"
         TempDocumentSearch_GTT.DeleteAll();
         TempDocumentSearch_GTT.Init();
         Rec.Reset();
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 
     local procedure CallSearch()

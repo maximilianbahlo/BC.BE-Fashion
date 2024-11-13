@@ -633,7 +633,7 @@ page 5407520 "BET FN Item Search"
         Rec.Reset();
         Rec.DeleteAll();
         Clear(ItemSearch_GT);
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 
     local procedure CallSearch()

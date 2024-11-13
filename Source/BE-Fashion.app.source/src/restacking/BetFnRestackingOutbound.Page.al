@@ -229,7 +229,7 @@ page 5594115 "BET FN Restacking Outbound"
             Rec.SetRange("To Ignore", false)
         else
             Rec.SetRange("To Ignore");
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 
     procedure SetOnlyRelevant()

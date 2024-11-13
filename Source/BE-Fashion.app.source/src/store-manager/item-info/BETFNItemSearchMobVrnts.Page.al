@@ -215,7 +215,7 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
             end;
         end else
             Rec.SetRange("Item No.", '');
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 
     [Obsolete('# Pending removal - procedure will be removed in future updates', '22.2')] //TODO ticket no.

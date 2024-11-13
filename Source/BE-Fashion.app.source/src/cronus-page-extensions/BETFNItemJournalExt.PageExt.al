@@ -190,7 +190,7 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
                         Clear(Barcode_G);
                         Cancel_G := false;
 
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 field("BET FN Cancel"; Cancel_G)

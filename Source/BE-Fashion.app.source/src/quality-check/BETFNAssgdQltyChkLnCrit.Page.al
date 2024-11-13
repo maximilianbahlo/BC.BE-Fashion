@@ -60,11 +60,6 @@ page 5232677 "BET FN Assgd Qlty Chk Ln Crit"
                 field("Check not o.k."; Rec."Check not o.k.")
                 {
                     ToolTip = 'Specifies if the check is not ok.';
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update();
-                    end;
                 }
                 field(Checked; Rec.Checked)
                 {
@@ -89,11 +84,6 @@ page 5232677 "BET FN Assgd Qlty Chk Ln Crit"
                 field("Measured By Code"; Rec."Measured By Code")
                 {
                     ToolTip = 'Specifies the Measured By Code.';
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update();
-                    end;
                 }
                 field("Measured by Name"; Rec."Measured by Name")
                 {
@@ -102,11 +92,6 @@ page 5232677 "BET FN Assgd Qlty Chk Ln Crit"
                 field("Approved By Code"; Rec."Approved By Code")
                 {
                     ToolTip = 'Specifies the Approved By Code.';
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update();
-                    end;
                 }
                 field("Approved By Name"; Rec."Approved By Name")
                 {

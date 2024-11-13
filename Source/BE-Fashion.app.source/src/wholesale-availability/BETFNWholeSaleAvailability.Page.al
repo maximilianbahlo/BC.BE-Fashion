@@ -472,7 +472,6 @@ page 5079307 "BET FN Whole Sale Availability"
                     MitPlanAnzeigeEnable := false;
                     Changes();
                     CurrPage.Subform.Page.ShowColumn(0);
-                    //CurrPage.Update();
                 end;
             AnalysType_G::Availability:
                 begin
@@ -480,7 +479,6 @@ page 5079307 "BET FN Whole Sale Availability"
                     MitPlanAnzeigeEnable := true;
                     GetAvailability();
                     CurrPage.Subform.Page.ShowColumn(1);
-                    //CurrPage.Update();
                 end;
             AnalysType_G::TheoInventory:
                 begin
@@ -488,7 +486,6 @@ page 5079307 "BET FN Whole Sale Availability"
                     NurNegativeWaehlenEnable := true;
                     MitPlanAnzeigeEnable := false;
                     CurrPage.Subform.Page.ShowColumn(2);
-                    //CurrPage.Update();
                 end;
             AnalysType_G::SalesOrder:
                 begin
@@ -496,7 +493,6 @@ page 5079307 "BET FN Whole Sale Availability"
                     MitPlanAnzeigeEnable := false;
                     Orders();
                     CurrPage.Subform.Page.ShowColumn(3);
-                    //CurrPage.Update();
                 end;
             AnalysType_G::Order:
                 begin
@@ -508,7 +504,6 @@ page 5079307 "BET FN Whole Sale Availability"
                         CurrPage.Subform.Page.ShowColumn(3)
                     else
                         CurrPage.Subform.Page.ShowColumn(4);
-                    //CurrPage.Update();
                 end;
         end;
     end;
@@ -1943,7 +1938,6 @@ page 5079307 "BET FN Whole Sale Availability"
     local procedure LocationFilterGOnAfterValidate()
     begin
         Calculate();
-        //CurrPage.Update();
     end;
 
     local procedure CurrentSeasonGOnAfterValidate()
@@ -1962,7 +1956,6 @@ page 5079307 "BET FN Whole Sale Availability"
         TheoreticalInventory();
         NurNegativeWaehlenEnable := true;
         CurrPage.Subform.Page.ShowColumn(2);
-        //CurrPage.Update();
     end;
 
     local procedure WithPlanGOnPush()
@@ -1971,7 +1964,6 @@ page 5079307 "BET FN Whole Sale Availability"
         MitPlanAnzeigeEnable := true;
         GetAvailability();
         CurrPage.Subform.Page.ShowColumn(1);
-        //CurrPage.Update();
     end;
 
     local procedure SalesOrderAnalysTypeGOnPush()

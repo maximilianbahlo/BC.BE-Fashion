@@ -642,7 +642,7 @@ page 5407564 "BET FN Mobile Inv Matrix Subp"
         Rec.Reset();
         if not Rec.IsEmpty() then begin
             Rec.DeleteAll();
-            CurrPage.Update();
+            CurrPage.Update(false);
         end;
     end;
 

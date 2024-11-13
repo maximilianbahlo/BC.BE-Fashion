@@ -392,7 +392,6 @@ page 5079458 "BET FN IN ORDERS"
                         CurrPage.SetSelectionFilter(INORDERSHeader_LT);
                         if ConfirmManagement.GetResponse(StrSubstNo(CheckQst, Rec.TableCaption(), Rec."No."), false) then
                             INORDERSMgt_LC.BatchCheckINORDERS(INORDERSHeader_LT);
-                        CurrPage.Update(false);
                     end;
                 }
                 action("&Process IN ORDERS")

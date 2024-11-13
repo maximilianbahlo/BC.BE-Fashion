@@ -606,7 +606,7 @@ page 5407685 "BET FN Scan Check Brick"
                     ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
                 begin
                     ScanCheckMgt_LC.StartCompleteConfirmation(ScanCheckHeader_GT, true);
-                    CurrPage.Update();
+                    CurrPage.Update(false);
                 end;
             }
             action(FinishScan)
@@ -639,7 +639,7 @@ page 5407685 "BET FN Scan Check Brick"
                 begin
                     Clear(ScanCheckMgt);
                     ScanCheckMgt.ReOpenScanCheck(ScanCheckHeader_GT, true);
-                    CurrPage.Update();
+                    CurrPage.Update(false);
                 end;
             }
             action(ApproveDoc)
@@ -835,7 +835,7 @@ page 5407685 "BET FN Scan Check Brick"
         Rec.FilterGroup(0);
         LineView_G := LineType_P;
         if Update_P then
-            CurrPage.Update();
+            CurrPage.Update(false);
     end;
 
     local procedure FilterDifferences(FilterDifference_P: Boolean)
@@ -848,7 +848,7 @@ page 5407685 "BET FN Scan Check Brick"
         Rec.FilterGroup(0);
         ShowDifferenceFct_G := not FilterDifference_P and not OnlyRecQty_G;
         ShowAllFct_G := FilterDifference_P and not OnlyRecQty_G;
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 
     local procedure SetVisibility(SourceType_P: Integer)
@@ -876,7 +876,7 @@ page 5407685 "BET FN Scan Check Brick"
         SetVisibility(SourceType_P);
         ShowDifferenceFct_G := not OnlyRecQty_G;
         ShowAllFct_G := false;
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 
     procedure UpdateSubPage()

@@ -67,7 +67,7 @@ page 5232680 "BET FN Quality Check Comments"
                     QualityCheckCommentLine_LT.SetFilter("No.", Rec.GetFilter("No."));
                     QualityCheckCommentLine_LT.SetFilter("Document Line No.", Rec.GetFilter("Document Line No."));
                     Rec.SalesCommentLineEditor(QualityCheckCommentLine_LT);
-                    CurrPage.Update();
+                    CurrPage.Update(false);
                 end;
             }
         }

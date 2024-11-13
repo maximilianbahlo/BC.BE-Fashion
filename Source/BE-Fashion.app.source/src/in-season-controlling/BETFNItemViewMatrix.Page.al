@@ -1153,19 +1153,6 @@ page 5232687 "BET FN Item View Matrix"
                 Clear(ControllingMatrixMgt_GC);
 
                 CallMatrixCreation();
-                //STATT:
-                /*
-                if Created_G then
-                  SaveRecords;
-
-                Created_G := ControllingMatrixMgt_GC.CreateMatrix(Rec);
-
-                EntriesModified_G := false;
-                Reset();
-                UpdateReductionAmount;
-
-                CurrPage.Update(false);
-                */
             end;
 
     end;

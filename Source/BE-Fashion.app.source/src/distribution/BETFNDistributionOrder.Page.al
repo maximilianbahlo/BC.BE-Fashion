@@ -186,7 +186,7 @@ page 5079293 "BET FN Distribution Order"
                             Rec."Item Allocation Type"::Lot:
                                 Rec.CreateDistributionTypeLot(Rec);
                         end;
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 action("Create Orders")

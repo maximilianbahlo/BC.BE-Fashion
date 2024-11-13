@@ -93,7 +93,7 @@ page 5079252 "BET FN Price Mgt"
                         if Barcode_G <> '' then
                             BarcodeScanMgt_LC.InsertPriceMgtDetailLineFromScanfield(Rec, Barcode_G);
 
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 field("Price Correction"; Rec."Price Correction")

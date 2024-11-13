@@ -69,10 +69,11 @@ pageextension 5407721 "BET FN Assembly Order Subp Ext" extends "Physical Invento
 
                 trigger OnAction()
                 var
+                    PhysInvtOrderLine: Record "Phys. Invt. Order Line";
                     BETFNPhysInvtOrdLnFunc: Codeunit "BET FN Phys Invt Ord Ln Func";
                 begin
-                    CurrPage.SetSelectionFilter(Rec);
-                    BETFNPhysInvtOrdLnFunc.ResetOnRecordingLinesSelection(Rec);
+                    CurrPage.SetSelectionFilter(PhysInvtOrderLine);
+                    BETFNPhysInvtOrdLnFunc.ResetOnRecordingLinesSelection(PhysInvtOrderLine);
                     CurrPage.Update(false);
                 end;
             }

@@ -59,7 +59,7 @@ page 5079310 "BET FN Item Distribution"
 
                         trigger OnValidate()
                         begin
-                            CurrPage.Update();
+                            CurrPage.Update(false);
                         end;
                     }
                     field("Colour Description"; Rec."Colour Description")
@@ -91,7 +91,7 @@ page 5079310 "BET FN Item Distribution"
 
                         trigger OnValidate()
                         begin
-                            CurrPage.Update(true);
+                            CurrPage.Update(false);
                         end;
                     }
                     field("Distribution Option"; Rec."Distribution Option")
@@ -125,7 +125,7 @@ page 5079310 "BET FN Item Distribution"
 
                         trigger OnValidate()
                         begin
-                            CurrPage.Update();
+                            CurrPage.Update(false);
                         end;
                     }
                 }

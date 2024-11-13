@@ -116,11 +116,6 @@ page 5232593 "BET FN Item Requests"
                 ToolTip = 'Set up all the prerequisites and choices for the item requests.';
                 Image = Setup;
                 RunObject = page "BET FN Item Request Setup";
-
-                trigger OnAction()
-                begin
-                    CurrPage.Update();
-                end;
             }
             action(ContactCard)
             {

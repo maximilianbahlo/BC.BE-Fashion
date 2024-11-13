@@ -52,7 +52,7 @@ page 5232717 "BET FN Picking Proposal"
                     trigger OnValidate()
                     begin
                         SetVisibleSubform();
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 field("Whs. Shipments for User"; Rec."Whs. Shipments for User")
@@ -210,7 +210,7 @@ page 5232717 "BET FN Picking Proposal"
                             PickingProposalPreselection_LR.SetPickPropHeader(Rec);
                             PickingProposalPreselection_LR.RunModal();
                         end;
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 separator(Action1119402001)

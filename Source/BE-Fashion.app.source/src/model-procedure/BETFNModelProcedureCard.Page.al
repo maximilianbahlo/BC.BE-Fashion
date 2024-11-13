@@ -301,6 +301,7 @@ page 5138687 "BET FN Model Procedure Card"
                     Var3Editable := true;
                     Var4Editable := true;
                     Rec.Quantity := 1;
+                    Rec.Modify();
                 end;
             QtyType_G::"Pro Farbe eine Variante":
                 begin
@@ -313,6 +314,7 @@ page 5138687 "BET FN Model Procedure Card"
                     Rec."Size Run" := '';
                     Rec.Size := '';
                     Rec.Quantity := 1;
+                    Rec.Modify();
                 end;
             QtyType_G::"Alle Varianten":
                 begin
@@ -325,9 +327,10 @@ page 5138687 "BET FN Model Procedure Card"
                     Rec."Size Run" := '';
                     Rec.Size := '';
                     Rec.Quantity := 1;
+                    Rec.Modify();
                 end;
         end;
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 
     local procedure EineVarianteQtyTypeGOnAfterVal()

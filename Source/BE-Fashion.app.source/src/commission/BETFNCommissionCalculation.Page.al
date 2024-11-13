@@ -30,11 +30,6 @@ page 5079328 "BET FN Commission Calculation"
                 {
                     ToolTip = 'Specifies the Agent No.';
                     Editable = Editable_G;
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update();
-                    end;
                 }
                 field("Agent Name"; Rec."Agent Name")
                 {
@@ -54,11 +49,6 @@ page 5079328 "BET FN Commission Calculation"
                 {
                     ToolTip = 'Specifies the Status.';
                     Editable = false;
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update();
-                    end;
                 }
                 field("Only Paid Documents"; Rec."Only Paid Documents")
                 {
@@ -151,11 +141,13 @@ page 5079328 "BET FN Commission Calculation"
                         Rec.TestField("Agent No.");
                         Rec.TestField(Status, Rec.Status::open);
 
+                        CurrPage.SaveRecord();
+
                         CommissionHeader_LT.Reset();
                         CommissionHeader_LT.SetRange("No.", Rec."No.");
                         CommissionCalculation_LR.SetTableView(CommissionHeader_LT);
                         CommissionCalculation_LR.RunModal();
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 action(Release)
@@ -197,9 +189,11 @@ page 5079328 "BET FN Commission Calculation"
                         if not ConfirmManagement.GetResponse(RefreshCommissionQst, false) then
                             exit;
 
+                        CurrPage.SaveRecord();
+
                         Clear(CommissionMgt_LC);
                         CommissionMgt_LC.RecalculationCommCalcLines(Rec);
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 action("Commission Comparsion with G/L")
@@ -212,9 +206,10 @@ page 5079328 "BET FN Commission Calculation"
                     var
                         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
                     begin
+                        CurrPage.SaveRecord();
                         Clear(CommissionMgt_LC);
                         CommissionMgt_LC.TestPayments(Rec);
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 action("Create Account Document")
@@ -228,6 +223,8 @@ page 5079328 "BET FN Commission Calculation"
                         Agent_LT: Record "BET FN Agent";
                         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
                     begin
+                        CurrPage.SaveRecord();
+
                         Clear(CommissionMgt_LC);
 
                         Agent_LT.Get(Rec."Agent No.");
@@ -237,7 +234,7 @@ page 5079328 "BET FN Commission Calculation"
                             Agent_LT."Accounting Type"::"Purchase Invoice":
                                 CommissionMgt_LC.CreatePurchInvFromComDoc(Rec);
                         end;
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 action("Delete unpaid lines")

@@ -92,7 +92,7 @@ page 5079358 "BET FN Stock Item Cat Seas"
 
     local procedure Depreciation37OnAfterValidate()
     begin
-        CurrPage.Update();
+        CurrPage.Update(false);
     end;
 }
 

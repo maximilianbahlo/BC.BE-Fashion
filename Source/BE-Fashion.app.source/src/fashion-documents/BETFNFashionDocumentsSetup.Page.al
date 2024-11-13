@@ -28,7 +28,7 @@ page 5079272 "BET FN Fashion Documents Setup"
 
                         trigger OnValidate()
                         begin
-                            CurrPage.Update();
+                            Rec.CalcFields("Source Table Name");
                         end;
                     }
                     field("Source Table Name"; Rec."Source Table Name")

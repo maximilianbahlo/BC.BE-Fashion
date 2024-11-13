@@ -30,11 +30,6 @@ page 5407792 "BET FN Agencies Assigned"
                 field("Agency No."; Rec."Agency No.")
                 {
                     ToolTip = 'Specifies the Agency No.';
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update();
-                    end;
                 }
                 field("Agency Name"; Rec."Agency Name")
                 {

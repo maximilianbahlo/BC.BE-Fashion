@@ -209,7 +209,7 @@ page 5232638 "BET FN Advanced Text Mgt"
                     CurrPage.SaveRecord();
                     if Rec."Entry No." = 0 then begin //Page ist noch im Insert-Modus, DS noch nicht gespeichert -> erzwingen
                         Rec."Starting Date" := Today();
-                        CurrPage.Update(true);
+                        CurrPage.SaveRecord();
                     end;
                     Commit();
                     Rec.EditTextLines();

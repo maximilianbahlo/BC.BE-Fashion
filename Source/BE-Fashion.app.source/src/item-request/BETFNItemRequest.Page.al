@@ -84,19 +84,13 @@ page 5232591 "BET FN Item Request"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
                 field("Salesperson Code"; Rec."Salesperson Code")
                 {
                     ToolTip = 'Specifies the salesperson who created the item request.';
                     ShowMandatory = SalespersonIsMandatory;
-
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update();
-                    end;
                 }
 
                 field(IsNewContact; Rec."Is New Contact")
@@ -107,7 +101,7 @@ page 5232591 "BET FN Item Request"
                     trigger OnValidate()
                     begin
                         ContactFieldsMgt();
-                        CurrPage.Update();
+                        CurrPage.Update(false);
                     end;
                 }
 
@@ -436,7 +430,7 @@ page 5232591 "BET FN Item Request"
                     BETFNItemRequestMgt: Codeunit "BET FN Item Request Mgt";
                 begin
                     BETFNItemRequestMgt.OpenMatrixFromItemRequestHeader(Rec);
-                    CurrPage.Update();
+                    CurrPage.Update(false);
                 end;
             }
             action("Create Transfer Orders")
@@ -480,7 +474,7 @@ page 5232591 "BET FN Item Request"
                     BETFNReleaseItemRequest: Codeunit "BET FN Release Item Request";
                 begin
                     BETFNReleaseItemRequest.Reopen(Rec);
-                    CurrPage.Update();
+                    CurrPage.Update(false);
                 end;
             }
             action("Archive Document manually")

@@ -26,12 +26,6 @@ page 5079403 "BET FN Loc Attr Categories"
                     StyleExpr = StyleTxt;
                     ToolTip = 'Specifies the code for the location category.';
                     Editable = false;
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update(false);
-                        CurrPage."BET FN Location Attr Factbox".Page.LoadCategoryAttributesData(Rec.Code);
-                    end;
                 }
                 field(Description; Rec.Description)
                 {

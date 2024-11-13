@@ -41,11 +41,6 @@ page 5138703 "BET FN Admeasurement Tmplt Ln"
                 field("Admeasurement Code"; Rec."Admeasurement Code")
                 {
                     ToolTip = 'Specifies the Admeasurement Code.';
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update(true);
-                    end;
                 }
                 field("Admeasurement Description"; Rec."Admeasurement Description")
                 {

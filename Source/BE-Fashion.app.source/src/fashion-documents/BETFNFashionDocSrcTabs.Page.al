@@ -22,7 +22,7 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
 
                     trigger OnValidate()
                     begin
-                        CurrPage.Update();
+                        Rec.CalcFields("Source Table Name");
                     end;
                 }
                 field("Source Table Name"; Rec."Source Table Name")

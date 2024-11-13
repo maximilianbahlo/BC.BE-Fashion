@@ -436,7 +436,6 @@ page 5138680 "BET FN Colour Position Matrix"
                             ColourText_L := SourcFieldRef.Value();
                             SourcFieldRef.Value := GetMaterial(CopyStr(Code_L, 1, 10), CopyStr(ColourText_L, 1, 35));
                             SourcRecRef.Modify();
-                            CurrPage.Update();
                         end;
                     end;
                 SourcRec_PT."Line Type"::Code:
