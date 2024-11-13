@@ -1380,6 +1380,52 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('Be-Fashion-30818-TransferINORDERSLineArchive-20240313');
     end;
+
+    /// <summary>
+    /// Moves table data.
+    /// </summary>
+    [Obsolete('#32422: procedure is not needed anymore because of the new feature.', '25.0')]
+    procedure BETFNEDIItemCategoryConvUpgrade()
+    var
+        BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv";
+        BETFNEDIItemCtgryConvUpd: Record "BET FN EDI Item Category Con";
+    begin
+        Error('');
+#pragma warning disable AA0136
+        if BETFNEDIItemCategoryConv.FindSet(true) then
+            repeat
+                if not BETFNEDIItemCtgryConvUpd.Get(BETFNEDIItemCategoryConv."Vendor No. internal", BETFNEDIItemCategoryConv."Vendor Item Category Code", BETFNEDIItemCategoryConv."BTE Item Category Code", BETFNEDIItemCategoryConv."MODA Item Category Code") then begin
+                    BETFNEDIItemCtgryConvUpd.Init();
+                    BETFNEDIItemCtgryConvUpd."Vendor No. internal" := BETFNEDIItemCategoryConv."Vendor No. internal";
+                    BETFNEDIItemCtgryConvUpd."Vendor Item Category Code" := BETFNEDIItemCategoryConv."Vendor Item Category Code";
+                    BETFNEDIItemCtgryConvUpd."BTE Item Category Code" := BETFNEDIItemCategoryConv."BTE Item Category Code";
+                    BETFNEDIItemCtgryConvUpd."MODA Item Category Code" := BETFNEDIItemCategoryConv."MODA Item Category Code";
+                    BETFNEDIItemCtgryConvUpd."Item Category Code" := BETFNEDIItemCategoryConv."Item Category Code";
+                    BETFNEDIItemCtgryConvUpd."BTE Item Category Text" := BETFNEDIItemCategoryConv."BTE Item Category Text";
+                    BETFNEDIItemCtgryConvUpd."BTE Standard Item Category" := BETFNEDIItemCategoryConv."BTE Standard Item Category";
+                    BETFNEDIItemCtgryConvUpd."Vendor Name" := BETFNEDIItemCategoryConv."Vendor Name";
+                    BETFNEDIItemCtgryConvUpd."Creation Date" := BETFNEDIItemCategoryConv."Creation Date";
+                    BETFNEDIItemCtgryConvUpd."EDI Partner Code" := BETFNEDIItemCategoryConv."EDI Partner Code";
+                    BETFNEDIItemCtgryConvUpd.Insert(true)
+                end else begin
+                    BETFNEDIItemCtgryConvUpd."Vendor No. internal" := BETFNEDIItemCategoryConv."Vendor No. internal";
+                    BETFNEDIItemCtgryConvUpd."Vendor Item Category Code" := BETFNEDIItemCategoryConv."Vendor Item Category Code";
+                    BETFNEDIItemCtgryConvUpd."BTE Item Category Code" := BETFNEDIItemCategoryConv."BTE Item Category Code";
+                    BETFNEDIItemCtgryConvUpd."MODA Item Category Code" := BETFNEDIItemCategoryConv."MODA Item Category Code";
+                    BETFNEDIItemCtgryConvUpd."Item Category Code" := BETFNEDIItemCategoryConv."Item Category Code";
+                    BETFNEDIItemCtgryConvUpd."BTE Item Category Text" := BETFNEDIItemCategoryConv."BTE Item Category Text";
+                    BETFNEDIItemCtgryConvUpd."BTE Standard Item Category" := BETFNEDIItemCategoryConv."BTE Standard Item Category";
+                    BETFNEDIItemCtgryConvUpd."Vendor Name" := BETFNEDIItemCategoryConv."Vendor Name";
+                    BETFNEDIItemCtgryConvUpd."Creation Date" := BETFNEDIItemCategoryConv."Creation Date";
+                    BETFNEDIItemCtgryConvUpd."EDI Partner Code" := BETFNEDIItemCategoryConv."EDI Partner Code";
+                    BETFNEDIItemCtgryConvUpd.MODIFY();
+                end;
+            until BETFNEDIItemCategoryConv.Next() = 0;
+#pragma warning restore AA0136            
+    end;
+
+
+    // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
     #endregion edi
 
     #region Package Archive

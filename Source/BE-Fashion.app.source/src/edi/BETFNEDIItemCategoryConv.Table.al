@@ -9,6 +9,10 @@ table 5079443 "BET FN EDI Item Category Conv"
     // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
     // beterna CLI 09.12.2018 - Feld 33 Product Group Code im Zuge Upgrade auf BC130 gelöscht, Code angepasst
 
+    ObsoleteState = Pending;
+    ObsoleteReason = '#32422 Table will be replaced by "BET FN EDI Item Category Con"';
+    ObsoleteTag = '25.0';
+
     Caption = 'EDI Item Category Conversion';
     DataClassification = CustomerContent;
 

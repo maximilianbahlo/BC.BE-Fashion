@@ -20,9 +20,20 @@ page 5407763 "BET FN EDI Unmapped Info"
                 {
                     ToolTip = 'Specifies the number of Unmapped Item Categories.';
                     Caption = 'Unmapped Item Categories';
+#pragma warning disable AL0432                    
                     LookupPageId = "BET FN EDI Item Category Conv";
-                    TableRelation = "BET FN EDI Item Category Conv" where("Vendor No. internal" = field("Source No."),
+                    TableRelation = "BET FN EDI Item Category Conv" where("Vendor No. internal" = field("Source No."), "Item Category Code" = const(''));
+#pragma warning restore AL0432
+                    Visible = not this.EDIFieldsVisibility;
+                }
+                field("Unmapped Item Category 2"; UnmappedItemCategory_G)
+                {
+                    ToolTip = 'Specifies the number of Unmapped Item Categories.';
+                    Caption = 'Unmapped Item Categories';
+                    LookupPageId = "BET FN EDI Item Category Con";
+                    TableRelation = "BET FN EDI Item Category Con" where("Vendor No. internal" = field("Source No."),
                                                                           "Item Category Code" = const(''));
+                    Visible = this.EDIFieldsVisibility;
                 }
                 field("Unmapped Sizes"; UnmappedSizes_G)
                 {
@@ -65,6 +76,8 @@ page 5407763 "BET FN EDI Unmapped Info"
     }
 
     trigger OnAfterGetRecord()
+    var
+        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mgt";
     begin
         Clear(UnmappedItemCategory_G);
         Clear(UnmappedSizes_G);
@@ -82,6 +95,10 @@ page 5407763 "BET FN EDI Unmapped Info"
 
         if Rec."Source Type" = Rec."Source Type"::Vendor then
             CalcValues();
+
+        this.EDIFieldsVisibility := false;
+        if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() then
+            this.EDIFieldsVisibility := true;
     end;
 
     var
@@ -98,21 +115,33 @@ page 5407763 "BET FN EDI Unmapped Info"
         UnmappedSeasons_G: Integer;
         UnmappedSizes_G: Integer;
         UnmappedSleeveLengths_G: Integer;
+        EDIFieldsVisibility: Boolean;
 
     procedure CalcValues()
     var
         EDIBrandConversion_LT: Record "BET FN EDI Brand Conversion";
         EDIColourConversion_LT: Record "BET FN EDI Colour Conversion";
-        EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Conv";
+#pragma warning disable AL0432
+        EDIItemCategoryConversion: Record "BET FN EDI Item Category Conv";
+#pragma warning restore AL0432
+        EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Con";
         EDISeasonConversion_LT: Record "BET FN EDI Season Conversion";
         EDISizeConversion_LT: Record "BET FN EDI Size Conversion";
+        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mgt";
     begin
-
-        EDIItemCategoryConversion_LT.Reset();
-        EDIItemCategoryConversion_LT.SetRange("Vendor No. internal", Rec."Source No.");
-        EDIItemCategoryConversion_LT.SetFilter("Item Category Code", '%1', '');
-        if not EDIItemCategoryConversion_LT.IsEmpty() then
-            UnmappedItemCategory_G := EDIItemCategoryConversion_LT.Count();
+        if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() then begin
+            EDIItemCategoryConversion_LT.Reset();
+            EDIItemCategoryConversion_LT.SetRange("Vendor No. internal", Rec."Source No.");
+            EDIItemCategoryConversion_LT.SetFilter("Item Category Code", '%1', '');
+            if not EDIItemCategoryConversion_LT.IsEmpty() then
+                UnmappedItemCategory_G := EDIItemCategoryConversion_LT.Count();
+        end else begin
+            EDIItemCategoryConversion.Reset();
+            EDIItemCategoryConversion.SetRange("Vendor No. internal", Rec."Source No.");
+            EDIItemCategoryConversion.SetFilter("Item Category Code", '%1', '');
+            if not EDIItemCategoryConversion.IsEmpty() then
+                UnmappedItemCategory_G := EDIItemCategoryConversion.Count();
+        end;
 
         EDISizeConversion_LT.Reset();
         EDISizeConversion_LT.SetRange("Vendor No. internal", Rec."Source No.");

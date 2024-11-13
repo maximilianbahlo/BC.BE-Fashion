@@ -240,6 +240,20 @@ page 5079450 "BET FN IN PRICAT"
                     RunObject = page "BET FN EDI Item Category Conv";
                     RunPageView = sorting("Vendor No. internal", "Vendor Item Category Code", "BTE Item Category Code", "MODA Item Category Code");
                     ShortcutKey = 'Ctrl+3';
+                    Visible = not ItemCategoryNewActionVisible;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#32422: replaced by action &Item Categories New';
+                    ObsoleteTag = '25.0';
+                }
+                action("&Item Categories New")
+                {
+                    Caption = 'Item Categories';
+                    ToolTip = 'Item Categories';
+                    Image = ItemGroup;
+                    RunObject = page "BET FN EDI Item Category Con";
+                    RunPageView = sorting("Vendor No. internal", "Vendor Item Category Code", "BTE Item Category Code", "MODA Item Category Code");
+                    ShortcutKey = 'Ctrl+3';
+                    Visible = ItemCategoryNewActionVisible;
                 }
                 action("&Sizes")
                 {
@@ -320,7 +334,16 @@ page 5079450 "BET FN IN PRICAT"
             {
                 Caption = 'Mapping', Comment = 'Generated from the PromotedActionCategories property index 3.';
 
+#pragma warning disable AL0432
                 actionref("&Item Categories_Promoted"; "&Item Categories")
+                {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#32422: replaced by action &Item Categories New';
+                    ObsoleteTag = '25.0';
+                }
+
+#pragma warning restore AL0432
+                actionref("&Item Categories_Promoted New"; "&Item Categories New")
                 {
                 }
                 actionref("&Sizes_Promoted"; "&Sizes")
@@ -338,6 +361,16 @@ page 5079450 "BET FN IN PRICAT"
             }
         }
     }
+
+    var
+        ItemCategoryNewActionVisible: Boolean;
+
+    trigger OnOpenPage()
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+    begin
+        ItemCategoryNewActionVisible := BETFNFeatureKeyMgt.IsCronusEDIFieldLengthEnabled();
+    end;
 
     local procedure ProcessINPRICAT(var BETFNINPRICATHeader: Record "BET FN IN PRICAT Header"; IgnoreErrorLines: Boolean)
     var

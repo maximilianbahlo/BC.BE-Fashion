@@ -5,8 +5,11 @@
 /// </summary>
 codeunit 92012 "BET FN Library - EDI"
 {
+    EventSubscriberInstance = Manual;
+
     var
         LibraryUtility: Codeunit "Library - Utility";
+        BETFNLibraryEDI: Codeunit "BET FN Library - EDI";
 
     /// <summary>
     /// Create EDI Partner
@@ -83,7 +86,7 @@ codeunit 92012 "BET FN Library - EDI"
         BETFNEDIColourConversion.Insert(true);
     end;
 
-    procedure CreateEDIItemCatConversion(var BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv"; VendorNo: Code[20]; VendorItemCatCode: Code[35]; BTEItemCatCode: Code[10]; MODAItemCatCode: Code[10]; EDIPartnerCode: Code[10]; ItemCategoryCodeInternal: Code[20])
+    procedure CreateEDIItemCatConv(var BETFNEDIItemCategoryConv: Record "BET FN EDI Item Category Conv"; VendorNo: Code[20]; VendorItemCatCode: Code[35]; BTEItemCatCode: Code[10]; MODAItemCatCode: Code[10]; EDIPartnerCode: Code[10]; ItemCategoryCodeInternal: Code[20])
     begin
         BETFNEDIItemCategoryConv.Init();
         BETFNEDIItemCategoryConv."Vendor No. internal" := VendorNo;
@@ -94,6 +97,19 @@ codeunit 92012 "BET FN Library - EDI"
         BETFNEDIItemCategoryConv."EDI Partner Code" := EDIPartnerCode;
         BETFNEDIItemCategoryConv.Validate("Item Category Code", ItemCategoryCodeInternal);
         BETFNEDIItemCategoryConv.Insert(true);
+    end;
+
+    procedure CreateEDIItemCatConversion(var BETFNEDIItemCategoryCon: Record "BET FN EDI Item Category Con"; VendorNo: Code[20]; VendorItemCatCode: Code[35]; BTEItemCatCode: Code[10]; MODAItemCatCode: Code[10]; EDIPartnerCode: Code[10]; ItemCategoryCodeInternal: Code[20])
+    begin
+        BETFNEDIItemCategoryCon.Init();
+        BETFNEDIItemCategoryCon."Vendor No. internal" := VendorNo;
+        BETFNEDIItemCategoryCon."Vendor Item Category Code" := VendorItemCatCode;
+        BETFNEDIItemCategoryCon."BTE Item Category Code" := BTEItemCatCode;
+        BETFNEDIItemCategoryCon."MODA Item Category Code" := MODAItemCatCode;
+        BETFNEDIItemCategoryCon."Creation Date" := WorkDate();
+        BETFNEDIItemCategoryCon."EDI Partner Code" := EDIPartnerCode;
+        BETFNEDIItemCategoryCon.Validate("Item Category Code", ItemCategoryCodeInternal);
+        BETFNEDIItemCategoryCon.Insert(true);
     end;
 
     procedure CreateEDISizeConversion(BETFNEDISizeConversion: Record "BET FN EDI Size Conversion"; VendorNo: Code[20]; VendorSizeRunCode: Code[35]; VendorSizeCode: Code[35]; VendorItemCatCode: Code[35]; BTEItemCatCode: Code[10]; MODAItemCatCode: Code[10]; EDIPartnerCode: Code[10]; ItemCategoryCodeInternal: Code[20]; SizeRunCodeInternal: Code[10]; SizeCodeInternal: Code[10])
@@ -213,5 +229,26 @@ codeunit 92012 "BET FN Library - EDI"
     end;
 
     #endregion Initialize Functions
+
+    #region [field length feature]
+    procedure DisableNewFieldLength()
+    begin
+        // turn off new field length feature
+        if UnbindSubscription(BETFNLibraryEDI) then;
+    end;
+
+    procedure EnableNewFieldLength()
+    begin
+        // turn on new field length feature
+        if UnbindSubscription(BETFNLibraryEDI) then;
+        BindSubscription(BETFNLibraryEDI);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"BET FN Feature Key Mgt", OnIsCronusEDIFieldLengthEnabled, '', false, false)]
+    local procedure OnIsCronusEDIFieldLengthEnabled(var Result: Boolean);
+    begin
+        Result := true;
+    end;
+    #endregion [field length feature]
 }
 

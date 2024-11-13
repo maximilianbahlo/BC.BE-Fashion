@@ -2206,9 +2206,11 @@ codeunit 5079459 "BET FN EDI Mgt"
     var
         EDIBrandConversion_LT: Record "BET FN EDI Brand Conversion";
         EDIColourConversion_LT: Record "BET FN EDI Colour Conversion";
-        EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Conv";
+        EDIItemCategoryConversion: Record "BET FN EDI Item Category Conv";
+        EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Con";
         EDISeasonConversion_LT: Record "BET FN EDI Season Conversion";
         EDISizeConversion_LT: Record "BET FN EDI Size Conversion";
+        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mgt";
     begin
         // BEDAV CZ 10.02.16
         EDIColourConversion_LT.Reset();
@@ -2221,10 +2223,17 @@ codeunit 5079459 "BET FN EDI Mgt"
         if not EDISizeConversion_LT.IsEmpty() then
             EDISizeConversion_LT.ModifyAll("EDI Partner Code", EDIPartnerCode_P);
 
-        EDIItemCategoryConversion_LT.Reset();
-        EDIItemCategoryConversion_LT.SetRange("Vendor No. internal", VendorNo_P);
-        if not EDIItemCategoryConversion_LT.IsEmpty() then
-            EDIItemCategoryConversion_LT.ModifyAll("EDI Partner Code", EDIPartnerCode_P);
+        if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() = true then begin
+            EDIItemCategoryConversion_LT.Reset();
+            EDIItemCategoryConversion_LT.SetRange("Vendor No. internal", VendorNo_P);
+            if not EDIItemCategoryConversion_LT.IsEmpty() then
+                EDIItemCategoryConversion_LT.ModifyAll("EDI Partner Code", EDIPartnerCode_P);
+        end else begin
+            EDIItemCategoryConversion.Reset();
+            EDIItemCategoryConversion.SetRange("Vendor No. internal", VendorNo_P);
+            if not EDIItemCategoryConversion.IsEmpty() then
+                EDIItemCategoryConversion.ModifyAll("EDI Partner Code", EDIPartnerCode_P);
+        end;
 
         EDIBrandConversion_LT.Reset();
         EDIBrandConversion_LT.SetRange("Vendor No. internal", VendorNo_P);

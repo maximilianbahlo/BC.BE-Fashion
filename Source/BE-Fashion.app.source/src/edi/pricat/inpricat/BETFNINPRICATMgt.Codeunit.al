@@ -872,7 +872,10 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         EDIBrandConversion_LT: Record "BET FN EDI Brand Conversion";
         EDIColourConversion_LT: Record "BET FN EDI Colour Conversion";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
-        EDIItemCatConversion_LT: Record "BET FN EDI Item Category Conv";
+#pragma warning disable AL0432
+        EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Conv";
+#pragma warning restore AL0432
+        EDIItemCatConversion: Record "BET FN EDI Item Category Con";
         EDIPartner_LT: Record "BET FN EDI Partner";
         EDISeasonConversion_LT: Record "BET FN EDI Season Conversion";
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -881,6 +884,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         Vendor_LT: Record Vendor;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
+        BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mgt";
         FieldLengthTooShortErr: Label 'Field length in Vendor Colour table too short.';
         NoEDIPartnerFoundErr: Label 'No EDI Partner found for Vendor %1.', Comment = '%1: Vendor';
         ErrorText_L: Text[250];
@@ -1005,35 +1009,63 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             INPRICATLine_PT."Colour Description (int.)" := INPRICATLine_PT."Colour Description";
         end;
 
-        //Artikelkategoriekonvertierung
-        if not EDIItemCatConversion_LT.Get(Vendor_LT."No.", INPRICATLine_PT."Product Group Code Vendor",
-           INPRICATLine_PT."Product Group Code BTE", INPRICATLine_PT."Product Group Code DTB")
-        then begin
-            EDIItemCatConversion_LT.Init();
-            EDIItemCatConversion_LT."Vendor No. internal" := Vendor_LT."No.";
-            EDIItemCatConversion_LT."Vendor Item Category Code" := INPRICATLine_PT."Product Group Code Vendor";
-            EDIItemCatConversion_LT."BTE Item Category Code" := CopyStr(INPRICATLine_PT."Product Group Code BTE", 1, MaxStrLen(EDIItemCatConversion_LT."BTE Item Category Code"));
-            EDIItemCatConversion_LT."MODA Item Category Code" := CopyStr(INPRICATLine_PT."Product Group Code DTB", 1, MaxStrLen(EDIItemCatConversion_LT."MODA Item Category Code"));
-            EDIItemCatConversion_LT."Creation Date" := WorkDate();
-            EDIItemCatConversion_LT."EDI Partner Code" := Vendor_LT."BET FN EDI Partner Code";
-            EDIItemCatConversion_LT.Insert();
+        if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() then begin
+            //Artikelkategoriekonvertierung NEW
+            if not EDIItemCatConversion.Get(Vendor_LT."No.", INPRICATLine_PT."Product Group Code Vendor",
+               INPRICATLine_PT."Product Group Code BTE", INPRICATLine_PT."Product Group Code DTB")
+            then begin
+                EDIItemCatConversion.Init();
+                EDIItemCatConversion."Vendor No. internal" := Vendor_LT."No.";
+                EDIItemCatConversion."Vendor Item Category Code" := INPRICATLine_PT."Product Group Code Vendor";
+                EDIItemCatConversion."BTE Item Category Code" := CopyStr(INPRICATLine_PT."Product Group Code BTE", 1, MaxStrLen(EDIItemCatConversion."BTE Item Category Code"));
+                EDIItemCatConversion."MODA Item Category Code" := CopyStr(INPRICATLine_PT."Product Group Code DTB", 1, MaxStrLen(EDIItemCatConversion."MODA Item Category Code"));
+                EDIItemCatConversion."Creation Date" := WorkDate();
+                EDIItemCatConversion."EDI Partner Code" := Vendor_LT."BET FN EDI Partner Code";
+                EDIItemCatConversion.Insert();
 
-            //Neue Artikelkategoriekonvertierung angelegt und Fehlertext, da keine Konvertierung vorhanden
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."IN PRICAT No Item C Conversion", '', INPRICATLine_PT.FieldCaption("Item Category (internal)"));
-            INPRICATLine_PT."Has Error" := true;
-
-        end else
-            //Fehlertext, da Konvertierung nicht vorhanden
-            if EDIItemCatConversion_LT."Item Category Code" = '' then begin
+                //Neue Artikelkategoriekonvertierung angelegt und Fehlertext, da keine Konvertierung vorhanden
                 EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
                                                     EDIErrorCodesSetup_LT."IN PRICAT No Item C Conversion", '', INPRICATLine_PT.FieldCaption("Item Category (internal)"));
                 INPRICATLine_PT."Has Error" := true;
-            end;
+            end else
+                //Fehlertext, da Konvertierung nicht vorhanden
+                if EDIItemCatConversion."Item Category Code" = '' then begin
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
+                                                        EDIErrorCodesSetup_LT."IN PRICAT No Item C Conversion", '', INPRICATLine_PT.FieldCaption("Item Category (internal)"));
+                    INPRICATLine_PT."Has Error" := true;
+                end;
 
+            INPRICATLine_PT."Item Category (internal)" := EDIItemCatConversion."Item Category Code"; //New Variant
+        end else begin
+            //Artikelkategoriekonvertierung OLD
+            if not EDIItemCategoryConversion_LT.Get(Vendor_LT."No.", INPRICATLine_PT."Product Group Code Vendor",
+               INPRICATLine_PT."Product Group Code BTE", INPRICATLine_PT."Product Group Code DTB")
+            then begin
 
-        INPRICATLine_PT."Item Category (internal)" := EDIItemCatConversion_LT."Item Category Code";
-        //INPRICATLine_PT."Product Group Code (internal)" := EDIItemCatConversion_LT."Product Group Code";  // beterna CLI 09.12.2018
+                EDIItemCategoryConversion_LT.Init();
+                EDIItemCategoryConversion_LT."Vendor No. internal" := Vendor_LT."No.";
+                EDIItemCategoryConversion_LT."Vendor Item Category Code" := INPRICATLine_PT."Product Group Code Vendor";
+                EDIItemCategoryConversion_LT."BTE Item Category Code" := CopyStr(INPRICATLine_PT."Product Group Code BTE", 1, MaxStrLen(EDIItemCategoryConversion_LT."BTE Item Category Code"));
+                EDIItemCategoryConversion_LT."MODA Item Category Code" := CopyStr(INPRICATLine_PT."Product Group Code DTB", 1, MaxStrLen(EDIItemCategoryConversion_LT."MODA Item Category Code"));
+                EDIItemCategoryConversion_LT."Creation Date" := WorkDate();
+                EDIItemCategoryConversion_LT."EDI Partner Code" := Vendor_LT."BET FN EDI Partner Code";
+                EDIItemCategoryConversion_LT.Insert();
+
+                //Neue Artikelkategoriekonvertierung angelegt und Fehlertext, da keine Konvertierung vorhanden
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
+                                                    EDIErrorCodesSetup_LT."IN PRICAT No Item C Conversion", '', INPRICATLine_PT.FieldCaption("Item Category (internal)"));
+                INPRICATLine_PT."Has Error" := true;
+
+            end else
+                //Fehlertext, da Konvertierung nicht vorhanden
+                if EDIItemCategoryConversion_LT."Item Category Code" = '' then begin
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
+                                                        EDIErrorCodesSetup_LT."IN PRICAT No Item C Conversion", '', INPRICATLine_PT.FieldCaption("Item Category (internal)"));
+                    INPRICATLine_PT."Has Error" := true;
+                end;
+
+            INPRICATLine_PT."Item Category (internal)" := EDIItemCategoryConversion_LT."Item Category Code"; //New Variant
+        end;
 
         //Größenkonvertierung
         if not EDISizeConversion_LT.Get(Vendor_LT."No.", INPRICATLine_PT."Size 1", INPRICATLine_PT."Size 2",
@@ -1048,7 +1080,12 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             EDISizeConversion_LT."BTE Item Category Code" := INPRICATLine_PT."Product Group Code BTE";
             EDISizeConversion_LT."MODA Item Category Code" := INPRICATLine_PT."Product Group Code DTB";
             EDISizeConversion_LT."EDI Partner Code" := Vendor_LT."BET FN EDI Partner Code";
-            EDISizeConversion_LT."Item Category Code" := EDIItemCatConversion_LT."Item Category Code";
+
+            if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() then
+                EDISizeConversion_LT."Item Category Code" := EDIItemCatConversion."Item Category Code"
+            else
+                EDISizeConversion_LT."Item Category Code" := EDIItemCategoryConversion_LT."Item Category Code";
+
             EDISizeConversion_LT.Insert();
 
             //Neue Größenkonvertierung angelegt und Fehlertext, da keine Konvertierung vorhanden
@@ -1058,7 +1095,14 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         end else begin
             SkipSizeConversionError := false;
-            OnBeforeThrowSizeConversionError(INPRICATLine_PT, EDISizeConversion_LT, EDIItemCategoryConversion_LT, SkipSizeConversionError);
+
+            if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() then
+                OnBeforeThrowSizeConversionErrorEx(INPRICATLine_PT, EDISizeConversion_LT, EDIItemCatConversion, SkipSizeConversionError)
+            else
+#pragma warning disable AL0432            
+                OnBeforeThrowSizeConversionError(INPRICATLine_PT, EDISizeConversion_LT, EDIItemCategoryConversion_LT, SkipSizeConversionError);
+#pragma warning restore AL0432
+
             if not SkipSizeConversionError then
                 //Fehlertext, da Konvertierung nicht vorhanden
                 if (EDISizeConversion_LT."Size Run (internal)" = '') or
@@ -1069,10 +1113,13 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                     INPRICATLine_PT."Has Error" := true;
                 end;
         end;
+
+        if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() then
+            OnAfterCreateConversionsSizeConversationUpdated(INPRICATLine_PT, EDISizeConversion_LT, EDIItemCatConversion)
+        else
 #pragma warning disable AL0432
-        OnAfterCreateConversionsSizeConversation(INPRICATLine_PT, EDISizeConversion_LT, EDIItemCategoryConversion_LT);
+            OnAfterCreateConversionsSizeConversation(INPRICATLine_PT, EDISizeConversion_LT, EDIItemCategoryConversion_LT);
 #pragma warning restore AL0432
-        OnAfterCreateConversionsSizeConversationUpdated(INPRICATLine_PT, EDISizeConversion_LT, EDIItemCatConversion);
 
         INPRICATLine_PT."Size Run (internal)" := EDISizeConversion_LT."Size Run (internal)";
         INPRICATLine_PT."Size (internal)" := EDISizeConversion_LT."Size (internal)";
@@ -2331,8 +2378,16 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     begin
     end;
 
+#pragma warning disable AL0432
     [IntegrationEvent(false, false)]
+    [Obsolete('#32422 upgraded code field to Code[35]. Table was obsoleted, because of that, that event will be replaced by OnAfterCreateConversionsSizeConversationUpdated. ', '25.0')]
     local procedure OnAfterCreateConversionsSizeConversation(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var EDISizeConversion_LT: Record "BET FN EDI Size Conversion"; EDIItemCatConversion_LT: Record "BET FN EDI Item Category Conv")
+    begin
+    end;
+#pragma warning restore AL0432
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateConversionsSizeConversationUpdated(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var EDISizeConversion_LT: Record "BET FN EDI Size Conversion"; EDIItemCatConversion_LT: Record "BET FN EDI Item Category Con")
     begin
     end;
 
@@ -2416,8 +2471,16 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     begin
     end;
 
+#pragma warning disable AL0432
     [IntegrationEvent(false, false)]
+    [Obsolete('#32422 upgraded code field to Code[35]. Table was obsoleted, because of that, that event will be replaced by OnBeforeThrowSizeConversionErrorEx. ', '25.0')]
     local procedure OnBeforeThrowSizeConversionError(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; EDISizeConversion_LT: Record "BET FN EDI Size Conversion"; EDIItemCatConversion_LT: Record "BET FN EDI Item Category Conv"; var SkipSizeConversionError: boolean);
+    begin
+    end;
+#pragma warning restore AL0432
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeThrowSizeConversionErrorEx(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; BETFNEDISizeConversion: Record "BET FN EDI Size Conversion"; BETFNEDIItemCategoryCon: Record "BET FN EDI Item Category Con"; var SkipSizeConversionError: boolean);
     begin
     end;
 }

@@ -190,5 +190,6 @@ codeunit 5079258 "BET FN Install"
     begin
         BETFNFeatureKeyMgt.CreateCronusWhseShipmentPostingFeatureKey();
         BETFNFeatureKeyMgt.CreateCronusOverReceiptHandlingFeatureKey();
+        BETFNFeatureKeyMgt.CreateCronusEDIFieldLengthFeatureKey();
     end;
 }

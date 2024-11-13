@@ -11,6 +11,9 @@ page 5079443 "BET FN EDI Item Category Conv"
     PageType = List;
     SourceTable = "BET FN EDI Item Category Conv";
     UsageCategory = Lists;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#32422 replaced by page 5407629';
+    ObsoleteTag = '25.0';
 
     layout
     {

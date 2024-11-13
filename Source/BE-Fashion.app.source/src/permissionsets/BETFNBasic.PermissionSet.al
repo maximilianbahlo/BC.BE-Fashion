@@ -105,7 +105,10 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN EDI Export Header" = RIMD,
                 tabledata "BET FN EDI Export Line" = RIMD,
                 tabledata "BET FN EDI File Browser" = RIMD,
+#pragma warning disable AL0432
                 tabledata "BET FN EDI Item Category Conv" = RIMD,
+#pragma warning restore AL0432
+                tabledata "BET FN EDI Item Category Con" = RIMD,
                 tabledata "BET FN EDI Partner" = RIMD,
                 tabledata "BET FN EDI Partner IN Ord Typ" = RIMD,
                 tabledata "BET FN EDI Partner Order Type" = RIMD,

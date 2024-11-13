@@ -275,6 +275,15 @@ page 5232615 "BET FN EDI Role Center"
                     Caption = 'EDI Item Category Conversion';
                     ToolTip = 'EDI Item Category Conversion.';
                     RunObject = page "BET FN EDI Item Category Conv";
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#32422: replaced by action &Item Categories New';
+                    ObsoleteTag = '25.0';
+                }
+                action("EDI Item Category Conversion New")
+                {
+                    Caption = 'EDI Item Category Conversion';
+                    ToolTip = 'EDI Item Category Conversion.';
+                    RunObject = page "BET FN EDI Item Category Con";
                 }
                 action("EDI Colour Conversion")
                 {
