@@ -805,6 +805,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
         BETFNWhseReceiptPHeader: Record "BET FN Whse. Receipt P. Header";
         BETFNWhseReceiptPLine: Record "BET FN Whse. Receipt P. Line";
+        ItemVariant: Record "Item Variant";
         BarcodeScanMgt: Codeunit "BET FN Barcode Scan Mgt";
         Size: Code[10];
         SizeRun: Code[10];
@@ -863,6 +864,18 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                     Colour := BETFNEAN."Colour Code";
                     SizeRun := BETFNEAN."Size Run";
                     Size := BETFNEAN.Size;
+                end;
+            Database::"Item Reference",
+            Database::"Item Identifier":
+                begin
+                    BETFNScanCheckLine.SetRange("Serial No.", '');
+                    BETFNScanCheckLine.SetRange("Lot No.", '');
+
+                    if ItemVariant.Get(ItemNo, VarCode) then begin
+                        Colour := ItemVariant."BET FN Colour";
+                        SizeRun := ItemVariant."BET FN Size Run";
+                        Size := ItemVariant."BET FN Size";
+                    end;
                 end;
             Database::"BET FN Whse. Receipt P. Header":
                 begin
