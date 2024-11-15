@@ -585,6 +585,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         InitPageParameters();
+        CurrPage.Subpage.Page.SetCompressionType(InSeasonControllingMatrix_GT."Compression Type");
 
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then

@@ -450,7 +450,7 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
     begin
         FashionSetup_LT.Get();
         Clear(ControllingMatrixMgt_GC);
-        BETFNInSeasonCtrlgMtx_GT."Compression Type" := FashionSetup_LT."Default Reduction Level";
+        BETFNInSeasonCtrlgMtx_GT."Compression Type" := FashionSetup_LT."Default Reduction Level" + 1;   // CAUTION: both options have different values
         BETFNInSeasonCtrlgMtx_GT."Company Filter" := CopyStr(CompanyName(), 1, MaxStrLen(BETFNInSeasonCtrlgMtx_GT."Company Filter"));
         BETFNInSeasonCtrlgMtx_GT."Season Filter" := ControllingMatrixMgt_GC.GetCurrentSeason();
         BETFNInSeasonCtrlgMtx_GT."Price Group Filter" := FashionSetup_LT."Retail Price Group";

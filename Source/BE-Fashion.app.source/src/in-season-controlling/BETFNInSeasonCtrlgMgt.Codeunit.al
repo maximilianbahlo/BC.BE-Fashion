@@ -1406,10 +1406,12 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         LastWeek_L: Integer;
         LastWeekYear_L: Integer;
         TotalNoOfWeeks_L: Integer;
+        PriceGroupCode: Code[10];
     begin
-
+        PriceGroupCode := ControllingMatrix_PT."Price Group Filter";    // save price group code
         ControllingMatrix_PT.Init();
         ControllingMatrix_PT."Entry No." := NextLineNo_P;
+        ControllingMatrix_PT."Price Group Filter" := PriceGroupCode;    // restore price group code
 
         case SourceType_P of
             Database::"Item Category":
@@ -1419,6 +1421,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                     ItemCategory_LT.Get(SourceCode1_P);
                     ControllingMatrix_PT."Line Type" := ControllingMatrix_PT."Line Type"::"Item Category";
                     ControllingMatrix_PT."Item Category Code" := ItemCategory_LT.Code;
+                    ControllingMatrix_PT.Description := ItemCategory_LT.Description;
                 end;
 
             Database::Item:
@@ -1432,6 +1435,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                     ControllingMatrix_PT.Description := Item_LT.Description;
                     ControllingMatrix_PT.Brand := Item_LT."BET FN Brand";
                     ControllingMatrix_PT.NOS := Item_LT."BET FN NOS";
+                    ControllingMatrix_PT."Vendor Item No. 50" := Item_LT."Vendor Item No.";
                 end;
 
             Database::"BET FN Colours Assigned":
@@ -1449,6 +1453,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                     ControllingMatrix_PT.Description := Item_LT.Description;
                     ControllingMatrix_PT.Brand := Item_LT."BET FN Brand";
                     ControllingMatrix_PT.NOS := Item_LT."BET FN NOS";
+                    ControllingMatrix_PT."Vendor Item No. 50" := Item_LT."Vendor Item No.";
                 end;
         end;
 
