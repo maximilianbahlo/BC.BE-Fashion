@@ -4,209 +4,290 @@
 /// </summary>
 codeunit 5232563 "BET FN Get Source Docs Mgt"
 {
-
+    /// <summary>
+    /// Fill FN fields from warehouse request.
+    /// </summary>
+    /// <param name="WarehouseRequest">source warehouse request</param>
+    /// <param name="WarehouseShipmentHeader">target warehouse shipment header</param>
+    procedure FillFNFieldsFromWhseRequest(WarehouseRequest: Record "Warehouse Request"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    begin
+        if (WarehouseShipmentHeader."No." <> '') and (WarehouseRequest."Destination No." <> '') then begin
+            WarehouseShipmentHeader."BET FN Destination Type" := WarehouseRequest."Destination Type";
+            WarehouseShipmentHeader."BET FN Destination No" := WarehouseRequest."Destination No.";
+            WarehouseShipmentHeader.Modify();
+        end;
+    end;
 
     /// <summary>
     /// Fill FN fields from warehouse request.
     /// </summary>
-    /// <param name="WarehouseRequest_PT">source warehouse request</param>
-    /// <param name="WarehouseShipmentHeader_PT">target warehouse shipment header</param>
-    procedure FillFNFieldsFromWhseRequest(WarehouseRequest_PT: Record "Warehouse Request"; var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
+    /// <param name="WarehouseRequest">source warehouse request</param>
+    /// <param name="WarehouseShipmentHeader">target warehouse shipment header</param>
+    procedure FillFNFieldsForSalesLineOnShptHeader_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; WhseHeaderCreated: Boolean; OneHeaderCreated: Boolean)
+    var
     begin
-        if (WarehouseShipmentHeader_PT."No." <> '') and (WarehouseRequest_PT."Destination No." <> '') then begin
-            WarehouseShipmentHeader_PT."BET FN Destination Type" := WarehouseRequest_PT."Destination Type";
-            WarehouseShipmentHeader_PT."BET FN Destination No" := WarehouseRequest_PT."Destination No.";
-            WarehouseShipmentHeader_PT.Modify();
-        end;
+        if WhseHeaderCreated or OneHeaderCreated then
+            if WarehouseShipmentHeader."BET FN Source Type" <> 0 then
+                WarehouseShipmentHeader.TestField("BET FN Source Type", WarehouseRequest."Source Type")
+            else begin
+                WarehouseShipmentHeader."BET FN Source Type" := WarehouseRequest."Source Type";
+                WarehouseShipmentHeader."BET FN Source Subtype" := WarehouseRequest."Source Subtype";
+                WarehouseShipmentHeader."BET FN Source No" := WarehouseRequest."Source No.";
+                WarehouseShipmentHeader.Modify();
+            end;
     end;
 
     /// <summary>
     /// Sort warehouse shipment.
     /// </summary>
-    /// <param name="WarehouseShipmentHeader_PT">target warehouse shipment header that will be sorted</param>
+    /// <param name="WarehouseShipmentHeader">target warehouse shipment header that will be sorted</param>
     /// <param name="WarehouseRequest">Record "Warehouse Request".</param>
-    procedure SortWhseDoc(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; WarehouseRequest: Record "Warehouse Request")
+    procedure SortWhseDoc(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; WarehouseRequest: Record "Warehouse Request")
     begin
         case WarehouseRequest.Type of
             WarehouseRequest.Type::Outbound:
-                WarehouseShipmentHeader_PT.SortWhseDoc();
+                WarehouseShipmentHeader.SortWhseDoc();
             WarehouseRequest.Type::Inbound:
-                WarehouseShipmentHeader_PT.SortWhseDoc();
+                WarehouseShipmentHeader.SortWhseDoc();
         end;
     end;
 
     /// <summary>
     /// Fill FN fields on warehouse receipt header with values from purchase line.
     /// </summary>
-    /// <param name="WarehouseRequest_PT">source</param>
-    /// <param name="WarehouseReceiptHeader_PT">target</param>
-    procedure FillFNFieldsForPurchaseLineOnRcptHeader_FN(WarehouseRequest_PT: Record "Warehouse Request"; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
+    /// <param name="WarehouseRequest">source</param>
+    /// <param name="WarehouseReceiptHeader">target</param>
+    [Obsolete('#18567 Pending Removal - Use FillFNFieldsForPurchaseLineOnRcptHeader_FN2 instead.', '25.0')]
+    procedure FillFNFieldsForPurchaseLineOnRcptHeader_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     begin
-        if CheckIfWhseRcptLinesExist_FN(WarehouseReceiptHeader_PT) then
-            WarehouseReceiptHeader_PT.TestField("BET FN Source Type", Database::"Purchase Line")
+        if CheckIfWhseRcptLinesExist_FN(WarehouseReceiptHeader) then
+            WarehouseReceiptHeader.TestField("BET FN Source Type", Database::"Purchase Line")
         else begin
-            WarehouseReceiptHeader_PT."BET FN Source Type" := Database::"Purchase Line";
-            WarehouseReceiptHeader_PT."BET FN Source No" := WarehouseRequest_PT."Source No.";
-            AddWhsReceiptHeaderFieldsFromPurchaseHeader_FN(WarehouseRequest_PT, WarehouseReceiptHeader_PT);  // BEDAV LT 16.03.16
-            WarehouseReceiptHeader_PT.Modify();
+            WarehouseReceiptHeader."BET FN Source Type" := Database::"Purchase Line";
+            WarehouseReceiptHeader."BET FN Source No" := WarehouseRequest."Source No.";
+            AddWhsReceiptHeaderFieldsFromPurchaseHeader_FN(WarehouseRequest, WarehouseReceiptHeader);
+            WarehouseReceiptHeader.Modify();
         end;
+    end;
+
+    /// <summary>
+    /// Fill FN fields on warehouse receipt header with values from purchase line, if Whse Receipt Header was created
+    /// </summary>
+    /// <param name="WarehouseRequest"></param>
+    /// <param name="WarehouseReceiptHeader"></param>
+    /// <param name="WhseHeaderCreated"></param>
+    /// <param name="OneHeaderCreated"></param>
+    procedure FillFNFieldsForPurchaseLineOnRcptHeader_FN2(PurchaseLine: Record "Purchase Line"; WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; WhseHeaderCreated: Boolean; OneHeaderCreated: Boolean)
+    begin
+        if WhseHeaderCreated or OneHeaderCreated then
+            if WarehouseReceiptHeader."BET FN Source Type" <> 0 then
+                WarehouseReceiptHeader.TestField("BET FN Source Type", Database::"Purchase Line")
+            else begin
+                WarehouseReceiptHeader."BET FN Source Type" := Database::"Purchase Line";
+                WarehouseReceiptHeader."BET FN Source Subtype" := PurchaseLine."Document Type".AsInteger();
+                WarehouseReceiptHeader."BET FN Source No" := PurchaseLine."Document No.";
+                AddWhsReceiptHeaderFieldsFromPurchaseHeader_FN(WarehouseRequest, WarehouseReceiptHeader);
+                WarehouseReceiptHeader.Modify();
+            end;
     end;
 
     /// <summary>
     /// Fill FN fields on warehouse receipt header with values from purchase line, if Whse Receipt HEader was manually created 
     /// </summary>
-    /// <param name="WarehouseRequest_PT"></param>
-    /// <param name="WarehouseReceiptHeader_PT"></param>
+    /// <param name="WarehouseRequest"></param>
+    /// <param name="WarehouseReceiptHeader"></param>
     /// <param name="OnHeaderCreated"></param>
     /// <param name="LineCreated"></param>
     /// <param name="PurchaseLine"></param>
-    procedure FillFNFieldsForPurchaseLineOnRcptHeader_FN(WarehouseRequest_PT: Record "Warehouse Request"; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; OnHeaderCreated: Boolean; LineCreated: Boolean; PurchaseLine: Record "Purchase Line")
+    [Obsolete('#18567 Pending Removal - Use FillFNFieldsForPurchaseLineOnRcptHeader_FN2 instead.', '25.0')]
+    procedure FillFNFieldsForPurchaseLineOnRcptHeader_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; OnHeaderCreated: Boolean; LineCreated: Boolean; PurchaseLine: Record "Purchase Line")
     begin
-        if OnHeaderCreated and LineCreated and (WarehouseReceiptHeader_PT."BET FN Source Type" = 0) then begin
-            WarehouseReceiptHeader_PT."BET FN Source Type" := Database::"Purchase Line";
-            WarehouseReceiptHeader_PT."BET FN Source Subtype" := PurchaseLine."Document Type".AsInteger();
-            WarehouseReceiptHeader_PT."BET FN Source No" := PurchaseLine."Document No.";
-            AddWhsReceiptHeaderFieldsFromPurchaseHeader_FN(WarehouseRequest_PT, WarehouseReceiptHeader_PT);  // BEDAV LT 16.03.16
+        if OnHeaderCreated and LineCreated and (WarehouseReceiptHeader."BET FN Source Type" = 0) then begin
+            WarehouseReceiptHeader."BET FN Source Type" := Database::"Purchase Line";
+            WarehouseReceiptHeader."BET FN Source Subtype" := PurchaseLine."Document Type".AsInteger();
+            WarehouseReceiptHeader."BET FN Source No" := PurchaseLine."Document No.";
+            AddWhsReceiptHeaderFieldsFromPurchaseHeader_FN(WarehouseRequest, WarehouseReceiptHeader);
 
-            WarehouseReceiptHeader_PT.Modify();
+            WarehouseReceiptHeader.Modify();
         end;
     end;
 
     /// <summary>
     /// Fill FN fields on warehouse receipt header with values from transfer line.
     /// </summary>
-    /// <param name="WarehouseRequest_PT">source</param>
-    /// <param name="WarehouseReceiptHeader_PT">target</param>
-    procedure FillFNFieldsForTransferLineOnRcptHeader_FN(WarehouseRequest_PT: Record "Warehouse Request"; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
+    /// <param name="WarehouseRequest">source</param>
+    /// <param name="WarehouseReceiptHeader">target</param>
+    [Obsolete('#18567 Pending Removal - Use FillFNFieldsForTransferLineOnRcptHeader_FN2 instead.', '25.0')]
+    procedure FillFNFieldsForTransferLineOnRcptHeader_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     begin
-        if CheckIfWhseRcptLinesExist_FN(WarehouseReceiptHeader_PT) then
-            WarehouseReceiptHeader_PT.TestField("BET FN Source Type", Database::"Transfer Line")
+        if CheckIfWhseRcptLinesExist_FN(WarehouseReceiptHeader) then
+            WarehouseReceiptHeader.TestField("BET FN Source Type", Database::"Transfer Line")
         else begin
-            WarehouseReceiptHeader_PT."BET FN Source Type" := Database::"Transfer Line";
-            WarehouseReceiptHeader_PT."BET FN Source No" := WarehouseRequest_PT."Source No.";
-            AddWhsReceiptHeaderFieldsFromTransferHeader_FN(WarehouseRequest_PT, WarehouseReceiptHeader_PT);  // BEDAV LT 16.03.16
-            WarehouseReceiptHeader_PT.Modify();
+            WarehouseReceiptHeader."BET FN Source Type" := Database::"Transfer Line";
+            WarehouseReceiptHeader."BET FN Source No" := WarehouseRequest."Source No.";
+            AddWhsReceiptHeaderFieldsFromTransferHeader_FN(WarehouseRequest, WarehouseReceiptHeader);
+            WarehouseReceiptHeader.Modify();
+        end;
+    end;
+
+    /// <summary>
+    /// Fill FN fields on warehouse receipt header with values from transfer line.
+    /// </summary>
+    /// <param name="WarehouseRequest"></param>
+    /// <param name="WarehouseReceiptHeader"></param>
+    /// <param name="WhseHeaderCreated"></param>
+    /// <param name="OneHeaderCreated"></param>
+    procedure FillFNFieldsForTransferLineOnRcptHeader_FN2(WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; WhseHeaderCreated: Boolean; OneHeaderCreated: Boolean)
+    begin
+        if WhseHeaderCreated or OneHeaderCreated then
+            if WarehouseReceiptHeader."BET FN Source Type" <> 0 then
+                WarehouseReceiptHeader.TestField("BET FN Source Type", Database::"Transfer Line")
+            else begin
+                WarehouseReceiptHeader."BET FN Source Type" := Database::"Transfer Line";
+                WarehouseReceiptHeader."BET FN Source No" := WarehouseRequest."Source No.";
+                AddWhsReceiptHeaderFieldsFromTransferHeader_FN(WarehouseRequest, WarehouseReceiptHeader);
+                WarehouseReceiptHeader.Modify();
+            end;
+    end;
+
+    /// <summary>
+    /// Fill FN fields on warehouse receipt header with values from sales line.
+    /// </summary>
+    /// <param name="WarehouseRequest">source</param>
+    /// <param name="WarehouseReceiptHeader">target</param>
+    [Obsolete('#18567 Pending Removal - Use FillFNFieldsForSalesLineOnRcptHeader_FN2 instead.', '25.0')]
+    procedure FillFNFieldsForSalesLineOnRcptHeader_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    begin
+        if CheckIfWhseRcptLinesExist_FN(WarehouseReceiptHeader) then
+            WarehouseReceiptHeader.TestField("BET FN Source Type", Database::"Sales Line")
+        else begin
+            WarehouseReceiptHeader."BET FN Source Type" := Database::"Sales Line";
+            WarehouseReceiptHeader."BET FN Source No" := WarehouseRequest."Source No.";
+            WarehouseReceiptHeader."BET FN Source Subtype" := WarehouseRequest."Source Subtype";
+            AddWhsReceiptHeaderFieldsFromSalesHeader_FN(WarehouseRequest, WarehouseReceiptHeader);
+            WarehouseReceiptHeader.Modify();
         end;
     end;
 
     /// <summary>
     /// Fill FN fields on warehouse receipt header with values from sales line.
     /// </summary>
-    /// <param name="WarehouseRequest_PT">source</param>
-    /// <param name="WarehouseReceiptHeader_PT">target</param>
-    procedure FillFNFieldsForSalesLineOnRcptHeader_FN(WarehouseRequest_PT: Record "Warehouse Request"; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
+    /// <param name="WarehouseRequest">source</param>
+    /// <param name="WarehouseReceiptHeader">target</param>
+    procedure FillFNFieldsForSalesLineOnRcptHeader_FN2(WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; WhseHeaderCreated: Boolean; OneHeaderCreated: Boolean)
     begin
-        if CheckIfWhseRcptLinesExist_FN(WarehouseReceiptHeader_PT) then
-            WarehouseReceiptHeader_PT.TestField("BET FN Source Type", Database::"Sales Line")
-        else begin
-            WarehouseReceiptHeader_PT."BET FN Source Type" := Database::"Sales Line";
-            WarehouseReceiptHeader_PT."BET FN Source No" := WarehouseRequest_PT."Source No.";
-            WarehouseReceiptHeader_PT."BET FN Source Subtype" := WarehouseRequest_PT."Source Subtype";
-            AddWhsReceiptHeaderFieldsFromSalesHeader_FN(WarehouseRequest_PT, WarehouseReceiptHeader_PT);  // BEDAV LT 16.03.16
-            WarehouseReceiptHeader_PT.Modify();
-        end;
+        if WhseHeaderCreated or OneHeaderCreated then
+            if WarehouseReceiptHeader."BET FN Source Type" <> 0 then
+                WarehouseReceiptHeader.TestField("BET FN Source Type", Database::"Sales Line")
+            else begin
+                WarehouseReceiptHeader."BET FN Source Type" := Database::"Sales Line";
+                WarehouseReceiptHeader."BET FN Source Subtype" := WarehouseRequest."Source Subtype";
+                WarehouseReceiptHeader."BET FN Source No" := WarehouseRequest."Source No.";
+                AddWhsReceiptHeaderFieldsFromSalesHeader_FN(WarehouseRequest, WarehouseReceiptHeader);
+                WarehouseReceiptHeader.Modify();
+            end;
     end;
 
     /// <summary>
     /// Check if a warehouse receipt line exists for a header.
     /// </summary>
-    /// <param name="WhseReceiptHeader_PT"></param>
+    /// <param name="WhseReceiptHeader"></param>
     /// <returns></returns>
-    procedure CheckIfWhseRcptLinesExist_FN(WhseReceiptHeader_PT: Record "Warehouse Receipt Header"): Boolean
+    procedure CheckIfWhseRcptLinesExist_FN(WhseReceiptHeader: Record "Warehouse Receipt Header"): Boolean
     var
-        WhseReceiptLine_LT: Record "Warehouse Receipt Line";
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
     begin
-        WhseReceiptLine_LT.Reset();
-        WhseReceiptLine_LT.SetRange("No.", WhseReceiptHeader_PT."No.");
-        exit(not WhseReceiptLine_LT.IsEmpty());
+        WarehouseReceiptLine.Reset();
+        WarehouseReceiptLine.SetRange("No.", WhseReceiptHeader."No.");
+        exit(not WarehouseReceiptLine.IsEmpty());
     end;
 
     /// <summary>
     /// Copy FN fields from purchase header to warehouse receipt header.
     /// </summary>
-    /// <param name="WarehouseRequest_PT"></param>
-    /// <param name="WarehouseReceiptHeader_PT"></param>
-    local procedure AddWhsReceiptHeaderFieldsFromPurchaseHeader_FN(WarehouseRequest_PT: Record "Warehouse Request"; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
+    /// <param name="WarehouseRequest"></param>
+    /// <param name="WarehouseReceiptHeader"></param>
+    local procedure AddWhsReceiptHeaderFieldsFromPurchaseHeader_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     var
-        PurchHeader_LT: Record "Purchase Header";
+        PurchaseHeader: Record "Purchase Header";
     begin
-        if WarehouseRequest_PT."Source Subtype" = WarehouseRequest_PT."Source Subtype"::"1" then begin  // BEDAV FD 21.03.16 "Source SubType" statt "Source Type"
-            PurchHeader_LT.Get(WarehouseRequest_PT."Source Subtype",
-                                WarehouseRequest_PT."Source No.");
-            WarehouseReceiptHeader_PT."BET FN Destination Type" := WarehouseReceiptHeader_PT."BET FN Destination Type"::Vendor;
-            WarehouseReceiptHeader_PT.Validate("BET FN Destination No", PurchHeader_LT."Buy-from Vendor No.");
-            WarehouseReceiptHeader_PT."BET FN Currency Code" := PurchHeader_LT."Currency Code";
-            WarehouseReceiptHeader_PT."BET FN Transport Method" := PurchHeader_LT."Transport Method";
+        if WarehouseRequest."Source Subtype" = WarehouseRequest."Source Subtype"::"1" then begin
+            PurchaseHeader.Get(WarehouseRequest."Source Subtype",
+                                WarehouseRequest."Source No.");
+            WarehouseReceiptHeader."BET FN Destination Type" := WarehouseReceiptHeader."BET FN Destination Type"::Vendor;
+            WarehouseReceiptHeader.Validate("BET FN Destination No", PurchaseHeader."Buy-from Vendor No.");
+            WarehouseReceiptHeader."BET FN Currency Code" := PurchaseHeader."Currency Code";
+            WarehouseReceiptHeader."BET FN Transport Method" := PurchaseHeader."Transport Method";
         end;
     end;
 
     /// <summary>
     /// Copy FN fields from advice header to warehouse receipt header.
     /// </summary>
-    /// <param name="WarehouseRequest_PT">source</param>
-    /// <param name="WarehouseReceiptHeader_PT">target</param>
-    procedure AddWhsReceiptHeaderFieldsFromAdviceHeader_FN(WarehouseRequest_PT: Record "Warehouse Request"; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
+    /// <param name="WarehouseRequest">source</param>
+    /// <param name="WarehouseReceiptHeader">target</param>
+    procedure AddWhsReceiptHeaderFieldsFromAdviceHeader_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     var
-        AdviceHeader_LT: Record "BET FN Advice Header";
+        BETFNAdviceHeader: Record "BET FN Advice Header";
     begin
-        AdviceHeader_LT.Get(WarehouseRequest_PT."Source No.");
-        WarehouseReceiptHeader_PT.Validate("BET FN Vendor No", AdviceHeader_LT."Buy-from Vendor No.");
-        WarehouseReceiptHeader_PT."BET FN Destination Type" := WarehouseReceiptHeader_PT."BET FN Destination Type"::Vendor;
-        WarehouseReceiptHeader_PT.Validate("BET FN Destination No", AdviceHeader_LT."Buy-from Vendor No.");
-        WarehouseReceiptHeader_PT."BET FN Currency Code" := AdviceHeader_LT."Currency Code";
-        WarehouseReceiptHeader_PT."BET FN Vendor Invoice No" := AdviceHeader_LT."Vendor Invoice No.";
-        WarehouseReceiptHeader_PT."Vendor Shipment No." := AdviceHeader_LT."Vendor Shipment No.";
+        BETFNAdviceHeader.Get(WarehouseRequest."Source No.");
+        WarehouseReceiptHeader.Validate("BET FN Vendor No", BETFNAdviceHeader."Buy-from Vendor No.");
+        WarehouseReceiptHeader."BET FN Destination Type" := WarehouseReceiptHeader."BET FN Destination Type"::Vendor;
+        WarehouseReceiptHeader.Validate("BET FN Destination No", BETFNAdviceHeader."Buy-from Vendor No.");
+        WarehouseReceiptHeader."BET FN Currency Code" := BETFNAdviceHeader."Currency Code";
+        WarehouseReceiptHeader."BET FN Vendor Invoice No" := BETFNAdviceHeader."Vendor Invoice No.";
+        WarehouseReceiptHeader."Vendor Shipment No." := BETFNAdviceHeader."Vendor Shipment No.";
 
-        WarehouseReceiptHeader_PT."BET FN Transport Method" := AdviceHeader_LT."Transport Method";
-        WarehouseReceiptHeader_PT."BET FN Transport Reference" := AdviceHeader_LT."Transport Reference";
-        WarehouseReceiptHeader_PT."BET FN Estimated Time Of Dep" := AdviceHeader_LT."Est. Time of Departure ETD";
-        WarehouseReceiptHeader_PT."BET FN Port Of Departure" := AdviceHeader_LT."Port of Departure";
-        WarehouseReceiptHeader_PT."BET FN Port Of Arrival" := AdviceHeader_LT."Port of Arrival";
-        WarehouseReceiptHeader_PT."BET FN Estimated Time Of Arriv" := AdviceHeader_LT."Estimated Time of Arrival ETA";
-        WarehouseReceiptHeader_PT."BET FN Bill Of Freight No" := AdviceHeader_LT."Bill of Lading No.";
-        WarehouseReceiptHeader_PT."BET FN Container Type" := AdviceHeader_LT."Container Type";
-        WarehouseReceiptHeader_PT."BET FN Container No" := AdviceHeader_LT."Container No.";
-        WarehouseReceiptHeader_PT."BET FN No Of Boxes" := AdviceHeader_LT."No. of Boxes";
-        WarehouseReceiptHeader_PT."BET FN Type Of Shipment" := AdviceHeader_LT."Type of shipment";
-        WarehouseReceiptHeader_PT."BET FN Unit Volume" := AdviceHeader_LT."Unit Volume";
-        WarehouseReceiptHeader_PT."BET FN Weight" := AdviceHeader_LT.Weight;
-        WarehouseReceiptHeader_PT."BET FN Customers Regn No" := AdviceHeader_LT."Customs Registration No.";
-        WarehouseReceiptHeader_PT."BET FN Transport Method" := AdviceHeader_LT."Transport Method";
+        WarehouseReceiptHeader."BET FN Transport Method" := BETFNAdviceHeader."Transport Method";
+        WarehouseReceiptHeader."BET FN Transport Reference" := BETFNAdviceHeader."Transport Reference";
+        WarehouseReceiptHeader."BET FN Estimated Time Of Dep" := BETFNAdviceHeader."Est. Time of Departure ETD";
+        WarehouseReceiptHeader."BET FN Port Of Departure" := BETFNAdviceHeader."Port of Departure";
+        WarehouseReceiptHeader."BET FN Port Of Arrival" := BETFNAdviceHeader."Port of Arrival";
+        WarehouseReceiptHeader."BET FN Estimated Time Of Arriv" := BETFNAdviceHeader."Estimated Time of Arrival ETA";
+        WarehouseReceiptHeader."BET FN Bill Of Freight No" := BETFNAdviceHeader."Bill of Lading No.";
+        WarehouseReceiptHeader."BET FN Container Type" := BETFNAdviceHeader."Container Type";
+        WarehouseReceiptHeader."BET FN Container No" := BETFNAdviceHeader."Container No.";
+        WarehouseReceiptHeader."BET FN No Of Boxes" := BETFNAdviceHeader."No. of Boxes";
+        WarehouseReceiptHeader."BET FN Type Of Shipment" := BETFNAdviceHeader."Type of shipment";
+        WarehouseReceiptHeader."BET FN Unit Volume" := BETFNAdviceHeader."Unit Volume";
+        WarehouseReceiptHeader."BET FN Weight" := BETFNAdviceHeader.Weight;
+        WarehouseReceiptHeader."BET FN Customers Regn No" := BETFNAdviceHeader."Customs Registration No.";
+        WarehouseReceiptHeader."BET FN Transport Method" := BETFNAdviceHeader."Transport Method";
 
-        OnAfterAddWhseRcptHeaderFieldsFromAdvHeader(AdviceHeader_LT, WarehouseReceiptHeader_PT);
+        OnAfterAddWhseRcptHeaderFieldsFromAdvHeader(BETFNAdviceHeader, WarehouseReceiptHeader);
     end;
 
     /// <summary>
     /// Copy FN fields from sales header to warehouse receipt header.
     /// </summary>
-    /// <param name="WarehouseRequest_PT">source</param>
-    /// <param name="WarehouseReceiptHeader_PT">target</param>
-    local procedure AddWhsReceiptHeaderFieldsFromSalesHeader_FN(WarehouseRequest_PT: Record "Warehouse Request"; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
+    /// <param name="WarehouseRequest">source</param>
+    /// <param name="WarehouseReceiptHeader">target</param>
+    local procedure AddWhsReceiptHeaderFieldsFromSalesHeader_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     var
-        SalesHeader_LT: Record "Sales Header";
+        SalesHeader: Record "Sales Header";
     begin
-        SalesHeader_LT.Get(WarehouseRequest_PT."Source Subtype", WarehouseRequest_PT."Source No.");
-        WarehouseReceiptHeader_PT."BET FN Destination Type" := WarehouseReceiptHeader_PT."BET FN Destination Type"::Customer;
-        WarehouseReceiptHeader_PT.Validate("BET FN Destination No", SalesHeader_LT."Sell-to Customer No.");
-        WarehouseReceiptHeader_PT."BET FN Currency Code" := SalesHeader_LT."Currency Code";
-        WarehouseReceiptHeader_PT."Vendor Shipment No." := SalesHeader_LT."External Document No.";
-        WarehouseReceiptHeader_PT."BET FN Vendor Invoice No" := SalesHeader_LT."External Document No.";
+        SalesHeader.Get(WarehouseRequest."Source Subtype", WarehouseRequest."Source No.");
+        WarehouseReceiptHeader."BET FN Destination Type" := WarehouseReceiptHeader."BET FN Destination Type"::Customer;
+        WarehouseReceiptHeader.Validate("BET FN Destination No", SalesHeader."Sell-to Customer No.");
+        WarehouseReceiptHeader."BET FN Currency Code" := SalesHeader."Currency Code";
+        WarehouseReceiptHeader."Vendor Shipment No." := SalesHeader."External Document No.";
+        WarehouseReceiptHeader."BET FN Vendor Invoice No" := SalesHeader."External Document No.";
     end;
 
     /// <summary>
     /// Copy FN fields from transfer header to warehouse receipt header.
     /// </summary>
-    /// <param name="WarehouseRequest_PT">source</param>
-    /// <param name="WarehouseReceiptHeader_PT">target</param>
-    local procedure AddWhsReceiptHeaderFieldsFromTransferHeader_FN(WarehouseRequest_PT: Record "Warehouse Request"; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
+    /// <param name="WarehouseRequest">source</param>
+    /// <param name="WarehouseReceiptHeader">target</param>
+    local procedure AddWhsReceiptHeaderFieldsFromTransferHeader_FN(WarehouseRequest: Record "Warehouse Request"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     var
-        TransferHeader_LT: Record "Transfer Header";
+        TransferHeader: Record "Transfer Header";
     begin
-        TransferHeader_LT.Get(WarehouseRequest_PT."Source No.");
-        WarehouseReceiptHeader_PT."BET FN Destination Type" := WarehouseReceiptHeader_PT."BET FN Destination Type"::Location;
-        WarehouseReceiptHeader_PT."BET FN Destination No" := TransferHeader_LT."Transfer-to Code";
-        WarehouseReceiptHeader_PT."BET FN Shipping Agent Code" := TransferHeader_LT."Shipping Agent Code";
-        WarehouseReceiptHeader_PT."BET FN Expected Receipt Date" := TransferHeader_LT."Receipt Date";
+        TransferHeader.Get(WarehouseRequest."Source No.");
+        WarehouseReceiptHeader."BET FN Destination Type" := WarehouseReceiptHeader."BET FN Destination Type"::Location;
+        WarehouseReceiptHeader."BET FN Destination No" := TransferHeader."Transfer-to Code";
+        WarehouseReceiptHeader."BET FN Shipping Agent Code" := TransferHeader."Shipping Agent Code";
+        WarehouseReceiptHeader."BET FN Expected Receipt Date" := TransferHeader."Receipt Date";
     end;
 
     /// <summary>
@@ -214,6 +295,7 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
     /// </summary>
     /// <param name="WarehouseShipmentHeader"></param>
     /// <param name="PurchaseHeader"></param>
+    [Obsolete('#18567 Pending Removal - Use FillFNFieldsForPurchLineOnShipmentHeader instead.', '25.0')]
     procedure FillFNFieldsPurchHeaderOnShipmentHeader(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; PurchaseHeader: Record "Purchase Header")
     begin
         if WarehouseShipmentHeader."BET FN Source Type" <> 0 then
@@ -226,6 +308,45 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
         WarehouseShipmentHeader."BET FN Source Subtype" := PurchaseHeader."Document Type".AsInteger();
         WarehouseShipmentHeader."BET FN Source No" := PurchaseHeader."No.";
         WarehouseShipmentHeader.Modify();
+    end;
+
+    /// <summary>
+    /// Fill FN Fields on Warehouse Shipment Header from Purch. Line
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader"></param>
+    /// <param name="PurchaseLine"></param>
+    /// <param name="WhseHeaderCreated"></param>
+    /// <param name="OneHeaderCreated"></param>
+    procedure FillFNFieldsForPurchLineOnShipmentHeader(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; PurchaseLine: Record "Purchase Line"; WhseHeaderCreated: Boolean; OneHeaderCreated: Boolean)
+    begin
+        if WhseHeaderCreated or OneHeaderCreated then
+            if WarehouseShipmentHeader."BET FN Source Type" <> 0 then
+                WarehouseShipmentHeader.TestField("BET FN Source Type", Database::"Purchase Line")
+            else begin
+                WarehouseShipmentHeader."BET FN Source Type" := Database::"Purchase Line";
+                WarehouseShipmentHeader."BET FN Source Subtype" := PurchaseLine."Document Type".AsInteger();
+                WarehouseShipmentHeader."BET FN Source No" := PurchaseLine."No.";
+                WarehouseShipmentHeader.Modify();
+            end;
+    end;
+
+    /// <summary>
+    /// Fill FN Fields on Warehouse Shipment Header from Transfer Line
+    /// </summary>
+    /// <param name="WarehouseShipmentHeader"></param>
+    /// <param name="TransferLine"></param>
+    /// <param name="WhseHeaderCreated"></param>
+    /// <param name="OneHeaderCreated"></param>
+    procedure FillFNFieldsForTransferLineOnShipmentHeader(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; TransferLine: Record "Transfer Line"; WhseHeaderCreated: Boolean; OneHeaderCreated: Boolean)
+    begin
+        if WhseHeaderCreated or OneHeaderCreated then
+            if WarehouseShipmentHeader."BET FN Source Type" <> 0 then
+                WarehouseShipmentHeader.TestField("BET FN Source Type", Database::"Transfer Line")
+            else begin
+                WarehouseShipmentHeader."BET FN Source Type" := Database::"Transfer Line";
+                WarehouseShipmentHeader."BET FN Source No" := TransferLine."Document No.";
+                WarehouseShipmentHeader.Modify();
+            end;
     end;
 
     /// <summary>
