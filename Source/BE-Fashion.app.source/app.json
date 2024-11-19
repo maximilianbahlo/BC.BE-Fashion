@@ -35,15 +35,9 @@
             "name": "BE-terna Shipping Labels",
             "publisher": "BE-terna",
             "version": "25.0.0.0"
-        },
-        {
-            "id": "afb613c7-222e-44ca-a9a3-964dcfafa796",
-            "name": "BE-terna Core",
-            "publisher": "BE-terna",
-            "version": "1.0.0.0"
         }
     ],
-"screenshots": [],
+    "screenshots": [],
     "platform": "25.0.0.0",
     "application": "25.0.0.0",
     "idRanges": [
@@ -92,3 +86,4 @@
     ],
 "preprocessorSymbols": []
 }
+
