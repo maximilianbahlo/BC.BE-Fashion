@@ -291,6 +291,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             MovePicturesMultiPickingColour();
             UpgradeTagMgt.SetUpgradeTag(GetMovePicturesMultiPickingColourUpgradeTag());
         end;
+
+        // Create EDI field length feature
+        if not UpgradeTagMgt.HasUpgradeTag(GetCronusEDIFieldLengthTag()) then begin
+            CreateCronusEDIFieldLengthFeatureKey();
+            UpgradeTagMgt.SetUpgradeTag(GetCronusEDIFieldLengthTag());
+        end;
     end;
     #region MoveBrandPictures
 
@@ -1424,8 +1430,21 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 #pragma warning restore AA0136            
     end;
 
+    local procedure GetCronusEDIFieldLengthTag(): Code[50]
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+    begin
+        // #32422
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit(BETFNFeatureKeyMgt.GetCronusEDIFieldLengthFeatureKey());
+    end;
 
-    // Use methods to avoid hard-coding the tags. It is easy to remove afterwards because it's compiler-driven.
+    local procedure CreateCronusEDIFieldLengthFeatureKey()
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+    begin
+        BETFNFeatureKeyMgt.CreateCronusEDIFieldLengthFeatureKey();
+    end;
     #endregion edi
 
     #region Package Archive
@@ -2760,5 +2779,6 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetMovePicturesUpgradeTag());
         PerCompanyUpgradeTags.Add(GetMovePicturesMultiPickingColourUpgradeTag());
         PerCompanyUpgradeTags.Add(GetMoveWashingLabelPicturesTag());
+        PerCompanyUpgradeTags.Add(GetCronusEDIFieldLengthTag());
     end;
 }
