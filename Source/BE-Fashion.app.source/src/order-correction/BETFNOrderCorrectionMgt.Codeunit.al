@@ -628,6 +628,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                                                 NewSalesLine.Validate("Unit Price", SalesLine."Unit Price");
                                                 NewSalesLine.Validate("Line Discount %", SalesLine."Line Discount %");
                                             end;//BEDAV SF 22.02.16
+                                            OnBeforeInsertNewSalesLine(OrderCorrectionLine_PT, SalesLine, NewSalesLine);
                                             NewSalesLine.Insert(true);
                                         end;
                                         OnInsertTextCodeInSalesLine(SalesLine);
@@ -1201,6 +1202,11 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCreateCorrectionEntry(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; var OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; var SalesLine2_LT: Record "Sales Line"; var NewSalesLine_LT: Record "Sales Line"; var OldSalesLine_LT: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertNewSalesLine(var BETFNOrderCorrectionLine: Record "BET FN Order Correction Line"; var SalesLine: Record "Sales Line"; var NewSalesLine: Record "Sales Line")
     begin
     end;
 
