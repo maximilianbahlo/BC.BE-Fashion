@@ -121,7 +121,13 @@ codeunit 5407705 "BET FN Consignment Mgt"
         SalesShipmentLine_LT: Record "Sales Shipment Line";
         TransferLine_LT: Record "Transfer Line";
         ExistingEntriesErr: Label 'The following entries exist for this item: %1.', Comment = '%1';
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCheckEntriesForItemExists(Item_PT, ShowError_P, IsHandled);
+        if IsHandled then
+            exit(false);
+
         PurchaseLine_LT.Reset();
         PurchaseLine_LT.SetCurrentKey(Type, "No.", "Variant Code");
         PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
@@ -2071,6 +2077,11 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyEDIExportEntryRecalcGrossSalesPrice(var BETFNEDIExportEntry: Record "BET FN EDI Export Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckEntriesForItemExists(var Item: Record Item; var ShowError: Boolean; var IsHandled: Boolean)
     begin
     end;
 }
