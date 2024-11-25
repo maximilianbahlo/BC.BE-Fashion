@@ -388,7 +388,10 @@ codeunit 5407797 "BET FN C80SalesPostEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnBeforePostSalesLines, '', false, false)]
-    local procedure OnBeforePostSalesLines(var SalesHeader: Record "Sales Header"; var TempSalesLineGlobal: Record "Sales Line" temporary; var TempVATAmountLine: Record "VAT Amount Line" temporary; var EverythingInvoiced: Boolean)
+    local procedure OnBeforePostSalesLines
+#pragma warning disable AL0432
+(var SalesHeader: Record "Sales Header"; var TempSalesLineGlobal: Record "Sales Line" temporary; var TempVATAmountLine: Record "VAT Amount Line" temporary; var EverythingInvoiced: Boolean)
+#pragma warning restore AL0432
     var
         BETFNShadowStockMgt: Codeunit "BET FN Shadow Stock Mgt.";
     begin

@@ -129,7 +129,7 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
         RecordRef.GetTable(SourceHeader);
         RecordRef.LockTable();
 
-        if RecordRef.Find('=') then;
+        if RecordRef.FindFirst() then;
     end;
 
     /// <summary>

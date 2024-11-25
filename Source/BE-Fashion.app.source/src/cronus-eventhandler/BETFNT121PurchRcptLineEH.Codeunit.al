@@ -19,7 +19,9 @@ codeunit 5407847 "BET FN T121PurchRcptLineEH"
         PurchRcptLineFunctions_LC: Codeunit "BET FN Purchase Rcpt Ln Funcs";
     begin
         // [cronus-object-functions]
+#pragma warning disable AL0432
         PurchRcptLineFunctions_LC.SetVendorItemNoToUppercase(Rec, xRec, CurrFieldNo);
+#pragma warning restore AL0432
     end;
 
     [Obsolete('#230016 Pending removal - procedure will be replaced by new procedure OnInsertInvLineFromRcptLineOnBeforeCheckPurchLineReceiptNo_FN.')]

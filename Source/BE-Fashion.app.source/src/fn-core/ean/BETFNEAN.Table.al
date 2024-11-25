@@ -57,10 +57,7 @@ table 5079220 "BET FN EAN"
                 "Vendor Item No. 50" := Item."Vendor Item No.";
                 Description := Item.Description;
                 Season := Item."BET FN Season";
-                "Unit Cost (LCY)" := Item."Standard Cost";
                 Brand := Item."BET FN Brand";
-                if Item."Price Includes VAT" then
-                    "Gross Sales Price (LCY)" := Item."Unit Price";
 
                 BETFNColoursAssigned.SetRange("Item No.", "Item No.");
                 if BETFNColoursAssigned.Find('-') and (BETFNColoursAssigned.Next() = 0) then begin

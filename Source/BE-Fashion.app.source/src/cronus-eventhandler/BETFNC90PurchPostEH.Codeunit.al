@@ -16,7 +16,9 @@ codeunit 5407796 "BET FN C90PurchPostEH"
 
         if not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
             // [cronus-object-functions] überlieferte Menge auf Einkaufsbestellung aktualisieren.
+#pragma warning disable AL0432
             PurchPostFunctions_LC.OvershipQtyCorrection_FN(PurchaseHeader);
+#pragma warning restore AL0432
 
         // [cronus-object-functions] Pflichtfeldprüfung Reklamationsgrund für Einkaufsreklamation, Einkaufsgutschrift.
         PurchPostFunctions_LC.CheckReturnReason_FN(PurchaseHeader);
@@ -229,7 +231,9 @@ codeunit 5407796 "BET FN C90PurchPostEH"
     begin
         // [cronus-object-functions] FN Felder füllen in Purchase Line Update bei Buchung.
         if not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
+#pragma warning disable AL0432
             PurchPostFunctions_LC.FillFNFieldsInPostUpdateOrderLine(TempPurchaseLine, WhseShip, WhseReceive, PurchHeader);
+#pragma warning restore AL0432
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnBeforeSendICDocument, '', false, false)]

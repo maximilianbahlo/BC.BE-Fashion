@@ -56,7 +56,7 @@ codeunit 5407848 "BET FN T5071CampaignEH"
         // [retail-action]
         RetailActionMgt_LC.TestStatusOpen_CA(Rec);
         RetailActionMgt_LC.UpdateRetailActionLinesFromCampaign(Rec, CopyStr(Rec.FieldCaption("Ending Date"), 1, 30));
-        RetailActionMgt_LC.UpdateCampaignLocSchedFromCampaign(Rec, Rec.FieldCaption("Ending Date"));
+        RetailActionMgt_LC.UpdateCampaignLocSchedFromCampaign(Rec, CopyStr(Rec.FieldCaption("Ending Date"), 1, 30));
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Campaign, OnBeforeDeleteEvent, '', false, false)]

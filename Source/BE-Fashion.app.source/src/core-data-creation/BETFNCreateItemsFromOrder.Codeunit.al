@@ -56,7 +56,9 @@ codeunit 5079300 "BET FN Create Items From Order"
         NoSeries: Code[20];
     begin
         IsHandled := false;
+#pragma warning disable AL0432
         OnBeforeCreateItemFromOrderLine(PurchaseLine, IsHandled);
+#pragma warning restore AL0432
         if IsHandled then
             exit;
         IsHandled := false;

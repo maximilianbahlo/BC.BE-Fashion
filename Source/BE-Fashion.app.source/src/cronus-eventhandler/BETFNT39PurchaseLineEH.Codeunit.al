@@ -405,7 +405,9 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
         if not PurchaseLine.IsTemporary() then
             if not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
                 // [cronus-object-functions] Calc "Qty. To Overship".
+#pragma warning disable AL0432
                 PurchaseLineFunctions_LC.CalcQtyToOvership(PurchaseLine, CallingFieldNo);
+#pragma warning restore AL0432
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, 'Vendor Item No.', false, false)]
