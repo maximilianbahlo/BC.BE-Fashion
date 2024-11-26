@@ -143,8 +143,8 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
     begin
         CommaPosition_L := StrPos(CaptionExpr_P, ',');
         if (CommaPosition_L > 0) then begin
-            SizeRunType_L := CopyStr(CaptionExpr_P, 1, CommaPosition_L - 1);
-            SizeFieldRef_L := CopyStr(CaptionExpr_P, CommaPosition_L + 1);
+            SizeRunType_L := CopyStr(CopyStr(CaptionExpr_P, 1, CommaPosition_L - 1), 1, MaxStrLen(SizeRunType_L));
+            SizeFieldRef_L := CopyStr(CopyStr(CaptionExpr_P, CommaPosition_L + 1), 1, MaxStrLen(SizeFieldRef_L));
 
             if Evaluate(k_L, SizeFieldRef_L) then begin
                 Size_LT.SetCurrentKey("Size Run", Sequence);
@@ -171,12 +171,12 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
     begin
         CommaPosition_L := StrPos(CaptionExpr_P, ',');
         if (CommaPosition_L > 0) then begin
-            SizeRunType_L := CopyStr(CaptionExpr_P, 1, CommaPosition_L - 1);
-            SizeFieldRef_L := CopyStr(CaptionExpr_P, CommaPosition_L + 1);
+            SizeRunType_L := CopyStr(CopyStr(CaptionExpr_P, 1, CommaPosition_L - 1), 1, MaxStrLen(SizeRunType_L));
+            SizeFieldRef_L := CopyStr(CopyStr(CaptionExpr_P, CommaPosition_L + 1), 1, MaxStrLen(SizeFieldRef_L));
             CommaPosition_L := StrPos(SizeFieldRef_L, ',');
             if (CommaPosition_L > 0) then begin
-                SizeText_L := CopyStr(SizeFieldRef_L, CommaPosition_L + 1);
-                SizeFieldRef_L := CopyStr(SizeFieldRef_L, 1, CommaPosition_L - 1);
+                SizeText_L := CopyStr(CopyStr(SizeFieldRef_L, CommaPosition_L + 1), 1, MaxStrLen(SizeText_L));
+                SizeFieldRef_L := CopyStr(CopyStr(SizeFieldRef_L, 1, CommaPosition_L - 1), 1, MaxStrLen(SizeFieldRef_L));
             end else
                 SizeText_L := '';
             exit(CopyStr(StrSubstNo('%1', SizeText_L), 1, 30))
@@ -193,11 +193,11 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
     begin
         CommaPosition_L := StrPos(CaptionExpr_P, ',');
         if (CommaPosition_L > 0) then begin
-            DimText_L := CopyStr(CaptionExpr_P, 1, CommaPosition_L - 1);
-            DimFieldRef_L := CopyStr(CaptionExpr_P, CommaPosition_L + 1);
+            DimText_L := CopyStr(CopyStr(CaptionExpr_P, 1, CommaPosition_L - 1), 1, MaxStrLen(DimText_L));
+            DimFieldRef_L := CopyStr(CopyStr(CaptionExpr_P, CommaPosition_L + 1), 1, MaxStrLen(DimFieldRef_L));
             CommaPosition_L := StrPos(DimFieldRef_L, ',');
             if (CommaPosition_L > 0) then
-                DimFieldRef_L := CopyStr(DimFieldRef_L, 1, CommaPosition_L - 1);
+                DimFieldRef_L := CopyStr(CopyStr(DimFieldRef_L, 1, CommaPosition_L - 1), 1, MaxStrLen(DimFieldRef_L));
 
             if not FashionSetup_LT.Get() then
                 exit('');
@@ -386,13 +386,13 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
     begin
         CommaPosition_L := StrPos(CaptionExpr_P, ',');
         if (CommaPosition_L > 0) then begin
-            PlanningDocumentNo_L := CopyStr(CaptionExpr_P, 1, CommaPosition_L - 1);
+            PlanningDocumentNo_L := CopyStr(CopyStr(CaptionExpr_P, 1, CommaPosition_L - 1), 1, MaxStrLen(PlanningDocumentNo_L));
 
             CaptionExpr_P := CopyStr(CaptionExpr_P, CommaPosition_L + 1, StrLen(CaptionExpr_P) - CommaPosition_L);
             CommaPosition_L := StrPos(CaptionExpr_P, ',');
             if (CommaPosition_L > 0) then begin
 
-                PlanningDocumentLevelvert_L := CopyStr(CaptionExpr_P, 1, CommaPosition_L - 1);
+                PlanningDocumentLevelvert_L := CopyStr(CopyStr(CaptionExpr_P, 1, CommaPosition_L - 1), 1, MaxStrLen(PlanningDocumentLevelvert_L));
                 CaptionExpr_P := CopyStr(CaptionExpr_P, CommaPosition_L + 1, StrLen(CaptionExpr_P) - CommaPosition_L);
 
                 if (StrLen(CaptionExpr_P) <> 0) and
@@ -464,16 +464,16 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
 
         CommaPosition := StrPos(CaptionExpr, ',');
         if CommaPosition > 0 then begin
-            DimCaptionType := CopyStr(CaptionExpr, 1, CommaPosition - 1);
-            DimCaptionRef := CopyStr(CaptionExpr, CommaPosition + 1);
+            DimCaptionType := CopyStr(CopyStr(CaptionExpr, 1, CommaPosition - 1), 1, MaxStrLen(DimCaptionType));
+            DimCaptionRef := CopyStr(CopyStr(CaptionExpr, CommaPosition + 1), 1, MaxStrLen(DimCaptionRef));
             CommaPosition := StrPos(DimCaptionRef, ',');
             if CommaPosition > 0 then begin
-                DimOptionalParam1 := CopyStr(DimCaptionRef, CommaPosition + 1);
-                DimCaptionRef := CopyStr(DimCaptionRef, 1, CommaPosition - 1);
+                DimOptionalParam1 := CopyStr(CopyStr(DimCaptionRef, CommaPosition + 1), 1, MaxStrLen(DimOptionalParam1));
+                DimCaptionRef := CopyStr(CopyStr(DimCaptionRef, 1, CommaPosition - 1), 1, MaxStrLen(DimCaptionRef));
                 CommaPosition := StrPos(DimOptionalParam1, ',');
                 if CommaPosition > 0 then begin
-                    DimOptionalParam2 := CopyStr(DimOptionalParam1, CommaPosition + 1);
-                    DimOptionalParam1 := CopyStr(DimOptionalParam1, 1, CommaPosition - 1);
+                    DimOptionalParam2 := CopyStr(CopyStr(DimOptionalParam1, CommaPosition + 1), 1, MaxStrLen(DimOptionalParam2));
+                    DimOptionalParam1 := CopyStr(CopyStr(DimOptionalParam1, 1, CommaPosition - 1), 1, MaxStrLen(DimOptionalParam1));
                 end else
                     DimOptionalParam2 := '';
                 DimOptionalParam1 := CopyStr(GetLocalisation_FN(DimOptionalParam1), 1, MaxStrLen(DimOptionalParam1));
