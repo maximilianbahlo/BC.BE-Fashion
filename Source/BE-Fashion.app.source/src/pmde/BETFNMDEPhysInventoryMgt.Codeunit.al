@@ -141,7 +141,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     procedure PhysInvRecordingCodeIsValidWrapper(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Integer; var ErrorMessage_P: Text): Boolean
     var
     begin
-        PhysInvRecordingCodeIsValid(MDEProcess_PT, Format(Value_P), ErrorMessage_P)
+        exit(PhysInvRecordingCodeIsValid(MDEProcess_PT, Format(Value_P), ErrorMessage_P));
     end;
 
     /// <summary>
