@@ -293,11 +293,15 @@ tableextension 5407875 "BET FN Posted Whse Rec Hd Ext" extends "Posted Whse. Rec
     keys
     {
 
+#pragma warning disable AS0098
         key(BET_FN_Key5; "BET FN Source No", "BET FN Source Subtype", "BET FN Source Type")
+#pragma warning restore AS0098
         {
         }
 
+#pragma warning disable AS0098
         key(BET_FN_Key6; "BET FN Whse. Rcpt. Freight No.")
+#pragma warning restore AS0098
         {
         }
     }
