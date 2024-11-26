@@ -12,7 +12,8 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
         // [fn-core] Show error if cronus posting codeunit is used without commit.
-        PurchPostFunctions_LC.ShowNoSuppressCommitError(CommitIsSupressed);
+        // does not work, since BE-Fashion does not suppress the commit in all cases where it would be necessary. 
+        //PurchPostFunctions_LC.ShowNoSuppressCommitError(CommitIsSupressed);
 
         if not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then
             // [cronus-object-functions] überlieferte Menge auf Einkaufsbestellung aktualisieren.
@@ -332,6 +333,15 @@ codeunit 5407796 "BET FN C90PurchPostEH"
     begin
         // [consignment] Check if purchase document is a consignment document and prevent manual posting.
         BETFNConsignmentMgt.PreventPostingConsignmentDocuments(PurchaseHeader, PurchaseLine);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", OnBeforePostCommitPurchaseDoc, '', false, false)]
+    local procedure OnBeforePostCommitPurchaseDoc(var PurchaseHeader: Record "Purchase Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; PreviewMode: Boolean; ModifyHeader: Boolean; var CommitIsSupressed: Boolean; var TempPurchLineGlobal: Record "Purchase Line" temporary)
+    var
+        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
+    begin
+        if not PreviewMode then
+            BETFNSalesPostingFunctions.SuppressCommit(CommitIsSupressed);
     end;
 }
 

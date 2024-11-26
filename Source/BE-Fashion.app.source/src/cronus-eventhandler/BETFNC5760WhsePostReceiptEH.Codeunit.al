@@ -77,8 +77,6 @@ codeunit 5407869 "BET FN C5760WhsePostReceiptEH"
     var
         BETFNWhsePostRcptFuncs: Codeunit "BET FN Whse Post Rcpt Funcs";
     begin
-        // [fn-core] Show error if cronus posting codeunit is used without commit.
-        BETFNWhsePostRcptFuncs.ShowNoSuppressCommitError(SuppressCommit);
         BETFNWhsePostRcptFuncs.CheckManualFNWhseRcptSubscriberPresent();
     end;
 
@@ -160,6 +158,14 @@ codeunit 5407869 "BET FN C5760WhsePostReceiptEH"
         BETFNWhsePostRcptFuncs: Codeunit "BET FN Whse Post Rcpt Funcs";
     begin
         BETFNWhsePostRcptFuncs.BETFNShowErrorForWhseSetup();
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnBeforeRun, '', false, false)]
+    local procedure OnBeforeRun(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var SuppressCommit: Boolean; PreviewMode: Boolean)
+    var
+        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
+    begin
+        BETFNSalesPostingFunctions.SuppressCommit(SuppressCommit);
     end;
 }
 

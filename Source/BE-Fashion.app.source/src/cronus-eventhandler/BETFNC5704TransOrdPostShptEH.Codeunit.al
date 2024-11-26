@@ -31,15 +31,23 @@ codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
         DimensionMgtFunctions_LC.CheckDimValuePostingForTransferOrderPost_FN(TransferHeader, TransferLine, IsHandled);
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnBeforeOnRun, '', false, false)]
+    local procedure OnBeforeOnRun(var TransferHeader: Record "Transfer Header"; var HideValidationDialog: Boolean; var SuppressCommit: Boolean; var IsHandled: Boolean)
+    var
+        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
+    begin
+        // [fn-core] Show error if cronus posting codeunit is used without commit.
+        BETFNSalesPostingFunctions.SuppressCommit(SuppressCommit);
+
+        // IsHandled not used here
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnBeforeTransferOrderPostShipment, '', false, false)]
-    local procedure OnBeforeTransferOrderPostShipment_FN(var TransferHeader: Record "Transfer Header"; CommitIsSuppressed: Boolean)
+    local procedure OnBeforeTransferOrderPostShipment_FN(var TransferHeader: Record "Transfer Header"; var CommitIsSuppressed: Boolean)
     var
         InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
         BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
     begin
-        // [fn-core] Show error if cronus posting codeunit is used without commit.
-        BETFNTransOrdPostShptFct.ShowNoSuppressCommitError(CommitIsSuppressed);
-
         // [innercompany] Innercompany Umlagerung mit Rechnung/Gutschrift statt Umlagerungs-Artikelposten
         InnercompanyPostingMgt_LC.CheckAndPostAsSalesShipment(TransferHeader);
 

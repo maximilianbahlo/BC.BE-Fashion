@@ -64,7 +64,6 @@ codeunit 5138699 "BET FN Phys Invt Ord Post Func"
     var
         PhysInvtOrderPost: Codeunit "Phys. Invt. Order-Post";
     begin
-        PhysInvtOrderPost.SetSuppressCommit(true);
         PhysInvtOrderPost.Run(PhysInvtOrderHeader_PT);
     end;
 

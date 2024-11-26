@@ -99,16 +99,19 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", OnBeforeRun, '', false, false)]
-    local procedure OnBeforeRun_FN(var WarehouseShipmentLine: Record "Warehouse Shipment Line");
+    local procedure OnBeforeRun_FN(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var SuppressCommit: Boolean; PreviewMode: Boolean);
     var
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         BETFNWarehouseJnlLnBuf: Codeunit "BET FN Warehouse Jnl Ln Buf";
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
+        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
         if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then
             // [fn-core] Show error if cronus posting codeunit is used.
             BETFNWhsePostShptFuncs.ShowErrorForWrongPostingCodeunit()
         else begin
+            BETFNSalesPostingFunctions.SuppressCommit(SuppressCommit);
+
             // [general-whs] Warehouse Journal Bin Posting: Clear buffer before whse shipment posting.
             BETFNWarehouseJnlLnBuf.ClearBuffer();
 
@@ -155,40 +158,24 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     local procedure OnPostSourceDocumentOnBeforeSalesPost(var CounterSourceDocOK: Integer; var SalesPost: Codeunit "Sales-Post"; var SalesHeader: Record "Sales Header"; var IsHandled: Boolean);
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
-        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
         if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then
             exit;
 
         BETFNWhsePostShptFuncs.BETFNShowErrorForWhseSetup();
-        BETFNSalesPostingFunctions.SetSupressCommitSalesPost(SalesPost);
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Whse. Post Shipment", OnBeforePostSourceSalesDocument, '', false, false)]
-    local procedure OnBeforePostSourceSalesDocument(var SalesPost: Codeunit "Sales-Post");
-    var
-        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
-    begin
-        if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then
-            exit;
-
-        BETFNSalesPostingFunctions.SetSupressCommitSalesPost(SalesPost);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch. Whse. Post Shipment", OnBeforeTryPostSourcePurchDocument, '', false, false)]
     local procedure OnBeforeTryPostSourcePurchDocument(var PurchPost: Codeunit "Purch.-Post"; var PurchHeader: Record "Purchase Header"; var IsHandled: Boolean);
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
-        BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
         if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then
             exit;
 
         BETFNWhsePostShptFuncs.BETFNShowErrorForWhseSetup();
-        BETFNPurchasePostingFuncs.SetSupressCommitPurchPost(PurchPost);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", OnAfterSetCurrentKeyForWhseShptLine, '', false, false)]
@@ -237,34 +224,18 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
     begin
         if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then
             exit;
-
-        BETFNPurchasePostingFuncs.SetSupressCommitPurchPost(PurchPost);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Transfer Whse. Post Shipment", OnBeforeTryPostSourceTransferDocument, '', false, false)]
     local procedure OnBeforeTryPostSourceTransferDocument(var TransferPostShipment: Codeunit "TransferOrder-Post Shipment"; var TransHeader: Record "Transfer Header"; var IsHandled: Boolean);
     var
         BETFNWhsePostShptFuncs: Codeunit "BET FN Whse Post Shpt Funcs";
-        BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
     begin
         if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then
             exit;
 
         BETFNWhsePostShptFuncs.BETFNShowErrorForWhseSetup();
-        BETFNTransOrdPostShptFct.SetSupressCommitTransferShipment(TransferPostShipment);
-    end;
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Transfer Whse. Post Shipment", OnBeforePostSourceTransferDocument, '', false, false)]
-    local procedure OnBeforePostSourceTransferDocument(var TransferPostShipment: Codeunit "TransferOrder-Post Shipment"; var TransHeader: Record "Transfer Header"; var CounterSourceDocOK: Integer; var IsHandled: Boolean);
-    var
-        BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
-    begin
-        if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then
-            exit;
-
-        BETFNTransOrdPostShptFct.SetSupressCommitTransferShipment(TransferPostShipment);
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Whse. Post Shipment", OnInitSourceDocumentHeaderOnBeforeValidatePostingDate, '', false, false)]

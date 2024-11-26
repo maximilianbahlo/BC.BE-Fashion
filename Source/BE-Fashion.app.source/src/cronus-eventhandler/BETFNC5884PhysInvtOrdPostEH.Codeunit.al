@@ -61,10 +61,12 @@ codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH"
     local procedure OnBeforeCode_FN(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header"; var HideProgressWindow: Boolean; var SuppressCommit: Boolean)
     var
         BETFNConsPhysInvMgt: Codeunit "BET FN Cons. Phys. Inv. Mgt.";
+        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
     begin
         // [fn-core] Show error if cronus posting codeunit is used without commit.
         // #30574 commented out: breaks preview posting. PreviewMode-Flag currently not available in event publishers.
         // PhysInvtOrderPostFunct_LC.ShowNoSuppressCommitError(SuppressCommit);
+        BETFNSalesPostingFunctions.SuppressCommit(SuppressCommit);
 
         // [consignment] post pos. adjustments as purchase receipt
         BETFNConsPhysInvMgt.ClearBuffer();

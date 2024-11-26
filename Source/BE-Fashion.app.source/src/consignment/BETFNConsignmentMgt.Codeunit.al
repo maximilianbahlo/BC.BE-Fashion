@@ -1620,7 +1620,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
     procedure PostPurchHeader(var PurchaseHeader_PT: Record "Purchase Header")
     var
         PurchaseHeader_LT: Record "Purchase Header";
-        PurchPost_LC: Codeunit "Purch.-Post";
+        BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
         ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
     begin
         // Buchen der EK-Köpfe auf zu liefern ( Ship := True (EK-Bestellung) oder Receive := True (EK-Reklamation) )
@@ -1643,10 +1643,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
                         PurchaseHeader_LT.Ship := true;
                 end;
 
-                Clear(PurchPost_LC);
-                PurchPost_LC.SetSuppressCommit(true);
-                PurchPost_LC.Run(PurchaseHeader_LT);
-
+                BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader_LT);
             until PurchaseHeader_PT.Next() = 0;
     end;
 

@@ -13,7 +13,6 @@ codeunit 5079340 "BET FN Trans Ord Post Shpt Fct"
     var
         TransferOrderPostShipment: Codeunit "TransferOrder-Post Shipment";
     begin
-        TransferOrderPostShipment.SetSuppressCommit(true);
         TransferOrderPostShipment.Run(TransferHeader);
     end;
 
@@ -21,6 +20,7 @@ codeunit 5079340 "BET FN Trans Ord Post Shpt Fct"
     /// SetSupressCommitTransferShipment.
     /// </summary>
     /// <param name="TransferOrderPostShipment">VAR Codeunit "TransferOrder-Post Shipment".</param>
+    [Obsolete('#33964: SuppressCommit is now handled via an event.', '25.0')]
     procedure SetSupressCommitTransferShipment(var TransferOrderPostShipment: Codeunit "TransferOrder-Post Shipment")
     begin
         TransferOrderPostShipment.SetSuppressCommit(true);
@@ -30,6 +30,7 @@ codeunit 5079340 "BET FN Trans Ord Post Shpt Fct"
     /// [fn-core] Show error if cronus posting codeunit is used without suppress commit.
     /// </summary>
     /// <param name="SuppressCommit"></param>
+    [Obsolete('#33964: suppressed commit is now handled via an event. The procedure will be removed.', '25.0')]
     procedure ShowNoSuppressCommitError(SuppressCommit: Boolean)
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

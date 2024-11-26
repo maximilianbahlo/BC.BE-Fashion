@@ -524,7 +524,6 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
                     SalesPost.SetWhseShptHeader(WhseShptHeader);
                     SalesPost.SetPreviewMode(PreviewMode);
-                    SalesPost.SetSuppressCommit(SuppressCommit);
                     SalesPost.SetCalledBy(Codeunit::"BET FN Warehouse Post Shpt");
                     IsHandled := false;
                     OnPostSourceDocumentOnBeforePostSalesHeader(SalesPost, SalesHeader, WhseShptHeader);
@@ -586,7 +585,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
                     PurchPost.SetWhseShptHeader(WhseShptHeader);
                     PurchPost.SetPreviewMode(PreviewMode);
-                    PurchPost.SetSuppressCommit(SuppressCommit);
+
                     IsHandled := false;
                     OnPostSourceDocumentOnBeforePostPurchHeader(PurchPost, PurchHeader, WhseShptHeader, CounterSourceDocOK, IsHandled, SuppressCommit);
                     if not IsHandled then
@@ -728,7 +727,6 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
         // BE-terna Fashion ... done
         BETFNShowErrorForWhseSetup();
-        SalesPost.SetSuppressCommit(true);
         // ... BE-terna Fashion
 
         if SalesPost.Run(SalesHeader) then begin
@@ -741,10 +739,6 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     local procedure PostSourceSalesDocument(var SalesPost: Codeunit "Sales-Post")
     begin
         OnBeforePostSourceSalesDocument(SalesPost);
-
-        // BE-terna Fashion ... // done
-        SalesPost.SetSuppressCommit(true); // done
-        // ... BE-terna Fashion
 
         SalesPost.Run(SalesHeader);
         CounterSourceDocOK := CounterSourceDocOK + 1;
@@ -760,7 +754,6 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
         // BE-terna Fashion ... // done
         BETFNShowErrorForWhseSetup();
-        PurchPost.SetSuppressCommit(true);
         // ... BE-terna Fashion
 
         if PurchPost.Run(PurchHeader) then begin
@@ -775,10 +768,6 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     begin
         OnBeforePostSourcePurchDocument(PurchPost, PurchHeader);
 
-        // BE-terna Fashion ...  // done
-        PurchPost.SetSuppressCommit(true);
-        // ... BE-terna Fashion
-
         PurchPost.Run(PurchHeader);
         CounterSourceDocOK := CounterSourceDocOK + 1;
 
@@ -791,10 +780,6 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     begin
         OnBeforeTryPostSourceTransferDocument(TransferPostShipment, TransHeader);
 
-        // BE-terna Fashion ...  // done
-        TransferPostShipment.SetSuppressCommit(true);
-        // ... BE-terna Fashion
-
         if TransferPostShipment.Run(TransHeader) then begin
             CounterSourceDocOK := CounterSourceDocOK + 1;
             Result := true;
@@ -806,10 +791,6 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     local procedure PostSourceTransferDocument(var TransferPostShipment: Codeunit "TransferOrder-Post Shipment")
     begin
         OnBeforePostSourceTransferDocument(TransferPostShipment, TransHeader);
-
-        // BE-terna Fashion ...  // done
-        TransferPostShipment.SetSuppressCommit(true);
-        // ... BE-terna Fashion
 
         TransferPostShipment.Run(TransHeader);
         CounterSourceDocOK := CounterSourceDocOK + 1;

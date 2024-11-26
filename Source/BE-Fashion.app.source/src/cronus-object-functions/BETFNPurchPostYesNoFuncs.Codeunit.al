@@ -139,7 +139,6 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
         PurchaseHeader.Invoice := true;
 
         PurchPost.SetPreviewMode(true);
-        PurchPost.SetSuppressCommit(true);
         Result := PurchPost.Run(PurchaseHeader);
         IsHandled := true;
     end;

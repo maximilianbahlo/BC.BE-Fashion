@@ -16,7 +16,7 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     begin
         // beterna CLI 13.05.19
         // Buchung CU 90 ohne COMMIT.
-        PurchPost.SetSuppressCommit(true);
+        // is done automatically by event subscriber of C90, no suppress commit here        
         PurchPost.Run(PurchaseHeader);
     end;
 
@@ -24,6 +24,7 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     /// SetSupressCommitPurchPost.
     /// </summary>
     /// <param name="PurchPost">VAR Codeunit "Purch.-Post".</param>
+    [Obsolete('This is now done automatically by an event subscriber of C90. Procedure will be removed.', '24.5')]
     procedure SetSupressCommitPurchPost(var PurchPost: Codeunit "Purch.-Post")
     begin
         PurchPost.SetSuppressCommit(true);

@@ -28,14 +28,15 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     begin
         // beterna SKe 24.04.2019
         // Buchung CU 80 ohne COMMIT.
-        SalesPost.SetSuppressCommit(true);
+        // is now done automatically by an event subcriber of C80
         SalesPost.Run(SalesHeader);
     end;
 
     /// <summary>
     /// SetSupressCommitSalesPost.
     /// </summary>
-    /// <param name="SalesPost">VAR Codeunit "Sales-Post".</param>
+    /// <param name="SalesPost">VAR Codeunit "Sales-Post".</param>   
+    [Obsolete('This is now done automatically by an event subcriber of C80. The procedure will be removed. ','24.5')]
     procedure SetSupressCommitSalesPost(var SalesPost: Codeunit "Sales-Post")
     begin
         SalesPost.SetSuppressCommit(true);
