@@ -71,7 +71,9 @@ page 5079330 "BET FN Purchase Line Matrix"
             group(Lines)
             {
                 Caption = 'Lines';
+#pragma warning disable AW0008
                 repeater(Control1)
+#pragma warning restore AW0008
                 {
                     FreezeColumn = "Size Run";
                     IndentationColumn = 0;

@@ -881,7 +881,7 @@ page 5079217 "BET FN Bundle Card"
 
                         trigger OnAction()
                         begin
-                            ItemAvailabilityFormsMgt_GC.ShowItemAvailFromItem(Rec, ItemAvailabilityFormsMgt_GC.ByEvent());
+                            ItemAvailabilityFormsMgt_GC.ShowItemAvailabilityFromItem(Rec, "Item Availability Type"::"Event");
                         end;
                     }
                     action(Period)
@@ -935,7 +935,7 @@ page 5079217 "BET FN Bundle Card"
 
                         trigger OnAction()
                         begin
-                            ItemAvailabilityFormsMgt_GC.ShowItemAvailFromItem(Rec, ItemAvailabilityFormsMgt_GC.ByBOM());
+                            ItemAvailabilityFormsMgt_GC.ShowItemAvailabilityFromItem(Rec, "Item Availability Type"::BOM);
                         end;
                     }
                     action(Calculated)

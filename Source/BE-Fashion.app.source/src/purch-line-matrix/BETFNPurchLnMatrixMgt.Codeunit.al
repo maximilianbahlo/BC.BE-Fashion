@@ -830,7 +830,9 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         MatrixLine_LT.SetRange("Document Class", MatrixLine_PT."Document Class");
         MatrixLine_LT.SetRange("Document Type", MatrixLine_PT."Document Type");
         MatrixLine_LT.SetRange("Document No.", MatrixLine_PT."Document No.");
+#pragma warning disable AA0210
         MatrixLine_LT.SetRange("Size Line Line No.", MatrixLine_PT."Size Line Line No.");
+#pragma warning restore AA0210
         MatrixLine_LT.SetRange("Line Type", MatrixLine_LT."Line Type"::"Unit Cost");
         MatrixLine_LT.Find('-');
         MatrixLineRefEKPrice_LTR.GetTable(MatrixLine_LT);
@@ -839,7 +841,9 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         MatrixLine_LT.SetRange("Document Class", MatrixLine_PT."Document Class");
         MatrixLine_LT.SetRange("Document Type", MatrixLine_PT."Document Type");
         MatrixLine_LT.SetRange("Document No.", MatrixLine_PT."Document No.");
+#pragma warning disable AA0210
         MatrixLine_LT.SetRange("Size Line Line No.", MatrixLine_PT."Size Line Line No.");
+#pragma warning restore AA0210
         MatrixLine_LT.SetRange("Line Type", MatrixLine_LT."Line Type"::"Gross Sales Price");
         MatrixLine_LT.Find('-');
         MatrixLineRefVKPrice_LTR.GetTable(MatrixLine_LT);
@@ -848,7 +852,9 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         MatrixLine_LT.SetRange("Document Class", MatrixLine_PT."Document Class");
         MatrixLine_LT.SetRange("Document Type", MatrixLine_PT."Document Type");
         MatrixLine_LT.SetRange("Document No.", MatrixLine_PT."Document No.");
+#pragma warning disable AA0210
         MatrixLine_LT.SetRange("Size Line Line No.", MatrixLine_PT."Size Line Line No.");
+#pragma warning restore AA0210
         MatrixLine_LT.SetRange("Line Type", MatrixLine_LT."Line Type"::"Label Price");
         MatrixLine_LT.Find('-');
         MatrixLineRefLPrice_LTR.GetTable(MatrixLine_LT);
@@ -1349,13 +1355,8 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         BETFNPurchaseLineMatrix: Record "BET FN Purchase Line Matrix";
         BETFNPurchaseLineMatrixSize: Record "BET FN Purchase Line Matrix";
         Vendor: Record Vendor;
-        StatisticColour: Code[10];
-        ColourCode: Code[35];
-        VendorColourCode: Code[35];
         LineNo: Integer;
         ColourExistsErr: Label 'Colour %1 %2 is already existing in table %3', Comment = '%1 %2 %3';
-        ColourDescription: Text[50];
-        VendorColourDescription: Text[50];
     begin
         BETFNPurchaseLineMatrixSize.Reset();
         BETFNPurchaseLineMatrixSize.SetRange("Document Class", xBETFNPurchaseLineMatrix."Document Class");
@@ -1397,11 +1398,11 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
             BETFNPurchaseLineMatrix."Vendor Item No." := BETFNPurchaseLineMatrixSize."Vendor Item No.";
 #pragma warning restore AL0432
             BETFNPurchaseLineMatrix."Vendor Item No. 50" := BETFNPurchaseLineMatrixSize."Vendor Item No. 50";
-            BETFNPurchaseLineMatrix.Colour := ColourCode;
-            BETFNPurchaseLineMatrix."Colour Description" := ColourDescription;
-            BETFNPurchaseLineMatrix."Statistic Colour Code" := StatisticColour;
-            BETFNPurchaseLineMatrix."Vendor Colour Code" := VendorColourCode;
-            BETFNPurchaseLineMatrix."Vendor Colour Description" := VendorColourDescription;
+            BETFNPurchaseLineMatrix.Colour := '';
+            BETFNPurchaseLineMatrix."Colour Description" := '';
+            BETFNPurchaseLineMatrix."Statistic Colour Code" := '';
+            BETFNPurchaseLineMatrix."Vendor Colour Code" := '';
+            BETFNPurchaseLineMatrix."Vendor Colour Description" := '';
             BETFNPurchaseLineMatrix."Lot Quantity" := 1;
             BETFNPurchaseLineMatrix.Insert();
         end;

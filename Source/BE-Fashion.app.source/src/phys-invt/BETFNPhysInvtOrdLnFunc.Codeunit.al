@@ -56,7 +56,6 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
             PhysInvOrderLine_PT."BET FN Colour" := ItemVariant_LT."BET FN Colour";
             PhysInvOrderLine_PT."BET FN Size Run" := EAN_LT."Size Run";
             PhysInvOrderLine_PT.Validate(PhysInvOrderLine_PT."BET FN Size", EAN_LT.Size);
-            PhysInvOrderLine_PT."Unit Cost" := EAN_LT."Unit Cost (LCY)";
 
             PhysInvOrderLine_PT.Validate("BET FN Size");
         end;

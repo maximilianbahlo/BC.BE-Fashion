@@ -465,7 +465,7 @@ page 5079318 "BET FN Bundle List"
 
                         trigger OnAction()
                         begin
-                            ItemAvailabilityFormsMgt_GC.ShowItemAvailFromItem(Rec, ItemAvailabilityFormsMgt_GC.ByEvent());
+                            ItemAvailabilityFormsMgt_GC.ShowItemAvailabilityFromItem(Rec, "Item Availability Type"::"Event");
                         end;
                     }
                     action(Period)
@@ -515,7 +515,7 @@ page 5079318 "BET FN Bundle List"
 
                         trigger OnAction()
                         begin
-                            ItemAvailabilityFormsMgt_GC.ShowItemAvailFromItem(Rec, ItemAvailabilityFormsMgt_GC.ByBOM());
+                            ItemAvailabilityFormsMgt_GC.ShowItemAvailabilityFromItem(Rec, "Item Availability Type"::BOM);
                         end;
                     }
                     separator(Action1117300062)
