@@ -428,7 +428,9 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             var
                 PostCode: Record "Post Code";
             begin
+#pragma warning disable AA0139
                 PostCode.LookupPostCode("BET FN Receiving City", "BET FN Receiving Post Code", "BET FN Receiving County", "BET FN Rec. Country/Region");
+#pragma warning restore AA0139
             end;
 
             trigger OnValidate()
@@ -457,7 +459,9 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             var
                 PostCode: Record "Post Code";
             begin
+#pragma warning disable AA0139
                 PostCode.LookupPostCode("BET FN Receiving City", "BET FN Receiving Post Code", "BET FN Receiving County", "BET FN Rec. Country/Region");
+#pragma warning restore AA0139
             end;
 
             trigger OnValidate()
@@ -483,7 +487,9 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             var
                 PostCode: Record "Post Code";
             begin
+#pragma warning disable AA0139
                 PostCode.CheckClearPostCodeCityCounty("BET FN Receiving City", "BET FN Receiving Post Code", "BET FN Receiving County", "BET FN Rec. Country/Region", xRec."BET FN Rec. Country/Region");
+#pragma warning restore AA0139
             end;
         }
         #endregion [receiving-address]
