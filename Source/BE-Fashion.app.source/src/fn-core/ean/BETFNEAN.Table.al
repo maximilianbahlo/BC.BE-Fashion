@@ -22,52 +22,52 @@ table 5079220 "BET FN EAN"
                 LengthInvalidErr: Label 'You have to enter 12 figures. Check digit will be added.';
                 IsHandled: Boolean;
             begin
-                OnValidateEANCode(Rec, xRec, IsHandled);
+                this.OnValidateEANCode(Rec, xRec, IsHandled);
                 if IsHandled then
                     exit;
 
                 if Code = '' then begin
-                    BETFNFashionSetup.Get();
-                    BETFNFashionSetup.TestField(BETFNFashionSetup."EAN Codes");
-                    if NoSeries.AreRelated(BETFNFashionSetup."EAN Codes", CopyStr(xRec."Vendor Item No. 50", 1, 20)) then
+                    this.BETFNFashionSetup.Get();
+                    this.BETFNFashionSetup.TestField(this.BETFNFashionSetup."EAN Codes");
+                    if this.NoSeries.AreRelated(this.BETFNFashionSetup."EAN Codes", CopyStr(xRec."Vendor Item No. 50", 1, 20)) then
                         "No. Series" := xRec."No. Series"
                     else
-                        "No. Series" := BETFNFashionSetup."EAN Codes";
-                    Code := NoSeries.GetNextNo("No. Series", WorkDate());
+                        "No. Series" := this.BETFNFashionSetup."EAN Codes";
+                    Code := this.NoSeries.GetNextNo("No. Series", WorkDate());
                 end;
 
                 if (StrLen(Code) <> 12) then
                     Error(LengthInvalidErr)
                 else
-                    CreateNewEAN();
+                    this.CreateNewEAN();
             end;
         }
-             field(2; "Item No."; Code[20])
+        field(2; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
             trigger OnValidate()
             begin
-                GetItem();
-                "Item Category Code" := Item."Item Category Code";
-                "Vendor No." := Item."Vendor No.";
+                this.GetItem();
+                "Item Category Code" := this.Item."Item Category Code";
+                "Vendor No." := this.Item."Vendor No.";
 #pragma warning disable AL0432
-                "Vendor Item No." := CopyStr(Item."Vendor Item No.", 1, MaxStrLen("Vendor Item No."));
+                "Vendor Item No." := CopyStr(this.Item."Vendor Item No.", 1, MaxStrLen("Vendor Item No."));
 #pragma warning restore AL0432
-                "Vendor Item No. 50" := Item."Vendor Item No.";
-                Description := Item.Description;
-                Season := Item."BET FN Season";
-                Brand := Item."BET FN Brand";
+                "Vendor Item No. 50" := this.Item."Vendor Item No.";
+                Description := this.Item.Description;
+                Season := this.Item."BET FN Season";
+                Brand := this.Item."BET FN Brand";
 
-                BETFNColoursAssigned.SetRange("Item No.", "Item No.");
-                if BETFNColoursAssigned.Find('-') and (BETFNColoursAssigned.Next() = 0) then begin
-                    "Colour Code" := BETFNColoursAssigned."Colour Code";
-                    "Statistic Colour Code" := BETFNColoursAssigned."Statistic Colour Code";
+                this.BETFNColoursAssigned.SetRange("Item No.", "Item No.");
+                if this.BETFNColoursAssigned.Find('-') and (this.BETFNColoursAssigned.Next() = 0) then begin
+                    "Colour Code" := this.BETFNColoursAssigned."Colour Code";
+                    "Statistic Colour Code" := this.BETFNColoursAssigned."Statistic Colour Code";
                 end;
-                
-                BETFNSizeRunsAssigned.SetRange("Item No.", "Item No.");
-                if BETFNSizeRunsAssigned.Find('-') and (BETFNSizeRunsAssigned.Next() = 0) then
-                    "Size Run" := BETFNSizeRunsAssigned."Size Run";
+
+                this.BETFNSizeRunsAssigned.SetRange("Item No.", "Item No.");
+                if this.BETFNSizeRunsAssigned.Find('-') and (this.BETFNSizeRunsAssigned.Next() = 0) then
+                    "Size Run" := this.BETFNSizeRunsAssigned."Size Run";
             end;
         }
         field(3; "Variant Code"; Code[10])
@@ -103,7 +103,7 @@ table 5079220 "BET FN EAN"
             trigger OnValidate()
             begin
                 if "Item No." <> '' then
-                    GetItemUnitOfMeasure();
+                    this.GetItemUnitOfMeasure();
             end;
         }
         field(5; "No. Series"; Code[20])
@@ -486,12 +486,12 @@ table 5079220 "BET FN EAN"
     var
         IsHandled: Boolean;
     begin
-        OnInsertEAN(Rec, xRec, IsHandled);
+        this.OnInsertEAN(Rec, xRec, IsHandled);
         if IsHandled then
             exit;
 
         if (Code = '') or (StrLen(Code) < 13) then
-            CreateNewEAN();
+            this.CreateNewEAN();
     end;
 
     trigger OnModify()
@@ -518,8 +518,8 @@ table 5079220 "BET FN EAN"
 
     local procedure GetItem()
     begin
-        if Item."No." <> "Item No." then
-            Item.Get("Item No.");
+        if this.Item."No." <> "Item No." then
+            this.Item.Get("Item No.");
     end;
 
     /// <summary>
@@ -527,13 +527,13 @@ table 5079220 "BET FN EAN"
     /// </summary>
     procedure GetItemUnitOfMeasure()
     begin
-        GetItem();
-        Item.TestField("No.");
-        if (Item."No." <> ItemUnitOfMeasure."Item No.") or
-           ("Unit of Measure Code" <> ItemUnitOfMeasure.Code)
+        this.GetItem();
+        this.Item.TestField("No.");
+        if (this.Item."No." <> this.ItemUnitOfMeasure."Item No.") or
+           ("Unit of Measure Code" <> this.ItemUnitOfMeasure.Code)
         then
-            if not ItemUnitOfMeasure.Get(Item."No.", "Unit of Measure Code") then
-                ItemUnitOfMeasure.Get(Item."No.", Item."Base Unit of Measure");
+            if not this.ItemUnitOfMeasure.Get(this.Item."No.", "Unit of Measure Code") then
+                this.ItemUnitOfMeasure.Get(this.Item."No.", this.Item."Base Unit of Measure");
     end;
 
     /// <summary>
@@ -561,13 +561,13 @@ table 5079220 "BET FN EAN"
     /// <returns>Return value of type Boolean.</returns>
     procedure AssistEdit(OldBETFNEAN: Record "BET FN EAN"): Boolean
     begin
-        BETFNEAN.Reset();
-        BETFNEAN := Rec;
-        BETFNFashionSetup.Get();
-        BETFNFashionSetup.TestField("EAN Codes");
-        if NoSeries.LookupRelatedNoSeries(BETFNFashionSetup."EAN Codes", OldBETFNEAN."No. Series", BETFNEAN."No. Series") then begin
-            Rec := BETFNEAN;
-            Rec.Code := NoSeries.GetNextNo(BETFNFashionSetup."EAN Codes");
+        this.BETFNEAN.Reset();
+        this.BETFNEAN := Rec;
+        this.BETFNFashionSetup.Get();
+        this.BETFNFashionSetup.TestField("EAN Codes");
+        if this.NoSeries.LookupRelatedNoSeries(this.BETFNFashionSetup."EAN Codes", OldBETFNEAN."No. Series", this.BETFNEAN."No. Series") then begin
+            Rec := this.BETFNEAN;
+            Rec.Code := this.NoSeries.GetNextNo(this.BETFNFashionSetup."EAN Codes");
             exit(true);
         end;
     end;
@@ -579,10 +579,10 @@ table 5079220 "BET FN EAN"
     var
         EANAlreadyExistsErr: Label 'EAN %1 already exists.', Comment = '%1';
     begin
-        Code := BETFNCreateVrntsAndMore.CreateNewEAN(CopyStr(Code, 1, 12));
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange(BETFNEAN.Code, Code);
-        if BETFNEAN.Find('-') then
+        Code := this.BETFNCreateVrntsAndMore.CreateNewEAN(CopyStr(Code, 1, 12));
+        this.BETFNEAN.Reset();
+        this.BETFNEAN.SetRange(this.BETFNEAN.Code, Code);
+        if this.BETFNEAN.Find('-') then
             Error(EANAlreadyExistsErr, Code);
     end;
 
@@ -591,9 +591,9 @@ table 5079220 "BET FN EAN"
     /// </summary>
     /// <param name="ItemNo">Code[20].</param>
     /// <param name="ItemVariantCode">Code[10].</param>
-    /// <param name="BETFNEAN">VAR Record "BET FN EAN".</param>
+    /// <param name="BETFNEAN_PT">VAR Record "BET FN EAN".</param>
     /// <returns>Return value of type Boolean.</returns>
-    procedure GetEAN_FN(ItemNo: Code[20]; ItemVariantCode: Code[10]; var BETFNEAN: Record "BET FN EAN"): Boolean
+    procedure GetEAN_FN(ItemNo: Code[20]; ItemVariantCode: Code[10]; var BETFNEAN_PT: Record "BET FN EAN"): Boolean
     begin
         // BEDAV SF 22.02.16
         if ItemNo = '' then
@@ -602,11 +602,11 @@ table 5079220 "BET FN EAN"
         if ItemVariantCode = '' then
             exit(false);
 
-        BETFNEAN.Reset();
-        BETFNEAN.SetCurrentKey("Item No.", "Variant Code");
-        BETFNEAN.SetRange("Item No.", ItemNo);
-        BETFNEAN.SetRange("Variant Code", ItemVariantCode);
-        if BETFNEAN.Find('-') and (BETFNEAN.Next() = 0) then
+        BETFNEAN_PT.Reset();
+        BETFNEAN_PT.SetCurrentKey("Item No.", "Variant Code");
+        BETFNEAN_PT.SetRange("Item No.", ItemNo);
+        BETFNEAN_PT.SetRange("Variant Code", ItemVariantCode);
+        if BETFNEAN_PT.Find('-') and (BETFNEAN_PT.Next() = 0) then
             exit(true);
 
         exit(false);

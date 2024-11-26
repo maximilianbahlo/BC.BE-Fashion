@@ -82,6 +82,7 @@ table 5407665 "BET FN Sanction Header"
                 TestField(Status, Status::Open);
             end;
         }
+#pragma warning disable LC0044
         field(8; "Sanction Template No."; Code[20])
         {
             Caption = 'Sanct. Template No.';
@@ -100,6 +101,7 @@ table 5407665 "BET FN Sanction Header"
             //         Description := SanctTemplHeader_LT.Description;
             // end;
         }
+#pragma warning restore LC0044
         field(9; "Credit Memo created"; Boolean)
         {
 

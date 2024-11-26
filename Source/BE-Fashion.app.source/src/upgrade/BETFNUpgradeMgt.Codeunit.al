@@ -420,7 +420,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     var
         BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
     begin
-        BETFNFashionDocTypAssgd.LockTable();
+        BETFNFashionDocTypAssgd.ReadIsolation(IsolationLevel::UpdLock);
         if not BETFNFashionDocTypAssgd.IsEmpty() then
             BETFNFashionDocTypAssgd.ModifyAll("Create thumbnail", true);
     end;
@@ -625,7 +625,9 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             repeat
                 if not BETFNDeficiencyHeader.Get(BETFNSanctionHeader."No.") then begin
                     BETFNDeficiencyHeader.Init();
+#pragma warning disable LC0044
                     BETFNDeficiencyHeader.TransferFields(BETFNSanctionHeader, true);
+#pragma warning restore LC0044
                     BETFNDeficiencyHeader.SystemId := BETFNSanctionHeader.SystemId;
                     BETFNDeficiencyHeader.Insert(false, true);
                 end;
@@ -756,7 +758,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNEDISetup: Record "BET FN EDI Setup";
         BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
     begin
-        BETFNEDISetup.LockTable();
+        BETFNEDISetup.ReadIsolation(IsolationLevel::UpdLock);
         if BETFNEDISetup.Get() then begin
             BETFNEDISetup.SetABSSharedKeyImport(BETFNEDISetup."ABS Shared Key");
             BETFNEDISetup.SetABSSAStoken(BETFNEDISetup."ABS Shared Access Signature");
@@ -844,7 +846,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         BETFNPackageHeader: Record "BET FN Package Header";
         BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
-        BETFNPackageScanLine: record "BET FN Package Scan Line";
+        BETFNPackageScanLine: Record "BET FN Package Scan Line";
     begin
         FieldCopy(Database::"Posted Whse. Shipment Header", PostedWhseShipmentHeader.FieldNo("BET FN Last Tracking ID"), PostedWhseShipmentHeader.FieldNo("BET FN Last Tracking ID No."));
         FieldCopy(Database::"Warehouse Shipment Header", WarehouseShipmentHeader.FieldNo("BET FN Last Tracking ID"), WarehouseShipmentHeader.FieldNo("BET FN Last Tracking ID No."));
@@ -1516,7 +1518,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNAdmeasProdDvlpmt.Reset();
         if BETFNAdmeasProdDvlpmt.FindSet(true) then
             repeat
-                BETFNAdmeasProdDvlpmt."Created by User" := '';
+                BETFNAdmeasProdDvlpmt."Created by user" := '';
                 BETFNAdmeasProdDvlpmt."Creation Date/Time" := 0DT;
                 BETFNAdmeasProdDvlpmt."Last Modified by User" := '';
                 BETFNAdmeasProdDvlpmt."Last Date/Time Modified" := 0DT;
@@ -1537,7 +1539,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNAdmeasProdRcdgHdr.Reset();
         if BETFNAdmeasProdRcdgHdr.FindSet(true) then
             repeat
-                BETFNAdmeasProdRcdgHdr."Created by User" := '';
+                BETFNAdmeasProdRcdgHdr."Created by user" := '';
                 BETFNAdmeasProdRcdgHdr."Creation Date/Time" := 0DT;
                 BETFNAdmeasProdRcdgHdr."Last Modified by User" := '';
                 BETFNAdmeasProdRcdgHdr."Last Date/Time Modified" := 0DT;
@@ -1556,7 +1558,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNAdmeasurementScale.Reset();
         if BETFNAdmeasurementScale.FindSet(true) then
             repeat
-                BETFNAdmeasurementScale."Created by User" := '';
+                BETFNAdmeasurementScale."Created by user" := '';
                 BETFNAdmeasurementScale."Creation Date/Time" := 0DT;
                 BETFNAdmeasurementScale."Last Modified by User" := '';
                 BETFNAdmeasurementScale."Last Date/Time Modified" := 0DT;
@@ -1593,7 +1595,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNAdviceHeader.Reset();
         if BETFNAdviceHeader.FindSet(true) then
             repeat
-                BETFNAdviceHeader."Created by User" := '';
+                BETFNAdviceHeader."Created by user" := '';
                 BETFNAdviceHeader."Creation Date" := 0D;
                 BETFNAdviceHeader.Modify();
             until BETFNAdviceHeader.Next() = 0;
@@ -1610,7 +1612,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNPostedAdviceHeader.Reset();
         if BETFNPostedAdviceHeader.FindSet(true) then
             repeat
-                BETFNPostedAdviceHeader."Created by User" := '';
+                BETFNPostedAdviceHeader."Created by user" := '';
                 BETFNPostedAdviceHeader."Creation Date" := 0D;
                 BETFNPostedAdviceHeader.Modify();
             until BETFNPostedAdviceHeader.Next() = 0;
@@ -1641,7 +1643,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNCommissionCalcuHdr.Reset();
         if BETFNCommissionCalcuHdr.FindSet(true) then
             repeat
-                BETFNCommissionCalcuHdr."Created by User" := '';
+                BETFNCommissionCalcuHdr."Created by user" := '';
                 BETFNCommissionCalcuHdr."Creation Date" := 0D;
                 BETFNCommissionCalcuHdr.Modify();
             until BETFNCommissionCalcuHdr.Next() = 0;
@@ -1676,7 +1678,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNFreightDocHdrArch.Reset();
         if BETFNFreightDocHdrArch.FindSet(true) then
             repeat
-                BETFNFreightDocHdrArch."Created by User" := '';
+                BETFNFreightDocHdrArch."Created by user" := '';
                 BETFNFreightDocHdrArch."Created Time" := 0T;
                 BETFNFreightDocHdrArch.Modify();
             until BETFNFreightDocHdrArch.Next() = 0;
@@ -1685,7 +1687,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         CodeValue := '';
 
         DataTransferModifyAll.SetTables(Database::"BET FN Freight Doc Hdr Arch", Database::"BET FN Freight Doc Hdr Arch");
-        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNFreightDocHdrArch.FieldNo("Created by User"));
+        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNFreightDocHdrArch.FieldNo("Created by user"));
         DataTransferModifyAll.AddConstantValue(0T, BETFNFreightDocHdrArch.FieldNo("Created Time"));
         DataTransferModifyAll.CopyFields();
 
@@ -1693,7 +1695,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNFreightDocumentHeader.Reset();
         if BETFNFreightDocumentHeader.FindSet(true) then
             repeat
-                BETFNFreightDocumentHeader."Created by User" := '';
+                BETFNFreightDocumentHeader."Created by user" := '';
                 BETFNFreightDocumentHeader."Created Date" := 0D;
                 BETFNFreightDocumentHeader."Created Time" := 0T;
                 BETFNFreightDocumentHeader.Modify();
@@ -1701,7 +1703,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         */
 
         DataTransferModifyAll2.SetTables(Database::"BET FN Freight Document Header", Database::"BET FN Freight Document Header");
-        DataTransferModifyAll2.AddConstantValue(CodeValue, BETFNFreightDocumentHeader.FieldNo("Created by User"));
+        DataTransferModifyAll2.AddConstantValue(CodeValue, BETFNFreightDocumentHeader.FieldNo("Created by user"));
         DataTransferModifyAll2.AddConstantValue(0D, BETFNFreightDocumentHeader.FieldNo("Created Date"));
         DataTransferModifyAll2.AddConstantValue(0T, BETFNFreightDocumentHeader.FieldNo("Created Time"));
         DataTransferModifyAll2.CopyFields();
@@ -1728,7 +1730,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNLogisticCorrectionHdr.Reset();
         if BETFNLogisticCorrectionHdr.FindSet(true) then
             repeat
-                BETFNLogisticCorrectionHdr."Created by User" := '';
+                BETFNLogisticCorrectionHdr."Created by user" := '';
                 BETFNLogisticCorrectionHdr."Creation Date" := 0D;
                 BETFNLogisticCorrectionHdr."Creation Time" := 0T;
                 BETFNLogisticCorrectionHdr.Modify();
@@ -1747,7 +1749,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNPostedLogisticCorHdr.Reset();
         if BETFNPostedLogisticCorHdr.FindSet(true) then
             repeat
-                BETFNPostedLogisticCorHdr."Created by User" := '';
+                BETFNPostedLogisticCorHdr."Created by user" := '';
                 BETFNPostedLogisticCorHdr."Creation Date" := 0D;
                 BETFNPostedLogisticCorHdr."Creation Time" := 0T;
                 BETFNPostedLogisticCorHdr.Modify();
@@ -1780,7 +1782,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNProcessChainHeader.Reset();
         if BETFNProcessChainHeader.FindSet(true) then
             repeat
-                BETFNProcessChainHeader."Created by User" := '';
+                BETFNProcessChainHeader."Created by user" := '';
                 BETFNProcessChainHeader."Creation Date" := 0D;
                 BETFNProcessChainHeader.Modify();
             until BETFNProcessChainHeader.Next() = 0;
@@ -1815,7 +1817,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNPackageHeader.Reset();
         if BETFNPackageHeader.FindSet(true) then
             repeat
-                BETFNPackageHeader."Created by User" := '';
+                BETFNPackageHeader."Created by user" := '';
                 BETFNPackageHeader."Created Date" := 0D;
                 BETFNPackageHeader."Created Time" := 0T;
                 BETFNPackageHeader.Modify();
@@ -1826,7 +1828,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         CodeValue := '';
 
         DataTransferModifyAll.SetTables(Database::"BET FN Package Header", Database::"BET FN Package Header");
-        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNPackageHeader.FieldNo("Created by User"));
+        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNPackageHeader.FieldNo("Created by user"));
         DataTransferModifyAll.AddConstantValue(0D, BETFNPackageHeader.FieldNo("Created Date"));
         DataTransferModifyAll.AddConstantValue(0T, BETFNPackageHeader.FieldNo("Created Time"));
         DataTransferModifyAll.CopyFields();
@@ -1834,7 +1836,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         /*
         if BETFNPackageHeaderArchive.FindSet(true) then
             repeat
-                BETFNPackageHeaderArchive."Created by User" := '';
+                BETFNPackageHeaderArchive."Created by user" := '';
                 BETFNPackageHeaderArchive."Created Date" := 0D;
                 BETFNPackageHeaderArchive."Created Time" := 0T;
                 BETFNPackageHeaderArchive.Modify();
@@ -1842,7 +1844,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         */
 
         DataTransferModifyAll2.SetTables(Database::"BET FN Package Header Archive", Database::"BET FN Package Header Archive");
-        DataTransferModifyAll2.AddConstantValue(CodeValue, BETFNPackageHeaderArchive.FieldNo("Created by User"));
+        DataTransferModifyAll2.AddConstantValue(CodeValue, BETFNPackageHeaderArchive.FieldNo("Created by user"));
         DataTransferModifyAll2.AddConstantValue(0D, BETFNPackageHeaderArchive.FieldNo("Created Date"));
         DataTransferModifyAll2.AddConstantValue(0T, BETFNPackageHeaderArchive.FieldNo("Created Time"));
         DataTransferModifyAll2.CopyFields();
@@ -1873,7 +1875,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNPackageScanHeader.Reset();
         if BETFNPackageScanHeader.FindSet(true) then
             repeat
-                BETFNPackageScanHeader."Created by User" := '';
+                BETFNPackageScanHeader."Created by user" := '';
                 BETFNPackageScanHeader."Created Date" := 0D;
                 BETFNPackageScanHeader."Created Time" := 0T;
                 BETFNPackageScanHeader.Modify();
@@ -1884,7 +1886,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         CodeValue := '';
 
         DataTransferModifyAll.SetTables(Database::"BET FN Package Scan Header", Database::"BET FN Package Scan Header");
-        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNPackageScanHeader.FieldNo("Created by User"));
+        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNPackageScanHeader.FieldNo("Created by user"));
         DataTransferModifyAll.AddConstantValue(0D, BETFNPackageScanHeader.FieldNo("Created Date"));
         DataTransferModifyAll.AddConstantValue(0T, BETFNPackageScanHeader.FieldNo("Created Time"));
         DataTransferModifyAll.CopyFields();
@@ -1892,7 +1894,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         /*
         if BETFNPackageScanHdrArch.FindSet(true) then
             repeat
-                BETFNPackageScanHdrArch."Created by User" := '';
+                BETFNPackageScanHdrArch."Created by user" := '';
                 BETFNPackageScanHdrArch."Created Date" := 0D;
                 BETFNPackageScanHdrArch."Created Time" := 0T;
                 BETFNPackageScanHdrArch.Modify();
@@ -1900,7 +1902,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         */
 
         DataTransferModifyAll2.SetTables(Database::"BET FN Package Scan Hdr Arch", Database::"BET FN Package Scan Hdr Arch");
-        DataTransferModifyAll2.AddConstantValue(CodeValue, BETFNPackageScanHdrArch.FieldNo("Created by User"));
+        DataTransferModifyAll2.AddConstantValue(CodeValue, BETFNPackageScanHdrArch.FieldNo("Created by user"));
         DataTransferModifyAll2.AddConstantValue(0D, BETFNPackageScanHdrArch.FieldNo("Created Date"));
         DataTransferModifyAll2.AddConstantValue(0T, BETFNPackageScanHdrArch.FieldNo("Created Time"));
         DataTransferModifyAll2.CopyFields();
@@ -1908,7 +1910,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         /*
         if BETFNPackageScanLine.FindSet(true) then
             repeat
-                BETFNPackageScanLine."Created by User" := '';
+                BETFNPackageScanLine."Created by user" := '';
                 BETFNPackageScanLine."Created Date" := 0D;
                 BETFNPackageScanLine."Created Time" := 0T;
                 BETFNPackageScanLine.Modify();
@@ -1916,7 +1918,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         */
 
         DataTransferModifyAll3.SetTables(Database::"BET FN Package Scan Line", Database::"BET FN Package Scan Line");
-        DataTransferModifyAll3.AddConstantValue(CodeValue, BETFNPackageScanLine.FieldNo("Created by User"));
+        DataTransferModifyAll3.AddConstantValue(CodeValue, BETFNPackageScanLine.FieldNo("Created by user"));
         DataTransferModifyAll3.AddConstantValue(0D, BETFNPackageScanLine.FieldNo("Created Date"));
         DataTransferModifyAll3.AddConstantValue(0T, BETFNPackageScanLine.FieldNo("Created Time"));
         DataTransferModifyAll3.CopyFields();
@@ -1924,7 +1926,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         /*
         if BETFNPackageScanLineArch.FindSet(true) then
             repeat
-                BETFNPackageScanLineArch."Created by User" := '';
+                BETFNPackageScanLineArch."Created by user" := '';
                 BETFNPackageScanLineArch."Created Date" := 0D;
                 BETFNPackageScanLineArch."Created Time" := 0T;
                 BETFNPackageScanLineArch.Modify();
@@ -1932,7 +1934,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         */
 
         DataTransferModifyAll4.SetTables(Database::"BET FN Package Scan Line Arch", Database::"BET FN Package Scan Line Arch");
-        DataTransferModifyAll4.AddConstantValue(CodeValue, BETFNPackageScanLineArch.FieldNo("Created by User"));
+        DataTransferModifyAll4.AddConstantValue(CodeValue, BETFNPackageScanLineArch.FieldNo("Created by user"));
         DataTransferModifyAll4.AddConstantValue(0D, BETFNPackageScanLineArch.FieldNo("Created Date"));
         DataTransferModifyAll4.AddConstantValue(0T, BETFNPackageScanLineArch.FieldNo("Created Time"));
         DataTransferModifyAll4.CopyFields();
@@ -1996,7 +1998,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNPickingProposalHeader.Reset();
         if BETFNPickingProposalHeader.FindSet(true) then
             repeat
-                BETFNPickingProposalHeader."Created by User" := '';
+                BETFNPickingProposalHeader."Created by user" := '';
                 BETFNPickingProposalHeader."Creation Date" := 0D;
                 BETFNPickingProposalHeader.Modify();
             until BETFNPickingProposalHeader.Next() = 0;
@@ -2029,7 +2031,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNPriceMgtHeader.Reset();
         if BETFNPriceMgtHeader.FindSet(true) then
             repeat
-                BETFNPriceMgtHeader."Created by User" := '';
+                BETFNPriceMgtHeader."Created by user" := '';
                 BETFNPriceMgtHeader."Creation Date" := 0D;
                 BETFNPriceMgtHeader.Modify();
             until BETFNPriceMgtHeader.Next() = 0;
@@ -2062,7 +2064,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNPullBackHeader.Reset();
         if BETFNPullBackHeader.FindSet(true) then
             repeat
-                BETFNPullBackHeader."Created by User" := '';
+                BETFNPullBackHeader."Created by user" := '';
                 BETFNPullBackHeader."Created Date" := 0D;
                 BETFNPullBackHeader."Created Time" := 0T;
                 BETFNPullBackHeader.Modify();
@@ -2072,7 +2074,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         CodeValue := '';
 
         DataTransferModifyAll.SetTables(Database::"BET FN Pull Back Header", Database::"BET FN Pull Back Header");
-        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNPullBackHeader.FieldNo("Created by User"));
+        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNPullBackHeader.FieldNo("Created by user"));
         DataTransferModifyAll.AddConstantValue(0D, BETFNPullBackHeader.FieldNo("Created Date"));
         DataTransferModifyAll.AddConstantValue(0T, BETFNPullBackHeader.FieldNo("Created Time"));
         DataTransferModifyAll.CopyFields();
@@ -2097,7 +2099,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNQualityCheckHeader.Reset();
         if BETFNQualityCheckHeader.FindSet(true) then
             repeat
-                BETFNQualityCheckHeader."Created by User" := '';
+                BETFNQualityCheckHeader."Created by user" := '';
                 BETFNQualityCheckHeader."Creation Date" := 0D;
                 BETFNQualityCheckHeader."Creation Time" := 0T;
                 BETFNQualityCheckHeader.Modify();
@@ -2107,7 +2109,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         CodeValue := '';
 
         DataTransferModifyAll.SetTables(Database::"BET FN Quality Check Header", Database::"BET FN Quality Check Header");
-        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNQualityCheckHeader.FieldNo("Created by User"));
+        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNQualityCheckHeader.FieldNo("Created By User"));
         DataTransferModifyAll.AddConstantValue(0D, BETFNQualityCheckHeader.FieldNo("Creation Date"));
         DataTransferModifyAll.AddConstantValue(0T, BETFNQualityCheckHeader.FieldNo("Creation Time"));
         DataTransferModifyAll.CopyFields();
@@ -2132,7 +2134,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         BETFNRestackingHeader.Reset();
         if BETFNRestackingHeader.FindSet(true) then
             repeat
-                BETFNRestackingHeader."Created by User" := '';
+                BETFNRestackingHeader."Created by user" := '';
                 BETFNRestackingHeader."Created Date" := 0D;
                 BETFNRestackingHeader."Created Time" := 0T;
                 BETFNRestackingHeader.Modify();
@@ -2142,7 +2144,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         CodeValue := '';
 
         DataTransferModifyAll.SetTables(Database::"BET FN Restacking Header", Database::"BET FN Restacking Header");
-        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNRestackingHeader.FieldNo("Created by User"));
+        DataTransferModifyAll.AddConstantValue(CodeValue, BETFNRestackingHeader.FieldNo("Created by user"));
         DataTransferModifyAll.AddConstantValue(0D, BETFNRestackingHeader.FieldNo("Created Date"));
         DataTransferModifyAll.AddConstantValue(0T, BETFNRestackingHeader.FieldNo("Created Time"));
         DataTransferModifyAll.CopyFields();
@@ -2278,7 +2280,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
         repeat
             if BETFNModProcTmpltLn."Picture 1".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 1".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 1".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2289,7 +2291,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 2".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 2".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 2".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2300,7 +2302,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 3".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 3".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 3".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2311,7 +2313,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 4".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 4".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 4".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2322,7 +2324,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 5".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 5".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 5".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2333,7 +2335,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 6".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 6".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 6".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2344,7 +2346,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 7".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 7".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 7".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2355,7 +2357,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 8".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 8".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 8".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2366,7 +2368,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 9".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 9".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 9".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2377,7 +2379,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 10".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 10".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 10".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2388,7 +2390,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 11".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 11".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 11".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2399,7 +2401,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 12".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 12".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 12".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2410,7 +2412,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 13".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 13".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 13".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2421,7 +2423,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 14".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 14".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 14".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2432,7 +2434,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 15".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 15".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 15".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2443,7 +2445,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 16".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 16".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 16".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2454,7 +2456,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 17".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 17".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 17".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2465,7 +2467,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 18".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 18".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 18".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2476,7 +2478,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 19".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 19".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 19".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2487,7 +2489,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 20".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 20".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 20".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2498,7 +2500,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 21".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 21".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 21".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2509,7 +2511,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 22".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 22".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 22".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2520,7 +2522,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 23".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 23".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 23".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2531,7 +2533,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 24".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 24".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 24".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2542,7 +2544,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 25".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 25".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 25".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2553,7 +2555,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 26".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 26".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 26".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2564,7 +2566,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 27".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 27".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 27".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2575,7 +2577,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 28".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 28".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 28".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2586,7 +2588,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 29".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 29".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 29".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2597,7 +2599,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 30".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 30".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 30".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2608,7 +2610,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 31".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 31".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 31".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2619,7 +2621,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             end;
 
             if BETFNModProcTmpltLn."Picture 32".HasValue() then begin
-                BETFNModProcTmpltLn."Picture 32".CreateInStream(Instr);
+                BETFNModProcTmpltLn."Picture 32".CreateInStream(InStr);
                 if InStr.Length() = 0 then
                     exit
                 else begin
@@ -2656,7 +2658,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         if BETFNMultiPickingColour.FindSet() then
             repeat
                 if BETFNMultiPickingColour."Picture".HasValue() then begin
-                    BETFNMultiPickingColour."Picture".CreateInStream(Instr);
+                    BETFNMultiPickingColour."Picture".CreateInStream(InStr);
                     if InStr.Length() = 0 then
                         exit
                     else begin
@@ -2731,7 +2733,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
-    local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]]);
+    local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]])
     begin
         PerCompanyUpgradeTags.Add(GetMoveBrandPicturesUpgradeTag());
         PerCompanyUpgradeTags.Add(GetSyncItemVariantDescriptionTag());
