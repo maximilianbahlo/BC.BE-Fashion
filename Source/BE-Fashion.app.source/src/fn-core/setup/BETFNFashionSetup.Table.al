@@ -4,55 +4,6 @@
 /// </summary>
 table 5079200 "BET FN Fashion Setup"
 {
-    // Fashion DISTR, [e-mail], INV, [nos], OV, PK, [commission], SM, WHS
-    // 
-    // BEDAV USC 25.10.12 Feld 87 "Non Def. Doc. Dim from System" entfernt
-    // BEDAV USC 29.01.13 Feld 5079401 "Posted Retail Price Reductions" angelegt
-    // BEDAV USC 07.06.13 Feld 500..501 angelegt
-    // BEDAV USC 04.07.13 Feld 500..501 Name, Caption und Funktionsweise geändert
-    // BEDAV BSF 11.03.14 - OV neues Feld "Order Proposal Nos."
-    // FN WHS "Purch. Location Group" entfernt, da auf die Lagerorte verschoben
-    // BEDAV THK 23.04.14 - Feld 5232711 angelegt
-    // BEDAV FL 12.05.14 Feld 86000, wird ausschließlich in der Tabelle 86000 für die automatische Anlage der Nr. Serien je Mandant verwendet!!!
-    // BEDAV FL 26.09.14 Feld 99 "Non Gross Sales Price necess." --> wenn dieser Haken gesetzt ist, dann ist kein zwingender Lagerwert VK in Zugangsposten notwendig
-    // BEDAV USC 30.09.14 Feld 20 Replacements entfernt
-    // BEDAV SF 26.03.15 new field 5232712
-    // BEDAV SF 28.03.15 new field 5232713..5232714
-    // BEDAV SF 29.03.15 new field 5232715
-    // BEDAV CLI 06.08.15 Feld 5232718 hinzugefügt
-    // BEDAV MTH 07.08.15 Neues Feld Delivery 613 "Distribution Nos." - Order Split
-    // BEDAV USC 26.08.15 Feld 310 Receipt Propose Qty. entfernt, das es nirgends verwendet wird (Ticket 523)
-    // BEDAV USC 14. + 15.10.15 BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV USC 06.11.15 Feld "Purchase only allowed variants" entfernt, Steuerung muss auf Kreditor erfolgen
-    // BEDAV FD 17.12.15 Felder 102..104 für Sanktionsverwaltung (SM)
-    // BEDAV FD 18.12.15 Vorgabe von Reduzierungsebene für die Erfassung von Bruttopreisabschriften
-    // BEDAV SF 04.03.16 new field 106
-    // BEDAV SF 09.03.16 new fields 107..110
-    // BEDAV SF 10.03.16 new field 111
-    // BEDAV ASH 160314 Felder 5079402 - 5079405 (Lagerkorrekturbelege)
-    // BEDAV SF 15.03.16 new fields 120..125 (Delete OLD Datas)
-    // BEDAV SF 23.03.16 new fields 700..702
-    // BEDAV USC 05.04.16 nicht benötigte Felder gelöscht:
-    //                      - 610 Phys. Inventory Nos.
-    //                      - 611 Inventory Adjustment Nos.
-    //                      - 612 Phys. Inventory Doc. Nos.
-    //                      - 73 NOS Receipt Tolerance Days
-    //                      - 74 Print Report Description
-    // BEDAV CLI 06.04.16 neues Feld 5407701 Check Warehouse Employee  Prüfe Lagermitarbeiter  Boolean
-    // BEDAV SF 09.05.16  new field 5232719
-    // BEDAV SF 19.05.16  new field 5232720
-    // BEDAV SF 14.06.16 new field 5232721
-    // beterna DAN 27.10.17 Feld 35 Standard-Retourenlager, Feld 5407802 man. Umschichtung
-    // beterna DAN 09.11.17 Felder 800, 801 für Handling Kreditorenfarbe
-    // beterna USC 05.02.18 alle Nummernserie-Felder auf Code20 umgestellt (Upgrade NAV2018)
-    //                      alle Posting Group-Felder auf Code20 umgestellt (Upgrade NAV2018)
-    // beterna DAN 10.04.18 Post direct Transfer with FN
-    // beterna MTH 08.10.18 Feld 5407837 "Collective Invoice Nos."
-    // beterna CLI 02.11.18 #1117 - Field 51 Create Item from Description
-    // beterna SKe 27.05.2019 - Field 5407838..5407841.
-    // beterna KWE 06.12.2019 - Field 5407853..5407854
-    // beterna KWE 09.12.2019 - Field 5407855..5407859
-
     Caption = 'BE-terna Fashion Setup';
     DataCaptionFields = "Key";
     DataClassification = CustomerContent;
@@ -210,14 +161,12 @@ table 5079200 "BET FN Fashion Setup"
         field(35; "Default Return Location"; Code[10])
         {
             Caption = 'Default Return Location';
-            Description = 'beterna DAN 27.10.17';
             TableRelation = Location;
         }
         field(36; "Post direct Transfer with FN"; Boolean)
         {
 
             Caption = 'Post direct Transfer with FN';
-            Description = 'beterna DAN 10.04.18';
             InitValue = true;
         }
         field(40; FDim1; Code[20])
@@ -479,12 +428,12 @@ table 5079200 "BET FN Fashion Setup"
 
             trigger OnValidate()
             var
-                ReservationEntry_LT: Record "Reservation Entry";
+                ReservationEntry: Record "Reservation Entry";
                 ReservationEntriesExistingErr: Label 'Reservation Entries existing.';
             begin
                 if "Disable Reservation" then begin
-                    ReservationEntry_LT.Reset();
-                    if not ReservationEntry_LT.IsEmpty() then
+                    ReservationEntry.Reset();
+                    if not ReservationEntry.IsEmpty() then
                         Error(ReservationEntriesExistingErr);
                 end;
             end;
@@ -492,47 +441,28 @@ table 5079200 "BET FN Fashion Setup"
         field(99; "Non Gross Sales Price necess."; Boolean)
         {
             Caption = 'Non Gross Sales Price necess.';
-            Description = 'BEDAV FL 26.09.14';
         }
         field(100; "Shop Class Sales Period"; DateFormula)
         {
             Caption = 'Shop Class Sales Period';
-            Description = 'BEDAV MTH 02.07.15';
         }
         field(101; "Calculation Type Shop Class"; Option)
         {
             Caption = 'Calculation Type Shop Class';
-            Description = 'BEDAV MTH 17.07.15';
             OptionCaption = 'Share of Branches %,Turnover Distribution %';
             OptionMembers = "Share of Branches %","Turnover Distribution %";
         }
         field(102; "Default Sanction Account"; Code[20])
         {
             Caption = 'Default Sanction Acount';
-            Description = 'SM, BEDAV FD 17.12.15';
             TableRelation = "G/L Account" where("Direct Posting" = const(true));
             ObsoleteState = Removed;
             ObsoleteReason = 'Removed';
             ObsoleteTag = '23.0';
-
-            // trigger OnValidate()
-            // var
-            //     GLAccount_LT: Record "G/L Account";
-            //     GLAccountDoesNotExistErr: Label 'GL Account %1 does not exist.', Comment = '%1';
-            //     GLAccountIsNotDirectAccountErr: Label 'GL Account %1 is not a direct account.', Comment = '%1';
-            // begin
-            //     GLAccount_LT.Reset();
-            //     if not GLAccount_LT.Get("Default Sanction Account") then
-            //         Error(GLAccountDoesNotExistErr, "Default Sanction Account");
-
-            //     if not GLAccount_LT."Direct Posting" then
-            //         Error(GLAccountIsNotDirectAccountErr, "Default Sanction Account");
-            // end;
         }
         field(103; "Sanction Nos."; Code[20])
         {
             Caption = 'Sanction Nos.';
-            Description = 'SM, BEDAV FD 17.12.15';
             TableRelation = "No. Series";
             ObsoleteState = Removed;
             ObsoleteReason = 'Removed';
@@ -541,7 +471,6 @@ table 5079200 "BET FN Fashion Setup"
         field(104; "Sanction Templ. Nos."; Code[20])
         {
             Caption = 'Sanction Templ. Nos.';
-            Description = 'SM, BEDAV FD 17.12.15';
             TableRelation = "No. Series";
             ObsoleteState = Removed;
             ObsoleteReason = 'Removed';
@@ -550,7 +479,6 @@ table 5079200 "BET FN Fashion Setup"
         field(105; "Default Reduction Level"; Option)
         {
             Caption = 'Default Reduction Level';
-            Description = 'BEDAV FD 18.12.15';
             InitValue = "Item Colour";
             OptionCaption = 'Item,Item Colour';
             OptionMembers = Item,"Item Colour";
@@ -558,68 +486,56 @@ table 5079200 "BET FN Fashion Setup"
         field(106; "Matrix View for non editable"; Code[10])
         {
             Caption = 'Matrixview for non editable';
-            Description = 'BEDAV SF 04.03.16';
         }
         field(107; "Posted Advice Nos."; Code[20])
         {
             Caption = 'Posted Advice Nos.';
-            Description = 'BEDAV SF 09.03.16';
             TableRelation = "No. Series";
         }
         field(108; "Dif. AdviceGenB. Posting Group"; Code[20])
         {
             Caption = 'Dif. Advice GenBus. Posting Group';
-            Description = 'BEDAV SF 09.03.16';
             TableRelation = "Gen. Business Posting Group";
         }
         field(109; "Dif. Advice Reason Code"; Code[10])
         {
             Caption = 'Dif. Advice Dif. Advice Reason Code';
-            Description = 'BEDAV SF 09.03.16';
             TableRelation = "Reason Code";
         }
         field(110; "Finish Advice automatically"; Boolean)
         {
             Caption = 'Finish Advice automatically';
-            Description = 'BEDAV SF 09.03.16';
         }
         field(111; "Advice Qty.Diff.Type"; Option)
         {
             Caption = 'Adivce Qty.Diff.Type';
-            Description = 'BEDAV SF 10.03.16';
             OptionCaption = 'Pos./Neg. Adj.,Purchase';
             OptionMembers = "Pos./Neg. Adj.",Purchase;
         }
         field(122; "Delete Printjobs"; DateFormula)
         {
             Caption = 'Delete Printjobs';
-            Description = 'BEDAV SF 15.03.16';
         }
         field(124; "Delete Picking Proposals"; DateFormula)
         {
             Caption = 'Delete Picking Proposals';
-            Description = 'BEDAV SF 15.03.16';
         }
         field(125; "Delete Session Events"; DateFormula)
         {
             Caption = 'Delete Session Events';
-            Description = 'BEDAV SF 15.03.16';
         }
         field(126; "Delete EDI Event Journals"; DateFormula)
         {
             Caption = 'Delete EDI Event Journals';
-            Description = 'Delete EDI Event Journals';
         }
         field(130; "Freight List Nos."; Code[20])
         {
             Caption = 'Freight List Nos.';
-            Description = 'Fashion beterna SFI 12.06.18 LL';
             TableRelation = "No. Series";
         }
         field(131; "Registered Freight List Nos."; Code[20])
         {
             Caption = 'Registered Freight List Nos.';
-            Description = 'Fashion beterna SFI 12.06.18 LL';
             TableRelation = "No. Series";
         }
         field(140; "Package Scan Nos."; Code[20])
@@ -668,7 +584,6 @@ table 5079200 "BET FN Fashion Setup"
         field(405; "Default Colour"; Code[35])
         {
             Caption = 'Default Colour';
-            Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colour";
         }
         field(550; "EDI EAN Items allowed"; Boolean)
@@ -681,19 +596,16 @@ table 5079200 "BET FN Fashion Setup"
         field(600; "Process Chain Nos."; Code[20])
         {
             Caption = 'Process Chain Nos.';
-            Description = 'PK';
             TableRelation = "No. Series";
         }
         field(613; "Delivery Distribution Nos."; Code[20])
         {
             Caption = 'Order Split Nos.';
-            Description = 'Order Split';
             TableRelation = "No. Series";
         }
         field(700; "Test E-Mail Address"; Text[80])
         {
             Caption = 'Test E-Mail Address';
-            Description = 'BEDAV SF 23.03.16';
         }
         field(800; "Use Vendor Colour as Internal"; Boolean)
         {
@@ -708,7 +620,6 @@ table 5079200 "BET FN Fashion Setup"
         field(13; "Company Start ID No. Series"; Code[5])
         {
             Caption = 'Company Start ID No. Series';
-            Description = 'FN MIG FL 12.05.14';
             ObsoleteState = Pending;
             ObsoleteReason = 'v20 #18884 field unused';
         }
@@ -719,101 +630,83 @@ table 5079200 "BET FN Fashion Setup"
         field(5079401; "Posted Retail Price Reductions"; Code[20])
         {
             Caption = 'Posted Retail Price Reductions';
-            Description = 'BEDAV USC 29.01.13';
             TableRelation = "No. Series";
         }
         field(5079402; "Logistic Corr. Nos."; Code[20])
         {
             Caption = 'Logistic Corr. Nos.';
-            Description = 'BEDAV ASH 160314';
             TableRelation = "No. Series";
         }
         field(5079403; "Logistic Corr. PostingGroup"; Code[20])
         {
             Caption = 'Logistic Corr. PostingGroup';
-            Description = 'BEDAV ASH 160314';
             TableRelation = "Gen. Business Posting Group";
         }
         field(5079404; "Logistic Corr. Reason Code"; Code[10])
         {
             Caption = 'Logistic Corr. Reason Code';
-            Description = 'BEDAV ASH 160314';
             TableRelation = "Reason Code";
         }
         field(5079405; "Posted Logistic Corr. Nos."; Code[20])
         {
             Caption = 'Posted Logistic Corr. Nos.';
-            Description = 'BEDAV ASH 160314';
             TableRelation = "No. Series";
         }
         field(5232710; "Order Proposal Nos."; Code[20])
         {
             Caption = 'Order Proposal Nos.';
-            Description = 'OV';
             TableRelation = "No. Series";
         }
         field(5232711; "Posted Gratifications"; Code[20])
         {
             Caption = 'Posted Gratifications';
-            Description = 'BEDAV THK 23.04.14';
             TableRelation = "No. Series";
         }
         field(5232712; "Assembly Order with Produc.Bom"; Boolean)
         {
             Caption = 'Assembly Order with Produc.Bom';
-            Description = 'BEDAV SF 26.03.15';
         }
         field(5232713; "Noti.LinkAddress Legal Details"; Text[100])
         {
             Caption = 'Notification Link Address Legal Details';
-            Description = 'BEDAV SF 28.03.15';
         }
         field(5232714; "Use Item No. 2 in Reports"; Boolean)
         {
             Caption = 'Use Item No. 2 in Reports';
-            Description = 'BEDAV SF 28.03.15';
         }
         field(5232715; "Use Phys. Inventory Query"; Boolean)
         {
             Caption = 'Use Phys. Inventory Query';
-            Description = 'BEDAV SF 29.03.15';
         }
         field(5232716; "Gen. Bus. Posting Group Tr."; Code[20])
         {
             Caption = 'Gen. Bus. Posting Group Tr.';
-            Description = 'BEDAV CZ 20.04.15';
             TableRelation = "Gen. Business Posting Group";
         }
         field(5232717; "Gen. Bus. Posting Gr. P. Inv."; Code[20])
         {
             Caption = 'Gen. Bus. Posting Gr. P. Inv.';
-            Description = 'BEDAV CZ 20.04.15';
             TableRelation = "Gen. Business Posting Group";
         }
         field(5232718; "Symb. Invalid Variants Matrix"; Code[3])
         {
             Caption = 'Symbols Invalid Variants Matrix';
-            Description = 'BEDAV CLI 06.08.15';
         }
         field(5232719; "Availability with Assembly Ord"; Boolean)
         {
             Caption = 'Availability with Assembly Ord';
-            Description = 'BEDAV SF 09.05.16';
         }
         field(5232720; "Availability with Prod.Orders"; Boolean)
         {
             Caption = 'Availability with Prod.Orders';
-            Description = 'BEDAV SF 19.05.16';
         }
         field(5232721; "Availability with Trans.Order"; Boolean)
         {
             Caption = 'Availability with Transfer Order';
-            Description = 'BEDAV SF 14.06.16';
         }
         field(5407700; "Test Database"; Boolean)
         {
             Caption = 'Test Database';
-            Description = 'BEDAV CZ 10.02.16';
         }
         field(5407701; "Check Warehouse Employee"; Boolean)
         {
@@ -822,147 +715,124 @@ table 5079200 "BET FN Fashion Setup"
         field(5407802; "Reg. Inv. Restacking Nos."; Code[20])
         {
             Caption = 'Reg. Inv. Restacking Nos.';
-            Description = 'beterna DAN 27.10.17';
             TableRelation = "No. Series";
         }
         field(5407837; "Collective Invoice Nos."; Code[20])
         {
 
             Caption = 'Collective Invoice Nos.';
-            Description = 'beterna MTH 08.10.18';
             TableRelation = "No. Series";
         }
         field(5407838; "Use Order Type (Variable) Sal."; Boolean)
         {
-
             Caption = 'Use Order Type (Variable) (Sales)';
-            Description = 'beterna SKe 27.05.2019';
         }
         field(5407839; "Use Order Type (Variable) Pur."; Boolean)
         {
-
             Caption = 'Use Order Type (Variable) (Purchase)';
-            Description = 'beterna SKe 27.05.2019';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#34316 Pending removal - field will be removed in the future, because of no essential usage.';
+            ObsoleteTag = '25.1';
         }
         field(5407840; "Centr. Whse. Def. Loc. In SO"; Boolean)
         {
 
             Caption = 'Use Central Whse. as Def. Location in Sales Order';
-            Description = 'beterna SKe 27.05.2019';
         }
         field(5407841; "Use Item Category"; Boolean)
         {
 
             Caption = 'Use Item Category';
-            Description = 'beterna SKe 27.05.2019';
         }
         field(5407842; "Use FN Item Variant"; Boolean)
         {
 
             Caption = 'Use Fashion Item Variant';
-            Description = 'beterna SKe 27.05.2019';
         }
         field(5407843; "Init. Whse. Qty. to Ship"; Boolean)
         {
 
             Caption = 'Init. Qty. to Ship with 0 in Whse. Shipment';
-            Description = 'beterna SKe 27.05.2019';
         }
         field(5407844; "Check Sales Doc. Ret. Reason"; Boolean)
         {
 
             Caption = 'Check Return Reason in Sales Documents';
-            Description = 'beterna SKe 27.05.2019';
         }
         field(5407845; "Check Sales Doc. Unit Price"; Boolean)
         {
 
             Caption = 'Check Sales Price in Sales Documents';
-            Description = 'beterna SKe 27.05.2019';
         }
         field(5407846; PostWithEmptVATBusPosGrAllowed; Boolean)
         {
 
             Caption = 'Posting with empty VAT Bus. Posting Gr. (Price) allowed';
-            Description = 'beterna SKe 27.05.2019';
         }
         field(5407847; "Check PO Exp. Rec. Date"; Boolean)
         {
 
             Caption = 'Check Exp. Receipt Date in Purchase Order';
-            Description = 'beterna SKe 04.06.2019';
         }
         field(5407848; "Check PO Order Date"; Boolean)
         {
 
             Caption = 'Check Order Date in Purchase Order';
-            Description = 'beterna SKe 04.06.2019';
         }
         field(5407849; "Check Purch Doc. Ret. Reason"; Boolean)
         {
 
             Caption = 'Check Return Reason in Purchase Documents';
-            Description = 'beterna SKe 04.06.2019';
         }
         field(5407850; "Check Whse. Ship. Status"; Boolean)
         {
 
             Caption = 'Whse. Shipment check Status ';
-            Description = 'beterna SKe 20.06.2019';
         }
         field(5407851; "Check Whse. Ship Ship. Agent"; Boolean)
         {
 
             Caption = 'Whse. Shipment check Shipping Agent';
-            Description = 'beterna SKe 20.06.2019';
         }
         field(5407852; "Item Variant mandatory for BOM"; Boolean)
         {
 
             Caption = 'Item Variant mandatory for BOM';
-            Description = 'beterna SKe 08.08.2019';
         }
         field(5407853; "Allow Whse. Ship. Del. Before"; Date)
         {
 
             Caption = 'Allow Whse. Ship. Del. Before';
-            Description = 'beterna KWE 06.12.2019';
         }
         field(5407854; "Allow Whse. Rcpt. Del. Before"; Date)
         {
 
             Caption = 'Allow Whse. Rcpt. Del. Before';
-            Description = 'beterna KWE 06.12.2019';
         }
         field(5407855; "Allow Trans. Ship. Del. Before"; Date)
         {
 
             Caption = 'Allow Trans. Ship. Del. Before';
-            Description = 'beterna KWE 09.12.2019';
         }
         field(5407856; "Allow Trans. Rcpt. Del. Before"; Date)
         {
 
             Caption = 'Allow Trans. Rcpt. Del. Before';
-            Description = 'beterna KWE 09.12.2019';
         }
         field(5407857; "Allow Assembly Del. Before"; Date)
         {
 
             Caption = 'Allow Assembly Del. Before';
-            Description = 'beterna KWE 09.12.2019';
         }
         field(5407858; "Allow Phys. Invt. Mod. Before"; Date)
         {
 
             Caption = 'Allow Phys. Invt. Mod. Before';
-            Description = 'beterna KWE 09.12.2019';
         }
         field(5407859; "Allow Phys. Invt. Del. Before"; Date)
         {
 
             Caption = 'Allow Phys. Invt. Del. Before';
-            Description = 'beterna KWE 09.12.2019';
         }
         field(5407860; "Default Rounded Price Code"; Code[10])
         {
@@ -973,7 +843,6 @@ table 5079200 "BET FN Fashion Setup"
         field(5407861; "Scan Check Nos."; Code[20])
         {
             Caption = 'Scan Check Nos.';
-            Description = 'beterna SFI 06.04.20';
             TableRelation = "No. Series";
         }
         #endregion [scancheck]
@@ -1110,15 +979,15 @@ table 5079200 "BET FN Fashion Setup"
 
             trigger OnValidate()
             var
-                GLAccount_LT: Record "G/L Account";
+                GLAccount: Record "G/L Account";
                 GLAccountDoesNotExistErr: Label 'GL Account %1 does not exist.', Comment = '%1';
                 GLAccountIsNotDirectAccountErr: Label 'GL Account %1 is not a direct account.', Comment = '%1';
             begin
-                GLAccount_LT.Reset();
-                if not GLAccount_LT.Get("Default Deficiency Account") then
+                GLAccount.Reset();
+                if not GLAccount.Get("Default Deficiency Account") then
                     Error(GLAccountDoesNotExistErr, "Default Deficiency Account");
 
-                if not GLAccount_LT."Direct Posting" then
+                if not GLAccount."Direct Posting" then
                     Error(GLAccountIsNotDirectAccountErr, "Default Deficiency Account");
             end;
         }
@@ -1262,7 +1131,7 @@ table 5079200 "BET FN Fashion Setup"
     end;
 
     var
-        ValueEntry_GT: Record "Value Entry";
+        ValueEntry: Record "Value Entry";
         XMustNotBeLikeYErr: Label '%1 must not be like %2.', Comment = '%1, %2';
 
     /// <summary>
@@ -1272,8 +1141,8 @@ table 5079200 "BET FN Fashion Setup"
     var
         YouCannotChangeDimensionsErr: Label 'There are Postings. You can not change the dimensions.';
     begin
-        ValueEntry_GT.Reset();
-        if not ValueEntry_GT.IsEmpty() then
+        ValueEntry.Reset();
+        if not ValueEntry.IsEmpty() then
             Error(YouCannotChangeDimensionsErr);
     end;
 
@@ -1283,31 +1152,31 @@ table 5079200 "BET FN Fashion Setup"
     /// <returns>Return value of type Boolean.</returns>
     procedure CheckIfReservationIsDisabled(): Boolean
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        FashionSetup_LT.Get();
-        exit(FashionSetup_LT."Disable Reservation");
+        BETFNFashionSetup.Get();
+        exit(BETFNFashionSetup."Disable Reservation");
     end;
 
     /// <summary>
     /// IsTestDatabase.
     /// </summary>
-    /// <param name="ShowErrorIfDatabasIsNoTestDatabase_P">Boolean.</param>
+    /// <param name="ShowErrorIfDatabasIsNoTestDatabase">Boolean.</param>
     /// <returns>Return value of type Boolean.</returns>
-    procedure IsTestDatabase(ShowErrorIfDatabasIsNoTestDatabase_P: Boolean): Boolean
+    procedure IsTestDatabase(ShowErrorIfDatabasIsNoTestDatabase: Boolean): Boolean
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        FashionSetup_LT.Reset();
-        if not FashionSetup_LT.FindFirst() then
+        BETFNFashionSetup.Reset();
+        if not BETFNFashionSetup.FindFirst() then
             exit(false);
 
-        if ShowErrorIfDatabasIsNoTestDatabase_P then
-            if not FashionSetup_LT."Test Database" then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Test Database"));
+        if ShowErrorIfDatabasIsNoTestDatabase then
+            if not BETFNFashionSetup."Test Database" then
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Test Database"));
 
-        exit(FashionSetup_LT."Test Database");
+        exit(BETFNFashionSetup."Test Database");
     end;
 }
 

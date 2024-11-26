@@ -397,6 +397,10 @@ page 5079200 "BET FN Fashion Setup"
                     field("Use Order Type (Variable) Pur."; Rec."Use Order Type (Variable) Pur.")
                     {
                         ToolTip = 'Specifies if Order Type (Variable) is used.';
+                        Visible = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#34316 Pending removal - field will be removed in the future.';
+                        ObsoleteTag = '25.1';
                     }
                     field("Check PO Exp. Rec. Date"; Rec."Check PO Exp. Rec. Date")
                     {

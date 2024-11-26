@@ -116,7 +116,6 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
     /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
     procedure CreatePurchaseDefaultSettings(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
     begin
-        BETFNFashionSetup."Use Order Type (Variable) Pur." := Checkstatus;
         BETFNFashionSetup."Check PO Exp. Rec. Date" := Checkstatus;
         BETFNFashionSetup."Check PO Order Date" := Checkstatus;
         BETFNFashionSetup."Check Purch Doc. Ret. Reason" := Checkstatus;
@@ -127,6 +126,7 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
     /// </summary>
     /// <param name="Checkstatus">Boolean.</param>
     /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
+    [Obsolete('#34316: Function contains only a field, which would be removed in the furure.','25.1')]
     procedure SetUseOrderTypePurchase(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
     begin
         BETFNFashionSetup."Use Order Type (Variable) Pur." := Checkstatus;

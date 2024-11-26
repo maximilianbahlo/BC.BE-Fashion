@@ -887,7 +887,6 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNFashionSetup."Use Order Type (Variable) Sal." := true;
         BETFNFashionSetup."Sales Preorder Order Type" := 'VORORDER';
         BETFNFashionSetup."Sales Reorder Order Type" := 'SOFORT';
-        BETFNFashionSetup."Use Order Type (Variable) Pur." := true;
         BETFNFashionSetup."Purch. Preorder Order Type" := 'PREORDER';
         BETFNFashionSetup."Purch. Reorder Order Type" := 'REORDER';
         BETFNFashionSetup."IC Order Type (Sale)" := 'ICSALES';
