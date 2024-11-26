@@ -364,7 +364,7 @@ page 5407658 "BET FN Logistic Correction"
         LastScanColour_G: Code[35];
         QtyScannedLastSKU_G: Decimal;
         QtyTotalScanned_G: Decimal;
-        LastScanColourText_G: Text[100];
+        LastScanColourText_G: Text[50];
         LastScanItemDescription_G: Text[100];
 
 }

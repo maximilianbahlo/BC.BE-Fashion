@@ -301,6 +301,7 @@ page 5232591 "BET FN Item Request"
                         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
                         BETFNItemRequestMgt: Codeunit "BET FN Item Request Mgt";
                         Barcode: Code[20];
+                        LastScanColourText: Text[50];
                     begin
                         BETFNItemRequestSetup.Get();
                         if BETFNItemRequestSetup."Open Matrix for Scan" then begin
@@ -323,7 +324,7 @@ page 5232591 "BET FN Item Request"
                                                   Rec.Size,
                                                   Rec."Size Run",
                                                   Rec.Colour,
-                                                  Rec."Colour Description",
+                                                  LastScanColourText,
                                                   LastEAN,
                                                   QtyScannedLastSKU,
                                                   QtyTotalScanned);

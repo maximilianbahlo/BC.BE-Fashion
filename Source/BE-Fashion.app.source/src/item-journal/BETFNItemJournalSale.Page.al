@@ -407,7 +407,7 @@ page 5079404 "BET FN Item Journal Sale"
 
                         trigger OnAction()
                         begin
-                            ItemAvailFormsMgt_GC.ShowItemAvailFromItemJnlLine(Rec, ItemAvailFormsMgt_GC.ByEvent())
+                            ItemAvailFormsMgt_GC.ShowItemAvailabilityFromItemJnlLine(Rec, "Item Availability Type"::"Event");
                         end;
                     }
                     action(Period)
@@ -418,7 +418,7 @@ page 5079404 "BET FN Item Journal Sale"
 
                         trigger OnAction()
                         begin
-                            ItemAvailFormsMgt_GC.ShowItemAvailFromItemJnlLine(Rec, ItemAvailFormsMgt_GC.ByPeriod())
+                            ItemAvailFormsMgt_GC.ShowItemAvailabilityFromItemJnlLine(Rec, "Item Availability Type"::Period);
                         end;
                     }
                     action(Variant)
@@ -429,7 +429,7 @@ page 5079404 "BET FN Item Journal Sale"
 
                         trigger OnAction()
                         begin
-                            ItemAvailFormsMgt_GC.ShowItemAvailFromItemJnlLine(Rec, ItemAvailFormsMgt_GC.ByVariant())
+                            ItemAvailFormsMgt_GC.ShowItemAvailabilityFromItemJnlLine(Rec, "Item Availability Type"::Variant);
                         end;
                     }
                     action(Location)
@@ -440,7 +440,7 @@ page 5079404 "BET FN Item Journal Sale"
 
                         trigger OnAction()
                         begin
-                            ItemAvailFormsMgt_GC.ShowItemAvailFromItemJnlLine(Rec, ItemAvailFormsMgt_GC.ByLocation())
+                            ItemAvailFormsMgt_GC.ShowItemAvailabilityFromItemJnlLine(Rec, "Item Availability Type"::Location);
                         end;
                     }
                     action("BOM Level")
@@ -451,7 +451,7 @@ page 5079404 "BET FN Item Journal Sale"
 
                         trigger OnAction()
                         begin
-                            ItemAvailFormsMgt_GC.ShowItemAvailFromItemJnlLine(Rec, ItemAvailFormsMgt_GC.ByBOM())
+                            ItemAvailFormsMgt_GC.ShowItemAvailabilityFromItemJnlLine(Rec, "Item Availability Type"::BOM);
                         end;
                     }
                 }
