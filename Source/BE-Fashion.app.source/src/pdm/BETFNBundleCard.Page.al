@@ -29,7 +29,7 @@ page 5079217 "BET FN Bundle Card"
 
                     trigger OnAssistEdit()
                     begin
-                        if BundleAssistEdit() then
+                        if this.BundleAssistEdit() then
                             CurrPage.Update();
                     end;
                 }
@@ -50,7 +50,7 @@ page 5079217 "BET FN Bundle Card"
 
                     trigger OnValidate()
                     begin
-                        ItemCategoryCodeOnAfterValidat();
+                        this.ItemCategoryCodeOnAfterValidat();
                     end;
                 }
                 field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
@@ -97,7 +97,7 @@ page 5079217 "BET FN Bundle Card"
                     ApplicationArea = All;
                     ToolTip = 'Specifies if the costs are adjusted.';
                 }
-                field("Average Cost LCY"; AverageCostLCY_G)
+                field("Average Cost LCY"; this.AverageCostLCY)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Average Cost (LCY).';
@@ -288,19 +288,19 @@ page 5079217 "BET FN Bundle Card"
 
                     trigger OnValidate()
                     begin
-                        EnablePlanningControls();
+                        this.EnablePlanningControls();
                     end;
                 }
-                field("Include Inventory Enable"; IncludeInventoryEnable_G)
+                field("Include Inventory Enable"; this.IncludeInventoryEnable)
                 {
                     ApplicationArea = All;
                     Caption = 'Include Inventory';
                     ToolTip = 'Specifies if inventory is included.';
-                    Enabled = IncludeInventoryEnable_G;
+                    Enabled = IncludeInventoryEnable;
 
                     trigger OnValidate()
                     begin
-                        EnablePlanningControls();
+                        this.EnablePlanningControls();
                     end;
                 }
                 field(Reserve; Rec.Reserve)
@@ -327,49 +327,49 @@ page 5079217 "BET FN Bundle Card"
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Safety Lead Time.';
-                    Enabled = SafetyLeadTimeEnable_G;
+                    Enabled = SafetyLeadTimeEnable;
                 }
                 field("Safety Stock Quantity"; Rec."Safety Stock Quantity")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Safety Stock Quantity.';
-                    Enabled = SafetyStockQtyEnable_G;
+                    Enabled = SafetyStockQtyEnable;
                 }
                 field("Reorder Point"; Rec."Reorder Point")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Reorder Point.';
-                    Enabled = ReorderPointEnable_G;
+                    Enabled = ReorderPointEnable;
                 }
                 field("Reorder Quantity"; Rec."Reorder Quantity")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Reorder Quantity.';
-                    Enabled = ReorderQtyEnable_G;
+                    Enabled = ReorderQtyEnable;
                 }
                 field("Maximum Inventory"; Rec."Maximum Inventory")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Maximum Inventory.';
-                    Enabled = MaximumInventoryEnable_G;
+                    Enabled = MaximumInventoryEnable;
                 }
                 field("Minimum Order Quantity"; Rec."Minimum Order Quantity")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Minimum Order Quantity.';
-                    Enabled = MinimumOrderQtyEnable_G;
+                    Enabled = MinimumOrderQtyEnable;
                 }
                 field("Maximum Order Quantity"; Rec."Maximum Order Quantity")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Maximum Order Quantity.';
-                    Enabled = MaximumOrderQtyEnable_G;
+                    Enabled = MaximumOrderQtyEnable;
                 }
                 field("Order Multiple"; Rec."Order Multiple")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Order Multiple.';
-                    Enabled = OrderMultipleEnable_G;
+                    Enabled = OrderMultipleEnable;
                 }
             }
             group("Foreign Trade")
@@ -501,61 +501,61 @@ page 5079217 "BET FN Bundle Card"
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Fashion Dimension 1.';
-                    CaptionClass = DimCaption_G[1];
+                    CaptionClass = this.DimCaption[1];
                 }
                 field(FDim2; Rec."BET FN FDim2")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Fashion Dimension 2.';
-                    CaptionClass = DimCaption_G[2];
+                    CaptionClass = this.DimCaption[2];
                 }
                 field(FDim3; Rec."BET FN FDim3")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Fashion Dimension 3.';
-                    CaptionClass = DimCaption_G[3];
+                    CaptionClass = this.DimCaption[3];
                 }
                 field(FDim4; Rec."BET FN FDim4")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Fashion Dimension 4.';
-                    CaptionClass = DimCaption_G[4];
+                    CaptionClass = this.DimCaption[4];
                 }
                 field(FDim5; Rec."BET FN FDim5")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Fashion Dimension 5.';
-                    CaptionClass = DimCaption_G[5];
+                    CaptionClass = this.DimCaption[5];
                 }
                 field(FDim6; Rec."BET FN FDim6")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Fashion Dimension 6.';
-                    CaptionClass = DimCaption_G[6];
+                    CaptionClass = this.DimCaption[6];
                 }
                 field(FDim7; Rec."BET FN FDim7")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Fashion Dimension 7.';
-                    CaptionClass = DimCaption_G[7];
+                    CaptionClass = this.DimCaption[7];
                 }
                 field(FDim8; Rec."BET FN FDim8")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Fashion Dimension 8.';
-                    CaptionClass = DimCaption_G[8];
+                    CaptionClass = this.DimCaption[8];
                 }
                 field(FDim9; Rec."BET FN FDim9")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Fashion Dimension 9.';
-                    CaptionClass = DimCaption_G[9];
+                    CaptionClass = this.DimCaption[9];
                 }
                 field(FDim10; Rec."BET FN FDim10")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Fashion Dimension 10.';
-                    CaptionClass = DimCaption_G[10];
+                    CaptionClass = this.DimCaption[10];
                 }
             }
         }
@@ -845,10 +845,10 @@ page 5079217 "BET FN Bundle Card"
 
                         trigger OnAction()
                         var
-                            ItemsByLocation_LP: Page "Items by Location";
+                            ItemsByLocation: Page "Items by Location";
                         begin
-                            ItemsByLocation_LP.SetRecord(Rec);
-                            ItemsByLocation_LP.Run();
+                            ItemsByLocation.SetRecord(Rec);
+                            ItemsByLocation.Run();
                         end;
                     }
                     action("Items b&y colours and sizes")
@@ -860,11 +860,11 @@ page 5079217 "BET FN Bundle Card"
 
                         trigger OnAction()
                         var
-                            InventoryMatrix_LP: Page "BET FN Inventory Matrix";
+                            BETFNInventoryMatrix: Page "BET FN Inventory Matrix";
                         begin
-                            Clear(InventoryMatrix_LP);
-                            InventoryMatrix_LP.SetItemFilter(Rec."No.");
-                            InventoryMatrix_LP.RunModal();
+                            Clear(BETFNInventoryMatrix);
+                            BETFNInventoryMatrix.SetItemFilter(Rec."No.");
+                            BETFNInventoryMatrix.RunModal();
                         end;
                     }
                 }
@@ -881,7 +881,7 @@ page 5079217 "BET FN Bundle Card"
 
                         trigger OnAction()
                         begin
-                            ItemAvailabilityFormsMgt_GC.ShowItemAvailabilityFromItem(Rec, "Item Availability Type"::"Event");
+                            this.ItemAvailabilityFormsMgt.ShowItemAvailabilityFromItem(Rec, "Item Availability Type"::"Event");
                         end;
                     }
                     action(Period)
@@ -935,7 +935,7 @@ page 5079217 "BET FN Bundle Card"
 
                         trigger OnAction()
                         begin
-                            ItemAvailabilityFormsMgt_GC.ShowItemAvailabilityFromItem(Rec, "Item Availability Type"::BOM);
+                            this.ItemAvailabilityFormsMgt.ShowItemAvailabilityFromItem(Rec, "Item Availability Type"::BOM);
                         end;
                     }
                     action(Calculated)
@@ -957,11 +957,11 @@ page 5079217 "BET FN Bundle Card"
 
                         trigger OnAction()
                         var
-                            ItemAvailabilityMatrix_LP: Page "BET FN Item Availability Mtx";
+                            BETFNItemAvailabilityMtx: Page "BET FN Item Availability Mtx";
                         begin
-                            Clear(ItemAvailabilityMatrix_LP);
-                            ItemAvailabilityMatrix_LP.SetItemNoFilter(Rec."No.");
-                            ItemAvailabilityMatrix_LP.RunModal();
+                            Clear(BETFNItemAvailabilityMtx);
+                            BETFNItemAvailabilityMtx.SetItemNoFilter(Rec."No.");
+                            BETFNItemAvailabilityMtx.RunModal();
                         end;
                     }
                 }
@@ -1054,12 +1054,12 @@ page 5079217 "BET FN Bundle Card"
 
                     trigger OnAction()
                     var
-                        AdvancedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
-                        RecordRef_LRR: RecordRef;
+                        BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
+                        RecordRef: RecordRef;
                     begin
                         // Fashion TB
-                        RecordRef_LRR.GetTable(Rec);
-                        AdvancedTextMgt_LC.EditAdvancedText(RecordRef_LRR, true);
+                        RecordRef.GetTable(Rec);
+                        BETFNAdvancedTextMgt.EditAdvancedText(RecordRef, true);
                     end;
                 }
             }
@@ -1130,8 +1130,8 @@ page 5079217 "BET FN Bundle Card"
 
                         trigger OnAction()
                         begin
-                            Clear(CalculateStandardCost_GC);
-                            CalculateStandardCost_GC.CalcItem(Rec."No.", true);
+                            Clear(this.CalculateStandardCost);
+                            this.CalculateStandardCost.CalcItem(Rec."No.", true);
                         end;
                     }
                     action("Calc. Unit Price")
@@ -1143,8 +1143,8 @@ page 5079217 "BET FN Bundle Card"
 
                         trigger OnAction()
                         begin
-                            Clear(CalculateStandardCost_GC);
-                            CalculateStandardCost_GC.CalcAssemblyItemPrice(Rec."No.")
+                            Clear(this.CalculateStandardCost);
+                            this.CalculateStandardCost.CalcAssemblyItemPrice(Rec."No.")
                         end;
                     }
                 }
@@ -1185,8 +1185,8 @@ page 5079217 "BET FN Bundle Card"
 
                         trigger OnAction()
                         begin
-                            Clear(CalculateStandardCost_GC);
-                            CalculateStandardCost_GC.CalcItem(Rec."No.", false);
+                            Clear(this.CalculateStandardCost);
+                            this.CalculateStandardCost.CalcItem(Rec."No.", false);
                         end;
                     }
                 }
@@ -1209,7 +1209,7 @@ page 5079217 "BET FN Bundle Card"
                         PriceType: Enum "Price Type";
                     begin
                         Rec.ShowPriceListLines(PriceType::Sale, AmountType::Price);
-                        UpdateSpecialPriceListsTxt(PriceType::Sale);
+                        this.UpdateSpecialPriceListsTxt(PriceType::Sale);
                     end;
                 }
                 action(SalesPriceListsDiscounts)
@@ -1226,7 +1226,7 @@ page 5079217 "BET FN Bundle Card"
                         PriceType: Enum "Price Type";
                     begin
                         Rec.ShowPriceListLines(PriceType::Sale, AmountType::Discount);
-                        UpdateSpecialPriceListsTxt(PriceType::Sale);
+                        this.UpdateSpecialPriceListsTxt(PriceType::Sale);
                     end;
                 }
                 action("Prepa&yment Percentages")
@@ -1355,7 +1355,7 @@ page 5079217 "BET FN Bundle Card"
                     begin
 
                         Rec.ShowPriceListLines(PriceType::Purchase, AmountType::Price);
-                        UpdateSpecialPriceListsTxt(PriceType::Purchase);
+                        this.UpdateSpecialPriceListsTxt(PriceType::Purchase);
                     end;
                 }
                 action(PurchPriceListsDiscounts)
@@ -1372,7 +1372,7 @@ page 5079217 "BET FN Bundle Card"
                         PriceType: Enum "Price Type";
                     begin
                         Rec.ShowPriceListLines(PriceType::Purchase, AmountType::Discount);
-                        UpdateSpecialPriceListsTxt(PriceType::Purchase);
+                        this.UpdateSpecialPriceListsTxt(PriceType::Purchase);
                     end;
                 }
                 action("Pla&nned Delivery Dates")
@@ -1385,18 +1385,18 @@ page 5079217 "BET FN Bundle Card"
 
                     trigger OnAction()
                     var
-                        FashionSetup_LT: Record "BET FN Fashion Setup";
-                        ProdPlan_LT: Record "BET FN Product Planning";
+                        BETFNFashionSetup: Record "BET FN Fashion Setup";
+                        BETFNProductPlanning: Record "BET FN Product Planning";
                         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
                         NoProductPlanDefinedErr: Label 'No Product Plan defined for Season %1.', Comment = '%1';
                     begin
-                        FashionSetup_LT.Get();
-                        if FashionSetup_LT."Current Purchase Season" = '' then
-                            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Current Purchase Season"));
-                        if not ProdPlan_LT.PlanExistsForItem(Rec, ProdPlan_LT) then
-                            Error(NoProductPlanDefinedErr, FashionSetup_LT."Current Purchase Season")
+                        BETFNFashionSetup.Get();
+                        if BETFNFashionSetup."Current Purchase Season" = '' then
+                            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Current Purchase Season"));
+                        if not BETFNProductPlanning.PlanExistsForItem(Rec, BETFNProductPlanning) then
+                            Error(NoProductPlanDefinedErr, BETFNFashionSetup."Current Purchase Season")
                         else
-                            Page.RunModal(0, ProdPlan_LT);
+                            Page.RunModal(0, BETFNProductPlanning);
                     end;
                 }
                 group("Documents Group")
@@ -1514,27 +1514,27 @@ page 5079217 "BET FN Bundle Card"
 
     trigger OnAfterGetRecord()
     begin
-        ItemCostMgt_GC.CalculateAverageCost(Rec, AverageCostLCY_G, AverageCostACY_G);
-        EnablePlanningControls();
+        this.ItemCostManagement.CalculateAverageCost(Rec, this.AverageCostLCY, this.AverageCostACY);
+        this.EnablePlanningControls();
 
-        ShowDim();
+        this.ShowDim();
 
-        SetTextValues();
+        this.SetTextValues();
     end;
 
     trigger OnInit()
     begin
-        IncludeInventoryEnable_G := true;
-        OrderMultipleEnable_G := true;
-        MaximumInventoryEnable_G := true;
-        ReorderPointEnable_G := true;
-        SafetyLeadTimeEnable_G := true;
-        ReorderPointEnable_G := true;
-        ReorderQtyEnable_G := true;
-        MaximumInventoryEnable_G := true;
-        MinimumOrderQtyEnable_G := true;
-        MaximumOrderQtyEnable_G := true;
-        OrderMultipleEnable_G := true;
+        this.IncludeInventoryEnable := true;
+        this.OrderMultipleEnable := true;
+        this.MaximumInventoryEnable := true;
+        this.ReorderPointEnable := true;
+        this.SafetyLeadTimeEnable := true;
+        this.ReorderPointEnable := true;
+        this.ReorderQtyEnable := true;
+        this.MaximumInventoryEnable := true;
+        this.MinimumOrderQtyEnable := true;
+        this.MaximumOrderQtyEnable := true;
+        this.OrderMultipleEnable := true;
     end;
 
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean
@@ -1554,188 +1554,188 @@ page 5079217 "BET FN Bundle Card"
     end;
 
     var
-        FashionPlanTab_GT: Record "BET FN Product Planning";
-        CalculateStandardCost_GC: Codeunit "Calculate Standard Cost";
-        ItemAvailabilityFormsMgt_GC: Codeunit "Item Availability Forms Mgt";
-        ItemCostMgt_GC: Codeunit ItemCostManagement;
-        IncludeInventoryEnable_G: Boolean;
-        MaximumInventoryEnable_G: Boolean;
-        MaximumOrderQtyEnable_G: Boolean;
-        MinimumOrderQtyEnable_G: Boolean;
-        OrderMultipleEnable_G: Boolean;
-        ReorderPointEnable_G: Boolean;
-        ReorderQtyEnable_G: Boolean;
-        SafetyLeadTimeEnable_G: Boolean;
-        SafetyStockQtyEnable_G: Boolean;
-        DimCaption_G: array[10] of Code[30];
-        AverageCostACY_G: Decimal;
-        AverageCostLCY_G: Decimal;
+        BETFNProductPlanning: Record "BET FN Product Planning";
+        CalculateStandardCost: Codeunit "Calculate Standard Cost";
+        ItemAvailabilityFormsMgt: Codeunit "Item Availability Forms Mgt";
+        ItemCostManagement: Codeunit ItemCostManagement;
+        IncludeInventoryEnable: Boolean;
+        MaximumInventoryEnable: Boolean;
+        MaximumOrderQtyEnable: Boolean;
+        MinimumOrderQtyEnable: Boolean;
+        OrderMultipleEnable: Boolean;
+        ReorderPointEnable: Boolean;
+        ReorderQtyEnable: Boolean;
+        SafetyLeadTimeEnable: Boolean;
+        SafetyStockQtyEnable: Boolean;
+        DimCaption: array[10] of Code[30];
+        AverageCostACY: Decimal;
+        AverageCostLCY: Decimal;
         CreateNewTxt: Label 'Create New...';
         ViewExistingTxt: Label 'View Existing Prices and Discounts...';
         PurchPriceListsText: Text;
         SalesPriceListsText: Text;
-        DimName_G: array[10] of Text[50];
-        ItemCatDescription_G: Text[100];
+        DimName: array[10] of Text[50];
+        ItemCatDescription: Text[100];
 
     procedure EnablePlanningControls()
     var
         PlanningParameters: Record "Planning Parameters";
-        PlanningGetParam_LC: Codeunit "Planning-Get Parameters";
-        DampenerPeriodEnabled_L: Boolean;
-        DampenerQtyEnabled_L: Boolean;
-        IncludeInventoryEnabled_L: Boolean;
-        LotAccumulationPeriodEnabled_L: Boolean;
-        MaximumInventoryEnabled_L: Boolean;
-        MaximumOrderQtyEnabled_L: Boolean;
-        MinimumOrderQtyEnabled_L: Boolean;
-        OrderMultipleEnabled_L: Boolean;
-        OverflowLevelEnabled_L: Boolean;
-        ReorderPointEnabled_L: Boolean;
-        ReorderQtyEnabled_L: Boolean;
-        ReschedulingPeriodEnabled_L: Boolean;
-        SafetyLeadTimeEnabled_L: Boolean;
-        SafetyStockQtyEnabled_L: Boolean;
-        TimeBucketEnabled_L: Boolean;
+        PlanningGetParameters: Codeunit "Planning-Get Parameters";
+        DampenerPeriodEnabled: Boolean;
+        DampenerQtyEnabled: Boolean;
+        IncludeInventoryEnabled: Boolean;
+        LotAccumulationPeriodEnabled: Boolean;
+        MaximumInventoryEnabled: Boolean;
+        MaximumOrderQtyEnabled: Boolean;
+        MinimumOrderQtyEnabled: Boolean;
+        OrderMultipleEnabled: Boolean;
+        OverflowLevelEnabled: Boolean;
+        ReorderPointEnabled: Boolean;
+        ReorderQtyEnabled: Boolean;
+        ReschedulingPeriodEnabled: Boolean;
+        SafetyLeadTimeEnabled: Boolean;
+        SafetyStockQtyEnabled: Boolean;
+        TimeBucketEnabled: Boolean;
     begin
         PlanningParameters."Reordering Policy" := Rec."Reordering Policy";
         PlanningParameters."Include Inventory" := Rec."Include Inventory";
-        PlanningParameters."Time Bucket Enabled" := TimeBucketEnabled_L;
-        PlanningParameters."Safety Lead Time Enabled" := SafetyLeadTimeEnabled_L;
-        PlanningParameters."Safety Stock Qty Enabled" := SafetyStockQtyEnabled_L;
-        PlanningParameters."Reorder Point Enabled" := ReorderPointEnabled_L;
-        PlanningParameters."Reorder Quantity Enabled" := ReorderQtyEnabled_L;
-        PlanningParameters."Maximum Inventory Enabled" := MaximumInventoryEnabled_L;
-        PlanningParameters."Minimum Order Qty Enabled" := MinimumOrderQtyEnabled_L;
-        PlanningParameters."Maximum Order Qty Enabled" := MaximumOrderQtyEnabled_L;
-        PlanningParameters."Order Multiple Enabled" := OrderMultipleEnabled_L;
-        PlanningParameters."Include Inventory Enabled" := IncludeInventoryEnabled_L;
-        PlanningParameters."Rescheduling Period Enabled" := ReschedulingPeriodEnabled_L;
-        PlanningParameters."Lot Accum. Period Enabled" := LotAccumulationPeriodEnabled_L;
-        PlanningParameters."Dampener Period Enabled" := DampenerPeriodEnabled_L;
-        PlanningParameters."Dampener Quantity Enabled" := DampenerQtyEnabled_L;
-        PlanningParameters."Overflow Level Enabled" := OverflowLevelEnabled_L;
-        PlanningGetParam_LC.SetPlanningParameters(PlanningParameters);
+        PlanningParameters."Time Bucket Enabled" := TimeBucketEnabled;
+        PlanningParameters."Safety Lead Time Enabled" := SafetyLeadTimeEnabled;
+        PlanningParameters."Safety Stock Qty Enabled" := SafetyStockQtyEnabled;
+        PlanningParameters."Reorder Point Enabled" := ReorderPointEnabled;
+        PlanningParameters."Reorder Quantity Enabled" := ReorderQtyEnabled;
+        PlanningParameters."Maximum Inventory Enabled" := MaximumInventoryEnabled;
+        PlanningParameters."Minimum Order Qty Enabled" := MinimumOrderQtyEnabled;
+        PlanningParameters."Maximum Order Qty Enabled" := MaximumOrderQtyEnabled;
+        PlanningParameters."Order Multiple Enabled" := OrderMultipleEnabled;
+        PlanningParameters."Include Inventory Enabled" := IncludeInventoryEnabled;
+        PlanningParameters."Rescheduling Period Enabled" := ReschedulingPeriodEnabled;
+        PlanningParameters."Lot Accum. Period Enabled" := LotAccumulationPeriodEnabled;
+        PlanningParameters."Dampener Period Enabled" := DampenerPeriodEnabled;
+        PlanningParameters."Dampener Quantity Enabled" := DampenerQtyEnabled;
+        PlanningParameters."Overflow Level Enabled" := OverflowLevelEnabled;
+        PlanningGetParameters.SetPlanningParameters(PlanningParameters);
 
-        SafetyLeadTimeEnable_G := SafetyLeadTimeEnabled_L;
-        SafetyStockQtyEnable_G := SafetyStockQtyEnabled_L;
-        ReorderPointEnable_G := ReorderPointEnabled_L;
-        ReorderQtyEnable_G := ReorderQtyEnabled_L;
-        MaximumInventoryEnable_G := MaximumInventoryEnabled_L;
-        MinimumOrderQtyEnable_G := MinimumOrderQtyEnabled_L;
-        MaximumOrderQtyEnable_G := MaximumOrderQtyEnabled_L;
-        OrderMultipleEnable_G := OrderMultipleEnabled_L;
-        IncludeInventoryEnable_G := IncludeInventoryEnabled_L;
+        this.SafetyLeadTimeEnable := SafetyLeadTimeEnabled;
+        this.SafetyStockQtyEnable := SafetyStockQtyEnabled;
+        this.ReorderPointEnable := ReorderPointEnabled;
+        this.ReorderQtyEnable := ReorderQtyEnabled;
+        this.MaximumInventoryEnable := MaximumInventoryEnabled;
+        this.MinimumOrderQtyEnable := MinimumOrderQtyEnabled;
+        this.MaximumOrderQtyEnable := MaximumOrderQtyEnabled;
+        this.OrderMultipleEnable := OrderMultipleEnabled;
+        this.IncludeInventoryEnable := IncludeInventoryEnabled;
     end;
 
     procedure ShowDim()
     var
         FashionSetup: Record "BET FN Fashion Setup";
-        DimValue_LT: Record "Dimension Value";
+        DimensionValue: Record "Dimension Value";
     begin
         FashionSetup.Reset();
         FashionSetup.Get();
 
         if FashionSetup.FDim1 <> '' then
-            DimCaption_G[1] := '12,' + FashionSetup.FDim1 + ',1'
+            this.DimCaption[1] := '12,' + FashionSetup.FDim1 + ',1'
         else
-            DimCaption_G[1] := '12,' + 'Dimension 1' + ',1';
+            this.DimCaption[1] := '12,' + 'Dimension 1' + ',1';
         if FashionSetup.FDim2 <> '' then
-            DimCaption_G[2] := '12,' + FashionSetup.FDim2 + ',2'
+            this.DimCaption[2] := '12,' + FashionSetup.FDim2 + ',2'
         else
-            DimCaption_G[2] := '12,' + 'Dimension 2' + ',2';
+            this.DimCaption[2] := '12,' + 'Dimension 2' + ',2';
         if FashionSetup.FDim3 <> '' then
-            DimCaption_G[3] := '12,' + FashionSetup.FDim3 + ',3'
+            this.DimCaption[3] := '12,' + FashionSetup.FDim3 + ',3'
         else
-            DimCaption_G[3] := '12,' + 'Dimension 3' + ',3';
+            this.DimCaption[3] := '12,' + 'Dimension 3' + ',3';
         if FashionSetup.FDim4 <> '' then
-            DimCaption_G[4] := '12,' + FashionSetup.FDim4 + ',4'
+            this.DimCaption[4] := '12,' + FashionSetup.FDim4 + ',4'
         else
-            DimCaption_G[4] := '12,' + 'Dimension 4' + ',4';
+            this.DimCaption[4] := '12,' + 'Dimension 4' + ',4';
         if FashionSetup.FDim5 <> '' then
-            DimCaption_G[5] := '12,' + FashionSetup.FDim5 + ',5'
+            this.DimCaption[5] := '12,' + FashionSetup.FDim5 + ',5'
         else
-            DimCaption_G[5] := '12,' + 'Dimension 5' + ',5';
+            this.DimCaption[5] := '12,' + 'Dimension 5' + ',5';
         if FashionSetup.FDim6 <> '' then
-            DimCaption_G[6] := '12,' + FashionSetup.FDim6 + ',6'
+            this.DimCaption[6] := '12,' + FashionSetup.FDim6 + ',6'
         else
-            DimCaption_G[6] := '12,' + 'Dimension 6' + ',6';
+            this.DimCaption[6] := '12,' + 'Dimension 6' + ',6';
         if FashionSetup.FDim7 <> '' then
-            DimCaption_G[7] := '12,' + FashionSetup.FDim7 + ',7'
+            this.DimCaption[7] := '12,' + FashionSetup.FDim7 + ',7'
         else
-            DimCaption_G[7] := '12,' + 'Dimension 7' + ',7';
+            this.DimCaption[7] := '12,' + 'Dimension 7' + ',7';
         if FashionSetup.FDim8 <> '' then
-            DimCaption_G[8] := '12,' + FashionSetup.FDim8 + ',8'
+            this.DimCaption[8] := '12,' + FashionSetup.FDim8 + ',8'
         else
-            DimCaption_G[8] := '12,' + 'Dimension 8' + ',8';
+            this.DimCaption[8] := '12,' + 'Dimension 8' + ',8';
         if FashionSetup.FDim9 <> '' then
-            DimCaption_G[9] := '12,' + FashionSetup.FDim9 + ',9'
+            this.DimCaption[9] := '12,' + FashionSetup.FDim9 + ',9'
         else
-            DimCaption_G[9] := '12,' + 'Dimension 9' + ',9';
+            this.DimCaption[9] := '12,' + 'Dimension 9' + ',9';
         if FashionSetup.FDim10 <> '' then
-            DimCaption_G[10] := '12,' + FashionSetup.FDim10 + ',10'
+            this.DimCaption[10] := '12,' + FashionSetup.FDim10 + ',10'
         else
-            DimCaption_G[10] := '12,' + 'Dimension 10' + ',10';
+            this.DimCaption[10] := '12,' + 'Dimension 10' + ',10';
 
         // Dim Werte holen...
         if Rec."BET FN FDim1" <> '' then begin
-            DimValue_LT.Get(FashionSetup.FDim1, Rec."BET FN FDim1");
-            DimName_G[1] := DimValue_LT.Name;
+            DimensionValue.Get(FashionSetup.FDim1, Rec."BET FN FDim1");
+            this.DimName[1] := DimensionValue.Name;
         end else
-            DimName_G[1] := '';
+            this.DimName[1] := '';
 
         if Rec."BET FN FDim2" <> '' then begin
-            DimValue_LT.Get(FashionSetup.FDim2, Rec."BET FN FDim2");
-            DimName_G[2] := DimValue_LT.Name;
+            DimensionValue.Get(FashionSetup.FDim2, Rec."BET FN FDim2");
+            this.DimName[2] := DimensionValue.Name;
         end else
-            DimName_G[2] := '';
+            this.DimName[2] := '';
 
         if Rec."BET FN FDim3" <> '' then begin
-            DimValue_LT.Get(FashionSetup.FDim3, Rec."BET FN FDim3");
-            DimName_G[3] := DimValue_LT.Name;
+            DimensionValue.Get(FashionSetup.FDim3, Rec."BET FN FDim3");
+            this.DimName[3] := DimensionValue.Name;
         end else
-            DimName_G[3] := '';
+            this.DimName[3] := '';
 
         if Rec."BET FN FDim4" <> '' then begin
-            DimValue_LT.Get(FashionSetup.FDim4, Rec."BET FN FDim4");
-            DimName_G[4] := DimValue_LT.Name;
+            DimensionValue.Get(FashionSetup.FDim4, Rec."BET FN FDim4");
+            this.DimName[4] := DimensionValue.Name;
         end else
-            DimName_G[4] := '';
+            this.DimName[4] := '';
 
         if Rec."BET FN FDim5" <> '' then begin
-            DimValue_LT.Get(FashionSetup.FDim5, Rec."BET FN FDim5");
-            DimName_G[5] := DimValue_LT.Name;
+            DimensionValue.Get(FashionSetup.FDim5, Rec."BET FN FDim5");
+            this.DimName[5] := DimensionValue.Name;
         end else
-            DimName_G[5] := '';
+            this.DimName[5] := '';
 
         if Rec."BET FN FDim6" <> '' then begin
-            DimValue_LT.Get(FashionSetup.FDim6, Rec."BET FN FDim6");
-            DimName_G[6] := DimValue_LT.Name;
+            DimensionValue.Get(FashionSetup.FDim6, Rec."BET FN FDim6");
+            this.DimName[6] := DimensionValue.Name;
         end else
-            DimName_G[6] := '';
+            this.DimName[6] := '';
 
         if Rec."BET FN FDim7" <> '' then begin
-            DimValue_LT.Get(FashionSetup.FDim7, Rec."BET FN FDim7");
-            DimName_G[7] := DimValue_LT.Name;
+            DimensionValue.Get(FashionSetup.FDim7, Rec."BET FN FDim7");
+            this.DimName[7] := DimensionValue.Name;
         end else
-            DimName_G[7] := '';
+            this.DimName[7] := '';
 
         if Rec."BET FN FDim8" <> '' then begin
-            DimValue_LT.Get(FashionSetup.FDim8, Rec."BET FN FDim8");
-            DimName_G[8] := DimValue_LT.Name;
+            DimensionValue.Get(FashionSetup.FDim8, Rec."BET FN FDim8");
+            this.DimName[8] := DimensionValue.Name;
         end else
-            DimName_G[8] := '';
+            this.DimName[8] := '';
 
         if Rec."BET FN FDim9" <> '' then begin
-            DimValue_LT.Get(FashionSetup.FDim9, Rec."BET FN FDim9");
-            DimName_G[9] := DimValue_LT.Name;
+            DimensionValue.Get(FashionSetup.FDim9, Rec."BET FN FDim9");
+            this.DimName[9] := DimensionValue.Name;
         end else
-            DimName_G[9] := '';
+            this.DimName[9] := '';
 
         if Rec."BET FN FDim10" <> '' then begin
-            DimValue_LT.Get(FashionSetup.FDim10, Rec."BET FN FDim10");
-            DimName_G[10] := DimValue_LT.Name;
+            DimensionValue.Get(FashionSetup.FDim10, Rec."BET FN FDim10");
+            this.DimName[10] := DimensionValue.Name;
         end else
-            DimName_G[10] := '';
+            this.DimName[10] := '';
         // ...Dim Werte holen
     end;
 
@@ -1749,127 +1749,108 @@ page 5079217 "BET FN Bundle Card"
     begin
         Found := false;
         SaisTab.Get(SaisCode);
-        FashionPlanTab_GT.Reset();
-        FashionPlanTab_GT.SetRange(Season, SaisCode);
-        FashionPlanTab_GT.SetRange("Not activ", false);
-        FashionPlanTab_GT.SetFilter("End Date", '>%1', WorkDate());
+        this.BETFNProductPlanning.Reset();
+        this.BETFNProductPlanning.SetRange(Season, SaisCode);
+        this.BETFNProductPlanning.SetRange("Not activ", false);
+        this.BETFNProductPlanning.SetFilter("End Date", '>%1', WorkDate());
 
         if (ColourCodeText <> '') and (ItemNo <> '') then begin
             ItemTab.Get(ItemNo);
-            FashionPlanTab_GT.SetRange("Plan Type", FashionPlanTab_GT."Plan Type"::Colour);
-            FashionPlanTab_GT.SetRange("Item No.", ItemNo);
-            FashionPlanTab_GT.SetFilter(Colour, ColourCodeText);
-            if FashionPlanTab_GT.Find('-') then begin
+            this.BETFNProductPlanning.SetRange("Plan Type", this.BETFNProductPlanning."Plan Type"::Colour);
+            this.BETFNProductPlanning.SetRange("Item No.", ItemNo);
+            this.BETFNProductPlanning.SetFilter(Colour, ColourCodeText);
+            if this.BETFNProductPlanning.Find('-') then begin
                 Found := true;
                 repeat
-                    FashionPlanTab_GT.Mark(true);
-                until FashionPlanTab_GT.Next() = 0;
+                    this.BETFNProductPlanning.Mark(true);
+                until this.BETFNProductPlanning.Next() = 0;
             end;
-            FashionPlanTab_GT.SetRange(Colour);
+            this.BETFNProductPlanning.SetRange(Colour);
 
             if ItemNo <> '' then begin
-                FashionPlanTab_GT.SetRange(Colour);
-                FashionPlanTab_GT.SetRange("Plan Type", FashionPlanTab_GT."Plan Type"::Item);
-                if FashionPlanTab_GT.Find('-') then begin
+                this.BETFNProductPlanning.SetRange(Colour);
+                this.BETFNProductPlanning.SetRange("Plan Type", this.BETFNProductPlanning."Plan Type"::Item);
+                if this.BETFNProductPlanning.Find('-') then begin
                     Found := true;
                     repeat
-                        FashionPlanTab_GT.Mark(true);
-                    until FashionPlanTab_GT.Next() = 0;
+                        this.BETFNProductPlanning.Mark(true);
+                    until this.BETFNProductPlanning.Next() = 0;
                 end;
             end;
         end;
-        FashionPlanTab_GT.SetRange("Item No.");
+        this.BETFNProductPlanning.SetRange("Item No.");
 
         if not Found then
             if VendorNo <> '' then begin
                 VendTab.Get(VendorNo);
-                FashionPlanTab_GT.SetRange("Plan Type", FashionPlanTab_GT."Plan Type"::Vendor);
-                FashionPlanTab_GT.SetRange("Vendor No.", VendorNo);
-                if FashionPlanTab_GT.Find('-') then begin
+                this.BETFNProductPlanning.SetRange("Plan Type", this.BETFNProductPlanning."Plan Type"::Vendor);
+                this.BETFNProductPlanning.SetRange("Vendor No.", VendorNo);
+                if this.BETFNProductPlanning.Find('-') then begin
                     Found := true;
                     repeat
-                        FashionPlanTab_GT.Mark(true);
-                    until FashionPlanTab_GT.Next() = 0;
+                        this.BETFNProductPlanning.Mark(true);
+                    until this.BETFNProductPlanning.Next() = 0;
                 end;
             end;
 
-        FashionPlanTab_GT.SetRange("Vendor No.");
+        this.BETFNProductPlanning.SetRange("Vendor No.");
 
         if not Found then begin
-            // beterna CLI 09.12.2018...
-            //  if (ProdGroupCode <>'') and (ItemCatCode<>'') then begin
-            //    ItemCatTab.Get(ItemCatCode);
-            //    ProdGroupTab.Get(ItemCatCode,ProdGroupCode);
-            //    FashionPlanTab_GT.SetRange("Plan Type",FashionPlanTab_GT."Plan Type"::"Product Group");
-            //    FashionPlanTab_GT.SetRange("Product Group Code",ProdGroupCode);
-            //    FashionPlanTab_GT.SetRange("Item Category Code",ItemCatCode);
-            //    if FashionPlanTab_GT.Find('-') then begin
-            //      Found := true;
-            //      repeat
-            //        FashionPlanTab_GT.MARK(true);
-            //      until FashionPlanTab_GT.Next() = 0;
-            //    end;
-            //    FashionPlanTab_GT.SetRange("Product Group Code");
-            //    FashionPlanTab_GT.SetRange("Item Category Code");
-            //  end;
-            // ...beterna CLI 09.12.2018
-
             if ItemCatCode <> '' then begin
                 ItemCatTab.Get(ItemCatCode);
-                FashionPlanTab_GT.SetRange("Plan Type", FashionPlanTab_GT."Plan Type"::"Item Category");
-                FashionPlanTab_GT.SetRange("Item Category Code", ItemCatCode);
-                if FashionPlanTab_GT.Find('-') then begin
+                this.BETFNProductPlanning.SetRange("Plan Type", this.BETFNProductPlanning."Plan Type"::"Item Category");
+                this.BETFNProductPlanning.SetRange("Item Category Code", ItemCatCode);
+                if this.BETFNProductPlanning.Find('-') then begin
                     Found := true;
                     repeat
-                        FashionPlanTab_GT.Mark(true);
-                    until FashionPlanTab_GT.Next() = 0;
+                        this.BETFNProductPlanning.Mark(true);
+                    until this.BETFNProductPlanning.Next() = 0;
                 end;
-                FashionPlanTab_GT.SetRange("Item Category Code");
+                this.BETFNProductPlanning.SetRange("Item Category Code");
             end;
 
             if DivisCode <> '' then begin
                 DivisTab.Get(DivisCode);
-                FashionPlanTab_GT.SetRange("Plan Type", FashionPlanTab_GT."Plan Type"::Division);
-                FashionPlanTab_GT.SetRange(Division, DivisCode);
-                if FashionPlanTab_GT.Find('-') then begin
+                this.BETFNProductPlanning.SetRange("Plan Type", this.BETFNProductPlanning."Plan Type"::Division);
+                this.BETFNProductPlanning.SetRange(Division, DivisCode);
+                if this.BETFNProductPlanning.Find('-') then begin
                     Found := true;
                     repeat
-                        FashionPlanTab_GT.Mark(true);
-                    until FashionPlanTab_GT.Next() = 0;
+                        this.BETFNProductPlanning.Mark(true);
+                    until this.BETFNProductPlanning.Next() = 0;
                 end;
-                FashionPlanTab_GT.SetRange(Division, DivisCode);
+                this.BETFNProductPlanning.SetRange(Division, DivisCode);
             end;
         end;
 
         if Found then begin
-            FashionPlanTab_GT.SetRange(FashionPlanTab_GT."Plan Type");
-            //FashionPlanTab_GT.SetRange(FashionPlanTab_GT."Product Group Code");  // beterna CLI 09.12.2018
-            FashionPlanTab_GT.SetRange(FashionPlanTab_GT."Item Category Code");
-            FashionPlanTab_GT.SetRange(FashionPlanTab_GT.Division);
-            FashionPlanTab_GT.MarkedOnly(true);
-            FashionPlanTab_GT.Find('-');
+            this.BETFNProductPlanning.SetRange(this.BETFNProductPlanning."Plan Type");
+            this.BETFNProductPlanning.SetRange(this.BETFNProductPlanning."Item Category Code");
+            this.BETFNProductPlanning.SetRange(this.BETFNProductPlanning.Division);
+            this.BETFNProductPlanning.MarkedOnly(true);
+            this.BETFNProductPlanning.Find('-');
         end;
     end;
 
     procedure SetTextValues()
     var
-        ItemCat_LT: Record "Item Category";
+        ItemCategory: Record "Item Category";
     begin
-        Clear(ItemCatDescription_G);
-        if ItemCat_LT.Get(Rec."Item Category Code") then
-            ItemCatDescription_G := ItemCat_LT.Description;
+        Clear(this.ItemCatDescription);
+        if ItemCategory.Get(Rec."Item Category Code") then
+            this.ItemCatDescription := ItemCategory.Description;
     end;
 
     procedure BundleAssistEdit(): Boolean
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        FashionSetup_LT.Get();
-        if FashionSetup_LT."Bundle" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Bundle"));
-        if NoSeries.LookupRelatedNoSeries(FashionSetup_LT.Bundle, xRec."No. Series", Rec."No. Series") then begin
+        BETFNFashionSetup.Get();
+        if BETFNFashionSetup."Bundle" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Bundle"));
+        if NoSeries.LookupRelatedNoSeries(BETFNFashionSetup.Bundle, xRec."No. Series", Rec."No. Series") then begin
             Rec."No." := NoSeries.GetNextNo(Rec."No. Series");
             exit(true);
         end;
@@ -1883,9 +1864,9 @@ page 5079217 "BET FN Bundle Card"
     local procedure UpdateSpecialPriceListsTxt(PriceType: Enum "Price Type")
     begin
         if PriceType in [PriceType::Any, PriceType::Sale] then
-            SalesPriceListsText := GetPriceActionText(PriceType::Sale);
+            this.SalesPriceListsText := this.GetPriceActionText(PriceType::Sale);
         if PriceType in [PriceType::Any, PriceType::Purchase] then
-            PurchPriceListsText := GetPriceActionText(PriceType::Purchase);
+            this.PurchPriceListsText := this.GetPriceActionText(PriceType::Purchase);
     end;
 
     local procedure GetPriceActionText(PriceType: Enum "Price Type"): Text
@@ -1899,8 +1880,8 @@ page 5079217 "BET FN Bundle Card"
         PriceAssetList.Add(AssetType::Item, Rec."No.");
         PriceUXManagement.SetPriceListLineFilters(PriceListLine, PriceAssetList, PriceType, AmountType::Any);
         if PriceListLine.IsEmpty() then
-            exit(CreateNewTxt);
-        exit(ViewExistingTxt);
+            exit(this.CreateNewTxt);
+        exit(this.ViewExistingTxt);
     end;
 }
 

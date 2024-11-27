@@ -431,10 +431,10 @@ page 5079318 "BET FN Bundle List"
 
                         trigger OnAction()
                         var
-                            ItemsByLocation_LP: Page "Items by Location";
+                            ItemsByLocation: Page "Items by Location";
                         begin
-                            ItemsByLocation_LP.SetRecord(Rec);
-                            ItemsByLocation_LP.Run();
+                            ItemsByLocation.SetRecord(Rec);
+                            ItemsByLocation.Run();
                         end;
                     }
                     action("Items b&y colours and sizes")
@@ -445,11 +445,11 @@ page 5079318 "BET FN Bundle List"
 
                         trigger OnAction()
                         var
-                            InventoryMatrix_LP: Page "BET FN Inventory Matrix";
+                            BETFNInventoryMatrix: Page "BET FN Inventory Matrix";
                         begin
-                            Clear(InventoryMatrix_LP);
-                            InventoryMatrix_LP.SetItemFilter(Rec."No.");
-                            InventoryMatrix_LP.RunModal();
+                            Clear(BETFNInventoryMatrix);
+                            BETFNInventoryMatrix.SetItemFilter(Rec."No.");
+                            BETFNInventoryMatrix.RunModal();
                         end;
                     }
                 }
@@ -465,7 +465,7 @@ page 5079318 "BET FN Bundle List"
 
                         trigger OnAction()
                         begin
-                            ItemAvailabilityFormsMgt_GC.ShowItemAvailabilityFromItem(Rec, "Item Availability Type"::"Event");
+                            this.ItemAvailabilityFormsMgt.ShowItemAvailabilityFromItem(Rec, "Item Availability Type"::"Event");
                         end;
                     }
                     action(Period)
@@ -515,7 +515,7 @@ page 5079318 "BET FN Bundle List"
 
                         trigger OnAction()
                         begin
-                            ItemAvailabilityFormsMgt_GC.ShowItemAvailabilityFromItem(Rec, "Item Availability Type"::BOM);
+                            this.ItemAvailabilityFormsMgt.ShowItemAvailabilityFromItem(Rec, "Item Availability Type"::BOM);
                         end;
                     }
                     separator(Action1117300062)
@@ -538,11 +538,11 @@ page 5079318 "BET FN Bundle List"
 
                         trigger OnAction()
                         var
-                            ItemAvailabilityMatrix_LP: Page "BET FN Item Availability Mtx";
+                            BETFNItemAvailabilityMtx: Page "BET FN Item Availability Mtx";
                         begin
-                            Clear(ItemAvailabilityMatrix_LP);
-                            ItemAvailabilityMatrix_LP.SetItemNoFilter(Rec."No.");
-                            ItemAvailabilityMatrix_LP.RunModal();
+                            Clear(BETFNItemAvailabilityMtx);
+                            BETFNItemAvailabilityMtx.SetItemNoFilter(Rec."No.");
+                            BETFNItemAvailabilityMtx.RunModal();
                         end;
                     }
                 }
@@ -701,8 +701,8 @@ page 5079318 "BET FN Bundle List"
 
                         trigger OnAction()
                         begin
-                            Clear(CalculateStandardCost_GC);
-                            CalculateStandardCost_GC.CalcItem(Rec."No.", true);
+                            Clear(this.CalculateStandardCost);
+                            this.CalculateStandardCost.CalcItem(Rec."No.", true);
                         end;
                     }
                     action("Calc. Unit Price")
@@ -713,8 +713,8 @@ page 5079318 "BET FN Bundle List"
 
                         trigger OnAction()
                         begin
-                            Clear(CalculateStandardCost_GC);
-                            CalculateStandardCost_GC.CalcAssemblyItemPrice(Rec."No.")
+                            Clear(this.CalculateStandardCost);
+                            this.CalculateStandardCost.CalcAssemblyItemPrice(Rec."No.")
                         end;
                     }
                 }
@@ -752,8 +752,8 @@ page 5079318 "BET FN Bundle List"
 
                         trigger OnAction()
                         begin
-                            Clear(CalculateStandardCost_GC);
-                            CalculateStandardCost_GC.CalcItem(Rec."No.", false);
+                            Clear(this.CalculateStandardCost);
+                            this.CalculateStandardCost.CalcItem(Rec."No.", false);
                         end;
                     }
                 }
@@ -941,18 +941,18 @@ page 5079318 "BET FN Bundle List"
 
                     trigger OnAction()
                     var
-                        FashionSetup_LT: Record "BET FN Fashion Setup";
-                        ProdPlan_LT: Record "BET FN Product Planning";
+                        BETFNFashionSetup: Record "BET FN Fashion Setup";
+                        BETFNProductPlanning: Record "BET FN Product Planning";
                         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
                         NoProductPlanDefinedErr: Label 'No Product Plan defined for Season %1.', Comment = '%1';
                     begin
-                        FashionSetup_LT.Get();
-                        if FashionSetup_LT."Current Purchase Season" = '' then
-                            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Current Purchase Season"));
-                        if not ProdPlan_LT.PlanExistsForItem(Rec, ProdPlan_LT) then
-                            Error(NoProductPlanDefinedErr, FashionSetup_LT."Current Purchase Season")
+                        BETFNFashionSetup.Get();
+                        if BETFNFashionSetup."Current Purchase Season" = '' then
+                            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Current Purchase Season"));
+                        if not BETFNProductPlanning.PlanExistsForItem(Rec, BETFNProductPlanning) then
+                            Error(NoProductPlanDefinedErr, BETFNFashionSetup."Current Purchase Season")
                         else
-                            Page.RunModal(0, ProdPlan_LT);
+                            Page.RunModal(0, BETFNProductPlanning);
                     end;
                 }
                 group("Documents Group")
@@ -1097,13 +1097,13 @@ page 5079318 "BET FN Bundle List"
 
     trigger OnAfterGetRecord()
     begin
-        ShowDim_FN();
+        this.ShowDim_FN();
     end;
 
     var
-        CalculateStandardCost_GC: Codeunit "Calculate Standard Cost";
-        ItemAvailabilityFormsMgt_GC: Codeunit "Item Availability Forms Mgt";
-        DimCaption_G: array[10] of Text[30];
+        CalculateStandardCost: Codeunit "Calculate Standard Cost";
+        ItemAvailabilityFormsMgt: Codeunit "Item Availability Forms Mgt";
+        DimCaption: array[10] of Text[30];
 
     [Obsolete('#33538 Resolve warnings - Procedure has no references.', '24.4')]
     procedure GetSelectionFilter(): Code[80]
@@ -1160,105 +1160,105 @@ page 5079318 "BET FN Bundle List"
 
     procedure ShowDim_FN()
     var
-        Dim_LT: Record "BET FN Fashion Dimensions";
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionDimensions: Record "BET FN Fashion Dimensions";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        FashionSetup.Reset();
-        FashionSetup.Get();
-        if FashionSetup.FDim1 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim1);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[1] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
+        BETFNFashionSetup.Reset();
+        BETFNFashionSetup.Get();
+        if BETFNFashionSetup.FDim1 <> '' then begin
+            BETFNFashionDimensions.Get(BETFNFashionSetup.FDim1);
+            if BETFNFashionDimensions.Name <> '' then
+                this.DimCaption[1] := CopyStr('12,' + BETFNFashionDimensions.Name + ',1', 1, 30)
             else
-                DimCaption_G[1] := CopyStr('12,' + FashionSetup.FDim1 + ',1', 1, 30)
+                this.DimCaption[1] := CopyStr('12,' + BETFNFashionSetup.FDim1 + ',1', 1, 30)
         end else
-            DimCaption_G[1] := CopyStr('12,' + 'Dimension 1' + ',1', 1, 30);
+            this.DimCaption[1] := CopyStr('12,' + 'Dimension 1' + ',1', 1, 30);
 
-        if FashionSetup.FDim2 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim2);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[2] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
+        if BETFNFashionSetup.FDim2 <> '' then begin
+            BETFNFashionDimensions.Get(BETFNFashionSetup.FDim2);
+            if BETFNFashionDimensions.Name <> '' then
+                this.DimCaption[2] := CopyStr('12,' + BETFNFashionDimensions.Name + ',1', 1, 30)
             else
-                DimCaption_G[2] := CopyStr('12,' + FashionSetup.FDim2 + ',1', 1, 30)
+                this.DimCaption[2] := CopyStr('12,' + BETFNFashionSetup.FDim2 + ',1', 1, 30)
         end else
-            DimCaption_G[2] := CopyStr('12,' + 'Dimension 2' + ',1', 1, 30);
+            this.DimCaption[2] := CopyStr('12,' + 'Dimension 2' + ',1', 1, 30);
 
-        if FashionSetup.FDim3 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim3);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[3] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
+        if BETFNFashionSetup.FDim3 <> '' then begin
+            BETFNFashionDimensions.Get(BETFNFashionSetup.FDim3);
+            if BETFNFashionDimensions.Name <> '' then
+                this.DimCaption[3] := CopyStr('12,' + BETFNFashionDimensions.Name + ',1', 1, 30)
             else
-                DimCaption_G[3] := '12,' + FashionSetup.FDim3 + ',1'
+                this.DimCaption[3] := '12,' + BETFNFashionSetup.FDim3 + ',1'
         end else
-            DimCaption_G[3] := '12,' + 'Dimension 3' + ',1';
+            this.DimCaption[3] := '12,' + 'Dimension 3' + ',1';
 
-        if FashionSetup.FDim4 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim4);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[4] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
+        if BETFNFashionSetup.FDim4 <> '' then begin
+            BETFNFashionDimensions.Get(BETFNFashionSetup.FDim4);
+            if BETFNFashionDimensions.Name <> '' then
+                this.DimCaption[4] := CopyStr('12,' + BETFNFashionDimensions.Name + ',1', 1, 30)
             else
-                DimCaption_G[4] := '12,' + FashionSetup.FDim4 + ',1'
+                this.DimCaption[4] := '12,' + BETFNFashionSetup.FDim4 + ',1'
         end else
-            DimCaption_G[4] := '12,' + 'Dimension 4' + ',1';
+            this.DimCaption[4] := '12,' + 'Dimension 4' + ',1';
 
-        if FashionSetup.FDim5 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim5);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[5] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
+        if BETFNFashionSetup.FDim5 <> '' then begin
+            BETFNFashionDimensions.Get(BETFNFashionSetup.FDim5);
+            if BETFNFashionDimensions.Name <> '' then
+                this.DimCaption[5] := CopyStr('12,' + BETFNFashionDimensions.Name + ',1', 1, 30)
             else
-                DimCaption_G[5] := '12,' + FashionSetup.FDim5 + ',1'
+                this.DimCaption[5] := '12,' + BETFNFashionSetup.FDim5 + ',1'
         end else
-            DimCaption_G[5] := '12,' + 'Dimension 5' + ',1';
+            this.DimCaption[5] := '12,' + 'Dimension 5' + ',1';
 
-        if FashionSetup.FDim6 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim6);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[6] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
+        if BETFNFashionSetup.FDim6 <> '' then begin
+            BETFNFashionDimensions.Get(BETFNFashionSetup.FDim6);
+            if BETFNFashionDimensions.Name <> '' then
+                this.DimCaption[6] := CopyStr('12,' + BETFNFashionDimensions.Name + ',1', 1, 30)
             else
-                DimCaption_G[6] := '12,' + FashionSetup.FDim6 + ',1'
+                this.DimCaption[6] := '12,' + BETFNFashionSetup.FDim6 + ',1'
         end else
-            DimCaption_G[6] := '12,' + 'Dimension 6' + ',1';
+            this.DimCaption[6] := '12,' + 'Dimension 6' + ',1';
 
-        if FashionSetup.FDim7 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim7);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[7] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
+        if BETFNFashionSetup.FDim7 <> '' then begin
+            BETFNFashionDimensions.Get(BETFNFashionSetup.FDim7);
+            if BETFNFashionDimensions.Name <> '' then
+                this.DimCaption[7] := CopyStr('12,' + BETFNFashionDimensions.Name + ',1', 1, 30)
             else
-                DimCaption_G[7] := '12,' + FashionSetup.FDim7 + ',1'
+                this.DimCaption[7] := '12,' + BETFNFashionSetup.FDim7 + ',1'
         end else
-            DimCaption_G[7] := '12,' + 'Dimension 7' + ',1';
+            this.DimCaption[7] := '12,' + 'Dimension 7' + ',1';
 
-        if FashionSetup.FDim8 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim8);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[8] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
+        if BETFNFashionSetup.FDim8 <> '' then begin
+            BETFNFashionDimensions.Get(BETFNFashionSetup.FDim8);
+            if BETFNFashionDimensions.Name <> '' then
+                this.DimCaption[8] := CopyStr('12,' + BETFNFashionDimensions.Name + ',1', 1, 30)
             else
-                DimCaption_G[8] := '12,' + FashionSetup.FDim8 + ',1'
+                this.DimCaption[8] := '12,' + BETFNFashionSetup.FDim8 + ',1'
         end else
-            DimCaption_G[8] := '12,' + 'Dimension 8' + ',1';
+            this.DimCaption[8] := '12,' + 'Dimension 8' + ',1';
 
-        if FashionSetup.FDim9 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim9);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[9] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
+        if BETFNFashionSetup.FDim9 <> '' then begin
+            BETFNFashionDimensions.Get(BETFNFashionSetup.FDim9);
+            if BETFNFashionDimensions.Name <> '' then
+                this.DimCaption[9] := CopyStr('12,' + BETFNFashionDimensions.Name + ',1', 1, 30)
             else
-                DimCaption_G[9] := '12,' + FashionSetup.FDim9 + ',1'
+                this.DimCaption[9] := '12,' + BETFNFashionSetup.FDim9 + ',1'
         end else
-            DimCaption_G[9] := '12,' + 'Dimension 9' + ',1';
+            this.DimCaption[9] := '12,' + 'Dimension 9' + ',1';
 
-        if FashionSetup.FDim10 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim10);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[10] := CopyStr('12,' + Dim_LT.Name + ',1', 1, 30)
+        if BETFNFashionSetup.FDim10 <> '' then begin
+            BETFNFashionDimensions.Get(BETFNFashionSetup.FDim10);
+            if BETFNFashionDimensions.Name <> '' then
+                this.DimCaption[10] := CopyStr('12,' + BETFNFashionDimensions.Name + ',1', 1, 30)
             else
-                DimCaption_G[10] := '12,' + FashionSetup.FDim10 + ',1'
+                this.DimCaption[10] := '12,' + BETFNFashionSetup.FDim10 + ',1'
         end else
-            DimCaption_G[10] := '12,' + 'Dimension 10' + ',1';
+            this.DimCaption[10] := '12,' + 'Dimension 10' + ',1';
     end;
 
-    procedure FashionGetSelectionFilter(var Item_PT: Record Item)
+    procedure FashionGetSelectionFilter(var Item: Record Item)
     begin
-        CurrPage.SetSelectionFilter(Item_PT);
+        CurrPage.SetSelectionFilter(Item);
     end;
 }
 

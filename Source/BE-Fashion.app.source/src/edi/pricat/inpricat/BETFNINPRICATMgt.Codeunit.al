@@ -12,7 +12,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     trigger OnRun()
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
-        INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
+        BETFNINPRICATHeader: Record "BET FN IN PRICAT Header";
         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
         RecordVariant: Variant;
     begin
@@ -20,365 +20,375 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         BETFNEDISetup.Get();
         BETFNEDISetup.TestField("PRICAT Message Name");
 
-        RecordVariant := INPRICATHeader_LT;
-        BETFNINEDIMessageMgt.Process(BETFNEDISetup."PRICAT Message Name", RecordVariant, false, true, HideDialog_G);
-        INPRICATHeader_LT := RecordVariant;
+        RecordVariant := BETFNINPRICATHeader;
+        BETFNINEDIMessageMgt.Process(BETFNEDISetup."PRICAT Message Name", RecordVariant, false, true, this.HideDialog);
+        BETFNINPRICATHeader := RecordVariant;
     end;
 
     var
         TextInFieldIsNotValidErr: Label 'Text in Field %1 is not valid', Comment = '%1';
-        HideDialog_G: Boolean;
+        HideDialog: Boolean;
 
     [Obsolete('#27999 Pending removal - Replaced by procedure ImportFromFile2', '23.0')]
     procedure ImportFromFile(FileName_P: Text[250])
     begin
-        ImportFromFile2(FileName_P);
+        this.ImportFromFile2(FileName_P);
     end;
 
     procedure ImportFromFile2(FileName_P: Text[2048])
     var
-        EDIEventJournal_LT: Record "BET FN EDI Event Journal";
-        EDISetup_LT: Record "BET FN EDI Setup";
-        INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
-        INPRICATLine_LT: Record "BET FN IN PRICAT Line";
-        DialogMgt_L: Codeunit "BET FN Dialog Mgt";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        BETFNEDIEventJournal: Record "BET FN EDI Event Journal";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNINPRICATHeader: Record "BET FN IN PRICAT Header";
+        BETFNINPRICATLine: Record "BET FN IN PRICAT Line";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         HeaderCreated_L: Boolean;
         LineIndex_L: Integer;
-        NextLineNo_L: Integer;
+        NextLineNo: Integer;
         BETFNEDIStorage: Interface "BET FN EDI Storage";
         CouldNotBeOpenedErr: Label 'Could not be opened.';
         ImportFromFileTxt: Label 'Import from file';
         UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1';
         UnknownRecordKeyErr: Label 'Unknown Record Key on line %1', Comment = '%1';
         ImportFileList: List of [Text];
-        ConstSeparator_L: Text[1];
-        ConstKeyInformation_L: Text[6];
-        ConstKeyLine_L: Text[6];
-        PreviousRecordKey_L: Text[6];
-        RecordKey_L: Text[6];
-        Line_L: Text;
+        ConstSeparator: Text[1];
+        ConstKeyInformation: Text[6];
+        ConstKeyLine: Text[6];
+        PreviousRecordKey: Text[6];
+        RecordKey: Text[6];
+        Line: Text;
     begin
-        EDISetup_LT.Get();
-        if EDISetup_LT.Separator = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
-        ConstSeparator_L := EDISetup_LT.Separator;
-        ConstKeyInformation_L := 'BTEPRI';
-        ConstKeyLine_L := 'PRICAT';
+        BETFNEDISetup.Get();
+        if BETFNEDISetup.Separator = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo(Separator));
+        ConstSeparator := BETFNEDISetup.Separator;
+        ConstKeyInformation := 'BTEPRI';
+        ConstKeyLine := 'PRICAT';
 
-        EDIMgt_LC.CreateEventJournalEntry(EDIEventJournal_LT, true);
+        BETFNEDIMgt.CreateEventJournalEntry(BETFNEDIEventJournal, true);
 
-        BETFNEDIStorage := EDISetup_LT."Storage Provider";
+        BETFNEDIStorage := BETFNEDISetup."Storage Provider";
         ImportFileList := BETFNEDIStorage.ReadFile(FileName_P);
 
         if ImportFileList.Count() > 0 then begin
             // Fashion BEDAV YB 30.11.16 ...
-            if not HideDialog_G then begin
-                Clear(DialogMgt_L);
-                DialogMgt_L.OpenDialog(ImportFileList.Count(), ImportFromFileTxt);
+            if not this.HideDialog then begin
+                Clear(BETFNDialogMgt);
+                BETFNDialogMgt.OpenDialog(ImportFileList.Count(), ImportFromFileTxt);
             end;
             // ... Fashion BEDAV YB 30.11.16
 
             repeat
                 LineIndex_L := LineIndex_L + 1;
-                Line_L := ImportFileList.Get(LineIndex_L);
+                Line := ImportFileList.Get(LineIndex_L);
 
                 if LineIndex_L = 1 then
-                    EDIMgt_LC.RemoveBOM(Line_L);
+                    BETFNEDIMgt.RemoveBOM(Line);
 
-                RecordKey_L := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(RecordKey_L));
+                RecordKey := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(RecordKey));
 
-                if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then
-                    if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyLine_L)) or
-                       ((PreviousRecordKey_L = ConstKeyLine_L) and (RecordKey_L = ConstKeyLine_L)))
+                if (PreviousRecordKey <> '') and BETFNEDISetup."Check BTE Key Sequence" then
+                    if not (((PreviousRecordKey = ConstKeyInformation) and (RecordKey = ConstKeyLine)) or
+                       ((PreviousRecordKey = ConstKeyLine) and (RecordKey = ConstKeyLine)))
                     then begin
-                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnexpectedRecordKeyErr, LineIndex_L), "BET FN EDI Ev. Jnl. Doc. Type"::"IN PRICAT");
-                        EDIMgt_LC.RollbackImport(Database::"BET FN IN PRICAT Header", EDIEventJournal_LT."Event No.");
+                        BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, FileName_P, true, StrSubstNo(UnexpectedRecordKeyErr, LineIndex_L), "BET FN EDI Ev. Jnl. Doc. Type"::"IN PRICAT");
+                        BETFNEDIMgt.RollbackImport(Database::"BET FN IN PRICAT Header", BETFNEDIEventJournal."Event No.");
                         exit;
                     end;
-                PreviousRecordKey_L := RecordKey_L;
+                PreviousRecordKey := RecordKey;
 
-                case RecordKey_L of
-                    ConstKeyInformation_L:
-                        if EDISetup_LT."Check BTE Key Sequence" or not HeaderCreated_L then begin
-                            INPRICATHeader_LT.Init();
-                            INPRICATHeader_LT."Import Date" := Today();
-                            INPRICATHeader_LT."Import Time" := Time();
-                            INPRICATHeader_LT."File Name" := FileName_P;
-                            INPRICATHeader_LT."Event No." := EDIEventJournal_LT."Event No.";
+                case RecordKey of
+                    ConstKeyInformation:
+                        if BETFNEDISetup."Check BTE Key Sequence" or not HeaderCreated_L then begin
+                            BETFNINPRICATHeader.Init();
+                            BETFNINPRICATHeader."Import Date" := Today();
+                            BETFNINPRICATHeader."Import Time" := Time();
+                            BETFNINPRICATHeader."File Name" := FileName_P;
+                            BETFNINPRICATHeader."Event No." := BETFNEDIEventJournal."Event No.";
 
-                            INPRICATHeader_LT."Record Key" := RecordKey_L;
-                            INPRICATHeader_LT."Message Name" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATHeader_LT."Message Name"));
-                            INPRICATHeader_LT."ID Receiver" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATHeader_LT."ID Receiver"));
-                            INPRICATHeader_LT."ID Sender" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATHeader_LT."ID Sender"));
-                            INPRICATHeader_LT.Insert(true);
+                            BETFNINPRICATHeader."Record Key" := RecordKey;
+                            BETFNINPRICATHeader."Message Name" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATHeader."Message Name"));
+                            BETFNINPRICATHeader."ID Receiver" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATHeader."ID Receiver"));
+                            BETFNINPRICATHeader."ID Sender" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATHeader."ID Sender"));
+                            BETFNINPRICATHeader.Insert(true);
 
-                            INPRICATLine_LT.Reset();
-                            INPRICATLine_LT.SetRange("Document No.", INPRICATHeader_LT."No.");
-                            INPRICATLine_LT.LockTable();
-                            if INPRICATLine_LT.FindLast() then
-                                NextLineNo_L := INPRICATLine_LT."Line No." + 10000
+                            BETFNINPRICATLine.Reset();
+                            BETFNINPRICATLine.SetRange("Document No.", BETFNINPRICATHeader."No.");
+                            BETFNINPRICATLine.LockTable();
+                            if BETFNINPRICATLine.FindLast() then
+                                NextLineNo := BETFNINPRICATLine."Line No." + 10000
                             else
-                                NextLineNo_L := 10000;
+                                NextLineNo := 10000;
                             HeaderCreated_L := true;
                         end;
-                    ConstKeyLine_L:
+                    ConstKeyLine:
                         begin
-                            INPRICATLine_LT.Init();
-                            INPRICATLine_LT."Document No." := INPRICATHeader_LT."No.";
-                            INPRICATLine_LT."Line No." := NextLineNo_L;
-                            NextLineNo_L := NextLineNo_L + 10000;
+                            BETFNINPRICATLine.Init();
+                            BETFNINPRICATLine."Document No." := BETFNINPRICATHeader."No.";
+                            BETFNINPRICATLine."Line No." := NextLineNo;
+                            NextLineNo := NextLineNo + 10000;
 
-                            INPRICATLine_LT."Record Key" := RecordKey_L;
-                            INPRICATLine_LT."Catalog Document No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Catalog Document No."));
-                            INPRICATLine_LT."Message Function Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Message Function Code"));
-                            INPRICATLine_LT."Document Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Document Date"));
-                            INPRICATLine_LT."GLN Vendor" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."GLN Vendor"));
-                            INPRICATLine_LT."Additional Partner ID Vendor" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Additional Partner ID Vendor"));
-                            INPRICATLine_LT."GLN Customer" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."GLN Customer"));
-                            INPRICATLine_LT."Additional Partner ID Customer" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Additional Partner ID Customer"));
-                            INPRICATLine_LT."Product Group Type Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Product Group Type Code"));
-                            INPRICATLine_LT."Product Group Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Product Group Code"));
-                            INPRICATLine_LT."Product Group Text" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Product Group Text"));
-                            INPRICATLine_LT."Position No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Position No."));
-                            INPRICATLine_LT."Action Request Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Action Request Code"));
-                            INPRICATLine_LT."Availability Advice Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Availability Advice Code"));
-                            INPRICATLine_LT.EAN := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.EAN));
-                            INPRICATLine_LT."Vendor Item No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Vendor Item No."));
-                            INPRICATLine_LT."Customer Item No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Customer Item No."));
-                            INPRICATLine_LT."Size 1" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Size 1"));
-                            INPRICATLine_LT."Size 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Size 2"));
-                            INPRICATLine_LT."Colour Description" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Colour Description"));
-                            INPRICATLine_LT."Form-/Model Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Form-/Model Code"));
-                            INPRICATLine_LT."Tariff No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Tariff No."));
-                            INPRICATLine_LT."Serial No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Serial No."));
-                            INPRICATLine_LT."Vendor Item Description" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Vendor Item Description"));
-                            INPRICATLine_LT."Origin Country Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Origin Country Code"));
-                            INPRICATLine_LT."Starting Date Availability" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Starting Date Availability"));
-                            INPRICATLine_LT."Finish Date Availability" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Finish Date Availability"));
-                            INPRICATLine_LT."Catalog Price Purchase" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Catalog Price Purchase"));
-                            INPRICATLine_LT."Currency Code (Purch.)" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Currency Code (Purch.)"));
-                            INPRICATLine_LT."Suggested Retail Price" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Suggested Retail Price"));
-                            INPRICATLine_LT."Currency Code (Sales)" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Currency Code (Sales)"));
-                            INPRICATLine_LT."Label Price (LCY)" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Label Price (LCY)"));
-                            INPRICATLine_LT."Currency Code (Label)" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Currency Code (Label)"));
-                            INPRICATLine_LT."Minimum Order Quantity" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Minimum Order Quantity"));
-                            INPRICATLine_LT."Maximum Order Quantity" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Maximum Order Quantity"));
-                            INPRICATLine_LT."Measuring Unit of Order Qty." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Measuring Unit of Order Qty."));
-                            INPRICATLine_LT."No. of Consumer Units" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."No. of Consumer Units"));
-                            INPRICATLine_LT."Packing Type" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Packing Type"));
-                            INPRICATLine_LT."EAN of Substitutes" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."EAN of Substitutes"));
-                            INPRICATLine_LT.Colour := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Colour));
-                            INPRICATLine_LT."Form-/Model Description" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Form-/Model Description"));
-                            INPRICATLine_LT."Product Group Code Vendor" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Product Group Code Vendor"));
-                            INPRICATLine_LT."Product Group Code Customer" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Product Group Code Customer"));
-                            INPRICATLine_LT."Product Group Code DTB" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Product Group Code DTB"));
-                            INPRICATLine_LT."Purchasing Dept. Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Purchasing Dept. Code"));
-                            INPRICATLine_LT."PLU Text" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."PLU Text"));
-                            INPRICATLine_LT."First Possible Order Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."First Possible Order Date"));
-                            INPRICATLine_LT."Last Possible Order Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Last Possible Order Date"));
-                            INPRICATLine_LT."Earliest Delivery Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Earliest Delivery Date"));
-                            INPRICATLine_LT."Latest Delivery Date" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Latest Delivery Date"));
-                            INPRICATLine_LT."Sales Campaign Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Sales Campaign Code"));
-                            INPRICATLine_LT."Sales Campaign Price" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Sales Campaign Price"));
-                            INPRICATLine_LT."First Validity Date (Cmp. Pr.)" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."First Validity Date (Cmp. Pr.)"));
-                            INPRICATLine_LT."Last Validity Date (Cmp. Pr.)" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Last Validity Date (Cmp. Pr.)"));
-                            INPRICATLine_LT.Season := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Season));
-                            INPRICATLine_LT."Collection Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Collection Code"));
-                            INPRICATLine_LT."Brand/Division" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Brand/Division"));
-                            INPRICATLine_LT.Gender := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Gender));
-                            INPRICATLine_LT."Special Item" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Special Item"));
-                            INPRICATLine_LT."Area Item" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Area Item"));
-                            INPRICATLine_LT.NOS := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.NOS));
-                            INPRICATLine_LT.Consignment := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Consignment));
-                            INPRICATLine_LT."Private Brand" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Private Brand"));
-                            INPRICATLine_LT.Present := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Present));
-                            INPRICATLine_LT.Length := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Length));
-                            INPRICATLine_LT.Width := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Width));
-                            INPRICATLine_LT.Height := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Height));
-                            INPRICATLine_LT."Measuring Unit of Dimensions" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Measuring Unit of Dimensions"));
-                            INPRICATLine_LT."Gross Weight" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Gross Weight"));
-                            INPRICATLine_LT."Net Weight" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Net Weight"));
-                            INPRICATLine_LT."Measuring Unit of Weights" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Measuring Unit of Weights"));
-                            INPRICATLine_LT."Handling Instruction Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Handling Instruction Code"));
-                            INPRICATLine_LT."Handling Instruction Descr." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Handling Instruction Descr."));
-                            INPRICATLine_LT."Image No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Image No."));
-                            INPRICATLine_LT.Material := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Material));
-                            INPRICATLine_LT."Function" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Function"));
-                            INPRICATLine_LT."Care Instruction Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Care Instruction Code"));
-                            INPRICATLine_LT.Design := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Design));
-                            INPRICATLine_LT."Product Group Code BTE" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Product Group Code BTE"));
-                            INPRICATLine_LT."GLN Manufacturer" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."GLN Manufacturer"));
-                            INPRICATLine_LT."Manufacturer Item No." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Manufacturer Item No."));
-                            INPRICATLine_LT."Manufacturer Colour" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Manufacturer Colour"));
-                            INPRICATLine_LT."Manufacturer Size" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Manufacturer Size"));
-                            INPRICATLine_LT."Manufacturer Purch. Price" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Manufacturer Purch. Price"));
-                            INPRICATLine_LT."Base Price Group" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Base Price Group"));
-                            INPRICATLine_LT."Base Price Group, Descr." := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Base Price Group, Descr."));
-                            INPRICATLine_LT."Rounding rule" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Rounding rule"));
-                            INPRICATLine_LT.Area := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Area));
-                            INPRICATLine_LT.Responsibility := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Responsibility));
-                            INPRICATLine_LT.VAT := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.VAT));
-                            INPRICATLine_LT.Fedas := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT.Fedas));
-                            INPRICATLine_LT."Picture No. 2" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Picture No. 2"));
-                            INPRICATLine_LT."Picture No. 3" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Picture No. 3"));
-                            INPRICATLine_LT."Picture No. 4" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."Picture No. 4"));
-                            INPRICATLine_LT."BTE Season Code" := CopyStr(EDIMgt_LC.GetNextEDIToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."BTE Season Code"));
+                            BETFNINPRICATLine."Record Key" := RecordKey;
+                            BETFNINPRICATLine."Catalog Document No." := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Catalog Document No."));
+                            BETFNINPRICATLine."Message Function Code" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Message Function Code"));
+                            BETFNINPRICATLine."Document Date" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Document Date"));
+                            BETFNINPRICATLine."GLN Vendor" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."GLN Vendor"));
+                            BETFNINPRICATLine."Additional Partner ID Vendor" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Additional Partner ID Vendor"));
+                            BETFNINPRICATLine."GLN Customer" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."GLN Customer"));
+                            BETFNINPRICATLine."Additional Partner ID Customer" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Additional Partner ID Customer"));
+                            BETFNINPRICATLine."Product Group Type Code" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Product Group Type Code"));
+                            BETFNINPRICATLine."Product Group Code" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Product Group Code"));
+                            BETFNINPRICATLine."Product Group Text" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Product Group Text"));
+                            BETFNINPRICATLine."Position No." := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Position No."));
+                            BETFNINPRICATLine."Action Request Code" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Action Request Code"));
+                            BETFNINPRICATLine."Availability Advice Code" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Availability Advice Code"));
+                            BETFNINPRICATLine.EAN := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine.EAN));
+                            BETFNINPRICATLine."Vendor Item No." := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Vendor Item No."));
+                            BETFNINPRICATLine."Customer Item No." := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Customer Item No."));
+                            BETFNINPRICATLine."Size 1" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Size 1"));
+                            BETFNINPRICATLine."Size 2" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Size 2"));
+                            BETFNINPRICATLine."Colour Description" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Colour Description"));
+                            BETFNINPRICATLine."Form-/Model Code" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Form-/Model Code"));
+                            BETFNINPRICATLine."Tariff No." := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Tariff No."));
+                            BETFNINPRICATLine."Serial No." := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Serial No."));
+                            BETFNINPRICATLine."Vendor Item Description" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Vendor Item Description"));
+                            BETFNINPRICATLine."Origin Country Code" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Origin Country Code"));
+                            BETFNINPRICATLine."Starting Date Availability" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Starting Date Availability"));
+                            BETFNINPRICATLine."Finish Date Availability" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Finish Date Availability"));
+                            BETFNINPRICATLine."Catalog Price Purchase" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Catalog Price Purchase"));
+                            BETFNINPRICATLine."Currency Code (Purch.)" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Currency Code (Purch.)"));
+                            BETFNINPRICATLine."Suggested Retail Price" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Suggested Retail Price"));
+                            BETFNINPRICATLine."Currency Code (Sales)" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Currency Code (Sales)"));
+                            BETFNINPRICATLine."Label Price (LCY)" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Label Price (LCY)"));
+                            BETFNINPRICATLine."Currency Code (Label)" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Currency Code (Label)"));
+                            BETFNINPRICATLine."Minimum Order Quantity" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Minimum Order Quantity"));
+                            BETFNINPRICATLine."Maximum Order Quantity" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Maximum Order Quantity"));
+                            BETFNINPRICATLine."Measuring Unit of Order Qty." := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Measuring Unit of Order Qty."));
+                            BETFNINPRICATLine."No. of Consumer Units" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."No. of Consumer Units"));
+                            BETFNINPRICATLine."Packing Type" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Packing Type"));
+                            BETFNINPRICATLine."EAN of Substitutes" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."EAN of Substitutes"));
+                            BETFNINPRICATLine.Colour := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine.Colour));
+                            BETFNINPRICATLine."Form-/Model Description" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Form-/Model Description"));
+                            BETFNINPRICATLine."Product Group Code Vendor" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Product Group Code Vendor"));
+                            BETFNINPRICATLine."Product Group Code Customer" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Product Group Code Customer"));
+                            BETFNINPRICATLine."Product Group Code DTB" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Product Group Code DTB"));
+                            BETFNINPRICATLine."Purchasing Dept. Code" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Purchasing Dept. Code"));
+                            BETFNINPRICATLine."PLU Text" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."PLU Text"));
+                            BETFNINPRICATLine."First Possible Order Date" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."First Possible Order Date"));
+                            BETFNINPRICATLine."Last Possible Order Date" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Last Possible Order Date"));
+                            BETFNINPRICATLine."Earliest Delivery Date" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Earliest Delivery Date"));
+                            BETFNINPRICATLine."Latest Delivery Date" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Latest Delivery Date"));
+                            BETFNINPRICATLine."Sales Campaign Code" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Sales Campaign Code"));
+                            BETFNINPRICATLine."Sales Campaign Price" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Sales Campaign Price"));
+                            BETFNINPRICATLine."First Validity Date (Cmp. Pr.)" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."First Validity Date (Cmp. Pr.)"));
+                            BETFNINPRICATLine."Last Validity Date (Cmp. Pr.)" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Last Validity Date (Cmp. Pr.)"));
+                            BETFNINPRICATLine.Season := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine.Season));
+                            BETFNINPRICATLine."Collection Code" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Collection Code"));
+                            BETFNINPRICATLine."Brand/Division" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Brand/Division"));
+                            BETFNINPRICATLine.Gender := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine.Gender));
+                            BETFNINPRICATLine."Special Item" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Special Item"));
+                            BETFNINPRICATLine."Area Item" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Area Item"));
+                            BETFNINPRICATLine.NOS := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine.NOS));
+                            BETFNINPRICATLine.Consignment := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine.Consignment));
+                            BETFNINPRICATLine."Private Brand" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Private Brand"));
+                            BETFNINPRICATLine.Present := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine.Present));
+                            BETFNINPRICATLine.Length := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine.Length));
+                            BETFNINPRICATLine.Width := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine.Width));
+                            BETFNINPRICATLine.Height := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine.Height));
+                            BETFNINPRICATLine."Measuring Unit of Dimensions" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Measuring Unit of Dimensions"));
+                            BETFNINPRICATLine."Gross Weight" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Gross Weight"));
+                            BETFNINPRICATLine."Net Weight" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Net Weight"));
+                            BETFNINPRICATLine."Measuring Unit of Weights" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Measuring Unit of Weights"));
+                            BETFNINPRICATLine."Handling Instruction Code" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Handling Instruction Code"));
+                            BETFNINPRICATLine."Handling Instruction Descr." := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Handling Instruction Descr."));
+                            BETFNINPRICATLine."Image No." := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Image No."));
+                            BETFNINPRICATLine.Material := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine.Material));
+                            BETFNINPRICATLine."Function" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Function"));
+                            BETFNINPRICATLine."Care Instruction Code" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Care Instruction Code"));
+                            BETFNINPRICATLine.Design := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine.Design));
+                            BETFNINPRICATLine."Product Group Code BTE" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Product Group Code BTE"));
+                            BETFNINPRICATLine."GLN Manufacturer" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."GLN Manufacturer"));
+                            BETFNINPRICATLine."Manufacturer Item No." := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Manufacturer Item No."));
+                            BETFNINPRICATLine."Manufacturer Colour" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Manufacturer Colour"));
+                            BETFNINPRICATLine."Manufacturer Size" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Manufacturer Size"));
+                            BETFNINPRICATLine."Manufacturer Purch. Price" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Manufacturer Purch. Price"));
+                            BETFNINPRICATLine."Base Price Group" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Base Price Group"));
+                            BETFNINPRICATLine."Base Price Group, Descr." := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Base Price Group, Descr."));
+                            BETFNINPRICATLine."Rounding rule" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Rounding rule"));
+                            BETFNINPRICATLine.Area := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine.Area));
+                            BETFNINPRICATLine.Responsibility := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine.Responsibility));
+                            BETFNINPRICATLine.VAT := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine.VAT));
+                            BETFNINPRICATLine.Fedas := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine.Fedas));
+                            BETFNINPRICATLine."Picture No. 2" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Picture No. 2"));
+                            BETFNINPRICATLine."Picture No. 3" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Picture No. 3"));
+                            BETFNINPRICATLine."Picture No. 4" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."Picture No. 4"));
+                            BETFNINPRICATLine."BTE Season Code" := CopyStr(BETFNEDIMgt.GetNextEDIToken(Line, ConstSeparator), 1, MaxStrLen(BETFNINPRICATLine."BTE Season Code"));
 
-                            INPRICATLine_LT."Event No." := INPRICATHeader_LT."Event No.";
+                            BETFNINPRICATLine."Event No." := BETFNINPRICATHeader."Event No.";
 #pragma warning disable AL0432
 #pragma warning disable AA0139
-                            OnImportFromFileOnBeforeINPRICATLineInsert(INPRICATLine_LT, Line_L, ConstSeparator_L);
+                            this.
+#pragma warning disable AL0432
+#pragma warning disable AA0139
+                            OnImportFromFileOnBeforeINPRICATLineInsert(BETFNINPRICATLine, Line, ConstSeparator);
 #pragma warning restore AL0432
 #pragma warning restore AA0139
-                            OnImportFromFileOnBeforeINPRICATLineInsert2(INPRICATLine_LT, Line_L, ConstSeparator_L);
-                            INPRICATLine_LT.Insert();
+                            this.
+#pragma warning restore AL0432
+#pragma warning restore AA0139
+                            OnImportFromFileOnBeforeINPRICATLineInsert2(BETFNINPRICATLine, Line, ConstSeparator);
+                            BETFNINPRICATLine.Insert();
                         end;
                     else begin
-                        EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), "BET FN EDI Ev. Jnl. Doc. Type"::"IN PRICAT");
-                        EDIMgt_LC.RollbackImport(Database::"BET FN IN PRICAT Header", EDIEventJournal_LT."Event No.");
+                        BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, FileName_P, true, StrSubstNo(UnknownRecordKeyErr, LineIndex_L), "BET FN EDI Ev. Jnl. Doc. Type"::"IN PRICAT");
+                        BETFNEDIMgt.RollbackImport(Database::"BET FN IN PRICAT Header", BETFNEDIEventJournal."Event No.");
                     end;
                 end;
 
                 // Fashion BEDAV YB 30.11.16 ...
-                if not HideDialog_G then
-                    DialogMgt_L.UpdateDialogToIndexValue(ImportFileList.Count());
+                if not this.HideDialog then
+                    BETFNDialogMgt.UpdateDialogToIndexValue(ImportFileList.Count());
             // ... Fashion BEDAV YB 30.11.16
             until ImportFileList.Count() = LineIndex_L;
 
-            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, false, '', "BET FN EDI Ev. Jnl. Doc. Type"::"IN PRICAT");
+            BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, FileName_P, false, '', "BET FN EDI Ev. Jnl. Doc. Type"::"IN PRICAT");
 
             // Fashion BEDAV YB 30.11.16 ...
-            if not HideDialog_G then
-                DialogMgt_L.CloseDialog();
+            if not this.HideDialog then
+                BETFNDialogMgt.CloseDialog();
             // ... Fashion BEDAV YB 30.11.16
         end else begin
-            EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, CouldNotBeOpenedErr, "BET FN EDI Ev. Jnl. Doc. Type"::"IN PRICAT");
+            BETFNEDIMgt.FinishEventJournalEntry(BETFNEDIEventJournal, FileName_P, true, CouldNotBeOpenedErr, "BET FN EDI Ev. Jnl. Doc. Type"::"IN PRICAT");
             Commit();
             exit;
         end;
 
         Commit();
 
-        EDIMgt_LC.ArchiveFile(FileName_P);
+        BETFNEDIMgt.ArchiveFile(FileName_P);
 
-        ProcessInPricat(INPRICATHeader_LT, true, true);
+        this.ProcessInPricat(BETFNINPRICATHeader, true, true);
     end;
 
     procedure BatchCheckInPricat(var INPRICATHeader_PT: Record "BET FN IN PRICAT Header")
     var
-        INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
-        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        HideDialog_L: Boolean;
+        BETFNINPRICATHeader: Record "BET FN IN PRICAT Header";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        HideDialog: Boolean;
         CheckTxt: Label 'Check: ';
     begin
         //Stapelverarbeitung für mehrere PRICAT-Köpfe
 
         if INPRICATHeader_PT.FindSet(true) then begin
-            if not HideDialog_G then
-                DialogMgt_LC.OpenDialog(INPRICATHeader_PT.Count(), CheckTxt);
+            if not HideDialog then
+                BETFNDialogMgt.OpenDialog(INPRICATHeader_PT.Count(), CheckTxt);
 
-            HideDialog_L := HideDialog_G;
+            HideDialog := HideDialog;
             repeat
-                if not HideDialog_G then
-                    DialogMgt_LC.UpdateDialog(0);
-                SetHideDialog(true);
+                if not HideDialog then
+                    BETFNDialogMgt.UpdateDialog(0);
+                this.SetHideDialog(true);
 
-                INPRICATHeader_LT.Get(INPRICATHeader_PT."No.");
-                CheckINPRICAT(INPRICATHeader_LT);
+                BETFNINPRICATHeader.Get(INPRICATHeader_PT."No.");
+                this.CheckINPRICAT(BETFNINPRICATHeader);
 
-                SetHideDialog(HideDialog_L);
+                this.SetHideDialog(HideDialog);
             until INPRICATHeader_PT.Next() = 0;
-            DialogMgt_LC.CloseDialog();
+            BETFNDialogMgt.CloseDialog();
         end;
     end;
 
-    procedure CheckINPRICAT(var INPRICATHeader_PT: Record "BET FN IN PRICAT Header"): Boolean
+    procedure CheckINPRICAT(var BETFNINPRICATHeader: Record "BET FN IN PRICAT Header"): Boolean
     var
-        EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
-        INPRICATLine_LT: Record "BET FN IN PRICAT Line";
-        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        HasAtLeastOneError_L: Boolean;
+        BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup";
+        BETFNINPRICATLine: Record "BET FN IN PRICAT Line";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+        HasAtLeastOneError: Boolean;
         CheckingDataTxt: Label 'Checking Data';
         ErrorInLineErr: Label 'Error in line %1', Comment = '%1';
         NoLinesFoundErr: Label 'No lines found';
-        ErrorText_L: Text;
+        ErrorText: Text;
     begin
         //Neue Prüffunktion
-        INPRICATHeader_PT."Has Error" := false;
-        INPRICATHeader_PT."Error Text" := '';
+        BETFNINPRICATHeader."Has Error" := false;
+        BETFNINPRICATHeader."Error Text" := '';
 
-        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN PRICAT Header", INPRICATHeader_PT."No.", 0);
-        EDIErrorCodesSetup_LT.Get();
+        BETFNEDIMgt.ClearAssignedErrorCodes(Database::"BET FN IN PRICAT Header", BETFNINPRICATHeader."No.", 0);
+        BETFNEDIErrorCodesSetup.Get();
 
-        INPRICATLine_LT.Reset();
-        INPRICATLine_LT.SetRange("Document No.", INPRICATHeader_PT."No.");
-        INPRICATLine_LT.SetRange("No Process", false);
-        if INPRICATLine_LT.FindSet(true) then begin
+        BETFNINPRICATLine.Reset();
+        BETFNINPRICATLine.SetRange("Document No.", BETFNINPRICATHeader."No.");
+        BETFNINPRICATLine.SetRange("No Process", false);
+        if BETFNINPRICATLine.FindSet(true) then begin
 
-            if not HideDialog_G then begin
-                Clear(DialogMgt_LC);
-                DialogMgt_LC.OpenDialog(INPRICATLine_LT.Count(), CheckingDataTxt);
+            if not this.HideDialog then begin
+                Clear(BETFNDialogMgt);
+                BETFNDialogMgt.OpenDialog(BETFNINPRICATLine.Count(), CheckingDataTxt);
             end;
 
 
             // Prüfen, ob Kreditor auf <> Gesperrt ist + auf "Fibu geprüft"
-            GetVendorFromGlnVendor(INPRICATLine_LT);
+            this.
 
-            if INPRICATLine_LT."Vendor No." <> '' then begin
-                EDIMgt_LC.CheckVendorBlockedChecked(INPRICATLine_LT."Vendor No.", ErrorText_L);
-                if ErrorText_L <> '' then begin
-                    INPRICATHeader_PT."Has Error" := true;
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Header", INPRICATHeader_PT."No.", 0,
-                                                        EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
-                    INPRICATHeader_PT.Modify();
-                    exit(not INPRICATHeader_PT."Has Error");
+
+            // Prüfen, ob Kreditor auf <> Gesperrt ist + auf "Fibu geprüft"
+            GetVendorFromGlnVendor(BETFNINPRICATLine);
+
+            if BETFNINPRICATLine."Vendor No." <> '' then begin
+                BETFNEDIMgt.CheckVendorBlockedChecked(BETFNINPRICATLine."Vendor No.", ErrorText);
+                if ErrorText <> '' then begin
+                    BETFNINPRICATHeader."Has Error" := true;
+                    BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Header", BETFNINPRICATHeader."No.", 0,
+                                                        BETFNEDIErrorCodesSetup."Default Error Code", ErrorText, '');
+                    BETFNINPRICATHeader.Modify();
+                    exit(not BETFNINPRICATHeader."Has Error");
                 end;
             end;
 
             repeat
-                if not HideDialog_G then
-                    DialogMgt_LC.UpdateDialog(0);
+                if not this.HideDialog then
+                    BETFNDialogMgt.UpdateDialog(0);
 
-                if not CheckINPRICATLine(INPRICATHeader_PT, INPRICATLine_LT) and not HasAtLeastOneError_L then begin
-                    INPRICATHeader_PT."Has Error" := true;
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Header", INPRICATHeader_PT."No.", 0,
-                                                        EDIErrorCodesSetup_LT."Error in Lines", StrSubstNo(ErrorInLineErr, INPRICATLine_LT."Line No."), '');
-                    HasAtLeastOneError_L := true;
+                if not this.CheckINPRICATLine(BETFNINPRICATHeader, BETFNINPRICATLine) and not HasAtLeastOneError then begin
+                    BETFNINPRICATHeader."Has Error" := true;
+                    BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Header", BETFNINPRICATHeader."No.", 0,
+                                                        BETFNEDIErrorCodesSetup."Error in Lines", StrSubstNo(ErrorInLineErr, BETFNINPRICATLine."Line No."), '');
+                    HasAtLeastOneError := true;
                 end;
 
-            until INPRICATLine_LT.Next() = 0;
+            until BETFNINPRICATLine.Next() = 0;
 
-            if not HideDialog_G then
-                DialogMgt_LC.CloseDialog();
+            if not this.HideDialog then
+                BETFNDialogMgt.CloseDialog();
 
         end else begin
-            INPRICATHeader_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Header", INPRICATHeader_PT."No.", 0,
-                                                EDIErrorCodesSetup_LT."Default Error Code", NoLinesFoundErr, '');
+            BETFNINPRICATHeader."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Header", BETFNINPRICATHeader."No.", 0,
+                                                BETFNEDIErrorCodesSetup."Default Error Code", NoLinesFoundErr, '');
         end;
 
 
-        INPRICATHeader_PT.Modify();
-        exit(not INPRICATHeader_PT."Has Error");
+        BETFNINPRICATHeader.Modify();
+        exit(not BETFNINPRICATHeader."Has Error");
     end;
 
-    procedure CheckINPRICATLine(var INPRICATHeader_PT: Record "BET FN IN PRICAT Header"; var INPRICATLine_PT: Record "BET FN IN PRICAT Line"): Boolean
+    procedure CheckINPRICATLine(var BETFNINPRICATHeader: Record "BET FN IN PRICAT Header"; var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"): Boolean
     var
-        EAN_LT: Record "BET FN EAN";
-        EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
-        EDISetup_LT: Record "BET FN EDI Setup";
-        GeneralLedgerSetup_LT: Record "General Ledger Setup";
-        Item_LT: Record Item;
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
-        DateBuffer_L: Date;
-        DecimalBuffer_L: Decimal;
+        BETFNEAN: Record "BET FN EAN";
+        BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        Item: Record Item;
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+        BETFNEDIPartnerMgt: Codeunit "BET FN EDI Partner Mgt";
+        BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
+        DateBuffer: Date;
+        DecimalBuffer: Decimal;
         MasterDataCreationNotAllowedErr: Label 'Master data creation is not allowed.';
-        ErrorText_L: Text;
+        ErrorText: Text;
         IsHandled: Boolean;
         ReturnValue: Boolean;
         SkipVendorFromGlnVendorError: Boolean;
@@ -388,177 +398,182 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         SkipCheckSalesPrice: Boolean;
         SkipCalcGrossWeightInternal: Boolean;
     begin
-        OnBeforeCheckINPRICATLine(INPRICATHeader_PT, INPRICATLine_PT, ReturnValue, IsHandled);
+        this.OnBeforeCheckINPRICATLine(BETFNINPRICATHeader, BETFNINPRICATLine, ReturnValue, IsHandled);
         if IsHandled then
             exit(ReturnValue);
 
         // Prüffunktion Zeile
-        INPRICATLine_PT."Has Error" := false;
+        BETFNINPRICATLine."Has Error" := false;
 
-        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.");
-        EDIErrorCodesSetup_LT.Get();
-        EDISetup_LT.Get();
+        BETFNEDIMgt.ClearAssignedErrorCodes(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.");
+        BETFNEDIErrorCodesSetup.Get();
+        BETFNEDISetup.Get();
 
         // 1.) Prüfen, ob PRICAT in aktuellen Mandant zu verarbeiten ist...
         //wenn Verarbeitung verboten, dann dürfen auch keine Konvertierungsdatensätze angelegt werden...
-        if not EDIMgt_LC.CheckProcess(ErrorText_L, Database::"BET FN IN PRICAT Line") then begin
-            INPRICATLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+        if not BETFNEDIMgt.CheckProcess(ErrorText, Database::"BET FN IN PRICAT Line") then begin
+            BETFNINPRICATLine."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                BETFNEDIErrorCodesSetup."Default Error Code", ErrorText, '');
 
-            INPRICATLine_PT.Modify();
-            exit(not INPRICATLine_PT."Has Error");
+            BETFNINPRICATLine.Modify();
+            exit(not BETFNINPRICATLine."Has Error");
         end;
 
         // 2.) Prüfen, ob Lieferant bestimmt werden kann....
         //Holen der Lieferantennr. aus "GLN Lieferant"...
         //Falls kein Lieferant bestimmmt werden konnte, dann darf die Verarbeitung nicht fortgesetzt werden (wenn keine int. Teilnehmernr.)...
         //Es könnte evtl. Konvertierungsdatensätze geschrieben werden, in denen der Kreditor leer ist...
-        Clear(ErrorText_L);
-        ErrorText_L := GetVendorFromGlnVendor(INPRICATLine_PT);
+        Clear(ErrorText);
+        ErrorText := this.GetVendorFromGlnVendor(BETFNINPRICATLine);
 
-        if ErrorText_L <> '' then begin
+        if ErrorText <> '' then begin
             SkipVendorFromGlnVendorError := false;
-            OnBeforeThrowVendorFromGlnVendorError(INPRICATLine_PT, ErrorText_L, SkipVendorFromGlnVendorError);
+            this.OnBeforeThrowVendorFromGlnVendorError(BETFNINPRICATLine, ErrorText, SkipVendorFromGlnVendorError);
             if not SkipVendorFromGlnVendorError then begin
-                INPRICATLine_PT."Has Error" := true;
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                    EDIErrorCodesSetup_LT."No Internal Participant", ErrorText_L, INPRICATLine_PT.FieldCaption("GLN Vendor"));
+                BETFNINPRICATLine."Has Error" := true;
+                BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                    BETFNEDIErrorCodesSetup."No Internal Participant", ErrorText, BETFNINPRICATLine.FieldCaption("GLN Vendor"));
 
-                INPRICATLine_PT.Modify();
-                exit(not INPRICATLine_PT."Has Error");
+                BETFNINPRICATLine.Modify();
+                exit(not BETFNINPRICATLine."Has Error");
             end;
         end;
 
         // 3.) Sollte bei der Pflichtfeldprüfung Fehler auftreten, keine weitere Verarbeitung...
         //Holen des EDI Partner Codes + Pflichtfeldprüfung...
         SkipSetEdiPartnerCode := false;
-        OnBeforeGetEdiPartnerCode(INPRICATLine_PT, SkipSetEdiPartnerCode);
+        this.OnBeforeGetEdiPartnerCode(BETFNINPRICATLine, SkipSetEdiPartnerCode);
         if not SkipSetEdiPartnerCode then
-            INPRICATLine_PT."EDI Partner Code" := EDIPartnerMgt_LC.GetEdiPartnerCode(INPRICATLine_PT."Vendor No.", 1);
+            BETFNINPRICATLine."EDI Partner Code" := BETFNEDIPartnerMgt.GetEdiPartnerCode(BETFNINPRICATLine."Vendor No.", 1);
 
-        if CheckFields(INPRICATLine_PT) then begin
-            INPRICATLine_PT.Modify();
-            exit(not INPRICATLine_PT."Has Error");
+        if this.CheckFields(BETFNINPRICATLine) then begin
+            BETFNINPRICATLine.Modify();
+            exit(not BETFNINPRICATLine."Has Error");
         end;
 
         // evtl. erstellen der Konvertierungen
-        CreateConversions(INPRICATLine_PT);
+        this.
+
+        // evtl. erstellen der Konvertierungen
+        CreateConversions(BETFNINPRICATLine);
 
         //EAN überprüfen
         SkipCheckEAN := false;
-        OnBeforeCheckEAN(INPRICATLine_PT, SkipCheckEAN);
+        this.OnBeforeCheckEAN(BETFNINPRICATLine, SkipCheckEAN);
         if not SkipCheckEAN then
-            if not FashionCheckMgt_LC.CheckEANCode(INPRICATLine_PT.EAN, false) then begin
-                INPRICATLine_PT."Has Error" := true;
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                    EDIErrorCodesSetup_LT."EAN not Valid", '', INPRICATLine_PT.FieldCaption(EAN));
+            if not BETFNFashionCheckMgt.CheckEANCode(BETFNINPRICATLine.EAN, false) then begin
+                BETFNINPRICATLine."Has Error" := true;
+                BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                    BETFNEDIErrorCodesSetup."EAN not Valid", '', BETFNINPRICATLine.FieldCaption(EAN));
             end;
 
-        INPRICATLine_PT."EAN (internal)" := INPRICATLine_PT.EAN;
+        BETFNINPRICATLine."EAN (internal)" := BETFNINPRICATLine.EAN;
 
         //Prüfen, ob PRICAT mit EdiPartnerCode verarbeitet werden darf
-        if INPRICATLine_PT."EDI Partner Code" <> '' then
-            if EDIPartnerMgt_LC.CheckEdiPartnerBlocked(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."EDI Partner Code") then begin
-                INPRICATLine_PT."Has Error" := true;
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                    EDIErrorCodesSetup_LT."No Process EDI Partner", '', '');
+        if BETFNINPRICATLine."EDI Partner Code" <> '' then
+            if BETFNEDIPartnerMgt.CheckEdiPartnerBlocked(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."EDI Partner Code") then begin
+                BETFNINPRICATLine."Has Error" := true;
+                BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                    BETFNEDIErrorCodesSetup."No Process EDI Partner", '', '');
             end;
 
-        INPRICATLine_PT."Vendor Item No. (internal)" := INPRICATLine_PT."Vendor Item No.";
-        // INPRICATLine_PT."Vend. Text Item No. (internal)" := INPRICATLine_PT."Vendor Item No.";
-        INPRICATLine_PT."New Vendor Item No." := false;
-        INPRICATLine_PT."EAN existing" := false;
+        BETFNINPRICATLine."Vendor Item No. (internal)" := BETFNINPRICATLine."Vendor Item No.";
+        BETFNINPRICATLine."New Vendor Item No." := false;
+        BETFNINPRICATLine."EAN existing" := false;
 
         //Prüfen, ob EAN einer anderen Kred.-Artikelnr. zugeordnet ist
         SkipCheckEanFromOtherVendItemNo := false;
-        OnBeforeCheckEanFromOtherVendItemNo(INPRICATLine_PT, SkipCheckEanFromOtherVendItemNo);
+        this.OnBeforeCheckEanFromOtherVendItemNo(BETFNINPRICATLine, SkipCheckEanFromOtherVendItemNo);
         if not SkipCheckEanFromOtherVendItemNo then
-            if EAN_LT.Get(INPRICATLine_PT."EAN (internal)") then begin
-                INPRICATLine_PT."EAN existing" := true;
-                Item_LT.Get(EAN_LT."Item No.");
-                if Item_LT."Vendor Item No." <> INPRICATLine_PT."Vendor Item No. (internal)" then begin
-                    INPRICATLine_PT."Has Error" := true;
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                        EDIErrorCodesSetup_LT."IN PRICAT EAN Diff. V. Item No", '', INPRICATLine_PT.FieldCaption("Vendor Item No."));
+            if BETFNEAN.Get(BETFNINPRICATLine."EAN (internal)") then begin
+                BETFNINPRICATLine."EAN existing" := true;
+                Item.Get(BETFNEAN."Item No.");
+                if Item."Vendor Item No." <> BETFNINPRICATLine."Vendor Item No. (internal)" then begin
+                    BETFNINPRICATLine."Has Error" := true;
+                    BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                        BETFNEDIErrorCodesSetup."IN PRICAT EAN Diff. V. Item No", '', BETFNINPRICATLine.FieldCaption("Vendor Item No."));
 
-                    INPRICATLine_PT."New Vendor Item No." := INPRICATLine_PT."Vendor Item No. (internal)" <> Item_LT."Vendor Item No.";
+                    BETFNINPRICATLine."New Vendor Item No." := BETFNINPRICATLine."Vendor Item No. (internal)" <> Item."Vendor Item No.";
                 end;
 
                 //int. Artikelnr./Variante merken...
-                INPRICATLine_PT."Item No. (internal)" := EAN_LT."Item No.";
-                INPRICATLine_PT."Variant Code (internal)" := EAN_LT."Variant Code";
+                BETFNINPRICATLine."Item No. (internal)" := BETFNEAN."Item No.";
+                BETFNINPRICATLine."Variant Code (internal)" := BETFNEAN."Variant Code";
 
             end else begin
-                INPRICATLine_PT."EAN existing" := false;
-                INPRICATLine_PT."New Vendor Item No." := false;
+                BETFNINPRICATLine."EAN existing" := false;
+                BETFNINPRICATLine."New Vendor Item No." := false;
 
                 //Prüfen ob Stammdatenanlage erlaubt ist...
-                if not EDISetup_LT."Create Master Data" then begin
-                    INPRICATLine_PT."Has Error" := true;
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                        EDIErrorCodesSetup_LT."Default Error Code", MasterDataCreationNotAllowedErr, '');
+                if not BETFNEDISetup."Create Master Data" then begin
+                    BETFNINPRICATLine."Has Error" := true;
+                    BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                        BETFNEDIErrorCodesSetup."Default Error Code", MasterDataCreationNotAllowedErr, '');
                 end;
 
                 //int. Artikelnr./Variante zurücksetzen...
-                INPRICATLine_PT."Item No. (internal)" := '';
-                INPRICATLine_PT."Variant Code (internal)" := '';
+                BETFNINPRICATLine."Item No. (internal)" := '';
+                BETFNINPRICATLine."Variant Code (internal)" := '';
 
             end;
 
         //Prüfen, ob für gemappte Informationen eine Artikelvariante existiert und ob diese bereits eine EAN hat
-        CheckEanItemVariantExists(INPRICATLine_PT);
+        this.
+
+        //Prüfen, ob für gemappte Informationen eine Artikelvariante existiert und ob diese bereits eine EAN hat
+        CheckEanItemVariantExists(BETFNINPRICATLine);
 
         //Startdatum für Preise definieren
-        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INPRICATLine_PT."Starting Date Availability");
-        if DateBuffer_L <> 0D then
-            INPRICATLine_PT."Starting Date Price (int.)" := DateBuffer_L;
+        DateBuffer := BETFNEDIMgt.ConvertEDIDate(BETFNINPRICATLine."Starting Date Availability");
+        if DateBuffer <> 0D then
+            BETFNINPRICATLine."Starting Date Price (int.)" := DateBuffer;
 
         //Überprüfen des EK-Preises
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INPRICATLine_PT."Catalog Price Purchase", 0)) and (DecimalBuffer_L >= 0) then
-            INPRICATLine_PT."Catalog Price Purchase (int.)" := DecimalBuffer_L
+        if Evaluate(DecimalBuffer, BETFNEDIMgt.ConvertEDIPrice(BETFNINPRICATLine."Catalog Price Purchase", 0)) and (DecimalBuffer >= 0) then
+            BETFNINPRICATLine."Catalog Price Purchase (int.)" := DecimalBuffer
         else begin
-            INPRICATLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."IN PRICAT No Purchase Price", '', INPRICATLine_PT.FieldCaption("Catalog Price Purchase"));
+            BETFNINPRICATLine."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                BETFNEDIErrorCodesSetup."IN PRICAT No Purchase Price", '', BETFNINPRICATLine.FieldCaption("Catalog Price Purchase"));
         end;
 
         //Überprüfen des VK-Preises
         SkipCheckSalesPrice := false;
-        OnBeforeCheckSalesPrice(INPRICATLine_PT, SkipCheckSalesPrice);
+        this.OnBeforeCheckSalesPrice(BETFNINPRICATLine, SkipCheckSalesPrice);
         if not SkipCheckSalesPrice then
-            if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INPRICATLine_PT."Suggested Retail Price", 0))
-                and ((DecimalBuffer_L > 0) or (INPRICATLine_PT."EAN existing" and (DecimalBuffer_L > 0)))
+            if Evaluate(DecimalBuffer, BETFNEDIMgt.ConvertEDIPrice(BETFNINPRICATLine."Suggested Retail Price", 0))
+                and ((DecimalBuffer > 0) or (BETFNINPRICATLine."EAN existing" and (DecimalBuffer > 0)))
             then
-                INPRICATLine_PT."Suggested Retail Price (int.)" := DecimalBuffer_L
+                BETFNINPRICATLine."Suggested Retail Price (int.)" := DecimalBuffer
             else begin
-                INPRICATLine_PT."Has Error" := true;
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                    EDIErrorCodesSetup_LT."IN PRICAT No Gr. Sales Price", '', INPRICATLine_PT.FieldCaption("Suggested Retail Price"));
+                BETFNINPRICATLine."Has Error" := true;
+                BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                    BETFNEDIErrorCodesSetup."IN PRICAT No Gr. Sales Price", '', BETFNINPRICATLine.FieldCaption("Suggested Retail Price"));
             end;
 
         //Überprüfen des Etikettenpreises
-        if INPRICATLine_PT."Label Price (LCY)" <> '' then
-            if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIPrice(INPRICATLine_PT."Label Price (LCY)", 0)) and (DecimalBuffer_L >= 0) then
-                INPRICATLine_PT."Label Price (LCY) (internal)" := DecimalBuffer_L
+        if BETFNINPRICATLine."Label Price (LCY)" <> '' then
+            if Evaluate(DecimalBuffer, BETFNEDIMgt.ConvertEDIPrice(BETFNINPRICATLine."Label Price (LCY)", 0)) and (DecimalBuffer >= 0) then
+                BETFNINPRICATLine."Label Price (LCY) (internal)" := DecimalBuffer
             else begin
-                INPRICATLine_PT."Has Error" := true;
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                    EDIErrorCodesSetup_LT."IN PRICAT No Gr. Sales Price", '', INPRICATLine_PT.FieldCaption("Label Price (LCY)"));
+                BETFNINPRICATLine."Has Error" := true;
+                BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                    BETFNEDIErrorCodesSetup."IN PRICAT No Gr. Sales Price", '', BETFNINPRICATLine.FieldCaption("Label Price (LCY)"));
             end;
 
         //Befüllen der internen Währungscode-Felder EK
-        GeneralLedgerSetup_LT.Get();
-        if EDIMgt_LC.GetCurrency(INPRICATLine_PT."Currency Code (Purch.)") = GeneralLedgerSetup_LT."LCY Code" then
-            INPRICATLine_PT."Currency Code (Purchase)" := ''
+        GeneralLedgerSetup.Get();
+        if BETFNEDIMgt.GetCurrency(BETFNINPRICATLine."Currency Code (Purch.)") = GeneralLedgerSetup."LCY Code" then
+            BETFNINPRICATLine."Currency Code (Purchase)" := ''
         else
-            INPRICATLine_PT."Currency Code (Purchase)" := EDIMgt_LC.GetCurrency(INPRICATLine_PT."Currency Code (Purch.)");
+            BETFNINPRICATLine."Currency Code (Purchase)" := BETFNEDIMgt.GetCurrency(BETFNINPRICATLine."Currency Code (Purch.)");
 
         //Befüllen der internen Währungscode-Felder VK
-        if EDIMgt_LC.GetCurrency(INPRICATLine_PT."Currency Code (Sales)") = GeneralLedgerSetup_LT."LCY Code" then
-            INPRICATLine_PT."Currency Code (Sale)" := ''
+        if BETFNEDIMgt.GetCurrency(BETFNINPRICATLine."Currency Code (Sales)") = GeneralLedgerSetup."LCY Code" then
+            BETFNINPRICATLine."Currency Code (Sale)" := ''
         else
-            INPRICATLine_PT."Currency Code (Sale)" := EDIMgt_LC.GetCurrency(INPRICATLine_PT."Currency Code (Sales)");
+            BETFNINPRICATLine."Currency Code (Sale)" := BETFNEDIMgt.GetCurrency(BETFNINPRICATLine."Currency Code (Sales)");
 
 
         /*
@@ -577,187 +592,187 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         // Falls Bruttogewicht gefüllt ist dann entsprechend auf interne Informationen übertragen ...
         SkipCalcGrossWeightInternal := false;
-        OnBeforeCalcGrossWeightInternal(INPRICATLine_PT, SkipCalcGrossWeightInternal);
+        this.OnBeforeCalcGrossWeightInternal(BETFNINPRICATLine, SkipCalcGrossWeightInternal);
         if not SkipCalcGrossWeightInternal then
-            if INPRICATLine_PT."Gross Weight" <> '' then
-                CalcGrossWeightInternal(INPRICATLine_PT);
+            if BETFNINPRICATLine."Gross Weight" <> '' then
+                this.CalcGrossWeightInternal(BETFNINPRICATLine);
 
         // Ursprungsland befüllen ... (wird eins zu eins aus der PRICAT übernommen)
-        INPRICATLine_PT."Country of Origin Code (int.)" := GetOrginCountryCode(INPRICATLine_PT, EDIErrorCodesSetup_LT);
+        BETFNINPRICATLine."Country of Origin Code (int.)" := this.GetOrginCountryCode(BETFNINPRICATLine, BETFNEDIErrorCodesSetup);
 
-        CheckTarrifNo(INPRICATLine_PT, EDIErrorCodesSetup_LT);
+        this.CheckTarrifNo(BETFNINPRICATLine, BETFNEDIErrorCodesSetup);
 
-        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INPRICATLine_PT."First Possible Order Date");
-        if DateBuffer_L <> 0D then
-            INPRICATLine_PT."First Poss. Order Date (int.)" := DateBuffer_L;
+        DateBuffer := BETFNEDIMgt.ConvertEDIDate(BETFNINPRICATLine."First Possible Order Date");
+        if DateBuffer <> 0D then
+            BETFNINPRICATLine."First Poss. Order Date (int.)" := DateBuffer;
 
-        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INPRICATLine_PT."Last Possible Order Date");
-        if DateBuffer_L <> 0D then
-            INPRICATLine_PT."Last Poss. Order Date (int.)" := DateBuffer_L;
+        DateBuffer := BETFNEDIMgt.ConvertEDIDate(BETFNINPRICATLine."Last Possible Order Date");
+        if DateBuffer <> 0D then
+            BETFNINPRICATLine."Last Poss. Order Date (int.)" := DateBuffer;
 
-        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INPRICATLine_PT."Earliest Delivery Date");
-        if DateBuffer_L <> 0D then
-            INPRICATLine_PT."Earliest Delivery Date (int.)" := DateBuffer_L;
+        DateBuffer := BETFNEDIMgt.ConvertEDIDate(BETFNINPRICATLine."Earliest Delivery Date");
+        if DateBuffer <> 0D then
+            BETFNINPRICATLine."Earliest Delivery Date (int.)" := DateBuffer;
 
-        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INPRICATLine_PT."Latest Delivery Date");
-        if DateBuffer_L <> 0D then
-            INPRICATLine_PT."Latest Delivery Date (int.)" := DateBuffer_L;
+        DateBuffer := BETFNEDIMgt.ConvertEDIDate(BETFNINPRICATLine."Latest Delivery Date");
+        if DateBuffer <> 0D then
+            BETFNINPRICATLine."Latest Delivery Date (int.)" := DateBuffer;
 
-        OnCheckINPRICATLineBeforePRICATLineModify(INPRICATHeader_PT, INPRICATLine_PT);
-        INPRICATLine_PT.Modify();
-        exit(not INPRICATLine_PT."Has Error");
+        this.OnCheckINPRICATLineBeforePRICATLineModify(BETFNINPRICATHeader, BETFNINPRICATLine);
+        BETFNINPRICATLine.Modify();
+        exit(not BETFNINPRICATLine."Has Error");
 
     end;
 
-    procedure CheckFields(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"): Boolean
+    procedure CheckFields(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"): Boolean
     var
-        EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
-        EDIPartner_LT: Record "BET FN EDI Partner";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        HasAtLeastOneError_L: Boolean;
+        BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup";
+        BETFNEDIPartner: Record "BET FN EDI Partner";
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+        HasAtLeastOneError: Boolean;
         FieldIsEmptyErr: Label 'Field %1 is empty.', Comment = '%1: Field name';
         NoEdiPartnerForVendorErr: Label 'No EDI Partner for Vendor %1.', Comment = '%1: Vendor';
-        ErrorText_L: Text;
+        ErrorText: Text;
         ReturnValue: Boolean;
         IsHandled: Boolean;
     begin
-        OnBeforeCheckFields(INPRICATLine_PT, ReturnValue, IsHandled);
+        this.OnBeforeCheckFields(BETFNINPRICATLine, ReturnValue, IsHandled);
         if IsHandled then
             exit(ReturnValue);
 
         //Pflichtfeldprüfung....
 
-        if INPRICATLine_PT."EDI Partner Code" = '' then begin
-            ErrorText_L := StrSubstNo(NoEdiPartnerForVendorErr, INPRICATLine_PT."Vendor No.");
-            INPRICATLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INPRICATLine_PT.FieldCaption("GLN Vendor"));
+        if BETFNINPRICATLine."EDI Partner Code" = '' then begin
+            ErrorText := StrSubstNo(NoEdiPartnerForVendorErr, BETFNINPRICATLine."Vendor No.");
+            BETFNINPRICATLine."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                BETFNEDIErrorCodesSetup."Default Error Code", ErrorText, BETFNINPRICATLine.FieldCaption("GLN Vendor"));
             exit;
         end;
 
-        EDIPartner_LT.Get(INPRICATLine_PT."EDI Partner Code");
+        BETFNEDIPartner.Get(BETFNINPRICATLine."EDI Partner Code");
 
-        OnAfterCheckFieldsEdiPartnerGet(INPRICATLine_PT, EDIPartner_LT);
+        this.OnAfterCheckFieldsEdiPartnerGet(BETFNINPRICATLine, BETFNEDIPartner);
 
-        if EDIPartner_LT."No Check Fields IN PRICAT" then
+        if BETFNEDIPartner."No Check Fields IN PRICAT" then
             exit;
 
-        EDIErrorCodesSetup_LT.Get();
+        BETFNEDIErrorCodesSetup.Get();
 
-        HasAtLeastOneError_L := false;
+        HasAtLeastOneError := false;
 
         //Prüfen, ob GLN Kreditor gefüllt ist....
-        if INPRICATLine_PT."GLN Vendor" = '' then begin
-            INPRICATLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(FieldIsEmptyErr, INPRICATLine_PT.FieldCaption("GLN Vendor")), INPRICATLine_PT.FieldCaption("GLN Vendor"));
+        if BETFNINPRICATLine."GLN Vendor" = '' then begin
+            BETFNINPRICATLine."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(FieldIsEmptyErr, BETFNINPRICATLine.FieldCaption("GLN Vendor")), BETFNINPRICATLine.FieldCaption("GLN Vendor"));
         end;
 
         // Prüfen, ob GLN Debitor gefüllt ist....
-        if INPRICATLine_PT."GLN Customer" = '' then begin
-            INPRICATLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(FieldIsEmptyErr, INPRICATLine_PT.FieldCaption("GLN Customer")), INPRICATLine_PT.FieldCaption("GLN Customer"));
-            HasAtLeastOneError_L := true;
+        if BETFNINPRICATLine."GLN Customer" = '' then begin
+            BETFNINPRICATLine."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(FieldIsEmptyErr, BETFNINPRICATLine.FieldCaption("GLN Customer")), BETFNINPRICATLine.FieldCaption("GLN Customer"));
+            HasAtLeastOneError := true;
         end;
 
         // Prüfen, das EAN gefüllt ist...
-        if INPRICATLine_PT.EAN = '' then begin
-            INPRICATLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(FieldIsEmptyErr, INPRICATLine_PT.FieldCaption(EAN)), INPRICATLine_PT.FieldCaption(EAN));
-            HasAtLeastOneError_L := true;
+        if BETFNINPRICATLine.EAN = '' then begin
+            BETFNINPRICATLine."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(FieldIsEmptyErr, BETFNINPRICATLine.FieldCaption(EAN)), BETFNINPRICATLine.FieldCaption(EAN));
+            HasAtLeastOneError := true;
         end;
 
         // Prüfen, ob Größe gefüllt ist...
-        if INPRICATLine_PT."Size 1" = '' then begin
-            INPRICATLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(FieldIsEmptyErr, INPRICATLine_PT.FieldCaption("Size 1")), INPRICATLine_PT.FieldCaption("Size 1"));
-            HasAtLeastOneError_L := true;
+        if BETFNINPRICATLine."Size 1" = '' then begin
+            BETFNINPRICATLine."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(FieldIsEmptyErr, BETFNINPRICATLine.FieldCaption("Size 1")), BETFNINPRICATLine.FieldCaption("Size 1"));
+            HasAtLeastOneError := true;
         end;
 
         // Prüfen, ob Farbcode gefüllt ist...
-        if INPRICATLine_PT.Colour = '' then begin
-            INPRICATLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(FieldIsEmptyErr, INPRICATLine_PT.FieldCaption(Colour)), INPRICATLine_PT.FieldCaption(Colour));
-            HasAtLeastOneError_L := true;
+        if BETFNINPRICATLine.Colour = '' then begin
+            BETFNINPRICATLine."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(FieldIsEmptyErr, BETFNINPRICATLine.FieldCaption(Colour)), BETFNINPRICATLine.FieldCaption(Colour));
+            HasAtLeastOneError := true;
         end;
 
         // Prüfen, ob Farbbeschreibung gefüllt ist...
-        if INPRICATLine_PT."Colour Description" = '' then begin
-            INPRICATLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(FieldIsEmptyErr, INPRICATLine_PT.FieldCaption("Colour Description")), INPRICATLine_PT.FieldCaption("Colour Description"));
-            HasAtLeastOneError_L := true;
+        if BETFNINPRICATLine."Colour Description" = '' then begin
+            BETFNINPRICATLine."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(FieldIsEmptyErr, BETFNINPRICATLine.FieldCaption("Colour Description")), BETFNINPRICATLine.FieldCaption("Colour Description"));
+            HasAtLeastOneError := true;
         end;
 
         // Prüfen, ob EK-Preis gefüllt ist ...
-        if INPRICATLine_PT."Catalog Price Purchase" = '' then begin
-            INPRICATLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(FieldIsEmptyErr, INPRICATLine_PT.FieldCaption("Catalog Price Purchase")), INPRICATLine_PT.FieldCaption("Catalog Price Purchase"));
-            HasAtLeastOneError_L := true;
+        if BETFNINPRICATLine."Catalog Price Purchase" = '' then begin
+            BETFNINPRICATLine."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(FieldIsEmptyErr, BETFNINPRICATLine.FieldCaption("Catalog Price Purchase")), BETFNINPRICATLine.FieldCaption("Catalog Price Purchase"));
+            HasAtLeastOneError := true;
         end;
 
         // Prüfen, ob Währungscode EK gefüllt ist ...
-        if INPRICATLine_PT."Currency Code (Purch.)" = '' then begin
-            INPRICATLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(FieldIsEmptyErr, INPRICATLine_PT.FieldCaption("Currency Code (Purch.)")), INPRICATLine_PT.FieldCaption("Currency Code (Purch.)"));
-            HasAtLeastOneError_L := true;
+        if BETFNINPRICATLine."Currency Code (Purch.)" = '' then begin
+            BETFNINPRICATLine."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(FieldIsEmptyErr, BETFNINPRICATLine.FieldCaption("Currency Code (Purch.)")), BETFNINPRICATLine.FieldCaption("Currency Code (Purch.)"));
+            HasAtLeastOneError := true;
         end;
 
         // Prüfen, ob VK-Preis gefüllt ist...
-        if INPRICATLine_PT."Suggested Retail Price" = '' then begin
-            INPRICATLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(FieldIsEmptyErr, INPRICATLine_PT.FieldCaption("Suggested Retail Price")), INPRICATLine_PT.FieldCaption("Suggested Retail Price"));
-            HasAtLeastOneError_L := true;
+        if BETFNINPRICATLine."Suggested Retail Price" = '' then begin
+            BETFNINPRICATLine."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(FieldIsEmptyErr, BETFNINPRICATLine.FieldCaption("Suggested Retail Price")), BETFNINPRICATLine.FieldCaption("Suggested Retail Price"));
+            HasAtLeastOneError := true;
         end;
 
         // Prüfen, ob Währungscode VK gefüllt ist ...
-        if INPRICATLine_PT."Currency Code (Sales)" = '' then begin
-            INPRICATLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(FieldIsEmptyErr, INPRICATLine_PT.FieldCaption("Currency Code (Sales)")), INPRICATLine_PT.FieldCaption("Currency Code (Sales)"));
-            HasAtLeastOneError_L := true;
+        if BETFNINPRICATLine."Currency Code (Sales)" = '' then begin
+            BETFNINPRICATLine."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(FieldIsEmptyErr, BETFNINPRICATLine.FieldCaption("Currency Code (Sales)")), BETFNINPRICATLine.FieldCaption("Currency Code (Sales)"));
+            HasAtLeastOneError := true;
         end;
 
         // Prüfen, ob Kred.-Artikelnr. gefüllt ist...
-        if INPRICATLine_PT."Vendor Item No." = '' then begin
-            INPRICATLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(FieldIsEmptyErr, INPRICATLine_PT.FieldCaption("Vendor Item No.")), INPRICATLine_PT.FieldCaption("Vendor Item No."));
-            HasAtLeastOneError_L := true;
+        if BETFNINPRICATLine."Vendor Item No." = '' then begin
+            BETFNINPRICATLine."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(FieldIsEmptyErr, BETFNINPRICATLine.FieldCaption("Vendor Item No.")), BETFNINPRICATLine.FieldCaption("Vendor Item No."));
+            HasAtLeastOneError := true;
         end;
 
         // Prüfen, ob Kred.-Artikelbeschreibung gefüllt ist...
-        if INPRICATLine_PT."Vendor Item Description" = '' then begin
-            INPRICATLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."IN PRICAT No Vendor Item Descr", '', INPRICATLine_PT.FieldCaption("Vendor Item Description"));
-            HasAtLeastOneError_L := true;
+        if BETFNINPRICATLine."Vendor Item Description" = '' then begin
+            BETFNINPRICATLine."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                BETFNEDIErrorCodesSetup."IN PRICAT No Vendor Item Descr", '', BETFNINPRICATLine.FieldCaption("Vendor Item Description"));
+            HasAtLeastOneError := true;
         end;
 
         // Prüfen, ob Marke/Dimension gefüllt ist...
-        if INPRICATLine_PT."Brand/Division" = '' then begin
-            INPRICATLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(FieldIsEmptyErr, INPRICATLine_PT.FieldCaption("Brand/Division")), INPRICATLine_PT.FieldCaption("Brand/Division"));
-            HasAtLeastOneError_L := true;
+        if BETFNINPRICATLine."Brand/Division" = '' then begin
+            BETFNINPRICATLine."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(FieldIsEmptyErr, BETFNINPRICATLine.FieldCaption("Brand/Division")), BETFNINPRICATLine.FieldCaption("Brand/Division"));
+            HasAtLeastOneError := true;
         end;
 
         // Prüfen, ob Saisonkennzeichen gefüllt ist...
-        if INPRICATLine_PT.Season = '' then begin
-            INPRICATLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(FieldIsEmptyErr, INPRICATLine_PT.FieldCaption(Season)), INPRICATLine_PT.FieldCaption(Season));
-            HasAtLeastOneError_L := true;
+        if BETFNINPRICATLine.Season = '' then begin
+            BETFNINPRICATLine."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(FieldIsEmptyErr, BETFNINPRICATLine.FieldCaption(Season)), BETFNINPRICATLine.FieldCaption(Season));
+            HasAtLeastOneError := true;
         end;
 
-        exit(HasAtLeastOneError_L);
+        exit(HasAtLeastOneError);
     end;
 
     local procedure GetOrginCountryCode(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup"): Code[10]
@@ -768,7 +783,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             exit('');
 
         if not Evaluate(BETFNINPRICATLine."Country of Origin Code (int.)", BETFNINPRICATLine."Origin Country Code") then begin
-            SetCountryError2Pricat(BETFNINPRICATLine, BETFNEDIErrorCodesSetup);
+            this.SetCountryError2Pricat(BETFNINPRICATLine, BETFNEDIErrorCodesSetup);
             exit('');
         end;
 
@@ -776,7 +791,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         CountryRegion.Reset();
         CountryRegion.SetRange("ISO Code", BETFNINPRICATLine."Origin Country Code");
         if CountryRegion.Count <> 1 then begin
-            SetCountryError2Pricat(BETFNINPRICATLine, BETFNEDIErrorCodesSetup);
+            this.SetCountryError2Pricat(BETFNINPRICATLine, BETFNEDIErrorCodesSetup);
             exit('');
         end;
 
@@ -793,477 +808,486 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             exit;
         if not Tariffnumber.Get(BETFNINPRICATLine."Tariff No.") then begin
             BETFNINPRICATLine."Has Error" := true;
-            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.", BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(TextInFieldIsNotValidErr, BETFNINPRICATLine.FieldCaption("Tariff No.")), BETFNINPRICATLine.FieldCaption("Tariff No."));
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.", BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(this.TextInFieldIsNotValidErr, BETFNINPRICATLine.FieldCaption("Tariff No.")), BETFNINPRICATLine.FieldCaption("Tariff No."));
         end;
 
     end;
 
-    procedure GetVendorFromGlnVendor(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"): Text
+    procedure GetVendorFromGlnVendor(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"): Text
     var
-        GLN_LT: Record "BET FN GLN";
-        GLNParticipants_LT: Record "BET FN GLN Participants";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        Parameter_L: Code[10];
-        VendorNo_L: Code[20];
+        BETFNGLN: Record "BET FN GLN";
+        BETFNGLNParticipants: Record "BET FN GLN Participants";
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+        Parameter: Code[10];
+        VendorNo: Code[20];
         FieldIsEmptyErr: Label 'Field %1 is empty.', Comment = '%1';
-        ErrorText_L: Text;
+        ErrorText: Text;
     begin
         // Holen der Lieferantennr. aus der "GLN Lieferant"....
-        // BEDAV OL CZ 14.11
 
-        ErrorText_L := '';
+        ErrorText := '';
 
         //Prüfen, ob GLN Kreditor gefüllt ist....
-        if INPRICATLine_PT."GLN Vendor" = '' then begin
-            ErrorText_L := StrSubstNo(FieldIsEmptyErr, INPRICATLine_PT.FieldCaption("GLN Vendor"));
-            exit(ErrorText_L);
+        if BETFNINPRICATLine."GLN Vendor" = '' then begin
+            ErrorText := StrSubstNo(FieldIsEmptyErr, BETFNINPRICATLine.FieldCaption("GLN Vendor"));
+            exit(ErrorText);
         end;
 
-        Clear(Parameter_L);
+        Clear(Parameter);
         //Neue Funktion zum holen des Kreditoren
-        if (not EDIMgt_LC.GetInternalParticipantNo4(INPRICATLine_PT."GLN Vendor", 0, Parameter_L, VendorNo_L, ErrorText_L)) and
-           ((INPRICATLine_PT."Vendor No." <> VendorNo_L) or (VendorNo_L = ''))
+        if (not BETFNEDIMgt.GetInternalParticipantNo4(BETFNINPRICATLine."GLN Vendor", 0, Parameter, VendorNo, ErrorText)) and
+           ((BETFNINPRICATLine."Vendor No." <> VendorNo) or (VendorNo = ''))
         then begin
             //Prüfen, ob die GLN bereits in der GLN-Tabelle angelegt ist
             //Wenn nicht, dann anlegen
-            if not GLN_LT.Get(INPRICATLine_PT."GLN Vendor") then begin
-                GLN_LT.Init();
-                GLN_LT.GLN := INPRICATLine_PT."GLN Vendor";
-                GLN_LT.Insert();
+            if not BETFNGLN.Get(BETFNINPRICATLine."GLN Vendor") then begin
+                BETFNGLN.Init();
+                BETFNGLN.GLN := BETFNINPRICATLine."GLN Vendor";
+                BETFNGLN.Insert();
             end;
 
             //Prüfen, ob einer leerer Datensatz für diese GLN vom Typ Kreditor existiert
             //Wenn nicht, dann anlegen
-            GLNParticipants_LT.Reset();
-            GLNParticipants_LT.SetRange(GLN, INPRICATLine_PT."GLN Vendor");
-            GLNParticipants_LT.SetRange("Source Type", GLNParticipants_LT."Source Type"::Vendor);       //Vendor
-            GLNParticipants_LT.SetRange("Source No.", '');
-            if not GLNParticipants_LT.FindFirst() then begin
-                GLNParticipants_LT.Init();
-                GLNParticipants_LT.GLN := INPRICATLine_PT."GLN Vendor";
-                GLNParticipants_LT."Source Type" := GLNParticipants_LT."Source Type"::Vendor;
-                GLNParticipants_LT.Insert(true);
+            BETFNGLNParticipants.Reset();
+            BETFNGLNParticipants.SetRange(GLN, BETFNINPRICATLine."GLN Vendor");
+            BETFNGLNParticipants.SetRange("Source Type", BETFNGLNParticipants."Source Type"::Vendor);       //Vendor
+            BETFNGLNParticipants.SetRange("Source No.", '');
+            if not BETFNGLNParticipants.FindFirst() then begin
+                BETFNGLNParticipants.Init();
+                BETFNGLNParticipants.GLN := BETFNINPRICATLine."GLN Vendor";
+                BETFNGLNParticipants."Source Type" := BETFNGLNParticipants."Source Type"::Vendor;
+                BETFNGLNParticipants.Insert(true);
             end;
 
-            INPRICATLine_PT."Vendor No." := '';
+            BETFNINPRICATLine."Vendor No." := '';
 
-            // ErrorText_L wird in GLN Findungsfunktion befüllt !! Siehe if Bedingung
-            exit(ErrorText_L);
+            // ErrorText wird in GLN Findungsfunktion befüllt !! Siehe if Bedingung
+            exit(ErrorText);
         end else begin
 
             // Es sind mehrere Kreditoren dieser GLN zugeordnet
-            // ErrorText_L wird in GLN Findungsfunktion befüllt !! Siehe if Bedingung
-            if ErrorText_L <> '' then
-                exit(ErrorText_L);
+            // ErrorText wird in GLN Findungsfunktion befüllt !! Siehe if Bedingung
+            if ErrorText <> '' then
+                exit(ErrorText);
 
-            INPRICATLine_PT."Vendor No." := VendorNo_L;
-            INPRICATLine_PT.Modify();
+            BETFNINPRICATLine."Vendor No." := VendorNo;
+            BETFNINPRICATLine.Modify();
 
         end;
 
         // Prüfen, ob Kreditor auf <> Gesperrt ist + auf "Fibu geprüft"
-        EDIMgt_LC.CheckVendorBlockedChecked(INPRICATLine_PT."Vendor No.", ErrorText_L);
-        exit(ErrorText_L);
+        BETFNEDIMgt.CheckVendorBlockedChecked(BETFNINPRICATLine."Vendor No.", ErrorText);
+        exit(ErrorText);
     end;
 
-    procedure CreateConversions(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"): Text[250]
+    procedure CreateConversions(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"): Text[250]
     var
-        Colour_LT: Record "BET FN Colour";
-        EDIBrandConversion_LT: Record "BET FN EDI Brand Conversion";
-        EDIColourConversion_LT: Record "BET FN EDI Colour Conversion";
-        EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
+        BETFNColour: Record "BET FN Colour";
+        BETFNEDIBrandConversion: Record "BET FN EDI Brand Conversion";
+        BETFNEDIColourConversion: Record "BET FN EDI Colour Conversion";
+        BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup";
 #pragma warning disable AL0432
-        EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Conv";
+        BETFNEDIItemCategoryConversion: Record "BET FN EDI Item Category Conv";
 #pragma warning restore AL0432
-        EDIItemCatConversion: Record "BET FN EDI Item Category Con";
-        EDIPartner_LT: Record "BET FN EDI Partner";
-        EDISeasonConversion_LT: Record "BET FN EDI Season Conversion";
-        EDISetup_LT: Record "BET FN EDI Setup";
-        EDISizeConversion_LT: Record "BET FN EDI Size Conversion";
-        VendorColour_LT: Record "BET FN Vendor Colour";
-        Vendor_LT: Record Vendor;
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
+        BETFNEDIItemCatConversion: Record "BET FN EDI Item Category Con";
+        BETFNEDIPartner: Record "BET FN EDI Partner";
+        BETFNEDISeasonConversion: Record "BET FN EDI Season Conversion";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNEDISizeConversion: Record "BET FN EDI Size Conversion";
+        BETFNVendorColour: Record "BET FN Vendor Colour";
+        Vendor: Record Vendor;
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+        BETFNEDIPartnerMgt: Codeunit "BET FN EDI Partner Mgt";
         BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mgt";
         FieldLengthTooShortErr: Label 'Field length in Vendor Colour table too short.';
         NoEDIPartnerFoundErr: Label 'No EDI Partner found for Vendor %1.', Comment = '%1: Vendor';
-        ErrorText_L: Text[250];
+        ErrorText: Text[250];
         ReturnValue: Text[250];
         IsHandled: Boolean;
         ApplyColourConversion: Boolean;
         SkipSizeConversionError: Boolean;
     begin
-        OnBeforeCreateConversions(INPRICATLine_PT, ReturnValue, IsHandled);
+        this.OnBeforeCreateConversions(BETFNINPRICATLine, ReturnValue, IsHandled);
         if IsHandled then
             exit(ReturnValue);
 
         //Neue Funktion zur Erstellung von Konvertierungsdatensätzen
-        Clear(ErrorText_L);
+        Clear(ErrorText);
 
-        EDIErrorCodesSetup_LT.Get();
-        EDISetup_LT.Get();
+        BETFNEDIErrorCodesSetup.Get();
+        BETFNEDISetup.Get();
 
         //Wenn im Mandant keine Stammdaten angelegt werden dürfen, dann auch keine Konvertierungen anlegen!
-        if not EDISetup_LT."Create Master Data" then
-            exit(ErrorText_L);
+        if not BETFNEDISetup."Create Master Data" then
+            exit(ErrorText);
 
-        Vendor_LT.Get(INPRICATLine_PT."Vendor No.");
-        if not EDIPartner_LT.Get(EDIPartnerMgt_LC.GetEdiPartnerCode(Vendor_LT."No.", 1)) then
+        Vendor.Get(BETFNINPRICATLine."Vendor No.");
+        if not BETFNEDIPartner.Get(BETFNEDIPartnerMgt.GetEdiPartnerCode(Vendor."No.", 1)) then
             Error(NoEDIPartnerFoundErr);
 
-        if EDIPartner_LT."IN PRICAT no Colour Conversion" then
-            if StrLen(INPRICATLine_PT.Colour) > MaxStrLen(VendorColour_LT."Vendor Colour Code") then
+        if BETFNEDIPartner."IN PRICAT no Colour Conversion" then
+            if StrLen(BETFNINPRICATLine.Colour) > MaxStrLen(BETFNVendorColour."Vendor Colour Code") then
                 Error(FieldLengthTooShortErr);
 
-        if EDIPartner_LT."IN PRICAT V.-Col. is int. Col." then
-            if StrLen(INPRICATLine_PT.Colour) > MaxStrLen(VendorColour_LT."Colour Code") then
+        if BETFNEDIPartner."IN PRICAT V.-Col. is int. Col." then
+            if StrLen(BETFNINPRICATLine.Colour) > MaxStrLen(BETFNVendorColour."Colour Code") then
                 Error(FieldLengthTooShortErr);
 
         ApplyColourConversion := true;
-        OnBeforeCreateConversionsColourConversation(INPRICATLine_PT, Vendor_LT, EDIPartner_LT, ApplyColourConversion, ReturnValue, IsHandled);
+        this.OnBeforeCreateConversionsColourConversation(BETFNINPRICATLine, Vendor, BETFNEDIPartner, ApplyColourConversion, ReturnValue, IsHandled);
         if IsHandled then
             exit(ReturnValue);
 
         if ApplyColourConversion then begin
             //Farbkonvertierung
-            if not EDIColourConversion_LT.Get(Vendor_LT."No.", INPRICATLine_PT.Colour, INPRICATLine_PT."Colour Description") then begin
-                EDIColourConversion_LT.Init();
-                EDIColourConversion_LT."Vendor No. internal" := Vendor_LT."No.";
-                EDIColourConversion_LT."Vendor Colour" := INPRICATLine_PT.Colour;
-                EDIColourConversion_LT."Vendor Colour Text" := INPRICATLine_PT."Colour Description";
-                EDIColourConversion_LT."Creation Date" := WorkDate();
-                EDIColourConversion_LT."EDI Partner Code" := Vendor_LT."BET FN EDI Partner Code";
-                OnBeforeInsertEDIConversion(EDIColourConversion_LT, INPRICATLine_PT);
-                EDIColourConversion_LT.Insert();
+            if not BETFNEDIColourConversion.Get(Vendor."No.", BETFNINPRICATLine.Colour, BETFNINPRICATLine."Colour Description") then begin
+                BETFNEDIColourConversion.Init();
+                BETFNEDIColourConversion."Vendor No. internal" := Vendor."No.";
+                BETFNEDIColourConversion."Vendor Colour" := BETFNINPRICATLine.Colour;
+                BETFNEDIColourConversion."Vendor Colour Text" := BETFNINPRICATLine."Colour Description";
+                BETFNEDIColourConversion."Creation Date" := WorkDate();
+                BETFNEDIColourConversion."EDI Partner Code" := Vendor."BET FN EDI Partner Code";
+                this.OnBeforeInsertEDIConversion(BETFNEDIColourConversion, BETFNINPRICATLine);
+                BETFNEDIColourConversion.Insert();
 
                 // Ansatzpunkt, dass Kreditorenfarbe = int. Farbcode ist
-                OnBeforeCreateColourFromINPRICATLine(INPRICATLine_PT);
-                if EDIPartner_LT."IN PRICAT V.-Col. is int. Col." then
-                    if not Colour_LT.Get(INPRICATLine_PT.Colour) then begin
-                        Colour_LT.Init();
-                        Colour_LT.Code := INPRICATLine_PT.Colour;
-                        Colour_LT.Description := INPRICATLine_PT."Colour Description";
-                        Colour_LT.Insert(true);
+                this.
+
+                // Ansatzpunkt, dass Kreditorenfarbe = int. Farbcode ist
+                OnBeforeCreateColourFromINPRICATLine(BETFNINPRICATLine);
+                if BETFNEDIPartner."IN PRICAT V.-Col. is int. Col." then
+                    if not BETFNColour.Get(BETFNINPRICATLine.Colour) then begin
+                        BETFNColour.Init();
+                        BETFNColour.Code := BETFNINPRICATLine.Colour;
+                        BETFNColour.Description := BETFNINPRICATLine."Colour Description";
+                        BETFNColour.Insert(true);
                     end;
 
                 //Anlage der Kreditorenfarbe bzw. Prüfung, ob bereits vorhanden
-                Vendor_LT.TestField("BET FN Unified Vend Colour Lt", true);
+                Vendor.TestField("BET FN Unified Vend Colour Lt", true);
 
-                VendorColour_LT.Reset();
-                VendorColour_LT.SetRange("Vendor No.", EDIColourConversion_LT."Vendor No. internal");
-                VendorColour_LT.SetRange("Vendor Colour Code", EDIColourConversion_LT."Vendor Colour");
-                if not VendorColour_LT.FindFirst() then begin
-                    Clear(VendorColour_LT);
-                    VendorColour_LT.Init();
-                    VendorColour_LT."Vendor No." := EDIColourConversion_LT."Vendor No. internal";
-                    VendorColour_LT."Vendor Colour Code" := EDIColourConversion_LT."Vendor Colour";
-                    VendorColour_LT."PRICAT Colour and Description" := CopyStr(EDIColourConversion_LT."Vendor Colour" + ' ' + EDIColourConversion_LT."Vendor Colour Text", 1, MaxStrLen(VendorColour_LT."PRICAT Colour and Description"));
-                    VendorColour_LT."Vendor Colour Description 2" := CopyStr(VendorColour_LT."PRICAT Colour and Description", 1, MaxStrLen(VendorColour_LT."Vendor Colour Description 2"));
-                    if EDIPartner_LT."IN PRICAT V.-Col. is int. Col." then
-                        VendorColour_LT.Validate("Colour Code", EDIColourConversion_LT."Vendor Colour");
-                    VendorColour_LT.Insert();
+                BETFNVendorColour.Reset();
+                BETFNVendorColour.SetRange("Vendor No.", BETFNEDIColourConversion."Vendor No. internal");
+                BETFNVendorColour.SetRange("Vendor Colour Code", BETFNEDIColourConversion."Vendor Colour");
+                if not BETFNVendorColour.FindFirst() then begin
+                    Clear(BETFNVendorColour);
+                    BETFNVendorColour.Init();
+                    BETFNVendorColour."Vendor No." := BETFNEDIColourConversion."Vendor No. internal";
+                    BETFNVendorColour."Vendor Colour Code" := BETFNEDIColourConversion."Vendor Colour";
+                    BETFNVendorColour."PRICAT Colour and Description" := CopyStr(BETFNEDIColourConversion."Vendor Colour" + ' ' + BETFNEDIColourConversion."Vendor Colour Text", 1, MaxStrLen(BETFNVendorColour."PRICAT Colour and Description"));
+                    BETFNVendorColour."Vendor Colour Description 2" := CopyStr(BETFNVendorColour."PRICAT Colour and Description", 1, MaxStrLen(BETFNVendorColour."Vendor Colour Description 2"));
+                    if BETFNEDIPartner."IN PRICAT V.-Col. is int. Col." then
+                        BETFNVendorColour.Validate("Colour Code", BETFNEDIColourConversion."Vendor Colour");
+                    BETFNVendorColour.Insert();
                 end;
 
-                EDIColourConversion_LT."Vendor Colour (internal)" := VendorColour_LT."Vendor Colour Code";
-                EDIColourConversion_LT."Vendor Colour Descr. (int.) 2" := VendorColour_LT."Vendor Colour Description 2";
+                BETFNEDIColourConversion."Vendor Colour (internal)" := BETFNVendorColour."Vendor Colour Code";
+                BETFNEDIColourConversion."Vendor Colour Descr. (int.) 2" := BETFNVendorColour."Vendor Colour Description 2";
 
-                if EDIPartner_LT."IN PRICAT V.-Col. is int. Col." then
-                    EDIColourConversion_LT."Colour (internal)" := INPRICATLine_PT.Colour;
+                if BETFNEDIPartner."IN PRICAT V.-Col. is int. Col." then
+                    BETFNEDIColourConversion."Colour (internal)" := BETFNINPRICATLine.Colour;
 
-                EDIColourConversion_LT.Modify();
+                BETFNEDIColourConversion.Modify();
 
                 //Neue Farbkonvertierung angelegt und Fehlertext, da Konvertierung nicht vorhanden
-                if (EDIColourConversion_LT."Colour (internal)" = '') then begin
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                        EDIErrorCodesSetup_LT."IN PRICAT No Colour Conversion", '', INPRICATLine_PT.FieldCaption(Colour));
-                    INPRICATLine_PT."Has Error" := true;
+                if (BETFNEDIColourConversion."Colour (internal)" = '') then begin
+                    BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                        BETFNEDIErrorCodesSetup."IN PRICAT No Colour Conversion", '', BETFNINPRICATLine.FieldCaption(Colour));
+                    BETFNINPRICATLine."Has Error" := true;
                 end;
 
             end else begin
 
                 // Ansatzpunkt, dass Kreditorenfarbe = int. Farbcode ist
-                OnBeforeCreateColourFromINPRICATLine(INPRICATLine_PT);
-                if EDIPartner_LT."IN PRICAT V.-Col. is int. Col." then begin
-                    if not Colour_LT.Get(INPRICATLine_PT.Colour) then begin
-                        Colour_LT.Init();
-                        Colour_LT.Code := INPRICATLine_PT.Colour;
-                        Colour_LT.Description := INPRICATLine_PT."Colour Description";
-                        Colour_LT.Insert(true);
+                this.
+
+                // Ansatzpunkt, dass Kreditorenfarbe = int. Farbcode ist
+                OnBeforeCreateColourFromINPRICATLine(BETFNINPRICATLine);
+                if BETFNEDIPartner."IN PRICAT V.-Col. is int. Col." then begin
+                    if not BETFNColour.Get(BETFNINPRICATLine.Colour) then begin
+                        BETFNColour.Init();
+                        BETFNColour.Code := BETFNINPRICATLine.Colour;
+                        BETFNColour.Description := BETFNINPRICATLine."Colour Description";
+                        BETFNColour.Insert(true);
                     end;
-                    EDIColourConversion_LT."Colour (internal)" := INPRICATLine_PT.Colour;
+                    BETFNEDIColourConversion."Colour (internal)" := BETFNINPRICATLine.Colour;
                 end;
 
                 //Fehlertext, da Konvertierung nicht vorhanden
-                if (EDIColourConversion_LT."Colour (internal)" = '') and
-                   not EDIPartner_LT."IN PRICAT no Colour Conversion"
+                if (BETFNEDIColourConversion."Colour (internal)" = '') and
+                   not BETFNEDIPartner."IN PRICAT no Colour Conversion"
                 then begin
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                        EDIErrorCodesSetup_LT."IN PRICAT No Colour Conversion", '', INPRICATLine_PT.FieldCaption(Colour));
-                    INPRICATLine_PT."Has Error" := true;
+                    BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                        BETFNEDIErrorCodesSetup."IN PRICAT No Colour Conversion", '', BETFNINPRICATLine.FieldCaption(Colour));
+                    BETFNINPRICATLine."Has Error" := true;
                 end;
 
             end;
 
-            INPRICATLine_PT."Vendor Colour (int.)" := EDIColourConversion_LT."Vendor Colour (internal)";
-            INPRICATLine_PT."Colour (internal)" := EDIColourConversion_LT."Colour (internal)";
-            INPRICATLine_PT."Colour Description (int.)" := INPRICATLine_PT."Colour Description";
+            BETFNINPRICATLine."Vendor Colour (int.)" := BETFNEDIColourConversion."Vendor Colour (internal)";
+            BETFNINPRICATLine."Colour (internal)" := BETFNEDIColourConversion."Colour (internal)";
+            BETFNINPRICATLine."Colour Description (int.)" := BETFNINPRICATLine."Colour Description";
         end;
 
         if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() then begin
             //Artikelkategoriekonvertierung NEW
-            if not EDIItemCatConversion.Get(Vendor_LT."No.", INPRICATLine_PT."Product Group Code Vendor",
-               INPRICATLine_PT."Product Group Code BTE", INPRICATLine_PT."Product Group Code DTB")
+            if not BETFNEDIItemCatConversion.Get(Vendor."No.", BETFNINPRICATLine."Product Group Code Vendor",
+               BETFNINPRICATLine."Product Group Code BTE", BETFNINPRICATLine."Product Group Code DTB")
             then begin
-                EDIItemCatConversion.Init();
-                EDIItemCatConversion."Vendor No. internal" := Vendor_LT."No.";
-                EDIItemCatConversion."Vendor Item Category Code" := INPRICATLine_PT."Product Group Code Vendor";
-                EDIItemCatConversion."BTE Item Category Code" := CopyStr(INPRICATLine_PT."Product Group Code BTE", 1, MaxStrLen(EDIItemCatConversion."BTE Item Category Code"));
-                EDIItemCatConversion."MODA Item Category Code" := CopyStr(INPRICATLine_PT."Product Group Code DTB", 1, MaxStrLen(EDIItemCatConversion."MODA Item Category Code"));
-                EDIItemCatConversion."Creation Date" := WorkDate();
-                EDIItemCatConversion."EDI Partner Code" := Vendor_LT."BET FN EDI Partner Code";
-                EDIItemCatConversion.Insert();
+                BETFNEDIItemCatConversion.Init();
+                BETFNEDIItemCatConversion."Vendor No. internal" := Vendor."No.";
+                BETFNEDIItemCatConversion."Vendor Item Category Code" := BETFNINPRICATLine."Product Group Code Vendor";
+                BETFNEDIItemCatConversion."BTE Item Category Code" := CopyStr(BETFNINPRICATLine."Product Group Code BTE", 1, MaxStrLen(BETFNEDIItemCatConversion."BTE Item Category Code"));
+                BETFNEDIItemCatConversion."MODA Item Category Code" := CopyStr(BETFNINPRICATLine."Product Group Code DTB", 1, MaxStrLen(BETFNEDIItemCatConversion."MODA Item Category Code"));
+                BETFNEDIItemCatConversion."Creation Date" := WorkDate();
+                BETFNEDIItemCatConversion."EDI Partner Code" := Vendor."BET FN EDI Partner Code";
+                BETFNEDIItemCatConversion.Insert();
 
                 //Neue Artikelkategoriekonvertierung angelegt und Fehlertext, da keine Konvertierung vorhanden
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                    EDIErrorCodesSetup_LT."IN PRICAT No Item C Conversion", '', INPRICATLine_PT.FieldCaption("Item Category (internal)"));
-                INPRICATLine_PT."Has Error" := true;
+                BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                    BETFNEDIErrorCodesSetup."IN PRICAT No Item C Conversion", '', BETFNINPRICATLine.FieldCaption("Item Category (internal)"));
+                BETFNINPRICATLine."Has Error" := true;
             end else
                 //Fehlertext, da Konvertierung nicht vorhanden
-                if EDIItemCatConversion."Item Category Code" = '' then begin
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                        EDIErrorCodesSetup_LT."IN PRICAT No Item C Conversion", '', INPRICATLine_PT.FieldCaption("Item Category (internal)"));
-                    INPRICATLine_PT."Has Error" := true;
+                if BETFNEDIItemCatConversion."Item Category Code" = '' then begin
+                    BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                        BETFNEDIErrorCodesSetup."IN PRICAT No Item C Conversion", '', BETFNINPRICATLine.FieldCaption("Item Category (internal)"));
+                    BETFNINPRICATLine."Has Error" := true;
                 end;
 
-            INPRICATLine_PT."Item Category (internal)" := EDIItemCatConversion."Item Category Code"; //New Variant
+            BETFNINPRICATLine."Item Category (internal)" := BETFNEDIItemCatConversion."Item Category Code"; //New Variant
         end else begin
             //Artikelkategoriekonvertierung OLD
-            if not EDIItemCategoryConversion_LT.Get(Vendor_LT."No.", INPRICATLine_PT."Product Group Code Vendor",
-               INPRICATLine_PT."Product Group Code BTE", INPRICATLine_PT."Product Group Code DTB")
+            if not BETFNEDIItemCategoryConversion.Get(Vendor."No.", BETFNINPRICATLine."Product Group Code Vendor",
+               BETFNINPRICATLine."Product Group Code BTE", BETFNINPRICATLine."Product Group Code DTB")
             then begin
 
-                EDIItemCategoryConversion_LT.Init();
-                EDIItemCategoryConversion_LT."Vendor No. internal" := Vendor_LT."No.";
-                EDIItemCategoryConversion_LT."Vendor Item Category Code" := INPRICATLine_PT."Product Group Code Vendor";
-                EDIItemCategoryConversion_LT."BTE Item Category Code" := CopyStr(INPRICATLine_PT."Product Group Code BTE", 1, MaxStrLen(EDIItemCategoryConversion_LT."BTE Item Category Code"));
-                EDIItemCategoryConversion_LT."MODA Item Category Code" := CopyStr(INPRICATLine_PT."Product Group Code DTB", 1, MaxStrLen(EDIItemCategoryConversion_LT."MODA Item Category Code"));
-                EDIItemCategoryConversion_LT."Creation Date" := WorkDate();
-                EDIItemCategoryConversion_LT."EDI Partner Code" := Vendor_LT."BET FN EDI Partner Code";
-                EDIItemCategoryConversion_LT.Insert();
+                BETFNEDIItemCategoryConversion.Init();
+                BETFNEDIItemCategoryConversion."Vendor No. internal" := Vendor."No.";
+                BETFNEDIItemCategoryConversion."Vendor Item Category Code" := BETFNINPRICATLine."Product Group Code Vendor";
+                BETFNEDIItemCategoryConversion."BTE Item Category Code" := CopyStr(BETFNINPRICATLine."Product Group Code BTE", 1, MaxStrLen(BETFNEDIItemCategoryConversion."BTE Item Category Code"));
+                BETFNEDIItemCategoryConversion."MODA Item Category Code" := CopyStr(BETFNINPRICATLine."Product Group Code DTB", 1, MaxStrLen(BETFNEDIItemCategoryConversion."MODA Item Category Code"));
+                BETFNEDIItemCategoryConversion."Creation Date" := WorkDate();
+                BETFNEDIItemCategoryConversion."EDI Partner Code" := Vendor."BET FN EDI Partner Code";
+                BETFNEDIItemCategoryConversion.Insert();
 
                 //Neue Artikelkategoriekonvertierung angelegt und Fehlertext, da keine Konvertierung vorhanden
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                    EDIErrorCodesSetup_LT."IN PRICAT No Item C Conversion", '', INPRICATLine_PT.FieldCaption("Item Category (internal)"));
-                INPRICATLine_PT."Has Error" := true;
+                BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                    BETFNEDIErrorCodesSetup."IN PRICAT No Item C Conversion", '', BETFNINPRICATLine.FieldCaption("Item Category (internal)"));
+                BETFNINPRICATLine."Has Error" := true;
 
             end else
                 //Fehlertext, da Konvertierung nicht vorhanden
-                if EDIItemCategoryConversion_LT."Item Category Code" = '' then begin
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                        EDIErrorCodesSetup_LT."IN PRICAT No Item C Conversion", '', INPRICATLine_PT.FieldCaption("Item Category (internal)"));
-                    INPRICATLine_PT."Has Error" := true;
+                if BETFNEDIItemCategoryConversion."Item Category Code" = '' then begin
+                    BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                        BETFNEDIErrorCodesSetup."IN PRICAT No Item C Conversion", '', BETFNINPRICATLine.FieldCaption("Item Category (internal)"));
+                    BETFNINPRICATLine."Has Error" := true;
                 end;
 
-            INPRICATLine_PT."Item Category (internal)" := EDIItemCategoryConversion_LT."Item Category Code"; //New Variant
+            BETFNINPRICATLine."Item Category (internal)" := BETFNEDIItemCategoryConversion."Item Category Code"; //New Variant
         end;
 
         //Größenkonvertierung
-        if not EDISizeConversion_LT.Get(Vendor_LT."No.", INPRICATLine_PT."Size 1", INPRICATLine_PT."Size 2",
-                                        INPRICATLine_PT."Product Group Code Vendor", INPRICATLine_PT."Product Group Code BTE", INPRICATLine_PT."Product Group Code DTB")      //BEDAV OL CZ 07.08.14
+        if not BETFNEDISizeConversion.Get(Vendor."No.", BETFNINPRICATLine."Size 1", BETFNINPRICATLine."Size 2",
+                                        BETFNINPRICATLine."Product Group Code Vendor", BETFNINPRICATLine."Product Group Code BTE", BETFNINPRICATLine."Product Group Code DTB")      //BEDAV OL CZ 07.08.14
         then begin
-            EDISizeConversion_LT.Init();
-            EDISizeConversion_LT."Vendor No. internal" := Vendor_LT."No.";
-            EDISizeConversion_LT."Vendor Size Run" := INPRICATLine_PT."Size 1";
-            EDISizeConversion_LT."Vendor Size" := INPRICATLine_PT."Size 2";
-            EDISizeConversion_LT."Creation Date" := WorkDate();
-            EDISizeConversion_LT."Vendor Item Category Code" := INPRICATLine_PT."Product Group Code Vendor";
-            EDISizeConversion_LT."BTE Item Category Code" := INPRICATLine_PT."Product Group Code BTE";
-            EDISizeConversion_LT."MODA Item Category Code" := INPRICATLine_PT."Product Group Code DTB";
-            EDISizeConversion_LT."EDI Partner Code" := Vendor_LT."BET FN EDI Partner Code";
+            BETFNEDISizeConversion.Init();
+            BETFNEDISizeConversion."Vendor No. internal" := Vendor."No.";
+            BETFNEDISizeConversion."Vendor Size Run" := BETFNINPRICATLine."Size 1";
+            BETFNEDISizeConversion."Vendor Size" := BETFNINPRICATLine."Size 2";
+            BETFNEDISizeConversion."Creation Date" := WorkDate();
+            BETFNEDISizeConversion."Vendor Item Category Code" := BETFNINPRICATLine."Product Group Code Vendor";
+            BETFNEDISizeConversion."BTE Item Category Code" := BETFNINPRICATLine."Product Group Code BTE";
+            BETFNEDISizeConversion."MODA Item Category Code" := BETFNINPRICATLine."Product Group Code DTB";
+            BETFNEDISizeConversion."EDI Partner Code" := Vendor."BET FN EDI Partner Code";
 
             if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() then
-                EDISizeConversion_LT."Item Category Code" := EDIItemCatConversion."Item Category Code"
+                BETFNEDISizeConversion."Item Category Code" := BETFNEDIItemCatConversion."Item Category Code"
             else
-                EDISizeConversion_LT."Item Category Code" := EDIItemCategoryConversion_LT."Item Category Code";
+                BETFNEDISizeConversion."Item Category Code" := BETFNEDIItemCategoryConversion."Item Category Code";
 
-            EDISizeConversion_LT.Insert();
+            BETFNEDISizeConversion.Insert();
 
             //Neue Größenkonvertierung angelegt und Fehlertext, da keine Konvertierung vorhanden
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."IN PRICAT No Size Conversion", '', INPRICATLine_PT.FieldCaption("Size 1"));
-            INPRICATLine_PT."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                BETFNEDIErrorCodesSetup."IN PRICAT No Size Conversion", '', BETFNINPRICATLine.FieldCaption("Size 1"));
+            BETFNINPRICATLine."Has Error" := true;
 
         end else begin
             SkipSizeConversionError := false;
 
             if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() then
-                OnBeforeThrowSizeConversionErrorEx(INPRICATLine_PT, EDISizeConversion_LT, EDIItemCatConversion, SkipSizeConversionError)
+                OnBeforeThrowSizeConversionErrorEx(BETFNINPRICATLine, BETFNEDISizeConversion, BETFNEDIItemCatConversion, SkipSizeConversionError)
             else
 #pragma warning disable AL0432            
-                OnBeforeThrowSizeConversionError(INPRICATLine_PT, EDISizeConversion_LT, EDIItemCategoryConversion_LT, SkipSizeConversionError);
+                this.
+#pragma warning disable AL0432
+                OnBeforeThrowSizeConversionError(BETFNINPRICATLine, BETFNEDISizeConversion, BETFNEDIItemCategoryConversion, SkipSizeConversionError);
 #pragma warning restore AL0432
 
             if not SkipSizeConversionError then
                 //Fehlertext, da Konvertierung nicht vorhanden
-                if (EDISizeConversion_LT."Size Run (internal)" = '') or
-                (EDISizeConversion_LT."Size (internal)" = '')
+                if (BETFNEDISizeConversion."Size Run (internal)" = '') or
+                (BETFNEDISizeConversion."Size (internal)" = '')
                 then begin
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                        EDIErrorCodesSetup_LT."IN PRICAT No Size Conversion", '', INPRICATLine_PT.FieldCaption("Size 1"));
-                    INPRICATLine_PT."Has Error" := true;
+                    BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                        BETFNEDIErrorCodesSetup."IN PRICAT No Size Conversion", '', BETFNINPRICATLine.FieldCaption("Size 1"));
+                    BETFNINPRICATLine."Has Error" := true;
                 end;
         end;
 
         if BETFNFeatureKeyManagement.IsCronusEDIFieldLengthEnabled() then
-            OnAfterCreateConversionsSizeConversationUpdated(INPRICATLine_PT, EDISizeConversion_LT, EDIItemCatConversion)
+            OnAfterCreateConversionsSizeConversationUpdated(BETFNINPRICATLine, BETFNEDISizeConversion, BETFNEDIItemCatConversion)
         else
 #pragma warning disable AL0432
-            OnAfterCreateConversionsSizeConversation(INPRICATLine_PT, EDISizeConversion_LT, EDIItemCategoryConversion_LT);
+            this.
+#pragma warning disable AL0432
+            OnAfterCreateConversionsSizeConversation(BETFNINPRICATLine, BETFNEDISizeConversion, BETFNEDIItemCategoryConversion);
 #pragma warning restore AL0432
 
-        INPRICATLine_PT."Size Run (internal)" := EDISizeConversion_LT."Size Run (internal)";
-        INPRICATLine_PT."Size (internal)" := EDISizeConversion_LT."Size (internal)";
+        BETFNINPRICATLine."Size Run (internal)" := BETFNEDISizeConversion."Size Run (internal)";
+        BETFNINPRICATLine."Size (internal)" := BETFNEDISizeConversion."Size (internal)";
 
         //Saisonkonvertierung
-        if not EDISeasonConversion_LT.Get(Vendor_LT."No.", INPRICATLine_PT.Season) then begin
-            EDISeasonConversion_LT.Init();
-            EDISeasonConversion_LT."Vendor No. internal" := Vendor_LT."No.";
-            EDISeasonConversion_LT."Vendor Season" := INPRICATLine_PT.Season;
-            EDISeasonConversion_LT."Creation Date" := WorkDate();
-            EDISeasonConversion_LT."EDI Partner Code" := Vendor_LT."BET FN EDI Partner Code";
-            EDISeasonConversion_LT.Insert();
+        if not BETFNEDISeasonConversion.Get(Vendor."No.", BETFNINPRICATLine.Season) then begin
+            BETFNEDISeasonConversion.Init();
+            BETFNEDISeasonConversion."Vendor No. internal" := Vendor."No.";
+            BETFNEDISeasonConversion."Vendor Season" := BETFNINPRICATLine.Season;
+            BETFNEDISeasonConversion."Creation Date" := WorkDate();
+            BETFNEDISeasonConversion."EDI Partner Code" := Vendor."BET FN EDI Partner Code";
+            BETFNEDISeasonConversion.Insert();
 
             //Neue Saisonkonvertierung angelegt und Fehlertext, da keine Konvertierung vorhanden
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."IN PRICAT No Season Conversion", '', INPRICATLine_PT.FieldCaption(Season));
-            INPRICATLine_PT."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                BETFNEDIErrorCodesSetup."IN PRICAT No Season Conversion", '', BETFNINPRICATLine.FieldCaption(Season));
+            BETFNINPRICATLine."Has Error" := true;
 
         end else
             //Fehlertext, da keine Konvertierung vorhanden
-            if EDISeasonConversion_LT."Season (internal)" = '' then begin
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                    EDIErrorCodesSetup_LT."IN PRICAT No Season Conversion", '', INPRICATLine_PT.FieldCaption(Season));
-                INPRICATLine_PT."Has Error" := true;
+            if BETFNEDISeasonConversion."Season (internal)" = '' then begin
+                BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                    BETFNEDIErrorCodesSetup."IN PRICAT No Season Conversion", '', BETFNINPRICATLine.FieldCaption(Season));
+                BETFNINPRICATLine."Has Error" := true;
             end;
 
 
-        INPRICATLine_PT."Season (internal)" := EDISeasonConversion_LT."Season (internal)";
+        BETFNINPRICATLine."Season (internal)" := BETFNEDISeasonConversion."Season (internal)";
 
         //Markenkonvertierung
-        if not EDIBrandConversion_LT.Get(Vendor_LT."No.", INPRICATLine_PT."Brand/Division") then begin
-            EDIBrandConversion_LT.Init();
-            EDIBrandConversion_LT."Vendor No. internal" := Vendor_LT."No.";
-            EDIBrandConversion_LT."Vendor Brand" := INPRICATLine_PT."Brand/Division";
-            EDIBrandConversion_LT."Creation Date" := WorkDate();
-            EDIBrandConversion_LT."EDI Partner Code" := Vendor_LT."BET FN EDI Partner Code";
-            EDIBrandConversion_LT.Insert();
+        if not BETFNEDIBrandConversion.Get(Vendor."No.", BETFNINPRICATLine."Brand/Division") then begin
+            BETFNEDIBrandConversion.Init();
+            BETFNEDIBrandConversion."Vendor No. internal" := Vendor."No.";
+            BETFNEDIBrandConversion."Vendor Brand" := BETFNINPRICATLine."Brand/Division";
+            BETFNEDIBrandConversion."Creation Date" := WorkDate();
+            BETFNEDIBrandConversion."EDI Partner Code" := Vendor."BET FN EDI Partner Code";
+            BETFNEDIBrandConversion.Insert();
 
             //Neue Markenkonvertierung angelegt und Fehlertext, da keine Konvertierung vorhanden
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."IN PRICAT No Brand Conversion", '', INPRICATLine_PT.FieldCaption("Brand/Division"));
-            INPRICATLine_PT."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                BETFNEDIErrorCodesSetup."IN PRICAT No Brand Conversion", '', BETFNINPRICATLine.FieldCaption("Brand/Division"));
+            BETFNINPRICATLine."Has Error" := true;
 
         end else
             //Fehlertext, da keine Konvertierung vorhanden
-            if EDIBrandConversion_LT."Brand (internal)" = '' then begin
-                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                    EDIErrorCodesSetup_LT."IN PRICAT No Brand Conversion", '', INPRICATLine_PT.FieldCaption("Brand/Division"));
-                INPRICATLine_PT."Has Error" := true;
+            if BETFNEDIBrandConversion."Brand (internal)" = '' then begin
+                BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                    BETFNEDIErrorCodesSetup."IN PRICAT No Brand Conversion", '', BETFNINPRICATLine.FieldCaption("Brand/Division"));
+                BETFNINPRICATLine."Has Error" := true;
             end;
 
 
-        INPRICATLine_PT."Brand (internal)" := EDIBrandConversion_LT."Brand (internal)";
+        BETFNINPRICATLine."Brand (internal)" := BETFNEDIBrandConversion."Brand (internal)";
 
-        exit(ErrorText_L);
+        exit(ErrorText);
     end;
 
-    procedure CalcGrossWeightInternal(var INPRICATLine_PT: Record "BET FN IN PRICAT Line")
+    procedure CalcGrossWeightInternal(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line")
     var
-        EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        DecimalBuffer_L: Decimal;
+        BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup";
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+        DecimalBuffer: Decimal;
     begin
         // Berechnet das interne Gewicht für den Artikel
-        EDIErrorCodesSetup_LT.Get();
+        BETFNEDIErrorCodesSetup.Get();
 
         //Überprüfen des Gewichts
-        if Evaluate(DecimalBuffer_L, EDIMgt_LC.ConvertEDIWeight(INPRICATLine_PT."Gross Weight")) and (DecimalBuffer_L >= 0) then
+        if Evaluate(DecimalBuffer, BETFNEDIMgt.ConvertEDIWeight(BETFNINPRICATLine."Gross Weight")) and (DecimalBuffer >= 0) then
             // Prüfen der Masseinheit des Gewichts ...
             // Wert muss KGM oder leer sein
             case true of
-                INPRICATLine_PT."Measuring Unit of Weights" in ['', 'KGM']:
-                    INPRICATLine_PT."Gross Weight (int.)" := DecimalBuffer_L;
-                INPRICATLine_PT."Measuring Unit of Weights" in ['GRM']:
-                    INPRICATLine_PT."Gross Weight (int.)" := DecimalBuffer_L / 1000;
+                BETFNINPRICATLine."Measuring Unit of Weights" in ['', 'KGM']:
+                    BETFNINPRICATLine."Gross Weight (int.)" := DecimalBuffer;
+                BETFNINPRICATLine."Measuring Unit of Weights" in ['GRM']:
+                    BETFNINPRICATLine."Gross Weight (int.)" := DecimalBuffer / 1000;
                 else begin
-                    INPRICATLine_PT."Has Error" := true;
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                        EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(TextInFieldIsNotValidErr, INPRICATLine_PT.FieldCaption("Measuring Unit of Weights")), INPRICATLine_PT.FieldCaption("Measuring Unit of Weights"));
+                    BETFNINPRICATLine."Has Error" := true;
+                    BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                        BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(this.TextInFieldIsNotValidErr, BETFNINPRICATLine.FieldCaption("Measuring Unit of Weights")), BETFNINPRICATLine.FieldCaption("Measuring Unit of Weights"));
                 end;
             end
         else begin
-            INPRICATLine_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                EDIErrorCodesSetup_LT."Default Error Code", StrSubstNo(TextInFieldIsNotValidErr, INPRICATLine_PT.FieldCaption("Gross Weight")), INPRICATLine_PT.FieldCaption("Gross Weight"));
+            BETFNINPRICATLine."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(this.TextInFieldIsNotValidErr, BETFNINPRICATLine.FieldCaption("Gross Weight")), BETFNINPRICATLine.FieldCaption("Gross Weight"));
         end;
     end;
 
-    procedure CheckEanItemVariantExists(var INPRICATLine_PT: Record "BET FN IN PRICAT Line") Result: Boolean
+    procedure CheckEanItemVariantExists(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line") Result: Boolean
     var
-        EAN2_LT: Record "BET FN EAN";
-        EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
-        Item_LT: Record Item;
-        ItemVariant_LT: Record "Item Variant";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        BETFNEAN2: Record "BET FN EAN";
+        BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeCheckEanItemVariantExists(INPRICATLine_PT, Result, IsHandled);
+        this.OnBeforeCheckEanItemVariantExists(BETFNINPRICATLine, Result, IsHandled);
         if IsHandled then
             exit(Result);
 
         // BEDAV MR CZ 01.10.15
 
-        EDIErrorCodesSetup_LT.Get();
+        BETFNEDIErrorCodesSetup.Get();
 
         //Prüfen, ob für gemappte Informationen eine Artikelvariante existiert und ob diese bereits eine EAN hat
-        if (INPRICATLine_PT."Size Run (internal)" <> '') and
-           (INPRICATLine_PT."Size (internal)" <> '') and
-           (INPRICATLine_PT."Colour (internal)" <> '') and
-           (INPRICATLine_PT."Vendor No." <> '')
+        if (BETFNINPRICATLine."Size Run (internal)" <> '') and
+           (BETFNINPRICATLine."Size (internal)" <> '') and
+           (BETFNINPRICATLine."Colour (internal)" <> '') and
+           (BETFNINPRICATLine."Vendor No." <> '')
         then begin
-            Item_LT.Reset();
-            Item_LT.SetCurrentKey("Vendor Item No.", "Vendor No.");
-            Item_LT.SetRange("Vendor No.", INPRICATLine_PT."Vendor No.");
-            Item_LT.SetRange("Vendor Item No.", INPRICATLine_PT."Vendor Item No. (internal)");
-            if Item_LT.FindFirst() then begin
+            Item.Reset();
+            Item.SetCurrentKey("Vendor Item No.", "Vendor No.");
+            Item.SetRange("Vendor No.", BETFNINPRICATLine."Vendor No.");
+            Item.SetRange("Vendor Item No.", BETFNINPRICATLine."Vendor Item No. (internal)");
+            if Item.FindFirst() then begin
 
-                INPRICATLine_PT."New Item Variant" := false;
+                BETFNINPRICATLine."New Item Variant" := false;
 
-                ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
-                ItemVariant_LT.SetRange("Item No.", Item_LT."No.");
-                ItemVariant_LT.SetRange("BET FN Size Run", INPRICATLine_PT."Size Run (internal)");
-                ItemVariant_LT.SetRange("BET FN Size", INPRICATLine_PT."Size (internal)");
-                ItemVariant_LT.SetRange("BET FN Colour", INPRICATLine_PT."Colour (internal)");
-                if ItemVariant_LT.FindFirst() then begin
-                    EAN2_LT.Reset();
-                    EAN2_LT.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure Code");
-                    EAN2_LT.SetFilter(Code, '<>%1', INPRICATLine_PT."EAN (internal)");
-                    EAN2_LT.SetRange("Item No.", Item_LT."No.");
-                    EAN2_LT.SetRange("Variant Code", ItemVariant_LT.Code);
-                    if (not EAN2_LT.IsEmpty()) then begin
-                        INPRICATLine_PT."Item No. (internal)" := ItemVariant_LT."Item No.";
-                        INPRICATLine_PT."Variant Code (internal)" := ItemVariant_LT.Code;
-                        INPRICATLine_PT."Has Error" := true;
-                        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
-                                                            EDIErrorCodesSetup_LT."IN PRICAT Item Variant Exist.", '', INPRICATLine_PT.FieldCaption(EAN));
+                ItemVariant.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
+                ItemVariant.SetRange("Item No.", Item."No.");
+                ItemVariant.SetRange("BET FN Size Run", BETFNINPRICATLine."Size Run (internal)");
+                ItemVariant.SetRange("BET FN Size", BETFNINPRICATLine."Size (internal)");
+                ItemVariant.SetRange("BET FN Colour", BETFNINPRICATLine."Colour (internal)");
+                if ItemVariant.FindFirst() then begin
+                    BETFNEAN2.Reset();
+                    BETFNEAN2.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure Code");
+                    BETFNEAN2.SetFilter(Code, '<>%1', BETFNINPRICATLine."EAN (internal)");
+                    BETFNEAN2.SetRange("Item No.", Item."No.");
+                    BETFNEAN2.SetRange("Variant Code", ItemVariant.Code);
+                    if (not BETFNEAN2.IsEmpty()) then begin
+                        BETFNINPRICATLine."Item No. (internal)" := ItemVariant."Item No.";
+                        BETFNINPRICATLine."Variant Code (internal)" := ItemVariant.Code;
+                        BETFNINPRICATLine."Has Error" := true;
+                        BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.",
+                                                            BETFNEDIErrorCodesSetup."IN PRICAT Item Variant Exist.", '', BETFNINPRICATLine.FieldCaption(EAN));
                         exit(false);
                     end;
                 end else
-                    INPRICATLine_PT."New Item Variant" := true;
+                    BETFNINPRICATLine."New Item Variant" := true;
 
             end else
-                INPRICATLine_PT."New Item Variant" := true;
+                BETFNINPRICATLine."New Item Variant" := true;
         end;
 
         exit(true);
@@ -1271,165 +1295,169 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     procedure ProcessBatchInPricat(var INPRICATHeader_PT: Record "BET FN IN PRICAT Header"; IgnoreErrorLines_P: Boolean; FileImport_P: Boolean)
     var
-        INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
-        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        BETFNINPRICATHeader: Record "BET FN IN PRICAT Header";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         HideDialog_L: Boolean;
         ProcessInPricatDocumentsLbl: Label 'Process IN PRICAT Documents: ';
     begin
         //Stapelverarbeitung für mehrere PRICAT-Köpfe
 
         if INPRICATHeader_PT.FindSet(true) then begin
-            Clear(DialogMgt_LC);
-            DialogMgt_LC.OpenDialog(INPRICATHeader_PT.Count(), ProcessInPricatDocumentsLbl);
+            Clear(BETFNDialogMgt);
+            BETFNDialogMgt.OpenDialog(INPRICATHeader_PT.Count(), ProcessInPricatDocumentsLbl);
 
-            HideDialog_L := HideDialog_G;
+            HideDialog_L := this.HideDialog;
 
             repeat
-                if not HideDialog_G then
-                    DialogMgt_LC.UpdateDialog(0);
+                if not this.HideDialog then
+                    BETFNDialogMgt.UpdateDialog(0);
 
-                SetHideDialog(true);
+                this.SetHideDialog(true);
 
-                INPRICATHeader_LT.Get(INPRICATHeader_PT."No.");
-                ProcessInPricat(INPRICATHeader_LT, IgnoreErrorLines_P, FileImport_P);
+                BETFNINPRICATHeader.Get(INPRICATHeader_PT."No.");
+                this.ProcessInPricat(BETFNINPRICATHeader, IgnoreErrorLines_P, FileImport_P);
 
-                SetHideDialog(HideDialog_L);
+                this.SetHideDialog(HideDialog_L);
             until INPRICATHeader_PT.Next() = 0;
 
-            if not HideDialog_G then
-                DialogMgt_LC.CloseDialog();
+            if not this.HideDialog then
+                BETFNDialogMgt.CloseDialog();
         end;
     end;
 
-    procedure ProcessInPricat(var INPRICATHeader_PT: Record "BET FN IN PRICAT Header"; IgnoreErrorLines_P: Boolean; FileImport_P: Boolean)
+    procedure ProcessInPricat(var BETFNINPRICATHeader: Record "BET FN IN PRICAT Header"; IgnoreErrorLines: Boolean; FileImport: Boolean)
     var
-        EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
-        INPRICATLine2_LT: Record "BET FN IN PRICAT Line";
-        INPRICATLine_LT: Record "BET FN IN PRICAT Line";
-        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
+        BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup";
+        BETFNINPRICATLine2: Record "BET FN IN PRICAT Line";
+        BETFNINPRICATLine: Record "BET FN IN PRICAT Line";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+        BETFNEDIPartnerMgt: Codeunit "BET FN EDI Partner Mgt";
         ProcessPricatLinesLbl: Label 'Process PRICAT-Lines';
-        ErrorText_L: Text;
+        ErrorText: Text;
     begin
         //Neue Funktion zur Verarbeitung einer IN Pricat
-        if not CheckINPRICAT(INPRICATHeader_PT) and
-           not IgnoreErrorLines_P
+        if not this.CheckINPRICAT(BETFNINPRICATHeader) and
+           not IgnoreErrorLines
         then
             exit;
 
-        EDIErrorCodesSetup_LT.Get();
+        BETFNEDIErrorCodesSetup.Get();
 
-        INPRICATLine_LT.Reset();
-        INPRICATLine_LT.SetRange("Document No.", INPRICATHeader_PT."No.");
-        INPRICATLine_LT.SetRange("Has Error", false);
-        INPRICATLine_LT.SetRange("No Process", false);
-        if INPRICATLine_LT.FindSet(true) then begin
+        BETFNINPRICATLine.Reset();
+        BETFNINPRICATLine.SetRange("Document No.", BETFNINPRICATHeader."No.");
+        BETFNINPRICATLine.SetRange("Has Error", false);
+        BETFNINPRICATLine.SetRange("No Process", false);
+        if BETFNINPRICATLine.FindSet(true) then begin
 
             //Prüfen, ob bei File-Import Pricat automatisch verarbeitet werden darf
-            if FileImport_P then
-                if not EDIPartnerMgt_LC.CheckEdiPartnerAdhocImport(Database::"BET FN IN PRICAT Line", INPRICATLine_LT."EDI Partner Code") then
+            if FileImport then
+                if not BETFNEDIPartnerMgt.CheckEdiPartnerAdhocImport(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."EDI Partner Code") then
                     exit;
 
-            if not HideDialog_G then
-                DialogMgt_LC.OpenDialog(INPRICATLine_LT.Count(), ProcessPricatLinesLbl);
+            if not this.HideDialog then
+                BETFNDialogMgt.OpenDialog(BETFNINPRICATLine.Count(), ProcessPricatLinesLbl);
             repeat
-                if not HideDialog_G then
-                    DialogMgt_LC.UpdateDialog(5);
+                if not this.HideDialog then
+                    BETFNDialogMgt.UpdateDialog(5);
 
-                if not ProcessInPricatLine(INPRICATLine_LT, ErrorText_L, FileImport_P) then begin
-                    INPRICATLine2_LT.Get(INPRICATLine_LT."Document No.", INPRICATLine_LT."Line No.");
-                    INPRICATLine2_LT."Has Error" := true;
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine2_LT."Document No.", INPRICATLine2_LT."Line No.",
-                                                        EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
-                    INPRICATLine2_LT.Modify();
+                if not this.ProcessInPricatLine(BETFNINPRICATLine, ErrorText, FileImport) then begin
+                    BETFNINPRICATLine2.Get(BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.");
+                    BETFNINPRICATLine2."Has Error" := true;
+                    BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine2."Document No.", BETFNINPRICATLine2."Line No.",
+                                                        BETFNEDIErrorCodesSetup."Default Error Code", ErrorText, '');
+                    BETFNINPRICATLine2.Modify();
                 end;
 
-            until INPRICATLine_LT.Next() = 0;
+            until BETFNINPRICATLine.Next() = 0;
 
-            if not HideDialog_G then
-                DialogMgt_LC.CloseDialog();
+            if not this.HideDialog then
+                BETFNDialogMgt.CloseDialog();
 
-            OnAfterInPricatProcessed(INPRICATHeader_PT);
+            this.OnAfterInPricatProcessed(BETFNINPRICATHeader);
         end;
 
         //Prüfen, ob Beleg keine Zeilen mehr enthält --> Archivieren...
-        INPRICATLine_LT.Reset();
-        INPRICATLine_LT.SetRange("Document No.", INPRICATHeader_PT."No.");
-        if INPRICATLine_LT.IsEmpty() then
-            INPRICATHeader_PT.Delete(true);
+        BETFNINPRICATLine.Reset();
+        BETFNINPRICATLine.SetRange("Document No.", BETFNINPRICATHeader."No.");
+        if BETFNINPRICATLine.IsEmpty() then
+            BETFNINPRICATHeader.Delete(true);
     end;
 
-    procedure ProcessInPricatLine(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var ErrorText_P: Text; FileImport_P: Boolean): Boolean
+    procedure ProcessInPricatLine(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; var ErrorText: Text; FileImport: Boolean): Boolean
     var
-        INPRICATLine2_LT: Record "BET FN IN PRICAT Line";
-        INPRICATLine_LT: Record "BET FN IN PRICAT Line";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        BETFNINPRICATLine2: Record "BET FN IN PRICAT Line";
+        BETFNINPRICATLine: Record "BET FN IN PRICAT Line";
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
         IsHandled: Boolean;
     begin
-        Clear(ErrorText_P);
+        Clear(ErrorText);
 
         // Check for errors on the line...
-        if not CheckEanItemVariantExists(INPRICATLine_PT) then begin
+        if not this.CheckEanItemVariantExists(INPRICATLine_PT) then begin
             INPRICATLine_PT.Modify();
             exit(false);
         end;
 
         // Processing includes commit!
-        if not EDIMgt_LC.StartEdiProcessMgt(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.", FileImport_P, HideDialog_G) then begin
-            ErrorText_P := GetLastErrorText();
+        if not BETFNEDIMgt.StartEdiProcessMgt(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.", FileImport, this.HideDialog) then begin
+            ErrorText := GetLastErrorText();
             exit(false);
         end;
 
         INPRICATLine_PT.Get(INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.");
 
         IsHandled := false;
-        OnProcessInPricatLineOnBeforeDeleteINPRICATLLines2(INPRICATLine_LT, ErrorText_P, FileImport_P, IsHandled);
+        this.OnProcessInPricatLineOnBeforeDeleteINPRICATLLines2(BETFNINPRICATLine, ErrorText, FileImport, IsHandled);
         if not IsHandled then
-            OnProcessInPricatLineOnBeforeDeleteINPRICATLLines(INPRICATLine_LT, IsHandled);
+#pragma warning disable AL0432
+            this.
+#pragma warning disable AL0432
+            OnProcessInPricatLineOnBeforeDeleteINPRICATLLines(BETFNINPRICATLine, IsHandled);
+#pragma warning restore AL0432
         if not IsHandled then begin
-            INPRICATLine_LT.Reset();
-            INPRICATLine_LT.SetCurrentKey("EAN (internal)", "GLN Vendor", "GLN Customer");
-            INPRICATLine_LT.SetRange("GLN Customer", INPRICATLine_PT."GLN Customer");
-            INPRICATLine_LT.SetRange("GLN Vendor", INPRICATLine_PT."GLN Vendor");
-            INPRICATLine_LT.SetRange("EAN (internal)", INPRICATLine_PT."EAN (internal)");
+            BETFNINPRICATLine.Reset();
+            BETFNINPRICATLine.SetCurrentKey("EAN (internal)", "GLN Vendor", "GLN Customer");
+            BETFNINPRICATLine.SetRange("GLN Customer", INPRICATLine_PT."GLN Customer");
+            BETFNINPRICATLine.SetRange("GLN Vendor", INPRICATLine_PT."GLN Vendor");
+            BETFNINPRICATLine.SetRange("EAN (internal)", INPRICATLine_PT."EAN (internal)");
 
-            if not INPRICATLine_LT.FindSet(true) then
+            if not BETFNINPRICATLine.FindSet(true) then
                 exit(true);
 
             repeat
-                INPRICATLine2_LT := INPRICATLine_LT;
+                BETFNINPRICATLine2 := BETFNINPRICATLine;
 
                 // the current line has already been adjusted in processing
-                if (INPRICATLine2_LT."Document No." <> INPRICATLine_PT."Document No.") or (INPRICATLine2_LT."Line No." <> INPRICATLine_PT."Line No.") then begin
-                    INPRICATLine2_LT."Item No. (internal)" := INPRICATLine_PT."Item No. (internal)";
-                    INPRICATLine2_LT."Variant Code (internal)" := INPRICATLine_PT."Variant Code (internal)";
-                    INPRICATLine2_LT."EAN created" := INPRICATLine_PT."EAN created";
-                    INPRICATLine2_LT."EAN Creation Date" := INPRICATLine_PT."EAN Creation Date";
-                    INPRICATLine2_LT."EAN Creation Time" := INPRICATLine_PT."EAN Creation Time";
-                    INPRICATLine2_LT.Modify();
+                if (BETFNINPRICATLine2."Document No." <> INPRICATLine_PT."Document No.") or (BETFNINPRICATLine2."Line No." <> INPRICATLine_PT."Line No.") then begin
+                    BETFNINPRICATLine2."Item No. (internal)" := INPRICATLine_PT."Item No. (internal)";
+                    BETFNINPRICATLine2."Variant Code (internal)" := INPRICATLine_PT."Variant Code (internal)";
+                    BETFNINPRICATLine2."EAN created" := INPRICATLine_PT."EAN created";
+                    BETFNINPRICATLine2."EAN Creation Date" := INPRICATLine_PT."EAN Creation Date";
+                    BETFNINPRICATLine2."EAN Creation Time" := INPRICATLine_PT."EAN Creation Time";
+                    BETFNINPRICATLine2.Modify();
                 end;
 
-                INPRICATLine2_LT.Delete(true);
-            until INPRICATLine_LT.Next() = 0;
+                BETFNINPRICATLine2.Delete(true);
+            until BETFNINPRICATLine.Next() = 0;
         end;
 
         exit(true);
     end;
 
-    procedure ProcessINPricatLineForItem(var INPRICATLine_PT: Record "BET FN IN PRICAT Line")
+    procedure ProcessINPricatLineForItem(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line")
     var
-        EDISetup_LT: Record "BET FN EDI Setup";
-        CurrExchangeRate_LT: Record "Currency Exchange Rate";
-        GLSetup_LT: Record "General Ledger Setup";
-        Item_LT: Record Item;
-        ItemCategory_LT: Record "Item Category";
-        TempPurchaseLine_LTT: Record "Purchase Line" temporary;
-        Vendor_LT: Record Vendor;
-        CreateItemsFromOrder_LC: Codeunit "BET FN Create Items From Order";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        CurrencyExchangeRate: Record "Currency Exchange Rate";
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        Item: Record Item;
+        ItemCategory: Record "Item Category";
+        TempPurchaseLine: Record "Purchase Line" temporary;
+        Vendor: Record Vendor;
+        BETFNCreateItemsFromOrder: Codeunit "BET FN Create Items From Order";
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        CodeBuffer_L: Code[10];
+        CodeBuffer: Code[10];
         IsNotValidErr: Label 'is not valid';
         MultipleItemsErr: Label 'There are multiple items for %1 %2 %3 %4.', Comment = '%1 %2 %3 %4';
         IsHandled: Boolean;
@@ -1437,352 +1465,357 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         //Neue Funktion zur Verarbeitung der EDI Journal Line
 
-        if INPRICATLine_PT."EAN existing" then begin
+        if BETFNINPRICATLine."EAN existing" then begin
             //Updatefkt. für Artikel- und zugerordnete Artikelinformationen..
-            UpdateItemInformation(INPRICATLine_PT);
-            OnAfterUpdateItemInformation(INPRICATLine_PT)
+            this.
+            //Updatefkt. für Artikel- und zugerordnete Artikelinformationen..
+            UpdateItemInformation(BETFNINPRICATLine);
+            OnAfterUpdateItemInformation(BETFNINPRICATLine)
         end else begin
-            OnBeforeProcessInPricatLineForItemCheckCreateMasterData(INPRICATLine_PT, IsHandled);
+            this.OnBeforeProcessInPricatLineForItemCheckCreateMasterData(BETFNINPRICATLine, IsHandled);
             if IsHandled then
                 exit;
 
             //Prüfen, ob Stammdaten angelegt werden dürfen
-            EDISetup_LT.Get();
-            if not EDISetup_LT."Create Master Data" then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("Create Master Data"));
+            BETFNEDISetup.Get();
+            if not BETFNEDISetup."Create Master Data" then
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("Create Master Data"));
 
-            Item_LT.Reset();
-            Item_LT.SetCurrentKey("Vendor Item No.", "Vendor No.");
-            Item_LT.SetFilter("Vendor Item No.", '%1', '@' + INPRICATLine_PT."Vendor Item No. (internal)"); // #30470
-            Item_LT.SetRange("Vendor No.", INPRICATLine_PT."Vendor No.");
+            Item.Reset();
+            Item.SetCurrentKey("Vendor Item No.", "Vendor No.");
+            Item.SetFilter("Vendor Item No.", '%1', '@' + BETFNINPRICATLine."Vendor Item No. (internal)"); // #30470
+            Item.SetRange("Vendor No.", BETFNINPRICATLine."Vendor No.");
 
-            if Item_LT.FindSet() then begin
-                if Item_LT.Next() <> 0 then
-                    Error(MultipleItemsErr, INPRICATLine_PT.FieldCaption("Vendor No."), INPRICATLine_PT."Vendor No.",
-                      INPRICATLine_PT.FieldCaption("Vendor Item No. (internal)"), INPRICATLine_PT."Vendor Item No. (internal)")
+            if Item.FindSet() then begin
+                if Item.Next() <> 0 then
+                    Error(MultipleItemsErr, BETFNINPRICATLine.FieldCaption("Vendor No."), BETFNINPRICATLine."Vendor No.",
+                      BETFNINPRICATLine.FieldCaption("Vendor Item No. (internal)"), BETFNINPRICATLine."Vendor Item No. (internal)")
             end else begin
-                TempPurchaseLine_LTT.Init();
-                TempPurchaseLine_LTT.Type := TempPurchaseLine_LTT.Type::Item;
-                if INPRICATLine_PT."Item No. (internal)" <> '' then
-                    TempPurchaseLine_LTT."No." := INPRICATLine_PT."Item No. (internal)";
-                TempPurchaseLine_LTT."Document Type" := TempPurchaseLine_LTT."Document Type"::Order;
+                TempPurchaseLine.Init();
+                TempPurchaseLine.Type := TempPurchaseLine.Type::Item;
+                if BETFNINPRICATLine."Item No. (internal)" <> '' then
+                    TempPurchaseLine."No." := BETFNINPRICATLine."Item No. (internal)";
+                TempPurchaseLine."Document Type" := TempPurchaseLine."Document Type"::Order;
 
-                TempPurchaseLine_LTT."Vendor Item No." := INPRICATLine_PT."Vendor Item No. (internal)";
-                TempPurchaseLine_LTT.Description := CopyStr(INPRICATLine_PT."Vendor Item Description", 1, 100);
-                TempPurchaseLine_LTT."Buy-from Vendor No." := INPRICATLine_PT."Vendor No.";
+                TempPurchaseLine."Vendor Item No." := BETFNINPRICATLine."Vendor Item No. (internal)";
+                TempPurchaseLine.Description := CopyStr(BETFNINPRICATLine."Vendor Item Description", 1, 100);
+                TempPurchaseLine."Buy-from Vendor No." := BETFNINPRICATLine."Vendor No.";
 
-                TempPurchaseLine_LTT."BET FN Season" := INPRICATLine_PT."Season (internal)";
-                TempPurchaseLine_LTT."Direct Unit Cost" := INPRICATLine_PT."Catalog Price Purchase (int.)";
+                TempPurchaseLine."BET FN Season" := BETFNINPRICATLine."Season (internal)";
+                TempPurchaseLine."Direct Unit Cost" := BETFNINPRICATLine."Catalog Price Purchase (int.)";
 
-                CodeBuffer_L := EDIMgt_LC.GetCurrency(INPRICATLine_PT."Currency Code (Purch.)");
-                if CodeBuffer_L = '' then
-                    INPRICATLine_PT.FieldError("Currency Code (Purch.)", IsNotValidErr);
+                CodeBuffer := BETFNEDIMgt.GetCurrency(BETFNINPRICATLine."Currency Code (Purch.)");
+                if CodeBuffer = '' then
+                    BETFNINPRICATLine.FieldError("Currency Code (Purch.)", IsNotValidErr);
 
-                GLSetup_LT.Get();
-                if CodeBuffer_L <> GLSetup_LT."LCY Code" then
-                    TempPurchaseLine_LTT."Unit Cost (LCY)" := CurrExchangeRate_LT.ExchangeAmtFCYToLCY(WorkDate(), CodeBuffer_L,
-                      INPRICATLine_PT."Catalog Price Purchase (int.)", CurrExchangeRate_LT.ExchangeRate(WorkDate(), CodeBuffer_L))
+                GeneralLedgerSetup.Get();
+                if CodeBuffer <> GeneralLedgerSetup."LCY Code" then
+                    TempPurchaseLine."Unit Cost (LCY)" := CurrencyExchangeRate.ExchangeAmtFCYToLCY(WorkDate(), CodeBuffer,
+                      BETFNINPRICATLine."Catalog Price Purchase (int.)", CurrencyExchangeRate.ExchangeRate(WorkDate(), CodeBuffer))
                 else
-                    TempPurchaseLine_LTT."Unit Cost (LCY)" := INPRICATLine_PT."Catalog Price Purchase (int.)";
+                    TempPurchaseLine."Unit Cost (LCY)" := BETFNINPRICATLine."Catalog Price Purchase (int.)";
 
-                TempPurchaseLine_LTT."BET FN Gross Sales Price LCY" := INPRICATLine_PT."Suggested Retail Price (int.)";
-                TempPurchaseLine_LTT."BET FN Label Price LCY" := INPRICATLine_PT."Suggested Retail Price (int.)";
+                TempPurchaseLine."BET FN Gross Sales Price LCY" := BETFNINPRICATLine."Suggested Retail Price (int.)";
+                TempPurchaseLine."BET FN Label Price LCY" := BETFNINPRICATLine."Suggested Retail Price (int.)";
 
-                ItemCategory_LT.Get(INPRICATLine_PT."Item Category (internal)");
-                TempPurchaseLine_LTT."BET FN Identification Nos Type" := ItemCategory_LT."BET FN Def Ident No Type";
-                TempPurchaseLine_LTT."Item Category Code" := INPRICATLine_PT."Item Category (internal)";
-                TempPurchaseLine_LTT."BET FN Brand" := INPRICATLine_PT."Brand (internal)";
-                TempPurchaseLine_LTT."BET FN Division" := ItemCategory_LT."BET FN Division";
-                TempPurchaseLine_LTT."BET FN Main Waregroup" := ItemCategory_LT."BET FN Main Waregroup";
-                TempPurchaseLine_LTT."BET FN Label Type" := ItemCategory_LT."BET FN Def Label Type";
-                //PurchaseLineTemp_LT."Product Group Code" := INPRICATLine_PT."Product Group Code (internal)";  // beterna CLI 09.12.2018
+                ItemCategory.Get(BETFNINPRICATLine."Item Category (internal)");
+                TempPurchaseLine."BET FN Identification Nos Type" := ItemCategory."BET FN Def Ident No Type";
+                TempPurchaseLine."Item Category Code" := BETFNINPRICATLine."Item Category (internal)";
+                TempPurchaseLine."BET FN Brand" := BETFNINPRICATLine."Brand (internal)";
+                TempPurchaseLine."BET FN Division" := ItemCategory."BET FN Division";
+                TempPurchaseLine."BET FN Main Waregroup" := ItemCategory."BET FN Main Waregroup";
+                TempPurchaseLine."BET FN Label Type" := ItemCategory."BET FN Def Label Type";
 
-                TempPurchaseLine_LTT."BET FN Vendor Colour Code" := INPRICATLine_PT."Vendor Colour (int.)";
-                TempPurchaseLine_LTT."BET FN Vendor Colour Desc" := INPRICATLine_PT."Colour Description (int.)";
+                TempPurchaseLine."BET FN Vendor Colour Code" := BETFNINPRICATLine."Vendor Colour (int.)";
+                TempPurchaseLine."BET FN Vendor Colour Desc" := BETFNINPRICATLine."Colour Description (int.)";
 
-                TempPurchaseLine_LTT."BET FN Colour" := INPRICATLine_PT."Colour (internal)";
-                TempPurchaseLine_LTT."BET FN Colour Description" := INPRICATLine_PT."Colour Description (int.)";
-                TempPurchaseLine_LTT."BET FN Size Run" := INPRICATLine_PT."Size Run (internal)";
+                TempPurchaseLine."BET FN Colour" := BETFNINPRICATLine."Colour (internal)";
+                TempPurchaseLine."BET FN Colour Description" := BETFNINPRICATLine."Colour Description (int.)";
+                TempPurchaseLine."BET FN Size Run" := BETFNINPRICATLine."Size Run (internal)";
 
-                Vendor_LT.Get(INPRICATLine_PT."Vendor No.");
-                TempPurchaseLine_LTT."BET FN Retail Consignment Type" := Vendor_LT."BET FN Retail Consignment Type";
+                Vendor.Get(BETFNINPRICATLine."Vendor No.");
+                TempPurchaseLine."BET FN Retail Consignment Type" := Vendor."BET FN Retail Consignment Type";
 
-                OnBeforeProcessINPricatLineForItemCreateItemFromOrderLine(INPRICATLine_PT, TempPurchaseLine_LTT, Vendor_LT);
+                this.OnBeforeProcessINPricatLineForItemCreateItemFromOrderLine(BETFNINPRICATLine, TempPurchaseLine, Vendor);
 
-                CreateItemsFromOrder_LC.SetCalledFromEDI(true);
-                CreateItemsFromOrder_LC.CreateItemFromOrderLine(TempPurchaseLine_LTT);
+                BETFNCreateItemsFromOrder.SetCalledFromEDI(true);
+                BETFNCreateItemsFromOrder.CreateItemFromOrderLine(TempPurchaseLine);
 
-                Item_LT.Get(TempPurchaseLine_LTT."No.");
-                Item_LT."BET FN Created From IN PRICAT" := true;
+                Item.Get(TempPurchaseLine."No.");
+                Item."BET FN Created From IN PRICAT" := true;
 
-                Item_LT."Gross Weight" := INPRICATLine_PT."Gross Weight (int.)";
-                Item_LT."Net Weight" := INPRICATLine_PT."Gross Weight (int.)";
+                Item."Gross Weight" := BETFNINPRICATLine."Gross Weight (int.)";
+                Item."Net Weight" := BETFNINPRICATLine."Gross Weight (int.)";
 
-                Item_LT."Country/Region of Origin Code" := INPRICATLine_PT."Country of Origin Code (int.)";
-                Item_LT."Tariff No." := INPRICATLine_PT."Tariff No.";
+                Item."Country/Region of Origin Code" := BETFNINPRICATLine."Country of Origin Code (int.)";
+                Item."Tariff No." := BETFNINPRICATLine."Tariff No.";
 
-                Item_LT.Modify();
-                OnAfterProcessInPricatLineForItemItemModify(INPRICATLine_PT, Item_LT, Vendor_LT);
+                Item.Modify();
+                this.OnAfterProcessInPricatLineForItemItemModify(BETFNINPRICATLine, Item, Vendor);
             end;
 
-            INPRICATLine_PT."Item No. (internal)" := Item_LT."No.";
+            BETFNINPRICATLine."Item No. (internal)" := Item."No.";
 
-            FillAssocTables(INPRICATLine_PT, Item_LT);
-            INPRICATLine_PT.Modify();
+            this.FillAssocTables(BETFNINPRICATLine, Item);
+            BETFNINPRICATLine.Modify();
 
-            Item_LT.Get(Item_LT."No.");
-            Item_LT.Validate("BET FN Model Status", Item_LT."BET FN Model Status"::Preparation);
-            Item_LT.Modify();
-            OnAfterProcessINPricatLineForItem(INPRICATLine_PT, Item_LT);
+            Item.Get(Item."No.");
+            Item.Validate("BET FN Model Status", Item."BET FN Model Status"::Preparation);
+            Item.Modify();
+            this.OnAfterProcessINPricatLineForItem(BETFNINPRICATLine, Item);
         end;
-        OnAfterProcessINPricatLineForItem2(INPRICATLine_PT);
+        this.OnAfterProcessINPricatLineForItem2(BETFNINPRICATLine);
     end;
 
-    procedure FillAssocTables(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; Item_PT: Record Item)
+    procedure FillAssocTables(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; Item: Record Item)
     var
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        EAN_LT: Record "BET FN EAN";
-        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
-        SizeRunsTotal_LT: Record "BET FN Size Runs Total";
-        VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
-        Vendor_LT: Record Vendor;
-        CreateVariants_LC: Codeunit "BET FN Create Vrnts And More";
-        CodeBuffer_L: Code[10];
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNEAN: Record "BET FN EAN";
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+        BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
+        BETFNVendorColoursAssigned: Record "BET FN Vendor Colours Assigned";
+        Vendor: Record Vendor;
+        BETFNCreateVrntsAndMore: Codeunit "BET FN Create Vrnts And More";
+        CodeBuffer: Code[10];
         SkipEanInsert: Boolean;
     begin
         //Neue Funktion für EAN-Anlage
-        EAN_LT.Init();
-        EAN_LT.Code := INPRICATLine_PT."EAN (internal)";
-        EAN_LT."Item No." := Item_PT."No.";
-        EAN_LT."Vendor No." := Item_PT."Vendor No.";
+        BETFNEAN.Init();
+        BETFNEAN.Code := BETFNINPRICATLine."EAN (internal)";
+        BETFNEAN."Item No." := Item."No.";
+        BETFNEAN."Vendor No." := Item."Vendor No.";
 
-        EAN_LT."Size Run" := INPRICATLine_PT."Size Run (internal)";
-        EAN_LT.Size := INPRICATLine_PT."Size (internal)";
-        EAN_LT."Colour Code" := INPRICATLine_PT."Colour (internal)";
-        EAN_LT."Vendor Colour" := INPRICATLine_PT."Vendor Colour (int.)";
+        BETFNEAN."Size Run" := BETFNINPRICATLine."Size Run (internal)";
+        BETFNEAN.Size := BETFNINPRICATLine."Size (internal)";
+        BETFNEAN."Colour Code" := BETFNINPRICATLine."Colour (internal)";
+        BETFNEAN."Vendor Colour" := BETFNINPRICATLine."Vendor Colour (int.)";
 #pragma warning disable AL0432
 #pragma warning disable AA0139
-        EAN_LT."Vendor Item No." := INPRICATLine_PT."Vendor Item No. (internal)";
+        BETFNEAN."Vendor Item No." := BETFNINPRICATLine."Vendor Item No. (internal)";
 #pragma warning restore AA0139
 #pragma warning restore AL0432
-        EAN_LT."Vendor Item No. 50" := INPRICATLine_PT."Vendor Item No. (internal)";
-        EAN_LT.Description := CopyStr(INPRICATLine_PT."Vendor Item Description", 1, 30);
-        EAN_LT."Vendor Size Run" := INPRICATLine_PT."Size 1";
-        EAN_LT."Vendor Size" := INPRICATLine_PT."Size 2";
-        EAN_LT."Document No." := INPRICATLine_PT."Catalog Document No.";
+        BETFNEAN."Vendor Item No. 50" := BETFNINPRICATLine."Vendor Item No. (internal)";
+        BETFNEAN.Description := CopyStr(BETFNINPRICATLine."Vendor Item Description", 1, 30);
+        BETFNEAN."Vendor Size Run" := BETFNINPRICATLine."Size 1";
+        BETFNEAN."Vendor Size" := BETFNINPRICATLine."Size 2";
+        BETFNEAN."Document No." := BETFNINPRICATLine."Catalog Document No.";
 
-        EAN_LT."First Possible Order Date" := INPRICATLine_PT."First Poss. Order Date (int.)";
-        EAN_LT."Last Possible Order Date" := INPRICATLine_PT."Last Poss. Order Date (int.)";
-        EAN_LT."Earliest Shipment Date" := INPRICATLine_PT."Earliest Delivery Date (int.)";
-        EAN_LT."Latest Shipment Date" := INPRICATLine_PT."Latest Delivery Date (int.)";
+        BETFNEAN."First Possible Order Date" := BETFNINPRICATLine."First Poss. Order Date (int.)";
+        BETFNEAN."Last Possible Order Date" := BETFNINPRICATLine."Last Poss. Order Date (int.)";
+        BETFNEAN."Earliest Shipment Date" := BETFNINPRICATLine."Earliest Delivery Date (int.)";
+        BETFNEAN."Latest Shipment Date" := BETFNINPRICATLine."Latest Delivery Date (int.)";
 
-        EAN_LT.Season := Item_PT."BET FN Season";
-        EAN_LT."Item Category Code" := Item_PT."Item Category Code";
-        //EAN_LT."Product Group Code" := Item_PT."Product Group Code";  // beterna CLI 09.12.2018
-        EAN_LT.Brand := Item_PT."BET FN Brand";
-        EAN_LT."Label Type" := Item_PT."BET FN Label Type";
-        EAN_LT."Unit of Measure Code" := Item_PT."Base Unit of Measure";
+        BETFNEAN.Season := Item."BET FN Season";
+        BETFNEAN."Item Category Code" := Item."Item Category Code";
+        BETFNEAN.Brand := Item."BET FN Brand";
+        BETFNEAN."Label Type" := Item."BET FN Label Type";
+        BETFNEAN."Unit of Measure Code" := Item."Base Unit of Measure";
 
-        EAN_LT."From EDI Import" := true;
+        BETFNEAN."From EDI Import" := true;
 
-        if not ColoursAssigned_LT.Get(Item_PT."No.", INPRICATLine_PT."Colour (internal)") then begin
-            OnAfterFillAssocTablesGetColoursAssigned(INPRICATLine_PT, Item_PT, ColoursAssigned_LT);
-            ColoursAssigned_LT.Init();
-            ColoursAssigned_LT.Validate("Item No.", Item_PT."No.");
-            ColoursAssigned_LT."Colour Code" := INPRICATLine_PT."Colour (internal)";
-            ColoursAssigned_LT."Colour Description" := INPRICATLine_PT."Colour Description (int.)";
-            OnBeforeInsertColourAssigned(INPRICATLine_PT, Item_PT, ColoursAssigned_LT);
-            ColoursAssigned_LT.Insert();
+        if not BETFNColoursAssigned.Get(Item."No.", BETFNINPRICATLine."Colour (internal)") then begin
+            this.OnAfterFillAssocTablesGetColoursAssigned(BETFNINPRICATLine, Item, BETFNColoursAssigned);
+            BETFNColoursAssigned.Init();
+            BETFNColoursAssigned.Validate("Item No.", Item."No.");
+            BETFNColoursAssigned."Colour Code" := BETFNINPRICATLine."Colour (internal)";
+            BETFNColoursAssigned."Colour Description" := BETFNINPRICATLine."Colour Description (int.)";
+            this.OnBeforeInsertColourAssigned(BETFNINPRICATLine, Item, BETFNColoursAssigned);
+            BETFNColoursAssigned.Insert();
         end;
-        OnAfterInsertColoursAssigned(INPRICATLine_PT, Item_PT, ColoursAssigned_LT);
+        this.OnAfterInsertColoursAssigned(BETFNINPRICATLine, Item, BETFNColoursAssigned);
 
-        Vendor_LT.Get(INPRICATLine_PT."Vendor No.");
-        Vendor_LT.TestField("BET FN Use Vendor Colours");
-        if not VendorColoursAssigned_LT.Get(INPRICATLine_PT."Item No. (internal)", INPRICATLine_PT."Colour (internal)", INPRICATLine_PT."Vendor No.", INPRICATLine_PT."Vendor Colour (int.)") then begin
-            VendorColoursAssigned_LT.Init();
-            VendorColoursAssigned_LT."Item No." := INPRICATLine_PT."Item No. (internal)";
-            VendorColoursAssigned_LT."Colour Code" := INPRICATLine_PT."Colour (internal)";
-            VendorColoursAssigned_LT."Vendor No." := INPRICATLine_PT."Vendor No.";
-            VendorColoursAssigned_LT."Vendor Colour Code" := INPRICATLine_PT."Vendor Colour (int.)";
-            VendorColoursAssigned_LT."Vendor Colour Description" := INPRICATLine_PT."Colour Description (int.)";
-            VendorColoursAssigned_LT."Colour Description" := ColoursAssigned_LT."Colour Description";
-            VendorColoursAssigned_LT."Statistic Colour Code" := '';
-            VendorColoursAssigned_LT.Insert();
+        Vendor.Get(BETFNINPRICATLine."Vendor No.");
+        Vendor.TestField("BET FN Use Vendor Colours");
+        if not BETFNVendorColoursAssigned.Get(BETFNINPRICATLine."Item No. (internal)", BETFNINPRICATLine."Colour (internal)", BETFNINPRICATLine."Vendor No.", BETFNINPRICATLine."Vendor Colour (int.)") then begin
+            BETFNVendorColoursAssigned.Init();
+            BETFNVendorColoursAssigned."Item No." := BETFNINPRICATLine."Item No. (internal)";
+            BETFNVendorColoursAssigned."Colour Code" := BETFNINPRICATLine."Colour (internal)";
+            BETFNVendorColoursAssigned."Vendor No." := BETFNINPRICATLine."Vendor No.";
+            BETFNVendorColoursAssigned."Vendor Colour Code" := BETFNINPRICATLine."Vendor Colour (int.)";
+            BETFNVendorColoursAssigned."Vendor Colour Description" := BETFNINPRICATLine."Colour Description (int.)";
+            BETFNVendorColoursAssigned."Colour Description" := BETFNColoursAssigned."Colour Description";
+            BETFNVendorColoursAssigned."Statistic Colour Code" := '';
+            BETFNVendorColoursAssigned.Insert();
         end;
 
-        UpdateItemColourAssignedSeason(INPRICATLine_PT);
+        this.UpdateItemColourAssignedSeason(BETFNINPRICATLine);
 
-        if not SizeRunsAssigned_LT.Get(INPRICATLine_PT."Size Run (internal)", Item_PT."No.") then begin
-            SizeRunsTotal_LT.Get(INPRICATLine_PT."Size Run (internal)");
-            SizeRunsAssigned_LT.Init();
-            SizeRunsAssigned_LT."Size Run" := INPRICATLine_PT."Size Run (internal)";
-            SizeRunsAssigned_LT."Item No." := Item_PT."No.";
-            SizeRunsAssigned_LT.Description := SizeRunsTotal_LT.Description;
-            SizeRunsAssigned_LT.Insert();
+        if not BETFNSizeRunsAssigned.Get(BETFNINPRICATLine."Size Run (internal)", Item."No.") then begin
+            BETFNSizeRunsTotal.Get(BETFNINPRICATLine."Size Run (internal)");
+            BETFNSizeRunsAssigned.Init();
+            BETFNSizeRunsAssigned."Size Run" := BETFNINPRICATLine."Size Run (internal)";
+            BETFNSizeRunsAssigned."Item No." := Item."No.";
+            BETFNSizeRunsAssigned.Description := BETFNSizeRunsTotal.Description;
+            BETFNSizeRunsAssigned.Insert();
         end;
 
         //es muss unter Umständen erst die Farbe in der Colours Assigned angelegt werden,
         //bevor geprüft werden kann ob die Variante bereits existiert....
-        CodeBuffer_L := CreateVariants_LC.CreateNewVariant(INPRICATLine_PT."Item No. (internal)", INPRICATLine_PT."Colour (internal)", INPRICATLine_PT."Size Run (internal)", INPRICATLine_PT."Size (internal)");
+        CodeBuffer := BETFNCreateVrntsAndMore.CreateNewVariant(BETFNINPRICATLine."Item No. (internal)", BETFNINPRICATLine."Colour (internal)", BETFNINPRICATLine."Size Run (internal)", BETFNINPRICATLine."Size (internal)");
 
-        EAN_LT."Variant Code" := CodeBuffer_L;
+        BETFNEAN."Variant Code" := CodeBuffer;
 
         SkipEanInsert := false;
-        OnBeforeFillAssocTablesInsertEAN(INPRICATLine_PT, EAN_LT, SkipEanInsert);
+        this.OnBeforeFillAssocTablesInsertEAN(BETFNINPRICATLine, BETFNEAN, SkipEanInsert);
         if not SkipEanInsert then begin
-            EAN_LT.Insert(true);
-            INPRICATLine_PT."EAN created" := true;
-            INPRICATLine_PT."EAN Creation Date" := WorkDate();
-            INPRICATLine_PT."EAN Creation Time" := Time();
+            BETFNEAN.Insert(true);
+            BETFNINPRICATLine."EAN created" := true;
+            BETFNINPRICATLine."EAN Creation Date" := WorkDate();
+            BETFNINPRICATLine."EAN Creation Time" := Time();
         end;
-        INPRICATLine_PT."Variant Code (internal)" := EAN_LT."Variant Code";
+        BETFNINPRICATLine."Variant Code (internal)" := BETFNEAN."Variant Code";
 
-        OnAfterCreateVariant(INPRICATLine_PT);
+        this.OnAfterCreateVariant(BETFNINPRICATLine);
         //Funktion zur Anlage von VK-Preisen zu implementieren
-        UpdatePriceTables(INPRICATLine_PT);
+        this.
+        //Funktion zur Anlage von VK-Preisen zu implementieren
+        UpdatePriceTables(BETFNINPRICATLine);
     end;
 
-    procedure UpdateItemColourAssignedSeason(var INPRICATLine_PT: Record "BET FN IN PRICAT Line")
+    procedure UpdateItemColourAssignedSeason(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line")
     var
-        EDISetup_LT: Record "BET FN EDI Setup";
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        SeasonColour_LT: Record "BET FN Season Colour";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNSeasonColour: Record "BET FN Season Colour";
         IsHandled: Boolean;
     begin
         //Funktion zur Aktualisierung der Saison auf der Artikelfarbe...
         //Aktualisierung findet nur dann statt, wenn Haken im EDI Setup "Create Master Data" gesetzt ist...
-        OnBeforeUpdateItemColourAssignedSeason(INPRICATLine_PT, IsHandled);
+        this.
+        //Funktion zur Aktualisierung der Saison auf der Artikelfarbe...
+        //Aktualisierung findet nur dann statt, wenn Haken im EDI Setup "Create Master Data" gesetzt ist...
+        OnBeforeUpdateItemColourAssignedSeason(BETFNINPRICATLine, IsHandled);
         if IsHandled then
             exit;
 
-        EDISetup_LT.Get();
-        if not EDISetup_LT."Create Master Data" then
+        BETFNEDISetup.Get();
+        if not BETFNEDISetup."Create Master Data" then
             exit;
 
-        FashionSetup_LT.Get();
-        if not FashionSetup_LT."Use Colour Seasons" then
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Use Colour Seasons" then
             exit;
 
-        if not SeasonColour_LT.Get(INPRICATLine_PT."Item No. (internal)", INPRICATLine_PT."Colour (internal)", INPRICATLine_PT."Season (internal)") then begin
-            SeasonColour_LT.Init();
-            SeasonColour_LT."Item No." := INPRICATLine_PT."Item No. (internal)";
-            SeasonColour_LT."Colour Code" := INPRICATLine_PT."Colour (internal)";
-            SeasonColour_LT."Season Code" := INPRICATLine_PT."Season (internal)";
-            SeasonColour_LT.Insert();
+        if not BETFNSeasonColour.Get(BETFNINPRICATLine."Item No. (internal)", BETFNINPRICATLine."Colour (internal)", BETFNINPRICATLine."Season (internal)") then begin
+            BETFNSeasonColour.Init();
+            BETFNSeasonColour."Item No." := BETFNINPRICATLine."Item No. (internal)";
+            BETFNSeasonColour."Colour Code" := BETFNINPRICATLine."Colour (internal)";
+            BETFNSeasonColour."Season Code" := BETFNINPRICATLine."Season (internal)";
+            BETFNSeasonColour.Insert();
         end;
     end;
 
-    procedure UpdatePriceTables(var INPRICATLine_PT: Record "BET FN IN PRICAT Line")
+    procedure UpdatePriceTables(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line")
     var
-        EDISetup_LT: Record "BET FN EDI Setup";
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        ItemVariant_LT: Record "Item Variant";
-        TempSalesLine_LTT: Record "Sales Line" temporary;
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        ItemVariant: Record "Item Variant";
+        TempSalesLine: Record "Sales Line" temporary;
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        PriceManagementMgt_LC: Codeunit "BET FN Price Mgt";
-        SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
-        Date_L: Date;
+        BETFNPriceMgt: Codeunit "BET FN Price Mgt";
+        SalesPriceCalcFunctions: Codeunit "BET FN Sales Price Calc Funcs";
+        Date: Date;
         IsHandled: Boolean;
     begin
-        OnBeforeUpdatePriceTables(INPRICATLine_PT, IsHandled);
+        this.OnBeforeUpdatePriceTables(BETFNINPRICATLine, IsHandled);
         if IsHandled then
             exit;
         // Create or update prices
 
-        EDISetup_LT.Get();
-        BETFNHelpersSetup.GetFashionSetup(FashionSetup_LT);
-        if FashionSetup_LT."Retail Price Group" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Group"));
+        BETFNEDISetup.Get();
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Retail Price Group" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Retail Price Group"));
 
-        if not INPRICATLine_PT."New Item Variant" then begin
+        if not BETFNINPRICATLine."New Item Variant" then begin
             // Artikelvariante existiert bereits
             // Preisänderung Verkaufspreis (wird über Price Management abgebildet).
             // Preisänderung Einkaufspreis
-            if (INPRICATLine_PT."Suggested Retail Price (int.)" <> 0) then begin
+            if (BETFNINPRICATLine."Suggested Retail Price (int.)" <> 0) then begin
 
-                if WorkDate() < INPRICATLine_PT."Starting Date Price (int.)" then
-                    Date_L := INPRICATLine_PT."Starting Date Price (int.)"
+                if WorkDate() < BETFNINPRICATLine."Starting Date Price (int.)" then
+                    Date := BETFNINPRICATLine."Starting Date Price (int.)"
                 else
-                    Date_L := WorkDate() + 1;
+                    Date := WorkDate() + 1;
 
                 // Get Current sales price
-                ItemVariant_LT.Get(INPRICATLine_PT."Item No. (internal)", INPRICATLine_PT."Variant Code (internal)");
-                Clear(SalesPriceCalcFunctions_LC);
-                SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT,
+                ItemVariant.Get(BETFNINPRICATLine."Item No. (internal)", BETFNINPRICATLine."Variant Code (internal)");
+                Clear(SalesPriceCalcFunctions);
+                SalesPriceCalcFunctions.GetSalesPrice_FN(TempSalesLine,
                                                       '',
-                                                      INPRICATLine_PT."Item No. (internal)",
-                                                      ItemVariant_LT,
+                                                      BETFNINPRICATLine."Item No. (internal)",
+                                                      ItemVariant,
                                                     '',
                                                       '',
                                                       '',
-                                                      FashionSetup_LT."Retail Price Group",
-                                                      Date_L);
+                                                      BETFNFashionSetup."Retail Price Group",
+                                                      Date);
 
                 // Create price management document if sales price is different
-                if TempSalesLine_LTT."Unit Price" <> INPRICATLine_PT."Suggested Retail Price (int.)" then begin
+                if TempSalesLine."Unit Price" <> BETFNINPRICATLine."Suggested Retail Price (int.)" then begin
 
-                    Clear(PriceManagementMgt_LC);
-                    PriceManagementMgt_LC.SetCreatedFromParameter(Database::"BET FN IN PRICAT Header");
-                    PriceManagementMgt_LC.SetReductionDate(INPRICATLine_PT."Starting Date Price (int.)");
-                    PriceManagementMgt_LC.CreatePriceMgtDoc(INPRICATLine_PT."Item No. (internal)",
-                                                            INPRICATLine_PT."Variant Code (internal)",
-                                                            INPRICATLine_PT."Suggested Retail Price (int.)",
+                    Clear(BETFNPriceMgt);
+                    BETFNPriceMgt.SetCreatedFromParameter(Database::"BET FN IN PRICAT Header");
+                    BETFNPriceMgt.SetReductionDate(BETFNINPRICATLine."Starting Date Price (int.)");
+                    BETFNPriceMgt.CreatePriceMgtDoc(BETFNINPRICATLine."Item No. (internal)",
+                                                            BETFNINPRICATLine."Variant Code (internal)",
+                                                            BETFNINPRICATLine."Suggested Retail Price (int.)",
                                                             Database::"BET FN IN PRICAT Header",
                                                             0,
-                                                            INPRICATLine_PT."Document No.",
+                                                            BETFNINPRICATLine."Document No.",
                                                             true,
                                                             false);
                 end;
             end;
             // // Preisänderung Einkaufspreis
-            if EDISetup_LT."Create Master Data" then
-                UpdatePurchasePriceV16(INPRICATLine_PT);
+            if BETFNEDISetup."Create Master Data" then
+                this.UpdatePurchasePriceV16(BETFNINPRICATLine);
         end else begin
             // Artikelvariante ist neu
             // Anlage von Verkaufspreis
             // Anlage von Einkaufspreis
-            if not EDISetup_LT."Create Master Data" then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("Create Master Data"));
+            if not BETFNEDISetup."Create Master Data" then
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", BETFNEDISetup.FieldNo("Create Master Data"));
 
-            CreateDirectUnitCostForNewVariantV16(EDISetup_LT,
-                     INPRICATLine_PT."Item No. (internal)",
-                     INPRICATLine_PT."Variant Code (internal)",
+            this.CreateDirectUnitCostForNewVariantV16(BETFNEDISetup,
+                     BETFNINPRICATLine."Item No. (internal)",
+                     BETFNINPRICATLine."Variant Code (internal)",
                      '',
-                     INPRICATLine_PT."Currency Code (Purchase)",
-                     CopyStr(INPRICATLine_PT."Vendor No.", 1, 10),
-                     INPRICATLine_PT."Starting Date Price (int.)",
-                     INPRICATLine_PT."Catalog Price Purchase (int.)",
+                     BETFNINPRICATLine."Currency Code (Purchase)",
+                     CopyStr(BETFNINPRICATLine."Vendor No.", 1, 10),
+                     BETFNINPRICATLine."Starting Date Price (int.)",
+                     BETFNINPRICATLine."Catalog Price Purchase (int.)",
                      Enum::"BET FN Price List Source Type"::"IN PRICAT", // BET FN Source Type
-                     INPRICATLine_PT."Document No.", // BET FN Source No
-                     INPRICATLine_PT."Line No.", // BET FN Source Line No
-                     INPRICATLine_PT.SystemId // BET FN Source ID
+                     BETFNINPRICATLine."Document No.", // BET FN Source No
+                     BETFNINPRICATLine."Line No.", // BET FN Source Line No
+                     BETFNINPRICATLine.SystemId // BET FN Source ID
                      );
 
-            if FashionSetup_LT."Retail Price Group" = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Group"));
+            if BETFNFashionSetup."Retail Price Group" = '' then
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Retail Price Group"));
 
             IsHandled := false;
-            OnBeforeCreateSalesPriceForNewVariantV16(INPRICATLine_PT, IsHandled);
+            this.OnBeforeCreateSalesPriceForNewVariantV16(BETFNINPRICATLine, IsHandled);
             if not IsHandled then
-                CreateSalesPriceForNewVariantV16(EDISetup_LT,
-                                                INPRICATLine_PT."Item No. (internal)",
-                                                INPRICATLine_PT."Variant Code (internal)",
+                this.CreateSalesPriceForNewVariantV16(BETFNEDISetup,
+                                                BETFNINPRICATLine."Item No. (internal)",
+                                                BETFNINPRICATLine."Variant Code (internal)",
                                                 '',
-                                                INPRICATLine_PT."Currency Code (Sale)",
+                                                BETFNINPRICATLine."Currency Code (Sale)",
                                                 Enum::"Price Source Type"::"Customer Price Group",
-                                                FashionSetup_LT."Retail Price Group",
-                                                INPRICATLine_PT."Starting Date Price (int.)",
-                                                INPRICATLine_PT."Suggested Retail Price (int.)",
-                                                INPRICATLine_PT."Label Price (LCY) (internal)",
+                                                BETFNFashionSetup."Retail Price Group",
+                                                BETFNINPRICATLine."Starting Date Price (int.)",
+                                                BETFNINPRICATLine."Suggested Retail Price (int.)",
+                                                BETFNINPRICATLine."Label Price (LCY) (internal)",
                                                 Enum::"BET FN Price List Source Type"::"IN PRICAT", // BET FN Source Type
-                                                INPRICATLine_PT."Document No.", // BET FN Source No
-                                                INPRICATLine_PT."Line No.", // BET FN Source Line No
-                                                INPRICATLine_PT.SystemId // BET FN Source ID
+                                                BETFNINPRICATLine."Document No.", // BET FN Source No
+                                                BETFNINPRICATLine."Line No.", // BET FN Source Line No
+                                                BETFNINPRICATLine.SystemId // BET FN Source ID
                                                 );
         end;
     end;
 
-    local procedure UpdatePurchasePriceV16(INPRICATLine_PT: Record "BET FN IN PRICAT Line")
+    local procedure UpdatePurchasePriceV16(BETFNINPRICATLine: Record "BET FN IN PRICAT Line")
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
         PriceListLine: Record "Price List Line";
@@ -1790,40 +1823,40 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeUpdatePurchasePrice(INPRICATLine_PT, IsHandled);
+        this.OnBeforeUpdatePurchasePrice(BETFNINPRICATLine, IsHandled);
         BETFNEDISetup.Get();
         if not IsHandled then begin
             PriceListLine.Reset();
             PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Purchase);
             PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::Vendor);
-            PriceListLine.SetRange("Source No.", INPRICATLine_PT."Vendor No.");
+            PriceListLine.SetRange("Source No.", BETFNINPRICATLine."Vendor No.");
             PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
-            PriceListLine.SetRange("Asset No.", INPRICATLine_PT."Item No. (internal)");
-            PriceListLine.SetRange("Variant Code", INPRICATLine_PT."Variant Code (internal)");
-            PriceListLine.SetFilter("Starting Date", '%1|<=%2', 0D, INPRICATLine_PT."Starting Date Price (int.)");
-            PriceListLine.SetRange("Currency Code", INPRICATLine_PT."Currency Code (Purchase)");
+            PriceListLine.SetRange("Asset No.", BETFNINPRICATLine."Item No. (internal)");
+            PriceListLine.SetRange("Variant Code", BETFNINPRICATLine."Variant Code (internal)");
+            PriceListLine.SetFilter("Starting Date", '%1|<=%2', 0D, BETFNINPRICATLine."Starting Date Price (int.)");
+            PriceListLine.SetRange("Currency Code", BETFNINPRICATLine."Currency Code (Purchase)");
             PriceListLine.LockTable();
             if PriceListLine.FindLast() then
                 // Falls EK-Preis unterschiedlich wird dieser aktualisiert...
-                if (PriceListLine."Direct Unit Cost" <> INPRICATLine_PT."Catalog Price Purchase (int.)") and
-                (INPRICATLine_PT."Catalog Price Purchase (int.)" > 0)
+                if (PriceListLine."Direct Unit Cost" <> BETFNINPRICATLine."Catalog Price Purchase (int.)") and
+                (BETFNINPRICATLine."Catalog Price Purchase (int.)" > 0)
                 then
                     if BETFNEDISetup."Overwrite Purchase Prices" then begin
-                        PriceListLine."Direct Unit Cost" := INPRICATLine_PT."Catalog Price Purchase (int.)";
+                        PriceListLine."Direct Unit Cost" := BETFNINPRICATLine."Catalog Price Purchase (int.)";
                         PriceListLine.Modify();
                     end else
-                        if INPRICATLine_PT."Starting Date Price (int.)" = 0D then begin
+                        if BETFNINPRICATLine."Starting Date Price (int.)" = 0D then begin
                             PriceListLine."Ending Date" := CalcDate('<-1D>', Today());
                             PriceListLine.Modify();
                             PriceListHeader.SetRange(Code, PriceListLine."Price List Code");
                             if PriceListHeader.FindFirst() then
-                                CreatePurchasePriceListLine(PriceListHeader, BETFNEDISetup, PriceListLine."Asset No.", PriceListLine."Variant Code", PriceListLine."Unit of Measure Code", PriceListLine."Currency Code", PriceListLine."Variant Code", Today(), INPRICATLine_PT."Catalog Price Purchase (int.)", PriceListLine."BET FN Source Type", PriceListLine."BET FN Source No", PriceListLine."BET FN Source Line No", PriceListLine."BET FN Source ID");
+                                this.CreatePurchasePriceListLine(PriceListHeader, BETFNEDISetup, PriceListLine."Asset No.", PriceListLine."Variant Code", PriceListLine."Unit of Measure Code", PriceListLine."Currency Code", PriceListLine."Variant Code", Today(), BETFNINPRICATLine."Catalog Price Purchase (int.)", PriceListLine."BET FN Source Type", PriceListLine."BET FN Source No", PriceListLine."BET FN Source Line No", PriceListLine."BET FN Source ID");
                         end else begin
-                            PriceListLine."Ending Date" := CalcDate('<-1D>', INPRICATLine_PT."Starting Date Price (int.)");
+                            PriceListLine."Ending Date" := CalcDate('<-1D>', BETFNINPRICATLine."Starting Date Price (int.)");
                             PriceListLine.Modify();
                             PriceListHeader.SetRange(Code, PriceListLine."Price List Code");
                             if PriceListHeader.FindFirst() then
-                                CreatePurchasePriceListLine(PriceListHeader, BETFNEDISetup, PriceListLine."Asset No.", PriceListLine."Variant Code", PriceListLine."Unit of Measure Code", PriceListLine."Currency Code", PriceListLine."Variant Code", INPRICATLine_PT."Starting Date Price (int.)", INPRICATLine_PT."Catalog Price Purchase (int.)", PriceListLine."BET FN Source Type", PriceListLine."BET FN Source No", PriceListLine."BET FN Source Line No", PriceListLine."BET FN Source ID");
+                                this.CreatePurchasePriceListLine(PriceListHeader, BETFNEDISetup, PriceListLine."Asset No.", PriceListLine."Variant Code", PriceListLine."Unit of Measure Code", PriceListLine."Currency Code", PriceListLine."Variant Code", BETFNINPRICATLine."Starting Date Price (int.)", BETFNINPRICATLine."Catalog Price Purchase (int.)", PriceListLine."BET FN Source Type", PriceListLine."BET FN Source No", PriceListLine."BET FN Source Line No", PriceListLine."BET FN Source ID");
                         end;
         end;
     end;
@@ -1836,7 +1869,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         PriceListLine: Record "Price List Line";
         IsHandled: Boolean;
     begin
-        OnBeforeCreateDirectUnitCostForNewVariantV16(BETFNEDISetup, ItemNo, VariantCode, UOM, CurrencyCode, VendorNo, StartingDate, PurchPrice, BETFNSourceType, BETFNSourceNo, BETFNSourceLineNo, BETFNSourceId, IsHandled);
+        this.OnBeforeCreateDirectUnitCostForNewVariantV16(BETFNEDISetup, ItemNo, VariantCode, UOM, CurrencyCode, VendorNo, StartingDate, PurchPrice, BETFNSourceType, BETFNSourceNo, BETFNSourceLineNo, BETFNSourceId, IsHandled);
         if IsHandled then
             exit;
 
@@ -1852,8 +1885,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         PriceListLine.SetRange("Unit of Measure Code", '');
         PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
         if PriceListLine.IsEmpty() then begin
-            CreatePurchasePriceListHeader(PriceListHeader, BETFNEDISetup, CurrencyCode, VendorNo, StartingDate, BETFNSourceType, BETFNSourceNo, BETFNSourceLineNo, BETFNSourceId);
-            CreatePurchasePriceListLine(PriceListHeader, BETFNEDISetup, ItemNo, VariantCode, UOM, CurrencyCode, VendorNo, StartingDate, PurchPrice, BETFNSourceType, BETFNSourceNo, BETFNSourceLineNo, BETFNSourceId);
+            this.CreatePurchasePriceListHeader(PriceListHeader, BETFNEDISetup, CurrencyCode, VendorNo, StartingDate, BETFNSourceType, BETFNSourceNo, BETFNSourceLineNo, BETFNSourceId);
+            this.CreatePurchasePriceListLine(PriceListHeader, BETFNEDISetup, ItemNo, VariantCode, UOM, CurrencyCode, VendorNo, StartingDate, PurchPrice, BETFNSourceType, BETFNSourceNo, BETFNSourceLineNo, BETFNSourceId);
         end;
     end;
 
@@ -1867,7 +1900,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         NextLineNo: Integer;
     begin
         IsHandled := false;
-        OnBeforeCreatePurchasePriceListLine(PriceListHeader, BETFNEDISetup, ItemNo, VariantCode, UOM, CurrencyCode, VendorNo, StartingDate, PurchPrice, IsHandled);
+        this.OnBeforeCreatePurchasePriceListLine(PriceListHeader, BETFNEDISetup, ItemNo, VariantCode, UOM, CurrencyCode, VendorNo, StartingDate, PurchPrice, IsHandled);
         if IsHandled then
             exit;
 
@@ -1908,7 +1941,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         PriceListMissingErr: Label 'Price List %1 does not exist. Please update the default code in %2.', Comment = '%1 price list no., %2 setup table name.';
         Description: Text[250];
     begin
-        OnBeforeCreatePurchasePriceListHeader(PriceListHeader, Description, CurrencyCode, VendorNo, StartingDate);
+        this.OnBeforeCreatePurchasePriceListHeader(PriceListHeader, Description, CurrencyCode, VendorNo, StartingDate);
 
         case BETFNEDISetup."Purchase Price List Type" of
             BETFNEDISetup."Purchase Price List Type"::"Default Price List":
@@ -1966,10 +1999,10 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                                                                 BETFNSourceId, // BET FN Source ID
                                                                 false);
             else
-                OnCreatePurchasePriceListHeaderPriceListType(PriceListHeader, Description, CurrencyCode, VendorNo, StartingDate);
+                this.OnCreatePurchasePriceListHeaderPriceListType(PriceListHeader, Description, CurrencyCode, VendorNo, StartingDate);
         end;
 
-        OnAfterCreatePurchasePriceListHeader(PriceListHeader, CurrencyCode, VendorNo, StartingDate);
+        this.OnAfterCreatePurchasePriceListHeader(PriceListHeader, CurrencyCode, VendorNo, StartingDate);
         PriceListHeader.Modify();
     end;
 
@@ -1997,8 +2030,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         PriceListLine.SetFilter("Unit of Measure Code", '%1|%2', '', UOMCode);
         PriceListLine.SetRange(Status, PriceListLine.Status::Draft);
         if PriceListLine.IsEmpty() then begin
-            CreateSalesPriceListHeader(PriceListHeader, BETFNEDISetup, CurrencyCode, PriceSourceType, SourceNo, StartingDate, BETFNSourceType, BETFNSourceNo, BETFNSourceLineNo, BETFNSourceId);
-            CreateSalesPriceListLine(PriceListHeader, ItemNo, VariantCode, UOMCode, CurrencyCode, PriceSourceType, SourceNo, StartingDate, GrSalesPrice, SuggestedRetailPrice, BETFNSourceType, BETFNSourceNo, BETFNSourceLineNo, BETFNSourceId);
+            this.CreateSalesPriceListHeader(PriceListHeader, BETFNEDISetup, CurrencyCode, PriceSourceType, SourceNo, StartingDate, BETFNSourceType, BETFNSourceNo, BETFNSourceLineNo, BETFNSourceId);
+            this.CreateSalesPriceListLine(PriceListHeader, ItemNo, VariantCode, UOMCode, CurrencyCode, PriceSourceType, SourceNo, StartingDate, GrSalesPrice, SuggestedRetailPrice, BETFNSourceType, BETFNSourceNo, BETFNSourceLineNo, BETFNSourceId);
         end;
     end;
 
@@ -2015,7 +2048,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         PriceListMissingErr: Label 'Price List %1 does not exist. Please update the default code in %2.', Comment = '%1 price list no., %2 setup table name.';
         Description: Text[250];
     begin
-        OnBeforeCreateSalesPriceListHeader(PriceListHeader, Description, BETFNEDISetup, CurrencyCode, PriceSourceType, SourceNo, StartingDate);
+        this.OnBeforeCreateSalesPriceListHeader(PriceListHeader, Description, BETFNEDISetup, CurrencyCode, PriceSourceType, SourceNo, StartingDate);
 
         case BETFNEDISetup."Sales Price List Type" of
             BETFNEDISetup."Sales Price List Type"::"Default Price List":
@@ -2073,10 +2106,10 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                                                                 BETFNSourceId, // BET FN Source ID
                                                                 false);
             else
-                OnCreateSalesPriceListHeaderPriceListType(PriceListHeader, Description, BETFNEDISetup, CurrencyCode, PriceSourceType, SourceNo, StartingDate);
+                this.OnCreateSalesPriceListHeaderPriceListType(PriceListHeader, Description, BETFNEDISetup, CurrencyCode, PriceSourceType, SourceNo, StartingDate);
         end;
 
-        OnAfterCreateSalesPriceListHeader(PriceListHeader, BETFNEDISetup, CurrencyCode, PriceSourceType, SourceNo, StartingDate);
+        this.OnAfterCreateSalesPriceListHeader(PriceListHeader, BETFNEDISetup, CurrencyCode, PriceSourceType, SourceNo, StartingDate);
     end;
 
     local procedure CreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
@@ -2095,7 +2128,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         NextLineNo: Integer;
     begin
         IsHandled := false;
-        OnBeforeCreateSalesPriceListLine(PriceListHeader, ItemNo, VariantCode, UOMCode, CurrencyCode, PriceSourceType, SourceNo, StartingDate, GrSalesPrice, SuggestedRetailPrice, IsHandled);
+        this.OnBeforeCreateSalesPriceListLine(PriceListHeader, ItemNo, VariantCode, UOMCode, CurrencyCode, PriceSourceType, SourceNo, StartingDate, GrSalesPrice, SuggestedRetailPrice, IsHandled);
         if IsHandled then
             exit;
 
@@ -2137,31 +2170,37 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
     begin
         BETFNINPRICATLine."Has Error" := true;
-        BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPricatLine."Document No.", BETFNINPRICATLine."Line No.", BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(TextInFieldIsNotValidErr, BETFNINPRICATLine.FieldCaption("Origin Country Code")), BETFNINPRICATLine.FieldCaption("Origin Country Code"));
+        BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPricatLine."Document No.", BETFNINPRICATLine."Line No.", BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(this.TextInFieldIsNotValidErr, BETFNINPRICATLine.FieldCaption("Origin Country Code")), BETFNINPRICATLine.FieldCaption("Origin Country Code"));
     end;
 
-    procedure UpdateItemInformation(var INPRICATLine_PT: Record "BET FN IN PRICAT Line")
+    procedure UpdateItemInformation(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line")
     var
-        EDISetup_LT: Record "BET FN EDI Setup";
-        Item_LT: Record Item;
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        Item: Record Item;
     begin
         //Aktualisiert Artikelinformation und zugeordnete Artikelinformationen...
-        EDISetup_LT.Get();
+        BETFNEDISetup.Get();
 
         //Funktion zur Anlage/Aktualisierung von Preisen
-        UpdatePriceTables(INPRICATLine_PT);
+        this.
 
-        if EDISetup_LT."Create Master Data" then begin
+        //Funktion zur Anlage/Aktualisierung von Preisen
+        UpdatePriceTables(BETFNINPRICATLine);
+
+        if BETFNEDISetup."Create Master Data" then begin
 
             // Funktion zur aktualisierung der Saison + NOS auf Artikelfarbe
-            UpdateItemColourAssignedSeason(INPRICATLine_PT);
+            this.
+
+            // Funktion zur aktualisierung der Saison + NOS auf Artikelfarbe
+            UpdateItemColourAssignedSeason(BETFNINPRICATLine);
 
             //Aktualisierung der Artikeldimensionen...
-            Item_LT.Get(INPRICATLine_PT."Item No. (internal)");
+            Item.Get(BETFNINPRICATLine."Item No. (internal)");
 
-            Item_LT.Validate("BET FN Model Status", Item_LT."BET FN Model Status"::Preparation);
+            Item.Validate("BET FN Model Status", Item."BET FN Model Status"::Preparation);
 
-            Item_LT.Modify();
+            Item.Modify();
 
         end;
     end;
@@ -2194,8 +2233,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
-        // BEDAV OL CZ 31.03.15
-        HideDialog_G := HideDialog_P;
+        this.HideDialog := HideDialog_P;
     end;
 
     procedure SetIgnoreLine(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; SetIgnore_P: Boolean)

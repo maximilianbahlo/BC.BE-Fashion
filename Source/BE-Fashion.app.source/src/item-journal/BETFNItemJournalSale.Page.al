@@ -18,7 +18,7 @@ page 5079404 "BET FN Item Journal Sale"
     {
         area(Content)
         {
-            field("Current Jnl. Batch Name"; CurrentJnlBatchName_G)
+            field("Current Jnl. Batch Name"; this.CurrentJnlBatchName)
             {
                 ToolTip = 'Specifies the Journal Batch Name.';
                 Caption = 'Batch Name';
@@ -27,14 +27,14 @@ page 5079404 "BET FN Item Journal Sale"
                 trigger OnLookup(var Text: Text): Boolean
                 begin
                     CurrPage.SaveRecord();
-                    ItemJnlMgt_GC.LookupName(CurrentJnlBatchName_G, Rec);
+                    this.ItemJnlManagement.LookupName(this.CurrentJnlBatchName, Rec);
                     CurrPage.Update(false);
                 end;
 
                 trigger OnValidate()
                 begin
-                    ItemJnlMgt_GC.CheckName(CurrentJnlBatchName_G, Rec);
-                    CurrentJnlBatchNameGOnAfterVal();
+                    this.ItemJnlManagement.CheckName(this.CurrentJnlBatchName, Rec);
+                    this.CurrentJnlBatchNameGOnAfterVal();
                 end;
             }
             repeater(Control5079251)
@@ -63,8 +63,8 @@ page 5079404 "BET FN Item Journal Sale"
 
                     trigger OnValidate()
                     begin
-                        ItemJnlMgt_GC.GetItem(Rec."Item No.", ItemDescription_G);
-                        Rec.ShowShortcutDimCode(ShortcutDimCode_G);
+                        this.ItemJnlManagement.GetItem(Rec."Item No.", this.ItemDescription);
+                        Rec.ShowShortcutDimCode(this.ShortcutDimCode);
                     end;
                 }
                 field("Variant Code"; Rec."Variant Code")
@@ -181,7 +181,7 @@ page 5079404 "BET FN Item Journal Sale"
                     ToolTip = 'Specifies the Shortcut Dimension 2 Code.';
                     Visible = false;
                 }
-                field("ShortcutDimCode_G[3]"; ShortcutDimCode_G[3])
+                field("ShortcutDimCode_G[3]"; this.ShortcutDimCode[3])
                 {
                     ToolTip = 'Specifies the Shortcut Dimension Code 3.';
                     CaptionClass = '1,2,3';
@@ -189,15 +189,15 @@ page 5079404 "BET FN Item Journal Sale"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        Rec.LookupShortcutDimCode(3, ShortcutDimCode_G[3]);
+                        Rec.LookupShortcutDimCode(3, this.ShortcutDimCode[3]);
                     end;
 
                     trigger OnValidate()
                     begin
-                        Rec.ValidateShortcutDimCode(3, ShortcutDimCode_G[3]);
+                        Rec.ValidateShortcutDimCode(3, this.ShortcutDimCode[3]);
                     end;
                 }
-                field("ShortcutDimCode_G[4]"; ShortcutDimCode_G[4])
+                field("ShortcutDimCode_G[4]"; this.ShortcutDimCode[4])
                 {
                     ToolTip = 'Specifies the Shortcut Dimension Code 4.';
                     CaptionClass = '1,2,4';
@@ -205,15 +205,15 @@ page 5079404 "BET FN Item Journal Sale"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        Rec.LookupShortcutDimCode(4, ShortcutDimCode_G[4]);
+                        Rec.LookupShortcutDimCode(4, this.ShortcutDimCode[4]);
                     end;
 
                     trigger OnValidate()
                     begin
-                        Rec.ValidateShortcutDimCode(4, ShortcutDimCode_G[4]);
+                        Rec.ValidateShortcutDimCode(4, this.ShortcutDimCode[4]);
                     end;
                 }
-                field("ShortcutDimCode_G[5]"; ShortcutDimCode_G[5])
+                field("ShortcutDimCode_G[5]"; this.ShortcutDimCode[5])
                 {
                     ToolTip = 'Specifies the Shortcut Dimension Code 5.';
                     CaptionClass = '1,2,5';
@@ -221,15 +221,15 @@ page 5079404 "BET FN Item Journal Sale"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        Rec.LookupShortcutDimCode(5, ShortcutDimCode_G[5]);
+                        Rec.LookupShortcutDimCode(5, this.ShortcutDimCode[5]);
                     end;
 
                     trigger OnValidate()
                     begin
-                        Rec.ValidateShortcutDimCode(5, ShortcutDimCode_G[5]);
+                        Rec.ValidateShortcutDimCode(5, this.ShortcutDimCode[5]);
                     end;
                 }
-                field("ShortcutDimCode_G[6]"; ShortcutDimCode_G[6])
+                field("ShortcutDimCode_G[6]"; this.ShortcutDimCode[6])
                 {
                     ToolTip = 'Specifies the Shortcut Dimension Code 6.';
                     CaptionClass = '1,2,6';
@@ -237,15 +237,15 @@ page 5079404 "BET FN Item Journal Sale"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        Rec.LookupShortcutDimCode(6, ShortcutDimCode_G[6]);
+                        Rec.LookupShortcutDimCode(6, this.ShortcutDimCode[6]);
                     end;
 
                     trigger OnValidate()
                     begin
-                        Rec.ValidateShortcutDimCode(6, ShortcutDimCode_G[6]);
+                        Rec.ValidateShortcutDimCode(6, this.ShortcutDimCode[6]);
                     end;
                 }
-                field("ShortcutDimCode_G[7]"; ShortcutDimCode_G[7])
+                field("ShortcutDimCode_G[7]"; this.ShortcutDimCode[7])
                 {
                     ToolTip = 'Specifies the Shortcut Dimension Code 7.';
                     CaptionClass = '1,2,7';
@@ -253,15 +253,15 @@ page 5079404 "BET FN Item Journal Sale"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        Rec.LookupShortcutDimCode(7, ShortcutDimCode_G[7]);
+                        Rec.LookupShortcutDimCode(7, this.ShortcutDimCode[7]);
                     end;
 
                     trigger OnValidate()
                     begin
-                        Rec.ValidateShortcutDimCode(7, ShortcutDimCode_G[7]);
+                        Rec.ValidateShortcutDimCode(7, this.ShortcutDimCode[7]);
                     end;
                 }
-                field("ShortcutDimCode_G[8]"; ShortcutDimCode_G[8])
+                field("ShortcutDimCode_G[8]"; this.ShortcutDimCode[8])
                 {
                     ToolTip = 'Specifies the Shortcut Dimension Code 8.';
                     CaptionClass = '1,2,8';
@@ -269,12 +269,12 @@ page 5079404 "BET FN Item Journal Sale"
 
                     trigger OnLookup(var Text: Text): Boolean
                     begin
-                        Rec.LookupShortcutDimCode(8, ShortcutDimCode_G[8]);
+                        Rec.LookupShortcutDimCode(8, this.ShortcutDimCode[8]);
                     end;
 
                     trigger OnValidate()
                     begin
-                        Rec.ValidateShortcutDimCode(8, ShortcutDimCode_G[8]);
+                        Rec.ValidateShortcutDimCode(8, this.ShortcutDimCode[8]);
                     end;
                 }
                 field("Gen. Bus. Posting Group"; Rec."Gen. Bus. Posting Group")
@@ -320,7 +320,7 @@ page 5079404 "BET FN Item Journal Sale"
             group(Control5079204)
             {
                 ShowCaption = false;
-                field("Item Description"; ItemDescription_G)
+                field("Item Description"; this.ItemDescription)
                 {
                     ToolTip = 'Specifies the Item Description.';
                     Caption = 'Item Description';
@@ -407,7 +407,7 @@ page 5079404 "BET FN Item Journal Sale"
 
                         trigger OnAction()
                         begin
-                            ItemAvailFormsMgt_GC.ShowItemAvailabilityFromItemJnlLine(Rec, "Item Availability Type"::"Event");
+                            this.ItemAvailabilityFormsMgt.ShowItemAvailabilityFromItemJnlLine(Rec, "Item Availability Type"::"Event");
                         end;
                     }
                     action(Period)
@@ -418,7 +418,7 @@ page 5079404 "BET FN Item Journal Sale"
 
                         trigger OnAction()
                         begin
-                            ItemAvailFormsMgt_GC.ShowItemAvailabilityFromItemJnlLine(Rec, "Item Availability Type"::Period);
+                            this.ItemAvailabilityFormsMgt.ShowItemAvailabilityFromItemJnlLine(Rec, "Item Availability Type"::Period);
                         end;
                     }
                     action(Variant)
@@ -429,7 +429,7 @@ page 5079404 "BET FN Item Journal Sale"
 
                         trigger OnAction()
                         begin
-                            ItemAvailFormsMgt_GC.ShowItemAvailabilityFromItemJnlLine(Rec, "Item Availability Type"::Variant);
+                            this.ItemAvailabilityFormsMgt.ShowItemAvailabilityFromItemJnlLine(Rec, "Item Availability Type"::Variant);
                         end;
                     }
                     action(Location)
@@ -440,7 +440,7 @@ page 5079404 "BET FN Item Journal Sale"
 
                         trigger OnAction()
                         begin
-                            ItemAvailFormsMgt_GC.ShowItemAvailabilityFromItemJnlLine(Rec, "Item Availability Type"::Location);
+                            this.ItemAvailabilityFormsMgt.ShowItemAvailabilityFromItemJnlLine(Rec, "Item Availability Type"::Location);
                         end;
                     }
                     action("BOM Level")
@@ -451,7 +451,7 @@ page 5079404 "BET FN Item Journal Sale"
 
                         trigger OnAction()
                         begin
-                            ItemAvailFormsMgt_GC.ShowItemAvailabilityFromItemJnlLine(Rec, "Item Availability Type"::BOM);
+                            this.ItemAvailabilityFormsMgt.ShowItemAvailabilityFromItemJnlLine(Rec, "Item Availability Type"::BOM);
                         end;
                     }
                 }
@@ -478,9 +478,9 @@ page 5079404 "BET FN Item Journal Sale"
 
                     trigger OnAction()
                     begin
-                        CalcWhseAdjmt_GR.SetItemJnlLine(Rec);
-                        CalcWhseAdjmt_GR.RunModal();
-                        Clear(CalcWhseAdjmt_GR);
+                        this.CalculateWhseAdjustment.SetItemJnlLine(Rec);
+                        this.CalculateWhseAdjustment.RunModal();
+                        Clear(this.CalculateWhseAdjustment);
                     end;
                 }
             }
@@ -496,7 +496,7 @@ page 5079404 "BET FN Item Journal Sale"
 
                     trigger OnAction()
                     begin
-                        ReportPrint_GC.PrintItemJnlLine(Rec);
+                        this.TestReportPrint.PrintItemJnlLine(Rec);
                     end;
                 }
                 action("P&ost")
@@ -509,7 +509,7 @@ page 5079404 "BET FN Item Journal Sale"
                     trigger OnAction()
                     begin
                         Codeunit.Run(Codeunit::"Item Jnl.-Post", Rec);
-                        CurrentJnlBatchName_G := Rec.GetRangeMax("Journal Batch Name");
+                        this.CurrentJnlBatchName := Rec.GetRangeMax("Journal Batch Name");
                         CurrPage.Update(false);
                     end;
                 }
@@ -523,7 +523,7 @@ page 5079404 "BET FN Item Journal Sale"
                     trigger OnAction()
                     begin
                         Codeunit.Run(Codeunit::"Item Jnl.-Post+Print", Rec);
-                        CurrentJnlBatchName_G := Rec.GetRangeMax("Journal Batch Name");
+                        this.CurrentJnlBatchName := Rec.GetRangeMax("Journal Batch Name");
                         CurrPage.Update(false);
                     end;
                 }
@@ -550,12 +550,12 @@ page 5079404 "BET FN Item Journal Sale"
 
     trigger OnAfterGetCurrRecord()
     begin
-        ItemJnlMgt_GC.GetItem(Rec."Item No.", ItemDescription_G);
+        this.ItemJnlManagement.GetItem(Rec."Item No.", this.ItemDescription);
     end;
 
     trigger OnAfterGetRecord()
     begin
-        Rec.ShowShortcutDimCode(ShortcutDimCode_G);
+        Rec.ShowShortcutDimCode(this.ShortcutDimCode);
     end;
 
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean
@@ -569,32 +569,32 @@ page 5079404 "BET FN Item Journal Sale"
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
         Rec.SetUpNewLine(xRec);
-        Clear(ShortcutDimCode_G);
+        Clear(this.ShortcutDimCode);
     end;
 
     trigger OnOpenPage()
     var
-        JnlSelected_L: Boolean;
+        JnlSelected: Boolean;
     begin
-        ItemJnlMgt_GC.TemplateSelection(Page::"Item Journal", 0, false, Rec, JnlSelected_L);
-        if not JnlSelected_L then
+        this.ItemJnlManagement.TemplateSelection(Page::"Item Journal", 0, false, Rec, JnlSelected);
+        if not JnlSelected then
             Error('');
-        ItemJnlMgt_GC.OpenJnl(CurrentJnlBatchName_G, Rec);
+        this.ItemJnlManagement.OpenJnl(this.CurrentJnlBatchName, Rec);
     end;
 
     var
-        CalcWhseAdjmt_GR: Report "Calculate Whse. Adjustment";
-        ItemAvailFormsMgt_GC: Codeunit "Item Availability Forms Mgt";
-        ItemJnlMgt_GC: Codeunit ItemJnlManagement;
-        ReportPrint_GC: Codeunit "Test Report-Print";
-        CurrentJnlBatchName_G: Code[10];
-        ShortcutDimCode_G: array[8] of Code[20];
-        ItemDescription_G: Text[100];
+        CalculateWhseAdjustment: Report "Calculate Whse. Adjustment";
+        ItemAvailabilityFormsMgt: Codeunit "Item Availability Forms Mgt";
+        ItemJnlManagement: Codeunit ItemJnlManagement;
+        TestReportPrint: Codeunit "Test Report-Print";
+        CurrentJnlBatchName: Code[10];
+        ShortcutDimCode: array[8] of Code[20];
+        ItemDescription: Text[100];
 
     local procedure CurrentJnlBatchNameGOnAfterVal()
     begin
         CurrPage.SaveRecord();
-        ItemJnlMgt_GC.SetName(CurrentJnlBatchName_G, Rec);
+        this.ItemJnlManagement.SetName(this.CurrentJnlBatchName, Rec);
         CurrPage.Update(false);
     end;
 }

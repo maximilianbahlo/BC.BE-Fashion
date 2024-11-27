@@ -4,23 +4,17 @@
 /// </summary>
 codeunit 5079468 "BET FN IN INVOIC Mgt"
 {
-    // BEDAV YB 30.11.2016 : Benutzung von Dialog Mgt. statt Dialog ("if GUIALLOWED then" gelöscht)  (Ticket 758)
-    // beterna BL 10.05.2017 : Fkt. UpdateEAN,SetIgnoreLine
-    // beterna BL 30.07.2018 : Ignore Line beachten
-    // beterna CLI 09.08.2019 setzen "Do not open Item Charge Page" in Fkt. AddItemChargeLineToPurchInvCrM
-
-
     trigger OnRun()
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
-        ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
+        BETFNININVOICHeader: Record "BET FN IN INVOIC Header";
         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
         RecordVariant: Variant;
     begin
         //BatchProcessInINVOIC(ININVOICHeader_LT, true);
         BETFNEDISetup.Get();
         BETFNEDISetup.TestField("INVOIC Message name");
-        RecordVariant := ININVOICHeader_LT;
+        RecordVariant := BETFNININVOICHeader;
         BETFNINEDIMessageMgt.Process(BETFNEDISetup."INVOIC Message name", RecordVariant, true, true, HideDialog_G);
     end;
 
@@ -410,7 +404,9 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         PurchaseHeader_LT: Record "Purchase Header";
         PurchaseLine_LT: Record "Purchase Line";
         PurchaseSetup_LT: Record "Purchases & Payables Setup";
+#pragma warning disable AL0432
         TempVATAmountLine_LTT: Record "VAT Amount Line" temporary;
+#pragma warning restore AL0432
         DiscountPercent1_L: Decimal;
         DiscountPercent2_L: Decimal;
         DiscountPercent3_L: Decimal;

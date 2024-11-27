@@ -677,7 +677,7 @@ page 5138689 "BET FN Model List"
 
                         trigger OnAction()
                         begin
-                            ItemAvailFormsMgt_GC.ShowItemAvailFromItem(Rec, ItemAvailFormsMgt_GC.ByEvent());
+                            ItemAvailFormsMgt_GC.ShowItemAvailabilityFromItem(Rec, "Item Availability Type"::"Event");
                         end;
                     }
                     action(Period)
@@ -727,7 +727,7 @@ page 5138689 "BET FN Model List"
 
                         trigger OnAction()
                         begin
-                            ItemAvailFormsMgt_GC.ShowItemAvailFromItem(Rec, ItemAvailFormsMgt_GC.ByBOM());
+                            this.ItemAvailFormsMgt_GC.ShowItemAvailabilityFromItem(Rec, "Item Availability Type"::BOM);
                         end;
                     }
                     separator(Action1117300029)
@@ -750,11 +750,11 @@ page 5138689 "BET FN Model List"
 
                         trigger OnAction()
                         var
-                            ItemAvailabilityMatrix_LP: Page "BET FN Item Availability Mtx";
+                            BETFNItemAvailabilityMatrix: Page "BET FN Item Availability Mtx";
                         begin
-                            Clear(ItemAvailabilityMatrix_LP);
-                            ItemAvailabilityMatrix_LP.SetItemNoFilter(Rec."No.");
-                            ItemAvailabilityMatrix_LP.RunModal();
+                            Clear(BETFNItemAvailabilityMatrix);
+                            BETFNItemAvailabilityMatrix.SetItemNoFilter(Rec."No.");
+                            BETFNItemAvailabilityMatrix.RunModal();
                         end;
                     }
                 }
@@ -1099,15 +1099,15 @@ page 5138689 "BET FN Model List"
 
                     trigger OnAction()
                     var
-                        FashionSetup_LT: Record "BET FN Fashion Setup";
+                        BETFNFashionSetup: Record "BET FN Fashion Setup";
                         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
                         NoProductPlanDefinedErr: Label 'No Product Plan defined for Season %1.', Comment = '%1';
                     begin
-                        FashionSetup_LT.Get();
-                        if FashionSetup_LT."Current Purchase Season" = '' then
-                            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Current Purchase Season"));
+                        BETFNFashionSetup.Get();
+                        if BETFNFashionSetup."Current Purchase Season" = '' then
+                            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Current Purchase Season"));
                         if not ProdPlan_GT.PlanExistsForItem(Rec, ProdPlan_GT) then
-                            Error(NoProductPlanDefinedErr, FashionSetup_LT."Current Purchase Season")
+                            Error(NoProductPlanDefinedErr, BETFNFashionSetup."Current Purchase Season")
                         else
                             Page.RunModal(0, ProdPlan_GT);
                     end;
@@ -1377,8 +1377,12 @@ page 5138689 "BET FN Model List"
         AdmScaleDesignVisible_G: Boolean;
         AdmScaleMonitoringNewVisible_G: Boolean;
         AdmScaleMonitoringVisible_G: Boolean;
-        BOMNewVisible_G: Boolean;
+#pragma warning disable AA0137
+        [Obsolete('Pending removal. Unused var', '25.1')]
         BOMVisible_G: Boolean;
+        [Obsolete('Pending removal. Unused var', '25.1')]
+        BOMNewVisible_G: Boolean;
+#pragma warning restore AA0137
         CalcNewVisible_G: Boolean;
         CalcVisible_G: Boolean;
         ColourMatrixNewVisible_G: Boolean;

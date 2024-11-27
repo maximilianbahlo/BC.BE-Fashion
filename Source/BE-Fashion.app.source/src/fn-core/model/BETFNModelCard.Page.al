@@ -1035,7 +1035,7 @@ page 5138671 "BET FN Model Card"
 
                         trigger OnAction()
                         begin
-                            ItemAvailabilityFormsMgt.ShowItemAvailFromItem(Rec, ItemAvailabilityFormsMgt.ByEvent());
+                            this.ItemAvailabilityFormsMgt.ShowItemAvailabilityFromItem(Rec, "Item Availability Type"::"Event");
                         end;
                     }
                     action(Period)
@@ -1089,7 +1089,7 @@ page 5138671 "BET FN Model Card"
 
                         trigger OnAction()
                         begin
-                            ItemAvailabilityFormsMgt.ShowItemAvailFromItem(Rec, ItemAvailabilityFormsMgt.ByBOM());
+                            this.ItemAvailabilityFormsMgt.ShowItemAvailabilityFromItem(Rec, "Item Availability Type"::BOM);
                         end;
                     }
                     action(Calculated)
@@ -1404,8 +1404,8 @@ page 5138671 "BET FN Model Card"
 
                         trigger OnAction()
                         begin
-                            Clear(CalculateStandardCost);
-                            CalculateStandardCost.CalcItem(Rec."No.", true);
+                            Clear(this.CalculateStandardCost);
+                            this.CalculateStandardCost.CalcItem(Rec."No.", true);
                         end;
                     }
                     action("Calc. Unit Price")
@@ -1417,8 +1417,8 @@ page 5138671 "BET FN Model Card"
 
                         trigger OnAction()
                         begin
-                            Clear(CalculateStandardCost);
-                            CalculateStandardCost.CalcAssemblyItemPrice(Rec."No.")
+                            Clear(this.CalculateStandardCost);
+                            this.CalculateStandardCost.CalcAssemblyItemPrice(Rec."No.")
                         end;
                     }
                 }
@@ -1459,8 +1459,8 @@ page 5138671 "BET FN Model Card"
 
                         trigger OnAction()
                         begin
-                            Clear(CalculateStandardCost);
-                            CalculateStandardCost.CalcItem(Rec."No.", false);
+                            Clear(this.CalculateStandardCost);
+                            this.CalculateStandardCost.CalcItem(Rec."No.", false);
                         end;
                     }
                 }
@@ -1483,7 +1483,7 @@ page 5138671 "BET FN Model Card"
                         PriceType: Enum "Price Type";
                     begin
                         Rec.ShowPriceListLines(PriceType::Sale, AmountType::Price);
-                        UpdateSpecialPriceListsTxt(PriceType::Sale);
+                        this.UpdateSpecialPriceListsTxt(PriceType::Sale);
                     end;
                 }
                 action(SalesPriceListsDiscounts)
@@ -1500,7 +1500,7 @@ page 5138671 "BET FN Model Card"
                         PriceType: Enum "Price Type";
                     begin
                         Rec.ShowPriceListLines(PriceType::Sale, AmountType::Discount);
-                        UpdateSpecialPriceListsTxt(PriceType::Sale);
+                        this.UpdateSpecialPriceListsTxt(PriceType::Sale);
                     end;
                 }
                 action("Prepa&yment Percentages")
@@ -1631,7 +1631,7 @@ page 5138671 "BET FN Model Card"
                     trigger OnAction()
                     begin
                         Rec.ShowPriceListLines(Enum::"Price Type"::Purchase, Enum::"Price Amount Type"::Price);
-                        UpdateSpecialPriceListsTxt(Enum::"Price Type"::Purchase);
+                        this.UpdateSpecialPriceListsTxt(Enum::"Price Type"::Purchase);
                     end;
                 }
                 action(PurchPriceListsDiscounts)
@@ -1645,7 +1645,7 @@ page 5138671 "BET FN Model Card"
                     trigger OnAction()
                     begin
                         Rec.ShowPriceListLines(Enum::"Price Type"::Purchase, Enum::"Price Amount Type"::Discount);
-                        UpdateSpecialPriceListsTxt(Enum::"Price Type"::Purchase);
+                        this.UpdateSpecialPriceListsTxt(Enum::"Price Type"::Purchase);
                     end;
                 }
                 action("Prepayment Percentages")
@@ -1993,25 +1993,25 @@ page 5138671 "BET FN Model Card"
 
     trigger OnAfterGetRecord()
     begin
-        ItemCostMgt.CalculateAverageCost(Rec, AverageCostLCY, AverageCostACY);
-        EnablePlanningControls();
+        this.ItemCostMgt.CalculateAverageCost(Rec, this.AverageCostLCY, this.AverageCostACY);
+        this.EnablePlanningControls();
 
-        ShowDim();
-        SetActionsVisible(Rec);
+        this.ShowDim();
+        this.SetActionsVisible(Rec);
     end;
 
     trigger OnInit()
     begin
-        FDim10Editable := true;
-        FDim9Editable := true;
-        FDim8Editable := true;
-        FDim7Editable := true;
-        FDim6Editable := true;
-        FDim5Editable := true;
-        FDim4Editable := true;
-        FDim3Editable := true;
-        FDim2Editable := true;
-        FDim1Editable := true;
+        this.FDim10Editable := true;
+        this.FDim9Editable := true;
+        this.FDim8Editable := true;
+        this.FDim7Editable := true;
+        this.FDim6Editable := true;
+        this.FDim5Editable := true;
+        this.FDim4Editable := true;
+        this.FDim3Editable := true;
+        this.FDim2Editable := true;
+        this.FDim1Editable := true;
     end;
 
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean
@@ -2067,10 +2067,12 @@ page 5138671 "BET FN Model Card"
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
         // [licensing]
+        this.
+        // [licensing]
         CheckLicence();
 
-        MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Model Card");
-        DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Model Card");
+        this.MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Model Card");
+        this.DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Model Card");
     end;
 
     /// <summary>
@@ -2122,19 +2124,19 @@ page 5138671 "BET FN Model Card"
         BETFNFashionDefaultDim: Record "BET FN Fashion Default Dim";
         DimEdit: array[10] of Boolean;
     begin
-        BETFNFashionDefaultDim.FashDimCaptions(DimCaption); //BEDAV FD 31.01.17 über CaptionClass des Tabellenfelds
+        BETFNFashionDefaultDim.FashDimCaptions(this.DimCaption); //BEDAV FD 31.01.17 über CaptionClass des Tabellenfelds
         BETFNFashionDefaultDim.FashDimNeedInput(Database::"Item Category", Rec."Item Category Code", DimEdit);
 
-        FDim1Editable := DimEdit[1];
-        FDim2Editable := DimEdit[2];
-        FDim3Editable := DimEdit[3];
-        FDim4Editable := DimEdit[4];
-        FDim5Editable := DimEdit[5];
-        FDim6Editable := DimEdit[6];
-        FDim7Editable := DimEdit[7];
-        FDim8Editable := DimEdit[8];
-        FDim9Editable := DimEdit[9];
-        FDim10Editable := DimEdit[10];
+        this.FDim1Editable := DimEdit[1];
+        this.FDim2Editable := DimEdit[2];
+        this.FDim3Editable := DimEdit[3];
+        this.FDim4Editable := DimEdit[4];
+        this.FDim5Editable := DimEdit[5];
+        this.FDim6Editable := DimEdit[6];
+        this.FDim7Editable := DimEdit[7];
+        this.FDim8Editable := DimEdit[8];
+        this.FDim9Editable := DimEdit[9];
+        this.FDim10Editable := DimEdit[10];
     end;
 
     /// <summary>
@@ -2156,11 +2158,11 @@ page 5138671 "BET FN Model Card"
         // [fashion-documents]..
         RecRef.GetTable(Rec);
         if BETFNFashionDocumentMgt.HasDocument(RecRef) then begin
-            ExtDocsNewVisible := false;
-            ExtDocsVisible := true;
+            this.ExtDocsNewVisible := false;
+            this.ExtDocsVisible := true;
         end else begin
-            ExtDocsNewVisible := true;
-            ExtDocsVisible := false;
+            this.ExtDocsNewVisible := true;
+            this.ExtDocsVisible := false;
         end;
         // ..[fashion-documents]
 
@@ -2169,11 +2171,11 @@ page 5138671 "BET FN Model Card"
         BETFNProcessChainHeader.SetCurrentKey("Item No.");
         BETFNProcessChainHeader.SetRange("Item No.", Rec."No.");
         if BETFNProcessChainHeader.IsEmpty() then begin
-            ProcessChainNewVisible := true;
-            ProcessChainVisible := false;
+            this.ProcessChainNewVisible := true;
+            this.ProcessChainVisible := false;
         end else begin
-            ProcessChainNewVisible := false;
-            ProcessChainVisible := true;
+            this.ProcessChainNewVisible := false;
+            this.ProcessChainVisible := true;
         end;
 
         // Eigenschaften
@@ -2181,20 +2183,20 @@ page 5138671 "BET FN Model Card"
         BETFNModelProperty.SetCurrentKey("Item No.", "Line No.");
         BETFNModelProperty.SetRange("Item No.", Item."No.");
         if BETFNModelProperty.IsEmpty() then begin
-            PropertiesNewVisible := true;
-            PropertiesVisible := false;
+            this.PropertiesNewVisible := true;
+            this.PropertiesVisible := false;
         end else begin
-            PropertiesNewVisible := false;
-            PropertiesVisible := true;
+            this.PropertiesNewVisible := false;
+            this.PropertiesVisible := true;
         end;
 
         // Material
         if Item."BET FN Main Material" = '' then begin
-            MaterialNewVisible := true;
-            MaterialVisible := false;
+            this.MaterialNewVisible := true;
+            this.MaterialVisible := false;
         end else begin
-            MaterialNewVisible := false;
-            MaterialVisible := true;
+            this.MaterialNewVisible := false;
+            this.MaterialVisible := true;
         end;
 
         // Farbpositionen
@@ -2202,11 +2204,11 @@ page 5138671 "BET FN Model Card"
         BETFNColourPosition.SetCurrentKey("Item No.", "Colour Position");
         BETFNColourPosition.SetRange("Item No.", Item."No.");
         if BETFNColourPosition.IsEmpty() then begin
-            ColourPosNewVisible := true;
-            ColourPosVisible := false;
+            this.ColourPosNewVisible := true;
+            this.ColourPosVisible := false;
         end else begin
-            ColourPosNewVisible := false;
-            ColourPosVisible := true;
+            this.ColourPosNewVisible := false;
+            this.ColourPosVisible := true;
         end;
 
         // Farbmatrix
@@ -2214,53 +2216,53 @@ page 5138671 "BET FN Model Card"
         BETFNColourPositionMatrix.SetCurrentKey("Item No.", Colour, "Line No.");
         BETFNColourPositionMatrix.SetRange("Item No.", Item."No.");
         if BETFNColourPositionMatrix.IsEmpty() then begin
-            ColourMatrixNewVisible := true;
-            ColourMatrixVisible := false;
+            this.ColourMatrixNewVisible := true;
+            this.ColourMatrixVisible := false;
         end else begin
-            ColourMatrixNewVisible := false;
-            ColourMatrixVisible := true;
+            this.ColourMatrixNewVisible := false;
+            this.ColourMatrixVisible := true;
         end;
 
         // Entwurf Maßtabelle
         BETFNAdmeasurementScale.Reset();
         BETFNAdmeasurementScale.SetRange("Item No.", Item."No.");
         if BETFNAdmeasurementScale.IsEmpty() then begin
-            AdmScaleDesignNewVisible := true;
-            AdmScaleDesignVisible := false;
+            this.AdmScaleDesignNewVisible := true;
+            this.AdmScaleDesignVisible := false;
         end else begin
-            AdmScaleDesignNewVisible := false;
-            AdmScaleDesignVisible := true;
+            this.AdmScaleDesignNewVisible := false;
+            this.AdmScaleDesignVisible := true;
         end;
 
         // Produktüberwachung Maßtabelle
         BETFNAdmeasProdDvlpmt.Reset();
         BETFNAdmeasProdDvlpmt.SetRange("Item No.", Item."No.");
         if BETFNAdmeasProdDvlpmt.IsEmpty() then begin
-            AdmScaleMonitoringNewVisible := true;
-            AdmScaleMonitoringVisible := false;
+            this.AdmScaleMonitoringNewVisible := true;
+            this.AdmScaleMonitoringVisible := false;
         end else begin
-            AdmScaleMonitoringNewVisible := false;
-            AdmScaleMonitoringVisible := true;
+            this.AdmScaleMonitoringNewVisible := false;
+            this.AdmScaleMonitoringVisible := true;
         end;
 
         // Kalkulation
         BETFNCalculationHeader.Reset();
         BETFNCalculationHeader.SetRange("Item No.", Item."No.");
         if BETFNCalculationHeader.IsEmpty() then begin
-            CalcNewVisible := true;
-            CalcVisible := false;
+            this.CalcNewVisible := true;
+            this.CalcVisible := false;
         end else begin
-            CalcNewVisible := false;
-            CalcVisible := true;
+            this.CalcNewVisible := false;
+            this.CalcVisible := true;
         end;
     end;
 
     local procedure UpdateSpecialPriceListsTxt(PriceType: Enum "Price Type")
     begin
         if PriceType in [PriceType::Any, PriceType::Sale] then
-            SalesPriceListsText := GetPriceActionText(PriceType::Sale);
+            this.SalesPriceListsText := this.GetPriceActionText(PriceType::Sale);
         if PriceType in [PriceType::Any, PriceType::Purchase] then
-            PurchPriceListsText := GetPriceActionText(PriceType::Purchase);
+            this.PurchPriceListsText := this.GetPriceActionText(PriceType::Purchase);
     end;
 
     local procedure GetPriceActionText(PriceType: Enum "Price Type"): Text
@@ -2274,8 +2276,8 @@ page 5138671 "BET FN Model Card"
         PriceAssetList.Add(AssetType::Item, Rec."No.");
         PriceUXManagement.SetPriceListLineFilters(PriceListLine, PriceAssetList, PriceType, AmountType::Any);
         if PriceListLine.IsEmpty() then
-            exit(CreateNewTxt);
-        exit(ViewExistingTxt);
+            exit(this.CreateNewTxt);
+        exit(this.ViewExistingTxt);
     end;
 
     /// <summary>
