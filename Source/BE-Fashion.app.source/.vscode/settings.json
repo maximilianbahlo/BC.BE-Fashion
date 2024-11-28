@@ -12,8 +12,10 @@
   "editor.codeLens": true,
   "git.ignoreLimitWarning": true,
   "al.codeAnalyzers": [
-    "${AppSourceCop}",
     "${CodeCop}",
-    "${UICop}"
+    "${UICop}",
+    "${AppSourceCop}",
+    "${analyzerFolder}BusinessCentral.LinterCop.dll"
   ],
+  "al.ruleSetPath": "rulesets\\LinterCop.ruleset.json"
 }

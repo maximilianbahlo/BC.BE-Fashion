@@ -314,6 +314,7 @@ table 5079283 "BET FN Item Request Header"
             Caption = 'Colour Description';
             FieldClass = FlowField;
             CalcFormula = lookup("BET FN Colour".Description where(Code = field(Colour)));
+            Editable = false;
         }
         field(65; "Size Run"; Code[10])
         {

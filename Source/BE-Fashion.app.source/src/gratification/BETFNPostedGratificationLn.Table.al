@@ -95,16 +95,17 @@ table 5079243 "BET FN Posted Gratification Ln"
         {
 
             CalcFormula = average("BET FN Gratification Entry"."Gratification %" where("Document No." = field("Document No."),
-                                                                                 "Contact No." = field("Contact No.")));
+                "Contact No." = field("Contact No.")));
             Caption = 'Calculated Gratification %';
             DecimalPlaces = 0 : 2;
+            Editable = false;
             FieldClass = FlowField;
         }
         field(28; "Calculated Grat. Amount (LCY)"; Decimal)
         {
 
             CalcFormula = sum("BET FN Gratification Entry"."Gratification Amount (Exp.)" where("Document No." = field("Document No."),
-                                                                                         "Contact No." = field("Contact No.")));
+                "Contact No." = field("Contact No.")));
             Caption = 'Calculated Grat. Amount (LCY)';
             FieldClass = FlowField;
             Editable = false;

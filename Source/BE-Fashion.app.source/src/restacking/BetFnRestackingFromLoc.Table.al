@@ -131,10 +131,11 @@ table 5594113 "BET FN Restacking From-Loc."
         }
         field(307; "Outbound Qty. (calc.)"; Decimal)
         {
+            Editable = false;
             BlankZero = true;
             CalcFormula = sum("BET FN Restacking Outbound"."Outbound Qty. (calc.)" where("Document No." = field("Document No."),
-                                                                                          "From-Location Code" = field("From-Location Code"),
-                                                                                          "To Ignore" = const(false)));
+                "From-Location Code" = field("From-Location Code"),
+                "To Ignore" = const(false)));
             Caption = 'Outbound Qty. (calc.)';
             DecimalPlaces = 0 : 2;
             FieldClass = FlowField;

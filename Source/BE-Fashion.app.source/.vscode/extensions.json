@@ -1,0 +1,20 @@
+{
+    "recommendations": [
+        // AL Extension
+        "ms-dynamics-smb.al",
+        // CodeCop
+        "stefanmaron.businesscentral-lintercop",
+        // Object Ninja
+        "vjeko.vjeko-al-objid",
+        // Docker
+        "ms-azuretools.vscode-docker",
+        // PRs in VS Code
+        "github.vscode-pull-request-github",
+        // todo tree
+        "gruntfuggly.todo-tree",
+        // auto file names for object name
+        "waldo.crs-al-language-extension",
+        // sync translation files
+        "rvanbekkum.xliff-sync"
+    ]
+}
