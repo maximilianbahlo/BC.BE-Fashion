@@ -267,8 +267,10 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
             PurchLine_PT."Over-Receipt Code" := '';
             PurchLine_PT."Over-Receipt Quantity" := 0;
         end else begin
+#pragma warning disable AL0432
             PurchLine_PT."BET FN Quantity To Overship" := 0;
             PurchLine_PT."BET FN Quantity Overshipped" := 0;
+#pragma warning restore AL0432
         end;
 
         PurchLine_PT."BET FN Attached To Order No" := '';

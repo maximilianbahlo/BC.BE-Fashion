@@ -4,36 +4,6 @@
 /// </summary>
 tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line"
 {
-    // Fashion Keys:  Item No.,Variant Code
-    // 
-    // BEDAV FL 26.09.14 Brutto VK-Preis (MW) aus der VK-Preistabelle über die "Lagerort Preisgruppe" am Lagerort
-    // BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe für Umlagerung befüllen
-    // BEPOS LL 150629 New Fields 5053250..5053254
-    // BEDAV TK 06.07.2015 Behandlung Geschäftbuchungsgruppe
-    // BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
-    // BEDAV SF 22.02.16 Zentrale EAN FKT.
-    // BEDAV SF 10.03.16 new fields 5232680..5232681 LiefDiff
-    // BEDAV CZ 14.03.16 Konsignationskennzeichen
-    // BEDAV CLI 24.08.16 Fashion-Anpassungen Dimensionen
-    // BEDAV DAN 07.10.16 Aufruf Tracking Line unabhängig von Fashion-Einrichtung
-    // BEDAV BL 23.12.2016 Item Get() in CopyFromSalesLine korrigiert (#828)
-    // 24.01.17 ### ohne Kommentierung ###
-    // BEDAV FD 31.01.17 #656 CaptionClass bei FDim1 .. FDim10
-    // BEDAV SF 03.02.17 Gesperrt für Einkauf nur für Typ Einkauf prüfen
-    // BEDAV TJ 08.02.17 new field 5232682 / Anp. Fkt. CopyFromSalesLine,CopyFromPurchLine
-    // BEDAV TJ 13.02.18 Anp. Fkt. CopyFromSalesHeader,CopyFromPurchHeader
-    // beterna USC 20.04.2017 Vereinheitlichung der Optionwerte und -captions von Season Type (#892)
-    // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
-    // beterna SFI 08.06.18 #1118 EP Ermittlung
-    // beterna BL 30.07.2018 : #1031 CalcGrossSalesPrices_FN nur bei gefüllter Artikelnummer
-    // beterna NL 24.08.2018 Erweiterung um Felder von BE-POS
-    // beterna CLI 09.12.2018 - Feld 5707 "Product Group Code" - Property ObsoleteState von Removed auf Pending gesetzt um Fehlermeldung zu unterdrücken, Code angepasst
-    // beterna SKe 09.04.2019 Feld 5407701 "Cr. Phys. Invt. for Con. Item" gelöscht, Anp. CopyFromPurchLine() [consignment]-Code (EPIC #12679)
-    // beterna KWE 05.08.2019 - Fkt. "InitFields_FN", "GetVariant_FN", "GetEANValues_FN", "GetSalesBonus_FN",
-    //                          "GetEAN_FN", "ReservationIsDisabled_FN", "ShowNewDimensions_FN", "CalcGrossSalesPrices_FN",
-    //                          "CreateNewDim_FN" in COD5079407 ausgelagert
-    //                        - CopyFromSalesHeader(), CopyFromSalesLine(), CopyFromPurchLine(), CopyFromPurchHeader(): FN-Code in COD5407850 ausgelagert
-
     fields
     {
         field(5079204; "BET FN Identification Nos Type"; Option)
@@ -94,7 +64,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                         Error(IdentNoTypeDefaultNotAllowedErr);
                 if ("Item No." <> '') and ("BET FN Colour" <> '') then begin
                     ColourAssi_LT.Get("Item No.", "BET FN Colour");
-                    "BET FN Statistic Colour Code" := ColourAssi_LT."Statistic Colour Code";  // BEDAV USC 15.10.15
+                    "BET FN Statistic Colour Code" := ColourAssi_LT."Statistic Colour Code";
                     "BET FN Colour Description" := ColourAssi_LT."Colour Description";
                 end;
                 ItemJournalLineFunctions_LC.GetVariant_FN(Rec);
@@ -353,19 +323,18 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                     Item_LT.Get("Item No.");
                     Item_LT.TestField(Blocked, false);
 
-                    // if Item_LT."Price Includes VAT" then begin  // BEDAV TK 06.07.2015
                     TestField("BET FN VAT Prod Posting Group");
-                    TestField("BET FN VAT Bus Posting Gr Pr");  // BEDAV TK 06.07.2015
+                    TestField("BET FN VAT Bus Posting Gr Pr");
                     VATPostingSetup_LT.Get("BET FN VAT Bus Posting Gr Pr", "BET FN VAT Prod Posting Group");
 
                     case VATPostingSetup_LT."VAT Calculation Type" of
                         VATPostingSetup_LT."VAT Calculation Type"::"Reverse Charge VAT":
                             VATPostingSetup_LT."VAT %" := 0;
                         VATPostingSetup_LT."VAT Calculation Type"::"Sales Tax":
-                            Error(
-                              MustBeReducedErr +
-                              YouCannotChangeErr, VATPostingSetup_LT.FieldCaption("VAT Calculation Type"),
-                              VATPostingSetup_LT."VAT Calculation Type");
+                            Error(YouCannotChangeErr,
+                                Rec.FieldCaption("BET FN Gross Sales Price LCY"),
+                                VATPostingSetup_LT.FieldCaption("VAT Calculation Type"),
+                                VATPostingSetup_LT."VAT Calculation Type");
                     end;
                     "Unit Amount" := Round("BET FN Gross Sales Price LCY" / (1 + VATPostingSetup_LT."VAT %" / 100), 0.00001);
 
@@ -374,7 +343,6 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                           ("BET FN Identification Nos Type" = "BET FN Identification Nos Type"::Default)
                         then
                             "Unit Cost" := Round(("BET FN Gross Sales Price LCY" / ((1 + ItemCat_LT."BET FN Def Calculation Pctg" / 100))));
-                    // end;  // BEDAV TK 06.07.2015
                 end;
                 if ("BET FN Real Gs Sales Pr LCY" = 0) and ("Entry Type" = "Entry Type"::Sale) then
                     "BET FN Real Gs Sales Pr LCY" := "BET FN Gross Sales Price LCY";
@@ -409,19 +377,18 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                     Item_LT.Get("Item No.");
                     Item_LT.TestField(Blocked, false);
 
-                    // if Item_LT."Price Includes VAT" then begin  // BEDAV TK 06.07.2015
                     TestField("BET FN VAT Prod Posting Group");
-                    TestField("BET FN VAT Bus Posting Gr Pr");  // BEDAV TK 06.07.2015
+                    TestField("BET FN VAT Bus Posting Gr Pr");
                     VATPostingSetup_LT.Get("BET FN VAT Bus Posting Gr Pr", "BET FN VAT Prod Posting Group");
 
                     case VATPostingSetup_LT."VAT Calculation Type" of
                         VATPostingSetup_LT."VAT Calculation Type"::"Reverse Charge VAT":
                             VATPostingSetup_LT."VAT %" := 0;
                         VATPostingSetup_LT."VAT Calculation Type"::"Sales Tax":
-                            Error(
-                              MustBeReducedErr +
-                              YouCannotChangeErr, VATPostingSetup_LT.FieldCaption("VAT Calculation Type"),
-                              VATPostingSetup_LT."VAT Calculation Type");
+                            Error(YouCannotChangeErr,
+                                Rec.FieldCaption("BET FN Real Gs Sales Pr LCY"),
+                                VATPostingSetup_LT.FieldCaption("VAT Calculation Type"),
+                                VATPostingSetup_LT."VAT Calculation Type");
                     end;
                     if (CurrFieldNo = FieldNo("BET FN Real Gs Sales Pr LCY")) and
                        ("BET FN Gross Sales Price LCY" = 0)
@@ -432,23 +399,10 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                     OldUnitPrice_L := Round("BET FN Gross Sales Price LCY" / (1 + VATPostingSetup_LT."VAT %" / 100), 0.00001);
                     "Unit Amount" := OldUnitPrice_L;
 
-                    // BEDAV AxS 12.05.14..
-                    // statt:
-                    // if ("Realized Gross Sales Price (L." <> 0) AND
-                    //("Realized Gross Sales Price (L." <> "Gross Sales Price (LCY)")
-                    // then begin
                     if ("BET FN Real Gs Sales Pr LCY" <> "BET FN Gross Sales Price LCY") then begin
-                        // ..BEDAV AxS 12.05.14
 
                         NewUnitPrice_L := Round("BET FN Real Gs Sales Pr LCY" / (1 + VATPostingSetup_LT."VAT %" / 100), 0.00001);
                         "Unit Amount" := NewUnitPrice_L;
-                        //GrossDiscount_L := (Quantity * "Gross Sales Price (LCY)") -
-                        //                   (Quantity * "Realized Gross Sales Price (L.");
-                        // BEDAV AxS 12.05.14..
-                        // if ("Discount Amount Gross (LCY)" > GrossDiscount_L) OR
-                        // ("Discount Amount Gross (LCY)" = 0)
-                        // then
-                        // ..BEDAV AxS 12.05.14
                         "BET FN Discount Amount Gs LCY" := Quantity * ("BET FN Gross Sales Price LCY" - "BET FN Real Gs Sales Pr LCY");
                         "Discount Amount" := Round("BET FN Discount Amount Gs LCY" / (1 + VATPostingSetup_LT."VAT %" / 100), 0.00001);
                     end else begin
@@ -463,7 +417,6 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                             "Unit Cost" := Round(("BET FN Gross Sales Price LCY" / ((1 + ItemCat_LT."BET FN Def Calculation Pctg" / 100))));
 
                     Validate("Unit Amount");
-                    // end;  // BEDAV TK 06.07.2015
                 end;
 
                 // [consignment]
@@ -624,10 +577,10 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                         VATPostingSetup_LT."VAT Calculation Type"::"Reverse Charge VAT":
                             VATPostingSetup_LT."VAT %" := 0;
                         VATPostingSetup_LT."VAT Calculation Type"::"Sales Tax":
-                            Error(
-                              MustBeReducedErr +
-                              YouCannotChangeErr, VATPostingSetup_LT.FieldCaption("VAT Calculation Type"),
-                              VATPostingSetup_LT."VAT Calculation Type");
+                            Error(YouCannotChangeErr,
+                                Rec.FieldCaption("BET FN Discount Amount Gs LCY"),
+                                VATPostingSetup_LT.FieldCaption("VAT Calculation Type"),
+                                VATPostingSetup_LT."VAT Calculation Type");
                     end;
                     "Discount Amount" := Round("BET FN Discount Amount Gs LCY" / (1 + VATPostingSetup_LT."VAT %" / 100), 0.00001);
                 end else
@@ -732,13 +685,11 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             var
                 Item_LT: Record Item;
             begin
-                // Fashion WHS...
                 if "Item No." <> '' then
                     Item_LT.Get("Item No.");
 
                 if Page.RunModal(0, Item_LT) = Action::LookupOK then
                     Validate("BET FN Item No 2", Item_LT."No. 2");
-                // ...Fashion WHS
             end;
 
             trigger OnValidate()
@@ -746,7 +697,6 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                 Item_LT: Record Item;
                 NoIsNotUniqueErr: Label 'No. 2 is not unique.';
             begin
-                // Fashion WHS...
                 if "BET FN Item No 2" <> '' then begin
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
@@ -756,7 +706,6 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
                     else
                         Error(NoIsNotUniqueErr);
                 end;
-                // ...Fashion WHS
             end;
         }
         field(5232659; "BET FN New Gross Sales Pr LCY"; Decimal)
@@ -831,6 +780,5 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
     }
 
     var
-        MustBeReducedErr: Label '%1 must be reduced.', Comment = '%1';
         YouCannotChangeErr: Label 'You cannot change %1 when %2 is %3.', Comment = '%1, %2, %3';
 }

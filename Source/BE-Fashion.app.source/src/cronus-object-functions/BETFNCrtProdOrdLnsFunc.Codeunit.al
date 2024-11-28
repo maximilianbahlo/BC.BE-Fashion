@@ -293,7 +293,8 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
 
                 ProdOrderLine."Due Date" := SalesLine."Shipment Date";
                 ProdOrderLine."Ending Date" :=
-                  LeadTimeMgt.PlannedEndingDate(ProdOrderLine."Item No.", ProdOrderLine."Location Code", ProdOrderLine."Variant Code", ProdOrderLine."Due Date", '', 2);
+                    LeadTimeMgt.GetPlannedEndingDate(ProdOrderLine."Item No.", ProdOrderLine."Location Code", ProdOrderLine."Variant Code", ProdOrderLine."Due Date", '', "Requisition Ref. Order Type"::"Prod. Order");
+
                 ProdOrderLine.Validate("Ending Date");
 
                 OnBeforeProdOrderLineInsert(ProdOrderLine, ProdOrder, true, SalesLine);

@@ -347,12 +347,20 @@ codeunit 5138663 "BET FN Chart Mgt Functions"
     begin
         if JsonObject_P.Get('Measures', JsonTokenMeasureName_L) then begin
             MeasureName_P := Format(JsonTokenMeasureName_L);
+#pragma warning disable AA0248
+#pragma warning disable AA0139
             DeleteChars(MeasureName_P);
+#pragma warning restore AA0139
+#pragma warning restore AA0248
         end;
 
         if JsonObject_P.Get('XValueString', JsonTokenXValueString_L) then begin
             XValueString_P := Format(JsonTokenXValueString_L);
+#pragma warning disable AA0248
+#pragma warning disable AA0139
             DeleteChars(XValueString_P);
+#pragma warning restore AA0139
+#pragma warning restore AA0248
         end;
 
         if JsonObject_P.Get('YValues', JsonTokenYValue_L) then begin
