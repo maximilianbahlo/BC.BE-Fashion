@@ -29,7 +29,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer Customer';
-
+            ToolTip = 'Specifies if the customer is used as a Transfer Customer.';
             trigger OnValidate()
             begin
                 if CurrFieldNo = FieldNo("BET FN Transfer Customer") then
@@ -42,7 +42,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             DataClassification = CustomerContent;
             Caption = 'Transfer Cust. Location Code';
             TableRelation = Location where("Use As In-Transit" = const(false));
-
+            ToolTip = 'Specifies the Location Code of the Transfer Customer.';
             trigger OnValidate()
             begin
                 if CurrFieldNo = FieldNo("BET FN Transfer Cust Loc Code") then
@@ -54,7 +54,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             DataClassification = CustomerContent;
             Caption = 'Is Head Establishment';
-
+            ToolTip = 'Specifies if the Customer is a Head Establishment.';
             trigger OnValidate()
             var
                 ShipToAddress_LT: Record "Ship-to Address";
@@ -84,7 +84,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             DataClassification = CustomerContent;
             Caption = 'Is Organization Unit';
-
+            ToolTip = 'Specifies the Customer is a Organization Unit.';
             trigger OnValidate()
             var
                 ShipToAddress_LT: Record "Ship-to Address";
@@ -115,7 +115,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             DataClassification = CustomerContent;
             Caption = 'Is Customer';
-
+            ToolTip = 'Specifies if the record is a Customer.';
             trigger OnValidate()
             var
                 CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
@@ -132,7 +132,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             DataClassification = CustomerContent;
             Caption = 'Organization Unit No.';
             TableRelation = Customer."No." where("BET FN Is Organization Unit" = const(true));
-
+            ToolTip = 'Specifies the Organization Unit No.';
             trigger OnValidate()
             var
                 CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
@@ -153,6 +153,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             DataClassification = CustomerContent;
             Caption = 'Division No.';
+            ToolTip = 'Specifies the Division No.';
         }
         field(5079252; "BET FN Customer Struc Sortg"; Integer)
         {
@@ -167,7 +168,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             DataClassification = CustomerContent;
             Caption = 'Sales Cr. Memo Sending Type';
             TableRelation = "BET FN Type Of Send Document" where(Type = const("Sales Cr.Memo"));
-
+            ToolTip = 'Specifies how the Cr. Memo is issued.';
             trigger OnValidate()
             var
                 EDIPartner_LT: Record "BET FN EDI Partner";
@@ -192,7 +193,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             DataClassification = CustomerContent;
             Caption = 'Sales Invoice Sending Type';
             TableRelation = "BET FN Type Of Send Document" where(Type = const("Sales Invoice"));
-
+            ToolTip = 'Specifies how the invoice is issued.';
             trigger OnValidate()
             var
                 EDIPartner_LT: Record "BET FN EDI Partner";
@@ -219,17 +220,20 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Caption = 'Package List';
             OptionCaption = ' ,Label,Document,Label and Document';
             OptionMembers = " ",Label,Document,"Label and Document";
+            ToolTip = 'Specifies the Package List.';
         }
         field(5079361; "BET FN Agent No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Agent No.';
             TableRelation = "BET FN Agent";
+            ToolTip = 'Specifies the Agent No.';
         }
         field(5079364; "BET FN Customer Type"; Enum "BET FN Customer Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Customer Type';
+            ToolTip = 'Specifies the Customer Type.';
         }
         field(5079365; "BET FN Business Type"; Option)
         {
@@ -237,6 +241,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Caption = 'Business Type';
             OptionCaption = 'Whole Sale,Retail';
             OptionMembers = "Whole Sale",Retail;
+            ToolTip = 'Specifies the Business Type.';
         }
         #region [customer-structure]
         field(5079366; "BET FN Head Establishment No"; Code[20])
@@ -244,7 +249,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             DataClassification = CustomerContent;
             Caption = 'Head Establishment No.';
             TableRelation = Customer."No." where("BET FN Is Head Establishment" = const(true));
-
+            ToolTip = 'Specifies the Head Establishment No.';
             trigger OnValidate()
             var
                 Customer_LT: Record Customer;
@@ -275,6 +280,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             DataClassification = CustomerContent;
             Caption = 'Branch No.';
+            ToolTip = 'Specifies the Branch No.';
         }
         field(5079368; "BET FN Get Invoice From"; Integer)
         {
@@ -283,6 +289,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Caption = 'Get Invoice from';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of customers where this customer is defined as Bill-to Customer.';
         }
         field(5079369; "BET FN No Of Ship To Addresses"; Integer)
         {
@@ -291,12 +298,14 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Caption = 'Nos. Shipp-To-Addresses';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of of Ship-To-Addresses.';
         }
         field(5079370; "BET FN Def Ship To Address"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Def. Ship-To-Address';
             TableRelation = "Ship-to Address".Code where("Customer No." = field("No."));
+            ToolTip = 'Specifies the default Ship-To-Address.';
         }
         field(5079371; "BET FN Def Condition"; Code[10])
         {
@@ -304,12 +313,14 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Caption = 'Def. Condition';
             TableRelation = "BET FN Supplier Condition".Code where(Type = const(Customer),
                                                              "Source No." = field("No."));
+            ToolTip = 'Specifies the default Condition.';
         }
         #region [distribution]
         field(5079373; "BET FN Block Order"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Block Order';
+            ToolTip = 'Specifies if the customer uses block orders.';
         }
         #endregion [distribution]
         field(5079374; "BET FN No Of Branches"; Integer)
@@ -319,18 +330,21 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Caption = 'Nos.of Branches';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Branches.';
         }
         field(5079377; "BET FN Ring"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Ring';
             TableRelation = "BET FN Ring";
+            ToolTip = 'Specifies the Ring.';
         }
         field(5079378; "BET FN Customer Group"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Customer Group';
             TableRelation = "BET FN Customer Group";
+            ToolTip = 'Specifies the Customer Group.';
         }
         field(5079379; "BET FN Customer Group Desc"; Text[50])
         {
@@ -339,6 +353,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Caption = 'Customer Group Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Customer Group Description.';
         }
         field(5079380; "BET FN Payment Terms Desc"; Text[100])
         {
@@ -347,6 +362,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Caption = 'Payment Terms Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Terms Description.';
         }
         field(5079381; "BET FN Payment Method Desc"; Text[100])
         {
@@ -355,6 +371,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Caption = 'Payment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Method Description.';
         }
         field(5079382; "BET FN Shipping Agent Name"; Text[50])
         {
@@ -363,6 +380,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Caption = 'Shipping Agent Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Shipping Agent Name.';
         }
         field(5079383; "BET FN Transfer Cust Loc Desc"; Text[100])
         {
@@ -371,6 +389,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Caption = 'Transfer Cust. Location Descr.';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Location Description of the Transfer Customer.';
         }
         field(5079384; "BET FN Shipment Method Desc"; Text[100])
         {
@@ -379,6 +398,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Caption = 'Shipment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Shipment Method Description.';
         }
         field(5079385; "BET FN Sales Person Name"; Text[50])
         {
@@ -387,6 +407,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Caption = 'Sales Person Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Sales Person Name.';
         }
         #region [edi]
         field(5079459; "BET FN No Of Customer GLN"; Integer)
@@ -397,12 +418,14 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Caption = 'No. of Customer GLN';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of GLN Participants for this customer.';
         }
         #endregion [edi]
         field(5079460; "BET FN Per Order One Whse Shpt"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Per Order one Whs.Shipment';
+            ToolTip = 'Specifies if a single Warehouse Shipment is used per Sales Order.';
         }
         #region [combine-documents]
         field(5079470; "BET FN Next Combine Doc. Date"; Date)
@@ -411,6 +434,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Editable = false;
             FieldClass = FlowField;
             CalcFormula = min("BET FN Combine Documents Plan."."Next Execution Date" where("Customer No." = field("No.")));
+            ToolTip = 'Specifies the next execution time for the Combine Documents function.';
         }
         #endregion [combine-documents]
         #region [edi]
@@ -420,6 +444,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Caption = 'EDI Partner Code';
             Description = 'FN EDI';
             TableRelation = "BET FN EDI Partner";
+            ToolTip = 'Specifies the EDI Partner Code.';
         }
         #endregion [edi]
         #region [customer-block]
@@ -428,6 +453,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             DataClassification = CustomerContent;
             Caption = 'Customer Block Reason Code';
             TableRelation = "BET FN Customer Block Reason";
+            ToolTip = 'Specifies a code, that indicates if a customer is blocked for specific processes.';
         }
         field(5407702; "BET FN Customer Block Rsn Desc"; Text[50])
         {
@@ -435,6 +461,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Caption = 'Customer Block Reason Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the description for the selected block reason code.';
         }
         #endregion [customer-block]
         #region [value-added-service]
@@ -443,6 +470,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Caption = 'Value Added Service Group Code';
             DataClassification = CustomerContent;
             TableRelation = "BET FN Value Added Serv. Group";
+            ToolTip = 'Specifies the Value Added Service Group Code.';
         }
         #endregion [value-added-service]
         #region [shadow-stock]
@@ -450,6 +478,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             Caption = 'Shadow Location Customer';
             DataClassification = CustomerContent;
+            ToolTip = 'Specifies the Shadow Location Customer.';
         }
         field(5594091; "BET FN Shadow Location Code"; Code[10])
         {
@@ -457,6 +486,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             DataClassification = CustomerContent;
             TableRelation = Location where("BET FN Shadow Location" = const(true),
                                            "Use As In-Transit" = const(false));
+            ToolTip = 'Specifies the Shadow Location Code.';
         }
         field(5594092; "BET FN Shadow Location Desc"; Text[50])
         {
@@ -464,6 +494,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Caption = 'Shadow Location Description';
             FieldClass = FlowField;
             Editable = false;
+            ToolTip = 'Specifies the Shadow Location Description.';
         }
         #endregion [shadow-stock]
         #region [adv-text]
@@ -471,6 +502,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             Caption = 'Automatic Ext. Texts';
             DataClassification = CustomerContent;
+            ToolTip = 'Specifies whether extended texts should be added automatically.';
         }
         #endregion [adv-text]
     }

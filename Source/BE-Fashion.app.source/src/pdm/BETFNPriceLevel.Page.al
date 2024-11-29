@@ -19,11 +19,9 @@ page 5138698 "BET FN Price Level"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
             }
         }

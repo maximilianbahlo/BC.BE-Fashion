@@ -46,11 +46,9 @@ page 5079289 "BET FN Retail Action List"
                 }
                 field("Action Type"; Rec."BET FN Action Type")
                 {
-                    ToolTip = 'Specifies the Action Type.';
                 }
                 field("Price relevant"; Rec."BET FN Price Relevant")
                 {
-                    ToolTip = 'Specifies the Price relevant.';
                 }
             }
         }

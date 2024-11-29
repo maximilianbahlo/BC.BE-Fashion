@@ -27,141 +27,111 @@ page 5232539 "BET FN Purchase Order Stats"
                 ShowCaption = false;
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the Document No.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                 }
                 field("Order Season"; Rec."Order Season")
                 {
-                    ToolTip = 'Specifies the Order Season.';
                 }
                 field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                 {
-                    ToolTip = 'Specifies the Buy-from Vendor No.';
                 }
                 field("Buy-from Vendor Name"; Rec."Buy-from Vendor Name")
                 {
-                    ToolTip = 'Specifies the Buy-from Vendor Name.';
                 }
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field("No. 2"; Rec."No. 2")
                 {
-                    ToolTip = 'Specifies the No. 2.';
                     Visible = false;
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ToolTip = 'Specifies the Item Description.';
                 }
                 field(Brand; Rec.Brand)
                 {
-                    ToolTip = 'Specifies the Brand.';
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Order Date"; Rec."Order Date")
                 {
-                    ToolTip = 'Specifies the Order Date.';
                 }
                 field("Shipping Agent Code"; Rec."Shipping Agent Code")
                 {
-                    ToolTip = 'Specifies the Shipping Agent Code.';
                 }
                 field("Shipping Agent Service Code"; Rec."Shipping Agent Service Code")
                 {
-                    ToolTip = 'Specifies the Shipping Agent Service Code.';
                 }
                 field("Shipping Time"; Rec."Shipping Time")
                 {
-                    ToolTip = 'Specifies the Shipping Time.';
                 }
                 field("Expected Receipt Date"; Rec."Expected Receipt Date")
                 {
-                    ToolTip = 'Specifies the Expected Receipt Date.';
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ToolTip = 'Specifies the Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Amount (LCY)"; Rec."Amount (LCY)")
                 {
-                    ToolTip = 'Specifies the Amount (LCY).';
                     BlankZero = true;
                 }
                 field("Quantity Outst. Order"; Rec."Quantity Outst. Order")
                 {
-                    ToolTip = 'Specifies the Outstanding Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Amount (LCY) Outst. Order"; Rec."Amount (LCY) Outst. Order")
                 {
-                    ToolTip = 'Specifies the Amount (LCY).';
                     BlankZero = true;
                 }
                 field("Quantity Canceled"; Rec."Quantity Canceled")
                 {
-                    ToolTip = 'Specifies the canceled quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Amount (LCY) Canceled"; Rec."Amount (LCY) Canceled")
                 {
-                    ToolTip = 'Specifies the canceled Amount (LCY).';
                     BlankZero = true;
                 }
                 field("Quantity Shipped"; Rec."Quantity Shipped")
                 {
-                    ToolTip = 'Specifies the Shipped Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Amount (LCY) Shipped"; Rec."Amount (LCY) Shipped")
                 {
-                    ToolTip = 'Specifies the shipped Amount (LCY).';
                     BlankZero = true;
                 }
                 field("Quantity Invoiced"; Rec."Quantity Invoiced")
                 {
-                    ToolTip = 'Specifies the quantity that is already invoiced.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Amount (LCY) Invoiced"; Rec."Amount (LCY) Invoiced")
                 {
-                    ToolTip = 'Specifies the invoiced Amount (LCY).';
                     BlankZero = true;
                 }
                 field("Quantity in Whs. Receipt"; Rec."Quantity in Whs. Receipt")
                 {
-                    ToolTip = 'Specifies the Quantity in Warehouse Receipts.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 0;
                 }
                 field("Amount (LCY) in Whs. Receipt"; Rec."Amount (LCY) in Whs. Receipt")
                 {
-                    ToolTip = 'Specifies the Amount (LCY) in Warehouse Receipts.';
                     BlankZero = true;
                 }
             }

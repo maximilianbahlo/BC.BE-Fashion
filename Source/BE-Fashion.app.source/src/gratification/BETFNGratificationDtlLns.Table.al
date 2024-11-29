@@ -18,23 +18,28 @@ table 5079249 "BET FN Gratification Dtl Lns"
         {
             Caption = 'Document No.';
             TableRelation = "BET FN Gratification Header";
+            ToolTip = 'Specifies the Document No.';
         }
         field(2; "Contact No."; Code[20])
         {
             Caption = 'Contact No.';
+            ToolTip = 'Specifies the Contact No.';
         }
         field(3; "Item Ledger Entry No."; Integer)
         {
             Caption = 'Item Ledger Entry No.';
+            ToolTip = 'Specifies the Item Ledger Entry No.';
         }
         field(4; "Sales (LCY)"; Decimal)
         {
             AutoFormatType = 2;
             Caption = 'Sales (LCY)';
+            ToolTip = 'Specifies the Sales (LCY).';
         }
         field(5; "Item Ledger Entry Posting Date"; Date)
         {
             Caption = 'Item Ledger Entry Posting Date';
+            ToolTip = 'Specifies the Item Ledger Entry Posting Date.';
         }
         field(6; "Company Name"; Text[30])
         {
@@ -54,10 +59,12 @@ table 5079249 "BET FN Gratification Dtl Lns"
         field(25; "Gratification %"; Decimal)
         {
             Caption = 'Gratification %';
+            ToolTip = 'Specifies the Gratification %.';
         }
         field(26; "Gratification Amount (LCY)"; Decimal)
         {
             Caption = 'Gratification Amount (LCY)';
+            ToolTip = 'Specifies the Gratification Amount (LCY).';
         }
         field(30; "Line No."; Integer)
         {

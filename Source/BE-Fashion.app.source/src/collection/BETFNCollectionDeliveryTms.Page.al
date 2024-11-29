@@ -21,19 +21,15 @@ page 5138730 "BET FN Collection Delivery Tms"
                 ShowCaption = false;
                 field("First Delivery Date"; Rec."First Delivery Date")
                 {
-                    ToolTip = 'Specifies the First Delivery Date.';
                 }
                 field("Last Delivery Date"; Rec."Last Delivery Date")
                 {
-                    ToolTip = 'Specifies the Last Delivery Date.';
                 }
                 field("Order Date"; Rec."Order Date")
                 {
-                    ToolTip = 'Specifies the Order Date.';
                 }
                 field(Blocked; Rec.Blocked)
                 {
-                    ToolTip = 'Specifies if the Delivery Term is blocked.';
                     Visible = false;
                 }
             }

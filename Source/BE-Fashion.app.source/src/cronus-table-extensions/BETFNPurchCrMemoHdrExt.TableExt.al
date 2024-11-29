@@ -148,6 +148,7 @@ tableextension 5232578 "BET FN Purch Cr Memo Hdr Ext" extends "Purch. Cr. Memo H
             Caption = 'Payment Terms Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Terms Description.';
         }
         field(5079491; "BET FN Shipment Method Desc"; Text[100])
         {
@@ -164,6 +165,7 @@ tableextension 5232578 "BET FN Purch Cr Memo Hdr Ext" extends "Purch. Cr. Memo H
             Caption = 'Payment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Method Description.';
         }
         field(5079493; "BET FN Source Type"; Integer)
         {

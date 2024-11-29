@@ -18,13 +18,14 @@ table 5407728 "BET FN Factories Assigned"
             Caption = 'Vendor No.';
             NotBlank = true;
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Vendor No.';
         }
         field(2; "Factory No."; Code[20])
         {
             Caption = 'Factory No.';
             NotBlank = true;
             TableRelation = Vendor where("BET FN Vendor Type" = const(Factory));
-
+            ToolTip = 'Specifies the Factory No.';
             trigger OnValidate()
             var
                 Factory_LT: Record Vendor;
@@ -41,10 +42,12 @@ table 5407728 "BET FN Factories Assigned"
             Caption = 'Factory Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Factory Name.';
         }
         field(4; Certified; Boolean)
         {
             Caption = 'Certified';
+            ToolTip = 'Specifies if the factory is certified.';
         }
         field(5; "Vendor Name"; Text[100])
         {
@@ -53,10 +56,12 @@ table 5407728 "BET FN Factories Assigned"
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Vendor Name.';
         }
         field(6; Default; Boolean)
         {
             Caption = 'Default';
+            ToolTip = 'Specifies default factory.';
         }
     }
 

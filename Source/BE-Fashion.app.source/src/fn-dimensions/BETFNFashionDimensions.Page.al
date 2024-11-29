@@ -19,19 +19,15 @@ page 5079387 "BET FN Fashion Dimensions"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Name; Rec.Name)
                 {
-                    ToolTip = 'Specifies the Name.';
                 }
                 field("Code Caption"; Rec."Code Caption")
                 {
-                    ToolTip = 'Specifies the Code Caption.';
                 }
                 field("Filter Caption"; Rec."Filter Caption")
                 {
-                    ToolTip = 'Specifies the Filter Caption.';
                 }
             }
         }

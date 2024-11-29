@@ -31,11 +31,9 @@ page 5407515 "BET FN Scanpage Pkg Stats Dtl"
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
-                    ToolTip = 'Specifies the Item No. 2.';
                 }
                 field(Colour; Rec.Colour + '  ' + Rec."Colour Description")
                 {
@@ -44,21 +42,17 @@ page 5407515 "BET FN Scanpage Pkg Stats Dtl"
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                     Visible = false;
                 }
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ToolTip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ToolTip = 'Specifies the Quantity.';
                     Caption = 'Quantity';
                     DecimalPlaces = 0 : 2;
                 }

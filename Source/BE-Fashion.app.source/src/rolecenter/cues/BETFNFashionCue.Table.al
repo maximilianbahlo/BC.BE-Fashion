@@ -52,6 +52,7 @@ table 5232580 "BET FN Fashion Cue"
             Caption = 'Released Purchase Orders';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Released Purchase Orders field.';
         }
         field(6; "Overdue Sales Invoices"; Integer)
         {
@@ -62,6 +63,7 @@ table 5232580 "BET FN Fashion Cue"
             Caption = 'Overdue Sales Invoices';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Overdue Sales Invoices field.';
         }
         field(7; "SOs Shipped Not Invoiced"; Integer)
         {
@@ -72,6 +74,7 @@ table 5232580 "BET FN Fashion Cue"
             Caption = 'SOs Shipped Not Invoiced';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the SOs Shipped Not Invoiced field.';
         }
         field(8; "Customers - Blocked"; Integer)
         {
@@ -80,6 +83,7 @@ table 5232580 "BET FN Fashion Cue"
             Caption = 'Customers - Blocked';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Customers - Blocked field.';
         }
         field(9; "Purchase Invoices Due Today"; Integer)
         {
@@ -90,6 +94,7 @@ table 5232580 "BET FN Fashion Cue"
             Caption = 'Purchase Invoices Due Today';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Purchase Invoices Due Today field.';
         }
         field(10; "Vendors - Payment on Hold"; Integer)
         {
@@ -98,6 +103,7 @@ table 5232580 "BET FN Fashion Cue"
             Caption = 'Vendors - Payment on Hold';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Vendors - Payment on Hold field.';
         }
         field(22; "Open Purchase Orders"; Integer)
         {
@@ -107,6 +113,7 @@ table 5232580 "BET FN Fashion Cue"
             Caption = 'Open Purchase Orders';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Open Purchase Orders field.';
         }
         field(23; "Released Sales Orders - Today"; Integer)
         {
@@ -212,6 +219,7 @@ table 5232580 "BET FN Fashion Cue"
             Caption = 'Arrivals';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Arrivals field.';
         }
         field(37; "Posted Receipts - Today"; Integer)
         {
@@ -221,6 +229,7 @@ table 5232580 "BET FN Fashion Cue"
             Caption = 'Posted Receipts - Today';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Posted Receipts - Today field.';
         }
         field(38; "Picked Shipments - Today"; Integer)
         {
@@ -284,6 +293,7 @@ table 5232580 "BET FN Fashion Cue"
             Caption = 'No. of Errors EMail Invoiced';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the No. of Errors EMail Invoiced field.';
         }
         field(301; "No. of Errors EMail CrMemo"; Integer)
         {
@@ -294,6 +304,7 @@ table 5232580 "BET FN Fashion Cue"
             Caption = 'No. of Errors EMail CrMemo';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the No. of Errors EMail CrMemo field.';
         }
         field(302; "No. of Open EMail Invoiced"; Integer)
         {
@@ -304,6 +315,7 @@ table 5232580 "BET FN Fashion Cue"
             Caption = 'No. of Open EMail Invoiced';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the No. of Open EMail Invoiced field.';
         }
         field(303; "No. of Open EMail Credit Memo"; Integer)
         {
@@ -314,6 +326,7 @@ table 5232580 "BET FN Fashion Cue"
             Caption = 'No. of Open EMail Credit Memo';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the No. of Open EMail Credit Memo field.';
         }
         field(1000; Campaigns; Integer)
         {
@@ -339,6 +352,7 @@ table 5232580 "BET FN Fashion Cue"
             Description = 'FN IT';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Job Que Entry Ready field.';
         }
         field(2001; "Job Que Entry On Hold"; Integer)
         {
@@ -348,6 +362,7 @@ table 5232580 "BET FN Fashion Cue"
             Description = 'FN IT';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Job Que Entry On Hold field.';
         }
         field(2002; "Job Que Entry Error"; Integer)
         {
@@ -357,6 +372,7 @@ table 5232580 "BET FN Fashion Cue"
             Description = 'FN IT';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Job Que Entry Error field.';
         }
         field(2003; "Job Que Entry In Process"; Integer)
         {
@@ -366,6 +382,7 @@ table 5232580 "BET FN Fashion Cue"
             Description = 'FN IT';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Job Que Entry In Process field.';
         }
         field(2100; "Active Sessions"; Integer)
         {
@@ -375,6 +392,7 @@ table 5232580 "BET FN Fashion Cue"
             Description = 'FN IT BEDAV SF 22.04.15';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Active Sessions field.';
         }
     }
 

@@ -19,23 +19,18 @@ page 5594095 "BET FN Deficiency Task"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ToolTip = 'Specifies the Description 2.';
                 }
                 field("Base Quantity"; Rec."Base Quantity")
                 {
-                    ToolTip = 'Specifies the Base Quantity.';
                 }
                 field("Price (LCY)"; Rec."Price (LCY)")
                 {
-                    ToolTip = 'Specifies the Price (LCY).';
                 }
             }
         }

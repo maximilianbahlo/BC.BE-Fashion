@@ -18,51 +18,40 @@ page 5232685 "BET FN Package Scan Sub Arch"
             {
                 field("Package No."; Rec."Package No.")
                 {
-                    ToolTip = 'Specifies the Package No.';
                     Visible = ShowPackageInfo;
                 }
                 field("External Document No."; Rec."External Document No.")
                 {
-                    ToolTip = 'Specifies the External Document No.';
                     Visible = ShowExternalDocNo;
                 }
                 field("Shipment No."; Rec."Shipment No.")
                 {
-                    ToolTip = 'Specifies the Warehouse Shipment No.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Tracking ID"; Rec."Tracking ID")
                 {
-                    ToolTip = 'Specifies the Tracking ID.';
                     Visible = ShowPackageInfo;
                 }
                 field(Weight; Rec.Weight)
                 {
-                    ToolTip = 'Specifies the Package Weight.';
                     Visible = ShowPackageInfo;
                 }
                 field("Ship-to Name"; Rec."Ship-to Name")
                 {
-                    ToolTip = 'Specifies the Ship-to name.';
                 }
                 field("Ship-to Name 2"; Rec."Ship-to Name 2")
                 {
-                    ToolTip = 'Specifies the Ship-to name 2.';
                 }
                 field("Ship-to Address"; Rec."Ship-to Address")
                 {
-                    ToolTip = 'Specifies the Ship-to address.';
                 }
                 field("Ship-to Address 2"; Rec."Ship-to Address 2")
                 {
-                    ToolTip = 'Specifies the Ship-to address 2.';
                 }
                 field("Ship-to City"; Rec."Ship-to City")
                 {
-                    ToolTip = 'Specifies the Ship-to city.';
                 }
             }
         }

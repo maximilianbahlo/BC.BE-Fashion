@@ -11,12 +11,10 @@ pageextension 5079226 "BET FN Warehouse Activ Lt Ext" extends "Warehouse Activit
             field("BET FN Process Type"; Rec."BET FN Process Type")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Process Type.';
             }
             field("BET FN Created Date"; Rec."BET FN Created Date")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the creation date.';
                 Visible = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
@@ -25,7 +23,6 @@ pageextension 5079226 "BET FN Warehouse Activ Lt Ext" extends "Warehouse Activit
             field("BET FN Created Time"; Rec."BET FN Created Time")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Creation Time.';
                 Visible = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
@@ -34,7 +31,6 @@ pageextension 5079226 "BET FN Warehouse Activ Lt Ext" extends "Warehouse Activit
             field("BET FN Created By User"; Rec."BET FN Created By User")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the creating user.';
                 Visible = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';

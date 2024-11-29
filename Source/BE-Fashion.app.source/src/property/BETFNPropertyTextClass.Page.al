@@ -21,11 +21,9 @@ page 5138713 "BET FN Property Text Class"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
             }
         }

@@ -17,10 +17,12 @@ table 5079205 "BET FN Size Runs Total"
         {
             Caption = 'Code';
             NotBlank = true;
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(4; "No. of Sizes"; Integer)
         {
@@ -29,12 +31,13 @@ table 5079205 "BET FN Size Runs Total"
             Caption = 'No. of Sizes';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Sizes.';
         }
         field(5; "Size Run Group"; Code[10])
         {
             Caption = 'Size Run Group';
             TableRelation = "BET FN Size Run Group";
-
+            ToolTip = 'Specifies the Size Run Group.';
             trigger OnValidate()
             var
                 SizeRunGroup_LT: Record "BET FN Size Run Group";
@@ -51,12 +54,14 @@ table 5079205 "BET FN Size Runs Total"
         {
             Caption = 'Short Description';
             Description = 'BEDAV USC 11.06.13';
+            ToolTip = 'Specifies the Short Description.';
         }
         field(7; "Size Run Group Sequence"; Integer)
         {
             Caption = 'Size Run Group Sequence';
             Description = 'BEDAV USC 11.06.13';
             MinValue = 0;
+            ToolTip = 'Specifies the Size Run Group Sequence.';
         }
     }
 

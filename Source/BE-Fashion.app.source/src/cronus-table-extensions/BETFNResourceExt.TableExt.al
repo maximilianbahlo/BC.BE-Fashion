@@ -43,6 +43,7 @@ tableextension 5232696 "BET FN Resource Ext" extends Resource
             DataClassification = CustomerContent;
             Caption = 'EDI Charge Sign Code';
             TableRelation = "BET FN EDI Charge Sign";
+            ToolTip = 'Specifies the EDI Charge Sign Code.';
         }
         #endregion [edi]
     }

@@ -14,10 +14,12 @@ table 5232722 "BET FN Fashion Document"
             AutoIncrement = true;
             Caption = 'No.';
             NotBlank = true;
+            ToolTip = 'Specifies the entry no. of the external document.';
         }
         field(3; Description; Text[150])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the description of this external document.';
         }
 #pragma warning disable AL0432
         field(4; "Storage Type"; Enum "BET FN FN Doc Stg Provider")
@@ -31,12 +33,13 @@ table 5232722 "BET FN Fashion Document"
         field(29; "Storage Type Ex"; Enum "BET FN FN Doc Stg Provider Ex")
         {
             Caption = 'Storage Type';
+            ToolTip = 'Specifies the value of the Storage Type field.';
         }
 
         field(5; "Storage Pointer"; Text[2048])
         {
             Caption = 'Storage Pointer';
-
+            ToolTip = 'Specifies the storage pointer of the file.';
             trigger OnValidate()
             var
                 StorageTypeEmptyErr: Label 'The attachment type cannot be empty.';
@@ -51,25 +54,29 @@ table 5232722 "BET FN Fashion Document"
         field(6; "File Name"; Text[150])
         {
             Caption = 'File Name';
+            ToolTip = 'Specifies the file name of the picture.';
         }
         field(8; "Original File Name"; Text[150])
         {
             Caption = 'Original File Name';
+            ToolTip = 'Specifies the original file name of the picture.';
         }
         field(9; "Read Only"; Boolean)
         {
             Caption = 'Read Only';
+            ToolTip = 'Specifies if external document can be edited.';
         }
         field(10; "Source Table"; Integer)
         {
             Caption = 'Source Table';
             Editable = false;
             TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
+            ToolTip = 'Specifies the source table of the external document.';
         }
         field(15; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
-
+            ToolTip = 'Specifies the colour code where the external document is assigned to, e.g. a picture in a specific colour.';
             trigger OnLookup()
             var
                 BETFNColour: Record "BET FN Colour";
@@ -115,6 +122,7 @@ table 5232722 "BET FN Fashion Document"
         field(16; "Output Sequence"; Integer)
         {
             Caption = 'Output Sequence';
+            ToolTip = 'Specifies the output seqeuence of the picture, e.g. on reports.';
         }
         field(17; "Delete Not Allowed"; Boolean)
         {
@@ -123,7 +131,7 @@ table 5232722 "BET FN Fashion Document"
         field(18; "Default Picture"; Boolean)
         {
             Caption = 'Default Picture';
-
+            ToolTip = 'Specifies if this picture is used as default picture, e.g. on item card.';
             trigger OnValidate()
             var
                 BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
@@ -174,7 +182,7 @@ table 5232722 "BET FN Fashion Document"
         {
             Caption = 'Attachment Type';
             TableRelation = "BET FN Fashion Doc Typ Assgd"."Attachment Type" where("Source Table" = field("Source Table"));
-
+            ToolTip = 'Specifies the attachment type for the external document.';
             trigger OnValidate()
             var
                 BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
@@ -209,11 +217,12 @@ table 5232722 "BET FN Fashion Document"
             Caption = 'Attachment Type Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the attachment type description for the external document.';
         }
         field(25; "Show in Colours Assigned"; Boolean)
         {
             Caption = 'Show in Colours Assigned';
-
+            ToolTip = 'Specifies if picture is used on assigned colours as default picture.';
             trigger OnValidate()
             var
                 BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
@@ -256,7 +265,7 @@ table 5232722 "BET FN Fashion Document"
         {
             Caption = 'Use for Scrolling';
             InitValue = false;
-
+            ToolTip = 'Specifies is picture is used for scrolling from a factbox, e.g. on the item card.';
             trigger OnValidate()
             var
                 BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
@@ -270,10 +279,12 @@ table 5232722 "BET FN Fashion Document"
         field(27; Media; MediaSet)
         {
             Caption = 'Media';
+            ToolTip = 'Specifies the media preview.';
         }
         field(28; "Source SystemId"; Guid)
         {
             Caption = 'Source SystemId';
+            ToolTip = 'Specifies the source systemid of the source table record.';
         }
         #region [shipping-label]
         field(5079200; "Tracking-ID"; Text[30])

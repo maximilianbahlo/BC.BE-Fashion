@@ -27,17 +27,14 @@ pageextension 5079224 "BET FN Value Entries Ext" extends "Value Entries"
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size.';
             }
 
             field("BET FN Reason Code"; Rec."Reason Code")
@@ -57,33 +54,27 @@ pageextension 5079224 "BET FN Value Entries Ext" extends "Value Entries"
             field("BET FN Cost Amount Change LCY"; Rec."BET FN Cost Amount Change LCY")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Cost Amount Change (LCY).';
                 Visible = false;
             }
             field("BET FN Real Gs Sales Pr LCY"; Rec."BET FN Real Gs Sales Pr LCY")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Realized Gross Sales Price (LCY).';
             }
             field("BET FN Gross Sales Amount LCY"; Rec."BET FN Gross Sales Amount LCY")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Gross Sales Amount (LCY).';
             }
             field("BET FN Discount Amount Gs LCY"; Rec."BET FN Discount Amount Gs LCY")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Discount Amount Gross (LCY).';
             }
             field("BET FN Realized Gs Sales Amt"; Rec."BET FN Realized Gs Sales Amt")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Realized Gross Sales Amount.';
             }
             field("BET FN Cost Amount LCY"; Rec."BET FN Cost Amount LCY")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Cost Amount (LCY).';
             }
         }
 
@@ -92,7 +83,6 @@ pageextension 5079224 "BET FN Value Entries Ext" extends "Value Entries"
             field("BET FN Item Category Code"; Rec."BET FN Item Category Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Item Category Code.';
             }
         }
 
@@ -111,13 +101,11 @@ pageextension 5079224 "BET FN Value Entries Ext" extends "Value Entries"
             field("BET FN Is Intercompany Sale"; Rec."BET FN Is Intercompany Sale")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the number of the job ledger entry that the value entry relates to.';
                 Visible = false;
             }
             field("BET FN Is Innercompany Posting"; Rec."BET FN Is Innercompany Posting")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the number of the job ledger entry that the value entry relates to.';
                 Visible = false;
                 Caption = 'Is Innercompany Posting';
             }

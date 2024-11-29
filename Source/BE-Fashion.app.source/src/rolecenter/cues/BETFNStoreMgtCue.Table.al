@@ -87,6 +87,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Warehouse Receipts';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies how many warehouse receipt are to be processed.';
         }
         field(52; "Sales Return Orders"; Integer)
         {
@@ -95,6 +96,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Sales Return Orders';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Sales Return Orders field.';
         }
         field(53; "Transfer Orders to Location"; Integer)
         {
@@ -104,6 +106,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Transfer Orders - To Receive';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of transfer orders for your store (location).';
         }
         field(54; Packages; Integer)
         {
@@ -111,6 +114,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Packages';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Packages field.';
         }
         field(55; "Warehouse Shipments"; Integer)
         {
@@ -118,6 +122,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Warehouse Shipments';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Warehouse Shipments field.';
         }
         field(56; "Purchase Return Orders"; Integer)
         {
@@ -126,6 +131,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Purchase Return Orders';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Purchase Return Orders field.';
         }
         field(57; "Transfer Orders from Location"; Integer)
         {
@@ -135,6 +141,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Transfer Orders - To Ship';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of transfer orders for your store (location).';
         }
 
         field(59; "Price Management - Open"; Integer)
@@ -144,6 +151,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowField;
             BlankZero = true;
+            ToolTip = 'Specifies the no. of open price managements.';
         }
         field(60; "Label Print Jobs - Open"; Integer)
         {
@@ -152,6 +160,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Label Print Jobs - Open';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of open label print jobs for your store.';
         }
         field(61; "Label Print Jobs - Released"; Integer)
         {
@@ -160,6 +169,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Label Print Jobs - Released';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of released label print jobs for your store.';
         }
         field(62; "Purchase Orders"; Integer)
         {
@@ -168,6 +178,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Purchase Orders';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Purchase Orders field.';
         }
         #region Multi-Channel
         field(63; "Packages In Transit To Store"; Integer)
@@ -177,6 +188,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Packages in transit to Store';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of packages created by the multi-channel process "delivery to store" that are in transit to this store.';
         }
         field(64; "Packages to be Claimed"; Integer)
         {
@@ -186,6 +198,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Packages to be Claimed';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of packages created by the multi-channel process "delivery to store" that are ready to be claimed.';
         }
         field(65; "Sales Orders for Collect"; Integer)
         {
@@ -196,6 +209,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Sales Orders for In-house Collection';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Open Sales Orders for In-house Collection.';
         }
         field(66; "Warehouse Shipments to pick"; Integer)
         {
@@ -204,6 +218,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Warehouse Shipments to pick';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Warehouse Shipments for In-house Collection to be picked.';
         }
         field(67; "Posted WS to collect"; Integer)
         {
@@ -213,6 +228,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Posted Warehouse Shipments to collect';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Posted Warehouse Shipments to be collected in-house.';
         }
         #endregion Multi-Channel
         field(3; "Item Requests not received"; Integer)
@@ -226,6 +242,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Item Requests';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of item requests not received by your store.';
         }
         field(70; "Item Request To Ship"; Integer)
         {
@@ -236,6 +253,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Item Request - To Ship';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of the item requests another store requested and are released. The number is based on released transfer orders, created by an item request and has your store as the transfer-from code with any outstanding quantity.';
         }
         field(700; "Item Request To Receive"; Integer)
         {
@@ -246,6 +264,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Item Request - To Receive';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of the item requests your store requested and are in progress. The number is based on released transfer orders, created by an item request and has your store as the transfer-to code with an outstanding quantity.';
         }
         field(71; "Received not informed"; Integer)
         {
@@ -254,6 +273,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Received not informed';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the amount of item requests in which the customer has not been informed about the receipt of the item.';
         }
         field(72; "Canceled not informed"; Integer)
         {
@@ -262,6 +282,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Canceled not informed';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the amount of item requests in which the customer has not been informed about the cancellation.';
         }
         field(73; "Open Scan Check Phys. Inv. Rec"; Integer)
         {
@@ -270,6 +291,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Open Scan Check Phys. Inv. Rec';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the amount of open phys. inventory to scan.';
         }
         field(74; "Outgoing Transfer"; Integer)
         {
@@ -302,6 +324,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Restacking - Open';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies no. of open restackings for your store.';
         }
         field(81; "Rest. No of L Scan start nfin"; Integer)
         {
@@ -311,6 +334,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Restacking - In Progress';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of restackings in progress for your store.';
         }
         field(82; "Rest. No of L Scan finished"; Integer)
         {
@@ -322,6 +346,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Restacking - Completed';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of completed restackings for your store.';
         }
         field(90; "No. of Loc. Scan not started"; Integer)
         {
@@ -330,6 +355,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Pull Backs - Open';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of open pull backs.';
         }
         field(91; "No. of Loc. Scan startnot fin"; Integer)
         {
@@ -339,6 +365,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Pull Backs - In Progress';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of pull backs in progress.';
         }
         field(92; "No. of Loc. Scan finished"; Integer)
         {
@@ -350,6 +377,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Pull Backs - Completed';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of completed pull cacks.';
         }
         field(93; "Rejected Items"; Integer)
         {
@@ -359,6 +387,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Rejected Items';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of rejected item requests your store requested.';
         }
         field(94; "Price Management Completed"; Integer)
         {
@@ -367,6 +396,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Price Management - Completed';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of completed price managements.';
         }
         field(95; "Whse. Rcpt. from Purch. Orders"; Integer)
         {
@@ -375,6 +405,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Receipts - Purchase Orders';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of warehouse receipts created from purchase orders for your store (location).';
         }
         field(96; "Whse. Rcpt. from Trans. Orders"; Integer)
         {
@@ -383,6 +414,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Receipts - Transfer Orders';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of warehouse receipts created from transfer orders for your store (location).';
         }
         field(97; "Whse. Rcpt. from Item Requests"; Integer)
         {
@@ -392,6 +424,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Receipts - Item Requests';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of warehouse receipts created from item requests for your store (location).';
         }
         field(98; "Open Price Notifications"; Integer)
         {
@@ -400,6 +433,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Open Price Notifications';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of open price notifications.';
         }
         field(99; "Completed Price Notifications"; Integer)
         {
@@ -408,6 +442,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Completed Price Notifications';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of completed price notifications.';
         }
         field(100; "Whse. Rcpts. All"; Integer)
         {
@@ -415,6 +450,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Receipts - All';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of warehouse receipts for your store (location).';
         }
         field(102; "Trans. Ords. from Item Rqsts"; Integer)
         {
@@ -424,6 +460,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Transfer Orders - Item Requests';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of transfer orders from an item request for your store (location).';
         }
         field(103; "Scan Checks WR All"; Integer)
         {
@@ -433,6 +470,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Scan Checks WR - All';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of scan documents for your store (location). The scan documents are based on a warehouse receipt.';
         }
         field(104; "Scan Checks WR from PurchOrd"; Integer)
         {
@@ -443,6 +481,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Scan Checks WR - Purchase Orders';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of scan documents for your store (location). The scan documents are based on a warehouse receipt for a purchase order.';
         }
         field(105; "Scan Checks WR from TransOrd"; Integer)
         {
@@ -453,6 +492,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Scan Checks WR - Transfer Orders';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of scan documents for your store (location). The scan documents are based on a warehouse receipt for a transfer order';
         }
         field(106; "Scan Checks WR from Item Rqst"; Integer)
         {
@@ -464,6 +504,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Scan Checks WR - Item Requests';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of scan documents for your store (location). The scan documents are based on a warehouse receipt for a transfer order and the trasnfer order was created by an item request.';
         }
         field(107; "Scan Checks TO All"; Integer)
         {
@@ -474,6 +515,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Transfer Order Scans - To Ship';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of scan documents from your store (location). The scan documents are based on a transfer order.';
         }
         field(2; "Scan Checks TO All Receive"; Integer)
         {
@@ -484,6 +526,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Transfer Order Scans - To Receive';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of scan documents for your store (location). The scan documents are based on a transfer order.';
         }
         field(108; "Scan Checks TO from Item Rqst"; Integer)
         {
@@ -495,6 +538,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Caption = 'Scan Checks TO - Item Requests';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of scan documents created from an item requests for your store (location). The scan documents are based on a transfer order. The transfer order has been created by an item request.';
         }
         #region posted documents
         field(110; "Posted Whse. Receipts"; Integer)
@@ -503,6 +547,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowField;
             CalcFormula = count("Posted Whse. Receipt Header" where("Location Code" = field("Location Filter")));
+            ToolTip = 'Specifies the value of the Posted Whse. Receipts field.';
         }
         field(111; "Posted Trnsfr Shipments"; Integer)
         {
@@ -510,6 +555,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowField;
             CalcFormula = count("Transfer Shipment Header" where("Transfer-from Code" = field("Location Filter")));
+            ToolTip = 'Specifies the value of the Posted Transfer Shipments field.';
         }
         field(112; "Posted Trnsfr Receipts"; Integer)
         {
@@ -517,6 +563,7 @@ table 5079234 "BET FN Store Mgt Cue"
             Editable = false;
             FieldClass = FlowField;
             CalcFormula = count("Transfer Receipt Header" where("Transfer-to Code" = field("Location Filter")));
+            ToolTip = 'Specifies the value of the Posted Transfer Receipts field.';
         }
         field(58; "Price Management - Posted"; Integer)
         {
@@ -525,6 +572,7 @@ table 5079234 "BET FN Store Mgt Cue"
             FieldClass = FlowField;
             CalcFormula = count("BET FN Posted Price Mgt Header");
             BlankZero = true;
+            ToolTip = 'Specifies the amount of posted prices.';
         }
         #endregion posted documents
     }

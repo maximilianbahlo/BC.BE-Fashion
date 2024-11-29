@@ -12,6 +12,7 @@ tableextension 5407856 "BET FN Inventory Setup Ext" extends "Inventory Setup"
             Caption = 'Logo Position on Documents';
             OptionCaption = 'No Logo,Left,Center,Right';
             OptionMembers = "No Logo",Left,Center,Right;
+            ToolTip = 'Specifies the Logo Position on Documents.';
         }
     }
 

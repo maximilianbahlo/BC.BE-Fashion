@@ -79,7 +79,6 @@ page 5138672 "BET FN Ingredient Card"
                 field("Description 3"; Rec."BET FN Description 3")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Description 3.';
                 }
                 field("Search Description"; Rec."Search Description")
                 {
@@ -94,18 +93,15 @@ page 5138672 "BET FN Ingredient Card"
                 field(Width; Rec."BET FN Width")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Width.';
                     Editable = false;
                 }
                 field(Season; Rec."BET FN Season")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Season.';
                 }
                 field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Ident Numbers Type.';
                 }
                 field(Blocked; Rec.Blocked)
                 {
@@ -188,7 +184,6 @@ page 5138672 "BET FN Ingredient Card"
                 field("Label Price (LCY)"; Rec."BET FN Label Price LCY")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Label Price (LCY).';
                 }
                 field("<Gen. Prod. Posting Group_2>"; Rec."Gen. Prod. Posting Group")
                 {
@@ -273,7 +268,6 @@ page 5138672 "BET FN Ingredient Card"
                     field(Ingredient; Rec."BET FN Ingredient")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies if the item is an ingredient.';
                     }
                 }
                 group(Production)
@@ -298,7 +292,6 @@ page 5138672 "BET FN Ingredient Card"
                     field("Providing Unit of Measure"; Rec."BET FN Providing Unit Of Meas")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Providing Unit of Measure.';
                         Editable = Rec."BET FN Ingredient";
                     }
                     field("Rounding Precision"; Rec."Rounding Precision")
@@ -443,22 +436,18 @@ page 5138672 "BET FN Ingredient Card"
                 field("<Ident Numbers Type_2>"; Rec."BET FN Identification Nos Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Ident Numbers Type.';
                 }
                 field("<Ingredient_2>"; Rec."BET FN Ingredient")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies if the item is an ingredient.';
                 }
                 field("Item Type"; Rec."BET FN Item Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Item Type.';
                 }
                 field("Model Status"; Rec."BET FN Model Status")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Model Status.';
                 }
             }
             group(Warehouse)
@@ -507,7 +496,6 @@ page 5138672 "BET FN Ingredient Card"
                 field("Warehouse Value"; Rec."BET FN Warehouse Value")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Warehouse Value.';
                 }
             }
         }
@@ -1283,7 +1271,7 @@ page 5138672 "BET FN Ingredient Card"
 
     local procedure GetPriceActionText(PriceType: Enum "Price Type"): Text
     var
-        PriceListLine: Record "Price List Line"; 
+        PriceListLine: Record "Price List Line";
         PriceAssetList: Codeunit "Price Asset List";
         PriceUXManagement: Codeunit "Price UX Management";
         AmountType: Enum "Price Amount Type";

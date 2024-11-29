@@ -19,10 +19,12 @@ table 5079245 "BET FN Label Type"
             Caption = 'Code';
             Description = 'BEDAV USC 30.04.2013 Property NotBlank auf YES gesetzt';
             NotBlank = true;
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; Process; Option)
         {
@@ -43,12 +45,14 @@ table 5079245 "BET FN Label Type"
         field(5; "Label Type Process"; Enum "BET FN Label Type Process")
         {
             Caption = 'Process';
+            ToolTip = 'Specifies the Process.';
         }
         #region [label-print-job]
         field(6; "Report ID"; Integer)
         {
             Caption = 'Report ID';
             TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Report));
+            ToolTip = 'Specifies the report id that is used to print the label.';
         }
         field(7; "Report Caption"; Text[250])
         {
@@ -57,6 +61,7 @@ table 5079245 "BET FN Label Type"
             Caption = 'Report Caption';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the report caption.';
         }
         #endregion [label-print-job]
     }

@@ -11,7 +11,6 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
             field("BET FN Zone Description"; Rec."BET FN Zone Description")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Zone Description.';
             }
         }
         addafter("Bin Code")
@@ -19,7 +18,6 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
             field("BET FN Bin Description"; Rec."BET FN Bin Description")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Bin Description.';
             }
         }
         addafter("Item No.")
@@ -27,7 +25,6 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
             field("BET FN Item No 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Item No. 2.';
             }
         }
         addafter("Variant Code")
@@ -35,27 +32,22 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size.';
             }
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Colour Description.';
             }
             field("BET FN Item Category Code"; Rec."BET FN Item Category Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Item Category Code.';
             }
         }
         addbefore("Fixed")
@@ -123,7 +115,6 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
             field("BET FN Registering Date"; Rec."BET FN Registering Date")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Registering Date.';
             }
         }
     }

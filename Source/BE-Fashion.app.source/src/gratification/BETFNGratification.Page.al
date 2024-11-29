@@ -22,32 +22,25 @@ page 5079246 "BET FN Gratification"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                     Visible = false;
                 }
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field("From Date"; Rec."From Date")
                 {
-                    ToolTip = 'Specifies the Starting Date.';
                 }
                 field("To Date"; Rec."To Date")
                 {
-                    ToolTip = 'Specifies the Ending Date.';
                 }
                 field("Sales from (LCY)"; Rec."Sales from (LCY)")
                 {
-                    ToolTip = 'Specifies the Sales (LCY) Starting Value.';
                 }
                 field("Sales to (LCY)"; Rec."Sales to (LCY)")
                 {
-                    ToolTip = 'Specifies the Sales (LCY) Ending Value.';
                 }
                 field("Gratification %"; Rec."Gratification %")
                 {
-                    ToolTip = 'Specifies the Gratification %.';
                 }
             }
         }

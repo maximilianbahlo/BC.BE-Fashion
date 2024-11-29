@@ -70,7 +70,6 @@ page 5407723 "BET FN MDE Package Information"
             }
             field("PackageHeader_GT.Quantity"; PackageHeader_GT.Quantity)
             {
-                ToolTip = 'Specifies the value of the Package Quantity field.';
                 BlankZero = true;
                 Caption = 'Items in Package';
                 DecimalPlaces = 0 : 2;

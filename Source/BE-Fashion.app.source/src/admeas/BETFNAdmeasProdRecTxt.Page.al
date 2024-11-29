@@ -20,7 +20,6 @@ page 5407797 "BET FN Admeas Prod Rec Txt"
             {
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
             }
         }

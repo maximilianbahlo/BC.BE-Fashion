@@ -30,19 +30,15 @@ page 5079467 "BET FN IN SLSRPT"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ToolTip = 'Specifies the No.';
                     }
                     field(Description; Rec.Description)
                     {
-                        ToolTip = 'Specifies the Description.';
                     }
                     field("Has Error"; Rec."Has Error")
                     {
-                        ToolTip = 'Specifies if the document has an error.';
                     }
                     field("Error Text"; Rec."Error Text")
                     {
-                        ToolTip = 'Specifies the Error Text.';
                     }
                 }
                 group(Control5079229)
@@ -50,23 +46,18 @@ page 5079467 "BET FN IN SLSRPT"
                     ShowCaption = false;
                     field("Document created"; Rec."Document created")
                     {
-                        ToolTip = 'Specifies if the Document has been created.';
                     }
                     field("Document Creation Date"; Rec."Document Creation Date")
                     {
-                        ToolTip = 'Specifies the Document Creation Date.';
                     }
                     field("Document Creation Time"; Rec."Document Creation Time")
                     {
-                        ToolTip = 'Specifies the Document Creation Time.';
                     }
                     field("Document Type"; Rec."Document Type")
                     {
-                        ToolTip = 'Specifies the Document Type.';
                     }
                     field("Document No."; Rec."Document No.")
                     {
-                        ToolTip = 'Specifies the Document No.';
                     }
                 }
                 group(Control5079231)
@@ -74,29 +65,23 @@ page 5079467 "BET FN IN SLSRPT"
                     ShowCaption = false;
                     field("Record Key"; Rec."Record Key")
                     {
-                        ToolTip = 'Specifies the Record Key.';
                         Editable = false;
                     }
                     field("Message Name"; Rec."Message Name")
                     {
-                        ToolTip = 'Specifies the Message Name.';
                         Editable = false;
                     }
                     field("Message Version"; Rec."Message Version")
                     {
-                        ToolTip = 'Specifies the Message Version.';
                     }
                     field("Message Release"; Rec."Message Release")
                     {
-                        ToolTip = 'Specifies the Message Release.';
                     }
                     field("ID Receiver"; Rec."ID Receiver")
                     {
-                        ToolTip = 'Specifies the Receiver ID.';
                     }
                     field("ID Sender"; Rec."ID Sender")
                     {
-                        ToolTip = 'Specifies the Sender ID.';
                     }
                 }
             }
@@ -110,40 +95,31 @@ page 5079467 "BET FN IN SLSRPT"
                 Editable = false;
                 field("Record Key 2"; Rec."Record Key 2")
                 {
-                    ToolTip = 'Specifies the Record Key 2.';
                 }
                 field("Salesreport No."; Rec."Salesreport No.")
                 {
-                    ToolTip = 'Specifies the Salesreport No.';
                 }
                 field("Document Date"; Rec."Document Date")
                 {
-                    ToolTip = 'Specifies the Document Date.';
                 }
                 field("Sales Period Beginning"; Rec."Sales Period Beginning")
                 {
-                    ToolTip = 'Specifies the Sales Period Beginning.';
                 }
                 field("Sales Period End"; Rec."Sales Period End")
                 {
-                    ToolTip = 'Specifies the Sales Period End.';
                 }
                 field("GLN Sender/Seller"; Rec."GLN Sender/Seller")
                 {
-                    ToolTip = 'Specifies the GLN Sender/Seller.';
                 }
                 field("GLN Receiver/Supplier"; Rec."GLN Receiver/Supplier")
                 {
-                    ToolTip = 'Specifies the GLN Receiver/Supplier.';
                     Visible = false;
                 }
                 field("Currency Code"; Rec."Currency Code")
                 {
-                    ToolTip = 'Specifies the Currency Code.';
                 }
                 field("Purchasing Department"; Rec."Purchasing Department")
                 {
-                    ToolTip = 'Specifies the Purchasing Department.';
                     Visible = false;
                 }
             }
@@ -152,31 +128,24 @@ page 5079467 "BET FN IN SLSRPT"
                 Caption = 'Internal Fields';
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ToolTip = 'Specifies the EDI Partner Code.';
                 }
                 field("Document Date (internal)"; Rec."Document Date (internal)")
                 {
-                    ToolTip = 'Specifies the Document Date (internal).';
                 }
                 field("Sales Period Beginning (int.)"; Rec."Sales Period Beginning (int.)")
                 {
-                    ToolTip = 'Specifies the Sales Period Beginning (internal).';
                 }
                 field("Sales Period End (internal)"; Rec."Sales Period End (internal)")
                 {
-                    ToolTip = 'Specifies the Sales Period End (internal).';
                 }
                 field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                 {
-                    ToolTip = 'Specifies the Bill-to Customer No.';
                 }
                 field("Currency Code (internal)"; Rec."Currency Code (internal)")
                 {
-                    ToolTip = 'Specifies the Currency Code (internal).';
                 }
                 field("New Posting Date"; Rec."New Posting Date")
                 {
-                    ToolTip = 'Specifies the New Posting Date.';
                 }
             }
             group(Processing)
@@ -184,19 +153,15 @@ page 5079467 "BET FN IN SLSRPT"
                 Caption = 'Processing';
                 field("SLSRPT Proccesing Type"; Rec."SLSRPT Proccesing Type")
                 {
-                    ToolTip = 'Specifies the SLSRPT Proccesing Type.';
                 }
                 field("Create Inv. per Sell-to Cust."; Rec."Create Inv. per Sell-to Cust.")
                 {
-                    ToolTip = 'Specifies if invoices are created per Sell-to Customer.';
                 }
                 field("SLSRPT Invoice Posting Date"; Rec."SLSRPT Invoice Posting Date")
                 {
-                    ToolTip = 'Specifies the SLSRPT Invoice Posting Date.';
                 }
                 field("Return Order Mandatory"; Rec."Return Order Mandatory")
                 {
-                    ToolTip = 'Specifies if a return order is mandatory.';
                 }
             }
             group("Datei Informationen")
@@ -205,22 +170,18 @@ page 5079467 "BET FN IN SLSRPT"
                 Editable = false;
                 field("Import Date"; Rec."Import Date")
                 {
-                    ToolTip = 'Specifies the Import Date.';
                     Editable = false;
                 }
                 field("Import Time"; Rec."Import Time")
                 {
-                    ToolTip = 'Specifies the Import Time.';
                     Editable = false;
                 }
                 field("File Name"; Rec."File Name")
                 {
-                    ToolTip = 'Specifies the File Name.';
                     Editable = false;
                 }
                 field("Event No."; Rec."Event No.")
                 {
-                    ToolTip = 'Specifies the Event No.';
                     Editable = false;
                 }
             }

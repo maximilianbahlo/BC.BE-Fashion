@@ -25,8 +25,6 @@ page 5079252 "BET FN Price Mgt"
             {
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
-
                     trigger OnAssistEdit()
                     begin
                         Rec.AssistEdit(Rec);
@@ -34,32 +32,25 @@ page 5079252 "BET FN Price Mgt"
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description';
                 }
                 field("Reduction Date"; Rec."Reduction Date")
                 {
-                    ToolTip = 'Specifies the Reduction Date.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                     Editable = false;
                 }
                 field("Customer Price Group"; Rec."Customer Price Group")
                 {
-                    ToolTip = 'Specifies the Customer Price Group.';
                 }
                 field("Expected Reduction Amount"; Rec."Expected Reduction Amount")
                 {
-                    ToolTip = 'Specifies the Expected Reduction Amount.';
                 }
                 field("Expected Inventory Sales Value"; Rec."Expected Inventory Sales Value")
                 {
-                    ToolTip = 'Specifies the Expected Inventory Sales Value.';
                 }
                 field("Created by User"; Rec."Created by User")
                 {
-                    ToolTip = 'Specifies the creating user.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -68,7 +59,6 @@ page 5079252 "BET FN Price Mgt"
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -98,16 +88,12 @@ page 5079252 "BET FN Price Mgt"
                 }
                 field("Price Correction"; Rec."Price Correction")
                 {
-                    ToolTip = 'Specifies the Price Correction';
                 }
                 field("Use Rounded Prices"; Rec."Use Rounded Prices")
                 {
-                    ToolTip = 'Specifies if rounded prices should be used.';
                 }
                 field("Rounded Price Code"; Rec."Rounded Price Code")
                 {
-                    ToolTip = 'Specifies the Rounded Price Code.';
-
                     trigger OnValidate()
                     begin
                         CurrPage.SaveRecord();
@@ -115,7 +101,6 @@ page 5079252 "BET FN Price Mgt"
                 }
                 field("Expected Quantity"; Rec."Expected Quantity")
                 {
-                    ToolTip = 'Specifies the Expected Quantity.';
                     Importance = Additional;
                 }
             }

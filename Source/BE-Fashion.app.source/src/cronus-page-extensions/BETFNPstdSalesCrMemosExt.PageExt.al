@@ -21,7 +21,6 @@ pageextension 5407813 "BET FN Pstd Sales Cr Memos Ext" extends "Posted Sales Cre
             field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Shipment Method Description.';
             }
             field("BET FN Payment Method Code"; Rec."Payment Method Code")
             {
@@ -31,7 +30,6 @@ pageextension 5407813 "BET FN Pstd Sales Cr Memos Ext" extends "Posted Sales Cre
             field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Payment Method Description.';
             }
             field("BET FN Payment Terms Code"; Rec."Payment Terms Code")
             {
@@ -41,7 +39,6 @@ pageextension 5407813 "BET FN Pstd Sales Cr Memos Ext" extends "Posted Sales Cre
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Payment Terms Description.';
             }
         }
     }

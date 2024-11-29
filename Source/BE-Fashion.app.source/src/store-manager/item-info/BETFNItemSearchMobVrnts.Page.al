@@ -49,26 +49,22 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
                 }
                 field(Colour; Rec."BET FN Colour")
                 {
-                    ToolTip = 'Specifies the Colour.';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                 }
                 field("Statistic Colour Code"; Rec."BET FN Statistic Colour Code")
                 {
-                    ToolTip = 'Specifies the Statistic Colour Code.';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                     Visible = false;
                 }
                 field("Size Run"; Rec."BET FN Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                 }
                 field(Size; Rec."BET FN Size")
                 {
-                    ToolTip = 'Specifies the Size.';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                 }
@@ -98,7 +94,6 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
                 field(Inventory; Rec."BET FN Inventory")
                 {
                     Caption = 'Total Inventory';
-                    ToolTip = 'Specifies the Inventory.';
                     DecimalPlaces = 0 : 5;
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;

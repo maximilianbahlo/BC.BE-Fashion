@@ -31,7 +31,6 @@ page 5407518 "BET FN Cust Pick Cmts FactB"
                 }
                 field("Picking Document"; Rec."BET FN Picking Document")
                 {
-                    ToolTip = 'Specifies the Picking Document.';
                     Visible = false;
                 }
             }

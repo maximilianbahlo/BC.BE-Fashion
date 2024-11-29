@@ -17,6 +17,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         {
             Caption = 'Code';
             TableRelation = "BET FN Model Procedure Tmplt";
+            ToolTip = 'Specifies the Code.';
         }
         field(2; "Line No."; Integer)
         {
@@ -26,7 +27,7 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         {
             Caption = 'Task Code';
             TableRelation = "BET FN Model Procedure Tasks";
-
+            ToolTip = 'Specifies the Task Code.';
             trigger OnValidate()
             var
                 ModProcTask_LT: Record "BET FN Model Procedure Tasks";
@@ -56,21 +57,25 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         field(4; "Task Description"; Text[80])
         {
             Caption = 'Task Description';
+            ToolTip = 'Specifies the Task Description.';
         }
         field(5; "Task Description 2"; Text[30])
         {
             Caption = 'Description 2';
+            ToolTip = 'Specifies the Task Description 2.';
         }
         field(7; "Affects Ending Date"; Boolean)
         {
             Caption = 'Affects Ending Date';
             Description = 'Fashion PK';
+            ToolTip = 'Specifies the affected ending date.';
         }
         field(8; "Table ID"; Integer)
         {
             Caption = 'Table ID';
             Description = 'Fashion PK';
             TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
+            ToolTip = 'Specifies the Table ID.';
         }
         field(9; "Table Name"; Text[50])
         {
@@ -81,18 +86,21 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             Description = 'Fashion PK';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Table Name.';
         }
         field(11; Responsibility; Code[20])
         {
             Caption = 'Responsibility';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
+            ToolTip = 'Specifies the Responsibility.';
         }
         field(12; "Field ID"; Integer)
         {
             Caption = 'Field ID';
             Description = 'Fashion PK';
             TableRelation = Field."No." where(TableNo = field("Table ID"));
+            ToolTip = 'Specifies the Field ID.';
         }
         field(13; "Field Name"; Text[50])
         {
@@ -103,17 +111,20 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             Description = 'Fashion PK';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Field Name.';
         }
         field(14; "Linked To var. Order Status"; Code[10])
         {
             Caption = 'Linked To var. Order Status';
             Description = 'Fashion PK';
+            ToolTip = 'Specifies the Linked To var. Order Status.';
         }
         field(16; "Linked To Order Status Text"; Text[50])
         {
             Caption = 'Linked To Order Status Text';
             Description = 'Fashion PK';
             Editable = false;
+            ToolTip = 'Specifies the Linked To Order Status Text.';
         }
         field(23; "Calculation Condition"; Option)
         {
@@ -121,27 +132,32 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
             Description = 'Fashion PK';
             OptionCaption = '<>,>,<';
             OptionMembers = "0","1","2";
+            ToolTip = 'Specifies the Calculation Condition.';
         }
         field(42; Duration; DateFormula)
         {
             Caption = 'Duration';
+            ToolTip = 'Specifies the Duration.';
         }
         field(43; Dependency; Code[10])
         {
             Caption = 'Dependency';
             Description = 'Fashion PK';
             TableRelation = "BET FN Model Procedure Tasks";
+            ToolTip = 'Specifies the Dependency.';
         }
         field(47; "Sample Type"; Code[10])
         {
             Caption = 'Sample Type';
             TableRelation = "BET FN Sample Type";
+            ToolTip = 'Specifies the Sample Type.';
         }
         field(49; "Kind of Receiver"; Option)
         {
             Caption = 'Kind of Receiver';
             OptionCaption = ' ,Vendor,Customer';
             OptionMembers = " ",Vendor,Customer;
+            ToolTip = 'Specifies the Kind of Receiver.';
         }
         field(100; "Picture 1"; Blob)
         {

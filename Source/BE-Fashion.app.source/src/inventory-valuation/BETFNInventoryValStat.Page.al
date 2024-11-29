@@ -18,11 +18,9 @@ page 5594083 "BET FN Inventory Val. Stat."
         {
             field(Status; Rec.Status)
             {
-                ToolTip = 'Specifies the Status.';
             }
             field(Inventory; Rec.Inventory)
             {
-                ToolTip = 'Specifies the Inventory.';
             }
             field(CostAmountTotActCostAmountTotExp; Rec."Cost Amount Tot. (Act)" + Rec."Cost Amount Tot. (Exp)")
             {
@@ -32,11 +30,9 @@ page 5594083 "BET FN Inventory Val. Stat."
             }
             field(TotalDeprAmountExp; Rec."Total Depr. Amount (Exp.)")
             {
-                ToolTip = 'Specifies the Total Reduction Amount (Exp.).';
             }
             field(TotalRevaluationAmount; Rec."Total Revaluation Amount")
             {
-                ToolTip = 'Specifies the Total Revaluation Amount.';
             }
         }
     }

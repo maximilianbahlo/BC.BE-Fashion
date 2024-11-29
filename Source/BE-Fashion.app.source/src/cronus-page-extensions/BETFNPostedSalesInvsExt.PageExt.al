@@ -16,7 +16,6 @@ pageextension 5407816 "BET FN Posted Sales Invs Ext" extends "Posted Sales Invoi
             field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Payment Method Description.';
             }
         }
 
@@ -25,7 +24,6 @@ pageextension 5407816 "BET FN Posted Sales Invs Ext" extends "Posted Sales Invoi
             field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Shipment Method Description.';
             }
         }
 

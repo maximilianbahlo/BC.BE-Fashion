@@ -27,8 +27,6 @@ page 5079253 "BET FN Price Mgt Subpage"
                 field("Perform Reduction"; Rec."Perform Reduction")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies if Perform Reduction.';
-
                     trigger OnValidate()
                     begin
                         CurrPage.Update();
@@ -37,8 +35,6 @@ page 5079253 "BET FN Price Mgt Subpage"
                 field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Item No.';
-
                     trigger OnValidate()
                     begin
                         CurrPage.Update();
@@ -47,8 +43,6 @@ page 5079253 "BET FN Price Mgt Subpage"
                 field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Item No. 2.';
-
                     trigger OnValidate()
                     begin
                         CurrPage.Update();
@@ -70,47 +64,38 @@ page 5079253 "BET FN Price Mgt Subpage"
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Description.';
                     Editable = false;
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Colour Code.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field(Brand; Rec.Brand)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Brand.';
                     Editable = false;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Item Category Code.';
                     Editable = false;
                     Visible = true;
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Vendor Item No.';
                 }
                 field("Reduction Method"; Rec."Reduction Method")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Reduction Method.';
                 }
                 field(Value; Rec.Value)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Value.';
-
                     trigger OnValidate()
                     begin
                         ValueOnAfterValidate();
@@ -119,104 +104,87 @@ page 5079253 "BET FN Price Mgt Subpage"
                 field("Variant Prices Exist"; Rec."Variant Prices Exist")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Variant Prices Exist.';
                     Editable = false;
                 }
                 field("Curr. Gross Sales Price (LCY)"; Rec."Curr. Gross Sales Price (LCY)")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the current Gross Sales Price (LCY).';
                     Editable = false;
                 }
                 field("Last Reduction Date"; Rec."Last Reduction Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Last Reduction Date.';
                 }
                 field("Exp. Reduction Amount"; Rec."Exp. Reduction Amount")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the expected reduction amount.';
                 }
                 field("Use Rounded Prices Table"; Rec."Use Rounded Prices Table")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies if the prices will be rounded according to the defined rounded prices.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Expected Quantity"; Rec."Expected Quantity")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Expected Quantity.';
                 }
                 field("Exp. Inventory Sales Value"; Rec."Exp. Inventory Sales Value")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the sales value for the expected inventory.';
                 }
                 field("Exp. New Inventory Sales Value"; Rec."Exp. New Inventory Sales Value")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the sales value for the expected new inventory .';
                     Visible = false;
                 }
                 field("Change Gross Sales Prices"; Rec."Change Gross Sales Prices")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies if the Gross Sales Prices will be changed.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Change Sales Price Table"; Rec."Change Sales Price Table")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies if the sales price in the sales price table will be changed.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Change Item Cards"; Rec."Change Item Cards")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies if the sales price on the item will be changed.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Change Label Prices"; Rec."Change Label Prices")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies if the label prices will be changed.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Inventory Sales Value"; Rec."Inventory Sales Value")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the sales value of the inventory.';
                     Visible = false;
                 }
                 field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Quantity.';
                     Visible = false;
                 }
                 field("New Inventory Sales Value"; Rec."New Inventory Sales Value")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the sales value of the new inventory.';
                     Visible = false;
                 }
                 field("Reduction Amount"; Rec."Reduction Amount")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Reduction Amount.';
                     Visible = false;
                 }
                 field("Customer Price Group"; Rec."Customer Price Group")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Customer Price Group.';
                     Enabled = false;
                     Visible = false;
                 }

@@ -19,12 +19,14 @@ table 5581069 "BET FN Package Preacqu. Matrix"
         field(3; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies which type of information the line shows.';
         }
 
         field(4; "No. of Packages"; Integer)
         {
             Caption = 'No. of Packages';
             BlankZero = true;
+            ToolTip = 'Specifies how many of these packages are assigned to this preacquisition.';
         }
 
         field(5; "Total Quantity"; Decimal)
@@ -32,6 +34,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 5;
             BlankZero = true;
+            ToolTip = 'Specifies which total quantity these packages have.';
         }
 
         field(6; Lenght; Decimal)
@@ -40,6 +43,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 2;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies which default length the packages should have in cm.';
         }
 
         field(7; Width; Decimal)
@@ -48,6 +52,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 2;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies which default width the packages should have in cm.';
         }
 
         field(8; Height; Decimal)
@@ -56,6 +61,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 2;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies which default height the packages should have in cm.';
         }
 
         field(9; "Net Weight"; Decimal)
@@ -64,6 +70,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 2;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies which net weight the packages should have in kg.';
         }
 
         field(10; "Gross Weight"; Decimal)
@@ -72,6 +79,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 2;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies which gross weight the packages should have in kg.';
         }
 
         field(11; "Internal Package No."; Integer)
@@ -95,12 +103,14 @@ table 5581069 "BET FN Package Preacqu. Matrix"
         {
             Caption = 'Colour';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the colour of the matrix line.';
         }
 
         field(15; "Size Run"; Code[10])
         {
             Caption = 'Size Run';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the size run of the matrix line.';
         }
 
         field(16; "Line No. P. Order Qty."; Integer)
@@ -129,6 +139,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies the value of the Field 1 field.';
         }
 
         field(21; "Field 2"; Decimal)
@@ -137,6 +148,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies the value of the Field 2 field.';
         }
 
         field(22; "Field 3"; Decimal)
@@ -145,6 +157,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies the value of the Field 3 field.';
         }
 
         field(23; "Field 4"; Decimal)
@@ -153,6 +166,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies the value of the Field 4 field.';
         }
 
         field(24; "Field 5"; Decimal)
@@ -161,6 +175,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies the value of the Field 5 field.';
         }
 
         field(25; "Field 6"; Decimal)
@@ -169,6 +184,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies the value of the Field 6 field.';
         }
 
         field(26; "Field 7"; Decimal)
@@ -177,6 +193,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies the value of the Field 7 field.';
         }
 
         field(27; "Field 8"; Decimal)
@@ -185,6 +202,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies the value of the Field 8 field.';
         }
 
         field(28; "Field 9"; Decimal)
@@ -193,6 +211,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies the value of the Field 9 field.';
         }
 
         field(29; "Field 10"; Decimal)
@@ -201,6 +220,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies the value of the Field 10 field.';
         }
 
         field(30; "Field 11"; Decimal)
@@ -209,6 +229,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies the value of the Field 11 field.';
         }
 
         field(31; "Field 12"; Decimal)
@@ -217,6 +238,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies the value of the Field 12 field.';
         }
 
         field(32; "Field 13"; Decimal)
@@ -225,6 +247,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies the value of the Field 13 field.';
         }
 
         field(33; "Field 14"; Decimal)
@@ -233,6 +256,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies the value of the Field 14 field.';
         }
 
         field(34; "Field 15"; Decimal)
@@ -241,6 +265,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies the value of the Field 15 field.';
         }
 
         field(35; "Field 16"; Decimal)
@@ -249,6 +274,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies the value of the Field 16 field.';
         }
 
         field(36; "Field 17"; Decimal)
@@ -257,6 +283,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies the value of the Field 17 field.';
         }
 
         field(37; "Field 18"; Decimal)
@@ -265,6 +292,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies the value of the Field 18 field.';
         }
 
         field(38; "Field 19"; Decimal)
@@ -273,6 +301,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies the value of the Field 19 field.';
         }
 
         field(39; "Field 20"; Decimal)
@@ -281,6 +310,7 @@ table 5581069 "BET FN Package Preacqu. Matrix"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             BlankZero = true;
+            ToolTip = 'Specifies the value of the Field 20 field.';
         }
 
         field(40; "Lot Code"; Code[20])

@@ -35,7 +35,6 @@ page 5407513 "BET FN Scnp Whse Shpt StatsDtl"
                 }
                 field("Item No. 2"; Rec."BET FN Item No 2")
                 {
-                    ToolTip = 'Specifies the Item No. 2.';
                 }
                 field(Colour; Rec."BET FN Colour" + '  ' + Rec."BET FN Colour Description")
                 {
@@ -46,12 +45,10 @@ page 5407513 "BET FN Scnp Whse Shpt StatsDtl"
                 }
                 field("Size Run"; Rec."BET FN Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                     Visible = false;
                 }
                 field(Size; Rec."BET FN Size")
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {

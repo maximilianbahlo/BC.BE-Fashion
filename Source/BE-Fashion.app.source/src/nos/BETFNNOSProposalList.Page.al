@@ -21,19 +21,15 @@ page 5079376 "BET FN NOS Proposal List"
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field("Price Group"; Rec."Price Group")
                 {
-                    ToolTip = 'Specifies the Customer Price Group.';
                 }
                 field("Start Date"; Rec."Start Date")
                 {
-                    ToolTip = 'Specifies the Start Date.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
             }
         }

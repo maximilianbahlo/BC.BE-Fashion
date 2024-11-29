@@ -20,7 +20,6 @@ page 5407618 "BET FN BI Test Tool"
                 Caption = 'General';
                 field("Start Date"; Rec."Start Date")
                 {
-                    ToolTip = 'Specifies the value of the Start Date field.';
                     Caption = 'Start Date';
                     trigger OnValidate()
                     begin
@@ -30,7 +29,6 @@ page 5407618 "BET FN BI Test Tool"
                 }
                 field("End Date"; Rec."End Date")
                 {
-                    ToolTip = 'Specifies the value of the End Date field.';
                     Caption = 'End Date';
                     trigger OnValidate()
                     begin
@@ -40,7 +38,6 @@ page 5407618 "BET FN BI Test Tool"
                 }
                 field("Item Filter"; Rec."Item Filter")
                 {
-                    ToolTip = 'Specifies the value of the Item Filter field.';
                     Caption = 'Item Filter';
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -62,7 +59,6 @@ page 5407618 "BET FN BI Test Tool"
                 }
                 field("Location Filter"; Rec."Location Filter")
                 {
-                    ToolTip = 'Specifies the value of the Location Filter field.';
                     Caption = 'Location Filter';
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -83,7 +79,6 @@ page 5407618 "BET FN BI Test Tool"
                 }
                 field("Brand Filter"; Rec."Brand Filter")
                 {
-                    ToolTip = 'Specifies the value of the Brand Filter field.';
                     Caption = 'Brand Filter';
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -104,7 +99,6 @@ page 5407618 "BET FN BI Test Tool"
                 }
                 field("Season Filter"; Rec."Season Filter")
                 {
-                    ToolTip = 'Specifies the value of the Season Filter field.';
                     Caption = 'Season Filter';
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -125,7 +119,6 @@ page 5407618 "BET FN BI Test Tool"
                 }
                 field("Item Category Filter"; Rec."Item Category Filter")
                 {
-                    ToolTip = 'Specifies the value of the Item Category Filter field.';
                     Caption = 'Item Category Filter';
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -146,7 +139,6 @@ page 5407618 "BET FN BI Test Tool"
                 }
                 field("Main Waregroup Filter"; Rec."Main Waregroup Filter")
                 {
-                    ToolTip = 'Specifies the value of the Main Waregroup Filter field.';
                     Caption = 'Main Waregroup Filter';
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -167,7 +159,6 @@ page 5407618 "BET FN BI Test Tool"
                 }
                 field("Division Filter"; Rec."Division Filter")
                 {
-                    ToolTip = 'Specifies the value of the Division Filter field.';
                     Caption = 'Division Filter';
                     trigger OnLookup(var Text: Text): Boolean
                     var

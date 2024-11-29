@@ -19,15 +19,12 @@ page 5138683 "BET FN Model Procedure Tmplt"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Process Chain Type"; Rec."Process Chain Type")
                 {
-                    ToolTip = 'Specifies the Process Chain Type.';
                 }
             }
         }

@@ -25,6 +25,7 @@ table 5138670 "BET FN Calcu BOM"
             Caption = 'Type';
             OptionCaption = ' ,Item,Item Category,Text,Material,Work,Accessories';
             OptionMembers = " ",Item,"Item Category",Text,Material,Work,Accessories;
+            ToolTip = 'Specifies the Type.';
         }
         field(4; "Component No."; Code[20])
         {
@@ -36,7 +37,7 @@ table 5138670 "BET FN Calcu BOM"
             if (Type = const(Material)) "BET FN Material".Code
             else
             if (Type = const(Accessories)) "BET FN Accessory";
-
+            ToolTip = 'Specifies the Component No.';
             trigger OnValidate()
             var
                 Accessoires_LT: Record "BET FN Accessory";
@@ -83,16 +84,18 @@ table 5138670 "BET FN Calcu BOM"
         {
             Caption = 'Description';
             Description = 'BEDAV USC 22.07.15 Text30 => Text50';
+            ToolTip = 'Specifies the Description.';
         }
         field(6; "Unit of Measure"; Code[10])
         {
             Caption = 'Unit of Measure';
             TableRelation = "Unit of Measure";
+            ToolTip = 'Specifies the Unit of Measure.';
         }
         field(9; "Using 1"; Decimal)
         {
             Caption = 'Using 1';
-
+            ToolTip = 'Specifies the Using 1.';
             trigger OnValidate()
             begin
                 CalculateAmount(Rec);
@@ -102,7 +105,7 @@ table 5138670 "BET FN Calcu BOM"
         field(10; "Price 1"; Decimal)
         {
             Caption = 'Price 1';
-
+            ToolTip = 'Specifies the Price 1.';
             trigger OnValidate()
             begin
                 CalculateAmount(Rec);
@@ -112,7 +115,7 @@ table 5138670 "BET FN Calcu BOM"
         field(11; Currency; Code[10])
         {
             Caption = 'Currency';
-
+            ToolTip = 'Specifies the Currency.';
             trigger OnValidate()
             begin
                 CalculateAmount(Rec);
@@ -122,7 +125,7 @@ table 5138670 "BET FN Calcu BOM"
         field(12; "Currency Factor"; Decimal)
         {
             Caption = 'Currency Factor';
-
+            ToolTip = 'Specifies the Currency Factor.';
             trigger OnValidate()
             begin
                 CalculateAmount(Rec);
@@ -132,15 +135,17 @@ table 5138670 "BET FN Calcu BOM"
         field(13; "Amount 1"; Decimal)
         {
             Caption = 'Amount 1';
+            ToolTip = 'Specifies the Amount 1.';
         }
         field(14; "Amount (LCY) 1"; Decimal)
         {
             Caption = 'Amount (LCY) 1';
+            ToolTip = 'Specifies the Amount (LCY) 1.';
         }
         field(15; "Using 2"; Decimal)
         {
             Caption = 'Using 2';
-
+            ToolTip = 'Specifies the Using 2.';
             trigger OnValidate()
             begin
                 CalculateAmount(Rec);
@@ -150,7 +155,7 @@ table 5138670 "BET FN Calcu BOM"
         field(16; "Price 2"; Decimal)
         {
             Caption = 'Price 2';
-
+            ToolTip = 'Specifies the Price 2.';
             trigger OnValidate()
             begin
                 CalculateAmount(Rec);
@@ -160,15 +165,17 @@ table 5138670 "BET FN Calcu BOM"
         field(17; "Amount 2"; Decimal)
         {
             Caption = 'Amount 2';
+            ToolTip = 'Specifies the Amount 2.';
         }
         field(18; "Amount (LCY) 2"; Decimal)
         {
             Caption = 'Amount (LCY) 2';
+            ToolTip = 'Specifies the Amount (LCY) 2.';
         }
         field(19; "Using 3"; Decimal)
         {
             Caption = 'Using 3';
-
+            ToolTip = 'Specifies the Using 3.';
             trigger OnValidate()
             begin
                 CalculateAmount(Rec);
@@ -178,7 +185,7 @@ table 5138670 "BET FN Calcu BOM"
         field(20; "Price 3"; Decimal)
         {
             Caption = 'Price 3';
-
+            ToolTip = 'Specifies the Price 3.';
             trigger OnValidate()
             begin
                 CalculateAmount(Rec);
@@ -188,10 +195,12 @@ table 5138670 "BET FN Calcu BOM"
         field(21; "Amount 3"; Decimal)
         {
             Caption = 'Amount 3';
+            ToolTip = 'Specifies the Amount 3.';
         }
         field(22; "Amount (LCY) 3"; Decimal)
         {
             Caption = 'Amount (LCY) 3';
+            ToolTip = 'Specifies the Amount (LCY) 3.';
         }
         field(23; "Using 4"; Decimal)
         {

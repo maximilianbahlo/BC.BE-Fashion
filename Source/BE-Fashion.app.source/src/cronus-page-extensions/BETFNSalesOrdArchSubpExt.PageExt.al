@@ -11,22 +11,18 @@ pageextension 5407904 "BET FN Sales Ord Arch Subp Ext" extends "Sales Order Arch
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Colour Description.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size.';
             }
         }
     }

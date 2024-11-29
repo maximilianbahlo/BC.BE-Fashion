@@ -10,6 +10,7 @@ tableextension 5407854 "BET FN GL Account Ext" extends "G/L Account"
         {
             DataClassification = CustomerContent;
             Caption = 'Create Cr. Memo';
+            ToolTip = 'Specifies if a Credit Memo is created.';
         }
     }
 

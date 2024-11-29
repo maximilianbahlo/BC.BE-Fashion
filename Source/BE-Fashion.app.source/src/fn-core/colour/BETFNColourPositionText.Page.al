@@ -22,7 +22,6 @@ page 5138681 "BET FN Colour Position Text"
                 ShowCaption = false;
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
             }
         }

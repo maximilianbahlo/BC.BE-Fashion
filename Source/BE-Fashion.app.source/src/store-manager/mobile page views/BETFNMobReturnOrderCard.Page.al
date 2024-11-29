@@ -127,11 +127,9 @@ page 5407572 "BET FN Mob Return Order Card"
                 }
                 field("BET FN Total Outstd Qty Items"; Rec."BET FN Total Outstd Qty Items")
                 {
-                    ToolTip = 'Specifies the Total Outstanding Quantity of Items.';
                 }
                 field("BET FN Total Quantity Items"; Rec."BET FN Total Quantity Items")
                 {
-                    ToolTip = 'Specifies the total quantity of items in the purchase order.';
                 }
                 field(Amount; Rec.Amount)
                 {
@@ -140,7 +138,6 @@ page 5407572 "BET FN Mob Return Order Card"
                 }
                 field("BET FN Shipping Agent Code"; Rec."BET FN Shipping Agent Code")
                 {
-                    ToolTip = 'Specifies the Shipping Agent Code.';
                 }
                 field("Reason Code"; Rec."Reason Code")
                 {
@@ -148,15 +145,12 @@ page 5407572 "BET FN Mob Return Order Card"
                 }
                 field("BET FN Source Type"; Rec."BET FN Source Type")
                 {
-                    ToolTip = 'Specifies the value of the Source Type field.';
                 }
                 field("BET FN Source No"; Rec."BET FN Source No")
                 {
-                    ToolTip = 'Specifies the Source No.';
                 }
                 field("BET FN Source Subtype"; Rec."BET FN Source Subtype")
                 {
-                    ToolTip = 'Specifies the value of the Source Subtype field.';
                     Visible = false;
                 }
 

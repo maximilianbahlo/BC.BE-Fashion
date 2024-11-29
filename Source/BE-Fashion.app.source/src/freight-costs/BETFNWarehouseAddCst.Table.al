@@ -15,16 +15,18 @@ table 5079269 "BET FN Warehouse Add Cst"
         {
             Caption = 'Warehouse Shipment No.';
             TableRelation = "Warehouse Shipment Header";
+            ToolTip = 'Specifies the Warehouse Shipment No.';
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            ToolTip = 'Specifies the Line No.';
         }
         field(10; Resource; Code[20])
         {
             Caption = 'Resource';
             TableRelation = Resource;
-
+            ToolTip = 'Specifies the Resource.';
             trigger OnValidate()
             var
                 Resource_LT: Record Resource;
@@ -50,6 +52,7 @@ table 5079269 "BET FN Warehouse Add Cst"
         field(11; "Resource Description"; Text[100])
         {
             Caption = 'Resource Description';
+            ToolTip = 'Specifies the Resource Description.';
         }
         field(12; Quantity; Decimal)
         {
@@ -57,6 +60,7 @@ table 5079269 "BET FN Warehouse Add Cst"
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
+            ToolTip = 'Specifies the Quantity.';
         }
         field(13; "Unit Price"; Decimal)
         {
@@ -64,12 +68,14 @@ table 5079269 "BET FN Warehouse Add Cst"
             BlankZero = true;
             Caption = 'Unit Price';
             MinValue = 0;
+            ToolTip = 'Specifies the Unit Price.';
         }
         field(14; "Source Type"; Option)
         {
             Caption = 'Source Type';
             OptionCaption = 'Manually,From Freight Cost Calculation';
             OptionMembers = Manually,"From Freight Cost Calculation";
+            ToolTip = 'Specifies the Source Type.';
         }
         field(15; Empty; Integer)
         {
@@ -79,6 +85,7 @@ table 5079269 "BET FN Warehouse Add Cst"
         field(17; "Is Freight"; Boolean)
         {
             Caption = 'Is Freight';
+            ToolTip = 'Specifies the Is Freight.';
         }
     }
 

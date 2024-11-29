@@ -18,27 +18,22 @@ page 5138655 "BET FN Scenario Dimension"
                 ShowCaption = false;
                 field("Scenario Code"; Rec."Scenario Code")
                 {
-                    ToolTip = 'Specifies the Scenario Code.';
                     Visible = false;
                 }
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                     Editable = CodeEditable;
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                     Editable = false;
                 }
                 field("Table No."; Rec."Table No.")
                 {
-                    ToolTip = 'Specifies the Table No.';
                     Editable = false;
                 }
                 field(Lines; Rec.Lines)
                 {
-                    ToolTip = 'Specifies the Lines.';
                     DrillDown = false;
                     Editable = false;
                 }

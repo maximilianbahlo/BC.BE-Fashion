@@ -21,21 +21,17 @@ page 5079208 "BET FN Sizes Assigned"
                 ShowCaption = false;
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                     Visible = false;
                 }
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field("Print Size"; Rec."Print Size")
                 {
-                    ToolTip = 'Specifies the Size that is printed on reports.';
                     Visible = false;
                 }
                 field(Sequence; Rec.Sequence)
                 {
-                    ToolTip = 'Specifies the sequence of the size in the size run.';
                 }
             }
         }

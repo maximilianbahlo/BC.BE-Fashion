@@ -20,19 +20,15 @@ page 5138714 "BET FN Property Definition"
                 ShowCaption = false;
                 field(Property; Rec.Property)
                 {
-                    ToolTip = 'Specifies the Property.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Type; Rec.Type)
                 {
-                    ToolTip = 'Specifies the Type.';
                 }
                 field("Property Class"; Rec."Property Class")
                 {
-                    ToolTip = 'Specifies the Property Class.';
                 }
             }
         }

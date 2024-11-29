@@ -18,20 +18,23 @@ table 5407676 "BET FN Multipicking Colour"
         {
             Caption = 'Code';
             NotBlank = true;
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(10; Sequence; Integer)
         {
             BlankZero = true;
             Caption = 'Sequence';
+            ToolTip = 'Specifies the Sequence.';
         }
         field(5138670; "RGB Value"; Integer)
         {
             Caption = 'RGB Value';
-
+            ToolTip = 'Specifies the RGB-Value.';
             trigger OnValidate()
             begin
                 ValidateColour("RGB Value");
@@ -42,7 +45,7 @@ table 5407676 "BET FN Multipicking Colour"
         field(5138671; "RGB Value (Red)"; Integer)
         {
             Caption = 'RGB Value (Red)';
-
+            ToolTip = 'Specifies the RGB-Value (Red).';
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
@@ -52,7 +55,7 @@ table 5407676 "BET FN Multipicking Colour"
         field(5138672; "RGB Value (Green)"; Integer)
         {
             Caption = 'RGB Value (Green)';
-
+            ToolTip = 'Specifies the RGB-Value (Green).';
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
@@ -61,7 +64,7 @@ table 5407676 "BET FN Multipicking Colour"
         field(5138673; "RGB Value (Blue)"; Integer)
         {
             Caption = 'RGB Value (Blue)';
-
+            ToolTip = 'Specifies the RGB-Value (Blue).';
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
@@ -78,6 +81,7 @@ table 5407676 "BET FN Multipicking Colour"
         field(5138675; "Picture Media"; Media)
         {
             Caption = 'Picture Media';
+            ToolTip = 'Specifies the Picture.';
         }
     }
 

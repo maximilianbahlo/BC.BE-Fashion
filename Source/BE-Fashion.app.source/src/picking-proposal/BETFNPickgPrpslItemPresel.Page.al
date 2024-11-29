@@ -19,45 +19,35 @@ page 5232724 "BET FN Pickg Prpsl Item Presel"
             {
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
-                    ToolTip = 'Specifies the Item No. 2.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ToolTip = 'Specifies the Description 2.';
                     Visible = false;
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ToolTip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ToolTip = 'Specifies the Colour Code.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Source Type Desc."; SourceTypeDescr_G)
                 {
@@ -67,33 +57,26 @@ page 5232724 "BET FN Pickg Prpsl Item Presel"
                 }
                 field("Source Type"; Rec."Source Type")
                 {
-                    ToolTip = 'Specifies the Source Type.';
                     Visible = false;
                 }
                 field("Source Subtype"; Rec."Source Subtype")
                 {
-                    ToolTip = 'Specifies the Source Subtype.';
                     Visible = false;
                 }
                 field("Source No."; Rec."Source No.")
                 {
-                    ToolTip = 'Specifies the Source No.';
                 }
                 field("Source Line No."; Rec."Source Line No.")
                 {
-                    ToolTip = 'Specifies the Source Line No.';
                 }
                 field("Created from User"; Rec."Created from User")
                 {
-                    ToolTip = 'Specifies the creating user.';
                 }
                 field("Created Date"; Rec."Created Date")
                 {
-                    ToolTip = 'Specifies the creation date.';
                 }
                 field("Created Time"; Rec."Created Time")
                 {
-                    ToolTip = 'Specifies the Creation Time.';
                 }
             }
         }

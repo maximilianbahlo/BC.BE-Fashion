@@ -31,15 +31,12 @@ page 5594077 "BET FN Whse. Cockpit Rcpts."
                 }
                 field(DestinationType; Rec."BET FN Destination Type")
                 {
-                    ToolTip = 'Specifies the Destination Type.';
                 }
                 field(DestinationNo; Rec."BET FN Destination No")
                 {
-                    ToolTip = 'Specifies the Destination No.';
                 }
                 field(DestinationName; Rec."BET FN Destination Name")
                 {
-                    ToolTip = 'Specifies the Destination Name.';
                 }
                 field(NoOfBoxes; Rec."BET FN No Of Boxes")
                 {
@@ -47,7 +44,6 @@ page 5594077 "BET FN Whse. Cockpit Rcpts."
                 }
                 field(TypeOfShipment; Rec."BET FN Type Of Shipment")
                 {
-                    ToolTip = 'Specifies the Type of shipment.';
                 }
                 field(PostingDate; Rec."Posting Date")
                 {
@@ -55,7 +51,6 @@ page 5594077 "BET FN Whse. Cockpit Rcpts."
                 }
                 field(SourceNo; Rec."BET FN Source No")
                 {
-                    ToolTip = 'Specifies the Source No.';
                 }
                 field(VendorShipmentNo; Rec."Vendor Shipment No.")
                 {
@@ -63,15 +58,12 @@ page 5594077 "BET FN Whse. Cockpit Rcpts."
                 }
                 field(BillOfLadingNo; Rec."BET FN Bill Of Freight No")
                 {
-                    ToolTip = 'Specifies the Bill of Lading No.';
                 }
                 field(TotalQuantity; Rec."BET FN Total Quantity")
                 {
-                    ToolTip = 'Specifies the Total Quantity.';
                 }
                 field(TotalQuantityToReceive; Rec."BET FN Total Quantity To Rc")
                 {
-                    ToolTip = 'Specifies the Total Quantity To Receive.';
                 }
             }
         }

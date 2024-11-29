@@ -18,16 +18,19 @@ table 5079352 "BET FN Stock Depr Item Cat"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
+            ToolTip = 'Specifies the No.';
         }
         field(2; "Stocktaking Date"; Date)
         {
             Caption = 'Stocktaking Date';
+            ToolTip = 'Specifies the Stocktaking Date.';
         }
         field(3; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
+            ToolTip = 'Specifies the Item Category Code.';
         }
         field(4; Description; Text[100])
         {
@@ -35,11 +38,13 @@ table 5079352 "BET FN Stock Depr Item Cat"
             Caption = 'Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Description.';
         }
         field(5; Division; Code[10])
         {
             Caption = 'Divison Code';
             TableRelation = "BET FN Division";
+            ToolTip = 'Specifies the Division.';
         }
         field(7; Quantity; Decimal)
         {
@@ -49,6 +54,7 @@ table 5079352 "BET FN Stock Depr Item Cat"
             DecimalPlaces = 0 : 0;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Quantity.';
         }
         field(8; "Value before Depreciation"; Decimal)
         {
@@ -57,6 +63,7 @@ table 5079352 "BET FN Stock Depr Item Cat"
             Caption = 'Value before Stocktaking';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Value before Depreciation.';
         }
         field(9; "Value after Depreciation"; Decimal)
         {
@@ -65,6 +72,7 @@ table 5079352 "BET FN Stock Depr Item Cat"
             Caption = 'Value after Stocktaking';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Value after Depreciation.';
         }
         field(10; "Depreciation Amount"; Decimal)
         {
@@ -73,12 +81,14 @@ table 5079352 "BET FN Stock Depr Item Cat"
             Caption = 'Depreciation Amount';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Depreciation Amount.';
         }
         field(13; "Comparison Stocktaking"; Code[20])
         {
             Caption = 'Comparison Stocktaking';
             Editable = false;
             TableRelation = "BET FN Stocktaking Depr";
+            ToolTip = 'Specifies the Comparison Stocktaking.';
         }
         field(16; "Depreciation Type"; Enum "BET FN Depreciation Type")
         {

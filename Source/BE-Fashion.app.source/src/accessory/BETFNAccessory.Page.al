@@ -21,39 +21,30 @@ page 5138719 "BET FN Accessory"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ToolTip = 'Specifies the Description 2.';
                 }
                 field("Nos. Description Lines"; Rec."Nos. Description Lines")
                 {
-                    ToolTip = 'Specifies the Nos. Description Lines.';
                 }
                 field(Class; Rec.Class)
                 {
-                    ToolTip = 'Specifies the Class.';
                 }
                 field(Season; Rec.Season)
                 {
-                    ToolTip = 'Specifies the Season.';
                 }
                 field(Producer; Rec.Producer)
                 {
-                    ToolTip = 'Specifies the Producer.';
                 }
                 field("Producer Name"; Rec."Producer Name")
                 {
-                    ToolTip = 'Specifies the Producer Name.';
                 }
                 field("Producer Comment"; Rec."Producer Comment")
                 {
-                    ToolTip = 'Specifies the Producer Comment.';
                 }
             }
         }

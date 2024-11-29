@@ -26,84 +26,68 @@ page 5232623 "BET FN Posted Price Mgt Subp"
                 field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Item No. 2.';
                 }
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Brand; Rec.Brand)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Brand.';
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Item Category Code.';
                     Visible = false;
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Vendor Item No.';
                 }
                 field("Reduction Method"; Rec."Reduction Method")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Reduction Method.';
                 }
                 field("Use Rounded Prices Table"; Rec."Use Rounded Prices Table")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies if the prices will be rounded according to the defined rounded prices.';
                     Visible = false;
                 }
                 field("Expected Quantity"; Rec."Expected Quantity")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Expected Quantity.';
                 }
                 field("Exp. Inventory Sales Value"; Rec."Exp. Inventory Sales Value")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the sales value for the expected inventory.';
                 }
                 field("Exp. New Inventory Sales Value"; Rec."Exp. New Inventory Sales Value")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the sales value for the expected new inventory .';
                 }
                 field("Exp. Reduction Amount"; Rec."Exp. Reduction Amount")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the expected reduction amount.';
                 }
                 field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Quantity.';
                 }
                 field("Inventory Sales Value"; Rec."Inventory Sales Value")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the sales value of the inventory.';
                 }
                 field("New Inventory Sales Value"; Rec."New Inventory Sales Value")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the sales value of the new inventory.';
                 }
                 field("Reduction Amount"; Rec."Reduction Amount")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Reduction Amount.';
                 }
             }
         }

@@ -15,16 +15,18 @@ table 5079407 "BET FN Advice Line"
         {
             Caption = 'Document No.';
             TableRelation = "BET FN Advice Header"."No.";
+            ToolTip = 'Specifies the Document No.';
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            ToolTip = 'Specifies the Line No.';
         }
         field(3; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the Item No.';
             trigger OnLookup()
             begin
                 LookUpModelCard(Rec);
@@ -53,7 +55,7 @@ table 5079407 "BET FN Advice Line"
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Item Variant Code.';
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(Rec, FieldNo("Variant Code"));
@@ -62,13 +64,14 @@ table 5079407 "BET FN Advice Line"
         field(5; Description; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(6; Quantity; Decimal)
         {
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
-
+            ToolTip = 'Specifies the Quantity.';
             trigger OnValidate()
             begin
                 "Quantity (Base)" := CalcBaseQty(Quantity);
@@ -80,27 +83,31 @@ table 5079407 "BET FN Advice Line"
             Caption = 'Barcode';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the EAN Code.';
         }
         field(8; "Posted Whse. Receipt No."; Code[20])
         {
             Caption = 'Posted Whse. Receipt No.';
             TableRelation = "Posted Whse. Receipt Header";
+            ToolTip = 'Specifies the Posted Whse. Receipt No.';
         }
         field(9; "Posted Whse. Receipt Line No."; Integer)
         {
             Caption = 'Posted Whse. Receipt Line No.';
+            ToolTip = 'Specifies the Posted Whse. Receipt Line No.';
         }
         field(10; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
             TableRelation = Location where("Use As In-Transit" = const(false));
+            ToolTip = 'Specifies the Location Code.';
         }
         field(11; "Qty. to Receive Total"; Decimal)
         {
             Caption = 'Qty. to Receive';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
-
+            ToolTip = 'Specifies the Quantity to Receive Total.';
             trigger OnValidate()
             begin
                 TestField("Item No.");
@@ -121,7 +128,7 @@ table 5079407 "BET FN Advice Line"
         {
             Caption = 'Quantity Received';
             DecimalPlaces = 0 : 5;
-
+            ToolTip = 'Specifies the Quantity Received Total.';
             trigger OnValidate()
             begin
                 "Qty. Received (Base)" := CalcBaseQty("Quantity Received Total");
@@ -135,7 +142,7 @@ table 5079407 "BET FN Advice Line"
         {
             Caption = 'Outstanding Quantity';
             DecimalPlaces = 0 : 5;
-
+            ToolTip = 'Specifies the Outstanding Quantity.';
             trigger OnValidate()
             begin
                 "Outstanding Quantity (Base)" := CalcBaseQty("Outstanding Quantity");
@@ -149,12 +156,13 @@ table 5079407 "BET FN Advice Line"
         field(15; "Expected Receipt Date"; Date)
         {
             Caption = 'ETA';
+            ToolTip = 'Specifies the Expected Receipt Date.';
         }
         field(16; Colour; Code[35])
         {
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(Rec, FieldNo(Colour));
@@ -164,7 +172,7 @@ table 5079407 "BET FN Advice Line"
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(Rec, FieldNo("Size Run"));
@@ -174,7 +182,7 @@ table 5079407 "BET FN Advice Line"
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(Rec, FieldNo(Size));
@@ -185,14 +193,17 @@ table 5079407 "BET FN Advice Line"
             Caption = 'Source No.';
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order),
                                                            "No." = field("Source No."));
+            ToolTip = 'Specifies the Source No.';
         }
         field(21; "Source Line No."; Integer)
         {
             Caption = 'Source Line No.';
+            ToolTip = 'Specifies the Source Line No.';
         }
         field(22; "Not orderd"; Boolean)
         {
             Caption = 'Not orderd';
+            ToolTip = 'Specifies if the item was not ordered.';
         }
         field(23; "Purch. Order Outst. Quantity"; Decimal)
         {
@@ -204,6 +215,7 @@ table 5079407 "BET FN Advice Line"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Purch. Order Outst. Quantity.';
         }
         field(24; "Ignore in Availability"; Boolean)
         {
@@ -222,6 +234,7 @@ table 5079407 "BET FN Advice Line"
             Caption = 'Quantity (Order)';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Quantity (Order).';
         }
         field(27; "Quantity Canceled (Order)"; Decimal)
         {
@@ -249,7 +262,7 @@ table 5079407 "BET FN Advice Line"
         field(29; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
-
+            ToolTip = 'Specifies the Item No. 2.';
             trigger OnLookup()
             begin
                 LookUpModelCard(Rec);
@@ -283,11 +296,12 @@ table 5079407 "BET FN Advice Line"
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(31; "Qty.to Receive Part QM"; Decimal)
         {
             Caption = 'Qty.to Receive Part QM';
-
+            ToolTip = 'Specifies the Quantity to Receive Part QM.';
             trigger OnValidate()
             begin
                 CheckQuantites(Rec);
@@ -297,6 +311,7 @@ table 5079407 "BET FN Advice Line"
         field(32; "Qty. Received Part QM"; Decimal)
         {
             Caption = 'Qty. Received Part QM';
+            ToolTip = 'Specifies the "Quantity Received Part QM".';
             trigger OnValidate()
             begin
                 "Qty. Received Part QM (Base)" := CalcBaseQty("Qty. Received Part QM");
@@ -311,11 +326,13 @@ table 5079407 "BET FN Advice Line"
             Caption = 'Comment';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Comment.';
         }
         field(34; "Order Type (variable)"; Code[10])
         {
             Caption = 'Order Type (variable)';
             TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
+            ToolTip = 'Specifies the Order Type (variable).';
         }
         field(35; "Shortcut Dimension 1 Code"; Code[20])
         {
@@ -358,11 +375,13 @@ table 5079407 "BET FN Advice Line"
         field(39; Canceled; Boolean)
         {
             Caption = 'Canceled';
+            ToolTip = 'Specifies if the line is canceled.';
         }
         field(40; "Canceled Qty."; Decimal)
         {
             Caption = 'Qty. Canceled';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the cancelled quantity.';
             trigger OnValidate()
             begin
                 "Canceled Qty. (Base)" := CalcBaseQty("Canceled Qty.");
@@ -376,11 +395,13 @@ table 5079407 "BET FN Advice Line"
         {
             Caption = 'Gen. Bus. Posting Group';
             TableRelation = "Gen. Business Posting Group";
+            ToolTip = 'Specifies the General Business Posting Group.';
         }
         field(43; "Reason Code"; Code[10])
         {
             Caption = 'Reason Code';
             TableRelation = "Reason Code";
+            ToolTip = 'Specifies the Reason Code.';
         }
         field(44; "Missing Qty. in Adv.Finished"; Decimal)
         {

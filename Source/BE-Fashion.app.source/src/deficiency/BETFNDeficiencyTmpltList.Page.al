@@ -21,15 +21,12 @@ page 5594096 "BET FN Deficiency Tmplt List"
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Default Template"; Rec."Default Template")
                 {
-                    ToolTip = 'Specifies the Default Template.';
                 }
             }
         }

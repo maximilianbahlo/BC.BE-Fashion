@@ -21,25 +21,20 @@ page 5079342 "BET FN Material Card"
                 Caption = 'General';
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                     Importance = Promoted;
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                     Importance = Promoted;
                 }
                 field("Class of Material"; Rec."Class of Material")
                 {
-                    ToolTip = 'Specifies the Class of Material.';
                 }
                 field("Function"; Rec."Function")
                 {
-                    ToolTip = 'Specifies the Function.';
                 }
                 field("Ingredient Content"; Rec."Ingredient Content")
                 {
-                    ToolTip = 'Specifies the Ingredient Content.';
                 }
             }
             part(Control5079209; "BET FN Material Description")

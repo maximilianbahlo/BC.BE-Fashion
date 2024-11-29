@@ -22,7 +22,7 @@ table 5079305 "BET FN Product Planning"
         field(1; "Code"; Code[20])
         {
             Caption = 'Code';
-
+            ToolTip = 'Specifies the Code.';
             trigger OnValidate()
             begin
                 if Code <> xRec.Code then begin
@@ -36,6 +36,7 @@ table 5079305 "BET FN Product Planning"
         {
             Caption = 'Season Code';
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Season.';
         }
         field(3; "Plan Type"; Option)
         {
@@ -43,7 +44,7 @@ table 5079305 "BET FN Product Planning"
             InitValue = Item;
             OptionCaption = 'Colour,Item,Vendor,Product Group,Item Category,Division';
             OptionMembers = Colour,Item,Vendor,"Product Group","Item Category",Division;
-
+            ToolTip = 'Specifies the Plan Type.';
             trigger OnValidate()
             begin
                 TestField(Code);
@@ -53,57 +54,67 @@ table 5079305 "BET FN Product Planning"
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(22; Colour; Code[35])
         {
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(23; "Vendor No."; Code[20])
         {
             Caption = 'Vendor No.';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Vendor No.';
         }
         field(24; Division; Code[10])
         {
             Caption = 'Divison Code';
             TableRelation = "BET FN Division";
+            ToolTip = 'Specifies the Division.';
         }
         field(25; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
+            ToolTip = 'Specifies the Item Category Code.';
         }
         field(50; "Delivery Type"; Option)
         {
             Caption = 'Delivery Type';
             OptionCaption = 'Date,Periodicly';
             OptionMembers = Date,Periodicly;
+            ToolTip = 'Specifies the Delivery Type.';
         }
         field(51; "1. Delivery Date"; Date)
         {
             Caption = '1. Delivery Date';
+            ToolTip = 'Specifies the first Delivery Date.';
         }
         field(52; "Delivery Rhythm"; DateFormula)
         {
             Caption = 'Delivery Rhythm';
+            ToolTip = 'Specifies the Delivery Rhythm.';
         }
         field(54; "Creating Date"; Date)
         {
             Caption = 'Creating Date';
             Editable = false;
+            ToolTip = 'Specifies the Creating Date.';
         }
         field(55; "End Date"; Date)
         {
             Caption = 'End Date';
+            ToolTip = 'Specifies the End Date.';
         }
         field(60; "Not activ"; Boolean)
         {
             Caption = 'Not activ';
             InitValue = true;
-
+            ToolTip = 'Specifies if product planning is inactive.';
             trigger OnValidate()
             begin
                 if not "Not activ" then

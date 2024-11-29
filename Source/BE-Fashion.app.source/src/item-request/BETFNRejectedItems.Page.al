@@ -49,52 +49,42 @@ page 5407559 "BET FN Rejected Items"
                 }
                 field("Line Amount"; Rec."Line Amount")
                 {
-                    ToolTip = 'Specifies the whole price of the line.';
                     Style = Strong;
                 }
                 field("Outstanding Quantity"; Rec."Outstanding Quantity")
                 {
-                    ToolTip = 'Specifies how much of the quantity in this line is still outstanding.';
                 }
                 field("Quantity Shipped"; Rec."Quantity Shipped")
                 {
-                    ToolTip = 'Specifies how much of the quantity has already been shipped.';
                 }
                 field("Quantity Received"; Rec."Quantity Received")
                 {
-                    ToolTip = 'Specifies how much of the quantity has already been received.';
                 }
                 field(ExpectedReceiptDate; Rec."Expected Receipt Date")
                 {
-                    ToolTip = 'Specifies the expected receipt date of the items.';
                     Editable = false;
                     Style = StrongAccent;
                     StyleExpr = true;
                 }
                 field(TransferFromCode; Rec."Transfer-from Code")
                 {
-                    ToolTip = 'Specifies from which location the item is delivered.';
                     Style = StrongAccent;
                     StyleExpr = true;
                     Visible = false;
                 }
                 field("Canceled By Location"; Rec."Canceled By Location")
                 {
-                    ToolTip = 'Specifies the value of the Canceled By Location field.';
                     Style = Attention;
                     StyleExpr = true;
                 }
                 field(Canceled; Rec.Canceled)
                 {
-                    ToolTip = 'Specifies the value of the Canceled field.';
                 }
                 field("Canceled Quantity"; Rec."Canceled Quantity")
                 {
-                    ToolTip = 'Specifies the value of the Canceled Quantity field.';
                 }
                 field("Cancel Reason Code"; Rec."Cancel Reason Code")
                 {
-                    ToolTip = 'Specifies the value of the Cancel Reason Code field.';
                 }
 
             }

@@ -20,19 +20,23 @@ table 5407592 "BET FN Quality Check Setup"
         {
             Caption = 'Quality Document Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the Quality Check Document number-series.';
         }
         field(3; "Quality Check Doc.PostingGroup"; Code[20])
         {
             Caption = 'Quality Check Document Posting Group';
             TableRelation = "Gen. Business Posting Group";
+            ToolTip = 'Specifies the Quality Check Doc.PostingGroup.';
         }
         field(4; "Disable Quality CheckDoc.Appr."; Boolean)
         {
             Caption = 'Disable Quality Check Doc. Approvement';
+            ToolTip = 'Specifies the Disable Quality CheckDoc.Appr.';
         }
         field(5; "Create QS Document by Whs.Rece"; Boolean)
         {
             Caption = 'Create QS Document by Whs.Receipt';
+            ToolTip = 'Specifies if Create QS Document by Whs.Rece.';
         }
     }
 

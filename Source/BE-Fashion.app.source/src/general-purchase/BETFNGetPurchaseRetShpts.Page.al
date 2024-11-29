@@ -22,7 +22,6 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                 ShowCaption = false;
                 field("Pick To Cr. Memo"; Rec."BET FN Pick To Credit Memo")
                 {
-                    ToolTip = 'Specifies if document is selected for the Credit Memo.';
                     Editable = true;
                 }
                 field("No."; Rec."No.")
@@ -47,7 +46,6 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                 }
                 field("Vendor Shipment No."; Rec."BET FN Vendor Shipment No")
                 {
-                    ToolTip = 'Specifies the Vendor Shipment No.';
                     Editable = false;
                 }
                 field("Vendor Authorization No."; Rec."Vendor Authorization No.")
@@ -57,7 +55,6 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                 }
                 field("Whse. Receipt No."; Rec."BET FN Warehouse Receipt No")
                 {
-                    ToolTip = 'Specifies the Whse. Receipt No.';
                     Editable = false;
                 }
                 field("Currency Code"; Rec."Currency Code")
@@ -109,11 +106,9 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                 }
                 field("Qty. Rcd. Not Invoiced"; Rec."BET FN Quantity Rcd Not Invd")
                 {
-                    ToolTip = 'Specifies the Quantity that is received but not invoiced.';
                 }
                 field("Quantity in Invoice"; Rec."BET FN Quantity In Invoice")
                 {
-                    ToolTip = 'Specifies the quantity that is alreade contained in an invoice.';
                 }
                 field("Due Date"; Rec."Due Date")
                 {

@@ -43,7 +43,6 @@ page 5079201 "BET FN Fashion Documents Pics"
                 }
                 field("Storage Type Ex"; Rec."Storage Type Ex")
                 {
-                    ToolTip = 'Specifies the value of the Storage Type field.';
                     Editable = false;
                     Visible = false;
                 }
@@ -181,9 +180,9 @@ page 5079201 "BET FN Fashion Documents Pics"
 
     trigger OnOpenPage()
     begin
-        if Format(SourceRecordRef) <> '' then 
+        if Format(SourceRecordRef) <> '' then
             CurrPage.Caption(SourceRecordRef.Caption() + ' - ' + Format(SourceRecordRef.KeyIndex(1).FieldIndex(1).Value()));
-            
+
         CurrPage."BET FN Fashion Doc Prevw Part".Page.SetNoOfAssignedDocumentsVisibility(true);
     end;
 

@@ -17,16 +17,19 @@ table 5407703 "BET FN EDI Error Codes"
         {
             Caption = 'Error Code';
             NotBlank = true;
+            ToolTip = 'Specifies the Error Code.';
         }
         field(2; "Message Type"; Option)
         {
             Caption = 'Message Type';
             OptionCaption = ' ,IN PRICAT,IN ORDRSP,IN DESADV,IN SLSRPT,IN INVRPT,IN ORDERS';
             OptionMembers = " ","IN PRICAT","IN ORDRSP","IN DESADV","IN SLSRPT","IN INVRPT","IN ORDERS";
+            ToolTip = 'Specifies the Message Type.';
         }
         field(3; "Error Description"; Text[250])
         {
             Caption = 'Error Description';
+            ToolTip = 'Specifies the Error Description.';
         }
     }
 

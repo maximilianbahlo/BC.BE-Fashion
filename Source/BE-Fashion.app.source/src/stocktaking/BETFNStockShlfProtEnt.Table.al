@@ -27,37 +27,45 @@ table 5079286 "BET FN Stock Shlf Prot Ent"
         {
             Caption = 'Location Code';
             TableRelation = Location.Code;
+            ToolTip = 'Specifies the Location Code.';
         }
         field(4; "Counting Date"; Date)
         {
             Caption = 'Counting Date';
+            ToolTip = 'Specifies the Counting Date.';
         }
         field(5; "Ident Numbers Type"; Option)
         {
             Caption = 'Ident Numbers Type';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
+            ToolTip = 'Specifies the Ident Numbers Type.';
         }
         field(7; "Serial No."; Code[20])
         {
             Caption = 'Serial No.';
+            ToolTip = 'Specifies the Serial No.';
         }
         field(8; "Lot No."; Code[20])
         {
             Caption = 'Lot No.';
+            ToolTip = 'Specifies the Lot No.';
         }
         field(9; Quantity; Decimal)
         {
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Quantity.';
         }
         field(10; "Shelf/Bin No."; Code[10])
         {
             Caption = 'Shelf/Bin No.';
+            ToolTip = 'Specifies the Shelf/Bin No.';
         }
         field(11; "User ID"; Code[50])
         {
             Caption = 'User';
+            ToolTip = 'Specifies the User ID.';
         }
         field(13; Exported; Boolean)
         {
@@ -68,10 +76,12 @@ table 5079286 "BET FN Stock Shlf Prot Ent"
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the EAN Code.';
         }
         field(15; "Unknown Barcode"; Code[20])
         {
             Caption = 'Unknown Barcode';
+            ToolTip = 'Specifies the Unknown Barcode.';
         }
     }
 

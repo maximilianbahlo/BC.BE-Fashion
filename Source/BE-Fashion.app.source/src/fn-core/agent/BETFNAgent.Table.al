@@ -18,16 +18,18 @@ table 5079239 "BET FN Agent"
         {
             Caption = 'Code';
             NotBlank = true;
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "Commission %"; Decimal)
         {
             BlankZero = true;
             Caption = 'Commission %';
-
+            ToolTip = 'Specifies the value of the Commission % field';
             trigger OnValidate()
             begin
                 "Commission Code" := '';
@@ -37,7 +39,7 @@ table 5079239 "BET FN Agent"
         {
             Caption = 'Commission Code';
             TableRelation = "BET FN Commission";
-
+            ToolTip = 'Specifies the Commission Code.';
             trigger OnValidate()
             begin
                 "Commission %" := 0;
@@ -49,7 +51,7 @@ table 5079239 "BET FN Agent"
             Caption = 'Accounting Type';
             OptionCaption = ',Purchase Invoice,Sales Credit Memo';
             OptionMembers = ,"Purchase Invoice","Sales Credit Memo";
-
+            ToolTip = 'Specifies the value of the Accounting Type field';
             trigger OnValidate()
             begin
                 "Assigned No." := '';
@@ -61,6 +63,7 @@ table 5079239 "BET FN Agent"
             TableRelation = if ("Accounting Type" = const("Purchase Invoice")) Vendor
             else
             if ("Accounting Type" = const("Sales Credit Memo")) Customer;
+            ToolTip = 'Specifies the value of the Assigned No. field';
         }
         field(9; "No. of Sub Agents"; Integer)
         {
@@ -69,11 +72,13 @@ table 5079239 "BET FN Agent"
             Caption = 'No. of Sub Agents';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the No. of Sub Agents.';
         }
         field(10; "G/L Account Commission"; Code[20])
         {
             Caption = 'G/L Account Commission';
             TableRelation = "G/L Account";
+            ToolTip = 'Specifies the value of the G/L Account Commission field';
         }
         field(11; "Personal Accounting"; Boolean)
         {
@@ -89,11 +94,13 @@ table 5079239 "BET FN Agent"
         {
             Caption = 'No Commission';
             Description = 'beterna MTH 07.03.18';
+            ToolTip = 'Specifies if "no commission" is active.';
         }
         field(14; "Only Paid Documents"; Boolean)
         {
             Caption = 'Only Paid Documents';
             Description = 'beterna MTH 07.03.18';
+            ToolTip = 'Specifies if "Only Paid Documents" is active.';
         }
     }
 

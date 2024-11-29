@@ -45,7 +45,7 @@ table 5079252 "BET FN Price Mgt Line"
         {
             Caption = 'Item No.';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the Item No.';
             trigger OnValidate()
             var
                 PriceManagementLine_LT: Record "BET FN Price Mgt Line";
@@ -96,6 +96,7 @@ table 5079252 "BET FN Price Mgt Line"
         field(12; Description; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(14; "Item Category Code"; Code[20])
         {
@@ -105,7 +106,7 @@ table 5079252 "BET FN Price Mgt Line"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the Item Category Code.';
             trigger OnValidate()
             begin
                 if "Item Category Code" <> xRec."Item Category Code" then
@@ -118,7 +119,7 @@ table 5079252 "BET FN Price Mgt Line"
             Description = 'BEDAV CZ 31.05.13 Optionswert Reduction Amount entfernt';
             OptionCaption = 'New Gross Sales Price,Reduction %';
             OptionMembers = "New Gross Sales Price","Reduction %";
-
+            ToolTip = 'Specifies the Reduction Method.';
             trigger OnValidate()
             var
                 PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
@@ -143,7 +144,7 @@ table 5079252 "BET FN Price Mgt Line"
         field(31; Value; Decimal)
         {
             Caption = 'Value';
-
+            ToolTip = 'Specifies the Value.';
             trigger OnValidate()
             var
                 PriceManagementMgt_LC: Codeunit "BET FN Price Mgt";
@@ -170,17 +171,19 @@ table 5079252 "BET FN Price Mgt Line"
         {
             Caption = 'Change Gross Sales Prices';
             InitValue = true;
+            ToolTip = 'Specifies if the Gross Sales Prices will be changed.';
         }
         field(33; "Change Sales Price Table"; Boolean)
         {
             Caption = 'Change Sales Price Table';
             InitValue = true;
+            ToolTip = 'Specifies if the sales price in the sales price table will be changed.';
         }
         field(34; "Change Item Cards"; Boolean)
         {
             Caption = 'Change Item Cards';
             InitValue = true;
-
+            ToolTip = 'Specifies if the sales price on the item will be changed.';
             trigger OnValidate()
             var
                 PriceManagementMgt_LC: Codeunit "BET FN Price Mgt";
@@ -192,6 +195,7 @@ table 5079252 "BET FN Price Mgt Line"
         {
             Caption = 'Change Label Prices';
             InitValue = true;
+            ToolTip = 'Specifies if the label prices will be changed.';
         }
         field(36; "New Label Price (LCY)"; Decimal)
         {
@@ -207,7 +211,7 @@ table 5079252 "BET FN Price Mgt Line"
         field(37; "Use Rounded Prices Table"; Boolean)
         {
             Caption = 'Use Rounded Prices Table';
-
+            ToolTip = 'Specifies if the prices will be rounded according to the defined rounded prices.';
             trigger OnValidate()
             var
                 PriceManagementMgt_LC: Codeunit "BET FN Price Mgt";
@@ -227,7 +231,7 @@ table 5079252 "BET FN Price Mgt Line"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the Colour Code.';
             trigger OnLookup()
             var
                 ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -256,6 +260,7 @@ table 5079252 "BET FN Price Mgt Line"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Expected Quantity.';
         }
         field(51; "Exp. Inventory Sales Value"; Decimal)
         {
@@ -265,6 +270,7 @@ table 5079252 "BET FN Price Mgt Line"
             Caption = 'Exp. Inventory Sales Value';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the sales value for the expected inventory.';
         }
         field(52; "Exp. New Inventory Sales Value"; Decimal)
         {
@@ -274,6 +280,7 @@ table 5079252 "BET FN Price Mgt Line"
             Caption = 'Exp. New Inventory Sales Value';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the sales value for the expected new inventory .';
         }
         field(53; "Exp. Reduction Amount"; Decimal)
         {
@@ -283,6 +290,7 @@ table 5079252 "BET FN Price Mgt Line"
             Caption = 'Exp. Reduction Amount';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the expected reduction amount.';
         }
         field(60; "Inventory Sales Value"; Decimal)
         {
@@ -292,6 +300,7 @@ table 5079252 "BET FN Price Mgt Line"
             Caption = 'Inventory Sales Value';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the sales value of the inventory.';
         }
         field(61; Quantity; Decimal)
         {
@@ -302,6 +311,7 @@ table 5079252 "BET FN Price Mgt Line"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Quantity.';
         }
         field(62; "New Inventory Sales Value"; Decimal)
         {
@@ -311,6 +321,7 @@ table 5079252 "BET FN Price Mgt Line"
             Caption = 'New Inventory Sales Value';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the sales value of the new inventory.';
         }
         field(63; "Reduction Amount"; Decimal)
         {
@@ -320,16 +331,18 @@ table 5079252 "BET FN Price Mgt Line"
             Caption = 'Reduction Amount';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Reduction Amount.';
         }
         field(64; Brand; Code[10])
         {
             Caption = 'Brand Code';
             TableRelation = "BET FN Brand";
+            ToolTip = 'Specifies the Brand.';
         }
         field(65; "Perform Reduction"; Boolean)
         {
             Caption = 'Perform Reduction';
-
+            ToolTip = 'Specifies if Perform Reduction.';
             trigger OnValidate()
             var
                 PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
@@ -382,6 +395,7 @@ table 5079252 "BET FN Price Mgt Line"
         {
             Caption = 'Last Reduction Date';
             Editable = false;
+            ToolTip = 'Specifies the Last Reduction Date.';
         }
         field(67; "Reduction Date"; Date)
         {
@@ -404,6 +418,7 @@ table 5079252 "BET FN Price Mgt Line"
             Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(69; "Vendor Item No."; Text[50])
         {
@@ -412,16 +427,19 @@ table 5079252 "BET FN Price Mgt Line"
             Caption = 'Vendor Item No.';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Vendor Item No.';
         }
         field(70; "Customer Price Group"; Code[10])
         {
             Caption = 'Customer Price Group';
             Description = 'beterna TK 14.09.2017 Default Customer Price Group -> Customer Price Group';
             TableRelation = "Customer Price Group";
+            ToolTip = 'Specifies the Customer Price Group.';
         }
         field(71; "Variant Prices Exist"; Boolean)
         {
             Caption = 'Variant Prices Exist';
+            ToolTip = 'Specifies the Variant Prices Exist.';
         }
         field(72; "All Variants Included"; Boolean)
         {
@@ -431,11 +449,13 @@ table 5079252 "BET FN Price Mgt Line"
         {
             AutoFormatType = 2;
             Caption = 'Curr. Gross Sales Price (LCY)';
+            ToolTip = 'Specifies the current Gross Sales Price (LCY).';
         }
         field(80; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
             Description = 'BEDAV FD 31.01.17';
+            ToolTip = 'Specifies the Item No. 2.';
 
             // trigger OnLookup()
             // var

@@ -23,39 +23,30 @@ page 5079295 "BET FN Distribution Shipment D"
                 Editable = false;
                 field("Sell-to Customer No."; Rec."Sell-to Customer No.")
                 {
-                    ToolTip = 'Specifies the Sell-to Customer No.';
                 }
                 field("Sell-to Customer Name"; Rec."Sell-to Customer Name")
                 {
-                    ToolTip = 'Specifies the Sell-to Customer Name.';
                 }
                 field("Document Type"; Rec."Document Type")
                 {
-                    ToolTip = 'Specifies the Document Type.';
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the Document No.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ToolTip = 'Specifies the Item Description.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                 }
             }
             repeater(Control1117300000)
@@ -63,28 +54,23 @@ page 5079295 "BET FN Distribution Shipment D"
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                     Editable = false;
                 }
                 field("Orders created"; Rec."Orders created")
                 {
-                    ToolTip = 'Specifies the Orders created.';
                 }
                 field("Shipment Date"; Rec."Shipment Date")
                 {
-                    ToolTip = 'Specifies the Shipment Date.';
                     Style = Strong;
                     StyleExpr = true;
                 }
                 field("Item Allocation Type"; Rec."Item Allocation Type")
                 {
-                    ToolTip = 'Specifies the Item Allocation Type.';
                     Style = Strong;
                     StyleExpr = true;
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
             }
         }

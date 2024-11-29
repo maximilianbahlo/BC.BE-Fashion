@@ -63,37 +63,30 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
             }
             field("Location Code"; Rec."Location Code")
             {
-                ToolTip = 'Specifies the Location in the Process.';
                 Editable = false;
             }
             field("Zone Code"; Rec."Zone Code")
             {
-                ToolTip = 'Specifies the Zone in the Location.';
                 Editable = false;
             }
             field("Bin Code"; Rec."Bin Code")
             {
-                ToolTip = 'Specifies the Bin in the Location.';
                 Editable = false;
             }
             field("Item No."; Rec."Item No.")
             {
-                ToolTip = 'Specifies the Item Number.';
                 Editable = false;
             }
             field(Colour; Rec.Colour)
             {
-                ToolTip = 'Specifies the Colour of the Item.';
                 Editable = false;
             }
             field("Size Run"; Rec."Size Run")
             {
-                ToolTip = 'Specifies the Size Run of the Item.';
                 Editable = false;
             }
             field(Size; Rec.Size)
             {
-                ToolTip = 'Specifies the Size from the Item.';
                 Editable = false;
             }
             field(Quantity; Rec.Quantity)
@@ -117,7 +110,6 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
             }
             field("Total Quantity Expected"; Rec."Total Quantity Expected")
             {
-                ToolTip = 'Specifies the expected Quantity of the SKU.';
                 Editable = false;
             }
         }

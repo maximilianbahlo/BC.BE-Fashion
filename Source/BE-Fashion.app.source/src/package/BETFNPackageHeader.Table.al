@@ -20,7 +20,7 @@ table 5079415 "BET FN Package Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -41,6 +41,7 @@ table 5079415 "BET FN Package Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the creation date.';
         }
         field(3; "Created Time"; Time)
         {
@@ -49,6 +50,7 @@ table 5079415 "BET FN Package Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Creation Time.';
         }
         field(4; "Created by user"; Code[50])
         {
@@ -58,12 +60,13 @@ table 5079415 "BET FN Package Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the creating user.';
         }
         field(10; "Shipment No."; Code[20])
         {
             Caption = 'Whs. Shipment No.';
             TableRelation = "Warehouse Shipment Header";
-
+            ToolTip = 'Specifies the Shipment No.';
             trigger OnValidate()
             var
                 WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
@@ -82,12 +85,13 @@ table 5079415 "BET FN Package Header"
             Caption = 'Status';
             OptionCaption = 'Open,Released,Address Label printed,Posted';
             OptionMembers = Open,Released,"Address Label printed",Posted;
+            ToolTip = 'Specifies the Status.';
         }
         field(12; Weight; Decimal)
         {
             Caption = 'Weight';
             MinValue = 0;
-
+            ToolTip = 'Specifies the Weight.';
             trigger OnValidate()
             begin
                 Validate("Package was weighted", Weight > 0);
@@ -105,17 +109,19 @@ table 5079415 "BET FN Package Header"
             ObsoleteReason = '#32217 Pending - field too short for most tracking numbers';
             ObsoleteState = Pending;
             Caption = 'Tracking ID';
+            ToolTip = 'Specifies the Tracking ID number.';
         }
         field(31; "Tracking ID No."; Text[50])
         {
             Caption = 'Tracking ID No.';
+            ToolTip = 'Specifies the Tracking ID number.';
         }
         field(40; "Shipping Unit"; Code[10])
         {
             Caption = 'Shipping Unit';
             Description = 'BEDAV SF 29.02.16';
             TableRelation = "BET FN Shipping Unit";
-
+            ToolTip = 'Specifies the Shipping Unit.';
             trigger OnValidate()
             var
                 ShippingUnit_LT: Record "BET FN Shipping Unit";
@@ -136,7 +142,7 @@ table 5079415 "BET FN Package Header"
             AccessByPermission = tabledata "Shipping Agent Services" = R;
             Caption = 'Shipping Agent Code';
             TableRelation = "Shipping Agent";
-
+            ToolTip = 'Specifies the Shipping Agent Code.';
             trigger OnValidate()
             begin
                 if xRec."Shipping Agent Code" = "Shipping Agent Code" then
@@ -149,6 +155,7 @@ table 5079415 "BET FN Package Header"
         {
             Caption = 'Shipping Agent Service Code';
             TableRelation = "Shipping Agent Services".Code where("Shipping Agent Code" = field("Shipping Agent Code"));
+            ToolTip = 'Specifies the Shipping Agent Service Code.';
         }
         field(50; Volume; Decimal)
         {
@@ -157,6 +164,7 @@ table 5079415 "BET FN Package Header"
             DecimalPlaces = 5 : 5;
             Description = 'BEDAV SF 29.02.16';
             Editable = false;
+            ToolTip = 'Specifies the Volume.';
         }
         field(51; "Shipping Unit Description"; Text[30])
         {
@@ -190,6 +198,7 @@ table 5079415 "BET FN Package Header"
             Description = 'FN, beterna USC 28.02.18 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Shipping Agent Name.';
         }
         field(101; "Shipping Agent Service Descr."; Text[100])
         {
@@ -199,6 +208,7 @@ table 5079415 "BET FN Package Header"
             Caption = 'Shipping Agent Service Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Shipping Agent Service Description';
         }
         field(5079236; "Ship-to Code"; Code[10])
         {
@@ -210,50 +220,60 @@ table 5079415 "BET FN Package Header"
         {
             Caption = 'Receiving Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Receiving Location Code.';
         }
         field(5079281; "BET FN Receiving Name"; Text[100])
         {
             Caption = 'Receiving Name';
+            ToolTip = 'Specifies the Receiving Name.';
         }
         field(5079282; "BET FN Receiving Name 2"; Text[50])
         {
             Caption = 'Receiving Name 2';
+            ToolTip = 'Specifies the Receiving Name 2.';
         }
         field(5079283; "BET FN Receiving Address"; Text[100])
         {
             Caption = 'Receiving Address';
+            ToolTip = 'Specifies the Receiving Address.';
         }
         field(5079284; "BET FN Receiving Address 2"; Text[50])
         {
             Caption = 'Receiving Address 2';
+            ToolTip = 'Specifies the Receiving Address 2.';
         }
         field(5079285; "BET FN Receiving City"; Text[30])
         {
             Caption = 'Receiving City';
+            ToolTip = 'Specifies the Receiving City.';
         }
         field(5079286; "BET FN Receiving Contact"; Text[100])
         {
             Caption = 'Receiving Contact';
+            ToolTip = 'Specifies the Receiving Contact.';
         }
         field(5079287; "BET FN Receiving Post Code"; Code[20])
         {
             Caption = 'Receiving Post Code';
+            ToolTip = 'Specifies the Receiving Post Code.';
         }
         field(5079288; "BET FN Receiving County"; Text[30])
         {
             CaptionClass = '5,1,' + "BET FN Rec. Country/Region";
             Caption = 'Receiving County';
+            ToolTip = 'Specifies the Receiving County.';
         }
         field(5079289; "BET FN Rec. Country/Region"; Code[10])
         {
             Caption = 'Receiving Country/Region Code';
             TableRelation = "Country/Region";
+            ToolTip = 'Specifies the Receiving Country/Region.';
         }
         #endregion [receiving-address]
         field(5079290; "Package Received"; Boolean)
         {
             Caption = 'Package Received';
-
+            ToolTip = 'Specifies if the package was received.';
             trigger OnValidate()
             begin
                 if "Package Received" then
@@ -265,11 +285,12 @@ table 5079415 "BET FN Package Header"
         field(5079291; "Package Received Date"; Date)
         {
             Caption = 'Package Received Date';
+            ToolTip = 'Specifies the date the package was received.';
         }
         field(5079292; "Package Claimed"; Boolean)
         {
             Caption = 'Package Claimed';
-
+            ToolTip = 'Specifies if the package was claimed.';
             trigger OnValidate()
             begin
                 if "Package Claimed" then
@@ -281,6 +302,7 @@ table 5079415 "BET FN Package Header"
         field(5079293; "Package Claimed Date"; Date)
         {
             Caption = 'Package Claimed Date';
+            ToolTip = 'Specifies the date the package was claimed.';
         }
         field(5407507; "Posted Ship. No."; Code[20])
         {
@@ -296,31 +318,37 @@ table 5079415 "BET FN Package Header"
         {
             Caption = 'Ship-to Name';
             Editable = false;
+            ToolTip = 'Specifies the Ship-to Name.';
         }
         field(5407510; "Ship-to Name 2"; Text[50])
         {
             Caption = 'Ship-to Name 2';
             Editable = false;
+            ToolTip = 'Specifies the Ship-to Name 2.';
         }
         field(5407511; "Ship-to Address"; Text[100])
         {
             Caption = 'Ship-to Address';
             Editable = false;
+            ToolTip = 'Specifies the Ship-to Address.';
         }
         field(5407512; "Ship-to Address 2"; Text[50])
         {
             Caption = 'Ship-to Address 2';
             Editable = false;
+            ToolTip = 'Specifies the Ship-to Address 2.';
         }
         field(5407513; "Ship-to City"; Text[30])
         {
             Caption = 'Ship-to City';
             Editable = false;
+            ToolTip = 'Specifies the Ship-to City.';
         }
         field(5407514; "Ship-to Contact"; Text[100])
         {
             Caption = 'Ship-to Contact';
             Editable = false;
+            ToolTip = 'Specifies the Ship-to Contact.';
         }
         field(5407515; "Ship-to Post Code"; Code[20])
         {
@@ -328,17 +356,20 @@ table 5079415 "BET FN Package Header"
             Editable = false;
             TableRelation = "Post Code";
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Ship-to Post Code.';
         }
         field(5407516; "Ship-to County"; Text[30])
         {
             Caption = 'Ship-to County';
             Editable = false;
+            ToolTip = 'Specifies the Ship-to County.';
         }
         field(5407517; "Ship-to Country/Region Code"; Code[10])
         {
             Caption = 'Ship-to Country/Region Code';
             Editable = false;
             TableRelation = "Country/Region";
+            ToolTip = 'Specifies the Ship-to Country/Region Code.';
         }
         field(5407518; "Destination No."; Code[20])
         {
@@ -354,21 +385,24 @@ table 5079415 "BET FN Package Header"
             DecimalPlaces = 0 : 2;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Package Quantity field.';
         }
         field(5407560; "Manual Package"; Boolean)
         {
             Caption = 'Manual Package';
+            ToolTip = 'Specifies if the package was created manually.';
         }
         field(5407561; "Package was weighted"; Boolean)
         {
             Caption = 'Package was weighed';
             Description = 'FN WHS';
+            ToolTip = 'Specifies if the package was weighed.';
         }
         field(5407562; "Label Printed"; Boolean)
         {
             Caption = 'Label Printed';
             Description = 'FN WHS';
-
+            ToolTip = 'Specifies if the shipping label was printed.';
             trigger OnValidate()
             begin
                 if "Label Printed" then begin
@@ -384,11 +418,13 @@ table 5079415 "BET FN Package Header"
         {
             Caption = 'Label Printed at Date';
             Description = 'FN WHS';
+            ToolTip = 'Specifies the printing date of the shipping label.';
         }
         field(5407564; "Label Printed from User"; Code[50])
         {
             Caption = 'Label Printed from User';
             Description = 'FN WHS, beterna USC 06.04.18 Code20 => Code50';
+            ToolTip = 'Specifies the user that has printed the shipping label.';
         }
         field(5407565; "Ship. Consolidation No."; Code[10])
         {
@@ -423,17 +459,20 @@ table 5079415 "BET FN Package Header"
             Caption = 'Warehouse Activity No.';
             Description = 'beterna SFI 16.04.20 @PMDE';
             TableRelation = "Warehouse Activity Header";
+            ToolTip = 'Specifies the Warehouse Activity No.';
         }
         field(5407571; "Is Picking Container"; Boolean)
         {
             Caption = 'Is Picking Container';
             Description = 'beterna SFI 25.04.20 @PMDE';
+            ToolTip = 'Specifies if the package is a picking container.';
         }
         field(5407572; "Picking Container Picture"; Blob)
         {
             Caption = 'Picking Container Picture';
             Description = 'beterna SFI 25.04.20 @PMDE';
             Subtype = Bitmap;
+            ToolTip = 'Specifies the Picture for the Container.';
         }
         #endregion [pmde]
     }

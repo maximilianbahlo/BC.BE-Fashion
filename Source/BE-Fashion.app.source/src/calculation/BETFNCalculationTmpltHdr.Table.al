@@ -14,17 +14,19 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
         field(1; "Code"; Code[20])
         {
             Caption = 'Code';
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[80])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(15; "Compare Type"; Option)
         {
             Caption = 'Compare Type';
             OptionCaption = ' ,Vendor,Material,Colour,Country,Shipping Method';
             OptionMembers = " ",Vendor,Material,Colour,Country,"Shipping Method";
-
+            ToolTip = 'Specifies the Compare Type.';
             trigger OnValidate()
             begin
                 if "Compare Type" = "Compare Type"::" " then begin
@@ -48,7 +50,7 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
             if ("Compare Type" = const(Material)) "BET FN Material"
             else
             if ("Compare Type" = const("Shipping Method")) "Shipment Method";
-
+            ToolTip = 'Specifies the Compare Code 1.';
             trigger OnValidate()
             var
                 Colour_LT: Record "BET FN Colour";
@@ -106,7 +108,7 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
             if ("Compare Type" = const(Material)) "BET FN Material"
             else
             if ("Compare Type" = const("Shipping Method")) "Shipment Method";
-
+            ToolTip = 'Specifies the Compare Code 2.';
             trigger OnValidate()
             var
                 Colour_LT: Record "BET FN Colour";
@@ -164,7 +166,7 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
             if ("Compare Type" = const(Material)) "BET FN Material"
             else
             if ("Compare Type" = const("Shipping Method")) "Shipment Method";
-
+            ToolTip = 'Specifies the Compare Code 3.';
             trigger OnValidate()
             var
                 Colour_LT: Record "BET FN Colour";
@@ -222,7 +224,7 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
             if ("Compare Type" = const(Material)) "BET FN Material"
             else
             if ("Compare Type" = const("Shipping Method")) "Shipment Method";
-
+            ToolTip = 'Specifies the Compare Code 4.';
             trigger OnValidate()
             var
                 Colour_LT: Record "BET FN Colour";
@@ -280,7 +282,7 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
             if ("Compare Type" = const(Material)) "BET FN Material"
             else
             if ("Compare Type" = const("Shipping Method")) "Shipment Method";
-
+            ToolTip = 'Specifies the Compare Code 5.';
             trigger OnValidate()
             var
                 Colour_LT: Record "BET FN Colour";
@@ -329,22 +331,27 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
         field(100; "Description Calculation 1"; Text[100])
         {
             Caption = 'Description Calculation 1';
+            ToolTip = 'Specifies the Description Calculation 1.';
         }
         field(101; "Description Calculation 2"; Text[100])
         {
             Caption = 'Description Calculation 2';
+            ToolTip = 'Specifies the Description Calculation 2.';
         }
         field(102; "Description Calculation 3"; Text[100])
         {
             Caption = 'Description Calculation 3';
+            ToolTip = 'Specifies the Description Calculation 3.';
         }
         field(103; "Description Calculation 4"; Text[100])
         {
             Caption = 'Description Calculation 4';
+            ToolTip = 'Specifies the Description Calculation 4.';
         }
         field(104; "Description Calculation 5"; Text[100])
         {
             Caption = 'Description Calculation 5';
+            ToolTip = 'Specifies the Description Calculation 5.';
         }
     }
 

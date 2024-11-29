@@ -26,7 +26,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 ShowCaption = false;
                 field("Item No."; PriceManagementLine_GT."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     Caption = 'Item No.';
                     Editable = false;
                 }
@@ -52,7 +51,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field(Price; Rec.Price)
                 {
-                    ToolTip = 'Specifies the Price.';
                     StyleExpr = PriceStyle_G;
 
                     trigger OnValidate()
@@ -65,7 +63,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 1"; Rec."Field 1")
                 {
-                    ToolTip = 'Specifies the Field 1.';
                     CaptionClass = SizeCaption_G[1];
                     Editable = Field1Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -80,7 +77,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 2"; Rec."Field 2")
                 {
-                    ToolTip = 'Specifies the Field 2.';
                     CaptionClass = SizeCaption_G[2];
                     Editable = Field2Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -95,7 +91,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 3"; Rec."Field 3")
                 {
-                    ToolTip = 'Specifies the Field 3.';
                     CaptionClass = SizeCaption_G[3];
                     Editable = Field3Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -110,7 +105,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 4"; Rec."Field 4")
                 {
-                    ToolTip = 'Specifies the Field 4.';
                     CaptionClass = SizeCaption_G[4];
                     Editable = Field4Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -125,7 +119,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 5"; Rec."Field 5")
                 {
-                    ToolTip = 'Specifies the Field 5.';
                     CaptionClass = SizeCaption_G[5];
                     Editable = Field5Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -140,7 +133,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 6"; Rec."Field 6")
                 {
-                    ToolTip = 'Specifies the Field 6.';
                     CaptionClass = SizeCaption_G[6];
                     Editable = Field6Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -155,7 +147,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 7"; Rec."Field 7")
                 {
-                    ToolTip = 'Specifies the Field 7.';
                     CaptionClass = SizeCaption_G[7];
                     Editable = Field7Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -170,7 +161,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 8"; Rec."Field 8")
                 {
-                    ToolTip = 'Specifies the Field 8.';
                     CaptionClass = SizeCaption_G[8];
                     Editable = Field8Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -185,7 +175,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 9"; Rec."Field 9")
                 {
-                    ToolTip = 'Specifies the Field 9.';
                     CaptionClass = SizeCaption_G[9];
                     Editable = Field9Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -200,7 +189,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 10"; Rec."Field 10")
                 {
-                    ToolTip = 'Specifies the Field 10.';
                     CaptionClass = SizeCaption_G[10];
                     Editable = Field10Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -215,7 +203,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 11"; Rec."Field 11")
                 {
-                    ToolTip = 'Specifies the Field 11.';
                     CaptionClass = SizeCaption_G[11];
                     Editable = Field11Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -230,7 +217,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 12"; Rec."Field 12")
                 {
-                    ToolTip = 'Specifies the Field 12.';
                     CaptionClass = SizeCaption_G[12];
                     Editable = Field12Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -245,7 +231,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 13"; Rec."Field 13")
                 {
-                    ToolTip = 'Specifies the Field 13.';
                     CaptionClass = SizeCaption_G[13];
                     Editable = Field13Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -260,7 +245,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 14"; Rec."Field 14")
                 {
-                    ToolTip = 'Specifies the Field 14.';
                     CaptionClass = SizeCaption_G[14];
                     Editable = Field14Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -275,7 +259,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 15"; Rec."Field 15")
                 {
-                    ToolTip = 'Specifies the Field 15.';
                     CaptionClass = SizeCaption_G[15];
                     Editable = Field15Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -290,7 +273,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 16"; Rec."Field 16")
                 {
-                    ToolTip = 'Specifies the Field 16.';
                     CaptionClass = SizeCaption_G[16];
                     Editable = Field16Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -305,7 +287,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 17"; Rec."Field 17")
                 {
-                    ToolTip = 'Specifies the Field 17.';
                     CaptionClass = SizeCaption_G[17];
                     Editable = Field17Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -320,7 +301,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 18"; Rec."Field 18")
                 {
-                    ToolTip = 'Specifies the Field 18.';
                     CaptionClass = SizeCaption_G[18];
                     Editable = Field18Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -335,7 +315,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 19"; Rec."Field 19")
                 {
-                    ToolTip = 'Specifies the Field 19.';
                     CaptionClass = SizeCaption_G[19];
                     Editable = Field19Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -350,7 +329,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 20"; Rec."Field 20")
                 {
-                    ToolTip = 'Specifies the Field 20.';
                     CaptionClass = SizeCaption_G[20];
                     Editable = Field20Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -365,7 +343,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 21"; Rec."Field 21")
                 {
-                    ToolTip = 'Specifies the Field 21.';
                     CaptionClass = SizeCaption_G[21];
                     Editable = Field21Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -380,7 +357,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 22"; Rec."Field 22")
                 {
-                    ToolTip = 'Specifies the Field 22.';
                     CaptionClass = SizeCaption_G[22];
                     Editable = Field22Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -395,7 +371,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 23"; Rec."Field 23")
                 {
-                    ToolTip = 'Specifies the Field 23.';
                     CaptionClass = SizeCaption_G[23];
                     Editable = Field23Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -410,7 +385,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 24"; Rec."Field 24")
                 {
-                    ToolTip = 'Specifies the Field 24.';
                     CaptionClass = SizeCaption_G[24];
                     Editable = Field24Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -425,7 +399,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 25"; Rec."Field 25")
                 {
-                    ToolTip = 'Specifies the Field 25.';
                     CaptionClass = SizeCaption_G[25];
                     Editable = Field25Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -440,7 +413,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 26"; Rec."Field 26")
                 {
-                    ToolTip = 'Specifies the Field 26.';
                     CaptionClass = SizeCaption_G[26];
                     Editable = Field26Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -470,7 +442,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 28"; Rec."Field 28")
                 {
-                    ToolTip = 'Specifies the Field 28.';
                     CaptionClass = SizeCaption_G[28];
                     Editable = Field28Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -485,7 +456,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 29"; Rec."Field 29")
                 {
-                    ToolTip = 'Specifies the Field 29.';
                     CaptionClass = SizeCaption_G[29];
                     Editable = Field29Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -500,7 +470,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 30"; Rec."Field 30")
                 {
-                    ToolTip = 'Specifies the Field 30.';
                     CaptionClass = SizeCaption_G[30];
                     Editable = Field30Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -515,7 +484,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 31"; Rec."Field 31")
                 {
-                    ToolTip = 'Specifies the Field 31.';
                     CaptionClass = SizeCaption_G[31];
                     Editable = Field31Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -530,7 +498,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 32"; Rec."Field 32")
                 {
-                    ToolTip = 'Specifies the Field 32.';
                     CaptionClass = SizeCaption_G[32];
                     Editable = Field32Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -545,7 +512,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 33"; Rec."Field 33")
                 {
-                    ToolTip = 'Specifies the Field 33.';
                     CaptionClass = SizeCaption_G[33];
                     Editable = Field33Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -560,7 +526,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 34"; Rec."Field 34")
                 {
-                    ToolTip = 'Specifies the Field 34.';
                     CaptionClass = SizeCaption_G[34];
                     Editable = Field34Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -575,7 +540,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 35"; Rec."Field 35")
                 {
-                    ToolTip = 'Specifies the Field 35.';
                     CaptionClass = SizeCaption_G[35];
                     Editable = Field35Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -590,7 +554,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 36"; Rec."Field 36")
                 {
-                    ToolTip = 'Specifies the Field 36.';
                     CaptionClass = SizeCaption_G[36];
                     Editable = Field36Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -605,7 +568,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 37"; Rec."Field 37")
                 {
-                    ToolTip = 'Specifies the Field 37.';
                     CaptionClass = SizeCaption_G[37];
                     Editable = Field37Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -620,7 +582,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 38"; Rec."Field 38")
                 {
-                    ToolTip = 'Specifies the Field 38.';
                     CaptionClass = SizeCaption_G[38];
                     Editable = Field38Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -635,7 +596,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 39"; Rec."Field 39")
                 {
-                    ToolTip = 'Specifies the Field 39.';
                     CaptionClass = SizeCaption_G[39];
                     Editable = Field39Edtiable;
                     StyleExpr = PriceStyle_G;
@@ -650,7 +610,6 @@ page 5232625 "BET FN Price Mgt Matrix"
                 }
                 field("Field 40"; Rec."Field 40")
                 {
-                    ToolTip = 'Specifies the Field 40.';
                     CaptionClass = SizeCaption_G[40];
                     Editable = Field40Edtiable;
                     StyleExpr = PriceStyle_G;

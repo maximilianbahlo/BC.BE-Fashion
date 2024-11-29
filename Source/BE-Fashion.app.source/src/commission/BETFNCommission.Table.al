@@ -16,6 +16,7 @@ table 5079326 "BET FN Commission"
         {
             Caption = 'Code';
             NotBlank = true;
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Type; Option)
         {
@@ -23,10 +24,12 @@ table 5079326 "BET FN Commission"
             InitValue = "Net Turnover";
             OptionCaption = 'Gross Turnover,Net Turnover';
             OptionMembers = "Gross Turnover","Net Turnover";
+            ToolTip = 'Specifies the Type.';
         }
         field(3; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
     }
 

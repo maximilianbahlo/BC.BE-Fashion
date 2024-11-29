@@ -16,21 +16,18 @@ page 5407594 "BET FN Posted Documents Activs"
                 ShowCaption = false;
                 field("Posted Whse. Receipts"; Rec."Posted Whse. Receipts")
                 {
-                    ToolTip = 'Specifies the value of the Posted Whse. Receipts field.';
                     Image = Document;
                     DrillDownPageId = "Posted Whse. Receipt List";
                     DrillDown = true;
                 }
                 field("Posted Trnsfr Shipments"; Rec."Posted Trnsfr Shipments")
                 {
-                    ToolTip = 'Specifies the value of the Posted Transfer Shipments field.';
                     Image = Document;
                     DrillDownPageId = "Posted Transfer Shipments";
                     DrillDown = true;
                 }
                 field("Posted Trnsfr Receipts"; Rec."Posted Trnsfr Receipts")
                 {
-                    ToolTip = 'Specifies the value of the Posted Transfer Receipts field.';
                     Image = Document;
                     DrillDownPageId = "Posted Transfer Receipts";
                     DrillDown = true;

@@ -23,113 +23,94 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
                 ShowCaption = false;
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the Document No.';
                     Editable = false;
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                 }
                 field("Sell-to Customer No."; Rec."Sell-to Customer No.")
                 {
-                    ToolTip = 'Specifies the Sell-to Customer No.';
                     Editable = false;
                 }
                 field("Sell-to Customer Name"; Rec."Sell-to Customer Name")
                 {
-                    ToolTip = 'Specifies the Sell-to Customer Name.';
                     Editable = false;
                 }
                 field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                 {
-                    ToolTip = 'Specifies the Bill-to Customer No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Bill-to Customer Name"; Rec."Bill-to Customer Name")
                 {
-                    ToolTip = 'Specifies the Bill-to Customer Name.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Agent No."; Rec."Agent No.")
                 {
-                    ToolTip = 'Specifies the Agent No.';
                     Editable = false;
                 }
                 field("Agent Name"; Rec."Agent Name")
                 {
-                    ToolTip = 'Specifies the Agent Name.';
                     Editable = false;
                 }
                 field("Shipment Date"; Rec."Shipment Date")
                 {
-                    ToolTip = 'Specifies the Shipment Date.';
                     Editable = false;
                 }
                 field("Currency Code"; Rec."Currency Code")
                 {
-                    ToolTip = 'Specifies the Currency Code.';
                     Editable = false;
                 }
                 field("Order Amount Total"; Rec."Order Amount Total")
                 {
-                    ToolTip = 'Specifies the Total Order Amount.';
                     BlankZero = true;
                     Editable = false;
                 }
                 field("Order Quantity Total"; Rec."Order Quantity Total")
                 {
-                    ToolTip = 'Specifies the Total Order Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
                 field("Order Quantity Outstanding"; Rec."Order Quantity Outstanding")
                 {
-                    ToolTip = 'Specifies the Outstanding Order Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
                 field("Order Quantity shipped"; Rec."Order Quantity shipped")
                 {
-                    ToolTip = 'Specifies the shipped Order Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
                 field("Order Quantity invoiced"; Rec."Order Quantity invoiced")
                 {
-                    ToolTip = 'Specifies the invoiced Order Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
                 field("Order Quantity not allocated"; Rec."Order Quantity not allocated")
                 {
-                    ToolTip = 'Specifies the not allocated Order Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
                 field("Quantity in Whs.Shipm."; Rec."Quantity in Whs.Shipm.")
                 {
-                    ToolTip = 'Specifies the Quantity in Warehouse Shipments.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
                 field("Quantity in Whs.Shipm. Packed"; Rec."Quantity in Whs.Shipm. Packed")
                 {
-                    ToolTip = 'Specifies the Packed Quantity in Warehouse Shipments.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
                 field("Quantity in Whs.Shipm. To Pack"; Rec."Quantity in Whs.Shipm. To Pack")
                 {
-                    ToolTip = 'Specifies the Quantity in Warehouse Shipments To Pack.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;

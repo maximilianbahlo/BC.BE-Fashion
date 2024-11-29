@@ -24,35 +24,27 @@ page 5138694 "BET FN Admeas Prod Dvlpmt Lt"
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Admeasurement Scale No."; Rec."Admeasurement Scale No.")
                 {
-                    ToolTip = 'Specifies the Admeasurement Scale No.';
                 }
                 field("Gradin Size Run"; Rec."Gradin Size Run")
                 {
-                    ToolTip = 'Specifies the Gradin Size Run.';
                 }
                 field("Gradin Reference Size"; Rec."Gradin Reference Size")
                 {
-                    ToolTip = 'Specifies the Gradin Reference Size.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                 }
             }
         }

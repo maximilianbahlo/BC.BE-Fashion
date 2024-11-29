@@ -32,13 +32,14 @@ table 5079216 "BET FN Colours Assigned"
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(2; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
             Description = 'Code10=> Code35;';
             TableRelation = "BET FN Colour";
-
+            ToolTip = 'Specifies the Colour Code.';
             trigger OnValidate()
             var
                 Colour_LT: Record "BET FN Colour";
@@ -102,6 +103,7 @@ table 5079216 "BET FN Colours Assigned"
         {
             Caption = 'Colour Description';
             Description = 'Text30=>Text50';
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(5; "Item Description"; Text[100])
         {
@@ -110,12 +112,13 @@ table 5079216 "BET FN Colours Assigned"
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Item Description field.';
         }
         field(20; "Statistic Colour Code"; Code[10])
         {
             Caption = 'Statistic Colour Code';
             TableRelation = "BET FN Statistic Colour";
-
+            ToolTip = 'Specifies the Statistic Colour Code.';
             trigger OnValidate()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -164,6 +167,7 @@ table 5079216 "BET FN Colours Assigned"
             Caption = 'Season Colours';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of seasons.';
         }
         field(32; "Last Season"; Code[10])
         {
@@ -173,22 +177,25 @@ table 5079216 "BET FN Colours Assigned"
             Caption = 'Last Season';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Last Season.';
         }
         field(33; "Restocking by"; Enum "BET FN Replenishment By")
         {
             Caption = 'Restocking by';
             Description = 'NOS';
+            ToolTip = 'Specifies how the item will be restocked.';
         }
         field(34; NOS; Boolean)
         {
             Caption = 'NOS';
             Description = 'NOS';
+            ToolTip = 'Specifies if the Item is a "Never Out of Stock"-Item.';
         }
         field(35; "NOS Starting Date"; Date)
         {
             Caption = 'NOS Starting Date';
             Description = 'NOS';
-
+            ToolTip = 'Specifies the NOS Starting Date.';
             trigger OnValidate()
             var
                 ReplenishmentMgt_LC: Codeunit "BET FN Replenishment Mgt";
@@ -201,7 +208,7 @@ table 5079216 "BET FN Colours Assigned"
         {
             Caption = 'NOS Ending Date';
             Description = 'NOS';
-
+            ToolTip = 'Specifies the NOS Ending Date.';
             trigger OnValidate()
             var
                 ReplenishmentMgt_LC: Codeunit "BET FN Replenishment Mgt";
@@ -214,12 +221,13 @@ table 5079216 "BET FN Colours Assigned"
         {
             Caption = 'Picture';
             Description = 'PDM';
+            ToolTip = 'Specifies the value of the ColourValue field.';
         }
         field(51; "RGB Value (Red)"; Integer)
         {
             Caption = 'RGB Value (Red)';
             Description = 'PDM';
-
+            ToolTip = 'Specifies the RGB-Value (Red).';
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
@@ -230,7 +238,7 @@ table 5079216 "BET FN Colours Assigned"
         {
             Caption = 'RGB Value (Green)';
             Description = 'PDM';
-
+            ToolTip = 'Specifies the RGB-Value (Green).';
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
@@ -241,7 +249,7 @@ table 5079216 "BET FN Colours Assigned"
         {
             Caption = 'RGB Value (Blue)';
             Description = 'PDM';
-
+            ToolTip = 'Specifies the RGB-Value (Blue).';
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
@@ -251,12 +259,13 @@ table 5079216 "BET FN Colours Assigned"
         field(54; "Picture (Media)"; MediaSet)
         {
             Caption = 'Picture (Media)';
+            ToolTip = 'Specifies the picture of the assigned colour.';
         }
         field(5138670; "RGB Value"; Integer)
         {
             Caption = 'RGB Value';
             Description = 'PDM';
-
+            ToolTip = 'Specifies the RGB-Value.';
             trigger OnValidate()
             begin
                 ValidateColour("RGB Value");

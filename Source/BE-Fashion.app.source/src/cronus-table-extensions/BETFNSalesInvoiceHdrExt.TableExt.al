@@ -157,6 +157,7 @@ tableextension 5232705 "BET FN Sales Invoice Hdr Ext" extends "Sales Invoice Hea
         {
             DataClassification = CustomerContent;
             Caption = 'No Commission';
+            ToolTip = 'Specifies if the document has no commission.';
         }
         #endregion [commission]
         field(5079361; "BET FN Agent No"; Code[20])
@@ -251,6 +252,7 @@ tableextension 5232705 "BET FN Sales Invoice Hdr Ext" extends "Sales Invoice Hea
             Caption = 'Payment Terms Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Terms Description.';
         }
         field(5079491; "BET FN Shipment Method Desc"; Text[100])
         {
@@ -258,6 +260,7 @@ tableextension 5232705 "BET FN Sales Invoice Hdr Ext" extends "Sales Invoice Hea
             Caption = 'Shipment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Shipment Method Description.';
         }
         field(5079492; "BET FN Payment Method Desc"; Text[100])
         {
@@ -266,6 +269,7 @@ tableextension 5232705 "BET FN Sales Invoice Hdr Ext" extends "Sales Invoice Hea
             Caption = 'Payment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Method Description.';
         }
         field(5079493; "BET FN Per Order One Whse Shpt"; Boolean)
         {

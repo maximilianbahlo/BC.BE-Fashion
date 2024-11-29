@@ -113,7 +113,6 @@ page 5407511 "BET FN Scanpage Package Weight"
                     }
                     field("Shipment No."; PackageHeader_GT."Shipment No.")
                     {
-                        ToolTip = 'Specifies the Shipment No.';
                         Caption = 'Shipment No.';
                         Editable = false;
                     }

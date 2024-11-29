@@ -24,25 +24,20 @@ page 5138647 "BET FN Plng Doc Lvl Buf Edit"
                 ShowCaption = false;
                 field("Planning Document No."; Rec."Planning Document No.")
                 {
-                    ToolTip = 'Specifies the Planning Document No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Planning Document Level"; Rec."Planning Document Level")
                 {
-                    ToolTip = 'Specifies the Planning Document Level.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Index Code"; Rec."Index Code")
                 {
-                    ToolTip = 'Specifies the Index Code.';
                     Editable = false;
                 }
                 field(Active; Rec.Active)
                 {
-                    ToolTip = 'Specifies the Active.';
-
                     trigger OnValidate()
                     begin
                         SetActive();
@@ -50,7 +45,6 @@ page 5138647 "BET FN Plng Doc Lvl Buf Edit"
                 }
                 field("Index Description"; Rec."Index Description")
                 {
-                    ToolTip = 'Specifies the Index Description.';
                 }
             }
         }

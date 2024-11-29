@@ -28,8 +28,6 @@ pageextension 5079252 "BET FN Copy Item Ext" extends "Copy Item"
             field("BET FN Copy Selected Variants"; Rec."BET FN Copy Selected Variants")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the selected variants will be copied.';
-
                 trigger OnValidate()
                 begin
                     if Rec."BET FN Copy Selected Variants" then begin
@@ -42,8 +40,6 @@ pageextension 5079252 "BET FN Copy Item Ext" extends "Copy Item"
             field("BET FN Copy Only Colours"; Rec."BET FN Copy Only Colours")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if only colours will be copied.';
-
                 trigger OnValidate()
                 begin
                     if Rec."BET FN Copy Only Colours" then begin
@@ -59,17 +55,14 @@ pageextension 5079252 "BET FN Copy Item Ext" extends "Copy Item"
             field("BET FN Copy Fashion Documents"; Rec."BET FN Copy Fashion Documents")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the external documents will be copied.';
             }
             field("BET FN Copy Washing Labels"; Rec."BET FN Copy Washing Labels")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the washing labels will be copied.';
             }
             field("BET FN Copy Model Property"; Rec."BET FN Copy Model Property")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the model properties will be copied.';
             }
         }
         addlast(Extended)
@@ -77,12 +70,10 @@ pageextension 5079252 "BET FN Copy Item Ext" extends "Copy Item"
             field("BET FN Copy Process Chain"; Rec."BET FN Copy Process Chain")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the process chain will be copied.';
             }
             field("BET FN Copy Colour Position"; Rec."BET FN Copy Colour Position")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the colour positions will be copied.';
                 Editable = ColourPositionEditable;
 
                 trigger OnValidate()
@@ -93,7 +84,6 @@ pageextension 5079252 "BET FN Copy Item Ext" extends "Copy Item"
             field("BET FN Copy Colour Matrix"; Rec."BET FN Copy Colour Matrix")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the colour matrix will be copied.';
                 Editable = ColourMatrixEditable;
             }
 

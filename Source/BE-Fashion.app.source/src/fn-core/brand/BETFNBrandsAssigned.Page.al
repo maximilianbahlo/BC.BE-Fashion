@@ -20,15 +20,12 @@ page 5079227 "BET FN Brands Assigned"
                 ShowCaption = false;
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("Brand Code"; Rec."Brand Code")
                 {
-                    ToolTip = 'Specifies the Brand Code.';
                 }
                 field("Brand Name"; Rec."Brand Name")
                 {
-                    ToolTip = 'Specifies the Brand Name.';
                 }
             }
         }

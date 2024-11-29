@@ -26,7 +26,7 @@ table 5138667 "BET FN Calculation Line"
         {
             Caption = 'Row No.';
             Editable = false;
-
+            ToolTip = 'Specifies the Row No.';
             trigger OnValidate()
             var
                 CalcLine_LT: Record "BET FN Calculation Line";
@@ -47,12 +47,13 @@ table 5138667 "BET FN Calculation Line"
         {
             Caption = 'Row Description';
             Editable = false;
+            ToolTip = 'Specifies the Row Description.';
         }
         field(7; "Amount / %"; Decimal)
         {
             Caption = 'Amount / %';
             Editable = false;
-
+            ToolTip = 'Specifies the Amount / %.';
             trigger OnValidate()
             begin
                 CalcMgt_GC.ResetAmounts(Rec);
@@ -63,7 +64,7 @@ table 5138667 "BET FN Calculation Line"
             Caption = 'Currency Code';
             Editable = false;
             TableRelation = Currency;
-
+            ToolTip = 'Specifies the Currency.';
             trigger OnValidate()
             begin
                 CalcMgt_GC.ResetAmounts(Rec);
@@ -76,7 +77,7 @@ table 5138667 "BET FN Calculation Line"
         {
             Caption = 'Currency Factor';
             Editable = false;
-
+            ToolTip = 'Specifies the Currency Factor.';
             trigger OnValidate()
             begin
                 CalcMgt_GC.ResetAmounts(Rec);
@@ -86,16 +87,19 @@ table 5138667 "BET FN Calculation Line"
         {
             Caption = 'Target Value';
             Editable = false;
+            ToolTip = 'Specifies the Target Value.';
         }
         field(13; "Target Value Comment"; Text[250])
         {
             Caption = 'Target Value Comment';
             Editable = false;
+            ToolTip = 'Specifies the Target Value Comment.';
         }
         field(14; "Comment from Template"; Text[250])
         {
             Caption = 'Comment from Template';
             Editable = false;
+            ToolTip = 'Specifies the Comment from Template.';
         }
         field(20; "Line Type"; Option)
         {
@@ -103,15 +107,18 @@ table 5138667 "BET FN Calculation Line"
             Editable = false;
             OptionCaption = 'Text,Start Value,Manual Amount,Manual %,Surcharge Amount,Surcharge %,Result Amount,Result %';
             OptionMembers = Text,Ausgangswert,"Manueller Betrag","Manuelle %","Zuschlag Betrag","Zuschlag %","Ergebnis Betrag","Ergebnis %";
+            ToolTip = 'Specifies the Line Type.';
         }
         field(21; Uncalculated; Boolean)
         {
             Caption = 'Uncalculated';
+            ToolTip = 'Specifies the Uncalculated.';
         }
         field(100; Totaling; Text[250])
         {
             Caption = 'Totaling';
             Editable = false;
+            ToolTip = 'Specifies the Totaling.';
             //This property is currently not supported
             //TestTableRelation = false;
             //The property 'ValidateTableRelation' can only be set if the property 'TableRelation' is set
@@ -125,7 +132,7 @@ table 5138667 "BET FN Calculation Line"
         field(200; "Calculation 1"; Decimal)
         {
             Caption = 'Calculation 1';
-
+            ToolTip = 'Specifies the Calculation 1.';
             trigger OnValidate()
             begin
                 CalcMgt_GC.SetUncalculated(Rec, true);
@@ -134,7 +141,7 @@ table 5138667 "BET FN Calculation Line"
         field(201; "Calculation 2"; Decimal)
         {
             Caption = 'Calculation 2';
-
+            ToolTip = 'Specifies the Calculation 2.';
             trigger OnValidate()
             begin
                 CalcMgt_GC.SetUncalculated(Rec, true);
@@ -143,7 +150,7 @@ table 5138667 "BET FN Calculation Line"
         field(202; "Calculation 3"; Decimal)
         {
             Caption = 'Calculation 3';
-
+            ToolTip = 'Specifies the Calculation 3.';
             trigger OnValidate()
             begin
                 CalcMgt_GC.SetUncalculated(Rec, true);
@@ -152,7 +159,7 @@ table 5138667 "BET FN Calculation Line"
         field(203; "Calculation 4"; Decimal)
         {
             Caption = 'Calculation 4';
-
+            ToolTip = 'Specifies the Calculation 4.';
             trigger OnValidate()
             begin
                 CalcMgt_GC.SetUncalculated(Rec, true);
@@ -161,7 +168,7 @@ table 5138667 "BET FN Calculation Line"
         field(204; "Calculation 5"; Decimal)
         {
             Caption = 'Calculation 5';
-
+            ToolTip = 'Specifies the Calculation 5.';
             trigger OnValidate()
             begin
                 CalcMgt_GC.SetUncalculated(Rec, true);
@@ -171,7 +178,7 @@ table 5138667 "BET FN Calculation Line"
         {
             Caption = 'Applies-to Type';
             Description = 'BEDAV SF 18.07.16';
-
+            ToolTip = 'Specifies the Sales Type.';
             trigger OnValidate()
             begin
                 if "Sales Type" <> xRec."Sales Type" then
@@ -187,26 +194,31 @@ table 5138667 "BET FN Calculation Line"
             if ("Sales Type" = const(Customer)) Customer
             else
             if ("Sales Type" = const(Campaign)) Campaign;
+            ToolTip = 'Specifies the Sales Code.';
         }
         field(302; "For Calc.List is Purch Price"; Boolean)
         {
             Caption = 'For Calc.List is Purchase Price';
             Description = 'BEDAV SF 18.07.16';
+            ToolTip = 'Specifies the For Calc.List is Purch Price.';
         }
         field(303; "For Calc.List is Sales Price"; Boolean)
         {
             Caption = 'For Calc.List is Sales Price';
             Description = 'BEDAV SF 18.07.16';
+            ToolTip = 'Specifies the For Calc.List is Sales Price.';
         }
         field(304; "For Calc.List is GrSales Price"; Boolean)
         {
             Caption = 'For Calc.List is Gross Sales Price';
             Description = 'BEDAV SF 18.07.16';
+            ToolTip = 'Specifies the For Calc.List is GrSales Price.';
         }
         field(305; "For Calc.List is Margin"; Boolean)
         {
             Caption = 'For Calc.List is Margin';
             Description = 'BEDAV SF 18.07.16';
+            ToolTip = 'Specifies the For Calc.List is Margin.';
         }
     }
 

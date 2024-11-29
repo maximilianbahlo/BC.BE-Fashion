@@ -13,49 +13,59 @@ table 5079420 "BET FN Posted Advice Line"
         {
             Caption = 'Document No.';
             TableRelation = "BET FN Posted Advice Header"."No.";
+            ToolTip = 'Specifies the Document No.';
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            ToolTip = 'Specifies the Line No.';
         }
         field(3; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(4; "Variant Code"; Code[10])
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Item Variant Code.';
         }
         field(5; Description; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(7; "EAN-Code"; Code[20])
         {
             Caption = 'Barcode';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the EAN Code.';
         }
         field(8; "Posted Whse. Receipt No."; Code[20])
         {
             Caption = 'Posted Whse. Receipt No.';
             TableRelation = "Posted Whse. Receipt Header";
+            ToolTip = 'Specifies the Posted Whse. Receipt No.';
         }
         field(9; "Posted Whse. Receipt Line No."; Integer)
         {
             Caption = 'Posted Whse. Receipt Line No.';
+            ToolTip = 'Specifies the Posted Whse. Receipt Line No.';
         }
         field(10; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
             TableRelation = Location where("Use As In-Transit" = const(false));
+            ToolTip = 'Specifies the Location Code.';
         }
         field(12; "Quantity Received"; Decimal)
         {
             Caption = 'Quantity Received';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the received quantity.';
         }
         field(14; "Posting Date"; Date)
         {
@@ -64,35 +74,42 @@ table 5079420 "BET FN Posted Advice Line"
         field(15; "Expected Receipt Date"; Date)
         {
             Caption = 'ETA';
+            ToolTip = 'Specifies the Expected Receipt Date.';
         }
         field(16; Colour; Code[35])
         {
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(17; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(19; Size; Code[10])
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(20; "Source No."; Code[20])
         {
             Caption = 'Source No.';
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order),
                                                            "No." = field("Source No."));
+            ToolTip = 'Specifies the Source No.';
         }
         field(21; "Source Line No."; Integer)
         {
             Caption = 'Source Line No.';
+            ToolTip = 'Specifies the Source Line No.';
         }
         field(22; "Not orderd"; Boolean)
         {
             Caption = 'Not orderd';
+            ToolTip = 'Specifies if the item was not ordered.';
         }
         field(24; "Ignore in Availability"; Boolean)
         {
@@ -101,6 +118,7 @@ table 5079420 "BET FN Posted Advice Line"
         field(29; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
+            ToolTip = 'Specifies the Item No. 2.';
         }
         field(30; "Colour Description"; Text[50])
         {
@@ -110,10 +128,12 @@ table 5079420 "BET FN Posted Advice Line"
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(32; "Qty. Received Part QM"; Decimal)
         {
             Caption = 'Qty. Received Part QM';
+            ToolTip = 'Specifies the proportion of the quantity received that is intended for QM.';
         }
         field(33; Comment; Boolean)
         {
@@ -129,6 +149,7 @@ table 5079420 "BET FN Posted Advice Line"
         {
             Caption = 'Order Type (variable)';
             TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
+            ToolTip = 'Specifies the Order Type (variable).';
         }
         field(35; "Shortcut Dimension 1 Code"; Code[20])
         {
@@ -161,11 +182,13 @@ table 5079420 "BET FN Posted Advice Line"
         field(39; Canceled; Boolean)
         {
             Caption = 'Canceled';
+            ToolTip = 'Specifies if the line is canceled.';
         }
         field(40; "Canceled Qty."; Decimal)
         {
             Caption = 'Qty. Canceled';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the cancelled quantity.';
         }
         field(41; "Origin Order No."; Code[20])
         {
@@ -175,17 +198,20 @@ table 5079420 "BET FN Posted Advice Line"
         {
             Caption = 'Gen. Bus. Posting Group';
             TableRelation = "Gen. Business Posting Group";
+            ToolTip = 'Specifies the General Business Posting Group.';
         }
         field(43; "Reason Code"; Code[10])
         {
             Caption = 'Reason Code';
             TableRelation = "Reason Code";
+            ToolTip = 'Specifies the Reason Code.';
         }
         field(44; "Missing Qty. in Adv.Finished"; Decimal)
         {
             BlankZero = true;
             Caption = 'Missing Qty. in Advice Finished';
             DecimalPlaces = 0 : 2;
+            ToolTip = 'Specifies the missing quantity.';
         }
         field(45; "Quantity (Base)"; Decimal)
         {

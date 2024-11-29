@@ -20,112 +20,85 @@ page 5407806 "BET FN Regd Invt Rstkg Lns"
             {
                 field("User ID"; Rec."User ID")
                 {
-                    ToolTip = 'Specifies the User ID.';
                 }
                 field("Registration No."; Rec."Registration No.")
                 {
-                    ToolTip = 'Specifies the Registration No.';
                 }
                 field("Registration Date"; Rec."Registration Date")
                 {
-                    ToolTip = 'Specifies the Registration Date.';
                 }
                 field("Registration Time"; Rec."Registration Time")
                 {
-                    ToolTip = 'Specifies the Registration Time.';
                 }
                 field(Printed; Rec.Printed)
                 {
-                    ToolTip = 'Specifies if the line was printed.';
                 }
                 field("First Printing Date"; Rec."First Printing Date")
                 {
-                    ToolTip = 'Specifies the First Printing Date.';
                 }
                 field("First Printing Time"; Rec."First Printing Time")
                 {
-                    ToolTip = 'Specifies the First Printing Time.';
                 }
                 field("From Location"; Rec."From Location")
                 {
-                    ToolTip = 'Specifies the From-Location Code.';
                 }
                 field("To Location"; Rec."To Location")
                 {
-                    ToolTip = 'Specifies the To-Location Code.';
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ToolTip = 'Specifies the Item Category Code.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ToolTip = 'Specifies the Item Description.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.")
                 {
-                    ToolTip = 'Specifies the Vendor Item No.';
                 }
                 field("Vendor Item Form"; Rec."Vendor Item Form")
                 {
-                    ToolTip = 'Specifies the Vendor Item Form.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ToolTip = 'Specifies the Item Variant Code.';
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field("Ident No."; Rec."Ident No.")
                 {
-                    ToolTip = 'Specifies the Ident No.';
                 }
                 field("Line No."; Rec."Line No.")
                 {
-                    ToolTip = 'Specifies the Line No.';
                     Visible = false;
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ToolTip = 'Specifies the Quantity.';
                 }
                 field("Remaining Quantity"; Rec."Remaining Quantity")
                 {
-                    ToolTip = 'Specifies the Remaining Quantity.';
                 }
                 field("Applies-to Entry"; Rec."Applies-to Entry")
                 {
-                    ToolTip = 'Specifies the Applies-to Entry No.';
                 }
                 field(Open; Rec.Open)
                 {
-                    ToolTip = 'Specifies if the entry is open.';
                 }
                 field(Positive; Rec.Positive)
                 {
-                    ToolTip = 'Specifies if the entry is positive.';
                 }
                 field("Entry No."; Rec."Entry No.")
                 {
-                    ToolTip = 'Specifies the Entry No.';
                 }
             }
         }

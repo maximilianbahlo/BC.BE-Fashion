@@ -23,13 +23,11 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
             field("BET FN Order Type Variable"; Rec."BET FN Order Type Variable")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Order Type.';
                 Editable = true;
             }
             field("BET FN Order Season"; Rec."BET FN Order Season")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Order Season.';
                 Editable = true;
             }
         }
@@ -38,7 +36,6 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
             field("BET FN Customer Comment"; Rec."BET FN Customer Comment")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Customer Comment.';
                 Editable = false;
             }
 
@@ -52,12 +49,10 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
                 field("BET FN Need Freight Cost Check"; Rec."BET FN Need Freight Cost Check")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies if the freight costs need to be checked.';
                 }
                 field("BET FN Freight Cost Checked"; Rec."BET FN Freight Cost Checked")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies if the freight costs were checked.';
                 }
             }
         }
@@ -67,7 +62,6 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Payment Terms Description.';
             }
 
         }
@@ -77,7 +71,6 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
             field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Payment Method Description.';
             }
         }
 
@@ -86,7 +79,6 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
             field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Shipment Method Description.';
             }
         }
 
@@ -98,17 +90,14 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
                 field("BET FN Agent No"; Rec."BET FN Agent No")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Agent No.';
                 }
                 field("BET FN Value Date Days"; Rec."BET FN Value Date Days")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Valuta Days.';
                 }
                 field("BET FN Value Date Date"; Rec."BET FN Value Date Date")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Valuta Date.';
                 }
             }
             group("BET FN Item")

@@ -22,8 +22,6 @@ page 5407840 "BET FN Collective Inv Lt Crd"
                 Editable = Rec.Status = Rec.Status::Open;
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
-
                     trigger OnAssistEdit()
                     begin
                         if Rec.AssistEdit(xRec) then
@@ -32,24 +30,19 @@ page 5407840 "BET FN Collective Inv Lt Crd"
                 }
                 field("Document Date"; Rec."Document Date")
                 {
-                    ToolTip = 'Specifies the Document Date.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                     Editable = false;
                 }
                 field("Association No."; Rec."Association No.")
                 {
-                    ToolTip = 'Specifies the Association No.';
                 }
                 field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                 {
-                    ToolTip = 'Specifies the Bill-to Customer No.';
                     Importance = Promoted;
                 }
                 group("Filter")
@@ -57,7 +50,6 @@ page 5407840 "BET FN Collective Inv Lt Crd"
                     Caption = 'Filter';
                     field("Date Filter"; Rec."Date Filter")
                     {
-                        ToolTip = 'Specifies the date filter. All posted sales invoices and posted credit memos with a posting date within the filter will be added to the document.';
                     }
                 }
             }
@@ -72,15 +64,12 @@ page 5407840 "BET FN Collective Inv Lt Crd"
                 Editable = false;
                 field(Canceled; Rec.Canceled)
                 {
-                    ToolTip = 'Specifies if document is canceled.';
                 }
                 field("Cancel DateTime"; Rec."Cancel DateTime")
                 {
-                    ToolTip = 'Specifies the date and time of the cancellation.';
                 }
                 field("Cancel User ID"; Rec."Cancel User ID")
                 {
-                    ToolTip = 'Specifies the user that has cancelled the document.';
                 }
             }
         }

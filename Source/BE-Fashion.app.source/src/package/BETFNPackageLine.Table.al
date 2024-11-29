@@ -19,37 +19,44 @@ table 5079416 "BET FN Package Line"
         {
             Caption = 'Document No.';
             TableRelation = "BET FN Package Header";
+            ToolTip = 'Specifies the Document No.';
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            ToolTip = 'Specifies the Line No.';
         }
         field(3; "Shipment No."; Code[20])
         {
             Caption = 'Shipment No.';
             Editable = false;
             TableRelation = "Warehouse Shipment Header";
+            ToolTip = 'Specifies the Shipment No.';
         }
         field(4; "Shipment Line No."; Integer)
         {
             Caption = 'Shipment Line No.';
+            ToolTip = 'Specifies the Shipment Line No.';
         }
         field(5; "EAN-Code"; Code[20])
         {
             Caption = 'EAN Code';
             Description = 'USC 13.04.11 Code13 => Code20';
             TableRelation = "BET FN EAN";
+            ToolTip = 'Specifies the EAN Code.';
         }
         field(6; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(7; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             Editable = false;
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(8; Colour; Code[35])
         {
@@ -57,22 +64,26 @@ table 5079416 "BET FN Package Line"
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             Editable = false;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(9; Size; Code[10])
         {
             Caption = 'Size Code';
             Editable = false;
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(10; "Variant Code"; Code[20])
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Variant Code.';
         }
         field(11; "Sequence Size"; Integer)
         {
             Caption = 'Sequence Size';
             Editable = false;
+            ToolTip = 'Specifies the Sequence Size.';
         }
         field(12; "Location Code"; Code[10])
         {
@@ -84,44 +95,53 @@ table 5079416 "BET FN Package Line"
             BlankZero = true;
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Quantity.';
         }
         field(100; "Source Type"; Integer)
         {
             Caption = 'Source Type';
             Editable = false;
+            ToolTip = 'Specifies the Source Type.';
         }
         field(101; "Source Subtype"; Integer)
         {
             Caption = 'Source Subtype';
             Editable = false;
+            ToolTip = 'Specifies the Source Subtype.';
         }
         field(102; "Source No."; Code[20])
         {
             Caption = 'Source No.';
             Editable = false;
+            ToolTip = 'Specifies the Source No.';
         }
         field(103; "Source Line No."; Integer)
         {
             Caption = 'Source Line No.';
             Editable = false;
+            ToolTip = 'Specifies the Source Line No.';
         }
         field(104; "Source Document"; Enum "Warehouse Activity Source Document")
         {
             Caption = 'Source Document';
             Editable = false;
+            ToolTip = 'Specifies the Source Document.';
         }
         field(105; "Create from User"; Code[50])
         {
             Caption = 'Create from User';
             Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
+            ToolTip = 'Specifies the user that has created the package.';
         }
         field(106; "Create at Date"; Date)
         {
             Caption = 'Create at Date';
+            ToolTip = 'Specifies the Creation Date.';
         }
         field(107; "Create at Time"; Time)
         {
             Caption = 'Create at Time';
+            ToolTip = 'Specifies the Creation Time.';
         }
         field(5407507; "Colour Description"; Text[50])
         {
@@ -136,10 +156,12 @@ table 5079416 "BET FN Package Line"
         field(5407508; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
+            ToolTip = 'Specifies the Item No. 2.';
         }
         field(5407509; "Manual Packageline"; Boolean)
         {
             Caption = 'Manual Packageline';
+            ToolTip = 'Specifies the Manual Packageline.';
         }
         field(5407510; "Identification Nos Type"; Option)
         {
@@ -148,18 +170,22 @@ table 5079416 "BET FN Package Line"
             InitValue = EAN;
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
+            ToolTip = 'Specifies the Identification Nos Type.';
         }
         field(5407511; "Serial No."; Code[50])
         {
             Caption = 'Serial No.';
+            ToolTip = 'Specifies the Serial No.';
         }
         field(5407512; "Lot No."; Code[50])
         {
             Caption = 'Lot No.';
+            ToolTip = 'Specifies the Lot No.';
         }
         field(5407513; "Reference No."; Code[50])
         {
             Caption = 'Reference No.';
+            ToolTip = 'Specifies the Reference No.';
         }
     }
 

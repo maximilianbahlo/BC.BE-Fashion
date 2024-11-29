@@ -11,7 +11,7 @@ tableextension 5232686 "BET FN Unit Of Measure Ext" extends "Unit of Measure"
         {
             DataClassification = CustomerContent;
             Caption = 'EDI Unit of Measure Code';
-
+            ToolTip = 'Specifies the EDI Unit of Measure Code.';
             trigger OnValidate()
             var
                 UnitOfMeasure_LT: Record "Unit of Measure";

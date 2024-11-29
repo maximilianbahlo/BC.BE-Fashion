@@ -16,19 +16,23 @@ table 5138704 "BET FN Material Season Colours"
         {
             Caption = 'Material Code';
             TableRelation = "BET FN Material";
+            ToolTip = 'Specifies the Material Code.';
         }
         field(2; Season; Code[10])
         {
             Caption = 'Season Code';
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Season.';
         }
         field(3; "Colour Description"; Text[29])
         {
             Caption = 'Colour Description';
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(4; "Catalogues Description"; Text[30])
         {
             Caption = 'Catalogues Description';
+            ToolTip = 'Specifies the Catalogue Description.';
         }
     }
 

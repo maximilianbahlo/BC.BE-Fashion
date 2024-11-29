@@ -13,44 +13,53 @@ table 5407699 "BET FN Posted Whse Add Cst"
         {
             Caption = 'Posted Warehouse Shipment No.';
             TableRelation = "Posted Whse. Shipment Header";
+            ToolTip = 'Specifies the Posted Warehouse Shipment No.';
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            ToolTip = 'Specifies the Line No.';
         }
         field(10; Resource; Code[20])
         {
             Caption = 'Resource';
             TableRelation = Resource;
+            ToolTip = 'Specifies the Resource.';
         }
         field(11; "Resource Description"; Text[50])
         {
             Caption = 'Resource Description';
+            ToolTip = 'Specifies the Resource Description.';
         }
         field(12; Quantity; Decimal)
         {
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Quantity.';
         }
         field(13; "Unit Price"; Decimal)
         {
             AutoFormatType = 2;
             Caption = 'Unit Price';
+            ToolTip = 'Specifies the Unit Price.';
         }
         field(14; "Source Type"; Option)
         {
             Caption = 'Source Type';
             OptionCaption = 'Manually,From Freight Cost Calculation';
             OptionMembers = Manually,"From Freight Cost Calculation";
+            ToolTip = 'Specifies the Source Type.';
         }
         field(15; "Warehouse Shipment No."; Code[20])
         {
             Caption = 'Warehouse Shipment No.';
             TableRelation = "Warehouse Shipment Header";
+            ToolTip = 'Specifies the Warehouse Shipment No.';
         }
         field(17; "Is Freight"; Boolean)
         {
             Caption = 'Is Freight';
+            ToolTip = 'Specifies if the line is freight.';
         }
         field(101; "Quantity Invoiced"; Decimal)
         {
@@ -58,6 +67,7 @@ table 5407699 "BET FN Posted Whse Add Cst"
             Caption = 'Quantity Invoiced';
             DecimalPlaces = 0 : 5;
             Editable = false;
+            ToolTip = 'Specifies the quantity that is already invoiced.';
         }
         field(102; "Quantity in Invoice"; Decimal)
         {
@@ -65,7 +75,7 @@ table 5407699 "BET FN Posted Whse Add Cst"
             Caption = 'Quantity in Invoice';
             DecimalPlaces = 0 : 5;
             Editable = false;
-
+            ToolTip = 'Specifies the quantity that is alreade contained in an invoice.';
             trigger OnValidate()
             begin
                 "Complete in Invoice" := "Quantity in Invoice" = Quantity;
@@ -75,6 +85,7 @@ table 5407699 "BET FN Posted Whse Add Cst"
         {
             Caption = 'Complete in Invoice';
             Editable = false;
+            ToolTip = 'Specifies if the quantitity is completely included in invoices.';
         }
     }
 

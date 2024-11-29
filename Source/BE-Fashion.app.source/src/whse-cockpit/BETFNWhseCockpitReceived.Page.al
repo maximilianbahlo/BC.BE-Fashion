@@ -23,37 +23,29 @@ page 5594076 "BET FN Whse. Cockpit Received"
             {
                 field(No; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                     Visible = false;
                 }
                 field(ReceiptDate; Rec."Receipt Date")
                 {
-                    ToolTip = 'Specifies the Receipt Date.';
                     StyleExpr = LineStyle_G;
                 }
                 field(SourceDocument2; Rec."Source Document")
                 {
-                    ToolTip = 'Specifies the Source Document.';
                 }
                 field(SourceDocumentNo; Rec."Source Document No.")
                 {
-                    ToolTip = 'Specifies the Source Document No.';
                 }
                 field(VendorCustomerNo; Rec."Vendor/Customer No.")
                 {
-                    ToolTip = 'Specifies the Vendor/Customer No.';
                 }
                 field(Name; Rec.Name)
                 {
-                    ToolTip = 'Specifies the Name.';
                 }
                 field(LocationCode; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field(Comment; Rec.Comment)
                 {
-                    ToolTip = 'Specifies the Comment.';
                 }
             }
         }

@@ -20,18 +20,14 @@ page 5407793 "BET FN Factories Assigned"
             {
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                     Visible = false;
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ToolTip = 'Specifies the Vendor Name.';
                     Visible = false;
                 }
                 field("Factory No."; Rec."Factory No.")
                 {
-                    ToolTip = 'Specifies the Factory No.';
-
                     trigger OnValidate()
                     begin
                         CurrPage.Update();
@@ -39,15 +35,12 @@ page 5407793 "BET FN Factories Assigned"
                 }
                 field("Factory Name"; Rec."Factory Name")
                 {
-                    ToolTip = 'Specifies the Factory Name.';
                 }
                 field(Default; Rec.Default)
                 {
-                    ToolTip = 'Specifies default factory.';
                 }
                 field(Certified; Rec.Certified)
                 {
-                    ToolTip = 'Specifies if the factory is certified.';
                 }
             }
         }

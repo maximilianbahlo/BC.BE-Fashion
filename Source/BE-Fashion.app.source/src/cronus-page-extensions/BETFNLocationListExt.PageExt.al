@@ -11,12 +11,10 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
             field("BET FN Description"; Rec."BET FN Description")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Description.';
             }
             field("BET FN Attached To Company"; Rec."BET FN Attached To Company")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Company where the location is attached to.';
                 Editable = false;
             }
         }
@@ -56,22 +54,18 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
             field("BET FN Direct Shipment"; Rec."BET FN Direct Shipment")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if Direct Shipment is used.';
             }
             field("BET FN Active"; Rec."BET FN Active")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the location is active.';
             }
             field("BET FN Shop"; Rec."BET FN Shop")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the Location is a Shop.';
             }
             field("BET FN Main Warehouse"; Rec."BET FN Main Warehouse")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the Location is a Main Warehouse.';
             }
             field("BET FN Require Receive"; Rec."Require Receive")
             {
@@ -91,7 +85,6 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
             field("BET FN Advice Def Target Loc"; Rec."BET FN Advice Def Target Loc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the default Target Location for advices.';
             }
             field("BET FN Use As In-Transit"; Rec."Use As In-Transit")
             {
@@ -101,54 +94,44 @@ pageextension 5407717 "BET FN Location List Ext" extends "Location List"
             field("BET FN Location Price Group"; Rec."BET FN Location Price Group")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Location Price Group.';
             }
             field("BET FN Allow SalesInv ItemShpt"; Rec."BET FN Allow SalesInv ItemShpt")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if Sales Invoices with Item Shipping are allowed.';
             }
             field("BET FN Allow SalesCrM ItemShpt"; Rec."BET FN Allow SalesCrM ItemShpt")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if Sales Credit Memos with Item Shipping are allowed';
             }
             field("BET FN Allow PurchInv ItemShpt"; Rec."BET FN Allow PurchInv ItemShpt")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if Purchase Invoices with Item Shipping are allowed';
             }
             field("BET FN Allow PurchCrM ItemShpt"; Rec."BET FN Allow PurchCrM ItemShpt")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if Purchase Credit Memos with Item Shipping are allowed';
             }
             field("BET FN No Check Unit Cost Nec"; Rec."BET FN No Check Unit Cost Nec")
             {
                 ApplicationArea = All;
                 Style = Strong;
                 StyleExpr = true;
-                ToolTip = 'Specifies if a check of the Unit Cost is not necessary, e.g. if you want to post a positive adjustment without unit costs.';
             }
             field("BET FN Posting Not Allowed"; Rec."BET FN Posting Not Allowed")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if Posting is not allowed.';
             }
             field("BET FN Trans With Inv Cr Memo"; Rec."BET FN Trans With Inv Cr Memo")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if innercompany transfers are realized via invoices and credit memos instead of transfer orders.';
             }
             field("BET FN Buying From Vendor No"; Rec."BET FN Buying From Vendor No")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Buy-from Vendor No.';
             }
             field("BET FN Sell To Customer No"; Rec."BET FN Sell To Customer No")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Sell-to Customer No.';
             }
         }
         addlast(factboxes)

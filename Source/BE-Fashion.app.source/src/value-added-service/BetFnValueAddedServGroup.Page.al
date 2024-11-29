@@ -22,11 +22,9 @@ page 5594072 "BET FN Value Added Serv. Group"
             {
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
             }
         }

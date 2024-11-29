@@ -31,7 +31,6 @@ page 5407702 "BET FN MDE Packages"
                 field("Picking Container Picture"; Rec."Picking Container Picture")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Picture for the Container.';
                 }
             }
         }

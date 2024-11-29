@@ -11,7 +11,6 @@ pageextension 5079231 "BET FN Warehouse Movements Ext" extends "Warehouse Moveme
             field("BET FN Whse Rplnsht Frm Zn"; Rec."BET FN Whse Rplnsht Frm Zn")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the "Whse. Replenishment from Zone".';
             }
         }
 
@@ -20,17 +19,14 @@ pageextension 5079231 "BET FN Warehouse Movements Ext" extends "Warehouse Moveme
             field("BET FN Process Type"; Rec."BET FN Process Type")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Process Type.';
             }
             field("BET FN Warehouse Rplnsht No"; Rec."BET FN Warehouse Rplnsht No")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Whse. Replenishment No.';
             }
             field("BET FN Created Date"; Rec."BET FN Created Date")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the creation date.';
                 Visible = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
@@ -39,7 +35,6 @@ pageextension 5079231 "BET FN Warehouse Movements Ext" extends "Warehouse Moveme
             field("BET FN Created Time"; Rec."BET FN Created Time")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Creation Time.';
                 Visible = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
@@ -48,7 +43,6 @@ pageextension 5079231 "BET FN Warehouse Movements Ext" extends "Warehouse Moveme
             field("BET FN Created By User"; Rec."BET FN Created By User")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the creating user.';
                 Visible = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';

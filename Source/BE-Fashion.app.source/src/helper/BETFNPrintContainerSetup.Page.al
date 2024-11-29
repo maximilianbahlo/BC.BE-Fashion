@@ -22,39 +22,30 @@ page 5232533 "BET FN Print Container Setup"
                 Caption = 'Sales Orderconfirmation';
                 field("Sales Order Item No. Compr."; Rec."Sales Order Item No. Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Order Item No. Compr.';
                 }
                 field("Sales Order Colour Compr."; Rec."Sales Order Colour Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Order Colour Compr.';
                 }
                 field("Sales Order Size Run Compr."; Rec."Sales Order Size Run Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Order Size Run Compr.';
                 }
                 field("Sales Order Date Compr."; Rec."Sales Order Date Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Order Date Compr.';
                 }
                 field("Sales Order Price Compr."; Rec."Sales Order Price Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Order Price Compr.';
                 }
                 field("Sales Order Line Disc.% Compr."; Rec."Sales Order Line Disc.% Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Order Line Disc.% Compr.';
                 }
                 field("Sales Order Location Compr."; Rec."Sales Order Location Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Order Location Compr.';
                 }
                 field("Sales Order Sug. Price Compr."; Rec."Sales Order Sug. Price Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Order Sug. Price Compr.';
                 }
                 field("Sales Order Lot Compr."; Rec."Sales Order Lot Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Order Lot Compr.';
                 }
             }
             group("Sales Invoice")
@@ -62,35 +53,27 @@ page 5232533 "BET FN Print Container Setup"
                 Caption = 'Sales Invoice';
                 field("Sales Invoice Item No. Compr."; Rec."Sales Invoice Item No. Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Invoice Item No. Compr.';
                 }
                 field("Sales Invoice Colour Compr."; Rec."Sales Invoice Colour Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Invoice Colour Compr.';
                 }
                 field("Sales Invoice Size Run Compr."; Rec."Sales Invoice Size Run Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Invoice Size Run Compr.';
                 }
                 field("Sales Invoice Price Compr."; Rec."Sales Invoice Price Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Invoice Price Compr.';
                 }
                 field("Sales Invoice Orderno. Compr."; Rec."Sales Invoice Orderno. Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Invoice Orderno. Compr.';
                 }
                 field("Sales Invoice Shipm.no. Compr."; Rec."Sales Invoice Shipm.no. Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Invoice Shipm.no. Compr.';
                 }
                 field("Sales Invoice LineDisc.%Compr."; Rec."Sales Invoice LineDisc.%Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Invoice LineDisc.%Compr.';
                 }
                 field("Sales Invoice Lot Compr."; Rec."Sales Invoice Lot Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Invoice Lot Compr.';
                 }
             }
             group("Sales Credit Memo")
@@ -98,35 +81,27 @@ page 5232533 "BET FN Print Container Setup"
                 Caption = 'Sales Credit Memo';
                 field("Sales Cr.Memo Item No. Compr."; Rec."Sales Cr.Memo Item No. Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Cr.Memo Item No. Compr.';
                 }
                 field("Sales Cr.Memo Colour Compr."; Rec."Sales Cr.Memo Colour Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Cr.Memo Colour Compr.';
                 }
                 field("Sales Cr.Memo Size Run Compr."; Rec."Sales Cr.Memo Size Run Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Cr.Memo Size Run Compr.';
                 }
                 field("Sales Cr.Memo Price Compr."; Rec."Sales Cr.Memo Price Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Cr.Memo Price Compr.';
                 }
                 field("Sales Cr.Memo LineDisc.%Compr."; Rec."Sales Cr.Memo LineDisc.%Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Cr.Memo LineDisc.%Compr.';
                 }
                 field("Sales Cr.Memo Return Reason"; Rec."Sales Cr.Memo Return Reason")
                 {
-                    ToolTip = 'Specifies the Sales Cr.Memo Return Reason.';
                 }
                 field("Sales Cr.Memo Ret. Receipt No."; Rec."Sales Cr.Memo Ret. Receipt No.")
                 {
-                    ToolTip = 'Specifies the Sales Cr.Memo Ret. Receipt No.';
                 }
                 field("Sales Cr. Memo Lot Compr."; Rec."Sales Cr. Memo Lot Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Cr. Memo Lot Compr.';
                 }
             }
             group("Purchase Order")
@@ -134,39 +109,30 @@ page 5232533 "BET FN Print Container Setup"
                 Caption = 'Purchase Order';
                 field("Purch. Order Item No. Compr."; Rec."Purch. Order Item No. Compr.")
                 {
-                    ToolTip = 'Specifies the Purch. Order Item No. Compr.';
                 }
                 field("Purch. Order Colour Compr."; Rec."Purch. Order Colour Compr.")
                 {
-                    ToolTip = 'Specifies the Purch. Order Colour Compr.';
                 }
                 field("Purch. Order Size Run Compr."; Rec."Purch. Order Size Run Compr.")
                 {
-                    ToolTip = 'Specifies the Purch. Order Size Run Compr.';
                 }
                 field("Purch. Order Date Compr."; Rec."Purch. Order Date Compr.")
                 {
-                    ToolTip = 'Specifies the Purch. Order Date Compr.';
                 }
                 field("Purch. Order Price Compr."; Rec."Purch. Order Price Compr.")
                 {
-                    ToolTip = 'Specifies the Purch. Order Price Compr.';
                 }
                 field("Purch. Order Line Disc.%Compr."; Rec."Purch. Order Line Disc.%Compr.")
                 {
-                    ToolTip = 'Specifies the Purch. Order Line Disc.%Compr.';
                 }
                 field("Purch. Order Location Compr."; Rec."Purch. Order Location Compr.")
                 {
-                    ToolTip = 'Specifies the Purch. Order Location Compr.';
                 }
                 field("Purch. Unit of Measure"; Rec."Purch. Unit of Measure")
                 {
-                    ToolTip = 'Specifies the Unit of Measure of purchases.';
                 }
                 field("Purch. Order Lot Compr."; Rec."Purch. Order Lot Compr.")
                 {
-                    ToolTip = 'Specifies the Purch. Order Lot Compr.';
                 }
             }
             group("Sales Register Return Order")
@@ -174,35 +140,27 @@ page 5232533 "BET FN Print Container Setup"
                 Caption = 'Sales Register Return Order';
                 field("Sales RetOrd Item No. Compr."; Rec."Sales RetOrd Item No. Compr.")
                 {
-                    ToolTip = 'Specifies the Sales RetOrd Item No. Compr.';
                 }
                 field("Sales RetOrd Colour Compr."; Rec."Sales RetOrd Colour Compr.")
                 {
-                    ToolTip = 'Specifies the Sales RetOrd Colour Compr.';
                 }
                 field("Sales RetOrd Size Run Compr."; Rec."Sales RetOrd Size Run Compr.")
                 {
-                    ToolTip = 'Specifies the Sales RetOrd Size Run Compr.';
                 }
                 field("Sales RetOrd Price Compr."; Rec."Sales RetOrd Price Compr.")
                 {
-                    ToolTip = 'Specifies the Sales RetOrd Price Compr.';
                 }
                 field("Sales RetOrd Line Disc.% Com"; Rec."Sales RetOrd Line Disc.% Com")
                 {
-                    ToolTip = 'Specifies the Sales RetOrd Line Disc.% Com.';
                 }
                 field("Sales RetOrd Location Compr."; Rec."Sales RetOrd Location Compr.")
                 {
-                    ToolTip = 'Specifies the Sales RetOrd Location Compr.';
                 }
                 field("Sales RetOrd Return Reason Com"; Rec."Sales RetOrd Return Reason Com")
                 {
-                    ToolTip = 'Specifies the Sales RetOrd Return Reason Com.';
                 }
                 field("Sales RetOrd Lot Compr."; Rec."Sales RetOrd Lot Compr.")
                 {
-                    ToolTip = 'Specifies the Sales RetOrd Lot Compr.';
                 }
             }
             group("Purchase Return Order")
@@ -210,35 +168,27 @@ page 5232533 "BET FN Print Container Setup"
                 Caption = 'Purchase Return Order';
                 field("PurchRetOrd Item No. Compr."; Rec."PurchRetOrd Item No. Compr.")
                 {
-                    ToolTip = 'Specifies the PurchRetOrd Item No. Compr.';
                 }
                 field("PurchRetOrd Colour Compr."; Rec."PurchRetOrd Colour Compr.")
                 {
-                    ToolTip = 'Specifies the PurchRetOrd Colour Compr.';
                 }
                 field("PurchRetOrd Size Run Compr."; Rec."PurchRetOrd Size Run Compr.")
                 {
-                    ToolTip = 'Specifies the PurchRetOrd Size Run Compr.';
                 }
                 field("PurchRetOrd Price Compr."; Rec."PurchRetOrd Price Compr.")
                 {
-                    ToolTip = 'Specifies the PurchRetOrd Price Compr.';
                 }
                 field("PurchRetOrd Line Disc.%Compr."; Rec."PurchRetOrd Line Disc.%Compr.")
                 {
-                    ToolTip = 'Specifies the PurchRetOrd Line Disc.%Compr.';
                 }
                 field("PurchRetOrd Location Compr."; Rec."PurchRetOrd Location Compr.")
                 {
-                    ToolTip = 'Specifies the PurchRetOrd Location Compr.';
                 }
                 field("PurchRetOrd RetReason Compr."; Rec."PurchRetOrd RetReason Compr.")
                 {
-                    ToolTip = 'Specifies the PurchRetOrd RetReason Compr.';
                 }
                 field("PurchRetOrd Lot Compr."; Rec."PurchRetOrd Lot Compr.")
                 {
-                    ToolTip = 'Specifies the PurchRetOrd Lot Compr.';
                 }
             }
             group("Purchase Invoice")
@@ -246,31 +196,24 @@ page 5232533 "BET FN Print Container Setup"
                 Caption = 'Purchase Invoice';
                 field("Purch Invoice Item No. Compr."; Rec."Purch Invoice Item No. Compr.")
                 {
-                    ToolTip = 'Specifies the Purch Invoice Item No. Compr.';
                 }
                 field("Purch Invoice Colour Compr."; Rec."Purch Invoice Colour Compr.")
                 {
-                    ToolTip = 'Specifies the Purch Invoice Colour Compr.';
                 }
                 field("Purch Invoice Size Run Compr."; Rec."Purch Invoice Size Run Compr.")
                 {
-                    ToolTip = 'Specifies the Purch Invoice Size Run Compr.';
                 }
                 field("Purch Invoice Price Compr."; Rec."Purch Invoice Price Compr.")
                 {
-                    ToolTip = 'Specifies the Purch Invoice Price Compr.';
                 }
                 field("Purch Invoice Order Compr."; Rec."Purch Invoice Order Compr.")
                 {
-                    ToolTip = 'Specifies the Purch Invoice Order Compr.';
                 }
                 field("Purch Invoice LineDisc.%Compr."; Rec."Purch Invoice LineDisc.%Compr.")
                 {
-                    ToolTip = 'Specifies the Purch Invoice LineDisc.%Compr.';
                 }
                 field("Purch Invoice Lot Compr."; Rec."Purch Invoice Lot Compr.")
                 {
-                    ToolTip = 'Specifies the Purch Invoice Lot Compr.';
                 }
             }
             group("Purchase Cr.Memo")
@@ -278,35 +221,27 @@ page 5232533 "BET FN Print Container Setup"
                 Caption = 'Purchase Cr.Memo';
                 field("PurchCr.Memo Item No. Compr."; Rec."PurchCr.Memo Item No. Compr.")
                 {
-                    ToolTip = 'Specifies the PurchCr.Memo Item No. Compr.';
                 }
                 field("PurchCr.Memo Colour Compr."; Rec."PurchCr.Memo Colour Compr.")
                 {
-                    ToolTip = 'Specifies the PurchCr.Memo Colour Compr.';
                 }
                 field("PurchCr.Memo Size Run Compr."; Rec."PurchCr.Memo Size Run Compr.")
                 {
-                    ToolTip = 'Specifies the PurchCr.Memo Size Run Compr.';
                 }
                 field("PurchCr.Memo Price Compr."; Rec."PurchCr.Memo Price Compr.")
                 {
-                    ToolTip = 'Specifies the PurchCr.Memo Price Compr.';
                 }
                 field("PurchCr.Memo RetShipmNo Compr."; Rec."PurchCr.Memo RetShipmNo Compr.")
                 {
-                    ToolTip = 'Specifies the PurchCr.Memo RetShipmNo Compr.';
                 }
                 field("PurchCr.Memo LineDisc.%Compr."; Rec."PurchCr.Memo LineDisc.%Compr.")
                 {
-                    ToolTip = 'Specifies the PurchCr.Memo LineDisc.%Compr.';
                 }
                 field("PurchCr.Memo RetReason Compr."; Rec."PurchCr.Memo RetReason Compr.")
                 {
-                    ToolTip = 'Specifies the PurchCr.Memo RetReason Compr.';
                 }
                 field("PurchCr.Memo Lot Compr."; Rec."PurchCr.Memo Lot Compr.")
                 {
-                    ToolTip = 'Specifies the PurchCr.Memo Lot Compr.';
                 }
             }
             group("Sales Shipment")
@@ -314,35 +249,27 @@ page 5232533 "BET FN Print Container Setup"
                 Caption = 'Sales Shipment';
                 field("Sales Shipm. Item No. Compr."; Rec."Sales Shipm. Item No. Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Shipm. Item No. Compr.';
                 }
                 field("Sales Shipm. Colour Compr."; Rec."Sales Shipm. Colour Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Shipm. Colour Compr.';
                 }
                 field("Sales Shipm. Size Run Compr."; Rec."Sales Shipm. Size Run Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Shipm. Size Run Compr.';
                 }
                 field("Sales Shipm. Date Compr."; Rec."Sales Shipm. Date Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Shipm. Date Compr.';
                 }
                 field("Sales Shipm. Location Compr."; Rec."Sales Shipm. Location Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Shipm. Location Compr.';
                 }
                 field("Sales Shipm. Price Compr."; Rec."Sales Shipm. Price Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Shipm. Price Compr.';
                 }
                 field("Sales Shipm. LineDisc.%Compr."; Rec."Sales Shipm. LineDisc.%Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Shipm. LineDisc.%Compr.';
                 }
                 field("Sales Shipm. Lot Compr."; Rec."Sales Shipm. Lot Compr.")
                 {
-                    ToolTip = 'Specifies the Sales Shipm. Lot Compr.';
                 }
             }
             group("Purchase Return Shipment")
@@ -350,35 +277,27 @@ page 5232533 "BET FN Print Container Setup"
                 Caption = 'Purchase Return Shipment';
                 field("PurchRetShip Item No. Compr."; Rec."PurchRetShip Item No. Compr.")
                 {
-                    ToolTip = 'Specifies the PurchRetShip Item No. Compr.';
                 }
                 field("PurchRetShip Colour Compr."; Rec."PurchRetShip Colour Compr.")
                 {
-                    ToolTip = 'Specifies the PurchRetShip Colour Compr.';
                 }
                 field("PurchRetShip Size Run Compr."; Rec."PurchRetShip Size Run Compr.")
                 {
-                    ToolTip = 'Specifies the PurchRetShip Size Run Compr.';
                 }
                 field("PurchRetShip Price Compr."; Rec."PurchRetShip Price Compr.")
                 {
-                    ToolTip = 'Specifies the PurchRetShip Price Compr.';
                 }
                 field("PurchRetShip Line Disc.%Compr."; Rec."PurchRetShip Line Disc.%Compr.")
                 {
-                    ToolTip = 'Specifies the PurchRetShip Line Disc.%Compr.';
                 }
                 field("PurchRetShip Location Compr."; Rec."PurchRetShip Location Compr.")
                 {
-                    ToolTip = 'Specifies the PurchRetShip Location Compr.';
                 }
                 field("PurchRetShip RetReason Compr."; Rec."PurchRetShip RetReason Compr.")
                 {
-                    ToolTip = 'Specifies the PurchRetShip RetReason Compr.';
                 }
                 field("PurchRetShip Lot Compr."; Rec."PurchRetShip Lot Compr.")
                 {
-                    ToolTip = 'Specifies the PurchRetShip Lot Compr.';
                 }
             }
             group(Deliveryinformation)
@@ -386,31 +305,24 @@ page 5232533 "BET FN Print Container Setup"
                 Caption = 'Deliveryinformation';
                 field("Deliv.Info Item No. Compr."; Rec."Deliv.Info Item No. Compr.")
                 {
-                    ToolTip = 'Specifies the Deliv.Info Item No. Compr.';
                 }
                 field("Deliv.Info Colour Compr."; Rec."Deliv.Info Colour Compr.")
                 {
-                    ToolTip = 'Specifies the Deliv.Info Colour Compr.';
                 }
                 field("Deliv.Info Size Run Compr."; Rec."Deliv.Info Size Run Compr.")
                 {
-                    ToolTip = 'Specifies the Deliv.Info Size Run Compr.';
                 }
                 field("Deliv.Info Price Compr."; Rec."Deliv.Info Price Compr.")
                 {
-                    ToolTip = 'Specifies the Deliv.Info Price Compr.';
                 }
                 field("Deliv.Info Line Disc.%Compr."; Rec."Deliv.Info Line Disc.%Compr.")
                 {
-                    ToolTip = 'Specifies the Deliv.Info Line Disc.%Compr.';
                 }
                 field("Deliv.Info Location Compr."; Rec."Deliv.Info Location Compr.")
                 {
-                    ToolTip = 'Specifies the Deliv.Info Location Compr.';
                 }
                 field("Deliv.Info Lot Compr."; Rec."Deliv.Info Lot Compr.")
                 {
-                    ToolTip = 'Specifies the Deliv.Info Lot Compr.';
                 }
             }
             group("Picking Document")
@@ -418,23 +330,18 @@ page 5232533 "BET FN Print Container Setup"
                 Caption = 'Picking Document';
                 field("Picking Doc. Item No. Compr."; Rec."Picking Doc. Item No. Compr.")
                 {
-                    ToolTip = 'Specifies the Picking Doc. Item No. Compr.';
                 }
                 field("Picking Doc. Colour Compr."; Rec."Picking Doc. Colour Compr.")
                 {
-                    ToolTip = 'Specifies the Picking Doc. Colour Compr.';
                 }
                 field("Picking Doc. Size Run Compr."; Rec."Picking Doc. Size Run Compr.")
                 {
-                    ToolTip = 'Specifies the Picking Doc. Size Run Compr.';
                 }
                 field("Picking Doc. Location Compr."; Rec."Picking Doc. Location Compr.")
                 {
-                    ToolTip = 'Specifies the Picking Doc. Location Compr.';
                 }
                 field("Picking Doc. Lot Compr."; Rec."Picking Doc. Lot Compr.")
                 {
-                    ToolTip = 'Specifies the Picking Doc. Lot Compr.';
                 }
             }
             group("Post.Whs.Ship. Delivery Note")
@@ -442,35 +349,27 @@ page 5232533 "BET FN Print Container Setup"
                 Caption = 'Post.Whs.Ship. Delivery Note';
                 field("PostWhs. Item No. Compr."; Rec."PostWhs. Item No. Compr.")
                 {
-                    ToolTip = 'Specifies the Posted Warehouse Item No. Compr.';
                 }
                 field("PostWhs. Info Colour Compr."; Rec."PostWhs. Info Colour Compr.")
                 {
-                    ToolTip = 'Specifies the Posted Warehouse Receipt Info Colour Compr.';
                 }
                 field("PostWhs. Info Size Run Compr."; Rec."PostWhs. Info Size Run Compr.")
                 {
-                    ToolTip = 'Specifies the Posted Warehouse Info Size Run Compr.';
                 }
                 field("PostWhs. Info Price Compr."; Rec."PostWhs. Info Price Compr.")
                 {
-                    ToolTip = 'Specifies the Posted Warehouse Info Price Compr.';
                 }
                 field("PostWhs. Info LineDisc.%Compr."; Rec."PostWhs. Info LineDisc.%Compr.")
                 {
-                    ToolTip = 'Specifies the Posted Warehouse Info LineDisc.%Compr.';
                 }
                 field("PostWhs. Info Location Compr."; Rec."PostWhs. Info Location Compr.")
                 {
-                    ToolTip = 'Specifies the Posted Warehouse Info Location Compr.';
                 }
                 field("PostWhs. Source No. Compr."; Rec."PostWhs. Source No. Compr.")
                 {
-                    ToolTip = 'Specifies the Posted Warehouse Source No. Compr.';
                 }
                 field("PostWhs. Lot Compr."; Rec."PostWhs. Lot Compr.")
                 {
-                    ToolTip = 'Specifies the Posted Warehouse Lot Compr.';
                 }
             }
         }

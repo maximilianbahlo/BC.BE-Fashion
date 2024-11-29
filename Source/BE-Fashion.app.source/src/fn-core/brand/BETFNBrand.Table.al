@@ -18,18 +18,22 @@ table 5079226 "BET FN Brand"
             Caption = 'Code';
             Description = 'USC 30.11.11 Text => Code, 30.04.2013 Property NotBlank YES';
             NotBlank = true;
+            ToolTip = 'Specifies the Code.';
         }
         field(2; "Own Brand"; Boolean)
         {
             Caption = 'Own Brand';
+            ToolTip = 'Specifies if the brand is a home brand.';
         }
         field(3; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(5; Picture2; MediaSet)
         {
             Caption = 'Picture';
+            ToolTip = 'Specifies the Picture.';
         }
     }
 

@@ -18,38 +18,44 @@ table 5407830 "BET FN Providing Setup"
         field(10; "Component Providing active"; Boolean)
         {
             Caption = 'Component Providing active';
+            ToolTip = 'Specifies the Component Providing active.';
         }
         field(20; "Comp. neg.Adj. GenB.Post. Grp."; Code[20])
         {
             Caption = 'Component neg. Adjustment Gen. Business Posting Group';
             TableRelation = "Gen. Business Posting Group";
+            ToolTip = 'Specifies the Comp. neg.Adj. GenB.Post. Grp.';
         }
         field(21; "Comp. neg.Adj. Reason Code"; Code[20])
         {
             Caption = 'Component negative Adjustment Reason Code';
             TableRelation = "Reason Code";
+            ToolTip = 'Specifies the Comp. neg.Adj. Reason Code.';
         }
         field(30; "Prod. Component Location Code"; Code[10])
         {
             Caption = 'Prod. Component Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Prod. Component Location Code.';
         }
         field(40; "Purch. Component Order Type"; Code[10])
         {
             Caption = 'Purch. Component Order Type';
             TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
+            ToolTip = 'Specifies the Purch. Component Order Type.';
         }
         field(50; "Component Providing Nos."; Code[20])
         {
             Caption = 'Component Providings';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the Component Providing number-series.';
         }
         field(51; "Unit Cost Type"; Option)
         {
             Caption = 'Unit Cost Type';
             OptionCaption = 'Season,Date';
             OptionMembers = Season,Date;
-
+            ToolTip = 'Specifies the Unit Cost Type.';
             trigger OnValidate()
             var
                 BETFNUnitCostMgt: Codeunit "BET FN Unit Cost Mgt.";
@@ -63,15 +69,18 @@ table 5407830 "BET FN Providing Setup"
         field(52; "Post Consumption with NAS"; Boolean)
         {
             Caption = 'Post Consumption with NAS';
+            ToolTip = 'Specifies the Post Consumption with NAS.';
         }
         field(53; "Enable Standard Bom Component"; Boolean)
         {
             Caption = 'Enable Standard Bom Component';
+            ToolTip = 'Specifies the value of the Enable Standard Bom Component field.';
         }
         field(54; "Comp. Transfer GenB.Post. Grp."; Code[20])
         {
             Caption = 'Component Transfer Gen. Business Posting Group';
             TableRelation = "Gen. Business Posting Group";
+            ToolTip = 'Specifies the Comp. Transfer GenB.Post. Grp.';
         }
     }
 

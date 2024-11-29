@@ -24,12 +24,14 @@ table 5232611 "BET FN Notif Temp Rcpt Assgd"
         {
             Caption = 'User ID';
             TableRelation = "User Setup"."User ID";
+            ToolTip = 'Specifies the User ID.';
         }
         field(40; "Receiver Type"; Option)
         {
             Caption = 'Receiver Type';
             OptionCaption = 'Action necessary,Information';
             OptionMembers = "Action necessary",Information;
+            ToolTip = 'Specifies the Receiver Type.';
         }
     }
 

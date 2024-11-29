@@ -15,10 +15,12 @@ table 5594094 "BET FN Deficiency Task"
         {
             Caption = 'Code';
             NotBlank = true;
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[80])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "Base Quantity"; Decimal)
         {
@@ -26,15 +28,18 @@ table 5594094 "BET FN Deficiency Task"
             DecimalPlaces = 0 : 5;
             MaxValue = 1;
             MinValue = 0;
+            ToolTip = 'Specifies the Base Quantity.';
         }
         field(4; "Price (LCY)"; Decimal)
         {
             Caption = 'Price (LCY)';
             MinValue = 0;
+            ToolTip = 'Specifies the Price (LCY).';
         }
         field(6; "Description 2"; Text[80])
         {
             Caption = 'Description 2';
+            ToolTip = 'Specifies the Description 2.';
         }
     }
 

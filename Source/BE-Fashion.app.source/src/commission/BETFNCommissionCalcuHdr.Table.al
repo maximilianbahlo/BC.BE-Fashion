@@ -20,6 +20,7 @@ table 5079327 "BET FN Commission Calcu Hdr"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
+            ToolTip = 'Specifies the No.';
         }
         field(2; "No. Series"; Code[20])
         {
@@ -35,6 +36,7 @@ table 5079327 "BET FN Commission Calcu Hdr"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Creation Date.';
         }
         field(4; "Created by User"; Code[50])
         {
@@ -43,12 +45,13 @@ table 5079327 "BET FN Commission Calcu Hdr"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the creating user.';
         }
         field(5; "Agent No."; Code[20])
         {
             Caption = 'Agent No.';
             TableRelation = "BET FN Agent".Code;
-
+            ToolTip = 'Specifies the Agent No.';
             trigger OnValidate()
             var
                 Agent_LT: Record "BET FN Agent";
@@ -98,13 +101,14 @@ table 5079327 "BET FN Commission Calcu Hdr"
             Editable = false;
             OptionCaption = ' ,partially paid,full paid';
             OptionMembers = " ","partially paid","full paid";
+            ToolTip = 'Specifies the Payment Status.';
         }
         field(7; Status; Option)
         {
             Caption = 'Status';
             OptionCaption = 'open,closed,in Invoice/Credit Memo,posted';
             OptionMembers = open,closed,"in Invoice/Credit Memo",posted;
-
+            ToolTip = 'Specifies the Status.';
             trigger OnValidate()
             var
                 CommissionLine_LT: Record "BET FN Commission Calcu Ln";
@@ -143,11 +147,12 @@ table 5079327 "BET FN Commission Calcu Hdr"
             Caption = 'Applies to Document Type';
             OptionCaption = ' ,Purchase Invoice,Sales Credit Memo';
             OptionMembers = " ","Purchase Invoice","Sales Credit Memo";
+            ToolTip = 'Specifies the Applies to Document Type.';
         }
         field(9; "Applies to Document No."; Code[20])
         {
             Caption = 'Applies to Document No.';
-
+            ToolTip = 'Specifies the Applies to Document No.';
             trigger OnLookup()
             var
                 PurchInvHeader_LT: Record "Purch. Inv. Header";
@@ -217,7 +222,7 @@ table 5079327 "BET FN Commission Calcu Hdr"
         field(11; "Personal Accounting"; Boolean)
         {
             Caption = 'Personal Accounting';
-
+            ToolTip = 'Specifies if Personal Accounting.';
             trigger OnValidate()
             begin
                 TestField(Status, Status::open);
@@ -231,12 +236,13 @@ table 5079327 "BET FN Commission Calcu Hdr"
             Description = 'Flow';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Agent Name.';
         }
         field(14; "Currency Code (Agent)"; Code[10])
         {
             Caption = 'Currency Code (Agent)';
             TableRelation = Currency;
-
+            ToolTip = 'Specifies the Currency Code of the Agent.';
             trigger OnValidate()
             var
                 CommissionLine_LT: Record "BET FN Commission Calcu Ln";
@@ -277,7 +283,7 @@ table 5079327 "BET FN Commission Calcu Hdr"
         {
             Caption = 'Calculation Period';
             Description = 'BEDAV SF 22.04.15';
-
+            ToolTip = 'Specifies the Calculation Period.';
             trigger OnValidate()
             var
                 TextManagement_LC: Codeunit "BET FN Text Mgt Functions";
@@ -293,11 +299,13 @@ table 5079327 "BET FN Commission Calcu Hdr"
         {
             Caption = 'Calculated Automatically';
             Description = 'BEDAV SF 22.04.15';
+            ToolTip = 'Specifies if the document was calculated automatically.';
         }
         field(22; "Only Paid Documents"; Boolean)
         {
             Caption = 'Only Payed Documents';
             Description = 'BEDAV SF 22.04.15';
+            ToolTip = 'Specifies if Only Paid Documents are used.';
         }
         field(23; "Commission (Agent)"; Decimal)
         {

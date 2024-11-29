@@ -23,35 +23,27 @@ page 5407523 "BET FN Related Sales Orders"
             {
                 field("Order No."; Rec."Order No.")
                 {
-                    ToolTip = 'Specifies the Order No.';
                 }
                 field("Sell-to Customer No."; Rec."Sell-to Customer No.")
                 {
-                    ToolTip = 'Specifies the Sell-to Customer No.';
                 }
                 field("Sell-to Name"; Rec."Sell-to Name")
                 {
-                    ToolTip = 'Specifies the Sell-to Name.';
                 }
                 field("Outstanding Quantity"; Rec."Outstanding Quantity")
                 {
-                    ToolTip = 'Specifies the Outstanding Quantity.';
                 }
                 field("Outstanding Amount"; Rec."Outstanding Amount")
                 {
-                    ToolTip = 'Specifies the Outstanding Amount.';
                 }
                 field("Qty. shipped"; Rec."Qty. shipped")
                 {
-                    ToolTip = 'Specifies the Shipped Quantity.';
                 }
                 field("First Delivery Date"; Rec."First Delivery Date")
                 {
-                    ToolTip = 'Specifies the First Delivery Date.';
                 }
                 field("Last Delivery Date"; Rec."Last Delivery Date")
                 {
-                    ToolTip = 'Specifies the Last Delivery Date.';
                 }
             }
         }

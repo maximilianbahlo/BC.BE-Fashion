@@ -14,6 +14,7 @@ table 5079368 "BET FN Fashion Default Dim"
             Caption = 'Table ID';
             NotBlank = true;
             TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
+            ToolTip = 'Specifies the Table ID.';
         }
         field(2; "No."; Code[20])
         {
@@ -51,13 +52,14 @@ table 5079368 "BET FN Fashion Default Dim"
             if ("Table ID" = const(5904)) "Service Item Group"
             else
             if ("Table ID" = const(5940)) "Service Item";
+            ToolTip = 'Specifies the No.';
         }
         field(3; "Dimension Code"; Code[20])
         {
             Caption = 'Dimension Code';
             NotBlank = true;
             TableRelation = "BET FN Fashion Dimensions";
-
+            ToolTip = 'Specifies the Dimension Code.';
             trigger OnValidate()
             begin
                 if "Dimension Code" = '' then
@@ -67,7 +69,7 @@ table 5079368 "BET FN Fashion Default Dim"
         field(4; "Dimension Value Code"; Code[20])
         {
             Caption = 'Dimension Value Code';
-
+            ToolTip = 'Specifies the Dimension Value Code.';
             trigger OnLookup()
             var
                 FashDim1_LT: Record "BET FN Fashion Dimension 1";
@@ -196,6 +198,7 @@ table 5079368 "BET FN Fashion Default Dim"
             InitValue = "Code Mandatory";
             OptionCaption = ' ,Code Mandatory,Same Code,No Code';
             OptionMembers = " ","Code Mandatory","Same Code","No Code";
+            ToolTip = 'Specifies the type of Value Posting.';
         }
         field(6; "Table Name"; Text[249])
         {
@@ -205,6 +208,7 @@ table 5079368 "BET FN Fashion Default Dim"
             Caption = 'Table Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Table Name.';
         }
         field(11; "Dimension Name"; Text[80])
         {
@@ -213,6 +217,7 @@ table 5079368 "BET FN Fashion Default Dim"
             Caption = 'Dimension Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Dimension Name.';
         }
     }
 

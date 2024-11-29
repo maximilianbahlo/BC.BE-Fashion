@@ -14,23 +14,27 @@ table 5079312 "BET FN Shop Classification"
         field(1; "Code"; Code[10])
         {
             Caption = 'Code';
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; Sequence; Integer)
         {
             Caption = 'Sequence';
+            ToolTip = 'Specifies the Sequence.';
         }
         field(4; "Default Turnover Distrib. %"; Decimal)
         {
             Caption = 'Default Turnover Distribution %';
+            ToolTip = 'Specifies the Default Turnover Distrib. %.';
         }
         field(5; "Share of Branches %"; Decimal)
         {
             Caption = 'Share of Branches %';
-
+            ToolTip = 'Specifies the Share of Branches %.';
             trigger OnValidate()
             begin
                 if "Share of Branches %" < 0 then
@@ -44,6 +48,7 @@ table 5079312 "BET FN Shop Classification"
             Caption = 'Share Total %';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Share Total %.';
         }
     }
 

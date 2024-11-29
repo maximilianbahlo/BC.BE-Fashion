@@ -22,8 +22,6 @@ page 5594071 "BET FN Value Added Serv. Ass."
             {
                 field(ValueAddedServiceCode; Rec."Value Added Service Code")
                 {
-                    ToolTip = 'Specifies the Value Added Service Code.';
-
                     trigger OnValidate()
                     begin
                         CurrPage.Update();
@@ -31,30 +29,24 @@ page 5594071 "BET FN Value Added Serv. Ass."
                 }
                 field(VASDescription; Rec."VAS Description")
                 {
-                    ToolTip = 'Specifies the VAS Description.';
                 }
                 field(VASAppliesTo; Rec."VAS Applies-To")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the VAS Applies-to.';
                 }
                 field(Sequence; Rec.Sequence)
                 {
-                    ToolTip = 'Specifies the Sequence.';
                 }
                 field(Disabled; Rec.Disabled)
                 {
-                    ToolTip = 'Specifies the Disabled.';
                 }
                 field("Source Table"; Rec."Source Table")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Source Table.';
                 }
                 field("Source SystemId"; Rec."Source SystemId")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Source SystemId.';
                 }
             }
         }

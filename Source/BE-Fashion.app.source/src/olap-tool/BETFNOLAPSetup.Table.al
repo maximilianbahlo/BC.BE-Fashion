@@ -16,6 +16,7 @@ table 5407609 "BET FN OLAP Setup"
         field(2; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; Server; Text[50])
         {
@@ -28,19 +29,23 @@ table 5407609 "BET FN OLAP Setup"
         field(5; "OLEDB User"; Text[30])
         {
             Caption = 'OLEDB User';
+            ToolTip = 'Specifies the OLEDB User.';
         }
         field(6; "OLEDB PW"; Text[30])
         {
             Caption = 'OLEDB PW';
             ExtendedDatatype = Masked;
+            ToolTip = 'Specifies the OLEDB PW.';
         }
         field(7; "Connection Timeout"; Integer)
         {
             Caption = 'Connection Timeout';
+            ToolTip = 'Specifies the Connection Timeout.';
         }
         field(8; "Command Timeout"; Integer)
         {
             Caption = 'Command Timeout';
+            ToolTip = 'Specifies the Command Timeout.';
         }
         field(9; "SQL Procedure Analysis Month"; Text[30])
         {

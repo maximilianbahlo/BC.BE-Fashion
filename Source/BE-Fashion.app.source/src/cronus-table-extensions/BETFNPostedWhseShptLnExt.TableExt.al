@@ -32,18 +32,21 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(5079207; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(5079215; "BET FN Colour"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(5079220; "BET FN EAN Code"; Code[20])
         {
@@ -73,6 +76,7 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
             DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Editable = false;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(5079228; "BET FN Size Sequence"; Integer)
         {
@@ -87,6 +91,7 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
             BlankZero = true;
             Caption = 'Unit Price';
             Editable = false;
+            ToolTip = 'Specifies the Unit Price.';
         }
         field(5079231; "BET FN Line Discount Pctg"; Decimal)
         {
@@ -97,6 +102,7 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
             Editable = false;
             MaxValue = 100;
             MinValue = 0;
+            ToolTip = 'Specifies the Line Discount %.';
         }
         field(5079232; "BET FN Amount"; Decimal)
         {
@@ -105,6 +111,7 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
             BlankZero = true;
             Caption = 'Amount';
             Editable = false;
+            ToolTip = 'Specifies the Amount.';
         }
         field(5079233; "BET FN Amount LCY"; Decimal)
         {
@@ -113,6 +120,7 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
             BlankZero = true;
             Caption = 'Amount (LCY)';
             Editable = false;
+            ToolTip = 'Specifies the Amount (LCY).';
         }
         field(5079234; "BET FN Currency Code"; Code[10])
         {

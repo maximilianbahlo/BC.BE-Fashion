@@ -16,7 +16,7 @@ table 5138642 "BET FN Planning Document"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             var
                 PlanSetup_LT: Record "BET FN Planning Setup";
@@ -32,12 +32,14 @@ table 5138642 "BET FN Planning Document"
         field(2; Description; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "Purchaser Code"; Code[20])
         {
             Caption = 'Purchaser Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser".Code where("BET FN Purchaser Yes No" = const(true));
+            ToolTip = 'Specifies the Purchaser Code.';
         }
         field(4; "Purchaser Name"; Text[50])
         {
@@ -46,6 +48,7 @@ table 5138642 "BET FN Planning Document"
             Caption = 'Purchaser Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Purchaser Name.';
         }
         field(6; "Planning Version"; Option)
         {
@@ -57,7 +60,7 @@ table 5138642 "BET FN Planning Document"
             Caption = 'Planning Period';
             Description = '';
             TableRelation = "BET FN Financial Year";
-
+            ToolTip = 'Specifies the Financial Year.';
             trigger OnValidate()
             var
                 FinancialYear_LT: Record "BET FN Financial Year";
@@ -78,7 +81,7 @@ table 5138642 "BET FN Planning Document"
             Caption = 'Planning Type';
             Description = '';
             TableRelation = "BET FN Planning Type";
-
+            ToolTip = 'Specifies the Planning Type.';
             trigger OnValidate()
             var
                 PlanBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -153,7 +156,7 @@ table 5138642 "BET FN Planning Document"
             Caption = 'Financial Year';
             Description = '';
             TableRelation = "BET FN Financial Year";
-
+            ToolTip = 'Specifies the Financial Year Ref. Period.';
             trigger OnValidate()
             var
                 FinancialYear_LT: Record "BET FN Financial Year";
@@ -189,7 +192,7 @@ table 5138642 "BET FN Planning Document"
             Description = 'Ebene beim Öffnen des Belegs (nicht bei autom. Filterung bei Ebenenwechsel!)';
             TableRelation = "BET FN Planning Document Level"."Index Code" where("Planning Document No." = field("No."));
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the Starting Level.';
             trigger OnValidate()
             begin
                 if "Starting Level" <> '' then
@@ -219,7 +222,7 @@ table 5138642 "BET FN Planning Document"
         field(101; "Start Date"; Date)
         {
             Caption = 'Startdatum';
-
+            ToolTip = 'Specifies the Start Date.';
             trigger OnValidate()
             begin
                 //### immer auf Monatsersten setzen:
@@ -238,7 +241,7 @@ table 5138642 "BET FN Planning Document"
         field(102; "End Date"; Date)
         {
             Caption = 'End Date';
-
+            ToolTip = 'Specifies the End Date.';
             trigger OnValidate()
             begin
                 //### immer auf Monatsletzten setzen:
@@ -257,25 +260,29 @@ table 5138642 "BET FN Planning Document"
         field(103; "No. of Date-Records"; Integer)
         {
             Caption = 'No. of Date-Records';
+            ToolTip = 'Specifies the number of Date-Records.';
         }
         field(104; "Planning Document Created"; DateTime)
         {
             Caption = 'Planning Document Created';
+            ToolTip = 'Specifies the Planning Document Created.';
         }
         field(105; Status; Option)
         {
             Caption = 'Status';
             OptionCaption = 'Open,Released,Finished';
             OptionMembers = Open,Released,Finished;
+            ToolTip = 'Specifies the Status.';
         }
         field(106; "Planning Values Exported"; DateTime)
         {
             Caption = 'Planning Values Exported';
+            ToolTip = 'Specifies the Planning Values Exported.';
         }
         field(107; "Start Date Ref. Period"; Date)
         {
             Caption = 'Start Date Reference Period';
-
+            ToolTip = 'Specifies the Start Date Ref. Period.';
             trigger OnValidate()
             begin
                 if ("Planning Document Created" = 0DT) and ("Start Date Ref. Period" <> 0D) then begin
@@ -291,7 +298,7 @@ table 5138642 "BET FN Planning Document"
         field(108; "End Date Ref. Period"; Date)
         {
             Caption = 'End Date Reference Period';
-
+            ToolTip = 'Specifies the End Date Ref. Period.';
             trigger OnValidate()
             begin
                 if ("Planning Document Created" = 0DT) and ("End Date Ref. Period" <> 0D) then begin
@@ -312,12 +319,13 @@ table 5138642 "BET FN Planning Document"
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ToolTip = 'Specifies the Last Update Control Doc.';
         }
         field(120; "Auto Filter On Level Changing"; Boolean)
         {
             Caption = 'Auto Filter On Level Changing';
             Description = 'automatisches Filtern beim Wechsel in untere Ebene/Datumsebene';
-
+            ToolTip = 'Specifies the Auto Filter On Level Changing.';
             trigger OnValidate()
             begin
                 if "Auto Filter On Level Changing" then
@@ -334,25 +342,30 @@ table 5138642 "BET FN Planning Document"
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ToolTip = 'Specifies the Calculation Type.';
         }
         field(122; "Show Date Description"; Boolean)
         {
             Caption = 'Show Date Description';
             Description = 'BEDAV ASH 130807: Auswahl, ob normales Datum oder ''Monatsname - Jahr'' angezeigt wird';
+            ToolTip = 'Specifies the Show Date Description.';
         }
         field(200; "Related Planning Document No."; Code[20])
         {
             Caption = 'Related Planning Document No.';
             Description = 'zugehörige Planungsbelegnummer (für Verknüpfung von Belegen)';
+            ToolTip = 'Specifies the Related Planning Document No.';
         }
         field(205; "Copy From Document No."; Code[20])
         {
             Caption = 'Copy From Document No.';
             Description = 'Originalnummer des akt. (kopierten) Beleges';
+            ToolTip = 'Specifies the Copy From Document No.';
         }
         field(206; "Is Copy"; Boolean)
         {
             Caption = 'Is Copy';
+            ToolTip = 'Specifies the Is Copy.';
         }
         field(210; "Fixed Value"; Option)
         {
@@ -368,15 +381,17 @@ table 5138642 "BET FN Planning Document"
         field(321; "Timestamp Planning Values"; DateTime)
         {
             Caption = 'Timestamp Planning Values';
+            ToolTip = 'Specifies the Timestamp Planning Values.';
         }
         field(322; "Timestamp Reference Values"; DateTime)
         {
             Caption = 'Timestamp Reference Values';
+            ToolTip = 'Specifies the Timestamp Reference Values.';
         }
         field(500; "Planning Season"; Code[10])
         {
             Caption = 'Planungssaison';
-
+            ToolTip = 'Specifies the Planning Season.';
             trigger OnLookup()
             var
                 Season_LT: Record "BET FN Season";
@@ -420,7 +435,7 @@ table 5138642 "BET FN Planning Document"
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
-
+            ToolTip = 'Specifies the Document Type.';
             trigger OnValidate()
             var
                 Season_LT: Record "BET FN Season";
@@ -444,11 +459,12 @@ table 5138642 "BET FN Planning Document"
             Caption = 'Distribution Type';
             OptionCaption = 'Reference Values,Planning Values,Distribution Template';
             OptionMembers = Vergleichswerte,Planwerte,DistributionTemplate;
+            ToolTip = 'Specifies the Distribution Type.';
         }
         field(504; "Comparing Season"; Code[10])
         {
             Caption = 'Reference Season';
-
+            ToolTip = 'Specifies the Comparing Season.';
             trigger OnLookup()
             var
                 Season_LT: Record "BET FN Season";
@@ -481,10 +497,12 @@ table 5138642 "BET FN Planning Document"
         field(505; "Use Global Layout"; Boolean)
         {
             Caption = 'Use Global Layout';
+            ToolTip = 'Specifies whether to use the global Layout.';
         }
         field(506; "No. of Ref.-Records"; Integer)
         {
             Caption = 'No. of Ref.-Records';
+            ToolTip = 'Specifies the number of Ref.-Records.';
         }
         field(508; "Default Dependency Template"; Code[20])
         {
@@ -519,7 +537,7 @@ table 5138642 "BET FN Planning Document"
         {
             Caption = 'Layout Template';
             TableRelation = "BET FN Planning Layout Tmplt";
-
+            ToolTip = 'Specifies the GlobalLayout.';
             trigger OnValidate()
             var
                 LayoutTemplate_LT: Record "BET FN Planning Layout Tmplt";

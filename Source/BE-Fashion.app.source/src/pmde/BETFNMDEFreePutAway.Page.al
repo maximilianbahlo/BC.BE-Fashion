@@ -70,7 +70,6 @@ page 5407678 "BET FN MDE Free Put Away"
             {
                 Caption = 'Barcode';
                 Editable = false;
-                ToolTip = 'Specifies the current Barcode';
             }
             field(ItemDescription; TempBETFNMDEProcess."Item Descr." + ' ' + TempBETFNMDEProcess."Colour Description" + ' ' + TempBETFNMDEProcess.Size)
             {
@@ -82,15 +81,12 @@ page 5407678 "BET FN MDE Free Put Away"
             {
                 Caption = 'Bin Proposal';
                 Editable = false;
-                ToolTip = 'Specifies the current Bin. Additional bins are displayed. All associated bins can be displayed via functions.';
             }
             field("TempBETFNMDEProcess.Quantity"; TempBETFNMDEProcess.Quantity)
             {
                 Caption = 'Quantity';
                 DecimalPlaces = 0 : 2;
                 Editable = false;
-                ToolTip = 'Specifies the quantity for recording. Start with quantity = 1.';
-
                 trigger OnAssistEdit()
                 begin
                     SetScanFactor();
@@ -105,13 +101,11 @@ page 5407678 "BET FN MDE Free Put Away"
             {
                 Caption = 'Last Scan (EAN | Quantity | Bin)';
                 Editable = false;
-                ToolTip = 'Specifies the last scan value.';
             }
             field(LastItemDescriptionScanned; TempBETFNMDEProcess."Last Item Description Scanned")
             {
                 Caption = 'Last Item';
                 Editable = false;
-                ToolTip = 'Specifies the last scan value.';
             }
         }
     }

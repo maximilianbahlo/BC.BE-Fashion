@@ -14,10 +14,12 @@ table 5232654 "BET FN Zone Group"
         field(1; "Code"; Code[10])
         {
             Caption = 'Code';
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "No. of Zones assigned"; Integer)
         {
@@ -27,6 +29,7 @@ table 5232654 "BET FN Zone Group"
             Caption = 'No. of Zones assigned';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the No. of Zones assigned.';
         }
     }
 

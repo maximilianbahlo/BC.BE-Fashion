@@ -38,14 +38,17 @@ table 5594083 "BET FN Inventory Val. Buffer"
         field(20; Inventory; Decimal)
         {
             Caption = 'Inventory';
+            ToolTip = 'Specifies the Inventory.';
         }
         field(21; "Inventory Amount"; Decimal)
         {
             Caption = 'Inventory Amount';
+            ToolTip = 'Specifies the Inventory Amount.';
         }
         field(22; "Depreciation Amount"; Decimal)
         {
             Caption = 'Depreciation Amount';
+            ToolTip = 'Specifies the Depreciation Amount.';
         }
         field(23; "Revaluation Amount"; Decimal)
         {
@@ -56,6 +59,7 @@ table 5594083 "BET FN Inventory Val. Buffer"
         field(100; "Source Doc. Type"; Enum "BET FN Invt Val Buf SrcDoc Typ")
         {
             Caption = 'Source Doc. Type';
+            ToolTip = 'Specifies the Doc. Type.';
             // OptionCaption = 'Inventory Valuation';
             // OptionMembers = "Inventory Valuation";
 
@@ -71,18 +75,22 @@ table 5594083 "BET FN Inventory Val. Buffer"
             NotBlank = true;
             TableRelation = if ("Source Doc. Type" = const("Inventory Valuation")) "BET FN Inventory Val. Header";
             ValidateTableRelation = true;
+            ToolTip = 'Specifies the Doc. No.';
         }
         field(200; "Total Inventory"; Decimal)
         {
             Caption = 'Total Inventory';
+            ToolTip = 'Specifies the Total Inventory.';
         }
         field(201; "Total Inventory Amount"; Decimal)
         {
             Caption = 'Total Inventory Amount';
+            ToolTip = 'Specifies the Total Inventory Amount.';
         }
         field(202; "Total Depreciation Amount"; Decimal)
         {
             Caption = 'Total Depreciation Amount';
+            ToolTip = 'Specifies the Total Depreciation Amount.';
         }
         field(203; "Total Revaluation Amount"; Decimal)
         {
@@ -96,12 +104,14 @@ table 5594083 "BET FN Inventory Val. Buffer"
         field(1003; Leveltext; Text[100])
         {
             Caption = 'Level';
+            ToolTip = 'Specifies the Level.';
         }
         field(1004; "Depreciation %"; Decimal)
         {
             BlankZero = true;
             Caption = 'Depreciation %';
             DecimalPlaces = 0 : 2;
+            ToolTip = 'Specifies the Depreciation %.';
         }
     }
 

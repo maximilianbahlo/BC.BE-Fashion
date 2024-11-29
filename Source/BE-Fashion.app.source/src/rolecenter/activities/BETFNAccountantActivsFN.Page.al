@@ -20,19 +20,16 @@ page 5232611 "BET FN Accountant Activs FN"
                 Caption = 'Receivables';
                 field("Overdue Sales Invoices"; Rec."Overdue Sales Invoices")
                 {
-                    ToolTip = 'Specifies the value of the Overdue Sales Invoices field.';
                     ApplicationArea = All;
                     DrillDownPageId = "Customer Ledger Entries";
                 }
                 field("SOs Shipped Not Invoiced"; Rec."SOs Shipped Not Invoiced")
                 {
-                    ToolTip = 'Specifies the value of the SOs Shipped Not Invoiced field.';
                     ApplicationArea = All;
                     DrillDownPageId = "Sales Order List";
                 }
                 field("Customers - Blocked"; Rec."Customers - Blocked")
                 {
-                    ToolTip = 'Specifies the value of the Customers - Blocked field.';
                     ApplicationArea = All;
                     DrillDownPageId = "Customer List";
                 }
@@ -42,13 +39,11 @@ page 5232611 "BET FN Accountant Activs FN"
                 Caption = 'Payables';
                 field("Purchase Invoices Due Today"; Rec."Purchase Invoices Due Today")
                 {
-                    ToolTip = 'Specifies the value of the Purchase Invoices Due Today field.';
                     ApplicationArea = All;
                     DrillDownPageId = "Vendor Ledger Entries";
                 }
                 field("Vendors - Payment on Hold"; Rec."Vendors - Payment on Hold")
                 {
-                    ToolTip = 'Specifies the value of the Vendors - Payment on Hold field.';
                     ApplicationArea = All;
                     DrillDownPageId = "Vendor List";
                 }

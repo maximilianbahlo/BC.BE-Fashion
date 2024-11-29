@@ -17,7 +17,7 @@ tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM H
             DataClassification = CustomerContent;
             Caption = 'Model No.';
             TableRelation = Item where("BET FN Ingredient" = const(false));
-
+            ToolTip = 'Specifies the value of the Style field';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -44,12 +44,14 @@ tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM H
             DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Vendor No.';
         }
         field(5138663; "BET FN Season"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Season Code';
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Season.';
         }
         field(5138664; "BET FN Nos Of Prod BOM"; Integer)
         {
@@ -58,6 +60,7 @@ tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM H
             Caption = 'Nos. of Production BOM';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Nos. of Production BOM field.';
         }
         field(5138665; "BET FN Model Variant Filter"; Code[10])
         {
@@ -106,7 +109,7 @@ tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM H
         {
             DataClassification = CustomerContent;
             Caption = 'Model No. 2';
-
+            ToolTip = 'Specifies the Model No. 2.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;

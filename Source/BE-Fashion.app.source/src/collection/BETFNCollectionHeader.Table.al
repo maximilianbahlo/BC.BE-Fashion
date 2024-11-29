@@ -17,7 +17,7 @@ table 5138708 "BET FN Collection Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin
@@ -30,22 +30,26 @@ table 5138708 "BET FN Collection Header"
         field(2; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; Season; Code[10])
         {
             Caption = 'Season Code';
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Season.';
         }
         field(4; Status; Option)
         {
             Caption = 'Status';
             OptionCaption = 'Open,Released';
             OptionMembers = Open,Released;
+            ToolTip = 'Specifies the Status.';
         }
         field(5; Producer; Code[20])
         {
             Caption = 'Producer';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Producer.';
         }
         field(6; "Producer Name"; Text[100])
         {
@@ -54,11 +58,13 @@ table 5138708 "BET FN Collection Header"
             Caption = 'Producer Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Producer Name.';
         }
         field(7; Theme; Code[20])
         {
             Caption = 'Theme';
             TableRelation = "BET FN Collection Themes";
+            ToolTip = 'Specifies the Theme.';
         }
         field(8; "Theme Description"; Text[250])
         {
@@ -67,6 +73,7 @@ table 5138708 "BET FN Collection Header"
             Caption = 'Theme Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Theme Description.';
         }
         field(9; "No. Series"; Code[20])
         {
@@ -79,12 +86,14 @@ table 5138708 "BET FN Collection Header"
         {
             Caption = 'Creation Date';
             Editable = false;
+            ToolTip = 'Specifies the Creation Date.';
         }
         field(12; "Program"; Code[20])
         {
             Caption = 'Program';
             Description = 'BEDAV USC 28.08.13 Code 10 => Code 20';
             TableRelation = "BET FN Program";
+            ToolTip = 'Specifies the Program.';
         }
         field(13; "Brand Code"; Code[10])
         {
@@ -92,6 +101,7 @@ table 5138708 "BET FN Collection Header"
             Description = 'USC 30.11.11 Text => Code';
             NotBlank = true;
             TableRelation = "BET FN Brand";
+            ToolTip = 'Specifies the Brand Code.';
         }
     }
 

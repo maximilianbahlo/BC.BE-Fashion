@@ -20,36 +20,42 @@ table 5079322 "BET FN Label Print Job Trkg Ln"
         field(3; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            ToolTip = 'Specifies the line number of the tracking line.';
         }
         field(4; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the number of the item of the assigned label print job line.';
         }
         field(5; "Variant Code"; Code[10])
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the variant of the item of the assigned label print job line.';
         }
         field(6; Colour; Code[35])
         {
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the colour of the item of the assigned label print job line.';
         }
         field(7; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the size run of the item of the assigned label print job line.';
         }
         field(8; Size; Code[10])
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
+            ToolTip = 'Specifies the size of the item of the assigned label print job line.';
         }
         field(9; "Serial No."; Code[50])
         {
             Caption = 'Serial No.';
-
+            ToolTip = 'Specifies the serial number associated with the line.';
             trigger OnValidate()
             begin
                 CheckItemTracking(Rec);
@@ -58,7 +64,7 @@ table 5079322 "BET FN Label Print Job Trkg Ln"
         field(10; "Lot No."; Code[50])
         {
             Caption = 'Lot No.';
-
+            ToolTip = 'Specifies the lot number of the item being handled for the associated document line.';
             trigger OnValidate()
             begin
                 CheckItemTracking(Rec);
@@ -70,6 +76,7 @@ table 5079322 "BET FN Label Print Job Trkg Ln"
             Caption = 'Quantity';
             DecimalPlaces = 0 : 0;
             MinValue = 0;
+            ToolTip = 'Specifies the number of labels that should be printed for this tracking line.';
         }
     }
 

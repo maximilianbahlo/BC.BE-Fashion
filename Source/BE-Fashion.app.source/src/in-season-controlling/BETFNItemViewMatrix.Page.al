@@ -48,7 +48,6 @@ page 5232687 "BET FN Item View Matrix"
                 Caption = 'General';
                 field(CompressionType; InSeasonControllingMatrix_GT."Compression Type")
                 {
-                    ToolTip = 'Specifies the Compression Type.';
                     Caption = 'Compression Type';
                     Importance = Promoted;
 
@@ -60,7 +59,6 @@ page 5232687 "BET FN Item View Matrix"
                 }
                 field(CompanyFilter; InSeasonControllingMatrix_GT."Company Filter")
                 {
-                    ToolTip = 'Specifies the Company Filter.';
                     Caption = 'Company Filter';
                     Enabled = false;
                     Importance = Additional;
@@ -82,7 +80,6 @@ page 5232687 "BET FN Item View Matrix"
                 }
                 field(ItemCategoryFilter; InSeasonControllingMatrix_GT."Item Category Filter")
                 {
-                    ToolTip = 'Specifies the Item Category Filter.';
                     Caption = 'Item Category Filter';
                     Importance = Additional;
 
@@ -105,7 +102,6 @@ page 5232687 "BET FN Item View Matrix"
                 }
                 field(ItemFilter; InSeasonControllingMatrix_GT."Item No. Filter")
                 {
-                    ToolTip = 'Specifies the Item Filter.';
                     Caption = 'Item Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -160,7 +156,6 @@ page 5232687 "BET FN Item View Matrix"
                 }
                 field(SeasonFilter; InSeasonControllingMatrix_GT."Season Filter")
                 {
-                    ToolTip = 'Specifies the Season Filter.';
                     Caption = 'Season Filter';
                     Importance = Promoted;
 
@@ -184,7 +179,6 @@ page 5232687 "BET FN Item View Matrix"
                 }
                 field(VendorFilter; InSeasonControllingMatrix_GT."Vendor Filter")
                 {
-                    ToolTip = 'Specifies the Vendor Filter.';
                     Caption = 'Vendor Filter';
                     Importance = Promoted;
 
@@ -208,7 +202,6 @@ page 5232687 "BET FN Item View Matrix"
                 }
                 field(LocationFilter; InSeasonControllingMatrix_GT."Location Filter")
                 {
-                    ToolTip = 'Specifies the Location Filter.';
                     Caption = 'Location Filter';
                     Importance = Additional;
 
@@ -253,7 +246,6 @@ page 5232687 "BET FN Item View Matrix"
                 }
                 field(DateFilter; InSeasonControllingMatrix_GT."Date Filter")
                 {
-                    ToolTip = 'Specifies the Date Filter.';
                     Caption = 'Start Date Filter';
 
                     trigger OnValidate()
@@ -263,7 +255,6 @@ page 5232687 "BET FN Item View Matrix"
                 }
                 field(SeasonTypeFilter; InSeasonControllingMatrix_GT."Season Type Filter")
                 {
-                    ToolTip = 'Specifies the Season Type Filter.';
                     Caption = 'Saison Type';
 
                     trigger OnValidate()
@@ -273,7 +264,6 @@ page 5232687 "BET FN Item View Matrix"
                 }
                 field(ReducedFilter; InSeasonControllingMatrix_GT."Reduced Filter")
                 {
-                    ToolTip = 'Specifies the Reduced Filter.';
                     Caption = 'Reduced Filter';
                     OptionCaption = 'All Items,Reduced,Not Reduced';
 
@@ -328,7 +318,6 @@ page 5232687 "BET FN Item View Matrix"
                 }
                 field("Gross Sales Profit Cumulative"; InSeasonControllingMatrix_GT."Gross Sales Profit Cumulative")
                 {
-                    ToolTip = 'Specifies if Gross Margin is cumulated.';
                     Caption = 'Gross Margin Cumulated';
                     Visible = false;
                 }
@@ -349,51 +338,41 @@ page 5232687 "BET FN Item View Matrix"
                 FreezeColumn = Description;
                 field("Main Waregroup"; Rec."Main Waregroup")
                 {
-                    ToolTip = 'Specifies the Main Waregroup.';
                     Visible = MainWaregroupVisible;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ToolTip = 'Specifies the Item Category Code.';
                     Editable = false;
                 }
                 field("Last Order No."; Rec."Last Order No.")
                 {
-                    ToolTip = 'Specifies the Last Order No.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     Visible = ItemNoVisible_G;
                 }
                 field("No. 2"; Rec."No. 2")
                 {
-                    ToolTip = 'Specifies the No. 2.';
                     Visible = false;
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ToolTip = 'Specifies the Vendor Name.';
                     Visible = false;
                 }
                 field("Vendor Country/Region Code"; Rec."Vendor Country/Region Code")
                 {
-                    ToolTip = 'Specifies the Country/Region Code of the vendor.';
                     Visible = false;
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.")
                 {
-                    ToolTip = 'Specifies the Vendor Item No.';
                     Editable = false;
                     Visible = false;
                     Enabled = false;
@@ -403,57 +382,46 @@ page 5232687 "BET FN Item View Matrix"
                 }
                 field("Vendor Item No. 50"; Rec."Vendor Item No. 50")
                 {
-                    ToolTip = 'Specifies the Vendor Item No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Vendor Item Description"; Rec."Vendor Item Description")
                 {
-                    ToolTip = 'Specifies the Vendor Item Description.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ToolTip = 'Specifies the Colour Code.';
                     Visible = ColourCodeVisible_G;
                 }
                 field("Colour Text"; Rec."Colour Text")
                 {
-                    ToolTip = 'Specifies the Colour Text.';
                     Visible = ColourTextVisible_G;
                 }
                 field(Brand; Rec.Brand)
                 {
-                    ToolTip = 'Specifies the Brand.';
                     Visible = false;
                 }
                 field("Season Code"; Rec."Season Code")
                 {
-                    ToolTip = 'Specifies the Season Code.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Season Type"; Rec."Season Type")
                 {
-                    ToolTip = 'Specifies the Season Type.';
                     Visible = false;
                 }
                 field("From Date"; Rec."From Date")
                 {
-                    ToolTip = 'Specifies the Starting Date.';
                 }
                 field("To Date"; Rec."To Date")
                 {
-                    ToolTip = 'Specifies the Ending Date.';
                 }
                 field("Total Stock Turnover"; Rec."Total Stock Turnover")
                 {
-                    ToolTip = 'Specifies the Total Stock Turnover.';
                 }
                 field("Total Sales Rate"; Rec."Total Sales Rate")
                 {
-                    ToolTip = 'Specifies the Total Sales Rate.';
                     BlankZero = true;
                     DrillDown = true;
                     DrillDownPageId = "BET FN In Season Loc Ctrlg Mtx";
@@ -466,8 +434,6 @@ page 5232687 "BET FN Item View Matrix"
                 }
                 field("Total Sales Quantity"; Rec."Total Sales Quantity")
                 {
-                    ToolTip = 'Specifies the Total Sales Quantity.';
-
                     trigger OnDrillDown()
                     begin
                         DrillDownMovement(Rec, Rec.FieldNo("Total Sales Quantity"));
@@ -475,42 +441,34 @@ page 5232687 "BET FN Item View Matrix"
                 }
                 field("Purchase Amount Sales (LCY)"; Rec."Purchase Amount Sales (LCY)")
                 {
-                    ToolTip = 'Specifies the Purchase Amount Sales (LCY).';
                     Visible = false;
                 }
                 field("Sales Amount (LCY)"; Rec."Sales Amount (LCY)")
                 {
-                    ToolTip = 'Specifies the Sales Amount (LCY).';
                     Visible = false;
                 }
                 field("Sales Qty. Curr. Calendar Week"; Rec."Sales Qty. Curr. Calendar Week")
                 {
-                    ToolTip = 'Specifies the sales quantity of the current Calendar Week".';
                     CaptionClass = WeekCaption_G[100];
                 }
                 field("Sales Qty. Last Calendar Week"; Rec."Sales Qty. Last Calendar Week")
                 {
-                    ToolTip = 'Specifies the sales quantity of the Last Calendar Week".';
                     CaptionClass = WeekCaption_G[1];
                 }
                 field("2Sales Qty. Last Calendar Week"; Rec."2Sales Qty. Last Calendar Week")
                 {
-                    ToolTip = 'Specifies the sales quantity of the Last Calendar Week".';
                     CaptionClass = WeekCaption_G[2];
                 }
                 field("3Sales Qty. Last Calendar Week"; Rec."3Sales Qty. Last Calendar Week")
                 {
-                    ToolTip = 'Specifies the sales quantity of the Last Calendar Week".';
                     CaptionClass = WeekCaption_G[3];
                 }
                 field("4Sales Qty. Last Calendar Week"; Rec."4Sales Qty. Last Calendar Week")
                 {
-                    ToolTip = 'Specifies the sales quantity of the Last Calendar Week".';
                     CaptionClass = WeekCaption_G[4];
                 }
                 field("Warehouse Ending Iventory"; Rec."Warehouse Ending Iventory")
                 {
-                    ToolTip = 'Specifies the ending inventory of the warehouse.';
                     Enabled = false;
                     Visible = false;
                 }
@@ -520,13 +478,11 @@ page 5232687 "BET FN Item View Matrix"
                 }
                 field("Transfer Receipt Qty. Branch"; Rec."Transfer Receipt Qty. Branch")
                 {
-                    ToolTip = 'Specifies the total quantity in transfer receipts for shops.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Branch Ending Inventory"; Rec."Branch Ending Inventory")
                 {
-                    ToolTip = 'Specifies the ending inventory of the shop.';
                 }
                 field("Item Runtime Since"; Rec."Item Runtime Since")
                 {
@@ -534,7 +490,6 @@ page 5232687 "BET FN Item View Matrix"
                 }
                 field("First Gross Sales Price"; Rec."First Gross Sales Price")
                 {
-                    ToolTip = 'Specifies the First Gross Sales Price.';
                     Editable = false;
                 }
                 field("Current Gr. Sales Price"; Rec."Current Gr. Sales Price")
@@ -543,11 +498,9 @@ page 5232687 "BET FN Item View Matrix"
                 }
                 field("Av. Gr. SalesPr. (all colours)"; Rec."Av. Gr. SalesPr. (all colours)")
                 {
-                    ToolTip = 'Specifies the average Gross Sales Price for all colours.';
                 }
                 field("New Gr. Sales Price"; Rec."New Gr. Sales Price")
                 {
-                    ToolTip = 'Specifies the New Gross Sales Price.';
                     BlankZero = true;
                     Editable = not NewGrSalesPriceEdit_G;
                     Style = Attention;
@@ -587,7 +540,6 @@ page 5232687 "BET FN Item View Matrix"
                 }
                 field("Total Reduction Amount"; Rec."Total Reduction Amount")
                 {
-                    ToolTip = 'Specifies the Total Reduction Amount.';
                     BlankZero = true;
                     Editable = false;
                     Style = AttentionAccent;
@@ -601,55 +553,45 @@ page 5232687 "BET FN Item View Matrix"
                 }
                 field("Current Rest Range in Weeks"; Rec."Current Rest Range in Weeks")
                 {
-                    ToolTip = 'Specifies the Current Rest Range in Weeks.';
                     DecimalPlaces = 1 : 1;
                     Editable = false;
                 }
                 field("Last Receipt Date"; Rec."Last Receipt Date")
                 {
-                    ToolTip = 'Specifies the Last Receipt Date.';
                 }
                 field("Last Receipt Quantity"; Rec."Last Receipt Quantity")
                 {
-                    ToolTip = 'Specifies the Last Receipt Quantity.';
                     DecimalPlaces = 0 : 5;
                 }
                 field("Exp. Shipment Cur. Month"; Rec."Exp. Shipment Cur. Month")
                 {
-                    ToolTip = 'Specifies the expected shipments of the current month".';
                     CaptionClass = MonthCaption_G[1];
                     DecimalPlaces = 0 : 5;
                 }
                 field("Exp. Shipment Next Month"; Rec."Exp. Shipment Next Month")
                 {
-                    ToolTip = 'Specifies the expected shipments of the Next month".';
                     CaptionClass = MonthCaption_G[2];
                     DecimalPlaces = 0 : 5;
                 }
                 field("Exp. Shipment o.t.n. Month"; Rec."Exp. Shipment o.t.n. Month")
                 {
-                    ToolTip = 'Specifies the expected shipments of the next month".';
                     CaptionClass = MonthCaption_G[3];
                     DecimalPlaces = 0 : 5;
                 }
                 field("Exp. Shipment Foll. Month"; Rec."Exp. Shipment Foll. Month")
                 {
-                    ToolTip = 'Specifies the expected shipments of the following month';
                     CaptionClass = MonthCaption_G[4];
                     DecimalPlaces = 0 : 5;
                 }
                 field("Reference Price"; Rec."Reference Price")
                 {
-                    ToolTip = 'Specifies the Reference Price.';
                     Visible = false;
                 }
                 field("Last Reduction Date"; Rec."Last Reduction Date")
                 {
-                    ToolTip = 'Specifies the Last Reduction Date.';
                 }
                 field("Gross Sales Profit %"; Rec."Gross Sales Profit %")
                 {
-                    ToolTip = 'Specifies the Gross Sales Profit %.';
                 }
                 field("Average Inventory"; AverageInventory_G)
                 {

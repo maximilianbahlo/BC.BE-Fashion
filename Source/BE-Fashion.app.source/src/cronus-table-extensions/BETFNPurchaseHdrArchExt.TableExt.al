@@ -228,6 +228,7 @@ tableextension 5232569 "BET FN Purchase Hdr Arch Ext" extends "Purchase Header A
         {
             DataClassification = CustomerContent;
             Caption = 'Deleted manually';
+            ToolTip = 'Specifies if the document was manually deleted.';
         }
         field(5079454; "BET FN Created From Advice No"; Code[20])
         {
@@ -247,6 +248,7 @@ tableextension 5232569 "BET FN Purchase Hdr Arch Ext" extends "Purchase Header A
             Caption = 'Payment Terms Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Terms Description.';
         }
         field(5079491; "BET FN Shipment Method Desc"; Text[100])
         {
@@ -255,6 +257,7 @@ tableextension 5232569 "BET FN Purchase Hdr Arch Ext" extends "Purchase Header A
             Caption = 'Shipment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Shipment Method Description.';
         }
         field(5079492; "BET FN Payment Method Desc"; Text[100])
         {
@@ -262,6 +265,7 @@ tableextension 5232569 "BET FN Purchase Hdr Arch Ext" extends "Purchase Header A
             Caption = 'Payment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Method Description.';
         }
         field(5079493; "BET FN Source Type"; Integer)
         {

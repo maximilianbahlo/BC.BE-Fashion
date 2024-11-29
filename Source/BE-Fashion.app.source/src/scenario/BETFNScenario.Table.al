@@ -13,20 +13,23 @@ table 5138656 "BET FN Scenario"
         {
             Caption = 'Code';
             NotBlank = true;
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; Active; Boolean)
         {
             Caption = 'Active';
             Description = 'nur ein Szenario kann aktiv sein';
+            ToolTip = 'Specifies the Active.';
         }
         field(10; "Start Date"; Date)
         {
             Caption = 'Start Date';
-
+            ToolTip = 'Specifies the Start Date.';
             trigger OnValidate()
             begin
                 "Start Date" := CalcDate('<-CM>', "Start Date");
@@ -36,7 +39,7 @@ table 5138656 "BET FN Scenario"
         field(11; "End Date"; Date)
         {
             Caption = 'End Date';
-
+            ToolTip = 'Specifies the End Date.';
             trigger OnValidate()
             begin
                 "End Date" := CalcDate('<+CM>', "End Date");
@@ -46,7 +49,7 @@ table 5138656 "BET FN Scenario"
         field(60; "Real. Sal. Am. per Year"; Decimal)
         {
             Caption = 'Real. Sal. Am. per Year';
-
+            ToolTip = 'Specifies the Real. Sal. Am. per Year.';
             trigger OnValidate()
             begin
                 CalcValues();
@@ -55,7 +58,7 @@ table 5138656 "BET FN Scenario"
         field(61; "Opening Stock"; Decimal)
         {
             Caption = 'Opening Stock';
-
+            ToolTip = 'Specifies the Opening Stock.';
             trigger OnValidate()
             begin
                 CalcValues();
@@ -64,7 +67,7 @@ table 5138656 "BET FN Scenario"
         field(62; Deduction; Decimal)
         {
             Caption = 'Deduction';
-
+            ToolTip = 'Specifies the Deduction.';
             trigger OnValidate()
             begin
                 CalcValues();
@@ -73,11 +76,12 @@ table 5138656 "BET FN Scenario"
         field(63; "Purchase Value Gross"; Decimal)
         {
             Caption = 'Purchase Value Gross';
+            ToolTip = 'Specifies the Purchase Value Gross.';
         }
         field(64; "Closing Stock"; Decimal)
         {
             Caption = 'Closing Stock';
-
+            ToolTip = 'Specifies the Closing Stock.';
             trigger OnValidate()
             begin
                 CalcValues();
@@ -86,7 +90,7 @@ table 5138656 "BET FN Scenario"
         field(65; "Closing Stock Rate"; Decimal)
         {
             Caption = 'Closing Stock Rate';
-
+            ToolTip = 'Specifies the Closing Stock Rate.';
             trigger OnValidate()
             begin
                 "Closing Stock" := "Real. Sal. Am. per Year" / 100 * "Closing Stock Rate";
@@ -96,7 +100,7 @@ table 5138656 "BET FN Scenario"
         field(66; Discount; Decimal)
         {
             Caption = 'Discount';
-
+            ToolTip = 'Specifies the Discount.';
             trigger OnValidate()
             begin
                 CalcValues();
@@ -105,6 +109,7 @@ table 5138656 "BET FN Scenario"
         field(70; "Calculation (act.)"; Decimal)
         {
             Caption = 'Calculation';
+            ToolTip = 'Specifies the Calculation (act.).';
         }
         field(71; "Calculation (WR)"; Decimal)
         {
@@ -115,16 +120,19 @@ table 5138656 "BET FN Scenario"
         {
             Caption = 'Fluctuation';
             Description = 'Abweichung in %';
+            ToolTip = 'Specifies the Fluctuation.';
         }
         field(101; "Purch. Val. in Purch. Order %"; Decimal)
         {
             Caption = 'Purch. Val. in Purch. Order %';
             Description = '%-Anteil des gesamten Jahres-EK-WE, der z.Zt. in Bestellungen steckt';
+            ToolTip = 'Specifies the Purch. Val. in Purch. Order %.';
         }
         field(102; "VAT %"; Decimal)
         {
             Caption = 'MwSt. %';
             Description = 'BEDAV LINK 120502';
+            ToolTip = 'Specifies the VAT %.';
         }
     }
 

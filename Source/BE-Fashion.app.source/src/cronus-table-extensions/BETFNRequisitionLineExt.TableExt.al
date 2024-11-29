@@ -42,7 +42,7 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
             else
             if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN Size Runs Total";
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             var
                 SizesAssi_LT: Record "BET FN Sizes Assigned";
@@ -63,7 +63,7 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             var
                 RequisitionLineFunctions_LC: Codeunit "BET FN Requisition Line Funcs";
@@ -81,7 +81,7 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
             else
             if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN Colour";
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
                 RequisitionLineFunctions_LC: Codeunit "BET FN Requisition Line Funcs";

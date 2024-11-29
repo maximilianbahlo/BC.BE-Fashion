@@ -30,27 +30,32 @@ table 5079309 "BET FN Posting Order Cor Ln"
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(12; Colour; Code[35])
         {
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(13; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(14; Size; Code[10])
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(15; "Variant Code"; Code[10])
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Variant Code.';
         }
         field(16; "Colour Description"; Text[50])
         {
@@ -61,32 +66,38 @@ table 5079309 "BET FN Posting Order Cor Ln"
             Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(20; "Substitute Item No."; Code[20])
         {
             Caption = 'Substitute Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Substitute Item No.';
         }
         field(21; "Substitute Colour"; Code[35])
         {
             Caption = 'Substitute Colour';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Substitute Item No."));
+            ToolTip = 'Specifies the Substitute Colour.';
         }
         field(22; "Substitute Size Run"; Code[10])
         {
             Caption = 'Substitute Size Run';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Substitute Item No."));
+            ToolTip = 'Specifies the Substitute Size Run.';
         }
         field(23; "Substitute Size"; Code[10])
         {
             Caption = 'Substitute Size';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Substitute Size Run"));
+            ToolTip = 'Specifies the Substitute Size.';
         }
         field(25; "Substitute Variant Code"; Code[10])
         {
             Caption = 'Substitute Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Substitute Item No."));
+            ToolTip = 'Specifies the Substitute Variant Code.';
         }
         field(26; "Substitute Colour Description"; Text[50])
         {
@@ -97,24 +108,29 @@ table 5079309 "BET FN Posting Order Cor Ln"
             Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Substitute Colour Description.';
         }
         field(27; "New Shipment Date"; Date)
         {
             Caption = 'New Shipment Date';
+            ToolTip = 'Specifies the New Shipment Date.';
         }
         field(30; Description; Text[100])
         {
             Caption = 'Description';
             Description = 'BEDAV USC 22.07.15 Text30 => Text50';
+            ToolTip = 'Specifies the Description.';
         }
         field(31; "Description 2"; Text[50])
         {
             Caption = 'Description 2';
             Description = 'BEDAV USC 22.07.15 Text30 => Text50';
+            ToolTip = 'Specifies the Description 2.';
         }
         field(40; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
+            ToolTip = 'Specifies the Item No. 2.';
         }
         field(41; "Substitute Item No. 2"; Code[20])
         {

@@ -21,7 +21,7 @@ table 5407527 "BET FN Related Items Buffer"
         {
             Caption = 'Item No.';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the Item No.';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -42,6 +42,7 @@ table 5407527 "BET FN Related Items Buffer"
         field(3; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
+            ToolTip = 'Specifies the Item No. 2.';
         }
         field(4; "Item Description"; Text[100])
         {
@@ -50,6 +51,7 @@ table 5407527 "BET FN Related Items Buffer"
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Description.';
         }
         field(5; "Vendor Item No."; Code[35])
         {
@@ -57,22 +59,26 @@ table 5407527 "BET FN Related Items Buffer"
             ObsoleteState = Pending;
             ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Vendor Item No.';
         }
         field(6; Brand; Text[30])
         {
             Caption = 'Brand Code';
             TableRelation = "BET FN Brand";
+            ToolTip = 'Specifies the Brand.';
         }
         field(7; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
+            ToolTip = 'Specifies the Item Category Code.';
         }
         field(8; "Vendor No."; Code[20])
         {
             Caption = 'Vendor No.';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Vendor No.';
         }
         field(9; "Vendor Name"; Text[100])
         {
@@ -81,6 +87,7 @@ table 5407527 "BET FN Related Items Buffer"
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Vendor Name.';
         }
         field(10; "Item Category Description"; Text[100])
         {
@@ -89,6 +96,7 @@ table 5407527 "BET FN Related Items Buffer"
             Caption = 'Item Category Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Category Description.';
         }
         field(11; "No. of Orders"; Integer)
         {
@@ -100,10 +108,12 @@ table 5407527 "BET FN Related Items Buffer"
             Caption = 'No. of Order Lines';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Orders.';
         }
         field(12; "Vendor Item No. 50"; Code[50])
         {
             Caption = 'Vendor Item No.';
+            ToolTip = 'Specifies the Vendor Item No.';
         }
     }
 

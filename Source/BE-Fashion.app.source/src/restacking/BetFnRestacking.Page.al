@@ -25,8 +25,6 @@ page 5594111 "BET FN Restacking"
                 field(No; Rec."No.")
                 {
                     Importance = Promoted;
-                    ToolTip = 'Specifies the No..';
-
                     trigger OnAssistEdit()
                     begin
                         if Rec.AssistEdit(xRec) then
@@ -36,37 +34,30 @@ page 5594111 "BET FN Restacking"
                 field(Description; Rec.Description)
                 {
                     Importance = Promoted;
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Status; Rec.Status)
                 {
                     Editable = false;
                     Importance = Promoted;
-                    ToolTip = 'Specifies the Status.';
                 }
                 field(CentralWarehouse; Rec."Central Warehouse")
                 {
                     Visible = false;
-                    ToolTip = 'Specifies the Central Warehouse.';
                 }
                 field(KeepInStockQtyDate; Rec."Keep in Stock Qty. Date")
                 {
                     Visible = false;
-                    ToolTip = 'Specifies the Keep in Stock Qty. Date.';
                 }
                 field(PurchaserCode; Rec."Purchaser Code")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Purchaser Code.';
                 }
                 field("No Item and Quantity Check"; Rec."No Item and Quantity Check")
                 {
-                    ToolTip = 'Specifies the value of the No Item and Quantity Check field.';
                     Editable = Rec.Status < Rec.Status::Released;
                 }
                 field("Allow partly posting"; Rec."Allow partly posting")
                 {
-                    ToolTip = 'Specifies if the scan is allowed to post the document multiple times.';
                     Editable = not (Rec.Status = Rec.Status::Released) or not (Rec.Status = Rec.Status::Finished);
                 }
             }
@@ -79,28 +70,22 @@ page 5594111 "BET FN Restacking"
                     Caption = 'From-Location Calculation';
                     field(ReceiptBeforeDate; Rec."Receipt before Date")
                     {
-                        ToolTip = 'Specifies the Receipt before Date.';
                     }
                     field(MinimumSalesRateLowerThen; Rec."Minimum Sales Rate lower then")
                     {
                         ShowMandatory = true;
-                        ToolTip = 'Specifies the Minimum Sales Rate lower then.';
                     }
                     field(StartingDateSalesRate; Rec."Starting Date Sales Rate")
                     {
-                        ToolTip = 'Specifies the Starting Date Sales Rate.';
                     }
                     field(EndingDateSalesRate; Rec."Ending Date Sales Rate")
                     {
-                        ToolTip = 'Specifies the Ending Date Sales Rate.';
                     }
                     field(ItemColourInvLowerThen; Rec."Item Colour Inv. lower then")
                     {
-                        ToolTip = 'Specifies the Item Colour Inv. lower then.';
                     }
                     field(ItemColourInvGreaterThen; Rec."Item Colour Inv. greater then")
                     {
-                        ToolTip = 'Specifies the Item Colour Inv. greater then.';
                     }
                 }
                 group(ToLocationCalculation)
@@ -109,7 +94,6 @@ page 5594111 "BET FN Restacking"
                     field(MiniSalesRateGreaterThen; Rec."Mini. Sales Rate greater then")
                     {
                         ShowMandatory = true;
-                        ToolTip = 'Specifies the Mini. Sales Rate greater then.';
                     }
                 }
             }
@@ -163,7 +147,6 @@ page 5594111 "BET FN Restacking"
                 Editable = false;
                 field(CreatedDate; Rec."Created Date")
                 {
-                    ToolTip = 'Specifies the Created Date.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -172,7 +155,6 @@ page 5594111 "BET FN Restacking"
                 }
                 field(CreatedTime; Rec."Created Time")
                 {
-                    ToolTip = 'Specifies the Created Time.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -181,7 +163,6 @@ page 5594111 "BET FN Restacking"
                 }
                 field(CreatedByUser; Rec."Created by user")
                 {
-                    ToolTip = 'Specifies the Created by user.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -191,79 +172,62 @@ page 5594111 "BET FN Restacking"
                 field(FromLocationgroupFilter; Rec."From-Locationgroup Filter")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the From-Locationgroup Filter.';
                 }
                 field(ToLocationgroupFilter; Rec."To-Locationgroup Filter")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the To-Locationgroup Filter.';
                 }
                 field(ItemColourFiltertext; Rec."Item Colour Filtertext")
                 {
                     Enabled = false;
-                    ToolTip = 'Specifies the Item Colour Filtertext.';
                 }
                 field(FromLocationFiltertext; Rec."From-Location Filtertext")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the From-Location Filtertext.';
                 }
                 field(ToLocationFiltertext; Rec."To-Location Filtertext")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the To-Location Filtertext.';
                 }
                 field(UpdateOutboundQtyDate; Rec."Update outbound Qty. Date")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Update outbound Qty. Date.';
                 }
                 field(UpdateOutboundQtyTime; Rec."Update outbound Qty. Time")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Update outbound Qty. Time.';
                 }
                 field(UpdateOutboundByUser; Rec."Update outbound by user")
                 {
-                    ToolTip = 'Specifies the Update outbound by user.';
                 }
                 field(UpdateInboundQtyDate; Rec."Update inbound Qty. Date")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Update inbound Qty. Date.';
                 }
                 field(UpdateInboundByUser; Rec."Update inbound by user")
                 {
-                    ToolTip = 'Specifies the Update inbound by user.';
                 }
                 field(UpdateInboundQtyTime; Rec."Update inbound Qty. Time")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Update inbound Qty. Time.';
                 }
                 field(ReleasedDate; Rec."Released Date")
                 {
-                    ToolTip = 'Specifies the Released Date.';
                 }
                 field(ReleasedTime; Rec."Released Time")
                 {
-                    ToolTip = 'Specifies the Released Time.';
                 }
                 field(ReleasedByUser; Rec."Released by user")
                 {
-                    ToolTip = 'Specifies the Released by user.';
                 }
                 field(FinishedDate; Rec."Finished Date")
                 {
-                    ToolTip = 'Specifies the Finished Date.';
                 }
                 field(FinishedTime; Rec."Finished Time")
                 {
-                    ToolTip = 'Specifies the Finished Time.';
                 }
                 field(FinishedByUser; Rec."Finished by user")
                 {
-                    ToolTip = 'Specifies the Finished by user.';
                 }
             }
         }

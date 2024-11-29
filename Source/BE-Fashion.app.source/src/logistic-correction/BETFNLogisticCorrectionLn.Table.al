@@ -25,7 +25,7 @@ table 5407654 "BET FN Logistic Correction Ln"
             Caption = 'Entry Type';
             OptionCaption = 'Positive Adjmt.,Negative Adjmt.';
             OptionMembers = "Positive Adjmt.","Negative Adjmt.";
-
+            ToolTip = 'Specifies the Entry Type.';
             trigger OnValidate()
             var
                 BETFNLogisticCorrectionMgt: Codeunit "BET FN Logistic Correction Mgt";
@@ -37,7 +37,7 @@ table 5407654 "BET FN Logistic Correction Ln"
         {
             Caption = 'Item No.';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the Item No.';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -70,7 +70,7 @@ table 5407654 "BET FN Logistic Correction Ln"
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Variant Code.';
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(Rec, FieldNo("Variant Code"));
@@ -82,7 +82,7 @@ table 5407654 "BET FN Logistic Correction Ln"
         {
             Caption = 'Location Code';
             TableRelation = Location;
-
+            ToolTip = 'Specifies the Location Code.';
             trigger OnValidate()
             var
                 BETFNLogisticCorrectionMgt: Codeunit "BET FN Logistic Correction Mgt";
@@ -98,6 +98,7 @@ table 5407654 "BET FN Logistic Correction Ln"
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
+            ToolTip = 'Specifies the Quantity.';
         }
         field(9; "Size Run"; Code[10])
         {
@@ -105,7 +106,7 @@ table 5407654 "BET FN Logistic Correction Ln"
             TableRelation = if ("Item No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."))
             else
             if ("Item No." = filter('')) "BET FN Size Runs Total";
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(Rec, FieldNo("Size Run"));
@@ -115,7 +116,7 @@ table 5407654 "BET FN Logistic Correction Ln"
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(Rec, FieldNo(Size));
@@ -126,7 +127,7 @@ table 5407654 "BET FN Logistic Correction Ln"
             Caption = 'Colour Code';
             Description = 'BEDAV FD 29.04.16 Code10 -> Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(Rec, FieldNo("Size Run"));
@@ -141,6 +142,7 @@ table 5407654 "BET FN Logistic Correction Ln"
             Description = 'BEDAV USC 19.01.17 Text30=>Text50';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Text.';
         }
         field(13; "Vendor Item No."; Text[50])
         {
@@ -149,6 +151,7 @@ table 5407654 "BET FN Logistic Correction Ln"
             Caption = 'Vendor Item No.';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Vendor Item No.';
         }
         field(14; "Item Description"; Text[100])
         {
@@ -157,6 +160,7 @@ table 5407654 "BET FN Logistic Correction Ln"
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Description.';
         }
         field(15; "EAN-Code"; Code[20])
         {
@@ -167,7 +171,7 @@ table 5407654 "BET FN Logistic Correction Ln"
             if ("Item No." = filter(<> ''),
                                          "Variant Code" = filter(<> '')) "BET FN EAN" where("Item No." = field("Item No."),
                                                                                  "Variant Code" = field("Variant Code"));
-
+            ToolTip = 'Specifies the EAN Code.';
             trigger OnValidate()
             var
                 EAN_LT: Record "BET FN EAN";
@@ -185,6 +189,7 @@ table 5407654 "BET FN Logistic Correction Ln"
         {
             Caption = 'Reason Code';
             TableRelation = "Reason Code";
+            ToolTip = 'Specifies the Reason Code.';
         }
         field(17; "Reason Description"; Text[100])
         {
@@ -193,11 +198,12 @@ table 5407654 "BET FN Logistic Correction Ln"
             Caption = 'Reason Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Reason Description.';
         }
         field(18; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
-
+            ToolTip = 'Specifies the Item No. 2.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;
@@ -231,13 +237,14 @@ table 5407654 "BET FN Logistic Correction Ln"
         field(19; "Posting Date"; Date)
         {
             Caption = 'Posting Date';
+            ToolTip = 'Specifies the Posting Date.';
         }
         field(20; "Gen. Bus. Posting Group"; Code[20])
         {
             Caption = 'Gen. Bus. Posting Group';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Gen. Business Posting Group";
-
+            ToolTip = 'Specifies the General Business Posting Group.';
             trigger OnValidate()
             var
                 BETFNLogisticCorrectionMgt: Codeunit "BET FN Logistic Correction Mgt";
@@ -249,6 +256,7 @@ table 5407654 "BET FN Logistic Correction Ln"
         {
             AutoFormatType = 2;
             Caption = 'Unit Cost (LCY)';
+            ToolTip = 'Specifies the Unit Cost (LCY).';
         }
         field(22; "Dimension Set ID"; Integer)
         {
@@ -266,7 +274,7 @@ table 5407654 "BET FN Logistic Correction Ln"
             CaptionClass = '1,2,1';
             Caption = 'Shortcut Dimension 1 Code';
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(1));
-
+            ToolTip = 'Specifies the Shortcut Dimension 1 Code.';
             trigger OnValidate()
             begin
                 ValidateShortcutDimCode(1, "Shortcut Dimension 1 Code");
@@ -277,7 +285,7 @@ table 5407654 "BET FN Logistic Correction Ln"
             CaptionClass = '1,2,2';
             Caption = 'Shortcut Dimension 2 Code';
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(2));
-
+            ToolTip = 'Specifies the Shortcut Dimension 2 Code.';
             trigger OnValidate()
             begin
                 ValidateShortcutDimCode(2, "Shortcut Dimension 2 Code");
@@ -287,7 +295,7 @@ table 5407654 "BET FN Logistic Correction Ln"
         {
             Caption = 'Unit of Measure Code';
             TableRelation = "Item Unit of Measure".Code where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Unit of Measure Code.';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -304,7 +312,7 @@ table 5407654 "BET FN Logistic Correction Ln"
             Caption = 'Zone Code';
             Description = 'beterna THK 06.05.2020';
             TableRelation = Zone.Code where("Location Code" = field("Location Code"));
-
+            ToolTip = 'Specifies the Zone Code.';
             trigger OnValidate()
             begin
                 if "Zone Code" <> xRec."Zone Code" then
@@ -319,7 +327,7 @@ table 5407654 "BET FN Logistic Correction Ln"
                                                                           "Zone Code" = field("Zone Code"))
             else
             if ("Zone Code" = filter('')) Bin.Code where("Location Code" = field("Location Code"));
-
+            ToolTip = 'Specifies the Bin Code.';
             trigger OnValidate()
             var
                 Bin_LT: Record Bin;

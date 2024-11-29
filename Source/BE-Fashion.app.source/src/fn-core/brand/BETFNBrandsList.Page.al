@@ -23,20 +23,16 @@ page 5079226 "BET FN Brands List"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Picture2; Rec.Picture2)
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Picture.';
                 }
                 field("Own Brand"; Rec."Own Brand")
                 {
-                    ToolTip = 'Specifies if the brand is a home brand.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
             }
         }

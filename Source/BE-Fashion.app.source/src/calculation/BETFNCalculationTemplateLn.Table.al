@@ -23,7 +23,7 @@ table 5138669 "BET FN Calculation Template Ln"
         field(3; "Row No."; Code[10])
         {
             Caption = 'Row No.';
-
+            ToolTip = 'Specifies the Row No.';
             trigger OnValidate()
             var
                 CalcTemplateLine_LT: Record "BET FN Calculation Template Ln";
@@ -40,35 +40,41 @@ table 5138669 "BET FN Calculation Template Ln"
         field(4; "Row Description"; Text[250])
         {
             Caption = 'Row Description';
+            ToolTip = 'Specifies the Row Description.';
         }
         field(7; "Amount / %"; Decimal)
         {
             Caption = 'Amount / %';
+            ToolTip = 'Specifies the Amount / %.';
         }
         field(8; Currency; Code[10])
         {
             Caption = 'Currency';
             TableRelation = Currency;
+            ToolTip = 'Specifies the Currency.';
         }
         field(9; "Currency Factor"; Decimal)
         {
             Caption = 'Currency Factor';
+            ToolTip = 'Specifies the Currency Factor.';
         }
         field(12; "Target Value"; Decimal)
         {
             BlankZero = true;
             Caption = 'Target Value';
+            ToolTip = 'Specifies the Target Value.';
         }
         field(13; Comment; Text[250])
         {
             Caption = 'Comment';
+            ToolTip = 'Specifies the Comment.';
         }
         field(20; "Line Type"; Option)
         {
             Caption = 'Line Typ';
             OptionCaption = 'Text ,Base Value,Manual Amount,Manual %,Surcharge Amount,Surcharge %,Result Amount,Result %';
             OptionMembers = Text,"Base Value","Manual Amount","Manual %","Surcharge Amount","Surcharge %","Result Amount","Result %";
-
+            ToolTip = 'Specifies the Line Type.';
             trigger OnValidate()
             begin
                 if "Line Type" <> "Line Type"::"Surcharge Amount" then begin
@@ -89,6 +95,7 @@ table 5138669 "BET FN Calculation Template Ln"
         field(100; Totaling; Text[250])
         {
             Caption = 'Totaling';
+            ToolTip = 'Specifies the Totaling.';
             //This property is currently not supported
             //TestTableRelation = false;
             //The property 'ValidateTableRelation' can only be set if the property 'TableRelation' is set
@@ -107,28 +114,33 @@ table 5138669 "BET FN Calculation Template Ln"
         field(101; "Template Amount 1"; Decimal)
         {
             Caption = 'Template Amount 1';
+            ToolTip = 'Specifies the Template Amount 1.';
         }
         field(102; "Template Amount 2"; Decimal)
         {
             Caption = 'Template Amount 2';
+            ToolTip = 'Specifies the Template Amount 2.';
         }
         field(103; "Template Amount 3"; Decimal)
         {
             Caption = 'Template Amount 3';
+            ToolTip = 'Specifies the Template Amount 3.';
         }
         field(104; "Template Amount 4"; Decimal)
         {
             Caption = 'Template Amount 4';
+            ToolTip = 'Specifies the Template Amount 4.';
         }
         field(105; "Template Amount 5"; Decimal)
         {
             Caption = 'Template Amount 5';
+            ToolTip = 'Specifies the Template Amount 5.';
         }
         field(300; "Sales Type"; Enum "Sales Price Type")
         {
             Caption = 'Valid-for Type';
             Description = 'BEDAV SF 18.07.16';
-
+            ToolTip = 'Specifies the Sales Type.';
             trigger OnValidate()
             begin
                 if "Sales Type" <> xRec."Sales Type" then
@@ -144,26 +156,31 @@ table 5138669 "BET FN Calculation Template Ln"
             if ("Sales Type" = const(Customer)) Customer
             else
             if ("Sales Type" = const(Campaign)) Campaign;
+            ToolTip = 'Specifies the Sales Code.';
         }
         field(302; "For Calc.List is Purch Price"; Boolean)
         {
             Caption = 'For Calc.List is Purchase Price';
             Description = 'BEDAV SF 18.07.16';
+            ToolTip = 'Specifies the For Calc.List is Purch Price.';
         }
         field(303; "For Calc.List is Sales Price"; Boolean)
         {
             Caption = 'For Calc.List is Sales Price';
             Description = 'BEDAV SF 18.07.16';
+            ToolTip = 'Specifies the For Calc.List is Sales Price.';
         }
         field(304; "For Calc.List is GrSales Price"; Boolean)
         {
             Caption = 'For Calc.List is Gross Sales Price';
             Description = 'BEDAV SF 18.07.16';
+            ToolTip = 'Specifies the For Calc.List is GrSales Price.';
         }
         field(305; "For Calc.List is Margin"; Boolean)
         {
             Caption = 'For Calc.List is Margin';
             Description = 'BEDAV SF 18.07.16';
+            ToolTip = 'Specifies the For Calc.List is Margin.';
         }
     }
 

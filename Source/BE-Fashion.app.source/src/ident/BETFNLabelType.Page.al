@@ -20,24 +20,19 @@ page 5079245 "BET FN Label Type"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Label Type Process"; Rec."Label Type Process")
                 {
-                    ToolTip = 'Specifies the Process.';
                 }
                 #region [label-print-job]
                 field("Report ID"; Rec."Report ID")
                 {
-                    ToolTip = 'Specifies the report id that is used to print the label.';
                 }
                 field("Report Caption"; Rec."Report Caption")
                 {
-                    ToolTip = 'Specifies the report caption.';
                 }
                 #endregion [label-print-job]                
             }

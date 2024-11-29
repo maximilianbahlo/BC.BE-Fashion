@@ -36,7 +36,6 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                 }
                 field("Order Type (fix)"; Rec."BET FN Order Type Fix")
                 {
-                    ToolTip = 'Specifies the Order Type (fix).';
                     Caption = 'Order Type/Block Order';
                     Visible = false;
                     ObsoleteState = Pending;
@@ -75,12 +74,10 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                 }
                 field("Agent No."; Rec."BET FN Agent No")
                 {
-                    ToolTip = 'Specifies the Agent No.';
                     Importance = Additional;
                 }
                 field("Business Type"; Rec."BET FN Business Type")
                 {
-                    ToolTip = 'Specifies the Business Type.';
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
@@ -168,7 +165,6 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                 }
                 field("Customer Type"; Rec."BET FN Customer Type")
                 {
-                    ToolTip = 'Specifies the Customer Type.';
                 }
                 field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
                 {
@@ -329,35 +325,27 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                 Caption = 'Discounts';
                 field("Supplier Condition"; Rec."BET FN Supplier Condition")
                 {
-                    ToolTip = 'Specifies the Supplier Condition.';
                 }
                 field("Discount Type"; Rec."BET FN Discount Type")
                 {
-                    ToolTip = 'Specifies the Discount Type.';
                 }
                 field("1. Discount %"; Rec."BET FN Discount 1 Pctg")
                 {
-                    ToolTip = 'Specifies the 1. Discount %.';
                 }
                 field("2. Discount %"; Rec."BET FN Discount 2 Pctg")
                 {
-                    ToolTip = 'Specifies the 2. Discount %.';
                 }
                 field("3. Discount %"; Rec."BET FN Discount 3 Pctg")
                 {
-                    ToolTip = 'Specifies the 3. Discount %.';
                 }
                 field("4. Discount %"; Rec."BET FN Discount 4 Pctg")
                 {
-                    ToolTip = 'Specifies the 4. Discount %.';
                 }
                 field("5. Discount %"; Rec."BET FN Discount 5 Pctg")
                 {
-                    ToolTip = 'Specifies the 5. Discount %.';
                 }
                 field("Whole Discount %"; Rec."BET FN Whole Discount Pctg")
                 {
-                    ToolTip = 'Specifies the Whole Discount %.';
                     Importance = Promoted;
                 }
                 field("<Payment Terms Code_>"; Rec."Payment Terms Code")
@@ -366,11 +354,9 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                 }
                 field("Valuta Days"; Rec."BET FN Value Date Days")
                 {
-                    ToolTip = 'Specifies the Valuta Days.';
                 }
                 field("Valuta Date"; Rec."BET FN Value Date Date")
                 {
-                    ToolTip = 'Specifies the Valuta Date.';
                 }
                 field("<Due Date_>"; Rec."Due Date")
                 {

@@ -18,27 +18,33 @@ table 5407540 "BET FN Transfer Order Stats"
         field(10; "Document No."; Code[20])
         {
             Caption = 'Document No.';
+            ToolTip = 'Specifies the Document No.';
         }
         field(20; "Transfer-from Code"; Code[10])
         {
             Caption = 'Transfer-from Code';
             TableRelation = Location where("Use As In-Transit" = const(false));
+            ToolTip = 'Specifies the Transfer-from Code.';
         }
         field(21; "Transfer-from Name"; Text[50])
         {
             Caption = 'Transfer-from Name';
+            ToolTip = 'Specifies the Transfer-from Name.';
         }
         field(22; "Transfer-from Name 2"; Text[50])
         {
             Caption = 'Transfer-from Name 2';
+            ToolTip = 'Specifies the Transfer-from Name 2.';
         }
         field(23; "Transfer-from Address"; Text[50])
         {
             Caption = 'Transfer-from Address';
+            ToolTip = 'Specifies the Transfer-from Address.';
         }
         field(24; "Transfer-from Address 2"; Text[50])
         {
             Caption = 'Transfer-from Address 2';
+            ToolTip = 'Specifies the Transfer-from Address 2.';
         }
         field(25; "Transfer-from Post Code"; Code[20])
         {
@@ -49,6 +55,7 @@ table 5407540 "BET FN Transfer Order Stats"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Transfer-from Post Code.';
         }
         field(26; "Transfer-from City"; Text[30])
         {
@@ -59,32 +66,39 @@ table 5407540 "BET FN Transfer Order Stats"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Transfer-from City.';
         }
         field(28; "Trsf.-from Country/Region Code"; Code[10])
         {
             Caption = 'Trsf.-from Country/Region Code';
             TableRelation = "Country/Region";
+            ToolTip = 'Specifies the Transfer-from Country/Region Code.';
         }
         field(30; "Transfer-to Code"; Code[10])
         {
             Caption = 'Transfer-to Code';
             TableRelation = Location where("Use As In-Transit" = const(false));
+            ToolTip = 'Specifies the Transfer-to Code.';
         }
         field(31; "Transfer-to Name"; Text[50])
         {
             Caption = 'Transfer-to Name';
+            ToolTip = 'Specifies the Transfer-to Name.';
         }
         field(32; "Transfer-to Name 2"; Text[50])
         {
             Caption = 'Transfer-to Name 2';
+            ToolTip = 'Specifies the Transfer-to Name 2.';
         }
         field(33; "Transfer-to Address"; Text[50])
         {
             Caption = 'Transfer-to Address';
+            ToolTip = 'Specifies the Transfer-to Address.';
         }
         field(34; "Transfer-to Address 2"; Text[50])
         {
             Caption = 'Transfer-to Address 2';
+            ToolTip = 'Specifies the Transfer-to Address 2.';
         }
         field(35; "Transfer-to Post Code"; Code[20])
         {
@@ -93,6 +107,7 @@ table 5407540 "BET FN Transfer Order Stats"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Transfer-to Post Code.';
         }
         field(36; "Transfer-to City"; Text[30])
         {
@@ -103,11 +118,13 @@ table 5407540 "BET FN Transfer Order Stats"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Transfer-to City.';
         }
         field(38; "Trsf.-to Country/Region Code"; Code[10])
         {
             Caption = 'Trsf.-to Country/Region Code';
             TableRelation = "Country/Region";
+            ToolTip = 'Specifies the Transfer-to Country/Region Code.';
         }
         field(40; Status; Option)
         {
@@ -115,44 +132,53 @@ table 5407540 "BET FN Transfer Order Stats"
             Editable = false;
             OptionCaption = 'Open,Released';
             OptionMembers = Open,Released;
+            ToolTip = 'Specifies the Status.';
         }
         field(41; "Order Season"; Code[10])
         {
             Caption = 'Order Season';
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Order Season.';
         }
         field(100; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(101; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
+            ToolTip = 'Specifies the Item No. 2.';
         }
         field(102; "Item Description"; Text[100])
         {
             Caption = 'Item Description';
+            ToolTip = 'Specifies the Item Description.';
         }
         field(103; "Item Description 2"; Text[50])
         {
             Caption = 'Item Description';
+            ToolTip = 'Specifies the Item Description 2.';
         }
         field(104; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(105; Colour; Code[35])
         {
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(106; "Colour Description"; Text[50])
         {
             Caption = 'Colour Description';
             Description = 'BEDAV USC 21.10.15 Text30 => Text50';
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(107; Brand; Code[10])
         {
@@ -168,16 +194,19 @@ table 5407540 "BET FN Transfer Order Stats"
         field(110; "Shipment Date"; Date)
         {
             Caption = 'Shipment Date';
+            ToolTip = 'Specifies the Shipment Date.';
         }
         field(111; "Receipt Date"; Date)
         {
             Caption = 'Receipt Date';
+            ToolTip = 'Specifies the Receipt Date.';
         }
         field(200; Quantity; Decimal)
         {
             BlankZero = true;
             Caption = 'Quantity';
             DecimalPlaces = 0 : 2;
+            ToolTip = 'Specifies the Quantity.';
         }
         field(201; "Outstanding Quantity"; Decimal)
         {
@@ -185,12 +214,14 @@ table 5407540 "BET FN Transfer Order Stats"
             Caption = 'Outstanding Quantity';
             DecimalPlaces = 0 : 2;
             Editable = false;
+            ToolTip = 'Specifies the Outstanding Quantity.';
         }
         field(202; "Quantity Shipped"; Decimal)
         {
             BlankZero = true;
             Caption = 'Quantity Shipped';
             DecimalPlaces = 0 : 2;
+            ToolTip = 'Specifies the Shipped Quantity.';
         }
         field(203; "Quantity Received"; Decimal)
         {
@@ -198,18 +229,21 @@ table 5407540 "BET FN Transfer Order Stats"
             Caption = 'Quantity Received';
             DecimalPlaces = 0 : 2;
             Editable = false;
+            ToolTip = 'Specifies the received quantity.';
         }
         field(204; "Quantity in Whs. Shipment"; Decimal)
         {
             BlankZero = true;
             Caption = 'Quantity in Whs. Shipment';
             DecimalPlaces = 0 : 2;
+            ToolTip = 'Specifies the Quantity in Warehouse Shipment.';
         }
         field(205; "Quantity in Whs. Receipt"; Decimal)
         {
             BlankZero = true;
             Caption = 'Quantity in Whs. Shipment';
             DecimalPlaces = 0 : 2;
+            ToolTip = 'Specifies the Quantity in Warehouse Receipts.';
         }
         field(1000; "Document No. Filter"; Code[20])
         {

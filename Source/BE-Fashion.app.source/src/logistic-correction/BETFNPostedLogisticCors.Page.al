@@ -23,31 +23,24 @@ page 5407660 "BET FN Posted Logistic Cors"
             {
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
-                    ToolTip = 'Specifies the Posting Date.';
                 }
                 field("Document Date"; Rec."Document Date")
                 {
-                    ToolTip = 'Specifies the Document Date.';
                 }
                 field("Entry Type"; Rec."Entry Type")
                 {
-                    ToolTip = 'Specifies the Entry Type.';
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -56,7 +49,6 @@ page 5407660 "BET FN Posted Logistic Cors"
                 }
                 field("Creation Time"; Rec."Creation Time")
                 {
-                    ToolTip = 'Specifies the Creation Time.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -82,40 +74,31 @@ page 5407660 "BET FN Posted Logistic Cors"
                 }
                 field("Reason Code"; Rec."Reason Code")
                 {
-                    ToolTip = 'Specifies the Reason Code.';
                 }
                 field("Gen. Bus. Posting Group"; Rec."Gen. Bus. Posting Group")
                 {
-                    ToolTip = 'Specifies the General Business Posting Group.';
                 }
                 field("Source Document No."; Rec."Source Document No.")
                 {
-                    ToolTip = 'Specifies the Source Document No.';
                 }
                 field("Source No. Series"; Rec."Source No. Series")
                 {
-                    ToolTip = 'Specifies the Source No. Series.';
                 }
                 field("Posted Date"; Rec."Posted Date")
                 {
-                    ToolTip = 'Specifies the Posting Date.';
                 }
                 field("Posted Time"; Rec."Posted Time")
                 {
-                    ToolTip = 'Specifies the Posting Time.';
                     Visible = false;
                 }
                 field("Posted by User"; Rec."Posted by User")
                 {
-                    ToolTip = 'Specifies the posting user.';
                 }
                 field("Qty. Positive Adjustment"; Rec."Qty. Positive Adjustment")
                 {
-                    ToolTip = 'Specifies the positive adjustment quantity.';
                 }
                 field("Qty. Negative Adjustment"; Rec."Qty. Negative Adjustment")
                 {
-                    ToolTip = 'Specifies the negative adjustment quantity .';
                 }
             }
         }

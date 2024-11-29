@@ -17,7 +17,7 @@ table 5594101 "BET FN Pull Back Item Colour"
         {
             Caption = 'Item No.';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the Item No..';
             trigger OnValidate()
             var
                 PullBackHeader: Record "BET FN Pull Back Header";
@@ -45,11 +45,12 @@ table 5594101 "BET FN Pull Back Item Colour"
             Caption = 'Colour Code';
             NotBlank = true;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour Code.';
         }
         field(10; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
-
+            ToolTip = 'Specifies the Item No. 2.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;
@@ -83,6 +84,7 @@ table 5594101 "BET FN Pull Back Item Colour"
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Description.';
         }
         field(12; "Colour Text"; Text[50])
         {
@@ -91,12 +93,14 @@ table 5594101 "BET FN Pull Back Item Colour"
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Text.';
         }
         field(110; "Vendor No."; Code[20])
         {
             Caption = 'Vendor No.';
             TableRelation = Vendor;
             ValidateTableRelation = true;
+            ToolTip = 'Specifies the Vendor No.';
         }
         field(111; "Vendor Name"; Text[100])
         {
@@ -104,11 +108,12 @@ table 5594101 "BET FN Pull Back Item Colour"
             CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Vendor No.';
         }
         field(120; "Vendor Item No."; Text[50])
         {
             Caption = 'Vendor Item No.';
-
+            ToolTip = 'Specifies the Vendor Item No.';
             trigger OnValidate()
             var
                 Item: Record Item;

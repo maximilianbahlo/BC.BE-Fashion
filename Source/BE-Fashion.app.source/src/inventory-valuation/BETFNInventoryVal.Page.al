@@ -22,8 +22,6 @@ page 5594081 "BET FN Inventory Val."
                 field(No; Rec."No.")
                 {
                     Importance = Promoted;
-                    ToolTip = 'Specifies the No.';
-
                     trigger OnAssistEdit()
                     begin
                         if Rec.AssistEdit() then
@@ -33,18 +31,14 @@ page 5594081 "BET FN Inventory Val."
                 field(Description; Rec.Description)
                 {
                     Importance = Promoted;
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Status; Rec.Status)
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Status.';
                 }
                 field(AgingType; Rec."Aging Type")
                 {
                     Importance = Promoted;
-                    ToolTip = 'Specifies the Aging Type.';
-
                     trigger OnValidate()
                     begin
                         CurrPage.Update();
@@ -52,25 +46,20 @@ page 5594081 "BET FN Inventory Val."
                 }
                 field(ReferenceDate; Rec."Reference Date")
                 {
-                    ToolTip = 'Specifies the Reference Date.';
                 }
                 field(ReferenceSeason; Rec."Reference Season")
                 {
                     Editable = Rec."Aging Type" = Rec."Aging Type"::Season;
-                    ToolTip = 'Specifies the Reference Season.';
                 }
                 field(InitialDepreciation; Rec."Initial Depreciation")
                 {
                     Importance = Additional;
-                    ToolTip = 'Initializing the inventory valuation for old items, outside of the inventory valuation levels.';
                 }
                 field(CreationDate; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                 }
                 field(CreatedBy; Rec."Created by")
                 {
-                    ToolTip = 'Specifies the Created by.';
                 }
             }
             group("Filter")
@@ -78,19 +67,15 @@ page 5594081 "BET FN Inventory Val."
                 Caption = 'Filter';
                 field(LocationGroupCode; Rec."Location Group Code")
                 {
-                    ToolTip = 'Specifies the Location Group Code.';
                 }
                 field(LocationFilter; Rec."Location Filter")
                 {
-                    ToolTip = 'Specifies the Location Filter.';
                 }
                 field(ItemNoFilter; Rec."Item No. Filter")
                 {
-                    ToolTip = 'Specifies the Item No. Filter.';
                 }
                 field(InventoryPostingGroupFilter; Rec."Inventory Posting Group Filter")
                 {
-                    ToolTip = 'Specifies the Inventory Posting Group Filter.';
                 }
             }
             part(Control5079228; "BET FN Inventory Val. Sub")
@@ -105,36 +90,29 @@ page 5594081 "BET FN Inventory Val."
                 {
                     field(PostingDateRevaluation; Rec."Posting Date Revaluation")
                     {
-                        ToolTip = 'Specifies the Posting Date Revaluation.';
                     }
                     field(PostedByDate; Rec."Posted by Date")
                     {
                         Editable = false;
-                        ToolTip = 'Specifies the Posted by Date.';
                     }
                     field(GenBusPostingGroup; Rec."Gen. Bus. Posting Group")
                     {
-                        ToolTip = 'Specifies the Gen. Bus. Posting Group.';
                     }
                     field(JournalTemplateName; Rec."Journal Template Name")
                     {
                         Editable = false;
-                        ToolTip = 'Specifies the Journal Template Name.';
                     }
                     field(JournalBatchName; Rec."Journal Batch Name")
                     {
                         Editable = false;
-                        ToolTip = 'Specifies the Journal Batch Name.';
                     }
                     field(JournalCreated; Rec."Journal Created")
                     {
                         Editable = false;
-                        ToolTip = 'Specifies the Journal Created.';
                     }
                     field(RevaluationPosted; Rec."Revaluation Posted")
                     {
                         Editable = false;
-                        ToolTip = 'Specifies the Revaluation Posted.';
                     }
                 }
                 group(Journal)
@@ -142,11 +120,9 @@ page 5594081 "BET FN Inventory Val."
                     Caption = 'Journal';
                     field(InventoryValueCalculated; Rec."Inventory Value (Calculated)")
                     {
-                        ToolTip = 'Specifies the Inventory Value (Calculated).';
                     }
                     field(InventoryValueRevalued; Rec."Inventory Value (Revalued)")
                     {
-                        ToolTip = 'Specifies the Inventory Value (Revalued).';
                     }
                 }
                 group(Entries)
@@ -154,15 +130,12 @@ page 5594081 "BET FN Inventory Val."
                     Caption = 'Entries';
                     field(TotalRevaluationQuantity; Rec."Total Revaluation Quantity")
                     {
-                        ToolTip = 'Specifies the Total Revaluation Quantity.';
                     }
                     field(TotalRevaluationAmount; Rec."Total Revaluation Amount")
                     {
-                        ToolTip = 'Specifies the Total Revaluation Amount.';
                     }
                     field(TotalNewCostAmount; Rec."Total New Cost Amount")
                     {
-                        ToolTip = 'Specifies the Total New Cost Amount.';
                     }
                 }
             }

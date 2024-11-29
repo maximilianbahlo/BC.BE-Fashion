@@ -20,16 +20,13 @@ page 5232535 "BET FN Season Colours"
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ToolTip = 'Specifies the Colour Code.';
                 }
                 field("Season Code"; Rec."Season Code")
                 {
-                    ToolTip = 'Specifies the Season Code.';
                 }
             }
         }

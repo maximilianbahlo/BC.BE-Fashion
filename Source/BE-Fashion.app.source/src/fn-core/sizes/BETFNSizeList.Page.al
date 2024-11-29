@@ -27,15 +27,12 @@ page 5079204 "BET FN Size List"
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Sequence; Rec.Sequence)
                 {
-                    ToolTip = 'Specifies the Sequence.';
                 }
                 field("Transfer To Cash Reg."; Rec."Transfer To Cash Reg.")
                 {
-                    ToolTip = 'Specifies if size is transfered to Cash Register.';
                 }
             }
         }

@@ -20,15 +20,12 @@ page 5407546 "BET FN Notification Tmplt Crd"
             {
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("No. of Receipents"; Rec."No. of Receipents")
                 {
-                    ToolTip = 'Specifies the number of Receipents.';
                     Importance = Additional;
                 }
             }

@@ -60,7 +60,6 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 ShowCaption = false;
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field(Control5079211; Rec."Phys. Inventory Date")
                 {
@@ -68,13 +67,11 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 }
                 field("Phys. Inventory Date Precision"; Rec."Phys. Inventory Date Precision")
                 {
-                    ToolTip = 'Specifies the Phys. Inventory Date Precision.';
                     Editable = true;
                     Visible = true;
                 }
                 field("Phys. Inventory Type"; Rec."Phys. Inventory Type")
                 {
-                    ToolTip = 'Specifies the Phys. Inventory Type.';
                 }
                 field("Qty. Exp."; QtyExpected_G)
                 {
@@ -102,8 +99,6 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 }
                 field("Phys. Inventory Date Confirmed"; Rec."Phys. Inventory Date Confirmed")
                 {
-                    ToolTip = 'Specifies if the Phys. Inventory Date is confirmed.';
-
                     trigger OnValidate()
                     begin
                         Rec.TestField("Journal Created", false);
@@ -111,28 +106,23 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 }
                 field("Journal Created"; Rec."Journal Created")
                 {
-                    ToolTip = 'Specifies if the Journal was created.';
                     Caption = 'Doc. Created';
                     Editable = false;
                 }
                 field("Not Finish Recording exists"; Rec."Not Finish Recording exists")
                 {
-                    ToolTip = 'Specifies if unfinished recordings are existing.';
                 }
                 field("Phys. Inventory Checked"; Rec."Phys. Inventory Checked")
                 {
-                    ToolTip = 'Specifies if the Phys. Inventory is checked.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Phys. Inventory Posted"; Rec."Phys. Inventory Posted")
                 {
-                    ToolTip = 'Specifies if the Phys. Inventory is Posted.';
                     Visible = false;
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the Document No.';
                     Editable = false;
                 }
             }

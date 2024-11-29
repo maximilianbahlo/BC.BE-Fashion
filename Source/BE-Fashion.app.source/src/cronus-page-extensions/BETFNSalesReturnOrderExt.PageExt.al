@@ -11,7 +11,6 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
             field("BET FN Return Type"; Rec."BET FN Return Type")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the type of the return order.';
             }
         }
         addbefore(Status)
@@ -19,18 +18,15 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
             field("BET FN Return Registered"; Rec."BET FN Return Registered")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the return order was registered.';
                 Editable = false;
             }
             field("BET FN Return Refused"; Rec."BET FN Return Refused")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the return was refused.';
             }
             field("BET FN Retrieval Arranged"; Rec."BET FN Retrieval Arranged")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if a retrieval of the return was arranged.';
             }
         }
         addafter(Status)

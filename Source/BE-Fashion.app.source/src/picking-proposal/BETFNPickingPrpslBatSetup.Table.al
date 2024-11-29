@@ -17,10 +17,12 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
         {
             Caption = 'Code';
             NotBlank = true;
+            ToolTip = 'Specifies the Code.';
         }
         field(5; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(10; "Order Type (variable) Filter"; Text[50])
         {
@@ -29,11 +31,12 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Order Type (variable) Filter.';
         }
         field(11; "Shipment Date Formula"; DateFormula)
         {
             Caption = 'Shipment Date Formula';
-
+            ToolTip = 'Specifies the Shipment Date Formula.';
         }
         field(12; "Location Filter"; Text[50])
         {
@@ -42,6 +45,7 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Location Filter.';
         }
         field(13; "Sell-to Customer Filter"; Text[50])
         {
@@ -50,6 +54,7 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Sell-to Customer Filter.';
         }
         field(14; "Customer Group Filter"; Text[50])
         {
@@ -58,6 +63,7 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Customer Group Filter.';
         }
         field(15; "Salesperson Code Filter"; Text[50])
         {
@@ -66,6 +72,7 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Salesperson Code Filter.';
         }
         field(16; "Shipping Agent Code Filter"; Text[50])
         {
@@ -74,6 +81,7 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Shipping Agent Code Filter.';
         }
         field(17; "Shipment Method Filter"; Text[50])
         {
@@ -82,6 +90,7 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Shipment Method Filter.';
         }
         field(18; "Currency Code Filter"; Text[50])
         {
@@ -90,6 +99,7 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Currency Code Filter.';
         }
         field(19; "Ship-to Country Code Filter"; Text[50])
         {
@@ -98,11 +108,12 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Ship-to Country Code Filter.';
         }
         field(20; "Order Priority Filter"; Text[10])
         {
             Caption = 'Order Priority Filter';
-
+            ToolTip = 'Specifies the Order Priority Filter.';
             trigger OnValidate()
             var
                 TestInt_L: Integer;
@@ -126,7 +137,7 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
             InitValue = Daily;
             OptionCaption = 'Daily,Weekly,Decade,Monthly';
             OptionMembers = Daily,Weekly,Decade,Monthly;
-
+            ToolTip = 'Specifies the Interval.';
             trigger OnValidate()
             begin
                 CalcDates(Rec, WorkDate(), NextDocumentDate);
@@ -137,7 +148,7 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
             Caption = 'Spezial Day';
             OptionCaption = '1.,2.,3.,4.,5.,6.,7.,8.,9.,10.,11.,12.,13.,14.,15.,16.,17.,18.,19.,20.,21.,22.,23.,24.,25.,26.,27.,28.,29.,30.,31.';
             OptionMembers = "1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31";
-
+            ToolTip = 'Specifies the Special Day.';
             trigger OnValidate()
             begin
                 CalcDates(Rec, WorkDate(), NextDocumentDate);
@@ -148,7 +159,7 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
             Caption = 'Monthly Interval';
             OptionCaption = 'First Day,Last Day,Special Day,Mid and end of month';
             OptionMembers = "First Day","Last Day","Special Day",MidEndMonth;
-
+            ToolTip = 'Specifies the Monthly Interval.';
             trigger OnValidate()
             begin
                 CalcDates(Rec, WorkDate(), NextDocumentDate);
@@ -158,11 +169,12 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
         {
             Caption = 'Next Document Date';
             Editable = false;
+            ToolTip = 'Specifies the NextDocumentDate.';
         }
         field(104; Monday; Boolean)
         {
             Caption = 'Monday';
-
+            ToolTip = 'Specifies the Monday.';
             trigger OnValidate()
             begin
                 CalcDates(Rec, WorkDate(), NextDocumentDate);
@@ -171,7 +183,7 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
         field(105; Tuesday; Boolean)
         {
             Caption = 'Tuesday';
-
+            ToolTip = 'Specifies the Tuesday.';
             trigger OnValidate()
             begin
                 CalcDates(Rec, WorkDate(), NextDocumentDate);
@@ -180,7 +192,7 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
         field(106; Wednesday; Boolean)
         {
             Caption = 'Wednesday';
-
+            ToolTip = 'Specifies the Wednesday.';
             trigger OnValidate()
             begin
                 CalcDates(Rec, WorkDate(), NextDocumentDate);
@@ -189,7 +201,7 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
         field(107; Thursday; Boolean)
         {
             Caption = 'Thursday';
-
+            ToolTip = 'Specifies the Thursday.';
             trigger OnValidate()
             begin
                 CalcDates(Rec, WorkDate(), NextDocumentDate);
@@ -198,7 +210,7 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
         field(108; Friday; Boolean)
         {
             Caption = 'Friday';
-
+            ToolTip = 'Specifies the Friday.';
             trigger OnValidate()
             begin
                 CalcDates(Rec, WorkDate(), NextDocumentDate);
@@ -207,7 +219,7 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
         field(109; Saturday; Boolean)
         {
             Caption = 'Saturday';
-
+            ToolTip = 'Specifies the Saturday.';
             trigger OnValidate()
             begin
                 CalcDates(Rec, WorkDate(), NextDocumentDate);
@@ -216,7 +228,7 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
         field(110; Sunday; Boolean)
         {
             Caption = 'Sunday';
-
+            ToolTip = 'Specifies the Sunday.';
             trigger OnValidate()
             begin
                 CalcDates(Rec, WorkDate(), NextDocumentDate);
@@ -235,11 +247,12 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
             Caption = 'Create Whse.Ship for till %';
             MaxValue = 100;
             MinValue = 0;
+            ToolTip = 'Specifies if create Whse.Ship for till %.';
         }
         field(120; Active; Boolean)
         {
             Caption = 'Active';
-
+            ToolTip = 'Specifies the Active.';
             trigger OnValidate()
             begin
                 CalcDates(Rec, WorkDate(), NextDocumentDate);
@@ -250,16 +263,19 @@ table 5407839 "BET FN Picking Prpsl Bat Setup"
             Caption = 'Processing Type';
             OptionCaption = 'Allocation Proposal,Alloc. Prop.  Create Whse. Shipments';
             OptionMembers = "Allocation Proposal","Alloc. Prop. and Create Whse. Shipments";
+            ToolTip = 'Specifies the Processing Type.';
         }
         field(122; Sequence; Integer)
         {
 
             Caption = 'Sequence';
             MinValue = 0;
+            ToolTip = 'Specifies the Sequence.';
         }
         field(200; "Last Executing"; DateTime)
         {
             Caption = 'Last executing';
+            ToolTip = 'Specifies the Last Executing.';
         }
     }
 

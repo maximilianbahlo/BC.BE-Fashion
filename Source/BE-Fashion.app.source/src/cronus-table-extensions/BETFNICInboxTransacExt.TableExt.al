@@ -17,18 +17,21 @@ tableextension 5079203 "BET FN IC Inbox Transac Ext" extends "IC Inbox Transacti
             DataClassification = CustomerContent;
             Caption = 'Error';
             Editable = false;
+            ToolTip = 'Specifies if the IC Inbox Transaction has an Error.';
         }
         field(5232601; "BET FN Error Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Error Date';
             Editable = false;
+            ToolTip = 'Specifies the Error Date.';
         }
         field(5232602; "BET FN Error Time"; Time)
         {
             DataClassification = CustomerContent;
             Caption = 'Error Time';
             Editable = false;
+            ToolTip = 'Specifies the Error Time.';
         }
         field(5232603; "BET FN Warehouse Receipt No"; Code[20])
         {
@@ -51,6 +54,7 @@ tableextension 5079203 "BET FN IC Inbox Transac Ext" extends "IC Inbox Transacti
             DataClassification = CustomerContent;
             Caption = 'Park';
             Editable = false;
+            ToolTip = 'Specifies if the IC Inbox Transaction is suspended.';
         }
         field(5232607; "BET FN Delete Purchase Ord No"; Code[20])
         {
@@ -61,6 +65,7 @@ tableextension 5079203 "BET FN IC Inbox Transac Ext" extends "IC Inbox Transacti
         {
             DataClassification = CustomerContent;
             Caption = 'Reopen Sales Document';
+            ToolTip = 'Specifies that the transaction should only reopen the sales document.';
         }
         field(5232609; "BET FN Delete S. Return O. No."; Code[20])
         {

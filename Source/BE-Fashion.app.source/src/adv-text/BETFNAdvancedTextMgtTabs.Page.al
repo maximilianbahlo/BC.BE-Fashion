@@ -18,7 +18,6 @@ page 5232640 "BET FN Advanced Text Mgt Tabs"
             {
                 field("Table No."; Rec."Table No.")
                 {
-                    ToolTip = 'Specifies the Table No.';
                 }
                 field(TableCaption; TableCaption_G)
                 {
@@ -29,15 +28,12 @@ page 5232640 "BET FN Advanced Text Mgt Tabs"
                 }
                 field(Sale; Rec.Sale)
                 {
-                    ToolTip = 'Specifies the Sale.';
                 }
                 field(Purchase; Rec.Purchase)
                 {
-                    ToolTip = 'Specifies the Purchase.';
                 }
                 field(Service; Rec.Service)
                 {
-                    ToolTip = 'Specifies the Service.';
                 }
             }
         }

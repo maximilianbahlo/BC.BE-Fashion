@@ -16,20 +16,24 @@ table 5232661 "BET FN RECADV Diff IN Qty Cse"
         field(1; "Code"; Code[10])
         {
             Caption = 'Code';
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "Reason Code"; Code[10])
         {
             Caption = 'Reason Code';
             TableRelation = "BET FN RECADV Diff IN Qty Rsn";
+            ToolTip = 'Specifies the Reason Code.';
         }
         field(4; Type; Code[10])
         {
             Caption = 'Type';
             TableRelation = "BET FN RECADV Diff IN Qty Typ";
+            ToolTip = 'Specifies the Type.';
         }
         field(5; "Reason Description"; Text[50])
         {
@@ -38,6 +42,7 @@ table 5232661 "BET FN RECADV Diff IN Qty Cse"
             Caption = 'Reason Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Reason Description.';
         }
         field(6; "Type Description"; Text[50])
         {
@@ -46,6 +51,7 @@ table 5232661 "BET FN RECADV Diff IN Qty Cse"
             Caption = 'Type Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Type Description.';
         }
     }
 

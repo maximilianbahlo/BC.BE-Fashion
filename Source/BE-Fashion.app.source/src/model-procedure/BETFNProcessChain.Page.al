@@ -24,18 +24,15 @@ page 5232647 "BET FN Process Chain"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ToolTip = 'Specifies the No.';
                         Importance = Promoted;
                     }
                     field("Item No."; Rec."Item No.")
                     {
-                        ToolTip = 'Specifies the Item No.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field("Assigned Order No."; Rec."Assigned Order No.")
                     {
-                        ToolTip = 'Specifies the Assigned Order No.';
                         Editable = false;
                         Importance = Promoted;
                     }
@@ -45,12 +42,10 @@ page 5232647 "BET FN Process Chain"
                     ShowCaption = false;
                     field("Procedure Template PDM"; Rec."Procedure Template PDM")
                     {
-                        ToolTip = 'Specifies the Procedure Template PDM.';
                         Importance = Promoted;
                     }
                     field("Procedure Template Shipment"; Rec."Procedure Template Shipment")
                     {
-                        ToolTip = 'Specifies the Procedure Template Shipment.';
                         Importance = Promoted;
                     }
                 }

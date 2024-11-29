@@ -19,15 +19,12 @@ page 5232674 "BET FN Quality Check Types"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("No. of Criterias"; Rec."No. of Criterias")
                 {
-                    ToolTip = 'Specifies the number of Criterias.';
                 }
             }
         }

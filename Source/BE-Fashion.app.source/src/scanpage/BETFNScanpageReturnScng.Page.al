@@ -145,7 +145,6 @@ page 5407510 "BET FN Scanpage Return Scng"
                     }
                     field(Weight; PackageHeader_GT.Weight)
                     {
-                        ToolTip = 'Specifies the Weight.';
                         BlankZero = true;
                         Caption = 'Package Weight';
                         DecimalPlaces = 0 : 2;
@@ -177,19 +176,16 @@ page 5407510 "BET FN Scanpage Return Scng"
                     }
                     field("Colour_GT.Code"; Colour_GT.Code)
                     {
-                        ToolTip = 'Specifies the Colour Code.';
                         Caption = 'Colour Code';
                         Editable = false;
                     }
                     field("Colour_GT.Description"; Colour_GT.Description)
                     {
-                        ToolTip = 'Specifies the Colour Description.';
                         Caption = 'Colour Description';
                         Editable = false;
                     }
                     field("Size_GT.Code"; Size_GT.Code)
                     {
-                        ToolTip = 'Specifies the Size.';
                         Caption = 'Size Code';
                         Editable = false;
                     }

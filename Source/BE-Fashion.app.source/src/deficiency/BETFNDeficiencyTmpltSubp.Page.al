@@ -21,32 +21,26 @@ page 5594094 "BET FN Deficiency Tmplt Subp"
                 ShowCaption = false;
                 field(Type; Rec.Type)
                 {
-                    ToolTip = 'Specifies the Type.';
                 }
                 field("Task No."; Rec."Task No.")
                 {
-                    ToolTip = 'Specifies the Task No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                     Style = Strong;
                     StyleExpr = DescriptionEmphasize;
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ToolTip = 'Specifies the Description 2.';
                     Style = Strong;
                     StyleExpr = DescriptionEnglEmphasize;
                 }
                 field("Base Quantity"; Rec."Base Quantity")
                 {
-                    ToolTip = 'Specifies the Base Quantity.';
                     HideValue = BaseQuantityHideValue;
                 }
                 field("Unit Price (LCY)"; Rec."Unit Price (LCY)")
                 {
-                    ToolTip = 'Specifies the Unit Price (LCY).';
                     HideValue = UnitPriceLCYHideValue;
                 }
             }

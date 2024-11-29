@@ -22,7 +22,7 @@ table 5079395 "BET FN Keep In Stock Qties"
         {
             Caption = 'Item No.';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the Item No.';
             trigger OnValidate()
             var
                 Item: Record Item;
@@ -35,7 +35,7 @@ table 5079395 "BET FN Keep In Stock Qties"
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Variant Code.';
             trigger OnValidate()
             var
                 ItemVariant: Record "Item Variant";
@@ -51,29 +51,35 @@ table 5079395 "BET FN Keep In Stock Qties"
         {
             Caption = 'Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Lagerortcode.';
         }
         field(4; "Starting Date"; Date)
         {
             Caption = 'Starting Date';
+            ToolTip = 'Specifies the Starting Date.';
         }
         field(5; "Ending Date"; Date)
         {
             Caption = 'Ending Date';
+            ToolTip = 'Specifies the Ending Date.';
         }
         field(10; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(11; Size; Code[10])
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(12; Colour; Code[35])
         {
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(13; "Colour Desription"; Text[50])
         {
@@ -83,12 +89,14 @@ table 5079395 "BET FN Keep In Stock Qties"
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(50; "Keep in Stock Quantity"; Decimal)
         {
             BlankZero = true;
             Caption = 'Keep in Stock Quantity';
             DecimalPlaces = 0 : 3;
+            ToolTip = 'Specifies the Keep in Stock Quantity.';
         }
         field(59; "Unit of Measure"; Code[10])
         {

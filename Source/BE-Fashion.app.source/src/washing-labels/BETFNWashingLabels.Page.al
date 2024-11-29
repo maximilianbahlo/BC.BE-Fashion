@@ -25,47 +25,37 @@ page 5079344 "BET FN Washing Labels"
 
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Picture; Rec."Picture Media")
                 {
-                    ToolTip = 'Specifies the Picture.';
                 }
                 field("Washing Type"; Rec."Washing Type")
                 {
-                    ToolTip = 'Specifies the Washing Type.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Long Text"; Rec."Long Text")
                 {
-                    ToolTip = 'Specifies the Long Text.';
                 }
                 field("Picture Text"; Rec."Picture Text")
                 {
-                    ToolTip = 'Specifies the Picture Text.';
                     Visible = false;
                 }
                 field(Fontsize; Rec.Fontsize)
                 {
-                    ToolTip = 'Specifies the Fontsize.';
                     Visible = false;
                 }
                 field(Width; Rec.Width)
                 {
-                    ToolTip = 'Specifies the Width.';
                     Visible = false;
                 }
                 field(Height; Rec.Height)
                 {
-                    ToolTip = 'Specifies the Height.';
                     Visible = false;
                 }
                 field(Sequence; Rec.Sequence)
                 {
-                    ToolTip = 'Specifies the Sequence.';
                 }
             }
             group(Control1117300002)
@@ -74,7 +64,6 @@ page 5079344 "BET FN Washing Labels"
 
                 field(Picture_big; Rec."Picture Media")
                 {
-                    ToolTip = 'Specifies the Picture.';
                 }
             }
         }

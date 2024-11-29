@@ -19,10 +19,12 @@ table 5594072 "BET FN Value Added Serv. Group"
         {
             Caption = 'Code';
             NotBlank = true;
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
     }
 

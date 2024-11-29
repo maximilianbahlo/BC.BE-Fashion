@@ -89,19 +89,16 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
             {
                 Caption = 'Last Scan (EAN | Quantity)';
                 Editable = false;
-                ToolTip = 'Specifies the last scan value.';
             }
             field(LastScanItem; TempMDEProcess_GTT."Last Scan Text 2")
             {
                 Caption = 'Last Item';
                 Editable = false;
-                ToolTip = 'Specifies the last scan value.';
             }
             field(LastScanQty; TempMDEProcess_GTT."Last Scan Text 3")
             {
                 Caption = 'Quantity Last Item';
                 Editable = false;
-                ToolTip = 'Specifies the last scan value.';
             }
         }
     }

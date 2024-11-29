@@ -23,23 +23,18 @@ page 5079282 "BET FN Main Waregroup"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Division; Rec.Division)
                 {
-                    ToolTip = 'Specifies the Division.';
                 }
                 field("Division Description"; Rec."Division Description")
                 {
-                    ToolTip = 'Specifies the Division Description.';
                 }
                 field("Def. No. Series"; Rec."Def. No. Series")
                 {
-                    ToolTip = 'Specifies the Default No. Series.';
                     Visible = false;
                 }
             }

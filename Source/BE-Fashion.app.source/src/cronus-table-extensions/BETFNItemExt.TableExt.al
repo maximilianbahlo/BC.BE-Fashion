@@ -58,13 +58,14 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             InitValue = EAN;
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
+            ToolTip = 'Specifies the Ident Numbers Type.';
         }
         field(5079230; "BET FN Season"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Season Code';
             TableRelation = "BET FN Season";
-
+            ToolTip = 'Specifies the Season.';
             trigger OnValidate()
             begin
                 OnAfterValidateSeason(Rec);
@@ -75,6 +76,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             DataClassification = CustomerContent;
             Caption = 'Sales Zone Code';
             TableRelation = "BET FN Sales Zone";
+            ToolTip = 'Specifies the Sales Zone.';
         }
         field(5079257; "BET FN Season Type"; Option)
         {
@@ -89,7 +91,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             DataClassification = CustomerContent;
             Caption = 'Brand Code';
             TableRelation = "BET FN Brand";
-
+            ToolTip = 'Specifies the Brand.';
             trigger OnValidate()
             begin
                 OnAfterValidateBrand(Rec, xRec, CurrFieldNo);
@@ -101,6 +103,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             DataClassification = CustomerContent;
             Caption = 'Replenishment by';
             Description = 'FN NOS';
+            ToolTip = 'Specifies how the item is Replenished.';
             trigger OnValidate()
             begin
                 OnAfterValidateReplenishmentBy(Rec);
@@ -114,6 +117,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Brand Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Brand Description.';
         }
         field(5079268; "BET FN Collection Description"; Text[50])
         {
@@ -122,6 +126,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Collection Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Collection Description.';
         }
         field(5079280; "BET FN Division"; Code[10])
         {
@@ -129,7 +134,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Divison Code';
             Editable = false;
             TableRelation = "BET FN Division";
-
+            ToolTip = 'Specifies the Division.';
             trigger OnValidate()
             begin
                 OnAfterValidateDivision(Rec);
@@ -141,7 +146,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Main Waregroup Code';
             Editable = false;
             TableRelation = "BET FN Main Waregroup";
-
+            ToolTip = 'Specifies the Main Waregroup.';
             trigger OnValidate()
             begin
                 OnAfterValidateMainWaregroup(Rec, xRec, CurrFieldNo);
@@ -154,6 +159,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Division Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Division Description.';
         }
         field(5079284; "BET FN Main Waregroup Desc"; Text[50])
         {
@@ -162,6 +168,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Main Waregroup Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Main Waregroup Description.';
         }
         field(5079285; "BET FN Item Category Desc"; Text[100])
         {
@@ -170,17 +177,20 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Item Category Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Category Description.';
         }
         field(5079310; "BET FN Label Price LCY"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Label Price (LCY)';
+            ToolTip = 'Specifies the Label Price (LCY).';
         }
         field(5079311; "BET FN Label Type"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Label Type';
             TableRelation = "BET FN Label Type";
+            ToolTip = 'Specifies the Label Type.';
         }
         #region [nos]
         field(5079339; "BET FN NOS Order Limit Qty"; Decimal)
@@ -189,6 +199,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             BlankZero = true;
             Caption = 'NOS Order Limit Quantity';
             MinValue = 0;
+            ToolTip = 'Specifies the "NOS Order Limit Quantity".';
         }
         field(5079340; "BET FN NOS Pick Quantity"; Decimal)
         {
@@ -197,12 +208,13 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'NOS Pick Quantity';
             DecimalPlaces = 0 : 3;
             MinValue = 0;
+            ToolTip = 'Specifies the "NOS Pick Quantity".';
         }
         field(5079341; "BET FN NOS Starting Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'NOS Starting Date';
-
+            ToolTip = 'Specifies the "NOS Starting Date".';
             trigger OnValidate()
             begin
                 OnAfterValidateNOSStartingDate(Rec);
@@ -212,7 +224,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'NOS Ending Date';
-
+            ToolTip = 'Specifies the "NOS Ending Date".';
             trigger OnValidate()
             begin
                 OnAfterValidateNOSEndingDate(Rec);
@@ -222,7 +234,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'NOS';
-
+            ToolTip = 'Specifies if the Item is a "Never Out of Stock"-Item.';
             trigger OnValidate()
             begin
                 OnAfterValidateNOS(Rec);
@@ -233,6 +245,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Set Item';
+            ToolTip = 'Specifies if the item is a "Set Item".';
         }
         field(5079351; "BET FN FDim1"; Code[20])
         {
@@ -240,7 +253,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             CaptionClass = '12,1,1';
             Caption = 'Fashion Dimension 1 Code';
             TableRelation = "BET FN Fashion Dimension 1";
-
+            ToolTip = 'Specifies the Fashion Dimension 1.';
             trigger OnValidate()
             begin
                 OnAfterValidateFDim1(Rec, xRec, CurrFieldNo);
@@ -252,7 +265,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             CaptionClass = '12,2,1';
             Caption = 'Fashion Dimension 2 Code';
             TableRelation = "BET FN Fashion Dimension 2";
-
+            ToolTip = 'Specifies the Fashion Dimension 2.';
             trigger OnValidate()
             begin
                 OnAfterValidateFDim2(Rec, xRec, CurrFieldNo);
@@ -264,7 +277,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             CaptionClass = '12,3,1';
             Caption = 'Fashion Dimension 3 Code';
             TableRelation = "BET FN Fashion Dimension 3";
-
+            ToolTip = 'Specifies the Fashion Dimension 3.';
             trigger OnValidate()
             begin
                 OnAfterValidateFDim3(Rec, xRec, CurrFieldNo);
@@ -276,7 +289,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             CaptionClass = '12,4,1';
             Caption = 'Fashion Dimension 4 Code';
             TableRelation = "BET FN Fashion Dimension 4";
-
+            ToolTip = 'Specifies the Fashion Dimension 4.';
             trigger OnValidate()
             begin
                 OnAfterValidateFDim4(Rec, xRec, CurrFieldNo);
@@ -288,7 +301,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             CaptionClass = '12,5,1';
             Caption = 'Fashion Dimension 5 Code';
             TableRelation = "BET FN Fashion Dimension 5";
-
+            ToolTip = 'Specifies the Fashion Dimension 5.';
             trigger OnValidate()
             begin
                 OnAfterValidateFDim5(Rec, xRec, CurrFieldNo);
@@ -300,7 +313,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             CaptionClass = '12,6,1';
             Caption = 'Fashion Dimension 6 Code';
             TableRelation = "BET FN Fashion Dimension 6";
-
+            ToolTip = 'Specifies the Fashion Dimension 6.';
             trigger OnValidate()
             begin
                 OnAfterValidateFDim6(Rec, xRec, CurrFieldNo);
@@ -312,7 +325,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             CaptionClass = '12,7,1';
             Caption = 'Fashion Dimension 7 Code';
             TableRelation = "BET FN Fashion Dimension 7";
-
+            ToolTip = 'Specifies the Fashion Dimension 7.';
             trigger OnValidate()
             begin
                 OnAfterValidateFDim7(Rec, xRec, CurrFieldNo);
@@ -324,7 +337,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             CaptionClass = '12,8,1';
             Caption = 'Fashion Dimension 8 Code';
             TableRelation = "BET FN Fashion Dimension 8";
-
+            ToolTip = 'Specifies the Fashion Dimension 8.';
             trigger OnValidate()
             begin
                 OnAfterValidateFDim8(Rec, xRec, CurrFieldNo);
@@ -336,7 +349,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             CaptionClass = '12,9,1';
             Caption = 'Fashion Dimension 9 Code';
             TableRelation = "BET FN Fashion Dimension 9";
-
+            ToolTip = 'Specifies the Fashion Dimension 9.';
             trigger OnValidate()
             begin
                 OnAfterValidateFDim9(Rec, xRec, CurrFieldNo);
@@ -348,7 +361,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             CaptionClass = '12,10,1';
             Caption = 'Fashion Dimension 10 Code';
             TableRelation = "BET FN Fashion Dimension 10";
-
+            ToolTip = 'Specifies the Fashion Dimension 10.';
             trigger OnValidate()
             begin
                 OnAfterValidateFDim10(Rec, xRec, CurrFieldNo);
@@ -361,6 +374,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Nos. of Size Runs';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Size Runs.';
         }
         field(5079371; "BET FN No Of Colours"; Integer)
         {
@@ -368,6 +382,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Nos. of Colours';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Colours.';
         }
         field(5079372; "BET FN No Of Variants"; Integer)
         {
@@ -376,6 +391,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Nos. of Variants';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Item Variants.';
         }
         field(5079373; "BET FN No Of Lots"; Integer)
         {
@@ -383,6 +399,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Nos. of Lots';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Lots.';
         }
         field(5079374; "BET FN No Of Campaign"; Integer)
         {
@@ -400,6 +417,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Warehouse Value';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Warehouse Value.';
         }
         field(5079376; "BET FN Warehouse Value Sale"; Decimal)
         {
@@ -411,6 +429,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Warehouse Value Sale';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Warehouse Value Sale.';
         }
         field(5079377; "BET FN Quantity Replenished"; Decimal)
         {
@@ -469,6 +488,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Reduction (Expected)';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Expected Reduction.';
         }
         field(5079381; "BET FN Reduction Actual"; Decimal)
         {
@@ -480,6 +500,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Reduction (Actual)';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Actual Reduction.';
         }
         field(5079382; "BET FN Purchase Type"; Option)
         {
@@ -487,7 +508,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Purchase Type';
             OptionCaption = 'Default,Consigned Goods';
             OptionMembers = Default,"Consigned Goods";
-
+            ToolTip = 'Specifies the Purchase Type.';
             trigger OnValidate()
             begin
                 OnAfterValidatePurchaseType(Rec, xRec, CurrFieldNo);
@@ -543,17 +564,19 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Widht';
+            ToolTip = 'Specifies the Width.';
         }
         field(5079401; "BET FN Description 3"; Text[65])
         {
             DataClassification = CustomerContent;
             Caption = 'Description 3';
+            ToolTip = 'Specifies the Description 3.';
         }
         field(5079402; "BET FN Ingredient"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ingredient';
-
+            ToolTip = 'Specifies if the item is an ingredient.';
             trigger OnValidate()
             begin
                 OnAfterValidateIngredient(Rec, xRec, CurrFieldNo);
@@ -564,6 +587,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             DataClassification = CustomerContent;
             Caption = 'Collection';
             TableRelation = "BET FN Collection Header";
+            ToolTip = 'Specifies the Collection.';
         }
         #endregion FN Manufacturing
         #region [edi]
@@ -601,6 +625,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Vendor Name.';
         }
         field(5079444; "BET FN Vendor Item Description"; Text[50])
         {
@@ -612,12 +637,13 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             DataClassification = CustomerContent;
             Caption = 'To Correct';
             Editable = false;
+            ToolTip = 'Specifies if the item is marked for correction.';
         }
         field(5079446; "BET FN Depository Item"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Depository Item';
-
+            ToolTip = 'Specifies if the item is a Depository Item.';
             trigger OnValidate()
             begin
                 OnAfterValidateDepositoryItem(Rec, xRec, CurrFieldNo);
@@ -630,6 +656,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Fashion Dimension 1 Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Fashion Dimension 1 Description.';
         }
         field(5079452; "BET FN FDim2 Description"; Text[50])
         {
@@ -638,6 +665,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Fashion Dimension 2 Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Fashion Dimension 2 Description.';
         }
         field(5079453; "BET FN FDim3 Description"; Text[50])
         {
@@ -646,6 +674,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Fashion Dimension 3 Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Fashion Dimension 3 Description.';
         }
         field(5079454; "BET FN FDim4 Description"; Text[50])
         {
@@ -654,6 +683,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Fashion Dimension 4 Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Fashion Dimension 4 Description.';
         }
         field(5079455; "BET FN FDim5 Description"; Text[50])
         {
@@ -662,6 +692,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Fashion Dimension 5 Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Fashion Dimension 5 Description.';
         }
         field(5079456; "BET FN FDim6 Description"; Text[50])
         {
@@ -670,6 +701,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Fashion Dimension 6 Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Fashion Dimension 6 Description.';
         }
         field(5079457; "BET FN FDim7 Description"; Text[50])
         {
@@ -678,6 +710,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Fashion Dimension 7 Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Fashion Dimension 7 Description.';
         }
         field(5079458; "BET FN FDim8 Description"; Text[50])
         {
@@ -686,6 +719,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Fashion Dimension 8 Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Fashion Dimension 8 Description.';
         }
         field(5079459; "BET FN FDim9 Description"; Text[50])
         {
@@ -694,6 +728,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Fashion Dimension 9 Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Fashion Dimension 9 Description.';
         }
         field(5079460; "BET FN FDim10 Description"; Text[50])
         {
@@ -702,6 +737,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Fashion Dimension 10 Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Fashion Dimension 10 Description.';
         }
         #region FN PDM
         field(5138661; "BET FN Model Status"; Option)
@@ -710,6 +746,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Model Status';
             OptionCaption = 'Sale,Preparation,Production';
             OptionMembers = Sale,Preparation,Production;
+            ToolTip = 'Specifies the Model Status.';
         }
         field(5138662; "BET FN Item Type"; Option)
         {
@@ -717,24 +754,28 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Item Type';
             OptionCaption = 'Purchase,Production,Bundle';
             OptionMembers = Purchase,Production,Bundle;
+            ToolTip = 'Specifies the Item Type.';
         }
         field(5138665; "BET FN Target Group"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Target Group';
             TableRelation = "BET FN Target Group";
+            ToolTip = 'Specifies the Target Group.';
         }
         field(5138666; "BET FN Price Level"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Price Level';
             TableRelation = "BET FN Price Level";
+            ToolTip = 'Specifies the Price Level.';
         }
         field(5138667; "BET FN Main Material"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Main Material';
             TableRelation = "BET FN Material";
+            ToolTip = 'Specifies the Main Material.';
         }
         #region [fashion-documents]
         field(5138670; "BET FN Attachments"; Boolean)
@@ -792,6 +833,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Nos. of Washing Labels';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Washing Labels.';
         }
         field(5138682; "BET FN Price Classification"; Code[10])
         {
@@ -799,6 +841,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Price Classification';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Price Classification.';
         }
         field(5138683; "BET FN Price Class. Text"; Text[30])
         {
@@ -806,6 +849,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'Price Classification Text';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Price Classification Description.';
         }
 
 
@@ -824,7 +868,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             Caption = 'No Check Unit Cost necessary';
             DataClassification = CustomerContent;
-
+            ToolTip = 'Specifies if a check of the Unit Cost is not necessary.';
             trigger OnValidate()
             begin
                 OnAfterValidateNoCheckUnitCostNecessary(Rec, xRec, CurrFieldNo);
@@ -836,6 +880,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'In-Season Item Tracking Active';
             DataClassification = CustomerContent;
             InitValue = true;
+            ToolTip = 'Specifies if the In-Season Item Tracking is active.';
             trigger OnValidate()
             var
                 BETFNInSeasonCtrlgMgt: Codeunit "BET FN In Season Ctrlg Mgt";
@@ -848,6 +893,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             Caption = 'In-Season Show Item Tracking';
             DataClassification = CustomerContent;
             InitValue = true;
+            ToolTip = 'Specifies if the In-Season Item Tracking is shown.';
         }
         #endregion [consignment]
         #region [consignment]
@@ -855,7 +901,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Retail Consignment Type';
-
+            ToolTip = 'Specifies the Retail Consignment Type.';
             trigger OnValidate()
             begin
                 OnAfterValidateRetailConsigmentType(Rec, xRec, CurrFieldNo);
@@ -870,6 +916,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             TableRelation = if ("No." = filter(<> '')) "Item Unit of Measure".Code where("Item No." = field("No."))
             else
             "Unit of Measure";
+            ToolTip = 'Specifies the Providing Unit of Measure.';
         }
         #endregion FN KBS
         field(5079200; "BET FN Qty. on Transfer"; Decimal)

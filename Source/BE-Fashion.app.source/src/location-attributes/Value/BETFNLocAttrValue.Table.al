@@ -24,11 +24,12 @@ table 5079225 "BET FN Loc Attr Value"
             FieldClass = FlowField;
             Editable = false;
             CalcFormula = lookup("BET FN Location Attribute".Name where(ID = field("Attribute ID")));
+            ToolTip = 'Specifies the name of the location attribute.';
         }
         field(4; Value; Text[250])
         {
             Caption = 'Value';
-
+            ToolTip = 'Specifies the value of the location attribute.';
             trigger OnValidate()
             var
                 LocationAttribute: Record "BET FN Location Attribute";
@@ -96,6 +97,7 @@ table 5079225 "BET FN Loc Attr Value"
         field(20; Blocked; Boolean)
         {
             Caption = 'Blocked';
+            ToolTip = 'Specifies that the attribute value cannot be assigned to an location. Locations to which the attribute value is already assigned are not affected.';
         }
     }
 

@@ -13,16 +13,18 @@ table 5138687 "BET FN Property Template Line"
         {
             Caption = 'Code';
             TableRelation = "BET FN Property Template".Code;
+            ToolTip = 'Specifies the Code.';
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            ToolTip = 'Specifies the Line No.';
         }
         field(3; Property; Text[30])
         {
             Caption = 'Property';
             TableRelation = "BET FN Property Definition";
-
+            ToolTip = 'Specifies the Property.';
             trigger OnValidate()
             var
                 ModPropDef_LT: Record "BET FN Property Definition";
@@ -36,17 +38,20 @@ table 5138687 "BET FN Property Template Line"
         field(4; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(5; Type; Option)
         {
             Caption = 'Type';
             OptionCaption = 'Text,Number,Material,Accessoire';
             OptionMembers = Text,Number,Material,Accessoire;
+            ToolTip = 'Specifies the Type.';
         }
         field(7; "Property Group"; Code[20])
         {
             Caption = 'Property Group';
             TableRelation = "BET FN Property Groups";
+            ToolTip = 'Specifies the Property Group.';
         }
         field(8; "Property Class"; Code[10])
         {
@@ -56,6 +61,7 @@ table 5138687 "BET FN Property Template Line"
             Caption = 'Property Class';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Property Class.';
         }
         field(9; "Property Group Description"; Text[30])
         {
@@ -64,6 +70,7 @@ table 5138687 "BET FN Property Template Line"
             Caption = 'Property Group Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Property Group Description.';
         }
         field(10; "Property Group Description 2"; Text[30])
         {
@@ -72,6 +79,7 @@ table 5138687 "BET FN Property Template Line"
             Caption = 'Property Group Description 2';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Property Group Description 2.';
         }
     }
 

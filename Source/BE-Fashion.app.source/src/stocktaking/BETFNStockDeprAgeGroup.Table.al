@@ -15,15 +15,17 @@ table 5079346 "BET FN Stock Depr Age Group"
         field(1; "Code"; Code[10])
         {
             Caption = 'Code';
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "Start Date"; Date)
         {
             Caption = 'Start Date';
-
+            ToolTip = 'Specifies the Start Date.';
             trigger OnValidate()
             begin
                 CheckDate(Rec);
@@ -32,7 +34,7 @@ table 5079346 "BET FN Stock Depr Age Group"
         field(4; "End Date"; Date)
         {
             Caption = 'End Date';
-
+            ToolTip = 'Specifies the End Date.';
             trigger OnValidate()
             var
                 EndingDateMustBeBiggerThanStartingDateErr: Label 'Ending date has to be bigger than Starting Date.';
@@ -47,6 +49,7 @@ table 5079346 "BET FN Stock Depr Age Group"
         field(5; "Depreciation %"; Decimal)
         {
             Caption = 'Depreciation %';
+            ToolTip = 'Specifies the Depreciation %.';
         }
     }
 

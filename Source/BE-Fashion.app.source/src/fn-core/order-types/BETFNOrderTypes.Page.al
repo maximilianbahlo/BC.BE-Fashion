@@ -22,23 +22,18 @@ page 5079370 "BET FN Order Types"
                 ShowCaption = false;
                 field(Type; Rec.Type)
                 {
-                    ToolTip = 'Specifies the Type.';
                 }
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Check Availability"; Rec."Check Availability")
                 {
-                    ToolTip = 'Specifies if the item availability will be for sales orders with this order type.';
                 }
                 field("Check Season Colours"; Rec."Check Season Colours")
                 {
-                    ToolTip = 'Specifies if Season Colours are checked.';
                 }
             }
         }

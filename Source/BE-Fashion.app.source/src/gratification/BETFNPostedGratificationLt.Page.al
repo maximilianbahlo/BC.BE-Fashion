@@ -25,23 +25,18 @@ page 5232703 "BET FN Posted Gratification Lt"
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
-                    ToolTip = 'Specifies the Posting Date.';
                 }
                 field("Calculated Grat. Amount (LCY)"; Rec."Calculated Grat. Amount (LCY)")
                 {
-                    ToolTip = 'Specifies the Calculated Grat. Amount (LCY).';
                 }
             }
         }

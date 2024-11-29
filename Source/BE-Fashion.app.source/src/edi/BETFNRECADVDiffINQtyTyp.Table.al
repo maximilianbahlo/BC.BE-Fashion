@@ -16,10 +16,12 @@ table 5232665 "BET FN RECADV Diff IN Qty Typ"
         field(1; "Code"; Code[10])
         {
             Caption = 'Code';
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
     }
 

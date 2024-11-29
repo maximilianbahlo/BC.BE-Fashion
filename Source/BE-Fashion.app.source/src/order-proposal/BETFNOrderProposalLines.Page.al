@@ -24,105 +24,80 @@ page 5232711 "BET FN Order Proposal Lines"
             {
                 field("Order Proposal No."; Rec."Order Proposal No.")
                 {
-                    ToolTip = 'Specifies the Order Proposal No.';
                     Visible = false;
                 }
                 field("Line No."; Rec."Line No.")
                 {
-                    ToolTip = 'Specifies the Line No.';
                     Visible = false;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ToolTip = 'Specifies the Vendor Name.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
-                    ToolTip = 'Specifies the Item No. 2.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ToolTip = 'Specifies the Description 2.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ToolTip = 'Specifies the Variant Code.';
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ToolTip = 'Specifies the Item Category Code.';
                 }
                 field("Inventory Quantity"; Rec."Inventory Quantity")
                 {
-                    ToolTip = 'Specifies the Inventory Quantity.';
                 }
                 field("Outs. Qty. Sales Order (Base)"; Rec."Outs. Qty. Sales Order (Base)")
                 {
-                    ToolTip = 'Specifies the Outstanding Quantity in Sales Orders (Base).';
                 }
                 field("Outs. Qty. Purch. Order (Base)"; Rec."Outs. Qty. Purch. Order (Base)")
                 {
-                    ToolTip = 'Specifies the Outstanding Quantity in Purchase Orders (Base).';
                 }
                 field("Outs. Qty. Advice (Base)"; Rec."Outs. Qty. Advice (Base)")
                 {
-                    ToolTip = 'Specifies the Outstanding Quantity in Advices (Base).';
                 }
                 field("Outs. Qty. To Provide (Base)"; Rec."Outs. Qty. To Provide (Base)")
                 {
-                    ToolTip = 'Specifies the Outstanding Quantity To Provide (Base).';
                 }
                 field("Balance (Base)"; Rec."Balance (Base)")
                 {
-                    ToolTip = 'Specifies the Balance (Base).';
                 }
                 field("Replenishment Qty."; Rec."Replenishment Qty.")
                 {
-                    ToolTip = 'Specifies the Replenishment Quantity.';
                 }
                 field("Create Replenishment"; Rec."Create Replenishment")
                 {
-                    ToolTip = 'Specifies if a Replenishment will be created.';
                 }
                 field("Replenishment Created"; Rec."Replenishment Created")
                 {
-                    ToolTip = 'Specifies if a Replenishment is Created.';
                 }
                 field("Replenishment No."; Rec."Replenishment No.")
                 {
-                    ToolTip = 'Specifies the Replenishment No.';
                 }
             }
         }

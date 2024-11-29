@@ -18,12 +18,14 @@ table 5138709 "BET FN Collection Line"
         {
             Caption = 'Collection';
             TableRelation = "BET FN Collection Header";
+            ToolTip = 'Specifies the Collection No.';
         }
         field(2; "Source Typ"; Option)
         {
             Caption = 'Source Typ';
             OptionCaption = 'Division,Main Waregroup,Item Category';
             OptionMembers = Abteilung,Haupwarengruppe,Warengruppe;
+            ToolTip = 'Specifies the Source Typ.';
         }
         field(3; "Source Code"; Code[20])
         {
@@ -33,7 +35,7 @@ table 5138709 "BET FN Collection Line"
             if ("Source Typ" = const(Haupwarengruppe)) "BET FN Main Waregroup"
             else
             if ("Source Typ" = const(Warengruppe)) "Item Category";
-
+            ToolTip = 'Specifies the Source Code.';
             trigger OnValidate()
             var
                 Divis_LT: Record "BET FN Division";
@@ -65,11 +67,12 @@ table 5138709 "BET FN Collection Line"
         field(4; "Source Description"; Text[100])
         {
             Caption = 'Source Description';
+            ToolTip = 'Specifies the Source Description.';
         }
         field(6; "Unit Cost"; Decimal)
         {
             Caption = 'Unit Cost';
-
+            ToolTip = 'Specifies the Unit Cost.';
             trigger OnValidate()
             begin
                 if "Unit Price" <> 0 then
@@ -81,7 +84,7 @@ table 5138709 "BET FN Collection Line"
         field(7; "Unit Price"; Decimal)
         {
             Caption = 'Unit Price';
-
+            ToolTip = 'Specifies the Unit Price.';
             trigger OnValidate()
             begin
                 if "Unit Price" <> 0 then
@@ -95,11 +98,12 @@ table 5138709 "BET FN Collection Line"
         field(8; "Gross Sales Price"; Decimal)
         {
             Caption = 'Retail Price';
+            ToolTip = 'Specifies the Gross Sales Price.';
         }
         field(9; "Profit %"; Decimal)
         {
             Caption = 'Profit %';
-
+            ToolTip = 'Specifies the Profit %.';
             trigger OnValidate()
             begin
                 if "Profit %" <> 0 then
@@ -112,7 +116,7 @@ table 5138709 "BET FN Collection Line"
         {
             Caption = 'Planed Quantity of Sales';
             DecimalPlaces = 0 : 0;
-
+            ToolTip = 'Specifies the Planed Quantity of Sales.';
             trigger OnValidate()
             begin
                 "Planed Turnover" := "Planed Quantity of Sales" * "Unit Price";
@@ -122,11 +126,13 @@ table 5138709 "BET FN Collection Line"
         {
             Caption = 'Planed Turnover';
             Editable = false;
+            ToolTip = 'Specifies the Planed Turnover.';
         }
         field(15; "Buy-from Vendor No."; Code[20])
         {
             Caption = 'Buy-from Vendor No.';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Buy-from Vendor No.';
         }
         field(16; "Buy-from Vendor Name"; Text[100])
         {
@@ -135,21 +141,24 @@ table 5138709 "BET FN Collection Line"
             Caption = 'Buy-from Vendor Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Buy-from Vendor Name.';
         }
         field(20; "Target Group"; Code[10])
         {
             Caption = 'Target Group';
             TableRelation = "BET FN Target Group";
+            ToolTip = 'Specifies the Target Group.';
         }
         field(21; "Price Level"; Code[10])
         {
             Caption = 'Price Level';
             TableRelation = "BET FN Price Level";
+            ToolTip = 'Specifies the Price Level.';
         }
         field(98; "Nos. Items planned"; Integer)
         {
             Caption = 'Nos. Items planned';
-
+            ToolTip = 'Specifies the number of Items planned.';
             trigger OnValidate()
             begin
                 "Nos. Styles" := "Nos. Items planned" * "Nos. Colours per Item planned";
@@ -161,7 +170,7 @@ table 5138709 "BET FN Collection Line"
             InitValue = 1;
             MaxValue = 30;
             MinValue = 1;
-
+            ToolTip = 'Specifies the number of Colours per Item planned.';
             trigger OnValidate()
             begin
                 "Nos. Styles" := "Nos. Items planned" * "Nos. Colours per Item planned";
@@ -181,13 +190,14 @@ table 5138709 "BET FN Collection Line"
         {
             Caption = 'Nos. Styles';
             Editable = false;
+            ToolTip = 'Specifies the number of Styles.';
         }
         field(5079351; FDim1; Code[20])
         {
             CaptionClass = '12,1,1';
             Caption = 'Fashiondimension 1';
             TableRelation = "BET FN Fashion Dimension 1";
-
+            ToolTip = 'Specifies the Fashion Dimension 1.';
             trigger OnLookup()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -220,7 +230,7 @@ table 5138709 "BET FN Collection Line"
             CaptionClass = '12,2,1';
             Caption = 'Fashiondimension 2';
             TableRelation = "BET FN Fashion Dimension 2";
-
+            ToolTip = 'Specifies the Fashion Dimension 2.';
             trigger OnLookup()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -253,7 +263,7 @@ table 5138709 "BET FN Collection Line"
             CaptionClass = '12,3,1';
             Caption = 'Fashiondimension 3';
             TableRelation = "BET FN Fashion Dimension 3";
-
+            ToolTip = 'Specifies the Fashion Dimension 3.';
             trigger OnLookup()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -286,7 +296,7 @@ table 5138709 "BET FN Collection Line"
             CaptionClass = '12,4,1';
             Caption = 'Fashiondimension 4';
             TableRelation = "BET FN Fashion Dimension 4";
-
+            ToolTip = 'Specifies the Fashion Dimension 4.';
             trigger OnLookup()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -319,7 +329,7 @@ table 5138709 "BET FN Collection Line"
             CaptionClass = '12,5,1';
             Caption = 'Fashiondimension 5';
             TableRelation = "BET FN Fashion Dimension 5";
-
+            ToolTip = 'Specifies the Fashion Dimension 5.';
             trigger OnLookup()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -352,7 +362,7 @@ table 5138709 "BET FN Collection Line"
             CaptionClass = '12,6,1';
             Caption = 'Fashiondimension 6';
             TableRelation = "BET FN Fashion Dimension 6";
-
+            ToolTip = 'Specifies the Fashion Dimension 6.';
             trigger OnLookup()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -385,7 +395,7 @@ table 5138709 "BET FN Collection Line"
             CaptionClass = '12,7,1';
             Caption = 'Fashiondimension 7';
             TableRelation = "BET FN Fashion Dimension 7";
-
+            ToolTip = 'Specifies the Fashion Dimension 7.';
             trigger OnLookup()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -418,7 +428,7 @@ table 5138709 "BET FN Collection Line"
             CaptionClass = '12,8,1';
             Caption = 'Fashiondimension 8';
             TableRelation = "BET FN Fashion Dimension 8";
-
+            ToolTip = 'Specifies the Fashion Dimension 8.';
             trigger OnLookup()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -451,7 +461,7 @@ table 5138709 "BET FN Collection Line"
             CaptionClass = '12,9,1';
             Caption = 'Fashiondimension 9';
             TableRelation = "BET FN Fashion Dimension 9";
-
+            ToolTip = 'Specifies the Fashion Dimension 9.';
             trigger OnLookup()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -484,7 +494,7 @@ table 5138709 "BET FN Collection Line"
             CaptionClass = '12,10,1';
             Caption = 'Fashiondimension 10';
             TableRelation = "BET FN Fashion Dimension 10";
-
+            ToolTip = 'Specifies the Fashion Dimension 10.';
             trigger OnLookup()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";

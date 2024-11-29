@@ -30,7 +30,6 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                     }
                     field("Vendor No."; Rec."BET FN Vendor No")
                     {
-                        ToolTip = 'Specifies the Vendor No.';
                         Editable = false;
                     }
                     field("Vendor Shipment No."; WRH_R_G."Vendor Shipment No.")
@@ -40,7 +39,6 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                     }
                     field("Vendor Item No."; Rec."BET FN Vendor Item No")
                     {
-                        ToolTip = 'Specifies the Vendor Item No.';
                         Editable = false;
                         Visible = false;
                         Enabled = false;
@@ -50,7 +48,6 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                     }
                     field("Vendor Item No. 50"; Rec."BET FN Vendor Item No 50")
                     {
-                        ToolTip = 'Specifies the Vendor Item No.';
                         Editable = false;
                     }
                 }
@@ -71,19 +68,16 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                     }
                     field("Size Run"; Rec."BET FN Size Run")
                     {
-                        ToolTip = 'Specifies the Size Run.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field(Colour; Rec."BET FN Colour")
                     {
-                        ToolTip = 'Specifies the Colour.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field("Colour Description"; Rec."BET FN Colour Description")
                     {
-                        ToolTip = 'Specifies the Colour Description.';
                         Editable = false;
                         Importance = Promoted;
                     }

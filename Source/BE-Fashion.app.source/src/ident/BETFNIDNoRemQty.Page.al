@@ -35,15 +35,12 @@ page 5079234 "BET FN ID No Rem Qty"
                 }
                 field(Colour; Rec."BET FN Colour")
                 {
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Size Run"; Rec."BET FN Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec."BET FN Size")
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field("Cost Amount (Actual)"; Rec."Cost Amount (Actual)")
                 {
@@ -55,7 +52,6 @@ page 5079234 "BET FN ID No Rem Qty"
                 }
                 field("Gross Sales Price (LCY)"; Rec."BET FN Gross Sales Price LCY")
                 {
-                    ToolTip = 'Specifies the Gross Sales Price (LCY).';
                 }
             }
         }

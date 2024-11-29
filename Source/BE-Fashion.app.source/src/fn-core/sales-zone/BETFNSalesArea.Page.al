@@ -19,31 +19,24 @@ page 5079389 "BET FN Sales Area"
                 ShowCaption = false;
                 field("Area Code"; Rec."Area Code")
                 {
-                    ToolTip = 'Specifies the Area Code.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Start Date"; Rec."Start Date")
                 {
-                    ToolTip = 'Specifies the Start Date.';
                 }
                 field(Type; Rec.Type)
                 {
-                    ToolTip = 'Specifies the Type.';
                 }
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Area"; Rec.Area)
                 {
-                    ToolTip = 'Specifies the Area.';
                 }
             }
         }

@@ -19,7 +19,7 @@ table 5138666 "BET FN Calculation Header"
         field(1; "No."; Code[20])
         {
             Caption = 'Document No.';
-
+            ToolTip = 'Specifies the Document No.';
             trigger OnValidate()
             begin
                 PDM_Prod_Setup_GT.Get();
@@ -32,12 +32,14 @@ table 5138666 "BET FN Calculation Header"
         field(2; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item where("BET FN Ingredient" = const(false),
                                         "BET FN Item Type" = const(Production));
+            ToolTip = 'Specifies the Item No.';
         }
         field(4; "Item Description"; Text[100])
         {
@@ -46,6 +48,7 @@ table 5138666 "BET FN Calculation Header"
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Description.';
         }
         field(6; "No. Series"; Code[20])
         {
@@ -57,6 +60,7 @@ table 5138666 "BET FN Calculation Header"
         {
             Caption = 'Season Code';
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Season.';
         }
         field(8; "Season Description"; Text[30])
         {
@@ -65,6 +69,7 @@ table 5138666 "BET FN Calculation Header"
             Caption = 'Season Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Season Description.';
         }
         field(9; Status; Option)
         {
@@ -72,7 +77,7 @@ table 5138666 "BET FN Calculation Header"
             OptionCaption = 'Preparation,Active,Finished';
             OptionMembers = Preparation,Active,Finished;
             Editable = false;
-
+            ToolTip = 'Specifies the Status.';
             trigger OnValidate()
             var
                 CalcHeader_LT: Record "BET FN Calculation Header";
@@ -102,7 +107,7 @@ table 5138666 "BET FN Calculation Header"
             Caption = 'Compare Type';
             OptionCaption = ' ,Vendor,Material,Colour,Country,Shipping Method';
             OptionMembers = " ",Vendor,Material,Colour,Country,"Shipping Method";
-
+            ToolTip = 'Specifies the Compare Type.';
             trigger OnValidate()
             begin
                 if "Compare Type" = "Compare Type"::" " then begin
@@ -128,7 +133,7 @@ table 5138666 "BET FN Calculation Header"
             if ("Compare Type" = const(Material)) "BET FN Material"
             else
             if ("Compare Type" = const("Shipping Method")) "Shipment Method";
-
+            ToolTip = 'Specifies the Compare Code 1.';
             trigger OnValidate()
             var
                 Colour_LT: Record "BET FN Colour";
@@ -190,7 +195,7 @@ table 5138666 "BET FN Calculation Header"
             if ("Compare Type" = const(Material)) "BET FN Material"
             else
             if ("Compare Type" = const("Shipping Method")) "Shipment Method";
-
+            ToolTip = 'Specifies the Compare Code 2.';
             trigger OnValidate()
             var
                 Colour_LT: Record "BET FN Colour";
@@ -252,7 +257,7 @@ table 5138666 "BET FN Calculation Header"
             if ("Compare Type" = const(Material)) "BET FN Material"
             else
             if ("Compare Type" = const("Shipping Method")) "Shipment Method";
-
+            ToolTip = 'Specifies the Compare Code 3.';
             trigger OnValidate()
             var
                 Colour_LT: Record "BET FN Colour";
@@ -314,7 +319,7 @@ table 5138666 "BET FN Calculation Header"
             if ("Compare Type" = const(Material)) "BET FN Material"
             else
             if ("Compare Type" = const("Shipping Method")) "Shipment Method";
-
+            ToolTip = 'Specifies the Compare Code 4.';
             trigger OnValidate()
             var
                 Colour_LT: Record "BET FN Colour";
@@ -376,7 +381,7 @@ table 5138666 "BET FN Calculation Header"
             if ("Compare Type" = const(Material)) "BET FN Material"
             else
             if ("Compare Type" = const("Shipping Method")) "Shipment Method";
-
+            ToolTip = 'Specifies the Compare Code 5.';
             trigger OnValidate()
             var
                 Colour_LT: Record "BET FN Colour";
@@ -431,26 +436,32 @@ table 5138666 "BET FN Calculation Header"
             Caption = 'Base Amount Source';
             OptionCaption = 'Calculation BOM,Purchase Price';
             OptionMembers = "Calculation BOM","Purchase Price";
+            ToolTip = 'Specifies the Base Amount Source.';
         }
         field(100; "Description Calculation 1"; Text[100])
         {
             Caption = 'Description Calculation 1';
+            ToolTip = 'Specifies the Description Calculation 1.';
         }
         field(101; "Description Calculation 2"; Text[100])
         {
             Caption = 'Description Calculation 2';
+            ToolTip = 'Specifies the Description Calculation 2.';
         }
         field(102; "Description Calculation 3"; Text[100])
         {
             Caption = 'Description Calculation 3';
+            ToolTip = 'Specifies the Description Calculation 3.';
         }
         field(103; "Description Calculation 4"; Text[100])
         {
             Caption = 'Description Calculation 4';
+            ToolTip = 'Specifies the Description Calculation 4.';
         }
         field(104; "Description Calculation 5"; Text[100])
         {
             Caption = 'Description Calculation 5';
+            ToolTip = 'Specifies the Description Calculation 5.';
         }
         field(200; "Total BOM Amount (LCY) 1"; Decimal)
         {
@@ -459,6 +470,7 @@ table 5138666 "BET FN Calculation Header"
             Caption = 'Total BOM Amount (LCY) 1';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Total BOM Amount (LCY) 1.';
         }
         field(201; "Total BOM Amount (LCY) 2"; Decimal)
         {
@@ -467,6 +479,7 @@ table 5138666 "BET FN Calculation Header"
             Caption = 'Total BOM Amount (LCY) 2';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Total BOM Amount (LCY) 2.';
         }
         field(202; "Total BOM Amount (LCY) 3"; Decimal)
         {
@@ -475,6 +488,7 @@ table 5138666 "BET FN Calculation Header"
             Caption = 'Total BOM Amount (LCY) 3';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Total BOM Amount (LCY) 3.';
         }
         field(203; "Total BOM Amount (LCY) 4"; Decimal)
         {
@@ -483,6 +497,7 @@ table 5138666 "BET FN Calculation Header"
             Caption = 'Total BOM Amount (LCY) 4';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Total BOM Amount (LCY) 4.';
         }
         field(204; "Total BOM Amount (LCY) 5"; Decimal)
         {
@@ -491,6 +506,7 @@ table 5138666 "BET FN Calculation Header"
             Caption = 'Total BOM Amount (LCY) 5';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Total BOM Amount (LCY) 5.';
         }
         field(500; "No. of Calc. per Item Season"; Integer)
         {
@@ -500,6 +516,7 @@ table 5138666 "BET FN Calculation Header"
             Caption = 'No. of Calc. per Item Season';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Nr. of calc. item season.';
         }
         field(503; "Item Size Run"; Code[10])
         {
@@ -508,12 +525,14 @@ table 5138666 "BET FN Calculation Header"
             Caption = 'Item Size Run';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the size run of the item.';
         }
         field(504; "Calculation from Template"; Code[20])
         {
             Caption = 'Calculation Template';
             Editable = false;
             TableRelation = "BET FN Calculation Tmplt Hdr";
+            ToolTip = 'Specifies the calculation template.';
         }
         field(505; "Vendor No."; Code[20])
         {
@@ -522,41 +541,49 @@ table 5138666 "BET FN Calculation Header"
             Caption = 'Vendor No.';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Vendor No.';
         }
         field(506; "Calculation Templ. Descr."; Text[250])
         {
             Caption = 'Calculation Template Description';
             Editable = false;
+            ToolTip = 'Specifies the description of the calculation template';
         }
         field(600; "Start Date for Sales Price"; Date)
         {
             Caption = 'Sales Price Starting Date';
             Description = 'BEDAV SF 18.07.16';
+            ToolTip = 'Specifies the Start Date for Sales Price.';
         }
         field(601; "Create Sales Price Calc 1"; Boolean)
         {
             Caption = 'Create Sales Price 1';
             Description = 'BEDAV SF 18.07.16';
+            ToolTip = 'Specifies if the sales price should be created.';
         }
         field(602; "Create Sales Price Calc 2"; Boolean)
         {
             Caption = 'Create Sales Price 2';
             Description = 'BEDAV SF 18.07.16';
+            ToolTip = 'Specifies if the sales price should be created.';
         }
         field(603; "Create Sales Price Calc 3"; Boolean)
         {
             Caption = 'Create Sales Price 3';
             Description = 'BEDAV SF 18.07.16';
+            ToolTip = 'Specifies if the sales price should be created.';
         }
         field(604; "Create Sales Price Calc 4"; Boolean)
         {
             Caption = 'Create Sales Price 4';
             Description = 'BEDAV SF 18.07.16';
+            ToolTip = 'Specifies if the sales price should be created.';
         }
         field(605; "Create Sales Price Calc 5"; Boolean)
         {
             Caption = 'Create Sales Price 5';
             Description = 'BEDAV SF 18.07.16';
+            ToolTip = 'Specifies if the sales price should be created.';
         }
         field(700; "Purchase Price"; Decimal)
         {
@@ -568,6 +595,7 @@ table 5138666 "BET FN Calculation Header"
             Description = 'BEDAV SF 18.07.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Purchase Price.';
         }
         field(701; "Sales Price"; Decimal)
         {
@@ -579,6 +607,7 @@ table 5138666 "BET FN Calculation Header"
             Description = 'BEDAV SF 18.07.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Sales Price.';
         }
         field(702; "Gross Sales Price"; Decimal)
         {
@@ -590,6 +619,7 @@ table 5138666 "BET FN Calculation Header"
             Description = 'BEDAV SF 18.07.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Gross Sales Price.';
         }
         field(703; Margin; Decimal)
         {
@@ -601,6 +631,7 @@ table 5138666 "BET FN Calculation Header"
             Description = 'BEDAV SF 18.07.16';
             FieldClass = FlowField;
             Editable = false;
+            ToolTip = 'Specifies the Margin.';
         }
     }
 

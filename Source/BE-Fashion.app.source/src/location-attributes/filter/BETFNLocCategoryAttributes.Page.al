@@ -24,8 +24,6 @@ page 5079407 "BET FN Loc Category Attributes"
                     Caption = 'Attribute';
                     StyleExpr = StyleTxt;
                     TableRelation = "BET FN Location Attribute".Name where(Blocked = const(false));
-                    ToolTip = 'Specifies the location attribute.';
-
                     trigger OnValidate()
                     begin
                         PersistInheritanceData();
@@ -37,8 +35,6 @@ page 5079407 "BET FN Loc Category Attributes"
                     StyleExpr = StyleTxt;
                     TableRelation = if ("Attribute Type" = const(Option)) "BET FN Loc Attr Value".Value where("Attribute ID" = field("Attribute ID"),
                                                                                                             Blocked = const(false));
-                    ToolTip = 'Specifies the value of the location attribute.';
-
                     trigger OnValidate()
                     begin
                         PersistInheritanceData();
@@ -50,7 +46,6 @@ page 5079407 "BET FN Loc Category Attributes"
                     Caption = 'Inherited From';
                     Editable = false;
                     StyleExpr = StyleTxt;
-                    ToolTip = 'Specifies the parent location category that the location attributes are inherited from.';
                 }
             }
         }
@@ -111,7 +106,7 @@ page 5079407 "BET FN Loc Category Attributes"
     begin
         if LocationCategoryCode <> '' then begin
             LocationAttributeValueMapping."Table ID" := Database::"BET FN Location Attr Category";
-            LocationAttributeValueMapping.Code := CopyStr(LocationCategoryCode,1,10);
+            LocationAttributeValueMapping.Code := CopyStr(LocationCategoryCode, 1, 10);
             LocationAttributeValueMapping."Location Attribute ID" := Rec."Attribute ID";
             LocationAttributeValueMapping."Location Attribute Value ID" := Rec.GetAttributeValueID(TempLocationAttributeValueToInsert);
             OnInsertRecordOnBeforeLocationAttributeValueMappingInsert(LocationAttributeValueMapping, TempLocationAttributeValueToInsert, Rec);

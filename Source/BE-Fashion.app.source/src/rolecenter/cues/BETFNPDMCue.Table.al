@@ -50,6 +50,7 @@ table 5232582 "BET FN PDM Cue"
             Caption = 'Warehouse Receipts';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Warehouse Receipts field.';
         }
         field(62; "Not Relased QC Documents"; Integer)
         {
@@ -59,6 +60,7 @@ table 5232582 "BET FN PDM Cue"
             Description = 'BEDAV SF 30.05.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Not Relased QC Documents field.';
         }
         field(63; "Not Finished QC Documents"; Integer)
         {
@@ -68,6 +70,7 @@ table 5232582 "BET FN PDM Cue"
             Description = 'BEDAV SF 30.05.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Not Finished QC Documents field.';
         }
         field(100; "Models - All"; Integer)
         {
@@ -77,6 +80,7 @@ table 5232582 "BET FN PDM Cue"
             Description = 'BEDAV USC 13.07.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Models -All field.';
         }
         field(101; "Ingredients - All"; Integer)
         {
@@ -85,6 +89,7 @@ table 5232582 "BET FN PDM Cue"
             Description = 'BEDAV USC 13.07.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Ingredients - All field.';
         }
         field(102; "Production BOM - All"; Integer)
         {
@@ -93,6 +98,7 @@ table 5232582 "BET FN PDM Cue"
             Description = 'BEDAV USC 13.07.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Production BOM - All field.';
         }
         field(103; "Calculations - All"; Integer)
         {
@@ -101,6 +107,7 @@ table 5232582 "BET FN PDM Cue"
             Description = 'BEDAV USC 13.07.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Calculations - All field.';
         }
         field(104; "Sample Orders"; Integer)
         {
@@ -109,6 +116,7 @@ table 5232582 "BET FN PDM Cue"
             Description = 'BEDAV USC 13.07.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Sample Orders field.';
         }
         field(105; "QC Documents All"; Integer)
         {
@@ -117,6 +125,7 @@ table 5232582 "BET FN PDM Cue"
             Description = 'BEDAV USC 13.07.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the QC Documents - All field.';
         }
         field(106; "Model Procedure Tasks open"; Integer)
         {
@@ -127,6 +136,7 @@ table 5232582 "BET FN PDM Cue"
             Description = 'BEDAV USC 13.07.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Model Procedure Tasks - Open field.';
         }
         field(107; "Models - Sale"; Integer)
         {
@@ -136,6 +146,7 @@ table 5232582 "BET FN PDM Cue"
             Caption = 'Models - Sale';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Models - Sale field.';
         }
         field(108; "Models - Preparation"; Integer)
         {
@@ -145,6 +156,7 @@ table 5232582 "BET FN PDM Cue"
             Caption = 'Models - Preparation';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Models - Preparation field.';
         }
         field(109; "Models - Production"; Integer)
         {
@@ -154,6 +166,7 @@ table 5232582 "BET FN PDM Cue"
             Caption = 'Models - Production';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Models - Production field.';
         }
         field(110; "Salesperson Filter"; Code[20])
         {

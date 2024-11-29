@@ -20,14 +20,12 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
             field("BET FN Order No"; Rec."BET FN Order No")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Order No.';
                 Editable = false;
                 Visible = false;
             }
             field("BET FN Order Line No"; Rec."BET FN Order Line No")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Order Line No.';
                 Editable = false;
                 Visible = false;
             }
@@ -38,12 +36,10 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
             field("BET FN Item No 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Item No. 2.';
             }
             field("BET FN Vendor Item No"; Rec."BET FN Vendor Item No")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Vendor Item No.';
                 Visible = false;
                 Enabled = false;
                 ObsoleteState = Pending;
@@ -54,7 +50,6 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
             field("BET FN Vendor Item No 50"; Rec."BET FN Vendor Item No 50")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Vendor Item No.';
             }
         }
 
@@ -63,23 +58,19 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Colour Description.';
             }
 
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size.';
             }
         }
 
@@ -88,19 +79,16 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
             field("BET FN Vendor Colour Code"; Rec."BET FN Vendor Colour Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Vendor Colour Code.';
                 Visible = false;
             }
             field("BET FN Vendor Colour Desc"; Rec."BET FN Vendor Colour Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Vendor Colour Description.';
                 Visible = false;
             }
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the EAN Code.';
             }
         }
 
@@ -109,7 +97,6 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
             field("BET FN Change Outstanding Qty"; Rec."BET FN Change Outstanding Qty")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if outstanding quantity should be changed.';
             }
         }
 
@@ -118,7 +105,6 @@ pageextension 5079240 "BET FN Warehouse Rcpt Subp Ext" extends "Whse. Receipt Su
             field("BET FN Quantity To Rc Part QM"; Rec."BET FN Quantity To Rc Part QM")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the "Qty. to Receive Part QM".';
                 Visible = IsQSQuantEditable;
                 Editable = IsQSQuantEditable;
             }

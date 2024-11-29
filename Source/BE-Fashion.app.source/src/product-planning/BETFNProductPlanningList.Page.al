@@ -23,15 +23,12 @@ page 5079306 "BET FN Product Planning List"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Season; Rec.Season)
                 {
-                    ToolTip = 'Specifies the Season.';
                 }
                 field("Plan Type"; Rec."Plan Type")
                 {
-                    ToolTip = 'Specifies the Plan Type.';
                 }
                 field("End Date"; Rec."End Date")
                 {
@@ -39,35 +36,27 @@ page 5079306 "BET FN Product Planning List"
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field(Division; Rec.Division)
                 {
-                    ToolTip = 'Specifies the Division.';
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ToolTip = 'Specifies the Item Category Code.';
                 }
                 field("Delivery Type"; Rec."Delivery Type")
                 {
-                    ToolTip = 'Specifies the Delivery Type.';
                 }
                 field("1. Delivery Date"; Rec."1. Delivery Date")
                 {
-                    ToolTip = 'Specifies the first Delivery Date.';
                 }
                 field("Delivery Rhythm"; Rec."Delivery Rhythm")
                 {
-                    ToolTip = 'Specifies the Delivery Rhythm.';
                 }
                 field("Not activ"; Rec."Not activ")
                 {

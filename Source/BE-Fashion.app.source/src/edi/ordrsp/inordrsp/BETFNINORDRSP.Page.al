@@ -27,20 +27,16 @@ page 5079478 "BET FN IN ORDRSP"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ToolTip = 'Specifies the No.';
                     }
                     field(Description; Rec.Description)
                     {
-                        ToolTip = 'Specifies the Description.';
                     }
                     field("Has Error"; Rec."Has Error")
                     {
-                        ToolTip = 'Specifies if the document has an error.';
                         Editable = false;
                     }
                     field("Error Text"; Rec."Error Text")
                     {
-                        ToolTip = 'Specifies the Error Text.';
                     }
                 }
                 group(Control5079211)
@@ -48,23 +44,18 @@ page 5079478 "BET FN IN ORDRSP"
                     ShowCaption = false;
                     field("Document created"; Rec."Document created")
                     {
-                        ToolTip = 'Specifies if the Document has been created.';
                     }
                     field("Document Creation Date"; Rec."Document Creation Date")
                     {
-                        ToolTip = 'Specifies the Document Creation Date.';
                     }
                     field("Document Creation Time"; Rec."Document Creation Time")
                     {
-                        ToolTip = 'Specifies the Document Creation Time.';
                     }
                     field("Document Type"; Rec."Document Type")
                     {
-                        ToolTip = 'Specifies the Document Type.';
                     }
                     field("Document No."; Rec."Document No.")
                     {
-                        ToolTip = 'Specifies the Document No.';
                     }
                 }
                 group(Control5079204)
@@ -72,25 +63,20 @@ page 5079478 "BET FN IN ORDRSP"
                     ShowCaption = false;
                     field("Record Key"; Rec."Record Key")
                     {
-                        ToolTip = 'Specifies the Record Key.';
                         Editable = false;
                     }
                     field("Message Name"; Rec."Message Name")
                     {
-                        ToolTip = 'Specifies the Message Name.';
                         Editable = false;
                     }
                     field("ID Receiver"; Rec."ID Receiver")
                     {
-                        ToolTip = 'Specifies the Receiver ID.';
                     }
                     field("Receiver Name"; Rec."Receiver Name")
                     {
-                        ToolTip = 'Specifies the Receiver Name.';
                     }
                     field("ID Sender"; Rec."ID Sender")
                     {
-                        ToolTip = 'Specifies the Sender ID.';
                     }
                 }
             }
@@ -103,52 +89,40 @@ page 5079478 "BET FN IN ORDRSP"
                 Caption = 'Internal Fields';
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ToolTip = 'Specifies the EDI Partner Code.';
                     Editable = false;
                 }
                 field("EDI Partner Description"; Rec."EDI Partner Description")
                 {
-                    ToolTip = 'Specifies the EDI Partner Description.';
                 }
                 field("GLN Participant Name"; Rec."GLN Participant Name")
                 {
-                    ToolTip = 'Specifies the GLN Participant Name.';
                 }
                 field("<EDI Partner Description>"; Rec."GLN Vendor (internal)")
                 {
-                    ToolTip = 'Specifies the EDI Partner Description.';
                 }
                 field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                 {
-                    ToolTip = 'Specifies the Buy-from Vendor No.';
                 }
                 field("Pay-to Vendor No."; Rec."Pay-to Vendor No.")
                 {
-                    ToolTip = 'Specifies the Pay-to Vendor No.';
                 }
                 field("Currency Code (internal)"; Rec."Currency Code (internal)")
                 {
-                    ToolTip = 'Specifies the Currency Code (internal).';
                 }
                 field("Currency Factor (internal)"; Rec."Currency Factor (internal)")
                 {
-                    ToolTip = 'Specifies the Currency Factor (internal).';
                 }
                 field("Order Response No. (internal)"; Rec."Order Response No. (internal)")
                 {
-                    ToolTip = 'Specifies the Order Response No. (internal).';
                 }
                 field("Order Response Date (internal)"; Rec."Order Response Date (internal)")
                 {
-                    ToolTip = 'Specifies the Order Response Date (internal).';
                 }
                 field("Vendor Order No. (internal)"; Rec."Vendor Order No. (internal)")
                 {
-                    ToolTip = 'Specifies the Vendor Order No. (internal).';
                 }
                 field("Customer Order No. (internal)"; Rec."Customer Order No. (internal)")
                 {
-                    ToolTip = 'Specifies the Customer Order No. (internal).';
                 }
             }
             group(Processing)
@@ -156,7 +130,6 @@ page 5079478 "BET FN IN ORDRSP"
                 Caption = 'Processing';
                 field("Create Purch. Order"; Rec."Create Purch. Order")
                 {
-                    ToolTip = 'Specifies if a purchase order should be created.';
                     Editable = CreatePurchOrderEditable_G;
                 }
             }
@@ -166,22 +139,18 @@ page 5079478 "BET FN IN ORDRSP"
                 Editable = false;
                 field("File Name"; Rec."File Name")
                 {
-                    ToolTip = 'Specifies the File Name.';
                     Editable = false;
                 }
                 field("Import Date"; Rec."Import Date")
                 {
-                    ToolTip = 'Specifies the Import Date.';
                     Editable = false;
                 }
                 field("Import Time"; Rec."Import Time")
                 {
-                    ToolTip = 'Specifies the Import Time.';
                     Editable = false;
                 }
                 field("Event No."; Rec."Event No.")
                 {
-                    ToolTip = 'Specifies the Event No.';
                     Editable = false;
                 }
             }

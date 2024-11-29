@@ -188,15 +188,12 @@ page 5138690 "BET FN Model Status Matrix"
                 FreezeColumn = "Task Description";
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field("Task Code"; Rec."Task Code")
                 {
-                    ToolTip = 'Specifies the Task Code.';
                 }
                 field("Task Description"; Rec."Task Description")
                 {
-                    ToolTip = 'Specifies the Task Description.';
                 }
                 field("Picture 1"; Rec."Picture 1 Media")
                 {

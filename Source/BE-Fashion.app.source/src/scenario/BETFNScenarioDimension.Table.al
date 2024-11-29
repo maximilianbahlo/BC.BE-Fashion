@@ -16,6 +16,7 @@ table 5138657 "BET FN Scenario Dimension"
             Caption = 'Scenario Code';
             NotBlank = true;
             TableRelation = "BET FN Scenario".Code;
+            ToolTip = 'Specifies the Scenario Code.';
         }
         field(2; "Code"; Code[20])
         {
@@ -23,7 +24,7 @@ table 5138657 "BET FN Scenario Dimension"
             Description = 'siehe Planning Level';
             NotBlank = true;
             TableRelation = "BET FN Planning Level" where(Activated = const(true));
-
+            ToolTip = 'Specifies the Code.';
             trigger OnValidate()
             var
                 PlanLevel_LT: Record "BET FN Planning Level";
@@ -38,10 +39,12 @@ table 5138657 "BET FN Scenario Dimension"
         field(3; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(4; "Table No."; Integer)
         {
             Caption = 'Table No.';
+            ToolTip = 'Specifies the Table No.';
         }
         field(5; Lines; Integer)
         {
@@ -52,7 +55,7 @@ table 5138657 "BET FN Scenario Dimension"
             Caption = 'Lines';
             Editable = false;
             FieldClass = FlowField;
-
+            ToolTip = 'Specifies the Lines.';
             trigger OnLookup()
             var
                 ScenarioDimLine_LT: Record "BET FN Scenario Dimension Line";

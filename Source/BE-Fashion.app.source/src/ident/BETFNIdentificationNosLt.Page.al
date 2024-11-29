@@ -22,36 +22,28 @@ page 5079202 "BET FN Identification Nos Lt"
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field("Main Ident No."; Rec."Main Ident No.")
                 {
-                    ToolTip = 'Specifies the Main Ident No.';
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the Document No.';
                     Visible = false;
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
-                    ToolTip = 'Specifies the Posting Date.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Ident Numbers Type"; Rec."Ident Numbers Type")
                 {
-                    ToolTip = 'Specifies the Ident Numbers Type.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.")
                 {
-                    ToolTip = 'Specifies the Vendor Item No.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -60,23 +52,18 @@ page 5079202 "BET FN Identification Nos Lt"
                 }
                 field("Vendor Item No. 50"; Rec."Vendor Item No. 50")
                 {
-                    ToolTip = 'Specifies the Vendor Item No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
             }
         }

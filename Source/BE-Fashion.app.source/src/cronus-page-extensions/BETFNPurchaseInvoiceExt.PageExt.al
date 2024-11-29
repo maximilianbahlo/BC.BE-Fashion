@@ -16,19 +16,16 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
             field("BET FN Freight Charge"; Rec."BET FN Freight Charge")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Freight Charge.';
                 Style = Strong;
                 StyleExpr = true;
             }
             field("BET FN Freight Charge Code"; Rec."BET FN Freight Charge Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Freight Charge Code.';
             }
             field("BET FN Check Total Document"; Rec."BET FN Check Total Document")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the total amount of the invoice including VAT.';
                 Caption = 'Invoice Amount incl. VAT (Document)';
                 Style = Strong;
                 StyleExpr = true;
@@ -36,7 +33,6 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
             field("BET FN Invoice Amount Diff"; Rec."BET FN Invoice Amount Diff")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the difference of the invoice amount.';
                 Editable = false;
             }
         }
@@ -46,19 +42,16 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
             field("BET FN Released User"; Rec."BET FN Released User")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the user that has released the document.';
                 Editable = false;
             }
             field("BET FN Released Date"; Rec."BET FN Released Date")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Release Date.';
                 Editable = false;
             }
             field("BET FN Released Time"; Rec."BET FN Released Time")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Release Time.';
                 Editable = false;
             }
         }
@@ -68,17 +61,14 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
             field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Shipment Method Description.';
             }
             field("BET FN Value Date Days"; Rec."BET FN Value Date Days")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Valuta Days.';
             }
             field("BET FN Value Date Date"; Rec."BET FN Value Date Date")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Valuta Date.';
             }
         }
 
@@ -87,7 +77,6 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Payment Terms Description.';
             }
         }
 
@@ -96,7 +85,6 @@ pageextension 5079391 "BET FN Purchase Invoice Ext" extends "Purchase Invoice"
             field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Payment Method Description.';
             }
         }
 

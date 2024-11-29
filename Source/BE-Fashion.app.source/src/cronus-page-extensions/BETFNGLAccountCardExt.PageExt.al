@@ -14,7 +14,6 @@ pageextension 5407704 "BET FN GL Account Card Ext" extends "G/L Account Card"
                 field("BET FN Create Credit Memo"; Rec."BET FN Create Credit Memo")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies if a Credit Memo is created.';
                 }
             }
         }

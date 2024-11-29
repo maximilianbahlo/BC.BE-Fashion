@@ -19,23 +19,28 @@ table 5079244 "BET FN Gratification Entry"
         {
             Caption = 'Document No.';
             TableRelation = "BET FN Gratification Header";
+            ToolTip = 'Specifies the Document No.';
         }
         field(2; "Contact No."; Code[20])
         {
             Caption = 'Contact No.';
+            ToolTip = 'Specifies the Contact No.';
         }
         field(3; "Item Ledger Entry No."; Integer)
         {
             Caption = 'Item Ledger Entry No.';
+            ToolTip = 'Specifies the Item Ledger Entry No.';
         }
         field(4; "Sales (LCY)"; Decimal)
         {
             AutoFormatType = 2;
             Caption = 'Sales (LCY)';
+            ToolTip = 'Specifies the Sales (LCY).';
         }
         field(5; "Item Ledger Entry Posting Date"; Date)
         {
             Caption = 'Item Ledger Entry Posting Date';
+            ToolTip = 'Specifies the Item Ledger Entry Posting Date.';
         }
         field(6; "Company Name"; Text[30])
         {
@@ -71,6 +76,7 @@ table 5079244 "BET FN Gratification Entry"
         field(26; "Gratification Amount (Exp.)"; Decimal)
         {
             Caption = 'Gratification Amount (Exp.)';
+            ToolTip = 'Specifies the Gratification Amount (Exp.).';
         }
         field(27; Open; Boolean)
         {
@@ -79,6 +85,7 @@ table 5079244 "BET FN Gratification Entry"
         field(28; "Gratification Amount (Actual)"; Decimal)
         {
             Caption = 'Gratification Amount (Actual)';
+            ToolTip = 'Specifies the Gratification Amount (Actual).';
         }
         field(29; "Destination Document No."; Code[20])
         {

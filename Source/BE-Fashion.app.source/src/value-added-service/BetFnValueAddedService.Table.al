@@ -19,20 +19,24 @@ table 5594070 "BET FN Value Added Service"
         {
             Caption = 'Code';
             NotBlank = true;
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "Applies-To"; Option)
         {
             Caption = 'Applies-To';
             OptionCaption = 'Document,Position';
             OptionMembers = Document,Position;
+            ToolTip = 'Specifies the Applies-To.';
         }
         field(4; Sequence; Integer)
         {
             Caption = 'Sequence';
+            ToolTip = 'Specifies the Sequence.';
         }
     }
 

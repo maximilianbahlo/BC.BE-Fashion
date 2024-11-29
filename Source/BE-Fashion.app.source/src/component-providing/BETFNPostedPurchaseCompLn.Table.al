@@ -29,12 +29,14 @@ table 5407835 "BET FN Posted Purchase Comp Ln"
 
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(11; "Variant Code"; Code[10])
         {
 
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Item Variant Code.';
         }
         field(12; "Component Buy-from Vendor No."; Code[20])
         {
@@ -57,6 +59,7 @@ table 5407835 "BET FN Posted Purchase Comp Ln"
         {
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour Code.';
         }
         field(16; "Colour Description"; Text[50])
         {
@@ -71,11 +74,13 @@ table 5407835 "BET FN Posted Purchase Comp Ln"
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(18; Size; Code[10])
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(19; "Ident Numbers Type"; Option)
         {
@@ -89,18 +94,21 @@ table 5407835 "BET FN Posted Purchase Comp Ln"
             Caption = 'Production BOM No.';
             NotBlank = true;
             TableRelation = "Production BOM Header";
+            ToolTip = 'Specifies the Production BOM No.';
         }
         field(21; "Production BOM Version Code"; Code[20])
         {
 
             Caption = 'Production BOM Version Code';
             TableRelation = "Production BOM Version"."Version Code" where("Production BOM No." = field("Production BOM No."));
+            ToolTip = 'Specifies the Production BOM Version Code.';
         }
         field(22; "Production BOM Line No."; Integer)
         {
 
             BlankZero = true;
             Caption = 'Production BOM Line No.';
+            ToolTip = 'Specifies the Production BOM Line No.';
         }
         field(25; "Item No. 2"; Code[20])
         {
@@ -118,6 +126,7 @@ table 5407835 "BET FN Posted Purchase Comp Ln"
             BlankZero = true;
             Caption = 'Purchase Quantity';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Purchase Quantity.';
         }
         field(31; "Component Quantity"; Decimal)
         {
@@ -126,6 +135,7 @@ table 5407835 "BET FN Posted Purchase Comp Ln"
             Caption = 'Component Quantity';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
+            ToolTip = 'Specifies the Component Quantity.';
         }
         field(32; Quantity; Decimal)
         {
@@ -134,7 +144,7 @@ table 5407835 "BET FN Posted Purchase Comp Ln"
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
-
+            ToolTip = 'Specifies the Quantity.';
             trigger OnValidate()
             begin
                 "Quantity (Base)" := CalcBaseQty(Quantity);
@@ -147,6 +157,7 @@ table 5407835 "BET FN Posted Purchase Comp Ln"
             Caption = 'Quantity Provided';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
+            ToolTip = 'Specifies the Quantity Provided.';
         }
         field(36; "Consumed Quantity"; Decimal)
         {
@@ -154,6 +165,7 @@ table 5407835 "BET FN Posted Purchase Comp Ln"
             BlankZero = true;
             Caption = 'Consumed Quantity';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Consumed Quantity.';
         }
         field(37; "Original Component Quantity"; Decimal)
         {
@@ -202,12 +214,14 @@ table 5407835 "BET FN Posted Purchase Comp Ln"
 
             Caption = 'Component Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Component Location Code.';
         }
         field(51; "Vendor Component Location Code"; Code[10])
         {
 
             Caption = 'Vendor Component Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Vendor Component Location Code.';
         }
         field(60; "Unit Cost (LCY)"; Decimal)
         {
@@ -215,6 +229,7 @@ table 5407835 "BET FN Posted Purchase Comp Ln"
             AutoFormatType = 2;
             BlankZero = true;
             Caption = 'Unit Cost (LCY)';
+            ToolTip = 'Specifies the Unit Cost (LCY).';
         }
         field(61; "Unit Amount (LCY)"; Decimal)
         {
@@ -222,21 +237,25 @@ table 5407835 "BET FN Posted Purchase Comp Ln"
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Amount';
+            ToolTip = 'Specifies the Unit Amount (LCY).';
         }
         field(70; "Providing Date"; Date)
         {
 
             Caption = 'Providing Date';
+            ToolTip = 'Specifies the Providing Date.';
         }
         field(71; "Manual changed"; Boolean)
         {
 
             Caption = 'Manual changed';
+            ToolTip = 'Specifies the Manual changed.';
         }
         field(72; "Manual Created"; Boolean)
         {
 
             Caption = 'Manual Created';
+            ToolTip = 'Specifies the Manual Created.';
         }
         field(80; "Model No."; Code[20])
         {

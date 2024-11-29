@@ -25,7 +25,6 @@ page 5594075 "BET FN Whse. Cockpit QM"
                 FreezeColumn = OrderNo;
                 field(No; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field(AtLeastOnePieceIsBlocked; Rec."At least one piece is blocked")
                 {
@@ -33,31 +32,25 @@ page 5594075 "BET FN Whse. Cockpit QM"
                 }
                 field(OrderNo; Rec."Order No.")
                 {
-                    ToolTip = 'Specifies the Purchase Order No.';
                     Style = Strong;
                     StyleExpr = true;
                 }
                 field(FirstShipmentDate; Rec."First Shipment Date")
                 {
-                    ToolTip = 'Specifies the First Shipment Date.';
                 }
                 field(ItemNo; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     Style = Strong;
                     StyleExpr = true;
                 }
                 field(ItemDescription; Rec."Item Description")
                 {
-                    ToolTip = 'Specifies the Item Description.';
                 }
                 field(QMLocationCode; Rec."QM Location Code")
                 {
-                    ToolTip = 'Specifies the QM Location Code.';
                 }
                 field(CreationDate; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -66,7 +59,6 @@ page 5594075 "BET FN Whse. Cockpit QM"
                 }
                 field(CreationTime; Rec."Creation Time")
                 {
-                    ToolTip = 'Specifies the Creation Time.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -88,15 +80,12 @@ page 5594075 "BET FN Whse. Cockpit QM"
                 }
                 field(FinishingDate; Rec."Finishing Date")
                 {
-                    ToolTip = 'Specifies the Finishing Date.';
                 }
                 field(FinishingTime; Rec."Finishing Time")
                 {
-                    ToolTip = 'Specifies the Finishing Time.';
                 }
                 field(FinishedByUser; Rec."Finished by User")
                 {
-                    ToolTip = 'Specifies the Finished by User.';
                 }
             }
         }

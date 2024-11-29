@@ -15,46 +15,56 @@ table 5138722 "BET FN Customer Blk Chglog Ent"
         {
             Caption = 'Entry No.';
             NotBlank = false;
+            ToolTip = 'Specifies the Entry No.';
         }
         field(2; "Source Type"; Integer)
         {
             Caption = 'Source Type';
+            ToolTip = 'Specifies the Source Type.';
         }
         field(3; "Source Subtype"; Integer)
         {
             Caption = 'Source Subtype';
+            ToolTip = 'Specifies the Source Subtype.';
         }
         field(4; "Source No."; Code[20])
         {
             Caption = 'Source No.';
+            ToolTip = 'Specifies the Source No.';
         }
         field(6; "Old Value"; Code[10])
         {
             Caption = 'Old Value';
             TableRelation = "BET FN Customer Block Reason";
+            ToolTip = 'Specifies the Old Value.';
         }
         field(7; "New Value"; Code[10])
         {
             Caption = 'New Value';
             TableRelation = "BET FN Customer Block Reason";
+            ToolTip = 'Specifies the New Value.';
         }
         field(8; "Changed By User"; Code[50])
         {
             Caption = 'Changed By User';
+            ToolTip = 'Specifies the changing user.';
         }
         field(9; "Changed At Datetime"; DateTime)
         {
             Caption = 'Changed At Datetime';
+            ToolTip = 'Specifies the changing timestamp.';
         }
         field(10; "Customer No."; Code[20])
         {
             Caption = 'Sell-To Customer No.';
             TableRelation = Customer;
+            ToolTip = 'Specifies the Customer No.';
         }
         field(11; "Bill-To Customer No."; Code[20])
         {
             Caption = 'Bill-To Customer No.';
             TableRelation = Customer;
+            ToolTip = 'Specifies the Bill-To Customer No.';
         }
     }
 

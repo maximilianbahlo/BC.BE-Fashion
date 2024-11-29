@@ -18,7 +18,7 @@ table 5079221 "BET FN Location Attribute" // 5079221 "BET FN Location Attribute"
         {
             Caption = 'Name';
             NotBlank = true;
-
+            ToolTip = 'Specifies the name of the location attribute.';
             trigger OnValidate()
             var
                 ConfirmManagement: Codeunit "Confirm Management";
@@ -39,12 +39,13 @@ table 5079221 "BET FN Location Attribute" // 5079221 "BET FN Location Attribute"
         field(6; Blocked; Boolean)
         {
             Caption = 'Blocked';
+            ToolTip = 'Specifies that the attribute cannot be assigned to an location. Locations to which the attribute is already assigned are not affected.';
         }
         field(7; Type; Enum "BET FN Loc Attr Field Type")
         {
             Caption = 'Type';
             InitValue = Text;
-
+            ToolTip = 'Specifies the type of the location attribute.';
             trigger OnValidate()
             var
                 LocationAttributeValue: Record "BET FN Loc Attr Value";

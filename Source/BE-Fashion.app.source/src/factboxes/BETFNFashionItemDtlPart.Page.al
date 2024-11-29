@@ -28,15 +28,12 @@ page 5232584 "BET FN Fashion Item Dtl Part"
                 }
                 field("Warehouse Value Sale"; Rec."BET FN Warehouse Value Sale")
                 {
-                    ToolTip = 'Specifies the Warehouse Value Sale.';
                 }
                 field("Reduction (Expected)"; Rec."BET FN Reduction Expected")
                 {
-                    ToolTip = 'Specifies the Expected Reduction.';
                 }
                 field("Reduction (Actual)"; Rec."BET FN Reduction Actual")
                 {
-                    ToolTip = 'Specifies the Actual Reduction.';
                 }
                 field("Qty. on Purch. Order"; Rec."Qty. on Purch. Order")
                 {
@@ -48,11 +45,9 @@ page 5232584 "BET FN Fashion Item Dtl Part"
                 }
                 field("No. of Size Runs"; Rec."BET FN No Of Size Runs")
                 {
-                    ToolTip = 'Specifies the number of Size Runs.';
                 }
                 field("No. of Colours"; Rec."BET FN No Of Colours")
                 {
-                    ToolTip = 'Specifies the number of Colours.';
                 }
                 field("Used Sizes"; ItemFunctions_GC.ItemSizesInText_FN(Rec."No."))
                 {
@@ -61,12 +56,10 @@ page 5232584 "BET FN Fashion Item Dtl Part"
                 }
                 field("No. of Variants"; Rec."BET FN No Of Variants")
                 {
-                    ToolTip = 'Specifies the number of Item Variants.';
                     DrillDownPageId = "Item Variants";
                 }
                 field("No. of Lots"; Rec."BET FN No Of Lots")
                 {
-                    ToolTip = 'Specifies the number of Lots.';
                 }
             }
         }

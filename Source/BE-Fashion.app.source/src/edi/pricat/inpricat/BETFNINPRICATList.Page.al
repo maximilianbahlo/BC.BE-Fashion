@@ -25,59 +25,45 @@ page 5079452 "BET FN IN PRICAT List"
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field("Has Error"; Rec."Has Error")
                 {
-                    ToolTip = 'Specifies if the document has an error.';
                 }
                 field("Error Text"; Rec."Error Text")
                 {
-                    ToolTip = 'Specifies the Error Text.';
                 }
                 field("Import Date"; Rec."Import Date")
                 {
-                    ToolTip = 'Specifies the Import Date.';
                 }
                 field("Import Time"; Rec."Import Time")
                 {
-                    ToolTip = 'Specifies the Import Time.';
                 }
                 field("File Name"; Rec."File Name")
                 {
-                    ToolTip = 'Specifies the File Name.';
                 }
                 field("Event No."; Rec."Event No.")
                 {
-                    ToolTip = 'Specifies the Event No.';
                 }
                 field("Record Key"; Rec."Record Key")
                 {
-                    ToolTip = 'Specifies the Record Key.';
                 }
                 field("Message Name"; Rec."Message Name")
                 {
-                    ToolTip = 'Specifies the Message Name.';
                 }
                 field("ID Receiver"; Rec."ID Receiver")
                 {
-                    ToolTip = 'Specifies the Receiver ID.';
                 }
                 field("Receiver Name"; Rec."Receiver Name")
                 {
-                    ToolTip = 'Specifies the Receiver Name.';
                 }
                 field("ID Sender"; Rec."ID Sender")
                 {
-                    ToolTip = 'Specifies the Sender ID.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("GLN Participant Name"; Rec."GLN Participant Name")
                 {
-                    ToolTip = 'Specifies the GLN Participant Name.';
                 }
             }
         }

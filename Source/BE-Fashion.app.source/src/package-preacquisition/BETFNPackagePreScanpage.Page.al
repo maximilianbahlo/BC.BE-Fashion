@@ -28,22 +28,18 @@ page 5581071 "BET FN Package Pre. Scanpage"
 
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the no. of the vendor that sends the packages.';
                     Editable = false;
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ToolTip = 'Specifies the name of the vendor that sends the packages.';
                     Editable = false;
                 }
                 field("Purchase Order No."; Rec."Purchase Order No.")
                 {
-                    ToolTip = 'Specifies from which order items should be packaged.';
                     Editable = false;
                 }
                 field("Shipping Unit"; Rec."Shipping Unit")
                 {
-                    ToolTip = 'Specifies the format of the shipping unit or package.';
                     QuickEntry = false;
                     trigger OnValidate()
                     begin
@@ -52,42 +48,34 @@ page 5581071 "BET FN Package Pre. Scanpage"
                 }
                 field(Lenght; Rec.Lenght)
                 {
-                    ToolTip = 'Specifies which default length the packages should have in cm.';
                     QuickEntry = false;
                 }
                 field(Width; Rec.Width)
                 {
-                    ToolTip = 'Specifies which default width the packages should have in cm.';
                     QuickEntry = false;
                 }
                 field(Height; Rec.Height)
                 {
-                    ToolTip = 'Specifies which default height the packages should have in cm.';
                     QuickEntry = false;
                 }
                 field("Net Weight"; Rec."Net Weight")
                 {
-                    ToolTip = 'Specifies which default net weight the packages should have in kg.';
                     QuickEntry = false;
                 }
                 field("Gross Weight"; Rec."Gross Weight")
                 {
-                    ToolTip = 'Specifies which default gross weight the packages should have in kg.';
                     QuickEntry = false;
                 }
                 field("Quantity Factor"; Rec."Quantity Factor")
                 {
-                    ToolTip = 'Specifies the quantity used per scan.';
                     QuickEntry = false;
                 }
                 field("Allow Overship"; Rec."Allow Overship")
                 {
-                    ToolTip = 'Specifies wheather overship of the package shipment is allowed or not.';
                     QuickEntry = false;
                 }
                 field(Cancel; Rec.Cancel)
                 {
-                    ToolTip = 'Specifies whether to reduce the quantity on the next scan of the EAN.';
                     QuickEntry = false;
                 }
             }

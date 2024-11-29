@@ -20,19 +20,15 @@ page 5079277 "BET FN Branch Ranking"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Purchaser Code"; Rec."Purchaser Code")
                 {
-                    ToolTip = 'Specifies the Purchaser Code.';
                 }
                 field("No. of Branches"; Rec."No. of Branches")
                 {
-                    ToolTip = 'Specifies the number of Branches.';
                 }
             }
         }

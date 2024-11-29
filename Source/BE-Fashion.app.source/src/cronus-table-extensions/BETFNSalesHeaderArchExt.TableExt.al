@@ -148,26 +148,31 @@ tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Arch
             DataClassification = CustomerContent;
             Caption = 'Receiving Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Receiving Location Code';
         }
         field(5079281; "BET FN Receiving Name"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Receiving Name';
+            ToolTip = 'Specifies the Receiving Name.';
         }
         field(5079282; "BET FN Receiving Name 2"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Receiving Name 2';
+            ToolTip = 'Specifies the Receiving Name 2.';
         }
         field(5079283; "BET FN Receiving Address"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Receiving Address';
+            ToolTip = 'Specifies the Receiving Address.';
         }
         field(5079284; "BET FN Receiving Address 2"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Receiving Address 2';
+            ToolTip = 'Specifies the Receiving Address 2.';
         }
         field(5079285; "BET FN Receiving City"; Text[30])
         {
@@ -178,11 +183,13 @@ tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Arch
             if ("BET FN Rec. Country/Region" = filter(<> '')) "Post Code".City where("Country/Region Code" = field("BET FN Rec. Country/Region"));
 
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Receiving City.';
         }
         field(5079286; "BET FN Receiving Contact"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Receiving Contact';
+            ToolTip = 'Specifies the Receiving Contact.';
         }
         field(5079287; "BET FN Receiving Post Code"; Code[20])
         {
@@ -193,18 +200,21 @@ tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Arch
             if ("BET FN Rec. Country/Region" = filter(<> '')) "Post Code" where("Country/Region Code" = field("BET FN Rec. Country/Region"));
 
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Receiving Post Code.';
         }
         field(5079288; "BET FN Receiving County"; Text[30])
         {
             DataClassification = CustomerContent;
             CaptionClass = '5,1,' + "BET FN Rec. Country/Region";
             Caption = 'Receiving County';
+            ToolTip = 'Specifies the Receiving County.';
         }
         field(5079289; "BET FN Rec. Country/Region"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Receiving Country/Region Code';
             TableRelation = "Country/Region";
+            ToolTip = 'Specifies the Receiving Country/Region.';
         }
         #endregion [receiving-address]
         field(5079290; "BET FN Sales Channel Code"; Code[10])
@@ -212,6 +222,7 @@ tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Arch
             DataClassification = CustomerContent;
             Caption = 'Sales Channel';
             TableRelation = "BET FN Sales Channel";
+            ToolTip = 'Specifies the Sales Channel Code.';
         }
         field(5079360; "BET FN Created From Commission"; Boolean)
         {
@@ -308,6 +319,7 @@ tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Arch
         {
             DataClassification = CustomerContent;
             Caption = 'Deleted manually';
+            ToolTip = 'Specifies if the document was manually deleted.';
         }
         field(5079490; "BET FN Payment Terms Desc"; Text[100])
         {
@@ -315,6 +327,7 @@ tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Arch
             Caption = 'Payment Terms Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Terms Description.';
         }
         field(5079491; "BET FN Shipment Method Desc"; Text[100])
         {
@@ -323,6 +336,7 @@ tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Arch
             Caption = 'Shipment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Shipment Method Description.';
         }
         field(5079492; "BET FN Payment Method Desc"; Text[100])
         {
@@ -330,6 +344,7 @@ tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Arch
             Caption = 'Payment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Method Description.';
         }
         field(5079493; "BET FN Per Order One Whse Shpt"; Boolean)
         {

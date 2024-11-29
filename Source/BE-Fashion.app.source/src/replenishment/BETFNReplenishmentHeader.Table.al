@@ -18,7 +18,7 @@ table 5079396 "BET FN Replenishment Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -34,12 +34,13 @@ table 5079396 "BET FN Replenishment Header"
         field(2; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "Turnover Time Calc. Formula"; Code[10])
         {
             Caption = 'Turnover Time Calc. Formula';
             DateFormula = true;
-
+            ToolTip = 'Specifies the Turnover Time Calculation Formula.';
             trigger OnValidate()
             var
                 DateFormErr: Label 'First Sign has to be "-"';
@@ -59,7 +60,7 @@ table 5079396 "BET FN Replenishment Header"
         {
             Caption = 'Order Time Calc. Formula';
             DateFormula = true;
-
+            ToolTip = 'Specifies the Order Time Calculation Formula.';
             trigger OnValidate()
             begin
                 CheckIfLinesExists(Rec, true);
@@ -77,7 +78,7 @@ table 5079396 "BET FN Replenishment Header"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the Location Filter.';
             trigger OnValidate()
             begin
                 CheckIfLinesExists(Rec, true);
@@ -86,17 +87,19 @@ table 5079396 "BET FN Replenishment Header"
         field(6; "Delete after Processing"; Boolean)
         {
             Caption = 'Delete after Processing';
+            ToolTip = 'Specifies if the replenishment lines will be deleted after the documents are created.';
         }
         field(7; "Order Date"; Date)
         {
             Caption = 'Purchase Order Date';
+            ToolTip = 'Specifies the Order Date.';
         }
         field(8; "Purchaser Code"; Code[20])
         {
             Caption = 'Purchaser Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
-
+            ToolTip = 'Specifies the Purchaser Code.';
             trigger OnValidate()
             begin
                 CheckIfLinesExists(Rec, true);
@@ -107,7 +110,7 @@ table 5079396 "BET FN Replenishment Header"
             Caption = 'Type of Replenishment';
             OptionCaption = 'From Location,Create Purchase Order';
             OptionMembers = "From Location","Create Purchase Order";
-
+            ToolTip = 'Specifies the Type of Replenishment.';
             trigger OnValidate()
             begin
                 CheckIfLinesExists(Rec, true);
@@ -117,48 +120,57 @@ table 5079396 "BET FN Replenishment Header"
         {
             Caption = 'No. Series';
             Description = 'beterna CLI 09.07.2019 #1323';
+            ToolTip = 'Specifies the No. Series.';
         }
         field(11; "Create Date"; Date)
         {
             Caption = 'Create Date';
+            ToolTip = 'Specifies the Creation Date.';
         }
         field(12; "Create Time"; Time)
         {
             Caption = 'Create Time';
+            ToolTip = 'Specifies the creation time.';
         }
         field(13; "Create from User ID"; Code[50])
         {
             Caption = 'Create from User ID';
             TableRelation = User."User Name";
+            ToolTip = 'Specifies the User ID that has created the document.';
             //This property is currently not supported
             //TestTableRelation = false;
         }
         field(14; "Expected Receipt Date Order"; Date)
         {
             Caption = 'Expected Receipt Date Order';
+            ToolTip = 'Specifies the Expected Receipt Date Order.';
         }
         field(15; "Purch. Order to Location"; Code[10])
         {
             Caption = 'Purch. Order to Location';
             TableRelation = Location;
+            ToolTip = 'Specifies the Purch. Order to Location.';
         }
         field(16; "Create Type of Purchase Order"; Code[10])
         {
             Caption = 'Create Type of Purchase Order';
             TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
+            ToolTip = 'Specifies the order type of the purchase order.';
         }
         field(17; "Sales Datefilter Text"; Text[30])
         {
             Caption = 'Sales Datefilter Text';
+            ToolTip = 'Specifies the Sales Datefilter Text.';
         }
         field(18; "Purch. Order Datefilter Text"; Text[30])
         {
             Caption = 'Purch. Order Datefilter Text';
+            ToolTip = 'Specifies the Purch. Order Datefilter Text.';
         }
         field(19; "Documents Created"; Boolean)
         {
             Caption = 'Documents Created';
-
+            ToolTip = 'Specifies the Documents Created.';
             trigger OnValidate()
             begin
                 if "Documents Created" then begin
@@ -175,20 +187,23 @@ table 5079396 "BET FN Replenishment Header"
         field(20; "Documents Created From User"; Code[50])
         {
             Caption = 'Documents Created From User';
+            ToolTip = 'Specifies the Documents Created From User.';
         }
         field(21; "Documents Created Date"; Date)
         {
             Caption = 'Documents Created Date';
+            ToolTip = 'Specifies the Documents Created Date.';
         }
         field(22; "Documents Created Time"; Time)
         {
             Caption = 'Documents Created Time';
+            ToolTip = 'Specifies the Documents Created Time.';
         }
         field(23; "Location Group Filter"; Code[10])
         {
             Caption = 'Location Group Filter';
             TableRelation = "BET FN Location Group";
-
+            ToolTip = 'Specifies the Location Group Filter.';
             trigger OnValidate()
             begin
                 CheckIfLinesExists(Rec, true);

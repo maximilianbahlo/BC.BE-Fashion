@@ -50,13 +50,14 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             Caption = 'Ident Numbers Type';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
+            ToolTip = 'Specifies the Ident Numbers Type.';
         }
         field(5079205; "BET FN Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             var
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
@@ -79,7 +80,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             var
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
@@ -102,7 +103,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
@@ -126,7 +127,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the EAN Code.';
             trigger OnValidate()
             var
                 EAN_LT: Record "BET FN EAN";
@@ -251,7 +252,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Item No. 2';
-
+            ToolTip = 'Specifies the Item No. 2.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;
@@ -323,7 +324,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             AutoFormatType = 2;
             Caption = 'New Gross Sales Price (LCY)';
             DecimalPlaces = 2 : 2;
-
+            ToolTip = 'Specifies the New Gross Sales Price (LCY).';
         }
         field(5232657; "BET FN Transit Gs Sales Pr LCY"; Decimal)
         {
@@ -331,7 +332,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             AutoFormatType = 2;
             Caption = 'Transit Gross Sales Price (LCY)';
             DecimalPlaces = 2 : 2;
-
+            ToolTip = 'Specifies the Transfer Gross Sales Price (LCY).';
         }
         field(5232658; "BET FN General Bus Post Gr"; Code[20])
         {
@@ -348,6 +349,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Is Innercompany Posting';
+            ToolTip = 'Specifies if the transfer order will be posted using the "innercompany"-process.';
         }
         #endregion [innercompany-posting]
         field(5407541; "BET FN Source Type"; Integer)
@@ -388,6 +390,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             DataClassification = CustomerContent;
             Caption = 'Cancel Reason Code';
             TableRelation = "BET FN Cancel Reason";
+            ToolTip = 'Specifies the value of the Cancel Reason Code field.';
         }
         #endregion [item-request]
 

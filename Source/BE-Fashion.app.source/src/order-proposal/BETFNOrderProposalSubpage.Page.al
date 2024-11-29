@@ -24,92 +24,72 @@ page 5232712 "BET FN Order Proposal Subpage"
                 ShowAsTree = true;
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     StyleExpr = Strong_G;
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
-                    ToolTip = 'Specifies the Item No. 2.';
                     StyleExpr = Strong_G;
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                     StyleExpr = Strong_G;
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ToolTip = 'Specifies the Description 2.';
                     StyleExpr = Strong_G;
                     Visible = false;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Component Line"; Rec."Component Line")
                 {
-                    ToolTip = 'Specifies the Component Line.';
                     Editable = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field("Size Sequence"; Rec."Size Sequence")
                 {
-                    ToolTip = 'Specifies the Size Sequence.';
                     Visible = false;
                 }
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ToolTip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ToolTip = 'Specifies the Item Category Code.';
                     Visible = false;
                 }
                 field("Purch. Unit of Measure"; Rec."Purch. Unit of Measure")
                 {
-                    ToolTip = 'Specifies the Unit of Measure of purchases.';
                     Editable = false;
                 }
                 field("Qty. per Unit of Measure"; Rec."Qty. per Unit of Measure")
                 {
-                    ToolTip = 'Specifies the quantity per Unit of Measure.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ToolTip = 'Specifies the Vendor Name.';
                 }
                 field("Inventory Quantity"; Rec."Inventory Quantity")
                 {
-                    ToolTip = 'Specifies the Inventory Quantity.';
                 }
                 field("Outs. Qty. Sales Order (Base)"; Rec."Outs. Qty. Sales Order (Base)")
                 {
-                    ToolTip = 'Specifies the Outstanding Quantity in Sales Orders (Base).';
-
                     trigger OnLookup(var Text: Text): Boolean
                     var
                         OrderProposalMgt_LC: Codeunit "BET FN Order Proposal Mgt";
@@ -119,8 +99,6 @@ page 5232712 "BET FN Order Proposal Subpage"
                 }
                 field("Outs. Qty. Purch. Order (Base)"; Rec."Outs. Qty. Purch. Order (Base)")
                 {
-                    ToolTip = 'Specifies the Outstanding Quantity in Purchase Orders (Base).';
-
                     trigger OnLookup(var Text: Text): Boolean
                     var
                         OrderProposalMgt_LC: Codeunit "BET FN Order Proposal Mgt";
@@ -130,8 +108,6 @@ page 5232712 "BET FN Order Proposal Subpage"
                 }
                 field("Outs. Qty. Advice (Base)"; Rec."Outs. Qty. Advice (Base)")
                 {
-                    ToolTip = 'Specifies the Outstanding Quantity in Advices (Base).';
-
                     trigger OnLookup(var Text: Text): Boolean
                     var
                         OrderProposalMgt_LC: Codeunit "BET FN Order Proposal Mgt";
@@ -141,36 +117,29 @@ page 5232712 "BET FN Order Proposal Subpage"
                 }
                 field("Outs. Qty. To Provide (Base)"; Rec."Outs. Qty. To Provide (Base)")
                 {
-                    ToolTip = 'Specifies the Outstanding Quantity To Provide (Base).';
                 }
                 field("Balance (Base)"; Rec."Balance (Base)")
                 {
-                    ToolTip = 'Specifies the Balance (Base).';
                     Visible = false;
                 }
                 field(Balance; Rec.Balance)
                 {
-                    ToolTip = 'Specifies the Balance.';
                 }
                 field("Replenishment Qty."; Rec."Replenishment Qty.")
                 {
-                    ToolTip = 'Specifies the Replenishment Quantity.';
                     Editable = not Rec.Sum;
                     Style = Strong;
                     StyleExpr = true;
                 }
                 field("Create Replenishment"; Rec."Create Replenishment")
                 {
-                    ToolTip = 'Specifies if a Replenishment will be created.';
                     Editable = not Rec.Sum;
                 }
                 field("Replenishment Created"; Rec."Replenishment Created")
                 {
-                    ToolTip = 'Specifies if a Replenishment is Created.';
                 }
                 field("Replenishment No."; Rec."Replenishment No.")
                 {
-                    ToolTip = 'Specifies the Replenishment No.';
                 }
             }
         }

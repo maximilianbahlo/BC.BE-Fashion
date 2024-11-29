@@ -20,28 +20,24 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                 field("Whse. Rcpts. All"; Rec."Whse. Rcpts. All")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of warehouse receipts for your store (location).';
                     DrillDownPageId = "BET FN Mobile Whse Receipts";
                     Image = Receipt;
                 }
                 field("Whse. Rcpt. from Purch. Orders"; Rec."Whse. Rcpt. from Purch. Orders")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of warehouse receipts created from purchase orders for your store (location).';
                     DrillDownPageId = "BET FN Mobile Whse Receipts";
                     Image = Receipt;
                 }
                 field("Whse. Rcpt. from Trans. Orders"; Rec."Whse. Rcpt. from Trans. Orders")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of warehouse receipts created from transfer orders for your store (location).';
                     DrillDownPageId = "BET FN Mobile Whse Receipts";
                     Image = Receipt;
                 }
                 field("Whse. Rcpt. from Item Requests"; Rec."Whse. Rcpt. from Item Requests")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of warehouse receipts created from item requests for your store (location).';
                     DrillDownPageId = "BET FN Mobile Whse Receipts";
                     Image = Receipt;
                 }
@@ -53,28 +49,24 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                 field("Scan Checks WR All"; Rec."Scan Checks WR All")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of scan documents for your store (location). The scan documents are based on a warehouse receipt.';
                     DrillDownPageId = "BET FN Scan Check List";
                     Image = Receipt;
                 }
                 field("Scan Checks WR from PurchOrd"; Rec."Scan Checks WR from PurchOrd")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of scan documents for your store (location). The scan documents are based on a warehouse receipt for a purchase order.';
                     DrillDownPageId = "BET FN Scan Check List";
                     Image = Receipt;
                 }
                 field("Scan Checks WR from TransOrd"; Rec."Scan Checks WR from TransOrd")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of scan documents for your store (location). The scan documents are based on a warehouse receipt for a transfer order';
                     DrillDownPageId = "BET FN Scan Check List";
                     Image = Receipt;
                 }
                 field("Scan Checks WR from Item Rqst"; Rec."Scan Checks WR from Item Rqst")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of scan documents for your store (location). The scan documents are based on a warehouse receipt for a transfer order and the trasnfer order was created by an item request.';
                     DrillDownPageId = "BET FN Scan Check List";
                     Image = Receipt;
                 }
@@ -86,21 +78,18 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                 field("Transfer Orders from Location"; Rec."Transfer Orders from Location")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of transfer orders for your store (location).';
                     DrillDownPageId = "BET FN Mobile Transfer Orders";
                     Image = Receipt;
                 }
                 field("Transfer Orders to Location"; Rec."Transfer Orders to Location")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of transfer orders for your store (location).';
                     DrillDownPageId = "BET FN Mobile Transfer Orders";
                     Image = Receipt;
                 }
                 field("Trans. Ords. from Item Requests"; Rec."Trans. Ords. from Item Rqsts")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of transfer orders from an item request for your store (location).';
                     DrillDownPageId = "BET FN Mobile Transfer Orders";
                     Image = Receipt;
                     Visible = false;
@@ -113,21 +102,18 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                 field("Scan Checks TO All"; Rec."Scan Checks TO All")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of scan documents from your store (location). The scan documents are based on a transfer order.';
                     DrillDownPageId = "BET FN Scan Check List";
                     Image = Receipt;
                 }
                 field("Scan Checks TO All Receive"; Rec."Scan Checks TO All Receive")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of scan documents for your store (location). The scan documents are based on a transfer order.';
                     DrillDownPageId = "BET FN Scan Check List";
                     Image = Receipt;
                 }
                 field("Scan Checks TO from Item Rqst"; Rec."Scan Checks TO from Item Rqst")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of scan documents created from an item requests for your store (location). The scan documents are based on a transfer order. The transfer order has been created by an item request.';
                     DrillDownPageId = "BET FN Scan Check List";
                     Image = Receipt;
                     Visible = false;
@@ -142,28 +128,24 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                 field("Item Requests"; Rec."Item Requests not received")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of item requests not received by your store.';
                     DrillDownPageId = "BET FN Item Requests";
                     Image = Document;
                 }
                 field("Requested Items"; Rec."Item Request To Ship")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of the item requests another store requested and are released. The number is based on released transfer orders, created by an item request and has your store as the transfer-from code with any outstanding quantity.';
                     DrillDownPageId = "BET FN Mobile Transfer Orders";
                     Image = Message;
                 }
                 field("Requested Items Receive"; Rec."Item Request To Receive")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of the item requests your store requested and are in progress. The number is based on released transfer orders, created by an item request and has your store as the transfer-to code with an outstanding quantity.';
                     DrillDownPageId = "BET FN Mobile Transfer Orders";
                     Image = Receipt;
                 }
                 field("Rejected Items"; Rec."Rejected Items")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of rejected item requests your store requested.';
                     DrillDownPageId = "BET FN Rejected Items";
                     Image = Info;
                 }
@@ -191,19 +173,16 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                 field("Rest. No of L Scan not starte"; Rec."Rest. No of L Scan not starte")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies no. of open restackings for your store.';
                     Image = Document;
                 }
                 field("Rest. No of L Scan start nfin"; Rec."Rest. No of L Scan start nfin")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of restackings in progress for your store.';
                     Image = Time;
                 }
                 field("Rest. No of L Scan finished"; Rec."Rest. No of L Scan finished")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of completed restackings for your store.';
                     Image = Checklist;
                 }
             }
@@ -268,19 +247,16 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                 field("No. of Loc. Scan not started"; Rec."No. of Loc. Scan not started")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of open pull backs.';
                     Image = Document;
                 }
                 field("No. of Loc. Scan startnot fin"; Rec."No. of Loc. Scan startnot fin")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of pull backs in progress.';
                     Image = Time;
                 }
                 field("No. of Loc. Scan finished"; Rec."No. of Loc. Scan finished")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of completed pull cacks.';
                     Image = Checklist;
                 }
             }
@@ -343,13 +319,11 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                 {
                     ApplicationArea = All;
                     Visible = not UsePriceNotifEntry;
-                    ToolTip = 'Specifies the no. of open price managements.';
                     DrillDownPageId = "BET FN Price Mgt";
                 }
                 field("Price Management Completed"; Rec."Price Management Completed")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of completed price managements.';
                     DrillDownPageId = "BET FN Price Mgt";
                     Visible = not UsePriceNotifEntry;
                 }
@@ -357,7 +331,6 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                 {
                     ApplicationArea = All;
                     Caption = 'Price Notifications - Open';
-                    ToolTip = 'Specifies the no. of open price notifications.';
                     Visible = UsePriceNotifEntry;
                     Image = Document;
 
@@ -373,7 +346,6 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                 {
                     ApplicationArea = All;
                     Caption = 'Price Notifications - Completed';
-                    ToolTip = 'Specifies the no. of completed price notifications.';
                     Visible = UsePriceNotifEntry;
                     Image = Checklist;
 
@@ -393,7 +365,6 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                 field("Label Print Jobs - Open"; Rec."Label Print Jobs - Open")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of open label print jobs for your store.';
                     DrillDownPageId = "BET FN Label Print Jobs";
                     Image = Document;
                     Editable = false;
@@ -401,7 +372,6 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                 field("Label Print Jobs - Released"; Rec."Label Print Jobs - Released")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the no. of released label print jobs for your store.';
                     DrillDownPageId = "BET FN Label Print Jobs";
                     Image = Document;
                     Editable = false;
@@ -415,14 +385,12 @@ page 5232668 "BET FN Mobile Storemngr Activs"
                 {
                     DrillDownPageId = "BET FN Package Archive List";
                     Caption = 'Store Deliveries in Transit';
-                    ToolTip = 'Specifies the no. of packages created by the multi-channel process "delivery to store" that are in transit to this store.';
                     ApplicationArea = All;
                 }
                 field("Store Deliveries to be Claimed"; Rec."Packages to be Claimed")
                 {
                     DrillDownPageId = "BET FN Package Archive List";
                     Caption = 'Store Deliveries to be Claimed';
-                    ToolTip = 'Specifies the no. of packages created by the multi-channel process "delivery to store" that are ready to be claimed.';
                     ApplicationArea = All;
                 }
                 field("Click Collect Orders - Open"; Rec."Sales Orders for Collect")

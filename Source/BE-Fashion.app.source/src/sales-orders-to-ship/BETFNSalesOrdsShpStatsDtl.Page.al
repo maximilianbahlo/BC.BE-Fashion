@@ -47,70 +47,57 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ToolTip = 'Specifies the Item Description.';
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                     Visible = false;
                 }
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Shipment Date"; Rec."Shipment Date")
                 {
-                    ToolTip = 'Specifies the Shipment Date.';
                 }
                 field("Order Quantity Total"; Rec."Order Quantity Total")
                 {
-                    ToolTip = 'Specifies the Order Quantity Total.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Order Quantity Outstanding"; Rec."Order Quantity Outstanding")
                 {
-                    ToolTip = 'Specifies the Order Quantity Outstanding.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Order Quantity not allocated"; Rec."Order Quantity not allocated")
                 {
-                    ToolTip = 'Specifies the Order Quantity not allocated.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Quantity in Whs.Shipm."; Rec."Quantity in Whs.Shipm.")
                 {
-                    ToolTip = 'Specifies the Quantity in Whs.Shipm.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Quantity in Whs.Shipm. Packed"; Rec."Quantity in Whs.Shipm. Packed")
                 {
-                    ToolTip = 'Specifies the Quantity in Whs.Shipm. Packed.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Quantity in Whs.Shipm. To Pack"; Rec."Quantity in Whs.Shipm. To Pack")
                 {
-                    ToolTip = 'Specifies the Quantity in Whs.Shipm. To Pack.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }

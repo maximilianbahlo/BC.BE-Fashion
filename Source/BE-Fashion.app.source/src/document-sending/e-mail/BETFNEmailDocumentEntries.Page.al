@@ -22,20 +22,16 @@ page 5232566 "BET FN Email Document Entries"
                 Editable = false;
                 field("Entry No."; Rec."Entry No.")
                 {
-                    ToolTip = 'Specifies the Entry No.';
                     Visible = false;
                 }
                 field("Source Type"; Rec."Source Type")
                 {
-                    ToolTip = 'Specifies the Source Type.';
                 }
                 field("Source Type Name"; Rec."Source Type Name")
                 {
-                    ToolTip = 'Specifies the Source Type Name.';
                 }
                 field("Source SystemId"; Rec."Source SystemId")
                 {
-                    ToolTip = 'Specifies the Source SystemId.';
                 }
                 field("Created At"; Rec.SystemCreatedAt)
                 {
@@ -43,35 +39,27 @@ page 5232566 "BET FN Email Document Entries"
                 }
                 field("Error Email Sent"; Rec."Error Email Sent")
                 {
-                    ToolTip = 'Specifies if an error occured while sending the email.';
                 }
                 field("Email Sent"; Rec."Email Sent")
                 {
-                    ToolTip = 'Specifies if the email was sent.';
                 }
                 field("Email Sent at"; Rec."Email Sent at")
                 {
-                    ToolTip = 'Specifies the email sending date.';
                 }
                 field("Email Sent time"; Rec."Email Sent time")
                 {
-                    ToolTip = 'Specifies the email sending time.';
                 }
                 field("Reset Email Send"; Rec."Reset Email Send")
                 {
-                    ToolTip = 'Specifies if "Email Sending" is resetted.';
                 }
                 field("Reset Email Send at"; Rec."Reset Email Send at")
                 {
-                    ToolTip = 'Specifies the reset date.';
                 }
                 field("Reset Email Send time"; Rec."Reset Email Send time")
                 {
-                    ToolTip = 'Specifies the reset time.';
                 }
                 field("Created Entry Manual"; Rec."Created Entry Manual")
                 {
-                    ToolTip = 'Specifies if the entry was created manually.';
                 }
             }
         }

@@ -119,196 +119,162 @@ page 5407626 "BET FN Customer Struct List"
 
                 field("Line Type"; Rec."Line Type")
                 {
-                    ToolTip = 'Specifies the Line Type.';
                     Editable = false;
                     Enabled = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Customer No."; Rec."Customer No.")
                 {
-                    ToolTip = 'Specifies the Customer No.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                     Visible = true;
                 }
                 field(Name; Rec.Name)
                 {
-                    ToolTip = 'Specifies the Name.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Name 2"; Rec."Name 2")
                 {
-                    ToolTip = 'Specifies the Name 2.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Search Name"; Rec."Search Name")
                 {
-                    ToolTip = 'Specifies the Search Name.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field(Address; Rec.Address)
                 {
-                    ToolTip = 'Specifies the Address.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Address 2"; Rec."Address 2")
                 {
-                    ToolTip = 'Specifies the Address 2.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field(City; Rec.City)
                 {
-                    ToolTip = 'Specifies the City.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Post Code"; Rec."Post Code")
                 {
-                    ToolTip = 'Specifies the Post Code.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Country/Region Code"; Rec."Country/Region Code")
                 {
-                    ToolTip = 'Specifies the Country/Region Code.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
                 field("Phone No."; Rec."Phone No.")
                 {
-                    ToolTip = 'Specifies the Phone No.';
                     StyleExpr = StyleExpression_G;
                 }
                 field(Contact; Rec.Contact)
                 {
-                    ToolTip = 'Specifies the Contact No.';
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
                 field("Branch No."; Rec."Branch No.")
                 {
-                    ToolTip = 'Specifies the Branch No.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Division No."; Rec."Division No.")
                 {
-                    ToolTip = 'Specifies the Division No.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ToolTip = 'Specifies the EDI Partner Code.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                 {
-                    ToolTip = 'Specifies the Bill-to Customer No.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Ship-to Adress Code"; Rec."Ship-to Adress Code")
                 {
-                    ToolTip = 'Specifies the Ship-to Adress Code.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
                 field("Distribution Center"; Rec."Distribution Center")
                 {
-                    ToolTip = 'Specifies the Distribution Center.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Source Ship-to-Addr. Cust. No."; Rec."Source Ship-to-Addr. Cust. No.")
                 {
-                    ToolTip = 'Specifies the Source Ship-to-Addr. Cust. No.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Source Ship-to Code"; Rec."Source Ship-to Code")
                 {
-                    ToolTip = 'Specifies the Source Ship-to Code.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Payment Method Code"; Rec."Payment Method Code")
                 {
-                    ToolTip = 'Specifies the Payment Method Code.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Payment Terms Code"; Rec."Payment Terms Code")
                 {
-                    ToolTip = 'Specifies the Payment Terms Code.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Planning Dimension Value 1"; Rec."Planning Dimension Value 1")
                 {
-                    ToolTip = 'Specifies the Planning Dimension Value 1.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Planning Dimension Value 2"; Rec."Planning Dimension Value 2")
                 {
-                    ToolTip = 'Specifies the Planning Dimension Value 2.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Agent No."; Rec."Agent No.")
                 {
-                    ToolTip = 'Specifies the Agent No.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Agent Name"; Rec."Agent Name")
                 {
-                    ToolTip = 'Specifies the Agent Name.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Basic Gen. Bus. Posting Group"; Rec."Basic Gen. Bus. Posting Group")
                 {
-                    ToolTip = 'Specifies the Basic Gen. Bus. Posting Group.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Source Type"; Rec."Source Type")
                 {
-                    ToolTip = 'Specifies the Source Type.';
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
                 field("VAT Registration No."; Rec."VAT Registration No.")
                 {
-                    ToolTip = 'Specifies the VAT Registration No.';
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
                 field("Responsibility Center"; Rec."Responsibility Center")
                 {
-                    ToolTip = 'Specifies the Responsibility Center.';
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
                 field("Customer Price Group"; Rec."Customer Price Group")
                 {
-                    ToolTip = 'Specifies the Customer Price Group.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Salesperson Code"; Rec."Salesperson Code")
                 {
-                    ToolTip = 'Specifies the Salesperson Code.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Currency Code"; Rec."Currency Code")
                 {
-                    ToolTip = 'Specifies the Currency Code.';
                     StyleExpr = StyleExpression_G;
                 }
             }

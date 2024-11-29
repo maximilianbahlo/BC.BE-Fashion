@@ -18,12 +18,13 @@ table 5079237 "BET FN Agents Assigned"
         {
             Caption = 'Main Agent No.';
             TableRelation = "BET FN Agent";
+            ToolTip = 'Specifies the Main Agent No.';
         }
         field(2; "Sub Agent No."; Code[20])
         {
             Caption = 'Sub Agent No.';
             TableRelation = "BET FN Agent";
-
+            ToolTip = 'Specifies the Sub Agent No.';
             trigger OnValidate()
             var
                 Agent_LT: Record "BET FN Agent";
@@ -51,12 +52,13 @@ table 5079237 "BET FN Agents Assigned"
             Description = 'beterna KU BL 29.09.2017 Text30 -> Text50';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Name (Sub Agent).';
         }
         field(4; "Commission Code (Sub Agent)"; Code[10])
         {
             Caption = 'Commission Code (Sub Agent)';
             TableRelation = "BET FN Commission";
-
+            ToolTip = 'Specifies the Commission Code (Sub Agent).';
             trigger OnValidate()
             begin
                 "Commission % (Sub Agent)" := 0;
@@ -65,7 +67,7 @@ table 5079237 "BET FN Agents Assigned"
         field(5; "Commission % (Sub Agent)"; Decimal)
         {
             Caption = 'Commission % (Sub Agent)';
-
+            ToolTip = 'Specifies the Commission % (Sub Agent).';
             trigger OnValidate()
             begin
                 "Commission Code (Sub Agent)" := '';

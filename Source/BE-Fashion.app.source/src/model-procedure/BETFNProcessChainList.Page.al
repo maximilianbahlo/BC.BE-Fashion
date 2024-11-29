@@ -20,15 +20,12 @@ page 5232649 "BET FN Process Chain List"
             {
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field("Assigned Order No."; Rec."Assigned Order No.")
                 {
-                    ToolTip = 'Specifies the Assigned Order No.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Procedure Template PDM"; Rec."Procedure Template PDM")
                 {
@@ -40,7 +37,6 @@ page 5232649 "BET FN Process Chain List"
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                     Editable = false;
                     Visible = false;
                     Enabled = false;
@@ -50,7 +46,6 @@ page 5232649 "BET FN Process Chain List"
                 }
                 field("Created by User"; Rec."Created by User")
                 {
-                    ToolTip = 'Specifies the creating user.';
                     Editable = false;
                     Visible = false;
                     Enabled = false;

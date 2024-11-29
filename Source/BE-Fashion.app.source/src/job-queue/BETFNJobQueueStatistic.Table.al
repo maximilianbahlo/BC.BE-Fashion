@@ -18,228 +18,289 @@ table 5079231 "BET FN Job Queue Statistic"
         field(1; "Company Name"; Text[50])
         {
             Caption = 'Company Name';
+            ToolTip = 'Specifies the Company Name.';
         }
         field(101; "Entry Count 1"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of entries of the job queue.';
         }
         field(102; "Entry Count 2"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of entries of the job queue.';
         }
         field(103; "Entry Count 3"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of entries of the job queue.';
         }
         field(104; "Entry Count 4"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of entries of the job queue.';
         }
         field(105; "Entry Count 5"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of entries of the job queue.';
         }
         field(106; "Entry Count 6"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of entries of the job queue.';
         }
         field(107; "Entry Count 7"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of entries of the job queue.';
         }
         field(108; "Entry Count 8"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of entries of the job queue.';
         }
         field(109; "Entry Count 9"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of entries of the job queue.';
         }
         field(110; "Entry Count 10"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of entries of the job queue.';
         }
         field(111; "Entry Count 11"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of entries of the job queue.';
         }
         field(112; "Entry Count 12"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of entries of the job queue.';
         }
         field(113; "Entry Count 13"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of entries of the job queue.';
         }
         field(114; "Entry Count 14"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of entries of the job queue.';
         }
         field(115; "Entry Count 15"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of entries of the job queue.';
         }
         field(116; "Entry Count 16"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of entries of the job queue.';
         }
         field(117; "Entry Count 17"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of entries of the job queue.';
         }
         field(118; "Entry Count 18"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of entries of the job queue.';
         }
         field(119; "Entry Count 19"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of entries of the job queue.';
         }
         field(120; "Entry Count 20"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of entries of the job queue.';
         }
         field(201; "Error Count 1"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of errors of the job queue.';
         }
         field(202; "Error Count 2"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of errors of the job queue.';
         }
         field(203; "Error Count 3"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of errors of the job queue.';
         }
         field(204; "Error Count 4"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of errors of the job queue.';
         }
         field(205; "Error Count 5"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of errors of the job queue.';
         }
         field(206; "Error Count 6"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of errors of the job queue.';
         }
         field(207; "Error Count 7"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of errors of the job queue.';
         }
         field(208; "Error Count 8"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of errors of the job queue.';
         }
         field(209; "Error Count 9"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of errors of the job queue.';
         }
         field(210; "Error Count 10"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of errors of the job queue.';
         }
         field(211; "Error Count 11"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of errors of the job queue.';
         }
         field(212; "Error Count 12"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of errors of the job queue.';
         }
         field(213; "Error Count 13"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of errors of the job queue.';
         }
         field(214; "Error Count 14"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of errors of the job queue.';
         }
         field(215; "Error Count 15"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of errors of the job queue.';
         }
         field(216; "Error Count 16"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of errors of the job queue.';
         }
         field(217; "Error Count 17"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of errors of the job queue.';
         }
         field(218; "Error Count 18"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of errors of the job queue.';
         }
         field(219; "Error Count 19"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of errors of the job queue.';
         }
         field(220; "Error Count 20"; Integer)
         {
             BlankZero = true;
+            ToolTip = 'Specifies the number of errors of the job queue.';
         }
         field(301; "Started 1"; Boolean)
         {
             Caption = 'Started';
             Editable = false;
+            ToolTip = 'Specifies if the job queue was started.';
         }
         field(302; "Started 2"; Boolean)
         {
+            ToolTip = 'Specifies if the job queue was started.';
         }
         field(303; "Started 3"; Boolean)
         {
+            ToolTip = 'Specifies if the job queue was started.';
         }
         field(304; "Started 4"; Boolean)
         {
+            ToolTip = 'Specifies if the job queue was started.';
         }
         field(305; "Started 5"; Boolean)
         {
+            ToolTip = 'Specifies if the job queue was started.';
         }
         field(306; "Started 6"; Boolean)
         {
+            ToolTip = 'Specifies if the job queue was started.';
         }
         field(307; "Started 7"; Boolean)
         {
+            ToolTip = 'Specifies if the job queue was started.';
         }
         field(308; "Started 8"; Boolean)
         {
+            ToolTip = 'Specifies if the job queue was started.';
         }
         field(309; "Started 9"; Boolean)
         {
+            ToolTip = 'Specifies if the job queue was started.';
         }
         field(310; "Started 10"; Boolean)
         {
+            ToolTip = 'Specifies if the job queue was started.';
         }
         field(311; "Started 11"; Boolean)
         {
+            ToolTip = 'Specifies if the job queue was started.';
         }
         field(312; "Started 12"; Boolean)
         {
+            ToolTip = 'Specifies if the job queue was started.';
         }
         field(313; "Started 13"; Boolean)
         {
+            ToolTip = 'Specifies if the job queue was started.';
         }
         field(314; "Started 14"; Boolean)
         {
+            ToolTip = 'Specifies if the job queue was started.';
         }
         field(315; "Started 15"; Boolean)
         {
+            ToolTip = 'Specifies if the job queue was started.';
         }
         field(316; "Started 16"; Boolean)
         {
+            ToolTip = 'Specifies if the job queue was started.';
         }
         field(317; "Started 17"; Boolean)
         {
+            ToolTip = 'Specifies if the job queue was started.';
         }
         field(318; "Started 18"; Boolean)
         {
+            ToolTip = 'Specifies if the job queue was started.';
         }
         field(319; "Started 19"; Boolean)
         {
+            ToolTip = 'Specifies if the job queue was started.';
         }
         field(320; "Started 20"; Boolean)
         {
+            ToolTip = 'Specifies if the job queue was started.';
         }
     }
 

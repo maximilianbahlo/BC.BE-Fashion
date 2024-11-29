@@ -20,15 +20,12 @@ page 5079222 "BET FN Vendor Oversizes"
                 ShowCaption = false;
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field("Oversize Charge %"; Rec."Oversize Charge %")
                 {
-                    ToolTip = 'Specifies the Oversize Charge Percentage.';
                 }
             }
         }

@@ -28,11 +28,12 @@ table 5079311 "BET FN Distribution Hdr Purch"
             Editable = false;
             OptionCaption = 'Inventory,Purchase,Receipt';
             OptionMembers = Inventory,Purchase,Receipt;
+            ToolTip = 'Specifies the Allocation Type.';
         }
         field(2; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin
@@ -45,12 +46,13 @@ table 5079311 "BET FN Distribution Hdr Purch"
         field(3; Description; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(4; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the Item No.';
             trigger OnValidate()
             var
                 ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -79,7 +81,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
         {
             Caption = 'Distribute %';
             InitValue = 100;
-
+            ToolTip = 'Specifies the Distribute %.';
             trigger OnValidate()
             var
                 ItemDistributionMgt_LC: Codeunit "BET FN Item Distribution Mgt";
@@ -94,7 +96,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             var
                 ItemDistributionMgt_LC: Codeunit "BET FN Item Distribution Mgt";
@@ -115,7 +117,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
                 ItemDistributionMgt_LC: Codeunit "BET FN Item Distribution Mgt";
@@ -135,7 +137,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
         {
             Caption = 'Distribute from Location Code';
             TableRelation = Location;
-
+            ToolTip = 'Specifies the location code from which will be distributed.';
             trigger OnValidate()
             var
                 ItemDistributionMgt_LC: Codeunit "BET FN Item Distribution Mgt";
@@ -162,7 +164,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
         field(17; Stored; Boolean)
         {
             Caption = 'Stored';
-
+            ToolTip = 'Specifies if Stored.';
             trigger OnValidate()
             var
                 DistributionLine_LT: Record "BET FN Distribution Line Purch";
@@ -209,7 +211,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
         field(18; "Purchasers Distribution Ranki."; Boolean)
         {
             Caption = 'Purchasers Distribution Ranki.';
-
+            ToolTip = 'Specifies the Purchasers Distribution Ranking.';
             trigger OnValidate()
             begin
                 if not "Purchasers Distribution Ranki." then
@@ -221,16 +223,19 @@ table 5079311 "BET FN Distribution Hdr Purch"
             Caption = 'Purchaser Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
+            ToolTip = 'Specifies the Purchaser Code.';
         }
         field(20; "Distribution Key"; Code[10])
         {
             Caption = 'Distribution Key';
             TableRelation = if ("Purchasers Distribution Ranki." = const(true)) "BET FN Branch Ranking";
+            ToolTip = 'Specifies the Distribution Key.';
         }
         field(21; "Qty. of Proposal Lines"; Integer)
         {
             Caption = 'Qty. Of Proposal Lines';
             InitValue = 2;
+            ToolTip = 'Specifies the Quantity of Proposal Lines.';
         }
         field(23; "Distribution Option"; Option)
         {
@@ -238,7 +243,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
             InitValue = Ranking;
             OptionCaption = 'Proposal,Packing Unit,Ranking,Shop Class';
             OptionMembers = Proposal,"Packing Unit",Ranking,"Shop Class";
-
+            ToolTip = 'Specifies the Distribution Option.';
             trigger OnValidate()
             var
                 ItemDistributionMgt_LC: Codeunit "BET FN Item Distribution Mgt";
@@ -264,6 +269,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Description.';
         }
         field(26; "Colour Description"; Text[50])
         {
@@ -274,6 +280,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
             Description = 'BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(50; "Transfer Date"; Date)
         {
@@ -293,6 +300,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
         field(67; "Distribute Rests"; Boolean)
         {
             Caption = 'Distribute Rests';
+            ToolTip = 'Specifies if the Distribute Rests.';
         }
         field(500; "Date Filter for Keep in Stock"; Date)
         {

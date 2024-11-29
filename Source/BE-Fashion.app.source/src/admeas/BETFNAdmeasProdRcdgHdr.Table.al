@@ -16,16 +16,18 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
         field(1; "Admeas. Prod. Dev. Doc. No."; Code[20])
         {
             Caption = 'Admeas. Prod. Dev. Doc. No.';
+            ToolTip = 'Specifies the Admeas. Prod. Dev. Doc. No.';
         }
         field(2; "Recording No."; Integer)
         {
             Caption = 'Recording No.';
+            ToolTip = 'Specifies the Recording No.';
         }
         field(3; "Sample Type"; Code[10])
         {
             Caption = 'Sample Type';
             TableRelation = "BET FN Sample Type";
-
+            ToolTip = 'Specifies the Sample Type.';
             trigger OnValidate()
             var
                 BETFNSampleType: Record "BET FN Sample Type";
@@ -37,11 +39,13 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
         field(4; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(5; "Admeasurement Scale No."; Code[20])
         {
             Caption = 'Admeasurement Scale No.';
             Editable = false;
+            ToolTip = 'Specifies the Admeasurement Scale No.';
         }
         field(6; Status; Option)
         {
@@ -49,16 +53,19 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
             Editable = false;
             OptionCaption = 'Open,Finished';
             OptionMembers = Open,Finished;
+            ToolTip = 'Specifies the Status.';
         }
         field(7; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(8; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(10; "Last Date/Time Modified"; DateTime)
         {
@@ -66,6 +73,7 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the timestamp of the last modification.';
         }
         field(11; "Last Modified by User"; Code[50])
         {
@@ -73,6 +81,7 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the modifying user.';
         }
         field(12; "Creation Date/Time"; DateTime)
         {
@@ -80,6 +89,7 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the creation date and the creation time.';
         }
         field(13; "Created by User"; Code[50])
         {
@@ -87,6 +97,7 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the creating user.';
         }
     }
 

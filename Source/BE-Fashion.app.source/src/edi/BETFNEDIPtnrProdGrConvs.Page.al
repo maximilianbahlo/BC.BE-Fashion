@@ -22,19 +22,15 @@ page 5407775 "BET FN EDI Ptnr Prod Gr Convs"
                 ShowCaption = false;
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ToolTip = 'Specifies the EDI Partner Code.';
                 }
                 field("Allocation Type"; Rec."Allocation Type")
                 {
-                    ToolTip = 'Specifies the Allocation Type.';
                 }
                 field("Allocation No."; Rec."Allocation No.")
                 {
-                    ToolTip = 'Specifies the Allocation No.';
                 }
                 field("EDI Partner Product Group"; Rec."EDI Partner Product Group")
                 {
-                    ToolTip = 'Specifies the EDI Partner Product Group.';
                 }
             }
         }

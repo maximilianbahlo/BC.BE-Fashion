@@ -18,15 +18,12 @@ page 5407752 "BET FN GLN List"
             {
                 field(GLN; Rec.GLN)
                 {
-                    ToolTip = 'Specifies the GLN.';
                 }
                 field("No. of GLN Participants"; Rec."No. of GLN Participants")
                 {
-                    ToolTip = 'Specifies the number of GLN Participants.';
                 }
                 field("Alt. Export Az Strg. Container"; Rec."Alt. Export Az Strg. Container")
                 {
-                    ToolTip = 'Specifies if an alternative azure blob storage container should be used for this GLN.';
                     Visible = false;
                 }
             }

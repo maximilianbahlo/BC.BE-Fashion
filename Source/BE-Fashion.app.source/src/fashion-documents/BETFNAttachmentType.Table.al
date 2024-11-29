@@ -16,10 +16,12 @@ table 5138719 "BET FN Attachment Type"
         {
             Caption = 'Code';
             NotBlank = true;
+            ToolTip = 'Specifies a code for the attachment type.';
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies a description for the attachment type.';
         }
     }
 

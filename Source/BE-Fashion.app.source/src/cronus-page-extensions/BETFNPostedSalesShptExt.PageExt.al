@@ -11,7 +11,6 @@ pageextension 5407818 "BET FN Posted Sales Shpt Ext" extends "Posted Sales Shipm
             field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Shipment Method Description.';
             }
         }
 
@@ -20,12 +19,10 @@ pageextension 5407818 "BET FN Posted Sales Shpt Ext" extends "Posted Sales Shipm
             field("BET FN Amount LCY"; Rec."BET FN Amount LCY")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Amount (LCY).';
             }
             field("BET FN Amount"; Rec."BET FN Amount")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Amount.';
             }
         }
     }

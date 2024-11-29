@@ -27,18 +27,21 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Total";
+            ToolTip = 'Specifies the Size Run.';
         }
         field(5079207; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(5079215; "BET FN Colour"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(5079220; "BET FN EAN Code"; Code[20])
         {
@@ -46,6 +49,7 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the EAN Code.';
         }
         field(5079230; "BET FN Season"; Code[10])
         {
@@ -64,6 +68,7 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
             DataClassification = CustomerContent;
             Caption = 'Order Season Code';
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Order Season.';
         }
         field(5079270; "BET FN Source Supplier Code"; Code[20])
         {
@@ -107,6 +112,7 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
         {
             DataClassification = CustomerContent;
             Caption = 'Gross Sales Price (LCY)';
+            ToolTip = 'Specifies the Gross Sales Price (LCY).';
         }
         field(5079316; "BET FN Realized Gs Sales Amt"; Decimal)
         {
@@ -181,6 +187,7 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
             Caption = 'Sales Stock Value';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Sales Stock Value.';
         }
         field(5232640; "BET FN Ship-to Code"; Code[10])
         {
@@ -211,6 +218,7 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
         {
             DataClassification = CustomerContent;
             Caption = 'Is IC Sale';
+            ToolTip = 'Specifies whether the items on the line have been shipped directly to the customer.';
         }
         #endregion [intercompany]
         #region FN LDIFF
@@ -230,6 +238,7 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
         {
             DataClassification = CustomerContent;
             Caption = 'Is Innercompany Posting';
+            ToolTip = 'Specifies whether the items on the line have been shipped directly to the customer.';
         }
         #endregion [iontercompany-posting]
         #region [consignment]

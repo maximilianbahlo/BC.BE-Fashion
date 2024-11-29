@@ -40,11 +40,9 @@ page 5594068 "BET FN Whse. Cockpit Bin Conts"
                 }
                 field(ItemNo2; Rec."BET FN Item No 2")
                 {
-                    ToolTip = 'Specifies the Item No. 2.';
                 }
                 field(ItemDescription; Rec."BET FN Item Description")
                 {
-                    ToolTip = 'Specifies the Item Description.';
                 }
                 field(VariantCode; Rec."Variant Code")
                 {
@@ -56,7 +54,6 @@ page 5594068 "BET FN Whse. Cockpit Bin Conts"
                 }
                 field(ColourDescription; Rec."BET FN Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field(SizeRun; Rec."BET FN Size Run")
                 {
@@ -68,7 +65,6 @@ page 5594068 "BET FN Whse. Cockpit Bin Conts"
                 }
                 field(FirstEAN; Rec."BET FN First EAN")
                 {
-                    ToolTip = 'Specifies the First EAN.';
                 }
                 field(BinTypeCode; Rec."Bin Type Code")
                 {
@@ -124,7 +120,6 @@ page 5594068 "BET FN Whse. Cockpit Bin Conts"
                 }
                 field(RegisteringDate; Rec."BET FN Registering Date")
                 {
-                    ToolTip = 'Specifies the Registering Date.';
                 }
             }
         }

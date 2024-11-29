@@ -24,8 +24,6 @@ page 5079305 "BET FN Product Planning"
                     ShowCaption = false;
                     field("Code"; Rec.Code)
                     {
-                        ToolTip = 'Specifies the Code.';
-
                         trigger OnAssistEdit()
                         begin
                             if Rec.AssistEdit(xRec) then
@@ -34,8 +32,6 @@ page 5079305 "BET FN Product Planning"
                     }
                     field("Plan Type"; Rec."Plan Type")
                     {
-                        ToolTip = 'Specifies the Plan Type.';
-
                         trigger OnValidate()
                         begin
                             PlanTypeOnAfterValidate();
@@ -43,8 +39,6 @@ page 5079305 "BET FN Product Planning"
                     }
                     field(Season; Rec.Season)
                     {
-                        ToolTip = 'Specifies the Season.';
-
                         trigger OnValidate()
                         begin
                             SeasonOnAfterValidate();
@@ -52,33 +46,26 @@ page 5079305 "BET FN Product Planning"
                     }
                     field("Item No."; Rec."Item No.")
                     {
-                        ToolTip = 'Specifies the Item No.';
                         Editable = "Item No.Editable";
                     }
                     field(Colour; Rec.Colour)
                     {
-                        ToolTip = 'Specifies the Colour.';
                         Editable = ColourEditable;
                     }
                     field("Vendor No."; Rec."Vendor No.")
                     {
-                        ToolTip = 'Specifies the Vendor No.';
                         Editable = "Vendor No.Editable";
                     }
                     field(Division; Rec.Division)
                     {
-                        ToolTip = 'Specifies the Division.';
                         Editable = DivisionEditable;
                     }
                     field("Item Category Code"; Rec."Item Category Code")
                     {
-                        ToolTip = 'Specifies the Item Category Code.';
                         Editable = "Item Category CodeEditable";
                     }
                     field("Delivery Type"; Rec."Delivery Type")
                     {
-                        ToolTip = 'Specifies the Delivery Type.';
-
                         trigger OnValidate()
                         begin
                             DeliveryTypeOnAfterValidate();
@@ -86,12 +73,10 @@ page 5079305 "BET FN Product Planning"
                     }
                     field("1. Delivery Date"; Rec."1. Delivery Date")
                     {
-                        ToolTip = 'Specifies the first Delivery Date.';
                         Editable = "1. Delivery DateEditable";
                     }
                     field("Delivery Rhythm"; Rec."Delivery Rhythm")
                     {
-                        ToolTip = 'Specifies the Delivery Rhythm.';
                         Editable = "Delivery RhythmEditable";
                     }
                 }
@@ -100,15 +85,12 @@ page 5079305 "BET FN Product Planning"
                     ShowCaption = false;
                     field("Creating Date"; Rec."Creating Date")
                     {
-                        ToolTip = 'Specifies the Creating Date.';
                     }
                     field("End Date"; Rec."End Date")
                     {
-                        ToolTip = 'Specifies the End Date.';
                     }
                     field("Not activ"; Rec."Not activ")
                     {
-                        ToolTip = 'Specifies if product planning is inactive.';
                     }
                 }
             }

@@ -18,29 +18,35 @@ table 5079391 "BET FN Calculation Regulation"
         field(1; "Calculation Code"; Code[10])
         {
             Caption = 'Calculation Code';
+            ToolTip = 'Specifies the Calculation Code.';
         }
         field(2; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "Currency Code"; Code[10])
         {
             Caption = 'Currency Code';
             TableRelation = Currency;
+            ToolTip = 'Specifies the Currency Code.';
         }
         field(4; "Creating Date"; Date)
         {
             Caption = 'Creating Date';
+            ToolTip = 'Specifies the Creating Date.';
         }
         field(5; "Currency Exchange Rate"; Decimal)
         {
             Caption = 'Currency Exchange Rate';
+            ToolTip = 'Specifies the Currency Exchange Rate.';
         }
         field(6; "Calculation Type"; Option)
         {
             Caption = 'Calculation Type';
             OptionCaption = 'Compl. Purchase,Purchase Work and Material,Purchase Work';
             OptionMembers = "Compl. Purchase","Purchase Work and Material","Purchase Work";
+            ToolTip = 'Specifies the Calculation Type.';
         }
         field(100; "Cost of Material"; Decimal)
         {
@@ -61,61 +67,75 @@ table 5079391 "BET FN Calculation Regulation"
         field(610; "Trader %"; Decimal)
         {
             Caption = 'Trader %';
+            ToolTip = 'Specifies the Trader %.';
         }
         field(620; "Insurance %"; Decimal)
         {
             Caption = 'Insurance %';
+            ToolTip = 'Specifies the Insurance %.';
         }
         field(630; "Foreign Transport %"; Decimal)
         {
             Caption = 'Foreign Transport %';
+            ToolTip = 'Specifies the Foreign Transport %.';
         }
         field(640; "Duty %"; Decimal)
         {
             Caption = 'Duty %';
+            ToolTip = 'Specifies the Duty %.';
         }
         field(650; "Quota (LCY)"; Decimal)
         {
             Caption = 'Quota (LCY)';
+            ToolTip = 'Specifies the Quota (LCY).';
         }
         field(660; "National Transport %"; Decimal)
         {
             Caption = 'National Transport %';
+            ToolTip = 'Specifies the National Transport %.';
         }
         field(670; "Finishing (LCY)"; Decimal)
         {
             Caption = 'Finishing (LCY)';
+            ToolTip = 'Specifies the Finishing (LCY).';
         }
         field(680; "Other Costs %"; Decimal)
         {
             Caption = 'Other Costs %';
+            ToolTip = 'Specifies the Other Costs %.';
         }
         field(681; "Other Costs Description"; Text[50])
         {
             Caption = 'Other Costs Description';
+            ToolTip = 'Specifies the Other Costs Description.';
         }
         field(690; "Plan Profit Wholesalel %"; Decimal)
         {
             Caption = 'Plan Profit Wholesalel %';
+            ToolTip = 'Specifies the Plan Profit Wholesalel %.';
         }
         field(700; "Plan Surcharge Retail %"; Decimal)
         {
             Caption = 'Plan Surcharge Retail %';
+            ToolTip = 'Specifies the Plan Surcharge Retail %.';
         }
         field(710; "Plan Profit Tetail DIS %>"; Decimal)
         {
             Caption = 'Plan Profit Tetail DIS %>';
             Description = 'entfällt';
+            ToolTip = 'Specifies the Plan Profit Tetail DIS %>.';
         }
         field(720; "Plan Surcharge Retail DIS %"; Decimal)
         {
             Caption = 'Plan Surcharge Retail DIS %';
             Description = 'entfällt';
+            ToolTip = 'Specifies the Plan Surcharge Retail DIS %.';
         }
         field(721; "Control Profit DIS %"; Decimal)
         {
             Caption = 'Control Profit DIS %';
             Description = 'entfällt';
+            ToolTip = 'Specifies the Control Profit DIS %.';
         }
         field(730; "Plan Profit DIS FOB %"; Decimal)
         {

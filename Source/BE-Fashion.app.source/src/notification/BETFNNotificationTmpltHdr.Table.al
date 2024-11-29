@@ -20,10 +20,12 @@ table 5232610 "BET FN Notification Tmplt Hdr"
         field(10; "Code"; Code[10])
         {
             Caption = 'Code';
+            ToolTip = 'Specifies the Code.';
         }
         field(20; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(100; "No. of Receipents"; Integer)
         {
@@ -32,6 +34,7 @@ table 5232610 "BET FN Notification Tmplt Hdr"
             Caption = 'No. of Receipents';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Receipents.';
         }
     }
 

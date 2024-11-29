@@ -22,29 +22,23 @@ page 5138651 "BET FN Planning Buffer Selctn"
             {
                 field("Planning Document No."; Rec."Planning Document No.")
                 {
-                    ToolTip = 'Specifies the Planning Document No.';
                     Visible = false;
                 }
                 field("Planning Document Level"; Rec."Planning Document Level")
                 {
-                    ToolTip = 'Specifies the Planning Document Level.';
                     Visible = false;
                 }
                 field("Index Code"; Rec."Index Code")
                 {
-                    ToolTip = 'Specifies the Index Code.';
                 }
                 field("Index Description"; Rec."Index Description")
                 {
-                    ToolTip = 'Specifies the Index Description.';
                 }
                 field(Active; Rec.Active)
                 {
-                    ToolTip = 'Specifies the Active.';
                 }
                 field(Dummy; Rec.Dummy)
                 {
-                    ToolTip = 'Specifies the Dummy.';
                 }
             }
         }

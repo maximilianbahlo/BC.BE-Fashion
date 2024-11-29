@@ -14,19 +14,23 @@ table 5138648 "BET FN Planning Type"
         field(1; "Code"; Code[20])
         {
             Caption = 'Code';
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(5; "Write Planning Entries"; Boolean)
         {
             Caption = 'Write Planning Entries';
+            ToolTip = 'Specifies the Write Planning Entries.';
         }
         field(6; "Layout Template"; Code[20])
         {
             Caption = 'Layout Template';
             TableRelation = "BET FN Planning Layout Tmplt";
+            ToolTip = 'Specifies the Layout Template.';
         }
         field(7; "Company Plan"; Boolean)
         {
@@ -36,6 +40,7 @@ table 5138648 "BET FN Planning Type"
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ToolTip = 'Specifies the Company Plan.';
         }
         field(8; "Purchase Plan"; Boolean)
         {
@@ -45,12 +50,13 @@ table 5138648 "BET FN Planning Type"
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ToolTip = 'Specifies the Purchase Plan.';
         }
         field(10; Level1; Code[20])
         {
             Caption = 'Level 1';
             TableRelation = "BET FN Planning Level" where(Activated = const(true));
-
+            ToolTip = 'Specifies the Level1.';
             trigger OnValidate()
             begin
                 if Level1 <> '' then begin
@@ -65,7 +71,7 @@ table 5138648 "BET FN Planning Type"
         {
             Caption = 'Level 2';
             TableRelation = "BET FN Planning Level" where(Activated = const(true));
-
+            ToolTip = 'Specifies the Level2.';
             trigger OnValidate()
             begin
                 if Level2 <> '' then begin
@@ -80,7 +86,7 @@ table 5138648 "BET FN Planning Type"
         {
             Caption = 'Level 3';
             TableRelation = "BET FN Planning Level" where(Activated = const(true));
-
+            ToolTip = 'Specifies the Level3.';
             trigger OnValidate()
             begin
                 if Level3 <> '' then begin
@@ -95,7 +101,7 @@ table 5138648 "BET FN Planning Type"
         {
             Caption = 'Level 4';
             TableRelation = "BET FN Planning Level" where(Activated = const(true));
-
+            ToolTip = 'Specifies the Level4.';
             trigger OnValidate()
             begin
                 if Level4 <> '' then begin
@@ -110,7 +116,7 @@ table 5138648 "BET FN Planning Type"
         {
             Caption = 'Level 5';
             TableRelation = "BET FN Planning Level" where(Activated = const(true));
-
+            ToolTip = 'Specifies the Level5.';
             trigger OnValidate()
             begin
                 if Level5 <> '' then begin
@@ -124,7 +130,7 @@ table 5138648 "BET FN Planning Type"
         field(15; Level6; Code[20])
         {
             Caption = 'Level 6';
-
+            ToolTip = 'Specifies the Level6.';
             trigger OnValidate()
             begin
                 if Level6 <> '' then begin
@@ -139,6 +145,7 @@ table 5138648 "BET FN Planning Type"
         {
             Caption = 'Use Date Level';
             Description = 'Datumsebene optional';
+            ToolTip = 'Specifies the Use Date Level.';
         }
         field(20; "Starting Level"; Option)
         {
@@ -146,7 +153,7 @@ table 5138648 "BET FN Planning Type"
             Description = 'Einstieg bei Öffnen des Belegs';
             OptionCaption = ' ,Level 1,Level 2,Level 3,Level 4,Level 5';
             OptionMembers = Level0,Level1,Level2,Level3,Level4,Level5;
-
+            ToolTip = 'Specifies the Starting Level.';
             trigger OnValidate()
             begin
                 CheckStartingLevel();
@@ -156,16 +163,19 @@ table 5138648 "BET FN Planning Type"
         {
             Caption = 'Auto Filter On Level Changing';
             Description = 'automatisches Filtern beim Wechsel in untere Ebene/Datumsebene';
+            ToolTip = 'Specifies the Auto Filter On Level Changing.';
         }
         field(122; "Dim. Assign. per Purchaser"; Boolean)
         {
             Caption = 'Dim. Assign. per Purchaser';
             Description = 'dimension assignment per purchaser';
+            ToolTip = 'Specifies the Dim. Assign. per Purchaser.';
         }
         field(123; "Check Dim. Assign. Table"; Boolean)
         {
             Caption = 'Check Dim. Assign. Table';
             Description = 'use complex assignment with assignment table';
+            ToolTip = 'Specifies whether to check then Dim. Assign. Table.';
         }
         field(124; "Calculation Type"; Boolean)
         {
@@ -175,6 +185,7 @@ table 5138648 "BET FN Planning Type"
             ObsoleteState = Pending;
             ObsoleteTag = '22.4';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ToolTip = 'Specifies the Calculation Type.';
         }
         field(125; "Type of Calculation"; Option)
         {
@@ -182,6 +193,7 @@ table 5138648 "BET FN Planning Type"
             Description = 'which calculation model is used';
             OptionMembers = " ",SalesPlan,PurchasePlan,SalesOrderPlan,Quantity;
             OptionCaption = ' ,SalesPlan,PurchasePlan,SalesOrderPlan,Quantity';
+            ToolTip = 'Specifies the Calculation Type.';
         }
     }
 

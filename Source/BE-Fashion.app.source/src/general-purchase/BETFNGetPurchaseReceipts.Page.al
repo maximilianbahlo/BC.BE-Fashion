@@ -24,7 +24,6 @@ page 5232564 "BET FN Get Purchase Receipts"
                 ShowCaption = false;
                 field("Pick To Invoice"; Rec."BET FN Pick To Invoice")
                 {
-                    ToolTip = 'Specifies if document is selected for the invoice.';
                     Editable = true;
                 }
                 field("No."; Rec."No.")
@@ -59,7 +58,6 @@ page 5232564 "BET FN Get Purchase Receipts"
                 }
                 field("Whse. Receipt No."; Rec."BET FN Warehouse Receipt No")
                 {
-                    ToolTip = 'Specifies the Whse. Receipt No.';
                     Editable = false;
                 }
                 field("Currency Code"; Rec."Currency Code")
@@ -111,11 +109,9 @@ page 5232564 "BET FN Get Purchase Receipts"
                 }
                 field("Qty. Rcd. Not Invoiced"; Rec."BET FN Quantity Rcd Not Invd")
                 {
-                    ToolTip = 'Specifies the Quantity that is received but not invoiced.';
                 }
                 field("Quantity in Invoice"; Rec."BET FN Quantity In Invoice")
                 {
-                    ToolTip = 'Specifies the quantity that is alreade contained in an invoice.';
                 }
                 field("Due Date"; Rec."Due Date")
                 {

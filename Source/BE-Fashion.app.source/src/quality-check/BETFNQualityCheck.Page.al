@@ -26,7 +26,6 @@ page 5232671 "BET FN Quality Check"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ToolTip = 'Specifies the No.';
                         Importance = Promoted;
 
                         trigger OnAssistEdit()
@@ -37,29 +36,24 @@ page 5232671 "BET FN Quality Check"
                     }
                     field("Item No."; Rec."Item No.")
                     {
-                        ToolTip = 'Specifies the Item No.';
                         Editable = false;
                     }
                     field("Item Description"; Rec."Item Description")
                     {
-                        ToolTip = 'Specifies the Item Description.';
                         Importance = Promoted;
                     }
                     field("First Shipment Date"; Rec."First Shipment Date")
                     {
-                        ToolTip = 'Specifies the First Shipment Date.';
                         Editable = false;
                         Importance = Additional;
                     }
                     field("Pre Measured"; Rec."Pre Measured")
                     {
-                        ToolTip = 'Specifies if Pre Measured.';
                         Importance = Additional;
                         Visible = false;
                     }
                     field("Pre Measured by Code"; Rec."Pre Measured by Code")
                     {
-                        ToolTip = 'Specifies the Pre Measured by Code.';
                         Importance = Additional;
                         Visible = false;
                     }
@@ -69,7 +63,6 @@ page 5232671 "BET FN Quality Check"
                     ShowCaption = false;
                     field("Creation Date"; Rec."Creation Date")
                     {
-                        ToolTip = 'Specifies the Creation Date.';
                         Editable = false;
                         Visible = false;
                         Importance = Additional;
@@ -80,7 +73,6 @@ page 5232671 "BET FN Quality Check"
                     }
                     field("Creation Time"; Rec."Creation Time")
                     {
-                        ToolTip = 'Specifies the Creation Time.';
                         Editable = false;
                         Visible = false;
                         Importance = Additional;
@@ -91,7 +83,6 @@ page 5232671 "BET FN Quality Check"
                     }
                     field("Created By User"; Rec."Created By User")
                     {
-                        ToolTip = 'Specifies the creating User.';
                         Editable = false;
                         Visible = false;
                         Importance = Additional;
@@ -102,36 +93,29 @@ page 5232671 "BET FN Quality Check"
                     }
                     field("QM Released (Yes/No)2"; Rec."QM Released (Yes/No)")
                     {
-                        ToolTip = 'Specifies if QM Released (Yes/No).';
                         Editable = false;
                         Importance = Promoted;
                         Visible = false;
                     }
                     field("Transfer Order QM Qty. Created"; Rec."Transfer Order QM Qty. Created")
                     {
-                        ToolTip = 'Specifies if the Transfer Order for the QM-Quantity was created.';
                         Editable = false;
                     }
                     field(Finished; Rec.Finished)
                     {
-                        ToolTip = 'Specifies if the process is finished.';
                         Editable = false;
                     }
                     field("Tech. Status Comment"; Rec."Tech. Status Comment")
                     {
-                        ToolTip = 'Specifies the Comment.';
                     }
                     field("Quality Check Rating"; Rec."Quality Check Rating")
                     {
-                        ToolTip = 'Specifies the Quality Check Rating.';
                     }
                     field("Quality Check Rating Descr."; Rec."Quality Check Rating Descr.")
                     {
-                        ToolTip = 'Specifies the Quality Check Rating Description.';
                     }
                     field("Comments Exists"; Rec."Comments Exists")
                     {
-                        ToolTip = 'Specifies if comments exist.';
                     }
                 }
             }
@@ -156,24 +140,20 @@ page 5232671 "BET FN Quality Check"
                     ShowCaption = false;
                     field("Order No."; Rec."Order No.")
                     {
-                        ToolTip = 'Specifies the Purchase Order No.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field("Whse. Receipt No."; Rec."Whse. Receipt No.")
                     {
-                        ToolTip = 'Specifies the Whse. Receipt No.';
                         Editable = false;
                     }
                     field("QM Location Code"; Rec."QM Location Code")
                     {
-                        ToolTip = 'Specifies the QM Location Code.';
                         Editable = false;
                         Importance = Additional;
                     }
                     field("Target Location"; Rec."Target Location")
                     {
-                        ToolTip = 'Specifies the Target Location.';
                         Editable = false;
                     }
                 }
@@ -182,33 +162,27 @@ page 5232671 "BET FN Quality Check"
                     ShowCaption = false;
                     field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                     {
-                        ToolTip = 'Specifies the Buy-from Vendor No.';
                         Editable = false;
                         Importance = Additional;
                     }
                     field("Vendor Name"; Rec."Vendor Name")
                     {
-                        ToolTip = 'Specifies the Vendor Name.';
                         Importance = Promoted;
                     }
                     field("Agency No."; Rec."Agency No.")
                     {
-                        ToolTip = 'Specifies the Agency No.';
                         Editable = false;
                     }
                     field("Agency Name"; Rec."Agency Name")
                     {
-                        ToolTip = 'Specifies the Agency Name.';
                     }
                     field("Factory No."; Rec."Factory No.")
                     {
-                        ToolTip = 'Specifies the Factory No.';
                         Editable = false;
                         Importance = Additional;
                     }
                     field("Factory Name"; Rec."Factory Name")
                     {
-                        ToolTip = 'Specifies the Factory Name.';
                         Importance = Promoted;
                     }
                 }
@@ -218,38 +192,31 @@ page 5232671 "BET FN Quality Check"
                 Caption = 'Status';
                 field("At least one piece is blocked"; Rec."At least one piece is blocked")
                 {
-                    ToolTip = 'Specifies if at least one item is blocked.';
                     Visible = false;
                 }
                 field("QM Released (Yes/No)"; Rec."QM Released (Yes/No)")
                 {
-                    ToolTip = 'Specifies if QM Released (Yes/No).';
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("QM Released Date"; Rec."QM Released Date")
                 {
-                    ToolTip = 'Specifies the QM Released Date.';
                     Editable = false;
                 }
                 field("QM Released User"; Rec."QM Released User")
                 {
-                    ToolTip = 'Specifies the QM Released User.';
                     Editable = false;
                 }
                 field("Finishing Date"; Rec."Finishing Date")
                 {
-                    ToolTip = 'Specifies the Finishing Date.';
                     Editable = false;
                 }
                 field("Finishing Time"; Rec."Finishing Time")
                 {
-                    ToolTip = 'Specifies the Finishing Time.';
                     Editable = false;
                 }
                 field("Finished by User"; Rec."Finished by User")
                 {
-                    ToolTip = 'Specifies the Finished by User.';
                     Editable = false;
                 }
                 field(Finished2; Rec.Finished)
@@ -259,11 +226,9 @@ page 5232671 "BET FN Quality Check"
                 }
                 field("Total Qty. Received"; Rec."Total Qty. Received")
                 {
-                    ToolTip = 'Specifies the Total Qty. Received.';
                 }
                 field("Quality Check Qty."; Rec."Quality Check Qty.")
                 {
-                    ToolTip = 'Specifies the Quality Check Qty.';
                 }
             }
         }

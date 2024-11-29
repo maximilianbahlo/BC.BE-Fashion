@@ -19,7 +19,6 @@ page 5594090 "BET FN Deficiency Card"
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                     Importance = Promoted;
 
                     trigger OnAssistEdit()
@@ -30,35 +29,28 @@ page 5594090 "BET FN Deficiency Card"
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                     Importance = Promoted;
                 }
                 field("Deficiency Template No."; Rec."Deficiency Template No.")
                 {
-                    ToolTip = 'Specifies the Deficiency Template No.';
                     Caption = 'Deficiency Template No.';
                 }
                 field(Comment; Rec.Comment)
                 {
-                    ToolTip = 'Specifies the Comment.';
                 }
                 field("Credit Memo created"; Rec."Credit Memo created")
                 {
-                    ToolTip = 'Specifies if a Purchase Credit Memo was created.';
                 }
                 field("Credit Memo posted"; Rec."Credit Memo posted")
                 {
-                    ToolTip = 'Specifies if a Purchase Credit Memo was posted.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Total Amount"; Rec."Total Amount")
                 {
-                    ToolTip = 'Specifies the Total Amount.';
                 }
             }
             part(Lines; "BET FN Deficiency Subpage")
@@ -71,27 +63,22 @@ page 5594090 "BET FN Deficiency Card"
                 Caption = 'Information';
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                     Importance = Promoted;
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ToolTip = 'Specifies the Vendor Name.';
                     Importance = Promoted;
                 }
                 field("Order No."; Rec."Order No.")
                 {
-                    ToolTip = 'Specifies the Purchase Order No.';
                     Importance = Promoted;
                 }
                 field("Purchaser Code"; Rec."Purchaser Code")
                 {
-                    ToolTip = 'Specifies the Purchaser Code.';
                     Importance = Promoted;
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                 }
             }
         }

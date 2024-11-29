@@ -34,7 +34,6 @@ page 5407562 "BET FN Mobile Contact Card"
                 field("BET FN Salutation Description"; Rec."BET FN Salutation Description")
                 {
                     ApplicationArea = Basic, Suite;
-                    ToolTip = 'Specifies the salutation description.';
                 }
                 field(SystemCreatedAt; Rec.SystemCreatedAt)
                 {
@@ -64,24 +63,20 @@ page 5407562 "BET FN Mobile Contact Card"
                 field("BET FN Regular Branch"; Rec."BET FN Regular Branch")
                 {
                     ApplicationArea = Basic, Suite;
-                    ToolTip = 'Specifies the default shop of that contact.';
                 }
                 field("BET FN Retail Actions"; Rec."BET FN Retail Actions")
                 {
                     ApplicationArea = Basic, Suite;
-                    ToolTip = 'Specifies the no. of assigned retail actions.';
                 }
                 field("BET FN Customer Number"; Rec."BET FN Customer Number")
                 {
                     ApplicationArea = Basic, Suite;
                     Importance = Additional;
-                    ToolTip = 'Specifies the customer no..';
                 }
                 field("BET FN Turnover As Customer"; Rec."BET FN Turnover As Customer")
                 {
                     ApplicationArea = Basic, Suite;
                     Importance = Promoted;
-                    ToolTip = 'Specifies the turnover amount that has been posted on the assigned customer no..';
                 }
             }
             group(Communication)

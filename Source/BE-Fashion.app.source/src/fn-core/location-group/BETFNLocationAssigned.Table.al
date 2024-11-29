@@ -18,6 +18,7 @@ table 5079409 "BET FN Location Assigned"
         {
             Caption = 'Location Code';
             TableRelation = Location where("Use As In-Transit" = const(false));
+            ToolTip = 'Specifies the location code.';
         }
         field(3; "Location Name"; Text[100])
         {
@@ -27,6 +28,7 @@ table 5079409 "BET FN Location Assigned"
             Description = 'BEDAV USC 14.07.14';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the location name.';
         }
     }
 

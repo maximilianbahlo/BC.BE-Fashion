@@ -31,8 +31,6 @@ page 5138691 "BET FN Admeasurement Scale"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ToolTip = 'Specifies the No.';
-
                         trigger OnAssistEdit()
                         begin
                             // beterna FD 21.06.17...
@@ -43,22 +41,17 @@ page 5138691 "BET FN Admeasurement Scale"
                     }
                     field("Item No."; Rec."Item No.")
                     {
-                        ToolTip = 'Specifies the Item No.';
                         Editable = false;
                     }
                     field("Size Run"; Rec."Size Run")
                     {
-                        ToolTip = 'Specifies the Size Run.';
                         Editable = false;
                     }
                     field(Description; Rec.Description)
                     {
-                        ToolTip = 'Specifies the Description.';
                     }
                     field("Template Name"; Rec."Template Name")
                     {
-                        ToolTip = 'Specifies the Template Name.';
-
                         trigger OnValidate()
                         begin
                             TemplateNameOnAfterValidate();
@@ -66,16 +59,13 @@ page 5138691 "BET FN Admeasurement Scale"
                     }
                     field("Template Description"; Rec."Template Description")
                     {
-                        ToolTip = 'Specifies the Template Description.';
                     }
                     field("Gradin Size Run"; Rec."Gradin Size Run")
                     {
-                        ToolTip = 'Specifies the Gradin Size Run.';
                         Lookup = false;
                     }
                     field("Gradin Reference Size"; Rec."Gradin Reference Size")
                     {
-                        ToolTip = 'Specifies the Gradin Reference Size.';
                         Lookup = false;
                     }
                 }
@@ -84,21 +74,17 @@ page 5138691 "BET FN Admeasurement Scale"
                     ShowCaption = false;
                     field("Version No."; Rec."Version No.")
                     {
-                        ToolTip = 'Specifies the Version No.';
                     }
                     field("Active Version"; Rec."Active Version")
                     {
-                        ToolTip = 'Specifies the Active Version.';
                         Editable = false;
                     }
                     field(Status; Rec.Status)
                     {
-                        ToolTip = 'Specifies the Status.';
                         Editable = false;
                     }
                     field("Creation Date/Time"; Rec."Creation Date/Time")
                     {
-                        ToolTip = 'Specifies the creation date and the creation time.';
                         Editable = false;
                         Visible = false;
                         Enabled = false;
@@ -108,7 +94,6 @@ page 5138691 "BET FN Admeasurement Scale"
                     }
                     field("Created by User"; Rec."Created by User")
                     {
-                        ToolTip = 'Specifies the creating user.';
                         Editable = false;
                         Visible = false;
                         Enabled = false;
@@ -118,7 +103,6 @@ page 5138691 "BET FN Admeasurement Scale"
                     }
                     field("Last Date/Time Modified"; Rec."Last Date/Time Modified")
                     {
-                        ToolTip = 'Specifies the timestamp of the last modification.';
                         Editable = false;
                         Visible = false;
                         Enabled = false;
@@ -128,7 +112,6 @@ page 5138691 "BET FN Admeasurement Scale"
                     }
                     field("Last Modified by User"; Rec."Last Modified by User")
                     {
-                        ToolTip = 'Specifies the Last Modified User.';
                         Editable = false;
                         Visible = false;
                         Enabled = false;

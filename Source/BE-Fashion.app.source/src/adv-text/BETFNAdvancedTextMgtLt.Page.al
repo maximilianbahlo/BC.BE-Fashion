@@ -28,107 +28,82 @@ page 5232637 "BET FN Advanced Text Mgt Lt"
                 }
                 field("Source Field 1"; Rec."Source Field 1")
                 {
-                    ToolTip = 'Specifies the Source Field 1.';
                     CaptionClass = GetCaptionClassValue(1);
                 }
                 field("Source Field 2"; Rec."Source Field 2")
                 {
-                    ToolTip = 'Specifies the Source Field 2.';
                     CaptionClass = GetCaptionClassValue(2);
                 }
                 field("Source Field 3"; Rec."Source Field 3")
                 {
-                    ToolTip = 'Specifies the Source Field 3.';
                     CaptionClass = GetCaptionClassValue(3);
                 }
                 field("Source Field 4"; Rec."Source Field 4")
                 {
-                    ToolTip = 'Specifies the Source Field 4.';
                     CaptionClass = GetCaptionClassValue(4);
                 }
                 field("Language Code"; Rec."Language Code")
                 {
-                    ToolTip = 'Specifies the Language Code.';
                 }
                 field("Starting Date"; Rec."Starting Date")
                 {
-                    ToolTip = 'Specifies the Starting Date.';
                 }
                 field("Ending Date"; Rec."Ending Date")
                 {
-                    ToolTip = 'Specifies the Ending Date.';
                 }
                 field("All Language Codes"; Rec."All Language Codes")
                 {
-                    ToolTip = 'Specifies the All Language Codes.';
                 }
                 field("Manually Text"; Rec."Manually Text")
                 {
-                    ToolTip = 'Specifies the Manually Text.';
                 }
                 field("Sales Quote"; Rec."Sales Quote")
                 {
-                    ToolTip = 'Specifies the Sales Quote.';
                 }
                 field("Sales Invoice"; Rec."Sales Invoice")
                 {
-                    ToolTip = 'Specifies the Sales Invoice.';
                 }
                 field("Sales Order"; Rec."Sales Order")
                 {
-                    ToolTip = 'Specifies the Sales Order.';
                 }
                 field("Sales Credit Memo"; Rec."Sales Credit Memo")
                 {
-                    ToolTip = 'Specifies the Sales Credit Memo.';
                 }
                 field("Sales Blanket Order"; Rec."Sales Blanket Order")
                 {
-                    ToolTip = 'Specifies the Sales Blanket Order.';
                 }
                 field("Sales Return Order"; Rec."Sales Return Order")
                 {
-                    ToolTip = 'Specifies the Sales Return Order.';
                 }
                 field("Prepmt. Sales Invoice"; Rec."Prepmt. Sales Invoice")
                 {
-                    ToolTip = 'Specifies the Prepmt. Sales Invoice.';
                 }
                 field("Prepmt. Sales Credit Memo"; Rec."Prepmt. Sales Credit Memo")
                 {
-                    ToolTip = 'Specifies the Prepmt. Sales Credit Memo.';
                 }
                 field("Purchase Quote"; Rec."Purchase Quote")
                 {
-                    ToolTip = 'Specifies the Purchase Quote.';
                 }
                 field("Purchase Invoice"; Rec."Purchase Invoice")
                 {
-                    ToolTip = 'Specifies the Purchase Invoice.';
                 }
                 field("Purchase Order"; Rec."Purchase Order")
                 {
-                    ToolTip = 'Specifies the Purchase Order.';
                 }
                 field("Purchase Credit Memo"; Rec."Purchase Credit Memo")
                 {
-                    ToolTip = 'Specifies the Purchase Credit Memo.';
                 }
                 field("Purchase Blanket Order"; Rec."Purchase Blanket Order")
                 {
-                    ToolTip = 'Specifies the Purchase Blanket Order.';
                 }
                 field("Purchase Return Order"; Rec."Purchase Return Order")
                 {
-                    ToolTip = 'Specifies the Purchase Return Order.';
                 }
                 field("Prepmt. Purchase Invoice"; Rec."Prepmt. Purchase Invoice")
                 {
-                    ToolTip = 'Specifies the Prepmt. Purchase Invoice.';
                 }
                 field("Prepmt. Purchase Credit Memo"; Rec."Prepmt. Purchase Credit Memo")
                 {
-                    ToolTip = 'Specifies the Prepmt. Purchase Credit Memo.';
                 }
             }
         }

@@ -33,22 +33,18 @@ page 5407597 "BET FN Store S. Ret. Order Sub"
                 {
                     Editable = false;
                     Visible = false;
-                    ToolTip = 'Specifies the EAN Code.';
                 }
                 field("BET FN Colour"; Rec."BET FN Colour")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("BET FN Size Run"; Rec."BET FN Size Run")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field("BET FN Size"; Rec."BET FN Size")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Size.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {

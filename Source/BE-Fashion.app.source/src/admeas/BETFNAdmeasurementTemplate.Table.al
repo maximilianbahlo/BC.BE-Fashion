@@ -19,17 +19,19 @@ table 5138697 "BET FN Admeasurement Template"
         {
             Caption = 'Template Name';
             NotBlank = true;
+            ToolTip = 'Specifies the Template Name.';
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
             Description = 'beterna FD 21.06.17 Length 30 -> 50';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "Gradin Size Run"; Code[10])
         {
             Caption = 'Gradin Size Run';
             TableRelation = "BET FN Size Runs Total";
-
+            ToolTip = 'Specifies the Gradin Size Run.';
             trigger OnValidate()
             begin
                 CheckGradinReferenceSize(Rec);
@@ -41,7 +43,7 @@ table 5138697 "BET FN Admeasurement Template"
         {
             Caption = 'Gradin Reference Size';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Gradin Size Run"));
-
+            ToolTip = 'Specifies the Gradin Reference Size.';
             trigger OnValidate()
             begin
                 CreateSizeLine(Rec);  // beterna FD 23.06.17

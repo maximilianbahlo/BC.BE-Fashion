@@ -20,7 +20,6 @@ pageextension 5079241 "BET FN Warehouse Rclss Jnl Ext" extends "Whse. Reclassifi
             field("BET FN Item No 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Item No. 2.';
             }
         }
 
@@ -29,17 +28,14 @@ pageextension 5079241 "BET FN Warehouse Rclss Jnl Ext" extends "Whse. Reclassifi
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size.';
             }
         }
 

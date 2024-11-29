@@ -25,7 +25,6 @@ page 5407584 "BET FN Plan Doc Lvl Layout"
 
                 field(GlobalLayoutTemplateCode; PlanDoc_GT."Layout Template")
                 {
-                    ToolTip = 'Specifies the GlobalLayout.';
                     Caption = 'Global Layout';
                     TableRelation = "BET FN Planning Layout Tmplt";
 
@@ -36,7 +35,6 @@ page 5407584 "BET FN Plan Doc Lvl Layout"
                 }
                 field(UseGlobalLayout; PlanDoc_GT."Use Global Layout")
                 {
-                    ToolTip = 'Specifies whether to use the global Layout.';
                     Caption = 'Use Global Layout';
 
                     trigger OnValidate()
@@ -53,22 +51,18 @@ page 5407584 "BET FN Plan Doc Lvl Layout"
                 {
                     field(PlanningDocumentLevelIndex; Rec."Planning Document Level Index")
                     {
-                        ToolTip = 'Specifies the Planning Document Level Index.';
                         Caption = 'Planning Document Level Index';
                     }
                     field(IndexCode; Rec."Index Code")
                     {
-                        ToolTip = 'Specifies the Index Code.';
                         Caption = 'Index Code';
                     }
                     field(IndexDescription; Rec."Index Description")
                     {
-                        ToolTip = 'Specifies the Index Description.';
                         Caption = 'Index Description';
                     }
                     field(LayoutTemplateCode; Rec."Layout Template")
                     {
-                        ToolTip = 'Specifies the Layout Template.';
                         Caption = 'Layout Template';
                     }
                 }

@@ -24,12 +24,10 @@ page 5079403 "BET FN Loc Attr Categories"
                 field("Code"; Rec.Code)
                 {
                     StyleExpr = StyleTxt;
-                    ToolTip = 'Specifies the code for the location category.';
                     Editable = false;
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies a description of the location category.';
                 }
             }
         }

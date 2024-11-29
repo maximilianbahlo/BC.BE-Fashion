@@ -19,11 +19,9 @@ page 5232536 "BET FN Shipment Dates"
                 ShowCaption = false;
                 field("Shipment Date"; Rec."Shipment Date")
                 {
-                    ToolTip = 'Specifies the Shipment Date.';
                 }
                 field("Latest Shipment Date"; Rec."Latest Shipment Date")
                 {
-                    ToolTip = 'Specifies the Latest Shipment Date.';
                 }
             }
         }

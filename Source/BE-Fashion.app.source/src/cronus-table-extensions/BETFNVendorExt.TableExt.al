@@ -29,7 +29,7 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
         {
             DataClassification = CustomerContent;
             Caption = 'Unified Vendor Colour List';
-
+            ToolTip = 'Specifies if a unified vendor colour list is used.';
             trigger OnValidate()
             begin
                 // BEDAV USC 16.10.15..
@@ -44,6 +44,7 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             Caption = 'Def. Condition';
             TableRelation = "BET FN Supplier Condition".Code where(Type = const(Vendor),
                                                              "Source No." = field("No."));
+            ToolTip = 'Specifies the default Condition.';
         }
         field(5079203; "BET FN Payment Terms Desc"; Text[100])
         {
@@ -51,6 +52,7 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             Caption = 'Payment Terms Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Terms Description.';
         }
         field(5079204; "BET FN Payment Method Desc"; Text[100])
         {
@@ -58,6 +60,7 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             Caption = 'Payment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Method Description.';
         }
         field(5079205; "BET FN Shipping Agent Name"; Text[50])
         {
@@ -65,6 +68,7 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             Caption = 'Shipping Agent Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Shipping Agent Name.';
         }
         field(5079206; "BET FN Shipment Method Desc"; Text[100])
         {
@@ -72,16 +76,19 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             Caption = 'Shipment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Shipment Method Description.';
         }
         field(5079220; "BET FN Use Vendor Colours"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Use Vendor Colours';
+            ToolTip = 'Specifies if Vendor Colours are used.';
         }
         field(5079221; "BET FN Purch Only Allowd Vrnts"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Purchase only allowed Variants';
+            ToolTip = 'Specifies if only allowed item variants can be purchased.';
         }
         field(5079440; "BET FN Item Validity D Calcu"; DateFormula)
         {
@@ -105,6 +112,7 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             Caption = 'No. of Vendor GLN';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Vendor GLN.';
         }
         field(5079452; "BET FN Sanction Template No"; Code[20])
         {
@@ -121,12 +129,13 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             DataClassification = CustomerContent;
             Caption = 'EDI Partner Code';
             TableRelation = "BET FN EDI Partner";
+            ToolTip = 'Specifies the EDI Partner Code.';
         }
         field(5407701; "BET FN Retail Consignment Type"; Enum "BET FN Retail Consignment Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Retail Consignment Type';
-
+            ToolTip = 'Specifies the Retail Consignment Type.';
             trigger OnValidate()
             var
                 ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
@@ -175,7 +184,7 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             Caption = 'Vendor Type';
             OptionCaption = 'Vendor,Agency,Factory';
             OptionMembers = Vendor,Agency,Factory;
-
+            ToolTip = 'Specifies the Vendor Type.';
             trigger OnValidate()
             var
                 BETFNVendorTypeMgt: Codeunit "BET FN Vendor Type Mgt";
@@ -190,6 +199,7 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             Caption = 'No. of Factories assigned';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Factories Assigned.';
         }
         field(5407706; "BET FN No Of Agencies Assigned"; Integer)
         {
@@ -197,12 +207,13 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             Caption = 'No. of Agencies assigned';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Agencies Assigned.';
         }
         field(5407707; "BET FN Factory Certified"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Factory Certified';
-
+            ToolTip = 'Specifies if the factory is certified.';
             trigger OnValidate()
             var
                 BETFNVendorTypeMgt: Codeunit "BET FN Vendor Type Mgt";
@@ -215,11 +226,13 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
         {
             DataClassification = CustomerContent;
             Caption = 'Certification No.';
+            ToolTip = 'Specifies the Certification No.';
         }
         field(5407709; "BET FN Supplier Of Goods"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Supplier of Goods';
+            ToolTip = 'Specifies the Supplier of Goods.';
         }
         #region FN KBS
         field(5407830; "BET FN Prodctn Comp Loc Code"; Code[10])
@@ -227,6 +240,7 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             Caption = 'Prod. Component Location Code';
             DataClassification = CustomerContent;
             TableRelation = Location;
+            ToolTip = 'Specifies the Product Component Location Code.';
         }
         #endregion FN KBS
         #region deficiency
@@ -235,6 +249,7 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             DataClassification = CustomerContent;
             Caption = 'Deficiency Template No.';
             TableRelation = "BET FN Deficiency Tmplt Header";
+            ToolTip = 'Specifies the Deficiency Template No.';
         }
         #endregion deficiency
     }

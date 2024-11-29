@@ -18,12 +18,10 @@ page 5079398 "BET FN Location Attribute"
                     ShowCaption = false;
                     field(Name; Rec.Name)
                     {
-                        ToolTip = 'Specifies the name of the location attribute.';
                         ApplicationArea = All;
                     }
                     field("Type"; Rec."Type")
                     {
-                        ToolTip = 'Specifies the type of the location attribute.';
                         ApplicationArea = All;
 
                         trigger OnValidate()
@@ -33,7 +31,6 @@ page 5079398 "BET FN Location Attribute"
                     }
                     field(Blocked; Rec.Blocked)
                     {
-                        ToolTip = 'Specifies that the attribute cannot be assigned to an location. Locations to which the attribute is already assigned are not affected.';
                         ApplicationArea = All;
                     }
                 }

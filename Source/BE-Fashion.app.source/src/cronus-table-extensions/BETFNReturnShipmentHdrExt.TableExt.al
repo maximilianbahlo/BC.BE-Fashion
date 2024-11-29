@@ -21,6 +21,7 @@ tableextension 5232561 "BET FN Return Shipment Hdr Ext" extends "Return Shipment
         {
             DataClassification = CustomerContent;
             Caption = 'Whse. Receipt No.';
+            ToolTip = 'Specifies the Whse. Receipt No.';
         }
         field(5079231; "BET FN Direct Order"; Boolean)
         {
@@ -133,6 +134,7 @@ tableextension 5232561 "BET FN Return Shipment Hdr Ext" extends "Return Shipment
         {
             DataClassification = CustomerContent;
             Caption = 'Pick To Cr. Memo';
+            ToolTip = 'Specifies if document is selected for the Credit Memo.';
         }
         field(5079484; "BET FN Quantity Rcd Not Invd"; Decimal)
         {
@@ -143,6 +145,7 @@ tableextension 5232561 "BET FN Return Shipment Hdr Ext" extends "Return Shipment
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Quantity that is received but not invoiced.';
         }
         field(5079485; "BET FN Quantity In Invoice"; Decimal)
         {
@@ -153,11 +156,13 @@ tableextension 5232561 "BET FN Return Shipment Hdr Ext" extends "Return Shipment
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the quantity that is alreade contained in an invoice.';
         }
         field(5079490; "BET FN Vendor Shipment No"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Shipment No.';
+            ToolTip = 'Specifies the Vendor Shipment No.';
         }
         field(5079493; "BET FN Source Type"; Integer)
         {

@@ -17,10 +17,12 @@ table 5079467 "BET FN OUT INVRPT Header"
         {
             Caption = 'No.';
             Editable = false;
+            ToolTip = 'Specifies the No.';
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "No. Series"; Code[20])
         {
@@ -40,31 +42,38 @@ table 5079467 "BET FN OUT INVRPT Header"
         field(10; "Creation Date"; Date)
         {
             Caption = 'Creation Date';
+            ToolTip = 'Specifies the Creation Date.';
         }
         field(11; "File created"; Boolean)
         {
             Caption = 'File created';
+            ToolTip = 'Specifies the File created.';
         }
         field(12; "File Creation Date"; Date)
         {
             Caption = 'File Creation Date';
+            ToolTip = 'Specifies the File Creation Date.';
         }
         field(13; "File Name"; Text[2048])
         {
             Caption = 'File Name';
+            ToolTip = 'Specifies the File Name.';
         }
         field(14; "Creation Time"; Time)
         {
             Caption = 'Creation Time';
+            ToolTip = 'Specifies the Creation Time.';
         }
         field(15; "File Creation Time"; Time)
         {
             Caption = 'File Creation Time';
+            ToolTip = 'Specifies the File Creation Time.';
         }
         field(16; "Event No."; Code[20])
         {
             Caption = 'Event No.';
             TableRelation = "BET FN EDI Event Journal"."Event No.";
+            ToolTip = 'Specifies the Event No.';
         }
         field(100; "Source Subtype"; Integer)
         {
@@ -90,95 +99,118 @@ table 5079467 "BET FN OUT INVRPT Header"
         {
             Caption = 'Record Key';
             Description = '#Infozeile';
+            ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Message Name"; Text[6])
         {
             Caption = 'Message Name';
+            ToolTip = 'Specifies the Message Name.';
         }
         field(1003; "Message Version"; Text[3])
         {
             Caption = 'Message Version';
+            ToolTip = 'Specifies the Message Version.';
         }
         field(1004; "Message Release"; Text[3])
         {
             Caption = 'Message Release';
+            ToolTip = 'Specifies the Message Release.';
         }
         field(1005; "ID Receiver"; Text[35])
         {
             Caption = 'ID Receiver';
+            ToolTip = 'Specifies the Receiver ID.';
         }
         field(1006; "ID Sender"; Text[35])
         {
             Caption = 'ID Sender';
+            ToolTip = 'Specifies the Sender ID.';
         }
         field(2001; "Record Key 2"; Text[6])
         {
             Caption = 'Record Key 2';
             Description = '#KOPINR';
+            ToolTip = 'Specifies the Record Key 2.';
         }
         field(2002; "Inventory Report No."; Text[35])
         {
             Caption = 'Inventory Report No.';
+            ToolTip = 'Specifies the Inventory Report No.';
         }
         field(2003; "Document Date"; Text[8])
         {
             Caption = 'Document Date';
+            ToolTip = 'Specifies the Document Date.';
         }
         field(2004; "Inventory Report Date"; Text[8])
         {
             Caption = 'Inventory Report Date';
+            ToolTip = 'Specifies the Inventory Report Date.';
         }
         field(2005; "Start Date"; Text[8])
         {
             Caption = 'Start Date';
+            ToolTip = 'Specifies the Start Date.';
         }
         field(2006; "End Date"; Text[8])
         {
             Caption = 'End Date';
+            ToolTip = 'Specifies the End Date.';
         }
         field(2007; "GLN Seller"; Text[13])
         {
             Caption = 'GLN Seller';
+            ToolTip = 'Specifies the GLN Seller.';
         }
         field(2008; "GLN Supplier"; Text[13])
         {
             Caption = 'GLN Supplier';
+            ToolTip = 'Specifies the GLN Supplier.';
         }
         field(2009; "GLN Reporter"; Text[13])
         {
             Caption = 'GLN Reporter';
+            ToolTip = 'Specifies the GLN Reporter.';
         }
         field(2010; "Purchasing Department"; Text[17])
         {
             Caption = 'Purchasing Department';
+            ToolTip = 'Specifies the Purchasing Department.';
         }
         field(2011; "GLN Location"; Text[13])
         {
             Caption = 'GLN Location';
+            ToolTip = 'Specifies the GLN Location.';
         }
         field(2012; "Report Document Type"; Text[3])
         {
             Caption = 'Report Document Type';
+            ToolTip = 'Specifies the Report Document Type.';
         }
         field(2013; "GLN Sender Location"; Text[13])
         {
             Caption = 'GLN Sender Location';
+            ToolTip = 'Specifies the GLN Sender Location.';
         }
         field(2014; "GLN Receiver Location"; Text[13])
         {
             Caption = 'GLN Receiver Location';
+            ToolTip = 'Specifies the GLN Receiver Location.';
         }
         field(2015; "Transfer Date"; Text[8])
         {
             Caption = 'Transfer Date';
+            ToolTip = 'Specifies the Transfer Date.';
         }
         field(2016; "Department of Branch Inv. Rep."; Text[35])
         {
             Caption = 'Department of Branch Inv. Rep.';
+            ToolTip = 'Specifies the Department of Branch Inv. Rep.';
         }
         field(2017; "Department of Receiving Branch"; Text[35])
         {
             Caption = 'Department of Receiving Branch';
+            ToolTip = 'Specifies the Department of Receiving Branch.';
         }
     }
 

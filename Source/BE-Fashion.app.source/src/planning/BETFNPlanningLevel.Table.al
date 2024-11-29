@@ -14,7 +14,7 @@ table 5138641 "BET FN Planning Level"
         field(1; "Index Code"; Code[20])
         {
             Caption = 'Index Code';
-
+            ToolTip = 'Specifies the Index Code.';
             trigger OnValidate()
             begin
                 if xRec."Index Code" <> Rec."Index Code" then
@@ -25,12 +25,13 @@ table 5138641 "BET FN Planning Level"
         field(2; "Index Description"; Text[30])
         {
             Caption = 'Index Description';
+            ToolTip = 'Specifies the Index Description.';
         }
         field(3; "Index Table No."; Integer)
         {
             Caption = 'Index Table No.';
             TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
-
+            ToolTip = 'Specifies the Index Table No.';
             trigger OnValidate()
             var
                 Object_LT: Record AllObjWithCaption;
@@ -47,7 +48,7 @@ table 5138641 "BET FN Planning Level"
         {
             Caption = 'Assigned to Index';
             TableRelation = "BET FN Planning Level"."Index Code";
-
+            ToolTip = 'Specifies the Assigned to Index.';
             trigger OnValidate()
             begin
                 if xRec."Assigned to Index" <> Rec."Assigned to Index" then
@@ -61,7 +62,7 @@ table 5138641 "BET FN Planning Level"
         {
             Caption = 'Primary Key Field No.';
             TableRelation = Field."No." where(TableNo = field("Index Table No."));
-
+            ToolTip = 'Specifies the Primary Key Field No.';
             trigger OnLookup()
             var
                 Field_LT: Record "Field";
@@ -78,7 +79,7 @@ table 5138641 "BET FN Planning Level"
         {
             Caption = 'Description Field No.';
             TableRelation = Field."No." where(TableNo = field("Index Table No."));
-
+            ToolTip = 'Specifies the Description Field No.';
             trigger OnLookup()
             var
                 Field_LT: Record "Field";
@@ -95,7 +96,7 @@ table 5138641 "BET FN Planning Level"
         {
             Caption = 'Planning Statistic Field';
             TableRelation = Field."No." where(TableNo = const(5138652));
-
+            ToolTip = 'Specifies the Planning Statistic Field.';
             trigger OnLookup()
             var
                 Field_LT: Record "Field";
@@ -111,12 +112,13 @@ table 5138641 "BET FN Planning Level"
         field(21; Activated; Boolean)
         {
             Caption = 'Activated';
+            ToolTip = 'Specifies the Activated.';
         }
         field(31; "Export Field No."; Integer)
         {
             Caption = 'Export Field No.';
             TableRelation = Field."No." where(TableNo = const(5138634));
-
+            ToolTip = 'Specifies the Export Field No.';
             trigger OnLookup()
             var
                 Field_LT: Record "Field";
@@ -133,7 +135,7 @@ table 5138641 "BET FN Planning Level"
         {
             Caption = 'Fash. Stat. Entry Field';
             TableRelation = Field."No." where(TableNo = const(5138632));
-
+            ToolTip = 'Specifies the Fash. Stat. Entry Field.';
             trigger OnLookup()
             var
                 Field_LT: Record "Field";
@@ -150,6 +152,7 @@ table 5138641 "BET FN Planning Level"
         {
             Caption = 'Assigned to Index Field No.';
             Description = 'Feldnummer der zugeordneten Ebene (z.B. HWG-Feld in WG-Tabelle)';
+            ToolTip = 'Specifies the Assigned to Index Field No.';
         }
         field(41; "Description in Document"; Option)
         {
@@ -157,31 +160,37 @@ table 5138641 "BET FN Planning Level"
             Description = 'optional im Beleg anzeigen: Code oder Beschreibung oder beides';
             OptionCaption = 'Code,Description,Both';
             OptionMembers = "Code",Description,Both;
+            ToolTip = 'Specifies the Description in Document.';
         }
         field(42; "Check Dim. Assign. Table"; Boolean)
         {
             Caption = 'Check Dim. Assign. Table';
             Description = 'use complex assignment with assignment table';
+            ToolTip = 'use complex assignment with assignment table';
         }
         field(43; "Dim. Assign. Field No."; Integer)
         {
             Caption = 'Dim. Assign. Field No.';
             Description = 'field no. in assignment table';
+            ToolTip = 'field no. in assignment table';
         }
         field(44; "Use Dummy"; Boolean)
         {
             Caption = 'Use Dummy';
             Description = 'use additional dummy element in buffer and levels';
+            ToolTip = 'use additional dummy element in buffer and levels';
         }
         field(45; "Filter Field"; Integer)
         {
             Caption = 'Filter Field';
             Description = 'fix filter field for this level';
+            ToolTip = 'fix filter field for this level';
         }
         field(46; "Filter Value"; Code[20])
         {
             Caption = 'Filter Value';
             Description = 'fix filter value for this level';
+            ToolTip = 'fix filter value for this level';
         }
     }
 

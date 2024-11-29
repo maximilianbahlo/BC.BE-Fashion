@@ -28,20 +28,16 @@ page 5079493 "BET FN IN DESADV"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ToolTip = 'Specifies the No.';
                     }
                     field(Description; Rec.Description)
                     {
-                        ToolTip = 'Specifies the Description.';
                     }
                     field("Has Error"; Rec."Has Error")
                     {
-                        ToolTip = 'Specifies if document has an error.';
                         Editable = false;
                     }
                     field("Error Text"; Rec."Error Text")
                     {
-                        ToolTip = 'Specifies the Error Text.';
                     }
                 }
                 group(Control5079209)
@@ -49,23 +45,18 @@ page 5079493 "BET FN IN DESADV"
                     ShowCaption = false;
                     field("Document created"; Rec."Document created")
                     {
-                        ToolTip = 'Specifies if the Document has been created.';
                     }
                     field("Document Creation Date"; Rec."Document Creation Date")
                     {
-                        ToolTip = 'Specifies the Document Creation Date.';
                     }
                     field("Document Creation Time"; Rec."Document Creation Time")
                     {
-                        ToolTip = 'Specifies the Document Creation Time.';
                     }
                     field("Document No."; Rec."Document No.")
                     {
-                        ToolTip = 'Specifies the number of the last created warehouse receipt.';
                     }
                     field("Posted Document No."; Rec."Posted Document No.")
                     {
-                        ToolTip = 'Specifies the number of the last posted warehouse receipt.';
                     }
                 }
                 group(Control5079208)
@@ -73,25 +64,20 @@ page 5079493 "BET FN IN DESADV"
                     ShowCaption = false;
                     field("Record Key"; Rec."Record Key")
                     {
-                        ToolTip = 'Specifies the Record Key.';
                         Editable = false;
                     }
                     field("Message Name"; Rec."Message Name")
                     {
-                        ToolTip = 'Specifies the Message Name.';
                         Editable = false;
                     }
                     field("ID Receiver"; Rec."ID Receiver")
                     {
-                        ToolTip = 'Specifies the Receiver ID.';
                     }
                     field("Receiver Name"; Rec."Receiver Name")
                     {
-                        ToolTip = 'Specifies the Receiver Name.';
                     }
                     field("ID Sender"; Rec."ID Sender")
                     {
-                        ToolTip = 'Specifies the Sender ID.';
                     }
                 }
             }
@@ -104,32 +90,25 @@ page 5079493 "BET FN IN DESADV"
                 Caption = 'Internal Fields';
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ToolTip = 'Specifies the EDI Partner Code.';
                     Editable = false;
                 }
                 field("EDI Partner Description"; Rec."EDI Partner Description")
                 {
-                    ToolTip = 'Specifies the EDI Partner Description.';
                 }
                 field("GLN Vendor (internal)"; Rec."GLN Vendor (internal)")
                 {
-                    ToolTip = 'Specifies the GLN Vendor (internal).';
                 }
                 field("GLN Participant Name"; Rec."GLN Participant Name")
                 {
-                    ToolTip = 'Specifies the GLN Participant Name.';
                 }
                 field("Delivery Receipt No. (int.)"; Rec."Delivery Receipt No. (int.)")
                 {
-                    ToolTip = 'Specifies the Delivery Receipt No. (internal).';
                 }
                 field("Delivery Receipt Date (int.)"; Rec."Delivery Receipt Date (int.)")
                 {
-                    ToolTip = 'Specifies the Delivery Receipt Date (internal).';
                 }
                 field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                 {
-                    ToolTip = 'Specifies the Buy-from Vendor No.';
                     Editable = false;
                 }
             }
@@ -143,22 +122,18 @@ page 5079493 "BET FN IN DESADV"
                 Editable = false;
                 field("File Name"; Rec."File Name")
                 {
-                    ToolTip = 'Specifies the File Name.';
                     Editable = false;
                 }
                 field("Import Date"; Rec."Import Date")
                 {
-                    ToolTip = 'Specifies the Import Date.';
                     Editable = false;
                 }
                 field("Import Time"; Rec."Import Time")
                 {
-                    ToolTip = 'Specifies the Import Time.';
                     Editable = false;
                 }
                 field("Event No."; Rec."Event No.")
                 {
-                    ToolTip = 'Specifies the Event No.';
                     Editable = false;
                 }
             }

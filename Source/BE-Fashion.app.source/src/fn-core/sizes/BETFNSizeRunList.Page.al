@@ -27,25 +27,20 @@ page 5079205 "BET FN Size Run List"
                 ShowCaption = false;
                 field("Size Run Group"; Rec."Size Run Group")
                 {
-                    ToolTip = 'Specifies the Size Run Group.';
                     Visible = false;
                 }
                 field("Size Run Group Sequence"; Rec."Size Run Group Sequence")
                 {
-                    ToolTip = 'Specifies the Size Run Group Sequence.';
                     Visible = false;
                 }
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("No. of Sizes"; Rec."No. of Sizes")
                 {
-                    ToolTip = 'Specifies the number of Sizes.';
                 }
                 field("G_G[1]"; G_G[1])
                 {

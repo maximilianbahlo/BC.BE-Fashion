@@ -13,22 +13,18 @@ pageextension 5079259 "BET FN Price List Lines Ext" extends "Price List Lines"
             Rec."BET FN Colour Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Colour Code.';
             }
             field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Colour Description.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size.';
             }
         }
 
@@ -47,7 +43,6 @@ pageextension 5079259 "BET FN Price List Lines Ext" extends "Price List Lines"
             field("BET FN Suggested Retail Price"; Rec."BET FN Suggested Retail Price")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Suggested Retail Price.';
             }
         }
 
@@ -62,13 +57,11 @@ pageextension 5079259 "BET FN Price List Lines Ext" extends "Price List Lines"
             field("BET FN Source Type"; Rec."BET FN Source Type")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the source of this price line.';
                 Editable = false;
             }
             field("BET FN Source No"; Rec."BET FN Source No")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the source no. of this price line.';
                 Editable = false;
             }
         }

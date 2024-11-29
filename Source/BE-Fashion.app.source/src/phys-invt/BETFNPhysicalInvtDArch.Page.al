@@ -23,55 +23,42 @@ page 5407532 "BET FN Physical Invt D Arch"
                 ShowCaption = false;
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Region Code"; Rec."Region Code")
                 {
-                    ToolTip = 'Specifies the Region Code.';
                 }
                 field("Phys. Inventory Date"; Rec."Phys. Inventory Date")
                 {
-                    ToolTip = 'Specifies the Phys. Inventory Date.';
                 }
                 field("Phys. Inventory Date Precision"; Rec."Phys. Inventory Date Precision")
                 {
-                    ToolTip = 'Specifies the Phys. Inventory Date Precision.';
                 }
                 field("Phys. Inventory Type"; Rec."Phys. Inventory Type")
                 {
-                    ToolTip = 'Specifies the Phys. Inventory Type.';
                 }
                 field(Brand; Rec.Brand)
                 {
-                    ToolTip = 'Specifies the Brand.';
                 }
                 field("Expected Qty."; Rec."Expected Qty.")
                 {
-                    ToolTip = 'Specifies the Expected Qty.';
                 }
                 field("Qty. Actual"; Rec."Qty. Actual")
                 {
-                    ToolTip = 'Specifies the Quantity Actual.';
                 }
                 field("Journal Template Name"; Rec."Journal Template Name")
                 {
-                    ToolTip = 'Specifies the Journal Template Name.';
                 }
                 field("Journal Batch Name"; Rec."Journal Batch Name")
                 {
-                    ToolTip = 'Specifies the Journal Batch Name.';
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the Document No.';
                 }
                 field("Phys. Inventory Posted"; Rec."Phys. Inventory Posted")
                 {
-                    ToolTip = 'Specifies the Phys. Inventory Posted.';
                 }
                 field("Posted Document No."; Rec."Posted Document No.")
                 {
-                    ToolTip = 'Specifies the Posted Document No.';
                 }
             }
         }

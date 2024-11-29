@@ -24,10 +24,12 @@ table 5407598 "BET FN Quality Check Cmt Ln"
         field(4; Date; Date)
         {
             Caption = 'Date';
+            ToolTip = 'Specifies the Date.';
         }
         field(6; Comment; Text[80])
         {
             Caption = 'Comment';
+            ToolTip = 'Specifies the Comment.';
         }
         field(7; "Document Line No."; Integer)
         {

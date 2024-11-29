@@ -20,19 +20,15 @@ page 5232643 "BET FN Replenishment Locations"
             {
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Starting Date"; Rec."Starting Date")
                 {
-                    ToolTip = 'Specifies the Starting Date.';
                 }
                 field("Ending Date"; Rec."Ending Date")
                 {
-                    ToolTip = 'Specifies the Ending Date.';
                 }
                 field("Location Name"; Rec."Location Name")
                 {
-                    ToolTip = 'Specifies the Location Name.';
                 }
             }
         }

@@ -15,6 +15,7 @@ table 5407701 "BET FN GLN"
         {
             Caption = 'GLN';
             NotBlank = true;
+            ToolTip = 'Specifies the GLN.';
         }
         field(10; "No. of GLN Participants"; Integer)
         {
@@ -24,10 +25,12 @@ table 5407701 "BET FN GLN"
             Caption = 'No. of GLN Participants';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of GLN Participants.';
         }
         field(325; "Alt. Export Az Strg. Container"; Text[250])
         {
             Caption = 'Alternative Export Az Storage Container';
+            ToolTip = 'Specifies if an alternative azure blob storage container should be used for this GLN.';
         }
     }
 

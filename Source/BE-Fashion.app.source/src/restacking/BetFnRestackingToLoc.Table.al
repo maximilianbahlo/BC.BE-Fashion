@@ -16,13 +16,14 @@ table 5594118 "BET FN Restacking To-Loc."
             NotBlank = true;
             TableRelation = "BET FN Restacking Header";
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Document No..';
         }
         field(2; "To-Location Code"; Code[10])
         {
             Caption = 'To-Location Code';
             NotBlank = true;
             TableRelation = Location.Code where("BET FN Attached To Company" = filter(<> ''));
-
+            ToolTip = 'Specifies the To-Location Code.';
             trigger OnValidate()
             var
                 Location_LT: Record Location;
@@ -59,19 +60,23 @@ table 5594118 "BET FN Restacking To-Loc."
         field(10; Name; Text[100])
         {
             Caption = 'Name';
+            ToolTip = 'Specifies the Name.';
         }
         field(11; Address; Text[100])
         {
             Caption = 'Address';
+            ToolTip = 'Specifies the Address.';
         }
         field(12; City; Text[100])
         {
             Caption = 'City';
+            ToolTip = 'Specifies the City.';
         }
         field(209; "Customer Price Group"; Code[10])
         {
             Caption = 'Customer Price Group';
             TableRelation = "Customer Price Group".Code;
+            ToolTip = 'Specifies the Customer Price Group.';
         }
         field(300; "Attached to Company"; Text[30])
         {
@@ -80,6 +85,7 @@ table 5594118 "BET FN Restacking To-Loc."
             Editable = false;
             FieldClass = FlowField;
             TableRelation = Company.Name;
+            ToolTip = 'Specifies the Attached to Company.';
         }
         field(301; "Max. inbound Qty."; Decimal)
         {
@@ -87,7 +93,7 @@ table 5594118 "BET FN Restacking To-Loc."
             Caption = 'Max. inbound Qty.';
             DecimalPlaces = 0 : 2;
             MinValue = 0;
-
+            ToolTip = 'Specifies the Max. inbound Qty..';
             trigger OnValidate()
             begin
                 CheckMinMax();
@@ -99,6 +105,7 @@ table 5594118 "BET FN Restacking To-Loc."
             Caption = 'Max. Qty. per Colour';
             DecimalPlaces = 0 : 2;
             MinValue = 0;
+            ToolTip = 'Specifies the Max. Qty. per Colour.';
         }
         field(303; "Min. inbound Qty."; Decimal)
         {
@@ -106,7 +113,7 @@ table 5594118 "BET FN Restacking To-Loc."
             Caption = 'Min. inbound Qty.';
             DecimalPlaces = 0 : 2;
             MinValue = 0;
-
+            ToolTip = 'Specifies the Min. inbound Qty..';
             trigger OnValidate()
             begin
                 CheckMinMax();
@@ -122,6 +129,7 @@ table 5594118 "BET FN Restacking To-Loc."
             DecimalPlaces = 0 : 2;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Inbound Qty..';
         }
     }
 

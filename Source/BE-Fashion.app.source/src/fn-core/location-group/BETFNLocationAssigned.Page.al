@@ -19,11 +19,9 @@ page 5232554 "BET FN Location Assigned"
                 ShowCaption = false;
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the location code.';
                 }
                 field("Location Name"; Rec."Location Name")
                 {
-                    ToolTip = 'Specifies the location name.';
                 }
             }
         }

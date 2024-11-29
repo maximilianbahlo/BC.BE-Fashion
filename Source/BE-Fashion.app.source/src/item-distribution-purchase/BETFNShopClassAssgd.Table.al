@@ -18,16 +18,19 @@ table 5079314 "BET FN Shop Class Assgd"
             Caption = 'Location Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = Location.Code where("BET FN Shop" = const(true));
+            ToolTip = 'Specifies the Location Code.';
         }
         field(2; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
             TableRelation = "Item Category";
+            ToolTip = 'Specifies the Item Category Code.';
         }
         field(5; "Shop Class Code"; Code[10])
         {
             Caption = 'Shop Class Code';
             TableRelation = "BET FN Shop Classification";
+            ToolTip = 'Specifies the Shop Class Code.';
         }
         field(50; "Location Turnover"; Decimal)
         {
@@ -40,6 +43,7 @@ table 5079314 "BET FN Shop Class Assgd"
             Caption = 'Location Activ';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies if the location is active.';
         }
         field(101; "Item Category Description"; Text[100])
         {
@@ -48,6 +52,7 @@ table 5079314 "BET FN Shop Class Assgd"
             Caption = 'Item Category Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Category Description.';
         }
     }
 

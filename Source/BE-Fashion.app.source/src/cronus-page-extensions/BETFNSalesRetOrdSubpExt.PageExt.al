@@ -11,8 +11,6 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the EAN Code.';
-
                 trigger OnValidate()
                 var
                     CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -47,40 +45,33 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
             field("BET FN Lot Code"; Rec."BET FN Lot Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Lot Code.';
                 Visible = false;
             }
             field("BET FN Lot Quantity"; Rec."BET FN Lot Quantity")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Lot Quantity.';
                 Visible = false;
             }
             field("BET FN Lot Quantity Base"; Rec."BET FN Lot Quantity Base")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Lot Quantity (Base).';
                 Visible = false;
             }
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Colour Description.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size.';
             }
         }
 
@@ -89,7 +80,6 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
             field("BET FN Return Reason Desc"; Rec."BET FN Return Reason Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Return Reason Description.';
             }
         }
 
@@ -98,7 +88,6 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
             field("BET FN Registered Quantity"; Rec."BET FN Registered Quantity")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies how many units were registered for return.';
                 BlankZero = true;
                 Editable = false;
             }
@@ -106,7 +95,6 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
             field("BET FN Gross Sales Price LCY"; Rec."BET FN Gross Sales Price LCY")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Gross Sales Price (LCY).';
                 Editable = false;
             }
         }

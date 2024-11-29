@@ -17,7 +17,7 @@ tableextension 5407867 "BET FN Payment Method Ext" extends "Payment Method"
         {
             DataClassification = CustomerContent;
             Caption = 'COD';
-
+            ToolTip = 'Specifies the payment methos is cash on delivery (COD).';
             trigger OnValidate()
             begin
                 if not "BET FN Is COD" then
@@ -30,7 +30,7 @@ tableextension 5407867 "BET FN Payment Method Ext" extends "Payment Method"
             DataClassification = CustomerContent;
             Caption = 'COD Bank Account';
             TableRelation = "Bank Account"."No.";
-
+            ToolTip = 'Specifies the Bank Account for cash on delivery.';
             trigger OnValidate()
             begin
                 if "BET FN COD Bank Account" <> '' then

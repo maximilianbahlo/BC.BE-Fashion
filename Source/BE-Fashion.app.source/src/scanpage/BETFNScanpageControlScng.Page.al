@@ -155,13 +155,11 @@ page 5407509 "BET FN Scanpage Control Scng"
                     Caption = 'Ship-to Address';
                     field("Ship-to Name"; WarehouseShipmentHeader_GT."BET FN Ship To Name")
                     {
-                        ToolTip = 'Specifies the Ship-to Name.';
                         Caption = 'Ship-to Name';
                         Editable = false;
                     }
                     field("Ship-to Name 2"; WarehouseShipmentHeader_GT."BET FN Ship To Name 2")
                     {
-                        ToolTip = 'Specifies the Ship-to Name 2.';
                         Caption = 'Ship-to Name 2';
                         Editable = false;
                     }
@@ -173,25 +171,21 @@ page 5407509 "BET FN Scanpage Control Scng"
                     }
                     field("Ship-to Address 2"; WarehouseShipmentHeader_GT."BET FN Ship To Address 2")
                     {
-                        ToolTip = 'Specifies the Ship-to Address 2.';
                         Caption = 'Ship-to Address 2';
                         Editable = false;
                     }
                     field("Ship-to Post Code"; WarehouseShipmentHeader_GT."BET FN Ship To Posting Code")
                     {
-                        ToolTip = 'Specifies the Ship-to Post Code.';
                         Caption = 'Ship-to Post Code';
                         Editable = false;
                     }
                     field("Ship-to City"; WarehouseShipmentHeader_GT."BET FN Ship To City")
                     {
-                        ToolTip = 'Specifies the Ship-to City.';
                         Caption = 'Ship-to City';
                         Editable = false;
                     }
                     field("Ship-to Country/Region Code"; WarehouseShipmentHeader_GT."BET FN Ship To Cntry Rgn Code")
                     {
-                        ToolTip = 'Specifies the Ship-to Country/Region Code.';
                         Caption = 'Ship-to Country/Region Code';
                         Editable = false;
                     }
@@ -257,19 +251,16 @@ page 5407509 "BET FN Scanpage Control Scng"
                     }
                     field("Colour_GT.Code"; Colour_GT.Code)
                     {
-                        ToolTip = 'Specifies the Colour Code.';
                         Caption = 'Colour Code';
                         Editable = false;
                     }
                     field("Colour_GT.Description"; Colour_GT.Description)
                     {
-                        ToolTip = 'Specifies the Colour Description.';
                         Caption = 'Colour Description';
                         Editable = false;
                     }
                     field("Size_GT.Code"; Size_GT.Code)
                     {
-                        ToolTip = 'Specifies the Size.';
                         Caption = 'Size';
                         Editable = false;
                     }

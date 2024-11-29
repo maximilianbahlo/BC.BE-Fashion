@@ -21,24 +21,19 @@ page 5138712 "BET FN Material List"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Nos. Description Lines"; Rec."Nos. Description Lines")
                 {
-                    ToolTip = 'Specifies the No of Description Lines.';
                     DrillDown = false;
                 }
                 field("Class of Material"; Rec."Class of Material")
                 {
-                    ToolTip = 'Specifies the Class of Material.';
                 }
                 field("Ingredient Content"; Rec."Ingredient Content")
                 {
-                    ToolTip = 'Specifies the Ingredient Content.';
                 }
             }
         }

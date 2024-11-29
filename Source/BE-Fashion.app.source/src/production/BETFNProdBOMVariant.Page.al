@@ -59,7 +59,6 @@ page 5079428 "BET FN Prod BOM Variant"
                 }
                 field("Nos. of Production BOM"; Rec."BET FN Nos Of Prod BOM")
                 {
-                    ToolTip = 'Specifies the value of the Nos. of Production BOM field.';
                 }
                 field("Search Name"; Rec."Search Name")
                 {

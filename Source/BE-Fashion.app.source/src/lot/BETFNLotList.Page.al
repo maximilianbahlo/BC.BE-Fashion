@@ -24,39 +24,30 @@ page 5079213 "BET FN Lot List"
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Lot Code"; Rec."Lot Code")
                 {
-                    ToolTip = 'Specifies the Lot Code.';
                 }
                 field("Lot Description"; Rec."Lot Description")
                 {
-                    ToolTip = 'Specifies the Lot Description.';
                 }
                 field("Size Run Group"; Rec."Size Run Group")
                 {
-                    ToolTip = 'Specifies the Size Run Group.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field("Shop Class Code"; Rec."Shop Class Code")
                 {
-                    ToolTip = 'Specifies the Shop Class Code.';
                 }
                 field("Lot Type"; Rec."Lot Type")
                 {
-                    ToolTip = 'Specifies the Lot Type.';
                 }
                 field("No. of Colours"; Rec."No. of Colours")
                 {
-                    ToolTip = 'Specifies the number of Colours.';
                 }
                 field("Total Quantity (Base)"; Rec."Total Quantity (Base)")
                 {
-                    ToolTip = 'Specifies the Total Quantity (Base).';
                 }
             }
         }

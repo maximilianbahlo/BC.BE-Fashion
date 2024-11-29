@@ -18,19 +18,15 @@ page 5407827 "BET FN Document Foo Setup Crd"
             {
                 field("Report ID"; Rec."Report ID")
                 {
-                    ToolTip = 'Specifies the Report ID.';
                 }
                 field("Language Code"; Rec."Language Code")
                 {
-                    ToolTip = 'Specifies the Language Code.';
                 }
                 field("Country/Region Code"; Rec."Country/Region Code")
                 {
-                    ToolTip = 'Specifies the Country/Region Code.';
                 }
                 field(Type; Rec.Type)
                 {
-                    ToolTip = 'Specifies the Type.';
                 }
             }
             group(Texte)
@@ -41,22 +37,18 @@ page 5407827 "BET FN Document Foo Setup Crd"
                     Caption = 'Spalte 1';
                     field("Footer Column 1 Row 1"; Rec."Footer Column 1 Row 1")
                     {
-                        ToolTip = 'Specifies the Footer Column 1 Row 1.';
                         Caption = 'Row 1';
                     }
                     field("Footer Column 1 Row 2"; Rec."Footer Column 1 Row 2")
                     {
-                        ToolTip = 'Specifies the Footer Column 1 Row 2.';
                         Caption = 'Row 2';
                     }
                     field("Footer Column 1 Row 3"; Rec."Footer Column 1 Row 3")
                     {
-                        ToolTip = 'Specifies the Footer Column 1 Row 3.';
                         Caption = 'Row 3';
                     }
                     field("Footer Column 1 Row 4"; Rec."Footer Column 1 Row 4")
                     {
-                        ToolTip = 'Specifies the Footer Column 1 Row 4.';
                         Caption = 'Row 4';
                     }
                 }
@@ -65,22 +57,18 @@ page 5407827 "BET FN Document Foo Setup Crd"
                     Caption = 'Spalte 2';
                     field("Footer Column 2 Row 1"; Rec."Footer Column 2 Row 1")
                     {
-                        ToolTip = 'Specifies the Footer Column 2 Row 1.';
                         Caption = 'Row 1';
                     }
                     field("Footer Column 2 Row 2"; Rec."Footer Column 2 Row 2")
                     {
-                        ToolTip = 'Specifies the Footer Column 2 Row 2.';
                         Caption = 'Row 2';
                     }
                     field("Footer Column 2 Row 3"; Rec."Footer Column 2 Row 3")
                     {
-                        ToolTip = 'Specifies the Footer Column 2 Row 3.';
                         Caption = 'Row 3';
                     }
                     field("Footer Column 2 Row 4"; Rec."Footer Column 2 Row 4")
                     {
-                        ToolTip = 'Specifies the Footer Column 2 Row 4.';
                         Caption = 'Row 4';
                     }
                 }
@@ -89,22 +77,18 @@ page 5407827 "BET FN Document Foo Setup Crd"
                     Caption = 'Spalte 3';
                     field("Footer Column 3 Row 1"; Rec."Footer Column 3 Row 1")
                     {
-                        ToolTip = 'Specifies the Footer Column 3 Row 1.';
                         Caption = 'Row 1';
                     }
                     field("Footer Column 3 Row 2"; Rec."Footer Column 3 Row 2")
                     {
-                        ToolTip = 'Specifies the Footer Column 3 Row 2.';
                         Caption = 'Row 2';
                     }
                     field("Footer Column 3 Row 3"; Rec."Footer Column 3 Row 3")
                     {
-                        ToolTip = 'Specifies the Footer Column 3 Row 3.';
                         Caption = 'Row 3';
                     }
                     field("Footer Column 3 Row 4"; Rec."Footer Column 3 Row 4")
                     {
-                        ToolTip = 'Specifies the Footer Column 3 Row 4.';
                         Caption = 'Row 4';
                     }
                 }
@@ -113,22 +97,18 @@ page 5407827 "BET FN Document Foo Setup Crd"
                     Caption = 'Spalte 4';
                     field("Footer Column 4 Row 1"; Rec."Footer Column 4 Row 1")
                     {
-                        ToolTip = 'Specifies the Footer Column 4 Row 1.';
                         Caption = 'Row 1';
                     }
                     field("Footer Column 4 Row 2"; Rec."Footer Column 4 Row 2")
                     {
-                        ToolTip = 'Specifies the Footer Column 4 Row 2.';
                         Caption = 'Row 2';
                     }
                     field("Footer Column 4 Row 3"; Rec."Footer Column 4 Row 3")
                     {
-                        ToolTip = 'Specifies the Footer Column 4 Row 3.';
                         Caption = 'Row 3';
                     }
                     field("Footer Column 4 Row 4"; Rec."Footer Column 4 Row 4")
                     {
-                        ToolTip = 'Specifies the Footer Column 4 Row 4.';
                         Caption = 'Row 4';
                     }
                 }
@@ -148,12 +128,10 @@ page 5407827 "BET FN Document Foo Setup Crd"
                 }
                 field("Picture Updated"; Rec."Picture Updated")
                 {
-                    ToolTip = 'Specifies the value of the Picture Updated field.';
                     Editable = false;
                 }
                 field("Picture Exists"; Rec."Picture Exists")
                 {
-                    ToolTip = 'Specifies the value of the Picture Exists field.';
                     Editable = false;
                 }
             }

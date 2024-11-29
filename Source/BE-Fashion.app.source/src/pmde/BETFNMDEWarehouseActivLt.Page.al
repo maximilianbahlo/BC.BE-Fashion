@@ -33,7 +33,6 @@ page 5407718 "BET FN MDE Warehouse Activ Lt"
                 {
                     ApplicationArea = All;
                     StyleExpr = StyleMeAssigned_G;
-                    ToolTip = 'Specifies the Total Quantity Outstand. Take.';
                 }
                 field("Assigned User ID"; Rec."Assigned User ID")
                 {

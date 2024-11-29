@@ -23,27 +23,21 @@ page 5232552 "BET FN Package List"
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field("Shipment No."; Rec."Shipment No.")
                 {
-                    ToolTip = 'Specifies the Shipment No.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                 }
                 field("Shipping Unit"; Rec."Shipping Unit")
                 {
-                    ToolTip = 'Specifies the Shipping Unit.';
                 }
                 field(Weight; Rec.Weight)
                 {
-                    ToolTip = 'Specifies the Weight.';
                 }
                 field(Volume; Rec.Volume)
                 {
-                    ToolTip = 'Specifies the Volume.';
                 }
                 field("Manual Package"; Rec."Manual Package")
                 {
@@ -69,91 +63,72 @@ page 5232552 "BET FN Package List"
                 }
                 field("Label Printed"; Rec."Label Printed")
                 {
-                    ToolTip = 'Specifies if the shipping label was printed.';
                     Editable = false;
                 }
                 field("Label Printed at Date"; Rec."Label Printed at Date")
                 {
-                    ToolTip = 'Specifies the printing date of the shipping label.';
                     Editable = false;
                     Importance = Additional;
                     Visible = false;
                 }
                 field("Label Printed from User"; Rec."Label Printed from User")
                 {
-                    ToolTip = 'Specifies the user that has printed the shipping label.';
                     Editable = false;
                     Importance = Additional;
                     Visible = false;
                 }
                 field("Ship-to Name"; Rec."Ship-to Name")
                 {
-                    ToolTip = 'Specifies the Ship-to Name.';
                 }
                 field("Ship-to Name 2"; Rec."Ship-to Name 2")
                 {
-                    ToolTip = 'Specifies the Ship-to Name 2.';
                     Visible = false;
                 }
                 field("Ship-to Address"; Rec."Ship-to Address")
                 {
-                    ToolTip = 'Specifies the Ship-to Address.';
                 }
                 field("Ship-to Address 2"; Rec."Ship-to Address 2")
                 {
-                    ToolTip = 'Specifies the Ship-to Address 2.';
                     Visible = false;
                 }
                 field("Ship-to Contact"; Rec."Ship-to Contact")
                 {
-                    ToolTip = 'Specifies the Ship-to Contact.';
                     Visible = false;
                 }
                 field("Ship-to City"; Rec."Ship-to City")
                 {
-                    ToolTip = 'Specifies the Ship-to City.';
                 }
                 field("Ship-to Post Code"; Rec."Ship-to Post Code")
                 {
-                    ToolTip = 'Specifies the Ship-to Post Code.';
                 }
                 field("Ship-to County"; Rec."Ship-to County")
                 {
-                    ToolTip = 'Specifies the Ship-to County.';
                     Visible = false;
                 }
                 field("Ship-to Country/Region Code"; Rec."Ship-to Country/Region Code")
                 {
-                    ToolTip = 'Specifies the Ship-to Country/Region Code.';
                 }
                 field("Shipping Agent Code"; Rec."Shipping Agent Code")
                 {
-                    ToolTip = 'Specifies the Shipping Agent Code.';
                     Editable = false;
                 }
                 field("Shipping Agent Name"; Rec."Shipping Agent Name")
                 {
-                    ToolTip = 'Specifies the Shipping Agent Name.';
                 }
                 field("Shipping Agent Service Code"; Rec."Shipping Agent Service Code")
                 {
-                    ToolTip = 'Specifies the Shipping Agent Service Code.';
                     Editable = false;
                 }
                 field("Shipping Agent Service Descr."; Rec."Shipping Agent Service Descr.")
                 {
-                    ToolTip = 'Specifies the Shipping Agent Service Description';
                 }
                 field("Is Picking Container"; Rec."Is Picking Container")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies if the package is a picking container.';
-
                 }
                 field("Warehouse Activity No."; Rec."Warehouse Activity No.")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Warehouse Activity No.';
                 }
             }
         }

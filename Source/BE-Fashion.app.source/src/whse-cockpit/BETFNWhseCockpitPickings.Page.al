@@ -90,39 +90,32 @@ page 5594066 "BET FN Whse. Cockpit Pickings"
                 {
                     StyleExpr = LineStyle_G;
                     Visible = false;
-                    ToolTip = 'Specifies the Process Type.';
                 }
                 field(TotalQuantityOutstanding; Rec."BET FN Total Quantity Outstd")
                 {
-                    ToolTip = 'Specifies the Total Quantity Outstanding.';
                     StyleExpr = LineStyle_G;
                     Visible = false;
                 }
                 field(TotalQuantity; Rec."BET FN Total Quantity")
                 {
-                    ToolTip = 'Specifies the Total Quantity.';
                     StyleExpr = LineStyle_G;
                     Visible = false;
                 }
                 field(TotalQuantityTake; Rec."BET FN Total Quantity Take")
                 {
-                    ToolTip = 'Specifies the Total Quantity Take.';
                     StyleExpr = LineStyle_G;
                 }
                 field(TotalQuantityPlace; Rec."BET FN Total Quantity Place")
                 {
-                    ToolTip = 'Specifies the Total Quantity.';
                     StyleExpr = LineStyle_G;
                     Visible = false;
                 }
                 field(TotalQuantityOutstandTake; Rec."BET FN Total Qty Outstd Take")
                 {
-                    ToolTip = 'Specifies the Total Quantity Outstand. Take.';
                     StyleExpr = LineStyle_G;
                 }
                 field(TotalQuantityOutstandPlace; Rec."BET FN Total Qty Outstd Plc")
                 {
-                    ToolTip = 'Specifies the Total Quantity Outstand. Place.';
                     StyleExpr = LineStyle_G;
                     Visible = false;
                 }

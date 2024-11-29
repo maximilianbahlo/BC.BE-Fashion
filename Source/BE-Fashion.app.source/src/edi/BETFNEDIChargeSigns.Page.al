@@ -18,11 +18,9 @@ page 5407788 "BET FN EDI Charge Signs"
             {
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field("Charge Sign"; Rec."Charge Sign")
                 {
-                    ToolTip = 'Specifies the Charge Sign.';
                 }
             }
         }

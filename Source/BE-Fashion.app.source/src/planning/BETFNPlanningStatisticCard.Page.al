@@ -117,35 +117,30 @@ page 5138664 "BET FN Planning Statistic Card"
                     Caption = 'VK';
                     field("OTB Gross Sales Amount"; Rec."OTB Gross Sales Amount")
                     {
-                        ToolTip = 'Specifies the OTB Gross Sales Amount.';
                         Caption = 'Gross Sales Amount';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
                     field("OTB Sales Am. Purchase"; Rec."OTB Sales Am. Purchase")
                     {
-                        ToolTip = 'Specifies the OTB Sales Am. Purchase.';
                         Caption = 'Sales Am. Purchase';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
                     field("OTB Sales Closing Inv."; Rec."OTB Sales Closing Inv.")
                     {
-                        ToolTip = 'Specifies the OTB Sales Closing Inv.';
                         Caption = 'Sales Closing Inv.';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
                     field("OTB Gross Sales Pr. Reduction"; Rec."OTB Gross Sales Pr. Reduction")
                     {
-                        ToolTip = 'Specifies the OTB Gross Sales Pr. Reduction.';
                         Caption = 'Gross Sales Pr. Reduction';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
                     field("OTB Sal. Am. Discount"; Rec."OTB Sal. Am. Discount")
                     {
-                        ToolTip = 'Specifies the OTB Sal. Am. Discount.';
                         Caption = 'Sal. Am. Discount';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
@@ -156,21 +151,18 @@ page 5138664 "BET FN Planning Statistic Card"
                     Caption = 'EK';
                     field("OTB Cost Of Sales"; Rec."OTB Cost Of Sales")
                     {
-                        ToolTip = 'Specifies the OTB Cost Of Sales.';
                         Caption = 'Cost Of Sales';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
                     field("OTB Cost Am. Purchase"; Rec."OTB Cost Am. Purchase")
                     {
-                        ToolTip = 'Specifies the OTB Cost Am. Purchase.';
                         Caption = 'Cost Am. Purchase';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
                     field("OTB Cost Closing Inv."; Rec."OTB Cost Closing Inv.")
                     {
-                        ToolTip = 'Specifies the OTB Cost Closing Inv.';
                         Caption = 'Cost Closing Inv.';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
@@ -181,19 +173,16 @@ page 5138664 "BET FN Planning Statistic Card"
                     Caption = 'Planning Entries';
                     field("OTB Sales Quantity"; Rec."OTB Sales Quantity")
                     {
-                        ToolTip = 'Specifies the OTB Sales Quantity.';
                         Caption = 'Sale Quantity';
                         Editable = false;
                     }
                     field("OTB Qty. Purchase"; Rec."OTB Qty. Purchase")
                     {
-                        ToolTip = 'Specifies the OTB Qty. Purchase.';
                         Caption = 'Qty. Purchase';
                         Editable = false;
                     }
                     field("OTB Qty. Closing Inv."; Rec."OTB Qty. Closing Inv.")
                     {
-                        ToolTip = 'Specifies the OTB Qty. Closing Inv.';
                         Caption = 'Qty. Closing Inv.';
                         Editable = false;
                     }
@@ -208,74 +197,62 @@ page 5138664 "BET FN Planning Statistic Card"
                     Caption = 'Statistic Entries';
                     field("FSE Sale Quantity"; TempPlanStat_GTT."FSE Sale Quantity")
                     {
-                        ToolTip = 'Specifies the FSE Sale Quantity.';
                         Caption = 'FSE sale quantity';
                         Editable = false;
                     }
                     field("FSE Sale Value (Cost)"; TempPlanStat_GTT."FSE Sale Value (Cost)")
                     {
-                        ToolTip = 'Specifies the FSE Sale Value (Cost).';
                         Caption = 'FSE sale value (cost)';
                         Editable = false;
                     }
                     field("FSE Sale Value"; TempPlanStat_GTT."FSE Sale Value")
                     {
-                        ToolTip = 'Specifies the FSE Sale Value.';
                         Caption = 'FSE sale value';
                         Editable = false;
                     }
                     field("FSE Purchase Quantity"; TempPlanStat_GTT."FSE Purchase Quantity")
                     {
-                        ToolTip = 'Specifies the FSE Purchase Quantity.';
                         Caption = 'FSE purchase quantity';
                         Editable = false;
                     }
                     field("FSE Purchase Value (Cost)"; TempPlanStat_GTT."FSE Purchase Value (Cost)")
                     {
-                        ToolTip = 'Specifies the FSE Purchase Value (Cost).';
                         Caption = 'FSE purchase value (cost)';
                         Editable = false;
                     }
                     field("FSE Purchase Value"; TempPlanStat_GTT."FSE Purchase Value")
                     {
-                        ToolTip = 'Specifies the FSE Purchase Value.';
                         Caption = 'FSE purchase value';
                         Editable = false;
                     }
                     field("FSE Inventory Quantity"; TempPlanStat_GTT."FSE Inventory Quantity")
                     {
-                        ToolTip = 'Specifies the FSE Inventory Quantity.';
                         Caption = 'FSE inventory quantity';
                         Editable = false;
                     }
                     field("FSE Inventory Value (Cost)"; TempPlanStat_GTT."FSE Inventory Value (Cost)")
                     {
-                        ToolTip = 'Specifies the FSE Inventory Value (Cost).';
                         Caption = 'FSE inventory value (cost)';
                         Editable = false;
                     }
                     field("FSE Inventory Value"; TempPlanStat_GTT."FSE Inventory Value")
                     {
-                        ToolTip = 'Specifies the FSE Inventory Value.';
                         Caption = 'FSE inventory value';
                         Editable = false;
                     }
                     field("FSE Gross Discount"; TempPlanStat_GTT."FSE Gross Discount")
                     {
-                        ToolTip = 'Specifies the FSE Gross Discount.';
                         Caption = 'FSE gross discount';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
                     field("FSE G.S.P. Reduction"; TempPlanStat_GTT."FSE G.S.P. Reduction")
                     {
-                        ToolTip = 'Specifies the FSE G.S.P. Reduction.';
                         Caption = 'FSE reduction';
                         Editable = false;
                     }
                     field("FSE Change in GS-Prices"; TempPlanStat_GTT."FSE Change in GS-Prices")
                     {
-                        ToolTip = 'Specifies the FSE Change in GS-Prices.';
                         Caption = 'FSE change gross sales in prices';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
@@ -286,21 +263,18 @@ page 5138664 "BET FN Planning Statistic Card"
                     Caption = 'Order Statistic';
                     field("PSE Outstanding Qty."; Rec."PSE Outstanding Qty.")
                     {
-                        ToolTip = 'Specifies the PSE Outstanding Qty.';
                         Caption = 'PSE outstanding qty.';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
                     field("PSE Outst. Gross Sal. Amt."; Rec."PSE Outst. Gross Sal. Amt.")
                     {
-                        ToolTip = 'Specifies the PSE Outst. Gross Sal. Amt.';
                         Caption = 'PSE oustanding gross sales amount';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
                     field("PSE Outstanding Amount"; Rec."PSE Outstanding Amount")
                     {
-                        ToolTip = 'Specifies the PSE Outstanding Amount.';
                         Caption = 'PSE outstanding amount';
                         DecimalPlaces = 0 : 0;
                         Editable = false;

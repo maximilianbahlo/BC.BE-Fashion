@@ -37,6 +37,7 @@ table 5232651 "BET FN BE Warehouse Cue"
             Caption = 'Purchase Orders';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Purchase Orders field.';
         }
         field(101; Advices; Integer)
         {
@@ -47,6 +48,7 @@ table 5232651 "BET FN BE Warehouse Cue"
             Caption = 'Advices';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Advices field.';
         }
         field(102; "Whse. Receipt Documents"; Integer)
         {
@@ -57,6 +59,7 @@ table 5232651 "BET FN BE Warehouse Cue"
             Caption = 'Whse. Receipt Documents';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Whse. Receipt Documents field.';
         }
         field(110; "Sales Orders"; Integer)
         {
@@ -77,6 +80,7 @@ table 5232651 "BET FN BE Warehouse Cue"
             Caption = 'Whse. Shipments Documents';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Whse. Shipments Documents field.';
         }
         field(120; "From Transfer Orders"; Integer)
         {
@@ -87,6 +91,7 @@ table 5232651 "BET FN BE Warehouse Cue"
             Caption = 'Transfer Orders';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Transfer Orders field.';
         }
         field(121; "To Transfer Orders"; Integer)
         {
@@ -97,6 +102,7 @@ table 5232651 "BET FN BE Warehouse Cue"
             Caption = 'Transfer Orders';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Transfer Orders field.';
         }
         field(122; "Whse. Activities"; Integer)
         {
@@ -107,6 +113,7 @@ table 5232651 "BET FN BE Warehouse Cue"
             Caption = 'Whse. Activities';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Whse. Activities field.';
         }
 #pragma warning disable AL0432
         field(123; "No. of Open Stacking Whs. Mov."; Integer)

@@ -23,68 +23,55 @@ page 5407841 "BET FN Collective Inv Lt Subp"
             {
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the Document No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Source Document Type"; Rec."Source Document Type")
                 {
-                    ToolTip = 'Specifies the Source Document Type.';
                     Editable = false;
                 }
                 field("Source Document No."; Rec."Source Document No.")
                 {
-                    ToolTip = 'Specifies the Source Document No.';
                     Editable = false;
                 }
                 field("Source Document Date"; Rec."Source Document Date")
                 {
-                    ToolTip = 'Specifies the Source Document Date.';
                     Editable = false;
                 }
                 field("Head Establishment No."; Rec."Head Establishment No.")
                 {
-                    ToolTip = 'Specifies the Head Establishment No.';
                     Editable = false;
                 }
                 field("Association No."; Rec."Association No.")
                 {
-                    ToolTip = 'Specifies the Association No.';
                     Editable = false;
                 }
                 field("Sell-to Customer No."; Rec."Sell-to Customer No.")
                 {
-                    ToolTip = 'Specifies the Sell-to Customer No.';
                     Editable = false;
                 }
                 field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                 {
-                    ToolTip = 'Specifies the Bill-to Customer No.';
                     Editable = false;
                 }
                 field("Amount Including VAT"; Rec."Amount Including VAT")
                 {
-                    ToolTip = 'Specifies the Amount Including VAT.';
                     Editable = false;
                 }
                 field(Amount; Rec.Amount)
                 {
-                    ToolTip = 'Specifies the Amount.';
                     Editable = false;
                 }
                 field("Tax Amount"; Rec."Tax Amount")
                 {
-                    ToolTip = 'Specifies the Tax Amount.';
                     Editable = false;
                 }
                 field("OUT INVOIC Created"; Rec."OUT INVOIC Created")
                 {
-                    ToolTip = 'Specifies if OUT INVOIC is created.';
                     Editable = false;
                 }
                 field("EDI Export Entry No."; Rec."EDI Export Entry No.")
                 {
-                    ToolTip = 'Specifies the EDI Export Entry No.';
                     Editable = false;
                 }
             }

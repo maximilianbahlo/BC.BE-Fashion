@@ -16,26 +16,31 @@ table 5407710 "BET FN EDI Export Handler"
         field(1; "Entry No."; Integer)
         {
             Caption = 'Entry No.';
+            ToolTip = 'Specifies the Entry No.';
         }
         field(2; Status; Option)
         {
             Caption = 'Status';
             OptionCaption = ' ,Create,Export,Processed,Canceled';
             OptionMembers = " ",Create,Export,Processed,Canceled;
+            ToolTip = 'Specifies the Status.';
         }
         field(3; "EDI Document Type"; Option)
         {
             Caption = 'EDI Document Type';
             OptionCaption = ' ,OUT PRICAT,OUT ORDERS,OUT SLSRPT,OUT INVRPT,OUT ORDRSP,OUT DESADV,OUT INVOIC';
             OptionMembers = " ","OUT PRICAT","OUT ORDERS","OUT SLSRPT","OUT INVRPT","OUT ORDRSP","OUT DESADV","OUT INVOIC";
+            ToolTip = 'Specifies the EDI Document Type.';
         }
         field(4; "Source Type"; Integer)
         {
             Caption = 'Source Type';
+            ToolTip = 'Specifies the Source Type.';
         }
         field(5; "Source Subtype"; Integer)
         {
             Caption = 'Source Subtype';
+            ToolTip = 'Specifies the Source Subtype.';
         }
         field(6; "Source No."; Code[20])
         {
@@ -43,6 +48,7 @@ table 5407710 "BET FN EDI Export Handler"
             TableRelation = if ("Source Type" = const(Database::"Purchase Header")) "Purchase Header"."No."
             else
             if ("Source Type" = const(36)) "Sales Header"."No.";
+            ToolTip = 'Specifies the Source No.';
         }
         field(7; "EDI Source Type"; Integer)//TODO GVO - kann das Feld nicht gelöscht werden, es wird eh nicht genutzt !!!!
         {
@@ -61,6 +67,7 @@ table 5407710 "BET FN EDI Export Handler"
         field(1000; "Has Error"; Boolean)
         {
             Caption = 'Has Error';
+            ToolTip = 'Specifies if the document has an error.';
         }
         field(1001; "Error Text"; Text[250])
         {
@@ -70,10 +77,12 @@ table 5407710 "BET FN EDI Export Handler"
             Caption = 'Error Text';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Error Text.';
         }
         field(1002; "Cancel User"; Text[50])
         {
             Caption = 'Cancel User';
+            ToolTip = 'Specifies the cancelling User.';
         }
     }
 

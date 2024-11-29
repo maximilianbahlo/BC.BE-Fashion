@@ -18,7 +18,7 @@ table 5407590 "BET FN Quality Check Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin
@@ -32,7 +32,7 @@ table 5407590 "BET FN Quality Check Header"
         {
             Caption = 'Purchase Order No.';
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
-
+            ToolTip = 'Specifies the Purchase Order No.';
             trigger OnValidate()
             var
                 PurchHeader_LT: Record "Purchase Header";
@@ -50,7 +50,7 @@ table 5407590 "BET FN Quality Check Header"
         {
             Caption = 'Item No.';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the Item No.';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -65,6 +65,7 @@ table 5407590 "BET FN Quality Check Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Creation Date.';
         }
         field(5; "Creation Time"; Time)
         {
@@ -72,6 +73,7 @@ table 5407590 "BET FN Quality Check Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Creation Time.';
         }
         field(6; "Created By User"; Code[50])
         {
@@ -79,10 +81,12 @@ table 5407590 "BET FN Quality Check Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the creating User.';
         }
         field(7; Finished; Boolean)
         {
             Caption = 'Finished';
+            ToolTip = 'Specifies if the process is finished.';
         }
         field(8; "No. Series"; Code[20])
         {
@@ -93,23 +97,28 @@ table 5407590 "BET FN Quality Check Header"
         field(9; "Finishing Date"; Date)
         {
             Caption = 'Finishing Date';
+            ToolTip = 'Specifies the Finishing Date.';
         }
         field(10; "Finishing Time"; Time)
         {
             Caption = 'Finishing Time';
+            ToolTip = 'Specifies the Finishing Time.';
         }
         field(11; "Finished by User"; Code[50])
         {
             Caption = 'Finished by User';
+            ToolTip = 'Specifies the Finished by User.';
         }
         field(15; "First Shipment Date"; Date)
         {
             Caption = 'First Shipment Date';
+            ToolTip = 'Specifies the First Shipment Date.';
         }
         field(16; "Buy-from Vendor No."; Code[20])
         {
             Caption = 'Buy-from Vendor No.';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Buy-from Vendor No.';
         }
         field(18; "Posted Whse. Receipt No."; Code[20])
         {
@@ -118,16 +127,19 @@ table 5407590 "BET FN Quality Check Header"
         field(19; "Whse. Receipt No."; Code[20])
         {
             Caption = 'Whse. Receipt No.';
+            ToolTip = 'Specifies the Whse. Receipt No.';
         }
         field(20; "Pre Measured"; Boolean)
         {
             Caption = 'Pre Measured';
+            ToolTip = 'Specifies if Pre Measured.';
         }
         field(21; "Pre Measured by Code"; Code[20])
         {
             Caption = 'Pre Measured by Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
+            ToolTip = 'Specifies the Pre Measured by Code.';
         }
         field(22; "Pre Measured by Name"; Text[50])
         {
@@ -141,11 +153,13 @@ table 5407590 "BET FN Quality Check Header"
         {
             Caption = 'QM Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the QM Location Code.';
         }
         field(26; "Target Location"; Code[10])
         {
             Caption = 'Target Location';
             TableRelation = Location;
+            ToolTip = 'Specifies the Target Location.';
         }
         field(28; "Qty. to QS Location"; Boolean)
         {
@@ -155,6 +169,7 @@ table 5407590 "BET FN Quality Check Header"
         field(29; "Transfer Order QM Qty. Created"; Boolean)
         {
             Caption = 'Transfer Order QM Qty. Created';
+            ToolTip = 'Specifies if the Transfer Order for the QM-Quantity was created.';
         }
         field(30; "Item Description"; Text[100])
         {
@@ -163,12 +178,14 @@ table 5407590 "BET FN Quality Check Header"
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Description.';
         }
         field(31; "Vendor Name"; Text[100])
         {
             Caption = 'Vendor Name';
             Editable = false;
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Vendor Name.';
         }
         field(32; "First Sales Shipment Date"; Date)
         {
@@ -196,6 +213,7 @@ table 5407590 "BET FN Quality Check Header"
             Caption = 'Factory No.';
             Description = 'beterna FD 09.03.17 Code50 < Code20';
             TableRelation = "BET FN Factories Assigned"."Factory No." where("Vendor No." = field("Buy-from Vendor No."));
+            ToolTip = 'Specifies the Factory No.';
         }
         field(36; "Factory Name"; Text[100])
         {
@@ -204,15 +222,18 @@ table 5407590 "BET FN Quality Check Header"
             Caption = 'Factory Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Factory Name.';
         }
         field(37; "Tech. Status Comment"; Text[80])
         {
             Caption = 'Tech. Status Comment';
+            ToolTip = 'Specifies the Comment.';
         }
         field(38; "Quality Check Rating"; Code[10])
         {
             Caption = 'Quality Check Rating';
             TableRelation = "BET FN Quality Check Rating";
+            ToolTip = 'Specifies the Quality Check Rating.';
         }
         field(39; "Quality Check Rating Descr."; Text[50])
         {
@@ -221,6 +242,7 @@ table 5407590 "BET FN Quality Check Header"
             Caption = 'Quality Check Rating Descr.';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Quality Check Rating Description.';
         }
         field(40; "QM Blocked (Yes/No)"; Boolean)
         {
@@ -237,20 +259,24 @@ table 5407590 "BET FN Quality Check Header"
         field(43; "QM Released (Yes/No)"; Boolean)
         {
             Caption = 'QM Released (Yes/No)';
+            ToolTip = 'Specifies if QM Released (Yes/No).';
         }
         field(44; "QM Released Date"; Date)
         {
             Caption = 'QM Released Date';
+            ToolTip = 'Specifies the QM Released Date.';
         }
         field(45; "QM Released User"; Code[50])
         {
             Caption = 'QM Released User';
+            ToolTip = 'Specifies the QM Released User.';
         }
         field(47; "Agency No."; Code[20])
         {
             Caption = 'Agency No.';
             Description = 'beterna FD 09.03.17';
             TableRelation = "BET FN Agencies Assigned"."Agency No." where("Vendor No." = field("Buy-from Vendor No."));
+            ToolTip = 'Specifies the Agency No.';
         }
         field(48; "Agency Name"; Text[100])
         {
@@ -260,6 +286,7 @@ table 5407590 "BET FN Quality Check Header"
             Description = 'beterna FD 09.03.17';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Agency Name.';
         }
         field(50; "Manually Created"; Boolean)
         {
@@ -373,6 +400,7 @@ table 5407590 "BET FN Quality Check Header"
             Caption = 'At least one piece is blocked';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies if at least one item is blocked.';
         }
         field(101; "Total Qty. Received"; Decimal)
         {
@@ -382,6 +410,7 @@ table 5407590 "BET FN Quality Check Header"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Total Qty. Received.';
         }
         field(102; "Quality Check Qty."; Decimal)
         {
@@ -391,6 +420,7 @@ table 5407590 "BET FN Quality Check Header"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Quality Check Qty.';
         }
         field(103; "Short Comment"; Text[100])
         {
@@ -416,6 +446,7 @@ table 5407590 "BET FN Quality Check Header"
             Caption = 'Withdrawal exists';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Withdrawal exists.';
         }
         field(106; "Comments Exists"; Boolean)
         {
@@ -425,6 +456,7 @@ table 5407590 "BET FN Quality Check Header"
             Caption = 'Comments Exists';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies if comments exist.';
         }
     }
 

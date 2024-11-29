@@ -13,16 +13,19 @@ table 5079446 "BET FN EDI Season Conversion"
         {
             Caption = 'Vendor No. internal';
             TableRelation = Vendor."No.";
+            ToolTip = 'Specifies the internal Vendor No.';
         }
         field(10; "Vendor Season"; Code[35])
         {
             Caption = 'Vendor Season';
             Description = '10 -> 35 USC 02.10.13';
+            ToolTip = 'Specifies the Vendor Season.';
         }
         field(12; "Season (internal)"; Code[10])
         {
             Caption = 'Season (internal)';
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Season (internal).';
         }
         field(320; "Vendor Name"; Text[100])
         {
@@ -31,6 +34,7 @@ table 5079446 "BET FN EDI Season Conversion"
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Vendor Name.';
         }
         field(321; "Creation Date"; Date)
         {

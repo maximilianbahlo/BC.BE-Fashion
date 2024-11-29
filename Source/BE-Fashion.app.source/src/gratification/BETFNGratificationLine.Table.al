@@ -18,17 +18,19 @@ table 5079248 "BET FN Gratification Line"
         {
             Caption = 'Document No.';
             TableRelation = "BET FN Gratification Header";
+            ToolTip = 'Specifies the Document No.';
         }
         field(2; "Contact No."; Code[20])
         {
             Caption = 'Contact No.';
             TableRelation = Contact;
+            ToolTip = 'Specifies the Contact No.';
         }
         field(3; "Gratification Amount (LCY)"; Decimal)
         {
             AutoFormatType = 1;
             Caption = 'Gratification Amount (LCY)';
-
+            ToolTip = 'Specifies the Gratification Amount (LCY).';
             trigger OnValidate()
             begin
                 "Gratification %" := Round("Gratification Amount (LCY)" / "Sales (LCY)" * 100);
@@ -44,11 +46,12 @@ table 5079248 "BET FN Gratification Line"
             Caption = 'Sales (LCY)';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Sales (LCY).';
         }
         field(5; "Gratification %"; Decimal)
         {
             Caption = 'Gratification %';
-
+            ToolTip = 'Specifies the Gratification %.';
             trigger OnValidate()
             begin
                 "Gratification Amount (LCY)" := Round("Sales (LCY)" * "Gratification %" / 100);
@@ -66,6 +69,7 @@ table 5079248 "BET FN Gratification Line"
             Caption = 'Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Name.';
         }
         field(11; City; Text[30])
         {
@@ -74,6 +78,7 @@ table 5079248 "BET FN Gratification Line"
             Caption = 'City';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the City.';
         }
         field(16; "No. of Detail Lines"; Integer)
         {
@@ -83,6 +88,7 @@ table 5079248 "BET FN Gratification Line"
             Caption = 'Nos. Entries';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Detail Lines.';
         }
         field(26; Status; Option)
         {
@@ -99,6 +105,7 @@ table 5079248 "BET FN Gratification Line"
             DecimalPlaces = 0 : 2;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Calculated Gratification %.';
         }
         field(28; "Calculated Grat. Amount (LCY)"; Decimal)
         {
@@ -108,14 +115,17 @@ table 5079248 "BET FN Gratification Line"
             Caption = 'Calculated Grat. Amount (LCY)';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Calculated Grat. Amount (LCY).';
         }
         field(29; "Given Gratification (Expected)"; Decimal)
         {
             Caption = 'Given Gratification (Expected)';
+            ToolTip = 'Specifies the Given Gratification (Expected).';
         }
         field(30; "Given Gratification (Actual)"; Decimal)
         {
             Caption = 'Given Gratification (Actual)';
+            ToolTip = 'Specifies the Given Gratification (Actual).';
         }
     }
 

@@ -24,10 +24,12 @@ table 5407831 "BET FN Purchase Component Line"
 
             Caption = 'Document No.';
             TableRelation = "Purchase Header"."No." where("Document Type" = field("Document Type"));
+            ToolTip = 'Specifies the Document No.';
         }
         field(3; "Document Line No."; Integer)
         {
             Caption = 'Document Line No.';
+            ToolTip = 'Specifies the Document Line No.';
         }
         field(4; "Line No."; Integer)
         {
@@ -38,7 +40,7 @@ table 5407831 "BET FN Purchase Component Line"
 
             Caption = 'Item No.';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the Item No.';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -83,7 +85,7 @@ table 5407831 "BET FN Purchase Component Line"
 
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Item Variant Code.';
             trigger OnValidate()
             var
                 ProductionMgt_LC: Codeunit "BET FN Purchase Component Mgt";
@@ -102,11 +104,13 @@ table 5407831 "BET FN Purchase Component Line"
         {
             Caption = 'Component Buy-from Vendor No.';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Component Buy-from Vendor No.';
         }
         field(13; "Unit of Measure Code"; Code[10])
         {
             Caption = 'Unit of Measure Code';
             TableRelation = "Item Unit of Measure".Code where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Unit of Measure Code.';
         }
         field(14; "Qty. per Unit of Measure"; Decimal)
         {
@@ -114,12 +118,13 @@ table 5407831 "BET FN Purchase Component Line"
             DecimalPlaces = 0 : 5;
             Editable = false;
             InitValue = 1;
+            ToolTip = 'Specifies the quantity per Unit of Measure.';
         }
         field(15; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Colour Code.';
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(FieldNo("Colour Code"));
@@ -133,12 +138,13 @@ table 5407831 "BET FN Purchase Component Line"
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(17; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(FieldNo("Size Run"));
@@ -148,7 +154,7 @@ table 5407831 "BET FN Purchase Component Line"
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(FieldNo(Size));
@@ -159,6 +165,7 @@ table 5407831 "BET FN Purchase Component Line"
             Caption = 'Ident Numbers Type';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
+            ToolTip = 'Specifies the Ident Numbers Type.';
         }
         field(20; "Production BOM No."; Code[20])
         {
@@ -166,28 +173,33 @@ table 5407831 "BET FN Purchase Component Line"
             Caption = 'Production BOM No.';
             NotBlank = true;
             TableRelation = "Production BOM Header";
+            ToolTip = 'Specifies the Production BOM No.';
         }
         field(21; "Production BOM Version Code"; Code[20])
         {
 
             Caption = 'Production BOM Version Code';
             TableRelation = "Production BOM Version"."Version Code" where("Production BOM No." = field("Production BOM No."));
+            ToolTip = 'Specifies the Production BOM Version Code.';
         }
         field(22; "Production BOM Line No."; Integer)
         {
 
             BlankZero = true;
             Caption = 'Production BOM Line No.';
+            ToolTip = 'Specifies the Production BOM Line No.';
         }
         field(25; "Item No. 2"; Code[20])
         {
 
             Caption = 'Item No. 2';
+            ToolTip = 'Specifies the Item No. 2.';
         }
         field(26; Description; Text[100])
         {
 
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(30; "Purchase Quantity"; Decimal)
         {
@@ -195,6 +207,7 @@ table 5407831 "BET FN Purchase Component Line"
             BlankZero = true;
             Caption = 'Purchase Quantity';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Purchase Quantity.';
         }
         field(31; "Component Quantity"; Decimal)
         {
@@ -203,7 +216,7 @@ table 5407831 "BET FN Purchase Component Line"
             Caption = 'Component Quantity';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
-
+            ToolTip = 'Specifies the Component Quantity.';
             trigger OnValidate()
             var
                 PurchaseLine_LT: Record "Purchase Line";
@@ -239,7 +252,7 @@ table 5407831 "BET FN Purchase Component Line"
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
-
+            ToolTip = 'Specifies the Quantity.';
             trigger OnValidate()
             begin
                 //wenn bereits etwas beigestellt / verbraucht wurde, kann die Komponentenmenge nicht mehr berechnet werden
@@ -261,6 +274,7 @@ table 5407831 "BET FN Purchase Component Line"
             Caption = 'Outstanding Quantity';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
+            ToolTip = 'Specifies the Outstanding Quantity.';
         }
         field(34; "Quantity Provided"; Decimal)
         {
@@ -269,7 +283,7 @@ table 5407831 "BET FN Purchase Component Line"
             Caption = 'Quantity Provided';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
-
+            ToolTip = 'Specifies the Quantity Provided.';
             trigger OnValidate()
             begin
                 InitOutstandingQty();
@@ -281,7 +295,7 @@ table 5407831 "BET FN Purchase Component Line"
             BlankZero = true;
             Caption = 'Canceled Qty. to Provide';
             DecimalPlaces = 0 : 5;
-
+            ToolTip = 'Specifies the Canceled Qty. to Provide.';
             trigger OnValidate()
             begin
                 InitOutstandingQty();
@@ -293,7 +307,7 @@ table 5407831 "BET FN Purchase Component Line"
             BlankZero = true;
             Caption = 'Consumed Quantity';
             DecimalPlaces = 0 : 5;
-
+            ToolTip = 'Specifies the Consumed Quantity.';
             trigger OnValidate()
             begin
                 InitOutstandingQty();
@@ -312,6 +326,7 @@ table 5407831 "BET FN Purchase Component Line"
             BlankZero = true;
             Caption = 'Quantity Provided not Consumed';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Quantity Provided not Consumed.';
         }
         field(39; "Purchase Outstanding Qty."; Decimal)
         {
@@ -319,6 +334,7 @@ table 5407831 "BET FN Purchase Component Line"
             BlankZero = true;
             Caption = 'Purchase Outstanding Qty.';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Purchase Outstanding Qty.';
         }
         field(40; "Purchase Quantity (Base)"; Decimal)
         {
@@ -326,6 +342,7 @@ table 5407831 "BET FN Purchase Component Line"
             BlankZero = true;
             Caption = 'Purchase Quantity';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Purchase Quantity (Base).';
         }
         field(41; "Component Quantity (Base)"; Decimal)
         {
@@ -333,6 +350,7 @@ table 5407831 "BET FN Purchase Component Line"
             BlankZero = true;
             Caption = 'Component Quantity (Base)';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Component Quantity (Base).';
         }
         field(42; "Quantity (Base)"; Decimal)
         {
@@ -340,6 +358,7 @@ table 5407831 "BET FN Purchase Component Line"
             BlankZero = true;
             Caption = 'Quantity (Base)';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Quantity (Base).';
         }
         field(43; "Outstanding Quantity (Base)"; Decimal)
         {
@@ -347,6 +366,7 @@ table 5407831 "BET FN Purchase Component Line"
             BlankZero = true;
             Caption = 'Outstanding Quantity (Base)';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Outstanding Quantity (Base).';
         }
         field(44; "Quantity Provided (Base)"; Decimal)
         {
@@ -354,6 +374,7 @@ table 5407831 "BET FN Purchase Component Line"
             BlankZero = true;
             Caption = 'Quantity Provided (Base)';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Quantity Provided (Base).';
         }
         field(45; "Cancel. Qty. to Provide (Base)"; Decimal)
         {
@@ -361,6 +382,7 @@ table 5407831 "BET FN Purchase Component Line"
             BlankZero = true;
             Caption = 'Cancel. Qty. to Provide (Base)';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Cancel. Qty. to Provide (Base).';
         }
         field(46; "Consumed Quantity (Base)"; Decimal)
         {
@@ -368,6 +390,7 @@ table 5407831 "BET FN Purchase Component Line"
             BlankZero = true;
             Caption = 'Consumed Quantity (Base)';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Consumed Quantity (Base).';
         }
         field(48; "Qty. Prov. not Consumed (Base)"; Decimal)
         {
@@ -375,6 +398,7 @@ table 5407831 "BET FN Purchase Component Line"
             BlankZero = true;
             Caption = 'Qty. Prov. not Consumed (Base)';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Quantity Prov. not Consumed (Base).';
         }
         field(49; "Purch. Outstanding Qty. (Base)"; Decimal)
         {
@@ -382,23 +406,27 @@ table 5407831 "BET FN Purchase Component Line"
             BlankZero = true;
             Caption = 'Purchase Outstanding Qty. (Base)';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Purch. Outstanding Qty. (Base).';
         }
         field(50; "Component Location Code"; Code[10])
         {
 
             Caption = 'Component Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Component Location Code.';
         }
         field(51; "Vendor Component Location Code"; Code[10])
         {
 
             Caption = 'Vendor Component Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Vendor Component Location Code.';
         }
         field(52; "In Providing Document"; Boolean)
         {
 
             Caption = 'In Providing Document';
+            ToolTip = 'Specifies the In Providing Document.';
         }
         field(60; "Unit Cost (LCY)"; Decimal)
         {
@@ -406,7 +434,7 @@ table 5407831 "BET FN Purchase Component Line"
             AutoFormatType = 2;
             BlankZero = true;
             Caption = 'Unit Cost (LCY)';
-
+            ToolTip = 'Specifies the Unit Cost (LCY).';
             trigger OnValidate()
             begin
                 "Unit Amount (LCY)" := "Unit Cost (LCY)" * Quantity;
@@ -419,6 +447,7 @@ table 5407831 "BET FN Purchase Component Line"
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Unit Amount (LCY)';
+            ToolTip = 'Specifies the Unit Amount (LCY).';
         }
         field(62; "Outstanding Unit Amount (LCY)"; Decimal)
         {
@@ -426,6 +455,7 @@ table 5407831 "BET FN Purchase Component Line"
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Outstanding Unit Amount (LCY)';
+            ToolTip = 'Specifies the Outstanding Unit Amount (LCY).';
         }
         field(63; "Unit Cost last Invoice (LCY)"; Decimal)
         {
@@ -433,6 +463,7 @@ table 5407831 "BET FN Purchase Component Line"
             AutoFormatType = 2;
             BlankZero = true;
             Caption = 'Unit Cost last Invoice (LCY)';
+            ToolTip = 'Specifies the Unit Cost last Invoice (LCY).';
         }
         field(64; "Unit Amount last Invoice (LCY)"; Decimal)
         {
@@ -440,31 +471,37 @@ table 5407831 "BET FN Purchase Component Line"
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Unit Amount last Invoice (LCY)';
+            ToolTip = 'Specifies the Unit Amount last Invoice (LCY).';
         }
         field(70; "Providing Date"; Date)
         {
 
             Caption = 'Providing Date';
+            ToolTip = 'Specifies the Providing Date.';
         }
         field(71; "Manual changed"; Boolean)
         {
 
             Caption = 'Manual changed';
+            ToolTip = 'Specifies the Manual changed.';
         }
         field(72; "Manual Created"; Boolean)
         {
 
             Caption = 'Manual Created';
+            ToolTip = 'Specifies the Manual Created.';
         }
         field(80; "Model No."; Code[20])
         {
             Caption = 'Model No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Model No.';
         }
         field(81; "Model Variant Code"; Code[10])
         {
             Caption = 'Model Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Model No."));
+            ToolTip = 'Specifies the Model Variant Code.';
         }
     }
 

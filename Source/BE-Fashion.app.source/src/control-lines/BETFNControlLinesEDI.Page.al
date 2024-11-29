@@ -22,17 +22,14 @@ page 5232707 "BET FN Control Lines EDI"
             {
                 field(Company; Rec.Company)
                 {
-                    ToolTip = 'Specifies the Company.';
                 }
                 field("IN PRICAT Without Error"; Rec."IN PRICAT Without Error")
                 {
-                    ToolTip = 'Specifies the number of incoming PRICAT-documents without error.';
                     BlankZero = true;
                     Visible = ShowWithoutError_G;
                 }
                 field("IN PRICAT Error"; Rec."IN PRICAT Error")
                 {
-                    ToolTip = 'Specifies the number of incoming PRICAT -documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -40,13 +37,11 @@ page 5232707 "BET FN Control Lines EDI"
                 }
                 field("IN ORDRSP Without Error"; Rec."IN ORDRSP Without Error")
                 {
-                    ToolTip = 'Specifies the number of incoming ORDRSP-documents without error.';
                     BlankZero = true;
                     Visible = ShowWithoutError_G;
                 }
                 field("IN ORDRSP Error"; Rec."IN ORDRSP Error")
                 {
-                    ToolTip = 'Specifies the number of incoming ORDRSP -documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -54,22 +49,18 @@ page 5232707 "BET FN Control Lines EDI"
                 }
                 field("IN ORDERS Error"; Rec."IN ORDERS Error")
                 {
-                    ToolTip = 'Specifies the value of the IN ORDERS Error field.', Comment = '%';
                 }
                 field("IN ORDERS Without Error"; Rec."IN ORDERS Without Error")
                 {
-                    ToolTip = 'Specifies the value of the IN ORDERS Without Error field.', Comment = '%';
                 }
 
                 field("IN DESADV Without Error"; Rec."IN DESADV Without Error")
                 {
-                    ToolTip = 'Specifies the number of incoming DESADV-documents without error.';
                     BlankZero = true;
                     Visible = ShowWithoutError_G;
                 }
                 field("IN DESADV Error"; Rec."IN DESADV Error")
                 {
-                    ToolTip = 'Specifies the number of incoming DESADV-documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -77,13 +68,11 @@ page 5232707 "BET FN Control Lines EDI"
                 }
                 field("IN SLSRPT Without Error"; Rec."IN SLSRPT Without Error")
                 {
-                    ToolTip = 'Specifies the number of incoming SLSRPT-documents with error.';
                     BlankZero = true;
                     Visible = ShowWithoutError_G;
                 }
                 field("IN SLSRPT Error"; Rec."IN SLSRPT Error")
                 {
-                    ToolTip = 'Specifies the number of incoming SLSRPT-documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -91,13 +80,11 @@ page 5232707 "BET FN Control Lines EDI"
                 }
                 field("IN INVRPT Without Error"; Rec."IN INVRPT Without Error")
                 {
-                    ToolTip = 'Specifies the number of incoming INVRPT-documents with error.';
                     BlankZero = true;
                     Visible = ShowWithoutError_G;
                 }
                 field("IN INVRPT Error"; Rec."IN INVRPT Error")
                 {
-                    ToolTip = 'Specifies the number of incoming INVRPT-documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -105,13 +92,11 @@ page 5232707 "BET FN Control Lines EDI"
                 }
                 field("IN INVOIC Without Error"; Rec."IN INVOIC Without Error")
                 {
-                    ToolTip = 'Specifies the number of incoming INVOIC-documents without error.';
                     BlankZero = true;
                     Visible = ShowWithoutError_G;
                 }
                 field("IN INVOIC Error"; Rec."IN INVOIC Error")
                 {
-                    ToolTip = 'Specifies the number of incoming INVOIC-documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -119,7 +104,6 @@ page 5232707 "BET FN Control Lines EDI"
                 }
                 field("OUT ORDERS To Create"; Rec."OUT ORDERS To Create")
                 {
-                    ToolTip = 'Specifies the number of outgoing ORDER-documents To Create.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -127,7 +111,6 @@ page 5232707 "BET FN Control Lines EDI"
                 }
                 field("OUT ORDERS To Create Error"; Rec."OUT ORDERS To Create Error")
                 {
-                    ToolTip = 'Specifies the number of outgoing ORDER-documents To Create with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -135,7 +118,6 @@ page 5232707 "BET FN Control Lines EDI"
                 }
                 field("OUT ORDERS To Export"; Rec."OUT ORDERS To Export")
                 {
-                    ToolTip = 'Specifies the number of outgoing ORDER-documents To Export.';
                     BlankZero = true;
                     Style = Favorable;
                     StyleExpr = true;
@@ -143,7 +125,6 @@ page 5232707 "BET FN Control Lines EDI"
                 }
                 field("OUT ORDERS To Export Error"; Rec."OUT ORDERS To Export Error")
                 {
-                    ToolTip = 'Specifies the number of outgoing ORDER-documents To Export with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = true;

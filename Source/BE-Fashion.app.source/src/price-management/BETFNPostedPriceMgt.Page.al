@@ -28,48 +28,37 @@ page 5232622 "BET FN Posted Price Mgt"
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description';
                 }
                 field("Reduction Date"; Rec."Reduction Date")
                 {
-                    ToolTip = 'Specifies the Reduction Date.';
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
-                    ToolTip = 'Specifies the Posting Date.';
                     Editable = false;
                 }
                 field("Expected Inventory Sales Value"; Rec."Expected Inventory Sales Value")
                 {
-                    ToolTip = 'Specifies the Expected Inventory Sales Value.';
                 }
                 field("Expected Reduction Amount"; Rec."Expected Reduction Amount")
                 {
-                    ToolTip = 'Specifies the Expected Reduction Amount.';
                 }
                 field("Inventory Sales Value"; Rec."Inventory Sales Value")
                 {
-                    ToolTip = 'Specifies the sales value of the inventory.';
                 }
                 field("Reduction Amount"; Rec."Reduction Amount")
                 {
-                    ToolTip = 'Specifies the Reduction Amount.';
                 }
                 field(PriceCorrection; Rec."Price Correction")
                 {
-                    ToolTip = 'Specifies the price correction.';
                 }
                 field("Use Rounded Prices"; Rec."Use Rounded Prices")
                 {
-                    ToolTip = 'Specifies the value of the Use Rounded Prices field.';
                 }
                 field("Rounded Price Code"; Rec."Rounded Price Code")
                 {
-                    ToolTip = 'Specifies the value of the Rounded Price Code field.';
                 }
             }
             part(Subf; "BET FN Posted Price Mgt Subp")

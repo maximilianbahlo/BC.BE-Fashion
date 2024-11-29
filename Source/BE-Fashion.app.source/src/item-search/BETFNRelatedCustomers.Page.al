@@ -24,23 +24,18 @@ page 5407524 "BET FN Related Customers"
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Customer No."; Rec."Customer No.")
                 {
-                    ToolTip = 'Specifies the Customer No.';
                 }
                 field("Customer Name"; Rec."Customer Name")
                 {
-                    ToolTip = 'Specifies the Customer Name.';
                 }
                 field("Outstanding Quantity"; Rec."Outstanding Quantity")
                 {
-                    ToolTip = 'Specifies the Outstanding Quantity.';
                 }
                 field("Outstanding Amount"; Rec."Outstanding Amount")
                 {
-                    ToolTip = 'Specifies the Outstanding Amount.';
                 }
             }
         }

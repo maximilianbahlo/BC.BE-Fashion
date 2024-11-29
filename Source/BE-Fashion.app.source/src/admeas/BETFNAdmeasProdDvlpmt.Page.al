@@ -30,8 +30,6 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ToolTip = 'Specifies the No.';
-
                         trigger OnAssistEdit()
                         begin
                             // beterna FD 21.06.17...
@@ -42,25 +40,20 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     }
                     field("Item No."; Rec."Item No.")
                     {
-                        ToolTip = 'Specifies the Item No.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field("Size Run"; Rec."Size Run")
                     {
-                        ToolTip = 'Specifies the Size Run.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field(Description; Rec.Description)
                     {
-                        ToolTip = 'Specifies the Description.';
                         Importance = Promoted;
                     }
                     field("Admeasurement Scale No."; Rec."Admeasurement Scale No.")
                     {
-                        ToolTip = 'Specifies the Admeasurement Scale No.';
-
                         trigger OnValidate()
                         begin
                             CurrPage.Update();  // beterna FD 21.06.17
@@ -68,12 +61,10 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     }
                     field("Gradin Size Run"; Rec."Gradin Size Run")
                     {
-                        ToolTip = 'Specifies the Gradin Size Run.';
                         Lookup = false;
                     }
                     field("Gradin Reference Size"; Rec."Gradin Reference Size")
                     {
-                        ToolTip = 'Specifies the Gradin Reference Size.';
                     }
                 }
                 group(Control5079204)
@@ -81,17 +72,14 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     ShowCaption = false;
                     field(Status; Rec.Status)
                     {
-                        ToolTip = 'Specifies the Status.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field("No. of Recordings"; Rec."No. of Recordings")
                     {
-                        ToolTip = 'Specifies the number of Recordings.';
                     }
                     field("Creation Date/Time"; Rec."Creation Date/Time")
                     {
-                        ToolTip = 'Specifies the creation date and the creation time.';
                         Editable = false;
                         Visible = false;
                         Enabled = false;
@@ -101,7 +89,6 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     }
                     field("Created by User"; Rec."Created by User")
                     {
-                        ToolTip = 'Specifies the creating user.';
                         Editable = false;
                         Visible = false;
                         Enabled = false;
@@ -111,7 +98,6 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     }
                     field("Last Date/Time Modified"; Rec."Last Date/Time Modified")
                     {
-                        ToolTip = 'Specifies the timestamp of the last modification.';
                         Editable = false;
                         Visible = false;
                         Enabled = false;
@@ -121,7 +107,6 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     }
                     field("Last Modified by User"; Rec."Last Modified by User")
                     {
-                        ToolTip = 'Specifies the modifying user.';
                         Editable = false;
                         Visible = false;
                         Enabled = false;

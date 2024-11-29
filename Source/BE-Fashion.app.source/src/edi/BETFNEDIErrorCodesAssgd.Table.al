@@ -26,19 +26,23 @@ table 5407705 "BET FN EDI Error Codes Assgd"
         field(4; "Entry No."; Integer)
         {
             Caption = 'Entry No.';
+            ToolTip = 'Specifies the Entry No.';
         }
         field(5; "Error Code"; Code[10])
         {
             Caption = 'Error Code';
+            ToolTip = 'Specifies the Error Code.';
         }
         field(6; "Error Description"; Text[250])
         {
             Caption = 'Error Description';
             Editable = false;
+            ToolTip = 'Specifies the Error Description.';
         }
         field(8; "Field Caption"; Text[250])
         {
             Caption = 'Field Caption';
+            ToolTip = 'Specifies the Field Caption.';
         }
     }
 

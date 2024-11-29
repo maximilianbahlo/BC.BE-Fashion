@@ -23,33 +23,26 @@ page 5594121 "BET FN Restacking Qty. Stat."
                 ShowAsTree = true;
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Code"; Rec.Code)
                 {
                     Visible = false;
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Grouping; Rec.Grouping)
                 {
                     Visible = false;
-                    ToolTip = 'Specifies the Grouping.';
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ToolTip = 'Specifies the Quantity.';
                 }
                 field(InventoryOld; Rec."Inventory old")
                 {
-                    ToolTip = 'Specifies the Location Inventory old.';
                 }
                 field(InventoryNew; Rec."Inventory new")
                 {
-                    ToolTip = 'Specifies the Location Inventory new.';
                 }
                 field(ToLocationCount; Rec."No. of To-Locations")
                 {
-                    ToolTip = 'Specifies the No. of To-Locations.';
                 }
             }
         }

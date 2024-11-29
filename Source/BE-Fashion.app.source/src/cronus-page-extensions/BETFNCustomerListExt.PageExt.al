@@ -41,17 +41,14 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
             field("BET FN Is Head Establishment"; Rec."BET FN Is Head Establishment")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the Customer is a Head Establishment.';
             }
             field("BET FN Is Organization Unit"; Rec."BET FN Is Organization Unit")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Customer is a Organization Unit.';
             }
             field("BET FN Is Customer"; Rec."BET FN Is Customer")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the record is a Customer.';
             }
             field("BET FN Head Establishment No"; Rec."BET FN Head Establishment No")
             {
@@ -61,27 +58,22 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
             field("BET FN Organization Unit No"; Rec."BET FN Organization Unit No")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Organization Unit No.';
             }
             field("BET FN Branch No"; Rec."BET FN Branch No")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Branch No.';
             }
             field("BET FN Division No"; Rec."BET FN Division No")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Division No.';
             }
             field("BET FN Customer Group"; Rec."BET FN Customer Group")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Customer Group.';
             }
             field("BET FN Customer Group Desc"; Rec."BET FN Customer Group Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Customer Group Description.';
             }
             field("BET FN VAT Registration No."; Rec."VAT Registration No.")
             {
@@ -94,7 +86,6 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
             field("BET FN Sales Person Name"; Rec."BET FN Sales Person Name")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Sales Person Name.';
             }
         }
         addafter("Customer Price Group")
@@ -117,12 +108,10 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
             field("BET FN Def Condition"; Rec."BET FN Def Condition")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the default Condition.';
             }
             field("BET FN Def Ship To Address"; Rec."BET FN Def Ship To Address")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the default Ship-To-Address.';
             }
         }
         addafter("Payment Terms Code")
@@ -135,7 +124,6 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
             field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Payment Method Description.';
             }
         }
         addafter("Combine Shipments")
@@ -143,23 +131,19 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
             field("BET FN Transfer Cust Loc Code"; Rec."BET FN Transfer Cust Loc Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Location Code of the Transfer Customer.';
                 Importance = Promoted;
             }
             field("BET FN Transfer Cust Loc Desc"; Rec."BET FN Transfer Cust Loc Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Location Description of the Transfer Customer.';
             }
             field("BET FN Type Of Send Invoice"; Rec."BET FN Type Of Send Invoice")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies how the invoice is issued.';
             }
             field("BET FN Type Of Send Cr Memo"; Rec."BET FN Type Of Send Cr Memo")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies how the Cr. Memo is issued.';
             }
         }
         addafter("Shipping Agent Code")
@@ -167,7 +151,6 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
             field("BET FN Shipping Agent Name"; Rec."BET FN Shipping Agent Name")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Shipping Agent Name.';
             }
             field("BET FN Shipment Method Code"; Rec."Shipment Method Code")
             {
@@ -177,7 +160,6 @@ pageextension 5407697 "BET FN Customer List Ext" extends "Customer List"
             field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Shipment Method Description.';
             }
         }
     }

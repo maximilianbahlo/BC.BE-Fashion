@@ -22,19 +22,15 @@ page 5407773 "BET FN EDI Ptnr ItemHrchy Conv"
                 ShowCaption = false;
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ToolTip = 'Specifies the EDI Partner Code.';
                 }
                 field("Allocation Type"; Rec."Allocation Type")
                 {
-                    ToolTip = 'Specifies the Allocation Type.';
                 }
                 field("Allocation No."; Rec."Allocation No.")
                 {
-                    ToolTip = 'Specifies the Allocation No.';
                 }
                 field("EDI Partner Waregroup"; Rec."EDI Partner Waregroup")
                 {
-                    ToolTip = 'Specifies the EDI Partner Waregroup.';
                 }
             }
         }

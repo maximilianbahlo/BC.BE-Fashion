@@ -16,7 +16,6 @@ pageextension 5407747 "BET FN Posted Purch Rcpts Ext" extends "Posted Purchase R
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Payment Terms Description.';
             }
             field("BET FN Payment Method Code"; Rec."Payment Method Code")
             {
@@ -26,7 +25,6 @@ pageextension 5407747 "BET FN Posted Purch Rcpts Ext" extends "Posted Purchase R
             field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Payment Method Description.';
             }
             field("BET FN Payment Discount"; Rec."Payment Discount %")
             {
@@ -36,7 +34,6 @@ pageextension 5407747 "BET FN Posted Purch Rcpts Ext" extends "Posted Purchase R
             field("BET FN Received Not Invoiced"; Rec."BET FN Received Not Invoiced")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the line is received but not invoiced.';
             }
             field("BET FN Currency Code"; Rec."Currency Code")
             {
@@ -51,12 +48,10 @@ pageextension 5407747 "BET FN Posted Purch Rcpts Ext" extends "Posted Purchase R
             field("BET FN Amount LCY"; Rec."BET FN Amount LCY")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Amount (LCY).';
             }
             field("BET FN Amount"; Rec."BET FN Amount")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Amount.';
             }
         }
     }

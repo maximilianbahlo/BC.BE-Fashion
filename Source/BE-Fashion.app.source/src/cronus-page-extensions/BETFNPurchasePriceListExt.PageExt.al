@@ -11,13 +11,11 @@ pageextension 5079265 "BET FN Purchase Price List Ext" extends "Purchase Price L
             field("BET FN Source Type"; Rec."BET FN Source Type")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the source of this price line.';
                 Editable = false;
             }
             field("BET FN Source No"; Rec."BET FN Source No")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the source no. of this price line.';
                 Editable = false;
             }
         }

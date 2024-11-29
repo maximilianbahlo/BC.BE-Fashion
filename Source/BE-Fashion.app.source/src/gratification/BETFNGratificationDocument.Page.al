@@ -25,33 +25,26 @@ page 5079244 "BET FN Gratification Document"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ToolTip = 'Specifies the No.';
                     }
                     field(Description; Rec.Description)
                     {
-                        ToolTip = 'Specifies the Description.';
                     }
                     field("Evaluation Period"; Rec."Evaluation Period")
                     {
-                        ToolTip = 'Specifies the Evaluation Period.';
                         Enabled = false;
                         Visible = false;
                     }
                     field(Status; Rec.Status)
                     {
-                        ToolTip = 'Specifies the Status.';
                     }
                     field("Starting Date"; Rec."Starting Date")
                     {
-                        ToolTip = 'Specifies the Starting Date.';
                     }
                     field("Ending Date"; Rec."Ending Date")
                     {
-                        ToolTip = 'Specifies the Ending Date.';
                     }
                     field("Gratification Type"; Rec."Gratification Type")
                     {
-                        ToolTip = 'Specifies the Gratification Type.';
                         Enabled = false;
                         Visible = false;
                     }
@@ -61,37 +54,30 @@ page 5079244 "BET FN Gratification Document"
                     ShowCaption = false;
                     field("Created by"; Rec."Created by")
                     {
-                        ToolTip = 'Specifies the Created by.';
                         Editable = false;
                     }
                     field("Creation Date"; Rec."Creation Date")
                     {
-                        ToolTip = 'Specifies the Creation Date.';
                         Editable = false;
                     }
                     field("No. Lines"; Rec."No. Lines")
                     {
-                        ToolTip = 'Specifies the No. Lines.';
                     }
                     field("No. with Gratification"; Rec."No. with Gratification")
                     {
-                        ToolTip = 'Specifies the No. with Gratification.';
                         Enabled = false;
                         Visible = false;
                     }
                     field("No. without Gratification"; Rec."No. without Gratification")
                     {
-                        ToolTip = 'Specifies the No. without Gratification.';
                         Enabled = false;
                         Visible = false;
                     }
                     field("Calculated Grat. Amount (LCY)"; Rec."Calculated Grat. Amount (LCY)")
                     {
-                        ToolTip = 'Specifies the Calculated Grat. Amount (LCY).';
                     }
                     field("Create Voucher"; Rec."Create Voucher")
                     {
-                        ToolTip = 'Specifies if Voucher is created.';
                         Enabled = false;
                         Visible = false;
                     }

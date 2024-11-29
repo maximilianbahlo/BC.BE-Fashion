@@ -24,32 +24,25 @@ page 5138670 "BET FN PDM Setup"
                 Caption = 'General';
                 field("Sample Location"; Rec."Sample Location")
                 {
-                    ToolTip = 'Specifies the Sample Location.';
                 }
                 field("Transfer Location Code"; Rec."Transfer Location Code")
                 {
-                    ToolTip = 'Specifies the Transfer Location Code.';
                 }
                 field("Use Style Card"; Rec."Use Style Card")
                 {
-                    ToolTip = 'Specifies the Use Style Card.';
                     Visible = false;
                 }
                 field("Default Item Procedure"; Rec."Default Item Procedure")
                 {
-                    ToolTip = 'Specifies the Default Item Procedure.';
                 }
                 field("Washing Labels Font"; Rec."Washing Labels Font")
                 {
-                    ToolTip = 'Specifies the Washing Labels Font.';
                 }
                 field("Show Details Page"; Rec."Show Details Page")
                 {
-                    ToolTip = 'Specifies the Show Details Page.';
                 }
                 field("Admeas. Scale Tolerance Factor"; Rec."Admeas. Scale Tolerance Factor")
                 {
-                    ToolTip = 'Specifies the Admeas. Scale Tolerance Factor.';
                 }
             }
             group(Numbering)
@@ -57,31 +50,24 @@ page 5138670 "BET FN PDM Setup"
                 Caption = 'Numbering';
                 field(Calculations; Rec.Calculations)
                 {
-                    ToolTip = 'Specifies the Calculations.';
                 }
                 field("Sample Orders"; Rec."Sample Orders")
                 {
-                    ToolTip = 'Specifies the Sample Orders.';
                 }
                 field(Collections; Rec.Collections)
                 {
-                    ToolTip = 'Specifies the Collections.';
                 }
                 field("Production BOM Template"; Rec."Production BOM Template")
                 {
-                    ToolTip = 'Specifies the Production BOM Template.';
                 }
                 field(Ingredients; Rec.Ingredients)
                 {
-                    ToolTip = 'Specifies the Ingredients.';
                 }
                 field("Admeasurement Scale Nos."; Rec."Admeasurement Scale Nos.")
                 {
-                    ToolTip = 'Specifies the Admeasurement Scale number-series.';
                 }
                 field("Prod. Admeasurement Scale Nos."; Rec."Prod. Admeasurement Scale Nos.")
                 {
-                    ToolTip = 'Specifies the Prod. Admeasurement Scale number-series.';
                 }
             }
             group(Path)
@@ -92,7 +78,6 @@ page 5138670 "BET FN PDM Setup"
                     Caption = 'Photos';
                     field("Photo Path"; Rec."Photo Path")
                     {
-                        ToolTip = 'Specifies the Photo Path.';
                     }
                 }
             }

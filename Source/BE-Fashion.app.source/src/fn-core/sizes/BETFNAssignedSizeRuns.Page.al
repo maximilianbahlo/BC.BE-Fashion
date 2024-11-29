@@ -23,14 +23,11 @@ page 5079206 "BET FN Assigned Size Runs"
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
-
                     trigger OnValidate()
                     begin
                         CurrPage.Update();    //beterna MTH 31.05.18
@@ -44,11 +41,9 @@ page 5079206 "BET FN Assigned Size Runs"
                 }
                 field("Size Run Group"; Rec."Size Run Group")
                 {
-                    ToolTip = 'Specifies the Size Run Group.';
                 }
                 field("Size Run Group Sequence"; Rec."Size Run Group Sequence")
                 {
-                    ToolTip = 'Specifies the Size Run Group Sequence.';
                 }
             }
         }

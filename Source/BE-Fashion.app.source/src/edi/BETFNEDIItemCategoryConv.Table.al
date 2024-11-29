@@ -22,26 +22,30 @@ table 5079443 "BET FN EDI Item Category Conv"
         {
             Caption = 'Vendor No. internal';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the internal Vendor No.';
         }
         field(20; "Vendor Item Category Code"; Code[35])
         {
             Caption = 'Vendor Item Category Code';
             Description = '10 -> 35 USC 02.10.13';
+            ToolTip = 'Specifies the Vendor Item Category Code.';
         }
         field(21; "BTE Item Category Code"; Code[10])
         {
             Caption = 'BTE Item Category Code';
+            ToolTip = 'Specifies the BTE Item Category Code.';
         }
         field(22; "MODA Item Category Code"; Code[10])
         {
             Caption = 'DTB Item Category Code';
+            ToolTip = 'Specifies the MODA Item Category Code.';
         }
         field(30; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
-
+            ToolTip = 'Specifies the Item Category Code.';
             trigger OnValidate()
             begin
                 // beterna CLI 09.12.2018...
@@ -53,6 +57,7 @@ table 5079443 "BET FN EDI Item Category Conv"
         field(31; "BTE Item Category Text"; Text[50])
         {
             Caption = 'BTE Item Category Text';
+            ToolTip = 'Specifies the BTE Item Category Text.';
         }
         field(32; "BTE Standard Item Category"; Boolean)
         {
@@ -65,6 +70,7 @@ table 5079443 "BET FN EDI Item Category Conv"
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Vendor Name.';
         }
         field(321; "Creation Date"; Date)
         {

@@ -23,19 +23,15 @@ page 5407750 "BET FN EDI Partner List"
             {
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("No. of Vendors Assigned"; Rec."No. of Vendors Assigned")
                 {
-                    ToolTip = 'Specifies the number of Vendors Assigned.';
                 }
                 field("No. of Customer Assigned"; Rec."No. of Customer Assigned")
                 {
-                    ToolTip = 'Specifies the number of Customer Assigned.';
                 }
                 field("Process Type IN PRICAT"; Rec."Process Type IN PRICAT")
                 {
@@ -55,11 +51,9 @@ page 5407750 "BET FN EDI Partner List"
                 }
                 field("Message Sender Type"; Rec."Message Sender Type")
                 {
-                    ToolTip = 'Specifies the Message Sender Type.';
                 }
                 field("Message Sender"; Rec."Message Sender")
                 {
-                    ToolTip = 'Specifies the Message Sender.';
                 }
             }
         }

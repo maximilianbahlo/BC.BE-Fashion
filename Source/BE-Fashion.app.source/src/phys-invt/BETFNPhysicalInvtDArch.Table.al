@@ -23,43 +23,51 @@ table 5407532 "BET FN Physical Invt D Arch"
         {
             Caption = 'Location Code';
             NotBlank = true;
+            ToolTip = 'Specifies the Location Code.';
         }
         field(2; "Region Code"; Code[10])
         {
             Caption = 'Region Code';
             Editable = false;
+            ToolTip = 'Specifies the Region Code.';
         }
         field(4; "Phys. Inventory Date"; Date)
         {
             Caption = 'Phys. Inventory Date';
             NotBlank = true;
+            ToolTip = 'Specifies the Phys. Inventory Date.';
         }
         field(5; "Phys. Inventory Date Precision"; Option)
         {
             Caption = 'Phys. Inventory Date Precision';
             OptionCaption = ' ,Morning,Evening';
             OptionMembers = " ",Morning,Evening;
+            ToolTip = 'Specifies the Phys. Inventory Date Precision.';
         }
         field(6; "Phys. Inventory Type"; Option)
         {
             Caption = 'Phys. Inventory Type';
             OptionCaption = 'Phys. Inventory,Inventory Adjustment';
             OptionMembers = "Phys. Inventory","Inventory Adjustment";
+            ToolTip = 'Specifies the Phys. Inventory Type.';
         }
         field(7; "Phys. Inventory Posted"; Boolean)
         {
             Caption = 'Phys. Inventory Posted';
             Editable = false;
+            ToolTip = 'Specifies the Phys. Inventory Posted.';
         }
         field(10; "Journal Template Name"; Code[10])
         {
             Caption = 'Journal Template Name';
             Editable = false;
+            ToolTip = 'Specifies the Journal Template Name.';
         }
         field(11; "Journal Batch Name"; Code[10])
         {
             Caption = 'Journal Batch Name';
             Editable = false;
+            ToolTip = 'Specifies the Journal Batch Name.';
         }
         field(12; "Journal Created"; Boolean)
         {
@@ -72,11 +80,13 @@ table 5407532 "BET FN Physical Invt D Arch"
         field(14; Brand; Code[10])
         {
             Caption = 'Brand Code';
+            ToolTip = 'Specifies the Brand.';
         }
         field(15; "Document No."; Code[20])
         {
             Caption = 'Document No.';
             Editable = false;
+            ToolTip = 'Specifies the Document No.';
         }
         field(16; "No. Series"; Code[10])
         {
@@ -109,6 +119,7 @@ table 5407532 "BET FN Physical Invt D Arch"
             Caption = 'Posted Document No.';
             Description = 'BEDAV SF 22.04.15';
             Editable = false;
+            ToolTip = 'Specifies the Posted Document No.';
         }
         field(50; "Purchasing Area Filter"; Code[250])
         {
@@ -142,6 +153,7 @@ table 5407532 "BET FN Physical Invt D Arch"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Expected Qty.';
         }
         field(101; "Qty. Actual"; Decimal)
         {
@@ -155,6 +167,7 @@ table 5407532 "BET FN Physical Invt D Arch"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Quantity Actual.';
         }
         field(102; "Phys. Inventory Loss (Sales)"; Decimal)
         {

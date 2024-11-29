@@ -30,6 +30,7 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
             Caption = 'Amount (LCY)';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Amount (LCY).';
         }
         field(5079203; "BET FN Amount"; Decimal)
         {
@@ -39,6 +40,7 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
             Caption = 'Amount';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Amount.';
         }
         field(5079228; "BET FN Vendor Invoice No"; Code[35])
         {
@@ -49,6 +51,7 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
         {
             DataClassification = CustomerContent;
             Caption = 'Whse. Receipt No.';
+            ToolTip = 'Specifies the Whse. Receipt No.';
         }
         field(5079231; "BET FN Direct Order"; Boolean)
         {
@@ -217,11 +220,13 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
             DataClassification = CustomerContent;
             Caption = 'Received Not Invoiced';
             Editable = false;
+            ToolTip = 'Specifies if the line is received but not invoiced.';
         }
         field(5079483; "BET FN Pick To Invoice"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Pick To Invoice';
+            ToolTip = 'Specifies if document is selected for the invoice.';
         }
         field(5079484; "BET FN Quantity Rcd Not Invd"; Decimal)
         {
@@ -232,6 +237,7 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Quantity that is received but not invoiced.';
         }
         field(5079485; "BET FN Quantity In Invoice"; Decimal)
         {
@@ -242,6 +248,7 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the quantity that is alreade contained in an invoice.';
         }
         field(5079490; "BET FN Payment Terms Desc"; Text[100])
         {
@@ -250,6 +257,7 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
             Caption = 'Payment Terms Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Terms Description.';
         }
         field(5079491; "BET FN Shipment Method Desc"; Text[100])
         {
@@ -257,6 +265,7 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
             Caption = 'Shipment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Shipment Method Description.';
         }
         field(5079492; "BET FN Payment Method Desc"; Text[100])
         {
@@ -265,6 +274,7 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
             Caption = 'Payment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Method Description.';
         }
         field(5079493; "BET FN Source Type"; Integer)
         {

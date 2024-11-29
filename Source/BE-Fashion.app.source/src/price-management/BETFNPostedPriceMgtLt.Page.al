@@ -24,27 +24,21 @@ page 5232621 "BET FN Posted Price Mgt Lt"
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description';
                 }
                 field("Reduction Date"; Rec."Reduction Date")
                 {
-                    ToolTip = 'Specifies the Reduction Date.';
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
-                    ToolTip = 'Specifies the Posting Date.';
                 }
                 field("Reduction Amount"; Rec."Reduction Amount")
                 {
-                    ToolTip = 'Specifies the Reduction Amount.';
                 }
                 field("Inventory Sales Value"; Rec."Inventory Sales Value")
                 {
-                    ToolTip = 'Specifies the sales value of the inventory.';
                 }
             }
         }

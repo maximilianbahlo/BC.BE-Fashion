@@ -24,13 +24,11 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
             field("BET FN Substitute Order"; Rec."BET FN Substitute Order")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the sales order is a Substitute Order.';
             }
             #region [distribution]
             field("BET FN Attached To Blk Ord No"; Rec."BET FN Attached To Blk Ord No")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Doument No. of the Block Order where this Sales Order is attached to.';
             }
             #endregion [distribution]
         }
@@ -40,7 +38,6 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
             field("BET FN Order Season"; Rec."BET FN Order Season")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Order Season.';
             }
             field("BET FN Order Type Variable"; Rec."BET FN Order Type Variable")
             {
@@ -59,7 +56,6 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
             field("BET FN Agent No"; Rec."BET FN Agent No")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Agent No.';
             }
         }
 
@@ -68,24 +64,20 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
             field("BET FN Order Quantity"; Rec."BET FN Order Quantity")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Order Quantity.';
             }
             field("BET FN Outstanding Order Qty"; Rec."BET FN Outstanding Order Qty")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Outstanding Order Quantity.';
             }
             field("BET FN Net Outstanding Ord Amt"; Rec."BET FN Net Outstanding Ord Amt")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Net Outstanding Order Amount.';
                 BlankZero = true;
             }
             #region [distribution]
             field("BET FN Block Order"; Rec."BET FN Block Order")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the sales order is a Block Order.';
             }
             #endregion [distribution]
         }
@@ -104,7 +96,6 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
             field("BET FN Collective Delivery"; Rec."BET FN Collective Delivery")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if Collective Delivery is used.';
             }
         }
 

@@ -21,17 +21,20 @@ table 5079313 "BET FN Availability Matrix Ln"
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(2; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(3; Colour; Code[35])
         {
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(4; "Line Type"; Option)
         {
@@ -42,6 +45,7 @@ table 5079313 "BET FN Availability Matrix Ln"
         field(5; Date; Date)
         {
             Caption = 'Date';
+            ToolTip = 'Specifies the Date.';
         }
         field(6; "Line No."; Integer)
         {
@@ -52,11 +56,13 @@ table 5079313 "BET FN Availability Matrix Ln"
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
+            ToolTip = 'Specifies the Item Category Code.';
         }
         field(8; Location; Code[10])
         {
             Caption = 'Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Location.';
         }
         field(9; "Item Description"; Text[100])
         {
@@ -65,6 +71,7 @@ table 5079313 "BET FN Availability Matrix Ln"
         field(10; Text; Text[50])
         {
             Caption = 'Text';
+            ToolTip = 'Specifies the Text.';
         }
         field(12; "Document No."; Code[20])
         {
@@ -73,10 +80,12 @@ table 5079313 "BET FN Availability Matrix Ln"
         field(13; "Creation Date"; Date)
         {
             Caption = 'Creation Date';
+            ToolTip = 'Specifies the Creation Date.';
         }
         field(14; "Creation Time"; Time)
         {
             Caption = 'Creation Time';
+            ToolTip = 'Specifies the Creation Time.';
         }
         field(15; "Last Colour Season"; Code[10])
         {
@@ -90,10 +99,12 @@ table 5079313 "BET FN Availability Matrix Ln"
         field(17; Description; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(18; "Description 2"; Text[50])
         {
             Caption = 'Description 2';
+            ToolTip = 'Specifies the Description 2.';
         }
         field(19; "Line Modified"; Boolean)
         {
@@ -102,6 +113,7 @@ table 5079313 "BET FN Availability Matrix Ln"
         field(20; "Description 3"; Text[80])
         {
             Caption = 'Description 3';
+            ToolTip = 'Specifies the Description 3.';
         }
         field(21; "Main Waregroup Description"; Text[30])
         {
@@ -110,6 +122,7 @@ table 5079313 "BET FN Availability Matrix Ln"
             Caption = 'Main Waregroup Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Main Waregroup Description.';
         }
         field(22; "Item Category Description"; Text[100])
         {
@@ -118,12 +131,14 @@ table 5079313 "BET FN Availability Matrix Ln"
             Caption = 'Item Category Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Category Description.';
         }
         field(23; "Main Waregroup"; Code[10])
         {
             Caption = 'Main Waregroup';
             Editable = false;
             TableRelation = "BET FN Main Waregroup";
+            ToolTip = 'Specifies the Main Waregroup.';
         }
         field(24; Negative; Boolean)
         {
@@ -134,6 +149,7 @@ table 5079313 "BET FN Availability Matrix Ln"
             BlankZero = true;
             Caption = 'Amount Total';
             DecimalPlaces = 2 : 2;
+            ToolTip = 'Specifies the Amount Total.';
         }
         field(26; Plan; Boolean)
         {
@@ -144,17 +160,20 @@ table 5079313 "BET FN Availability Matrix Ln"
             AutoFormatType = 2;
             BlankZero = true;
             Caption = 'Unit Price';
+            ToolTip = 'Specifies the Unit Price.';
         }
         field(28; "Suggested retail price"; Decimal)
         {
             BlankZero = true;
             Caption = 'Suggested retail price';
+            ToolTip = 'Specifies the Suggested retail price.';
         }
         field(29; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
             Description = 'BEDAV LT 20.04.15';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No. 2.';
         }
         field(53; "Assigned Sales Line No."; Integer)
         {
@@ -171,6 +190,7 @@ table 5079313 "BET FN Availability Matrix Ln"
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 3;
             Editable = false;
+            ToolTip = 'Specifies the Total Quantity.';
         }
         field(92; Amount; Decimal)
         {
@@ -203,170 +223,212 @@ table 5079313 "BET FN Availability Matrix Ln"
         field(200; "Field 1"; Code[10])
         {
             Caption = 'Size 1';
+            ToolTip = 'Specifies the Field 1.';
         }
         field(201; "Field 2"; Code[10])
         {
             Caption = 'Size 2';
+            ToolTip = 'Specifies the Field 2.';
         }
         field(202; "Field 3"; Code[10])
         {
             Caption = 'Size 3';
+            ToolTip = 'Specifies the Field 3.';
         }
         field(203; "Field 4"; Code[10])
         {
             Caption = 'Size 4';
+            ToolTip = 'Specifies the Field 4.';
         }
         field(204; "Field 5"; Code[10])
         {
             Caption = 'Size 5';
+            ToolTip = 'Specifies the Field 5.';
         }
         field(205; "Field 6"; Code[10])
         {
             Caption = 'Size 6';
+            ToolTip = 'Specifies the Field 6.';
         }
         field(206; "Field 7"; Code[10])
         {
             Caption = 'Size 7';
+            ToolTip = 'Specifies the Field 7.';
         }
         field(207; "Field 8"; Code[10])
         {
             Caption = 'Size 8';
+            ToolTip = 'Specifies the Field 8.';
         }
         field(208; "Field 9"; Code[10])
         {
             Caption = 'Size 9';
+            ToolTip = 'Specifies the Field 9.';
         }
         field(209; "Field 10"; Code[10])
         {
             Caption = 'Size 10';
+            ToolTip = 'Specifies the Field 10.';
         }
         field(210; "Field 11"; Code[10])
         {
             Caption = 'Size 11';
+            ToolTip = 'Specifies the Field 11.';
         }
         field(211; "Field 12"; Code[10])
         {
             Caption = 'Size 12';
+            ToolTip = 'Specifies the Field 12.';
         }
         field(212; "Field 13"; Code[10])
         {
             Caption = 'Size 13';
+            ToolTip = 'Specifies the Field 13.';
         }
         field(213; "Field 14"; Code[10])
         {
             Caption = 'Size 14';
+            ToolTip = 'Specifies the Field 14.';
         }
         field(214; "Field 15"; Code[10])
         {
             Caption = 'Size 15';
+            ToolTip = 'Specifies the Field 15.';
         }
         field(215; "Field 16"; Code[10])
         {
             Caption = 'Size 16';
+            ToolTip = 'Specifies the Field 16.';
         }
         field(216; "Field 17"; Code[10])
         {
             Caption = 'Size 17';
+            ToolTip = 'Specifies the Field 17.';
         }
         field(217; "Field 18"; Code[10])
         {
             Caption = 'Size 18';
+            ToolTip = 'Specifies the Field 18.';
         }
         field(218; "Field 19"; Code[10])
         {
             Caption = 'Size 19';
+            ToolTip = 'Specifies the Field 19.';
         }
         field(219; "Field 20"; Code[10])
         {
             Caption = 'Size 20';
+            ToolTip = 'Specifies the Field 20.';
         }
         field(220; "Field 21"; Code[10])
         {
             Caption = 'Size 21';
+            ToolTip = 'Specifies the Field 21.';
         }
         field(221; "Field 22"; Code[10])
         {
             Caption = 'Size 22';
+            ToolTip = 'Specifies the Field 22.';
         }
         field(222; "Field 23"; Code[10])
         {
             Caption = 'Size 23';
+            ToolTip = 'Specifies the Field 23.';
         }
         field(223; "Field 24"; Code[10])
         {
             Caption = 'Size 24';
+            ToolTip = 'Specifies the Field 24.';
         }
         field(224; "Field 25"; Code[10])
         {
             Caption = 'Size 25';
+            ToolTip = 'Specifies the Field 25.';
         }
         field(225; "Field 26"; Code[10])
         {
             Caption = 'Size 26';
+            ToolTip = 'Specifies the Field 26.';
         }
         field(226; "Field 27"; Code[10])
         {
             Caption = 'Size 27';
+            ToolTip = 'Specifies the Field 27.';
         }
         field(227; "Field 28"; Code[10])
         {
             Caption = 'Size 28';
+            ToolTip = 'Specifies the Field 28.';
         }
         field(228; "Field 29"; Code[10])
         {
             Caption = 'Size 29';
+            ToolTip = 'Specifies the Field 29.';
         }
         field(229; "Field 30"; Code[10])
         {
             Caption = 'Size 30';
+            ToolTip = 'Specifies the Field 30.';
         }
         field(230; "Field 31"; Code[10])
         {
             Caption = 'Size 31';
+            ToolTip = 'Specifies the Field 31.';
         }
         field(231; "Field 32"; Code[10])
         {
             Caption = 'Size 32';
+            ToolTip = 'Specifies the Field 32.';
         }
         field(232; "Field 33"; Code[10])
         {
             Caption = 'Size 33';
+            ToolTip = 'Specifies the Field 33.';
         }
         field(233; "Field 34"; Code[10])
         {
             Caption = 'Size 34';
+            ToolTip = 'Specifies the Field 34.';
         }
         field(234; "Field 35"; Code[10])
         {
             Caption = 'Size 35';
+            ToolTip = 'Specifies the Field 35.';
         }
         field(235; "Field 36"; Code[10])
         {
             Caption = 'Size 36';
+            ToolTip = 'Specifies the Field 36.';
         }
         field(236; "Field 37"; Code[10])
         {
             Caption = 'Size 37';
+            ToolTip = 'Specifies the Field 37.';
         }
         field(237; "Field 38"; Code[10])
         {
             Caption = 'Size 38';
+            ToolTip = 'Specifies the Field 38.';
         }
         field(238; "Field 39"; Code[10])
         {
             Caption = 'Size 39';
+            ToolTip = 'Specifies the Field 39.';
         }
         field(239; "Field 40"; Code[10])
         {
             Caption = 'Size 40';
+            ToolTip = 'Specifies the Field 40.';
         }
         field(330; "Start Date"; Date)
         {
             Caption = 'Da Data';
+            ToolTip = 'Specifies the Start Date.';
         }
         field(331; "End Date"; Date)
         {
             Caption = 'A Data';
+            ToolTip = 'Specifies the End Date.';
         }
         field(332; "No Values"; Boolean)
         {

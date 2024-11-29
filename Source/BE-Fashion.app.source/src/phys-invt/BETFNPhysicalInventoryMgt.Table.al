@@ -24,7 +24,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
             Caption = 'Location Code';
             NotBlank = true;
             TableRelation = Location;
-
+            ToolTip = 'Specifies the Location Code.';
             trigger OnValidate()
             var
                 Location_LT: Record Location;
@@ -50,7 +50,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
         {
             Caption = 'Phys. Inventory Date';
             NotBlank = true;
-
+            ToolTip = 'Specifies the Physical Inventory Date.';
             trigger OnValidate()
             begin
                 TestField("Phys. Inventory Posted", false);
@@ -61,7 +61,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
             Caption = 'Phys. Inventory Date Precision';
             OptionCaption = ' ,Morning,Evening';
             OptionMembers = " ",Morning,Evening;
-
+            ToolTip = 'Specifies the Phys. Inventory Date Precision.';
             trigger OnValidate()
             begin
                 TestField("Phys. Inventory Posted", false);
@@ -72,7 +72,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
             Caption = 'Phys. Inventory Type';
             OptionCaption = 'Phys. Inventory,Inventory Adjustment';
             OptionMembers = "Phys. Inventory","Inventory Adjustment";
-
+            ToolTip = 'Specifies the Phys. Inventory Type.';
             trigger OnValidate()
             begin
                 TestField("Phys. Inventory Posted", false);
@@ -82,6 +82,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
         {
             Caption = 'Phys. Inventory Posted';
             Editable = false;
+            ToolTip = 'Specifies if the Phys. Inventory is Posted.';
         }
         field(9; "Phys. Inventory Expected"; Decimal)
         {
@@ -126,7 +127,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
         {
             Caption = 'Journal Created';
             Editable = false;
-
+            ToolTip = 'Specifies if the Journal was created.';
             trigger OnValidate()
             begin
                 TestField("Phys. Inventory Posted", false);
@@ -135,7 +136,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
         field(13; "Phys. Inventory Date Confirmed"; Boolean)
         {
             Caption = 'Phys. Inventory Date Confirmed';
-
+            ToolTip = 'Specifies if the Phys. Inventory Date is confirmed.';
             trigger OnValidate()
             begin
                 TestField("Phys. Inventory Posted", false);
@@ -163,7 +164,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
         {
             Caption = 'Document No.';
             Description = '10 -> 20';
-
+            ToolTip = 'Specifies the Document No.';
             trigger OnValidate()
             begin
                 TestField("Phys. Inventory Posted", false);
@@ -236,7 +237,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
         field(23; "Phys. Inventory Checked"; Boolean)
         {
             Caption = 'Phys. Inventory Checked';
-
+            ToolTip = 'Specifies if the Phys. Inventory is checked.';
             trigger OnValidate()
             var
                 ConfirmManagement: Codeunit "Confirm Management";
@@ -452,6 +453,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
             Description = 'BEDAV bg LT 06.02.15';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies if unfinished recordings are existing.';
         }
     }
 

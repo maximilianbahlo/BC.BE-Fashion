@@ -25,30 +25,25 @@ page 5138644 "BET FN Planning Document Lvls"
                 ShowCaption = false;
                 field("Planning Document Level Index"; Rec."Planning Document Level Index")
                 {
-                    ToolTip = 'Specifies the Planning Document Level Index.';
                     Caption = 'Level';
                     Editable = false;
                 }
                 field("Index Code"; Rec."Index Code")
                 {
-                    ToolTip = 'Specifies the Index Code.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Index Description"; Rec."Index Description")
                 {
-                    ToolTip = 'Specifies the Index Description.';
                     Editable = false;
                 }
                 field("Index Table No."; Rec."Index Table No.")
                 {
-                    ToolTip = 'Specifies the Index Table No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("No. of Source-Records"; Rec."No. of Source-Records")
                 {
-                    ToolTip = 'Specifies the number of Source-Records.';
                     Editable = false;
 
                     trigger OnDrillDown()
@@ -64,7 +59,6 @@ page 5138644 "BET FN Planning Document Lvls"
                 }
                 field("Activate Date Level"; Rec."Activate Date Level")
                 {
-                    ToolTip = 'Specifies the Activate Date Level.';
                     Editable = FunctionEnable_G;
 
                     trigger OnValidate()
@@ -99,14 +93,12 @@ page 5138644 "BET FN Planning Document Lvls"
                 }
                 field("No. of Records"; Rec."No. of Records")
                 {
-                    ToolTip = 'Specifies the number of Records.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = WarningStyle_G;
                 }
                 field("No. of Records on Date Level"; Rec."No. of Records on Date Level")
                 {
-                    ToolTip = 'Specifies the number of Records on Date Level.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = WarningStyleDate_G;

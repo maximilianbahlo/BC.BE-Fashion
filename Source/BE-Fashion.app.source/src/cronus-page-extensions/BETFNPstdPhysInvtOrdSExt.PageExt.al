@@ -11,7 +11,6 @@ pageextension 5407734 "BET FN Pstd Phys Invt OrdS Ext" extends "Posted Phys. Inv
             field("BET FN No 2"; Rec."BET FN No 2")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the No. 2.';
             }
         }
     }

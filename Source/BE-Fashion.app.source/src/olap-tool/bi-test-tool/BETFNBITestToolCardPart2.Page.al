@@ -27,14 +27,12 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                             Caption = 'NAV Inventory Quantity';
                             Style = Unfavorable;
                             StyleExpr = ErrorInvtQuantity;
-                            ToolTip = 'Specifies the value of the NAV Inventory Quantity field.';
                         }
                         field("BI Inventory Quantity"; Rec."BI Inventory Quantity")
                         {
                             Caption = 'BI Inventory Quantity';
                             Style = Unfavorable;
                             StyleExpr = ErrorInvtQuantity;
-                            ToolTip = 'Specifies the value of the BI Inventory Quantity field.';
                         }
                     }
                     group("Value EP")
@@ -45,14 +43,12 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                             Caption = 'NAV Inventory Cost Amount';
                             Style = Unfavorable;
                             StyleExpr = ErrorInvtCostAmount;
-                            ToolTip = 'Specifies the value of the NAV Inventory Cost Amount field.';
                         }
                         field("BI Inventory Cost Amount"; Rec."BI Inventory Cost Amount")
                         {
                             Caption = 'BI Inventory Cost Amount';
                             Style = Unfavorable;
                             StyleExpr = ErrorInvtCostAmount;
-                            ToolTip = 'Specifies the value of the BI Inventory Cost Amount field.';
                         }
                     }
                     group("Value VK")
@@ -63,14 +59,12 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                             Caption = 'NAV Inventory Gross Value';
                             Style = Unfavorable;
                             StyleExpr = ErrorInvtGrossValue;
-                            ToolTip = 'Specifies the value of the NAV Inventory Gross Value field.';
                         }
                         field("BI Inventory Gross Amount"; Rec."BI Inventory Gross Amount")
                         {
                             Caption = 'BI Inventory Gross Value';
                             Style = Unfavorable;
                             StyleExpr = ErrorInvtGrossValue;
-                            ToolTip = 'Specifies the value of the BI Inventory Gross Value field.';
                         }
                     }
                     group(Span)
@@ -81,14 +75,12 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                             Caption = 'NAV Inventory Margin Sale';
                             Style = Unfavorable;
                             StyleExpr = ErrorInvtMargin;
-                            ToolTip = 'Specifies the value of the NAV Inventory Margin Sale field.';
                         }
                         field("BI Inventory Margin Sale"; Rec."BI Inventory Margin Sale")
                         {
                             Caption = 'BI Inventory Margin Sale';
                             Style = Unfavorable;
                             StyleExpr = ErrorInvtMargin;
-                            ToolTip = 'Specifies the value of the BI Inventory Margin Sale field.';
                         }
                     }
                 }
@@ -107,14 +99,12 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                             Caption = 'NAV Order Quantity';
                             Style = Unfavorable;
                             StyleExpr = ErrorOrderQuantity;
-                            ToolTip = 'Specifies the value of the NAV Order Quantity field.';
                         }
                         field("BI Order Quantity"; Rec."BI Order Quantity")
                         {
                             Caption = 'BI Order Quantity';
                             Style = Unfavorable;
                             StyleExpr = ErrorOrderQuantity;
-                            ToolTip = 'Specifies the value of the BI Order Quantity field.';
                         }
                     }
                     group(Control5079240)
@@ -125,14 +115,12 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                             Caption = 'NAV Order Cost Amount';
                             Style = Unfavorable;
                             StyleExpr = ErrorOrderCostAmount;
-                            ToolTip = 'Specifies the value of the NAV Order Cost Amount field.';
                         }
                         field("BI Order Cost Amount"; Rec."BI Order Cost Amount")
                         {
                             Caption = 'BI Order Cost Amount';
                             Style = Unfavorable;
                             StyleExpr = ErrorOrderCostAmount;
-                            ToolTip = 'Specifies the value of the BI Order Cost Amount field.';
                         }
                     }
                     group(Control5079241)
@@ -143,14 +131,12 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                             Caption = 'NAV Order Gross Value';
                             Style = Unfavorable;
                             StyleExpr = ErrorOrderGrossValue;
-                            ToolTip = 'Specifies the value of the NAV Order Gross Value field.';
                         }
                         field("BI Order Gross Amount"; Rec."BI Order Gross Amount")
                         {
                             Caption = 'BI Order Gross Value';
                             Style = Unfavorable;
                             StyleExpr = ErrorOrderGrossValue;
-                            ToolTip = 'Specifies the value of the BI Order Gross Value field.';
                         }
                     }
                     group(Control5079242)
@@ -161,14 +147,12 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                             Caption = 'NAV Order Margin Sale';
                             Style = Unfavorable;
                             StyleExpr = ErrorOrderMargin;
-                            ToolTip = 'Specifies the value of the NAV Order Margin Sale field.';
                         }
                         field("BI Order Margin Sale"; Rec."BI Order Margin Sale")
                         {
                             Caption = 'BI Order Margin Sale';
                             Style = Unfavorable;
                             StyleExpr = ErrorOrderMargin;
-                            ToolTip = 'Specifies the value of the BI Order Margin Sale field.';
                         }
                     }
                 }
@@ -187,14 +171,12 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                             Caption = 'NAV Disc Amt Gross Incl Deduce';
                             Style = Unfavorable;
                             StyleExpr = ErrorDiscAmtGrossInclDeduce;
-                            ToolTip = 'Specifies the value of the NAV Disc Amt Gross Incl Deduce field.';
                         }
                         field("BI Disc Amt Gross Incl Deduce"; Rec."BI Disc Amt Gross Incl Deduce")
                         {
                             Caption = 'BI Disc Amt Gross Incl Deduce';
                             Style = Unfavorable;
                             StyleExpr = ErrorDiscAmtGrossInclDeduce;
-                            ToolTip = 'Specifies the value of the BI Disc Amt Gross Incl Deduce field.';
                         }
                     }
                     group("Copies % to Sale Value VK")
@@ -205,14 +187,12 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                             Caption = 'NAV Deducer Amt Expected Rate';
                             Style = Unfavorable;
                             StyleExpr = ErrorDeducerAmtExpectedRate;
-                            ToolTip = 'Specifies the value of the NAV Deducer Amt Expected Rate field.';
                         }
                         field("BI Deducer Amt Expected Rate"; Rec."BI Deducer Amt Expected Rate")
                         {
                             Caption = 'BI Deducer Amt Expected Rate';
                             Style = Unfavorable;
                             StyleExpr = ErrorDeducerAmtExpectedRate;
-                            ToolTip = 'Specifies the value of the BI Deducer Amt Expected Rate field.';
                         }
                     }
                     group("Discount % to Sale Value VK")
@@ -223,14 +203,12 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                             Caption = 'NAV Disc Amt Gross Rate';
                             Style = Unfavorable;
                             StyleExpr = ErrorDiscAmtGrossRate;
-                            ToolTip = 'Specifies the value of the NAV Disc Amt Gross Rate field.';
                         }
                         field("BI Disc Amt Gross Rate"; Rec."BI Disc Amt Gross Rate")
                         {
                             Caption = 'BI Disc Amt Gross Rate';
                             Style = Unfavorable;
                             StyleExpr = ErrorDiscAmtGrossRate;
-                            ToolTip = 'Specifies the value of the BI Disc Amt Gross Rate field.';
                         }
                     }
                     group("Gross Profit")
@@ -241,14 +219,12 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                             Caption = 'NAV Gross Profit';
                             Style = Unfavorable;
                             StyleExpr = ErrorGrossProfit;
-                            ToolTip = 'Specifies the value of the NAV Gross Profit field.';
                         }
                         field("BI Sale Gross Profit"; Rec."BI Sale Gross Profit")
                         {
                             Caption = 'BI Gross Profit';
                             Style = Unfavorable;
                             StyleExpr = ErrorGrossProfit;
-                            ToolTip = 'Specifies the value of the BI Gross Profit field.';
                         }
                     }
                     group(AVQ)
@@ -257,12 +233,10 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                         field("NAV Sale Rate Cost Amount"; Rec."NAV Sale Rate Cost Amount")
                         {
                             Caption = 'NAV Gross Profit Rate';
-                            ToolTip = 'Specifies the value of the NAV Gross Profit Rate field.';
                         }
                         field("BI Sale Rate Cost Amount"; Rec."BI Sale Rate Cost Amount")
                         {
                             Caption = 'BI Gross Profit Rate';
-                            ToolTip = 'Specifies the value of the BI Gross Profit Rate field.';
                         }
                     }
                     group(LUG)
@@ -271,12 +245,10 @@ page 5407616 "BET FN BI Test Tool CardPart 2"
                         field("NAV LUG"; Rec."NAV LUG")
                         {
                             Caption = 'NAV LUG';
-                            ToolTip = 'Specifies the value of the NAV LUG field.';
                         }
                         field("BI LUG"; Rec."BI LUG")
                         {
                             Caption = 'BI LUG';
-                            ToolTip = 'Specifies the value of the BI LUG field.';
                         }
                     }
                 }

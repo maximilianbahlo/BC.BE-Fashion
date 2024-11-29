@@ -15,6 +15,7 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
             Caption = 'Process Type';
             OptionCaption = ' ,Stacking,Whse. Replenishment,Transfer,Picking';
             OptionMembers = " ",Stacking,"Whse. Replenishment",Transfer,Pick;
+            ToolTip = 'Specifies the Process Type.';
         }
         field(5232654; "BET FN Transport Medium"; Code[20])
         {
@@ -47,16 +48,19 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
             DataClassification = CustomerContent;
             Caption = 'Whse. Replenishment from Zone';
             TableRelation = Zone.Code where("Location Code" = field("Location Code"));
+            ToolTip = 'Specifies the "Whse. Replenishment from Zone".';
         }
         field(5232690; "BET FN Registering Time"; Time)
         {
             DataClassification = CustomerContent;
             Caption = 'Registering Time';
+            ToolTip = 'Specifies the Registering Time.';
         }
         field(5232691; "BET FN Registering By User"; Code[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Registering by User';
+            ToolTip = 'Specifies the user that has registered the document.';
         }
         field(5407519; "BET FN Total Quantity Outstd"; Decimal)
         {

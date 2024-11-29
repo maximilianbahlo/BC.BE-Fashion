@@ -21,15 +21,18 @@ table 5079222 "BET FN Vendor Oversizes"
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Total";
+            ToolTip = 'Specifies the Size Run.';
         }
         field(3; Size; Code[10])
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(4; "Oversize Charge %"; Decimal)
         {
             Caption = 'Oversize Charge %';
+            ToolTip = 'Specifies the Oversize Charge Percentage.';
         }
     }
 

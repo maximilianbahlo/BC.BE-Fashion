@@ -41,7 +41,6 @@ page 5079217 "BET FN Bundle Card"
                 field(Division; Rec."BET FN Division")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Division.';
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
@@ -56,12 +55,10 @@ page 5079217 "BET FN Bundle Card"
                 field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Ident Numbers Type.';
                 }
                 field(Season; Rec."BET FN Season")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Season.';
                 }
                 field("Search Description"; Rec."Search Description")
                 {
@@ -153,7 +150,6 @@ page 5079217 "BET FN Bundle Card"
                 field("Label Price (LCY)"; Rec."BET FN Label Price LCY")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Label Price (LCY).';
                 }
                 field("Gen. Prod. Posting Group"; Rec."Gen. Prod. Posting Group")
                 {
@@ -230,12 +226,10 @@ page 5079217 "BET FN Bundle Card"
                     field("Purchase Type"; Rec."BET FN Purchase Type")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Purchase Type.';
                     }
                     field("Sales Zone"; Rec."BET FN Sales Zone")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Sales Zone.';
                     }
                 }
                 group(Control230)
@@ -490,71 +484,59 @@ page 5079217 "BET FN Bundle Card"
                 field("Item Type"; Rec."BET FN Item Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Item Type.';
                 }
                 field("Model Status"; Rec."BET FN Model Status")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Model Status.';
                 }
                 field(FDim1; Rec."BET FN FDim1")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Fashion Dimension 1.';
                     CaptionClass = this.DimCaption[1];
                 }
                 field(FDim2; Rec."BET FN FDim2")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Fashion Dimension 2.';
                     CaptionClass = this.DimCaption[2];
                 }
                 field(FDim3; Rec."BET FN FDim3")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Fashion Dimension 3.';
                     CaptionClass = this.DimCaption[3];
                 }
                 field(FDim4; Rec."BET FN FDim4")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Fashion Dimension 4.';
                     CaptionClass = this.DimCaption[4];
                 }
                 field(FDim5; Rec."BET FN FDim5")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Fashion Dimension 5.';
                     CaptionClass = this.DimCaption[5];
                 }
                 field(FDim6; Rec."BET FN FDim6")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Fashion Dimension 6.';
                     CaptionClass = this.DimCaption[6];
                 }
                 field(FDim7; Rec."BET FN FDim7")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Fashion Dimension 7.';
                     CaptionClass = this.DimCaption[7];
                 }
                 field(FDim8; Rec."BET FN FDim8")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Fashion Dimension 8.';
                     CaptionClass = this.DimCaption[8];
                 }
                 field(FDim9; Rec."BET FN FDim9")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Fashion Dimension 9.';
                     CaptionClass = this.DimCaption[9];
                 }
                 field(FDim10; Rec."BET FN FDim10")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Fashion Dimension 10.';
                     CaptionClass = this.DimCaption[10];
                 }
             }

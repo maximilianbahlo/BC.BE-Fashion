@@ -31,27 +31,22 @@ page 5079212 "BET FN Lot Line Subpage"
                 ShowCaption = false;
                 field("Line Type"; Rec."Line Type")
                 {
-                    ToolTip = 'Specifies the Line Type.';
                     Editable = false;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                     Editable = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                     Editable = false;
                 }
                 field(Text; Rec.Text)
                 {
-                    ToolTip = 'Specifies the Text.';
                     Editable = false;
                 }
                 field("Field 1"; Rec."Field 1")
                 {
-                    ToolTip = 'Specifies the Field 1.';
                     CaptionClass = GetCaptionClassValue(1);
                     Editable = Field1Editable;
                     Style = Strong;
@@ -65,7 +60,6 @@ page 5079212 "BET FN Lot Line Subpage"
                 }
                 field("Field 2"; Rec."Field 2")
                 {
-                    ToolTip = 'Specifies the Field 2.';
                     CaptionClass = GetCaptionClassValue(2);
                     Editable = Field2Editable;
                     Style = Strong;
@@ -79,7 +73,6 @@ page 5079212 "BET FN Lot Line Subpage"
                 }
                 field("Field 3"; Rec."Field 3")
                 {
-                    ToolTip = 'Specifies the Field 3.';
                     CaptionClass = GetCaptionClassValue(3);
                     Editable = Field3Editable;
                     Style = Strong;
@@ -93,7 +86,6 @@ page 5079212 "BET FN Lot Line Subpage"
                 }
                 field("Field 4"; Rec."Field 4")
                 {
-                    ToolTip = 'Specifies the Field 4.';
                     CaptionClass = GetCaptionClassValue(4);
                     Editable = Field4Editable;
                     Style = Strong;
@@ -107,7 +99,6 @@ page 5079212 "BET FN Lot Line Subpage"
                 }
                 field("Field 5"; Rec."Field 5")
                 {
-                    ToolTip = 'Specifies the Field 5.';
                     CaptionClass = GetCaptionClassValue(5);
                     Editable = Field5Editable;
                     Style = Strong;
@@ -121,7 +112,6 @@ page 5079212 "BET FN Lot Line Subpage"
                 }
                 field("Field 6"; Rec."Field 6")
                 {
-                    ToolTip = 'Specifies the Field 6.';
                     CaptionClass = GetCaptionClassValue(6);
                     Editable = Field6Editable;
                     Style = Strong;
@@ -135,7 +125,6 @@ page 5079212 "BET FN Lot Line Subpage"
                 }
                 field("Field 7"; Rec."Field 7")
                 {
-                    ToolTip = 'Specifies the Field 7.';
                     CaptionClass = GetCaptionClassValue(7);
                     Editable = Field7Editable;
                     Style = Strong;
@@ -149,7 +138,6 @@ page 5079212 "BET FN Lot Line Subpage"
                 }
                 field("Field 8"; Rec."Field 8")
                 {
-                    ToolTip = 'Specifies the Field 8.';
                     CaptionClass = GetCaptionClassValue(8);
                     Editable = Field8Editable;
                     Style = Strong;
@@ -163,7 +151,6 @@ page 5079212 "BET FN Lot Line Subpage"
                 }
                 field("Field 9"; Rec."Field 9")
                 {
-                    ToolTip = 'Specifies the Field 9.';
                     CaptionClass = GetCaptionClassValue(9);
                     Editable = Field9Editable;
                     Style = Strong;
@@ -177,7 +164,6 @@ page 5079212 "BET FN Lot Line Subpage"
                 }
                 field("Field 10"; Rec."Field 10")
                 {
-                    ToolTip = 'Specifies the Field 10.';
                     CaptionClass = GetCaptionClassValue(10);
                     Editable = Field10Editable;
                     Style = Strong;
@@ -191,7 +177,6 @@ page 5079212 "BET FN Lot Line Subpage"
                 }
                 field("Field 11"; Rec."Field 11")
                 {
-                    ToolTip = 'Specifies the Field 11.';
                     CaptionClass = GetCaptionClassValue(11);
                     Editable = Field11Editable;
                     Style = Strong;
@@ -205,7 +190,6 @@ page 5079212 "BET FN Lot Line Subpage"
                 }
                 field("Field 12"; Rec."Field 12")
                 {
-                    ToolTip = 'Specifies the Field 12.';
                     CaptionClass = GetCaptionClassValue(12);
                     Editable = Field12Editable;
                     Style = Strong;
@@ -219,7 +203,6 @@ page 5079212 "BET FN Lot Line Subpage"
                 }
                 field("Field 13"; Rec."Field 13")
                 {
-                    ToolTip = 'Specifies the Field 13.';
                     CaptionClass = GetCaptionClassValue(13);
                     Editable = Field13Editable;
                     Style = Strong;
@@ -233,7 +216,6 @@ page 5079212 "BET FN Lot Line Subpage"
                 }
                 field("Field 14"; Rec."Field 14")
                 {
-                    ToolTip = 'Specifies the Field 14.';
                     CaptionClass = GetCaptionClassValue(14);
                     Editable = Field14Editable;
                     Style = Strong;
@@ -247,7 +229,6 @@ page 5079212 "BET FN Lot Line Subpage"
                 }
                 field("Field 15"; Rec."Field 15")
                 {
-                    ToolTip = 'Specifies the Field 15.';
                     CaptionClass = GetCaptionClassValue(15);
                     Editable = Field15Editable;
                     Style = Strong;
@@ -261,7 +242,6 @@ page 5079212 "BET FN Lot Line Subpage"
                 }
                 field("Field 16"; Rec."Field 16")
                 {
-                    ToolTip = 'Specifies the Field 16.';
                     CaptionClass = GetCaptionClassValue(16);
                     Editable = Field16Editable;
                     Style = Strong;
@@ -276,7 +256,6 @@ page 5079212 "BET FN Lot Line Subpage"
                 }
                 field("Field 17"; Rec."Field 17")
                 {
-                    ToolTip = 'Specifies the Field 17.';
                     CaptionClass = GetCaptionClassValue(17);
                     Editable = Field17Editable;
                     Style = Strong;
@@ -291,7 +270,6 @@ page 5079212 "BET FN Lot Line Subpage"
                 }
                 field("Field 18"; Rec."Field 18")
                 {
-                    ToolTip = 'Specifies the Field 18.';
                     CaptionClass = GetCaptionClassValue(18);
                     Editable = Field18Editable;
                     Style = Strong;
@@ -306,7 +284,6 @@ page 5079212 "BET FN Lot Line Subpage"
                 }
                 field("Field 19"; Rec."Field 19")
                 {
-                    ToolTip = 'Specifies the Field 19.';
                     CaptionClass = GetCaptionClassValue(19);
                     Editable = Field19Editable;
                     Style = Strong;
@@ -321,7 +298,6 @@ page 5079212 "BET FN Lot Line Subpage"
                 }
                 field("Field 20"; Rec."Field 20")
                 {
-                    ToolTip = 'Specifies the Field 20.';
                     CaptionClass = GetCaptionClassValue(20);
                     Editable = Field20Editable;
                     Style = Strong;
@@ -336,7 +312,6 @@ page 5079212 "BET FN Lot Line Subpage"
                 }
                 field("Total Quantity (Colour,Base)"; Rec."Total Quantity (Colour,Base)")
                 {
-                    ToolTip = 'Specifies the Total Quantity (Colour,Base).';
                     Editable = false;
                 }
             }

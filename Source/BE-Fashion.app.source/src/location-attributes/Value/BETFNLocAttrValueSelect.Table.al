@@ -9,7 +9,7 @@ table 5079271 "BET FN Loc Attr Value Select"
         {
             Caption = 'Attribute Name';
             NotBlank = true;
-
+            ToolTip = 'Specifies the location attribute.';
             trigger OnValidate()
             var
                 LocationAttribute: Record "BET FN Location Attribute";
@@ -24,7 +24,7 @@ table 5079271 "BET FN Loc Attr Value Select"
         field(2; Value; Text[250])
         {
             Caption = 'Value';
-
+            ToolTip = 'Specifies the value of the location attribute.';
             trigger OnValidate()
             var
                 LocationAttribute: Record "BET FN Location Attribute";
@@ -75,6 +75,7 @@ table 5079271 "BET FN Loc Attr Value Select"
         field(9; "Inherited-From Key Value"; Code[20])
         {
             Caption = 'Inherited-From Key Value';
+            ToolTip = 'Specifies the parent location category that the location attributes are inherited from.';
         }
         field(10; "Inheritance Level"; Integer)
         {

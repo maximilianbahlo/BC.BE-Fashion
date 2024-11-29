@@ -26,7 +26,7 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
         {
             Caption = 'Item No.';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the Item No.';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -49,7 +49,7 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
         field(21; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
-
+            ToolTip = 'Specifies the Item No. 2.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;
@@ -82,16 +82,18 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
         field(25; Description; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(26; "Description 2"; Text[50])
         {
             Caption = 'Description 2';
+            ToolTip = 'Specifies the Description 2.';
         }
         field(30; "Variant Code"; Code[10])
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Variant Code.';
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(Rec, FieldNo("Variant Code"));
@@ -101,7 +103,7 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(Rec, FieldNo("Size Run"));
@@ -111,7 +113,7 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(Rec, FieldNo(Size));
@@ -122,7 +124,7 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Colour Code.';
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(Rec, FieldNo("Colour Code"));
@@ -132,31 +134,37 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
         {
             Caption = 'Colour Description';
             Description = 'BEDAV USC 21.10.15 Text30 => Text50';
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(60; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
             TableRelation = Location where("Use As In-Transit" = const(false));
+            ToolTip = 'Specifies the Location Code.';
         }
         field(100; "Source Type"; Integer)
         {
             Caption = 'Source Type';
             Editable = false;
+            ToolTip = 'Specifies the Source Type.';
         }
         field(101; "Source Subtype"; Integer)
         {
             Caption = 'Source Subtype';
             Editable = false;
+            ToolTip = 'Specifies the Source Subtype.';
         }
         field(102; "Source No."; Code[20])
         {
             Caption = 'Source No.';
             Editable = false;
+            ToolTip = 'Specifies the Source No.';
         }
         field(103; "Source Line No."; Integer)
         {
             Caption = 'Source Line No.';
             Editable = false;
+            ToolTip = 'Specifies the Source Line No.';
         }
         field(104; "Source Sub Line No."; Integer)
         {
@@ -167,16 +175,19 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
         {
             Caption = 'Created from User';
             Editable = false;
+            ToolTip = 'Specifies the creating user.';
         }
         field(201; "Created Date"; Date)
         {
             Caption = 'Created Date';
             Editable = false;
+            ToolTip = 'Specifies the creation date.';
         }
         field(202; "Created Time"; Time)
         {
             Caption = 'Created Time';
             Editable = false;
+            ToolTip = 'Specifies the Creation Time.';
         }
     }
 

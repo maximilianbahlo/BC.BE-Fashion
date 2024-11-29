@@ -22,8 +22,6 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
-
                     trigger OnAssistEdit()
                     begin
                         if Rec.AssistEdit(xRec) then
@@ -32,33 +30,26 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Calculated Quantity"; Rec."Calculated Quantity")
                 {
-                    ToolTip = 'Specifies the Calculated Quantity.';
                 }
                 field(Transferred; Rec.Transferred)
                 {
-                    ToolTip = 'Specifies the Transferred.';
                     Editable = false;
                 }
                 field("Journal Template Name"; Rec."Journal Template Name")
                 {
-                    ToolTip = 'Specifies the Journal Template Name.';
                     Editable = false;
                 }
                 field("Journal Batch Name"; Rec."Journal Batch Name")
                 {
-                    ToolTip = 'Specifies the Journal Batch Name.';
                     Editable = false;
                 }
             }

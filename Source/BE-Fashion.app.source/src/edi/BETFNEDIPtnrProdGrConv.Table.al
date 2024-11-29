@@ -17,13 +17,14 @@ table 5407715 "BET FN EDI Ptnr Prod Gr Conv"
             Caption = 'EDI Partner Code';
             NotBlank = true;
             TableRelation = "BET FN EDI Partner";
+            ToolTip = 'Specifies the EDI Partner Code.';
         }
         field(2; "Allocation Type"; Option)
         {
             Caption = 'Allocation Type';
             OptionCaption = 'All Items,,Division,Main Waregroup,Item Category,Item';
             OptionMembers = "All Items",,Division,"Main Waregroup","Item Category",Item;
-
+            ToolTip = 'Specifies the Allocation Type.';
             trigger OnValidate()
             begin
                 if "Allocation Type" <> xRec."Allocation Type" then
@@ -40,10 +41,12 @@ table 5407715 "BET FN EDI Ptnr Prod Gr Conv"
             if ("Allocation Type" = const("Item Category")) "Item Category".Code
             else
             if ("Allocation Type" = const(Item)) Item."No.";
+            ToolTip = 'Specifies the Allocation No.';
         }
         field(4; "EDI Partner Product Group"; Text[30])
         {
             Caption = 'EDI Partner Product Group';
+            ToolTip = 'Specifies the EDI Partner Product Group.';
         }
     }
 

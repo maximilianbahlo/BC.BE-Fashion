@@ -19,15 +19,12 @@ page 5138699 "BET FN Admeas Col Tmplt Ln"
                 ShowCaption = false;
                 field(Caption; Rec.Caption)
                 {
-                    ToolTip = 'Specifies the Caption.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Sequence; Rec.Sequence)
                 {
-                    ToolTip = 'Specifies the Sequence.';
                 }
             }
         }

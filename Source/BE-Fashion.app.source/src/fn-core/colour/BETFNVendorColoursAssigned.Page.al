@@ -20,32 +20,25 @@ page 5407656 "BET FN Vendor Colours Assigned"
             {
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ToolTip = 'Specifies the Colour Code.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
-                    ToolTip = 'Specifies the Statistic Colour Code.';
                     Visible = false;
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Colour Code"; Rec."Vendor Colour Code")
                 {
-                    ToolTip = 'Specifies the Vendor Colour Code.';
                 }
                 field("Vendor Colour Description"; Rec."Vendor Colour Description")
                 {
-                    ToolTip = 'Specifies the Vendor Colour Description.';
                 }
             }
         }

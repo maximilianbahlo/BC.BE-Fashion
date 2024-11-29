@@ -30,15 +30,12 @@ page 5079224 "BET FN EAN Remaining Quantity"
                 }
                 field("Size Run"; Rec."BET FN Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec."BET FN Size")
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field(Colour; Rec."BET FN Colour")
                 {
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Remaining Quantity"; Rec."Remaining Quantity")
                 {
@@ -46,7 +43,6 @@ page 5079224 "BET FN EAN Remaining Quantity"
                 }
                 field("Gross Sales Price (LCY)"; Rec."BET FN Gross Sales Price LCY")
                 {
-                    ToolTip = 'Specifies the Gross Sales Price (LCY).';
                 }
             }
         }

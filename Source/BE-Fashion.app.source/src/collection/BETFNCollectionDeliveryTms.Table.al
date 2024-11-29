@@ -19,18 +19,22 @@ table 5138711 "BET FN Collection Delivery Tms"
         field(2; "First Delivery Date"; Date)
         {
             Caption = 'Delivery Date from:';
+            ToolTip = 'Specifies the First Delivery Date.';
         }
         field(4; Blocked; Boolean)
         {
             Caption = 'Blocked';
+            ToolTip = 'Specifies if the Delivery Term is blocked.';
         }
         field(5; "Order Date"; Date)
         {
             Caption = 'Order Date';
+            ToolTip = 'Specifies the Order Date.';
         }
         field(6; "Last Delivery Date"; Date)
         {
             Caption = 'Delivery Date to:';
+            ToolTip = 'Specifies the Last Delivery Date.';
         }
     }
 

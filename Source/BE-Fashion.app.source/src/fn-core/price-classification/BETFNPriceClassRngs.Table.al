@@ -16,20 +16,24 @@ table 5079240 "BET FN Price Class Rngs"
         {
             Caption = 'Price Class Code';
             TableRelation = "BET FN Price Classification";
+            ToolTip = 'Specifies the Price Class Code.';
         }
         field(2; "Area"; Integer)
         {
             Caption = 'Area';
+            ToolTip = 'Specifies the Area.';
         }
         field(3; "From Price"; Decimal)
         {
             AutoFormatType = 2;
             Caption = 'From Price';
+            ToolTip = 'Specifies the start of the price range.';
         }
         field(4; "To Price"; Decimal)
         {
             AutoFormatType = 2;
             Caption = 'To Price';
+            ToolTip = 'Specifies the end of the price range.';
         }
         field(5; "Price Class Sign"; Option)
         {
@@ -43,6 +47,7 @@ table 5079240 "BET FN Price Class Rngs"
         field(6; "Price Class Range Sign"; Enum "BET FN Price Class Rngs Sign")
         {
             Caption = 'Price Class Sign';
+            ToolTip = 'Specifies the Price Class Sign.';
         }
     }
 

@@ -26,67 +26,83 @@ table 5232533 "BET FN IN REMADV Line"
         field(3; "Has Error"; Boolean)
         {
             Caption = 'Has Error';
+            ToolTip = 'Specifies if the document has an error.';
         }
         field(4; "Error Text"; Text[80])
         {
             Caption = 'Error Text';
+            ToolTip = 'Specifies the Error Text.';
         }
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
             Description = '#REMPOS';
+            ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "REMADV Document Type"; Text[3])
         {
             Caption = 'REMADV Document Type';
+            ToolTip = 'Specifies the REMADV Document Type.';
         }
         field(1003; "REMADV Document No."; Text[35])
         {
             Caption = 'REMADV Document No.';
+            ToolTip = 'Specifies the REMADV Document No.';
         }
         field(1004; "Amount Due/Amount payable"; Text[18])
         {
             Caption = 'Amount Due/Amount payable';
+            ToolTip = 'Specifies the Amount Due/Amount payable.';
         }
         field(1005; "Position Amount"; Text[18])
         {
             Caption = 'Position Amount';
+            ToolTip = 'Specifies the Position Amount.';
         }
         field(1006; Discount; Text[18])
         {
             Caption = 'Discount';
+            ToolTip = 'Specifies the Discount.';
         }
         field(1007; Commission; Text[18])
         {
             Caption = 'Commission';
+            ToolTip = 'Specifies the Commission.';
         }
         field(1008; "REMADV Document Date"; Text[8])
         {
             Caption = 'REMADV Document Date';
+            ToolTip = 'Specifies the REMADV Document Date.';
         }
         field(1009; "REMADV Valuta Date"; Text[8])
         {
             Caption = 'REMADV Valuta Date';
+            ToolTip = 'Specifies the REMADV Valuta Date.';
         }
         field(1010; "Payment Reference"; Text[35])
         {
             Caption = 'Payment Reference';
+            ToolTip = 'Specifies the Payment Reference.';
         }
         field(1011; "ILN Customer"; Text[13])
         {
             Caption = 'ILN Customer';
+            ToolTip = 'Specifies the ILN Customer.';
         }
         field(1012; "ILN Invoice Recipient"; Text[13])
         {
             Caption = 'ILN Invoice Recipient';
+            ToolTip = 'Specifies the ILN Invoice Recipient.';
         }
         field(1013; "Customer No. Vendor"; Text[35])
         {
             Caption = 'Customer No. Vendor';
+            ToolTip = 'Specifies the Customer No. Vendor.';
         }
         field(1014; "Customer No. Association"; Text[35])
         {
             Caption = 'Customer No. Association';
+            ToolTip = 'Specifies the Customer No. Association.';
         }
         field(1015; "REMADV Valuta Date (internal)"; Date)
         {

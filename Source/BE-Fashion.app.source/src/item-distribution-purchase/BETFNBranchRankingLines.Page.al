@@ -20,12 +20,9 @@ page 5079278 "BET FN Branch Ranking Lines"
                 ShowCaption = false;
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field(Ranking; Rec.Ranking)
                 {
-                    ToolTip = 'Specifies the Ranking.';
-
                     trigger OnValidate()
                     begin
                         RankingOnAfterValidate();
@@ -33,36 +30,28 @@ page 5079278 "BET FN Branch Ranking Lines"
                 }
                 field("Share %"; Rec."Share %")
                 {
-                    ToolTip = 'Specifies the Share %.';
                     DecimalPlaces = 3 : 3;
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                 }
                 field(Category; Rec.Category)
                 {
-                    ToolTip = 'Specifies the Category.';
                 }
                 field("Direct Shipment"; Rec."Direct Shipment")
                 {
-                    ToolTip = 'Specifies if Direct Shipment is used.';
                 }
                 field("Last Document No."; Rec."Last Document No.")
                 {
-                    ToolTip = 'Specifies the Last Document No.';
                 }
                 field(Name; Rec.Name)
                 {
-                    ToolTip = 'Specifies the Name.';
                 }
                 field(Sequence; Rec.Sequence)
                 {
-                    ToolTip = 'Specifies the Sequence.';
                 }
                 field("Location Active"; Rec."Location Active")
                 {
-                    ToolTip = 'Specifies if the location is active.';
                 }
             }
         }

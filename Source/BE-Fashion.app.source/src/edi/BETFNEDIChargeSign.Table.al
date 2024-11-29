@@ -15,10 +15,12 @@ table 5407725 "BET FN EDI Charge Sign"
         {
             Caption = 'Code';
             NotBlank = true;
+            ToolTip = 'Specifies the Code.';
         }
         field(2; "Charge Sign"; Text[3])
         {
             Caption = 'Charge Sign';
+            ToolTip = 'Specifies the Charge Sign.';
         }
         field(3; "Decimal Buffer"; Decimal)
         {

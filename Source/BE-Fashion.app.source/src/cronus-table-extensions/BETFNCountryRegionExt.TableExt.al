@@ -14,6 +14,7 @@ tableextension 5407850 "BET FN Country Region Ext" extends "Country/Region"
         {
             Caption = 'Reference Size';
             DataClassification = CustomerContent;
+            ToolTip = 'Specifies the Reference Size.';
         }
     }
 }

@@ -26,33 +26,28 @@ page 5232693 "BET FN Mobile Item Info"
                 {
                     ApplicationArea = All;
                     Caption = 'EAN Code';
-                    ToolTip = 'Specifies the value of the EAN Code field.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
                     Caption = 'Item No.';
-                    ToolTip = 'Specifies the value of the Item No. field.';
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
                     Caption = 'Item No. 2';
                     Importance = Additional;
-                    ToolTip = 'Specifies the value of the Item No. 2 field.';
                 }
                 field("Item Description"; Rec."Item Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Description';
-                    ToolTip = 'Specifies the value of the Description field.';
                 }
                 field("Item Description 2"; Rec."Item Description 2")
                 {
                     ApplicationArea = All;
                     Caption = 'Description 2';
                     Importance = Additional;
-                    ToolTip = 'Specifies the value of the Description 2 field.';
                 }
                 field("Unit Price"; Rec."Unit Price")
                 {
@@ -60,12 +55,10 @@ page 5232693 "BET FN Mobile Item Info"
                     Caption = 'Unit Price';
                     Importance = Promoted;
                     Style = StandardAccent;
-                    ToolTip = 'Specifies the Unit Price.';
                 }
                 field("Inventory on Store"; Rec."Inventory on Store")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the quantity of the Inventory on your Store.';
                     DecimalPlaces = 0 : 5;
                 }
                 field("Location Code"; Rec."Location Code")
@@ -73,44 +66,37 @@ page 5232693 "BET FN Mobile Item Info"
                     ApplicationArea = All;
                     Caption = 'Location';
                     Importance = Additional;
-                    ToolTip = 'Specifies the value of the Location field.';
                 }
                 field("Color Description"; Rec."Colour Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Colour';
-                    ToolTip = 'Specifies the value of the Colour field.';
                 }
                 field("Size Run Description"; Rec."Size Run Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Size Run';
-                    ToolTip = 'Specifies the value of the Size Run field.';
                 }
                 field("Size Code"; Rec."Size Code")
                 {
                     ApplicationArea = All;
                     Caption = 'Size';
-                    ToolTip = 'Specifies the value of the Size field.';
                 }
                 field("Main Material"; Rec."Material Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Main Material';
-                    ToolTip = 'Specifies the value of the Main Material field.';
                 }
                 field(Brand; Rec."Brand Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Brand';
-                    ToolTip = 'Specifies the value of the Brand field.';
                 }
                 field(Season; Rec."Season Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Season';
                     Importance = Additional;
-                    ToolTip = 'Specifies the value of the Season field.';
                 }
             }
             group(ItemHierarchy)
@@ -120,19 +106,16 @@ page 5232693 "BET FN Mobile Item Info"
                 {
                     ApplicationArea = All;
                     Caption = 'Division';
-                    ToolTip = 'Specifies the value of the Division field.';
                 }
                 field("Main Waregroup"; Rec."Main Waregroup Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Main Waregroup';
-                    ToolTip = 'Specifies the value of the Main Waregroup field.';
                 }
                 field("Item Category"; Rec."Item Category Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Item Category';
-                    ToolTip = 'Specifies the value of the Item Category field.';
                 }
             }
             group(Dimensions)
@@ -143,70 +126,60 @@ page 5232693 "BET FN Mobile Item Info"
                 {
                     ApplicationArea = All;
                     Caption = 'Fashion Dimension 1';
-                    ToolTip = 'Specifies the Fashion Dimension 1.';
                     Visible = FDim1Visible;
                 }
                 field("Fashion Dimension 2"; Rec."FDim2 Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Fashion Dimension 2';
-                    ToolTip = 'Specifies the Fashion Dimension 2.';
                     Visible = FDim2Visible;
                 }
                 field("Fashion Dimension 3"; Rec."FDim3 Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Fashion Dimension 3';
-                    ToolTip = 'Specifies the Fashion Dimension 3.';
                     Visible = FDim3Visible;
                 }
                 field("Fashion Dimension 4"; Rec."FDim4 Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Fashion Dimension 4';
-                    ToolTip = 'Specifies the Fashion Dimension 4.';
                     Visible = FDim4Visible;
                 }
                 field("Fashion Dimension 5"; Rec."FDim5 Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Fashion Dimension 5';
-                    ToolTip = 'Specifies the Fashion Dimension 5.';
                     Visible = FDim5Visible;
                 }
                 field("Fashion Dimension 6"; Rec."FDim6 Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Fashion Dimension 6';
-                    ToolTip = 'Specifies the Fashion Dimension 6.';
                     Visible = FDim6Visible;
                 }
                 field("Fashion Dimension 7"; Rec."FDim7 Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Fashion Dimension 7';
-                    ToolTip = 'Specifies the Fashion Dimension 7.';
                     Visible = FDim7Visible;
                 }
                 field("Fashion Dimension 8"; Rec."FDim8 Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Fashion Dimension 8';
-                    ToolTip = 'Specifies the Fashion Dimension 8.';
                     Visible = FDim8Visible;
                 }
                 field("Fashion Dimension 9"; Rec."FDim9 Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Fashion Dimension 9';
-                    ToolTip = 'Specifies the Fashion Dimension 9.';
                     Visible = FDim9Visible;
                 }
                 field("Fashion Dimension 10"; Rec."FDim10 Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Fashion Dimension 10';
-                    ToolTip = 'Specifies the Fashion Dimension 10.';
                     Visible = FDim10Visible;
                 }
             }

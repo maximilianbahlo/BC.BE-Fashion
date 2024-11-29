@@ -25,6 +25,7 @@ table 5079329 "BET FN Colour Entry Buffer"
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(2; "Colour Code"; Code[35])
         {
@@ -34,7 +35,7 @@ table 5079329 "BET FN Colour Entry Buffer"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the Colour Code.';
             trigger OnValidate()
             var
                 Colour_LT: Record "BET FN Colour";
@@ -107,6 +108,7 @@ table 5079329 "BET FN Colour Entry Buffer"
             Caption = 'Colour Description';
             Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = true;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(5; "Item Description"; Text[100])
         {
@@ -121,6 +123,7 @@ table 5079329 "BET FN Colour Entry Buffer"
             Caption = 'Statistic Colour Code';
             Description = 'BEDAV USC 15.10.15';
             TableRelation = "BET FN Statistic Colour";
+            ToolTip = 'Specifies the Statistic Colour Code.';
         }
         field(23; "Vendor Colour Code"; Code[35])
         {
@@ -130,11 +133,13 @@ table 5079329 "BET FN Colour Entry Buffer"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Vendor Colour Code.';
         }
         field(24; "Vendor Colour Description"; Text[50])
         {
             Caption = 'Vendor Colour Description';
             Description = 'BEDAV THK 30.12.15';
+            ToolTip = 'Specifies the Vendor Colour Description.';
         }
         field(25; "Vendor No."; Code[20])
         {
@@ -172,6 +177,7 @@ table 5079329 "BET FN Colour Entry Buffer"
         {
             Caption = 'Picture';
             Description = 'PDM';
+            ToolTip = 'Specifies the Picture.';
         }
         field(51; "RGB Value (Red)"; Integer)
         {

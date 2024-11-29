@@ -24,29 +24,23 @@ page 5079312 "BET FN Item Distribution List"
                 ShowCaption = false;
                 field("Allocation Type"; Rec."Allocation Type")
                 {
-                    ToolTip = 'Specifies the Allocation Type.';
                     Visible = false;
                 }
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                     Visible = false;
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Distribute %"; Rec."Distribute %")
                 {
@@ -54,7 +48,6 @@ page 5079312 "BET FN Item Distribution List"
                 }
                 field("Distribute from Location Code"; Rec."Distribute from Location Code")
                 {
-                    ToolTip = 'Specifies the location code from which will be distributed.';
                 }
                 field(Stored; Rec.Stored)
                 {
@@ -62,7 +55,6 @@ page 5079312 "BET FN Item Distribution List"
                 }
                 field("Distribution Option"; Rec."Distribution Option")
                 {
-                    ToolTip = 'Specifies the Distribution Option.';
                 }
             }
         }

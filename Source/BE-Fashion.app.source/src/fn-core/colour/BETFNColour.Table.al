@@ -26,16 +26,19 @@ table 5079215 "BET FN Colour"
         {
             Caption = 'Code';
             NotBlank = true;
+            ToolTip = 'Specifies the Colour Code.';
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(4; "Statistic Colour Code"; Code[10])
         {
             Caption = 'Statistic Colour Code';
             Description = 'BEDAV USC 14.10.15';
             TableRelation = "BET FN Statistic Colour";
+            ToolTip = 'Specifies the Statistic Colour Code.';
         }
         field(5; "Transfer To Cash Reg."; Boolean)
         {
@@ -53,12 +56,13 @@ table 5079215 "BET FN Colour"
             Caption = 'Statistic Colour Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Statistic Colour Description.';
         }
         field(5138670; "RGB Value"; Integer)
         {
             Caption = 'RGB Value';
             Description = 'PDM';
-
+            ToolTip = 'Specifies the RGB-Value.';
             trigger OnValidate()
             begin
                 if CurrFieldNo = FieldNo("RGB Value") then
@@ -71,7 +75,7 @@ table 5079215 "BET FN Colour"
         {
             Caption = 'RGB Value (Red)';
             Description = 'PDM';
-
+            ToolTip = 'Specifies the RGB-Value (Red).';
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
@@ -81,7 +85,7 @@ table 5079215 "BET FN Colour"
         {
             Caption = 'RGB Value (Green)';
             Description = 'PDM';
-
+            ToolTip = 'Specifies the RGB-Value (Green).';
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
@@ -91,7 +95,7 @@ table 5079215 "BET FN Colour"
         {
             Caption = 'RGB Value (Blue)';
             Description = 'PDM';
-
+            ToolTip = 'Specifies the RGB-Value (Blue).';
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
@@ -100,6 +104,7 @@ table 5079215 "BET FN Colour"
         field(5138674; Picture; Media)
         {
             Caption = 'Picture';
+            ToolTip = 'Specifies the Picture.';
         }
     }
 

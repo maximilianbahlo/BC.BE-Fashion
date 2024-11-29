@@ -16,6 +16,7 @@ table 5079348 "BET FN Sales Bonus Item"
             Caption = 'Type';
             OptionCaption = 'Item,Brand,Vendor,Sales Person';
             OptionMembers = Item,Brand,Vendor,"Sales Person";
+            ToolTip = 'Specifies the Type.';
         }
         field(2; "Code"; Code[20])
         {
@@ -27,7 +28,7 @@ table 5079348 "BET FN Sales Bonus Item"
             if (Type = const(Vendor)) Vendor
             else
             if (Type = const("Sales Person")) "Salesperson/Purchaser";
-
+            ToolTip = 'Specifies the Code.';
             trigger OnValidate()
             begin
                 if Type = Type::Item then begin
@@ -45,7 +46,7 @@ table 5079348 "BET FN Sales Bonus Item"
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field(Code));
-
+            ToolTip = 'Specifies the Item Variant.';
             trigger OnValidate()
             var
                 ItemVariant_LT: Record "Item Variant";
@@ -63,7 +64,7 @@ table 5079348 "BET FN Sales Bonus Item"
             Caption = 'Colour Code';
             Description = 'BEDAV USC 27.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field(Code));
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             begin
                 FashionGetVariant(Rec);
@@ -73,7 +74,7 @@ table 5079348 "BET FN Sales Bonus Item"
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field(Code));
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             begin
                 FashionGetVariant(Rec);
@@ -83,7 +84,7 @@ table 5079348 "BET FN Sales Bonus Item"
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             begin
                 FashionGetVariant(Rec);
@@ -94,7 +95,7 @@ table 5079348 "BET FN Sales Bonus Item"
             Caption = 'Subtype';
             OptionCaption = ' ,Division,Main Waregroup,Item Category';
             OptionMembers = " ",Division,"Main Waregroup","Item Category";
-
+            ToolTip = 'Specifies the Subtype.';
             trigger OnValidate()
             begin
                 if Subtype = Subtype::" " then
@@ -109,16 +110,19 @@ table 5079348 "BET FN Sales Bonus Item"
             if (Subtype = const("Main Waregroup")) "BET FN Main Waregroup"
             else
             if (Subtype = const("Item Category")) "Item Category";
+            ToolTip = 'Specifies the Sub Code.';
         }
         field(10; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Location Code.';
         }
         field(12; "Bonus Code"; Code[10])
         {
             Caption = 'Bonus Code';
             TableRelation = "BET FN Sales Bonus";
+            ToolTip = 'Specifies the Bonus Code.';
         }
         field(13; "Bonus Amount"; Decimal)
         {
@@ -127,14 +131,17 @@ table 5079348 "BET FN Sales Bonus Item"
             Caption = 'Bonus Amount';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Bonus Amount.';
         }
         field(14; "Start Date"; Date)
         {
             Caption = 'Start Date';
+            ToolTip = 'Specifies the Start Date.';
         }
         field(15; "End Date"; Date)
         {
             Caption = 'End Date';
+            ToolTip = 'Specifies the End Date.';
         }
         field(16; "Bonus Type"; Option)
         {
@@ -154,6 +161,7 @@ table 5079348 "BET FN Sales Bonus Item"
             Caption = 'Sales Bonus Type';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Bonus Type.';
         }
     }
 

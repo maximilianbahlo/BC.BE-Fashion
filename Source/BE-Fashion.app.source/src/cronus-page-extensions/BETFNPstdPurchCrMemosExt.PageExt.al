@@ -25,7 +25,6 @@ pageextension 5407742 "BET FN Pstd Purch Cr Memos Ext" extends "Posted Purchase 
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Payment Terms Description.';
             }
             field("BET FN Payment Method Code"; Rec."Payment Method Code")
             {
@@ -35,7 +34,6 @@ pageextension 5407742 "BET FN Pstd Purch Cr Memos Ext" extends "Posted Purchase 
             field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Payment Method Description.';
             }
         }
     }

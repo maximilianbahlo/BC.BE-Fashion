@@ -18,7 +18,6 @@ page 5407628 "BET FN Document Foo Set Prev"
             {
                 ApplicationArea = All;
                 ShowCaption = false;
-                ToolTip = 'Specifies the media preview.';
             }
         }
     }

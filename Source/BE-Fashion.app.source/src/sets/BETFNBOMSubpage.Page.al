@@ -20,7 +20,6 @@ page 5079367 "BET FN BOM Subpage"
                 ShowCaption = false;
                 field("Parent Variant Code"; Rec."BET FN Parent Variant Code")
                 {
-                    ToolTip = 'Specifies the Parent Variant Code.';
                 }
                 field(Type; Rec.Type)
                 {

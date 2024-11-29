@@ -14,6 +14,7 @@ table 5138684 "BET FN Property Text Header"
         field(1; "Code"; Code[10])
         {
             Caption = 'Code';
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[30])
         {
@@ -21,15 +22,18 @@ table 5138684 "BET FN Property Text Header"
             ObsoleteState = Pending;
             ObsoleteTag = '22.4';
             ObsoleteReason = '#17645 Pending removal - field will be replaced with field Description 2';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; Textclass; Code[10])
         {
             Caption = 'Textclass';
             TableRelation = "BET FN Property Text Class";
+            ToolTip = 'Specifies the Textclass.';
         }
         field(4; Description2; Text[80])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
     }
 

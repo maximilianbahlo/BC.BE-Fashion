@@ -47,12 +47,14 @@ tableextension 5232565 "BET FN Purchase Inv Ln Ext" extends "Purch. Inv. Line"
             else
             if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN Size Runs Total";
+            ToolTip = 'Specifies the Size Run.';
         }
         field(5079207; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(5079214; "BET FN Statistic Colour Code"; Code[10])
         {
@@ -69,6 +71,7 @@ tableextension 5232565 "BET FN Purchase Inv Ln Ext" extends "Purch. Inv. Line"
             else
             if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN Colour";
+            ToolTip = 'Specifies the Colour.';
         }
         field(5079217; "BET FN Lot Code"; Code[10])
         {
@@ -89,6 +92,7 @@ tableextension 5232565 "BET FN Purchase Inv Ln Ext" extends "Purch. Inv. Line"
             DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Editable = true;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(5079220; "BET FN EAN Code"; Code[20])
         {
@@ -366,6 +370,7 @@ tableextension 5232565 "BET FN Purchase Inv Ln Ext" extends "Purch. Inv. Line"
         {
             DataClassification = CustomerContent;
             Caption = 'No. 2';
+            ToolTip = 'Specifies the No. 2.';
         }
         field(5079395; "BET FN Vendor Colour Code"; Code[35])
         {

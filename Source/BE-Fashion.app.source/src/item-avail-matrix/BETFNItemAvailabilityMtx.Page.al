@@ -175,38 +175,30 @@ page 5232545 "BET FN Item Availability Mtx"
                 field("Loc. Code"; Rec."Location Code")
                 {
                     Caption = 'Location Code';
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
                     Caption = 'Item No.';
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Item Description"; Rec."Item Description")
                 {
                     Caption = 'Item Description';
-                    ToolTip = 'Specifies the Item Description.';
                 }
                 field(Colour; Rec.Colour)
                 {
                     Caption = 'Colour Code';
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
                     Caption = 'Colour Description';
-                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
                     Caption = 'Size Run Code';
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(DateCol; Rec.Date)
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Date.';
-
                 }
                 field(WeekCol; Week_G)
                 {
@@ -218,7 +210,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 {
                     Caption = 'Text';
                     Editable = false;
-                    ToolTip = 'Specifies the Text.';
                 }
                 field("Total Quantity"; Rec."Total Quantity")
                 {
@@ -226,287 +217,246 @@ page 5232545 "BET FN Item Availability Mtx"
                     Caption = 'Total Quantity';
                     Style = Attention;
                     StyleExpr = TotalQuantityAttention_G;
-                    ToolTip = 'Specifies the Total Quantity.';
                 }
                 field("Field 1"; Rec."Field 1")
                 {
                     CaptionClass = SizeCaption_G[1];
                     Style = Attention;
                     StyleExpr = FieldAttention1_G;
-                    ToolTip = 'Specifies the Field 1.';
                 }
                 field("Field 2"; Rec."Field 2")
                 {
                     CaptionClass = SizeCaption_G[2];
                     Style = Attention;
                     StyleExpr = FieldAttention2_G;
-                    ToolTip = 'Specifies the Field 2.';
                 }
                 field("Field 3"; Rec."Field 3")
                 {
                     CaptionClass = SizeCaption_G[3];
                     Style = Attention;
                     StyleExpr = FieldAttention3_G;
-                    ToolTip = 'Specifies the Field 3.';
                 }
                 field("Field 4"; Rec."Field 4")
                 {
                     CaptionClass = SizeCaption_G[4];
                     Style = Attention;
                     StyleExpr = FieldAttention4_G;
-                    ToolTip = 'Specifies the Field 4.';
                 }
                 field("Field 5"; Rec."Field 5")
                 {
                     CaptionClass = SizeCaption_G[5];
                     Style = Attention;
                     StyleExpr = FieldAttention5_G;
-                    ToolTip = 'Specifies the Field 5.';
                 }
                 field("Field 6"; Rec."Field 6")
                 {
                     CaptionClass = SizeCaption_G[6];
                     Style = Attention;
                     StyleExpr = FieldAttention6_G;
-                    ToolTip = 'Specifies the Field 6.';
                 }
                 field("Field 7"; Rec."Field 7")
                 {
                     CaptionClass = SizeCaption_G[7];
                     Style = Attention;
                     StyleExpr = FieldAttention7_G;
-                    ToolTip = 'Specifies the Field 7.';
                 }
                 field("Field 8"; Rec."Field 8")
                 {
                     CaptionClass = SizeCaption_G[8];
                     Style = Attention;
                     StyleExpr = FieldAttention8_G;
-                    ToolTip = 'Specifies the Field 8.';
                 }
                 field("Field 9"; Rec."Field 9")
                 {
                     CaptionClass = SizeCaption_G[9];
                     Style = Attention;
                     StyleExpr = FieldAttention9_G;
-                    ToolTip = 'Specifies the Field 9.';
                 }
                 field("Field 10"; Rec."Field 10")
                 {
                     CaptionClass = SizeCaption_G[10];
                     Style = Attention;
                     StyleExpr = FieldAttention10_G;
-                    ToolTip = 'Specifies the Field 10.';
                 }
                 field("Field 11"; Rec."Field 11")
                 {
                     CaptionClass = SizeCaption_G[11];
                     Style = Attention;
                     StyleExpr = FieldAttention11_G;
-                    ToolTip = 'Specifies the Field 11.';
                 }
                 field("Field 12"; Rec."Field 12")
                 {
                     CaptionClass = SizeCaption_G[12];
                     Style = Attention;
                     StyleExpr = FieldAttention12_G;
-                    ToolTip = 'Specifies the Field 12.';
                 }
                 field("Field 13"; Rec."Field 13")
                 {
                     CaptionClass = SizeCaption_G[13];
                     Style = Attention;
                     StyleExpr = FieldAttention13_G;
-                    ToolTip = 'Specifies the Field 13.';
                 }
                 field("Field 14"; Rec."Field 14")
                 {
                     CaptionClass = SizeCaption_G[14];
                     Style = Attention;
                     StyleExpr = FieldAttention14_G;
-                    ToolTip = 'Specifies the Field 14.';
                 }
                 field("Field 15"; Rec."Field 15")
                 {
                     CaptionClass = SizeCaption_G[15];
                     Style = Attention;
                     StyleExpr = FieldAttention15_G;
-                    ToolTip = 'Specifies the Field 15.';
                 }
                 field("Field 16"; Rec."Field 16")
                 {
                     CaptionClass = SizeCaption_G[16];
                     Style = Attention;
                     StyleExpr = FieldAttention16_G;
-                    ToolTip = 'Specifies the Field 16.';
                 }
                 field("Field 17"; Rec."Field 17")
                 {
                     CaptionClass = SizeCaption_G[17];
                     Style = Attention;
                     StyleExpr = FieldAttention17_G;
-                    ToolTip = 'Specifies the Field 17.';
                 }
                 field("Field 18"; Rec."Field 18")
                 {
                     CaptionClass = SizeCaption_G[18];
                     Style = Attention;
                     StyleExpr = FieldAttention18_G;
-                    ToolTip = 'Specifies the Field 18.';
                 }
                 field("Field 19"; Rec."Field 19")
                 {
                     CaptionClass = SizeCaption_G[19];
                     Style = Attention;
                     StyleExpr = FieldAttention19_G;
-                    ToolTip = 'Specifies the Field 19.';
                 }
                 field("Field 20"; Rec."Field 20")
                 {
                     CaptionClass = SizeCaption_G[20];
                     Style = Attention;
                     StyleExpr = FieldAttention20_G;
-                    ToolTip = 'Specifies the Field 20.';
                 }
                 field("Field 21"; Rec."Field 21")
                 {
                     CaptionClass = SizeCaption_G[21];
                     Style = Attention;
                     StyleExpr = FieldAttention21_G;
-                    ToolTip = 'Specifies the Field 21.';
                 }
                 field("Field 22"; Rec."Field 22")
                 {
                     CaptionClass = SizeCaption_G[22];
                     Style = Attention;
                     StyleExpr = FieldAttention22_G;
-                    ToolTip = 'Specifies the Field 22.';
                 }
                 field("Field 23"; Rec."Field 23")
                 {
                     CaptionClass = SizeCaption_G[23];
                     Style = Attention;
                     StyleExpr = FieldAttention23_G;
-                    ToolTip = 'Specifies the Field 23.';
                 }
                 field("Field 24"; Rec."Field 24")
                 {
                     CaptionClass = SizeCaption_G[24];
                     Style = Attention;
                     StyleExpr = FieldAttention24_G;
-                    ToolTip = 'Specifies the Field 24.';
                 }
                 field("Field 25"; Rec."Field 25")
                 {
                     CaptionClass = SizeCaption_G[25];
                     Style = Attention;
                     StyleExpr = FieldAttention25_G;
-                    ToolTip = 'Specifies the Field 25.';
                 }
                 field("Field 26"; Rec."Field 26")
                 {
                     CaptionClass = SizeCaption_G[26];
                     Style = Attention;
                     StyleExpr = FieldAttention26_G;
-                    ToolTip = 'Specifies the Field 26.';
                 }
                 field("Field 27"; Rec."Field 27")
                 {
                     CaptionClass = SizeCaption_G[27];
                     Style = Attention;
                     StyleExpr = FieldAttention27_G;
-                    ToolTip = 'Specifies the Field 27.';
                 }
                 field("Field 28"; Rec."Field 28")
                 {
                     CaptionClass = SizeCaption_G[28];
                     Style = Attention;
                     StyleExpr = FieldAttention28_G;
-                    ToolTip = 'Specifies the Field 28.';
                 }
                 field("Field 29"; Rec."Field 29")
                 {
                     CaptionClass = SizeCaption_G[29];
                     Style = Attention;
                     StyleExpr = FieldAttention29_G;
-                    ToolTip = 'Specifies the Field 29.';
                 }
                 field("Field 30"; Rec."Field 30")
                 {
                     CaptionClass = SizeCaption_G[30];
                     Style = Attention;
                     StyleExpr = FieldAttention30_G;
-                    ToolTip = 'Specifies the Field 30.';
                 }
                 field("Field 31"; Rec."Field 31")
                 {
                     CaptionClass = SizeCaption_G[31];
                     Style = Attention;
                     StyleExpr = FieldAttention31_G;
-                    ToolTip = 'Specifies the Field 31.';
                 }
                 field("Field 32"; Rec."Field 32")
                 {
                     CaptionClass = SizeCaption_G[32];
                     Style = Attention;
                     StyleExpr = FieldAttention32_G;
-                    ToolTip = 'Specifies the Field 32.';
                 }
                 field("Field 33"; Rec."Field 33")
                 {
                     CaptionClass = SizeCaption_G[33];
                     Style = Attention;
                     StyleExpr = FieldAttention33_G;
-                    ToolTip = 'Specifies the Field 33.';
                 }
                 field("Field 34"; Rec."Field 34")
                 {
                     CaptionClass = SizeCaption_G[34];
                     Style = Attention;
                     StyleExpr = FieldAttention34_G;
-                    ToolTip = 'Specifies the Field 34.';
                 }
                 field("Field 35"; Rec."Field 35")
                 {
                     CaptionClass = SizeCaption_G[35];
                     Style = Attention;
                     StyleExpr = FieldAttention35_G;
-                    ToolTip = 'Specifies the Field 35.';
                 }
                 field("Field 36"; Rec."Field 36")
                 {
                     CaptionClass = SizeCaption_G[36];
                     Style = Attention;
                     StyleExpr = FieldAttention36_G;
-                    ToolTip = 'Specifies the Field 36.';
                 }
                 field("Field 37"; Rec."Field 37")
                 {
                     CaptionClass = SizeCaption_G[37];
                     Style = Attention;
                     StyleExpr = FieldAttention37_G;
-                    ToolTip = 'Specifies the Field 37.';
                 }
                 field("Field 38"; Rec."Field 38")
                 {
                     CaptionClass = SizeCaption_G[38];
                     Style = Attention;
                     StyleExpr = FieldAttention38_G;
-                    ToolTip = 'Specifies the Field 38.';
                 }
                 field("Field 39"; Rec."Field 39")
                 {
                     CaptionClass = SizeCaption_G[39];
                     Style = Attention;
                     StyleExpr = FieldAttention39_G;
-                    ToolTip = 'Specifies the Field 39.';
                 }
                 field("Field 40"; Rec."Field 40")
                 {
                     CaptionClass = SizeCaption_G[40];
                     Style = Attention;
                     StyleExpr = FieldAttention40_G;
-                    ToolTip = 'Specifies the Field 40.';
                 }
             }
         }

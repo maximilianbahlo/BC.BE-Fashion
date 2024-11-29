@@ -21,7 +21,7 @@ table 5079284 "BET FN Item Request Line"
         {
             Caption = 'Item No.';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the item No. of the line.';
             trigger OnValidate()
             begin
                 TestStatusOpen();
@@ -66,7 +66,7 @@ table 5079284 "BET FN Item Request Line"
         field(4; Description; Text[100])
         {
             Caption = 'Description';
-
+            ToolTip = 'Specifies the description of the item.';
             trigger OnValidate()
             begin
                 TestStatusOpen();
@@ -76,7 +76,7 @@ table 5079284 "BET FN Item Request Line"
         field(5; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
-
+            ToolTip = 'Specifies the second item No. of the line.';
             trigger OnLookup()
             var
                 Item: Record Item;
@@ -114,7 +114,7 @@ table 5079284 "BET FN Item Request Line"
             TableRelation = if ("Item No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."))
             else
             if ("Item No." = filter(= '')) "BET FN Colour".Code;
-
+            ToolTip = 'Specifies the colour of the item.';
             trigger OnValidate()
             begin
                 TestStatusOpen();
@@ -128,7 +128,7 @@ table 5079284 "BET FN Item Request Line"
             TableRelation = if ("Item No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."))
             else
             if ("Item No." = filter(= '')) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Size Run of the item.';
             trigger OnValidate()
             begin
                 TestStatusOpen();
@@ -142,7 +142,7 @@ table 5079284 "BET FN Item Request Line"
             TableRelation = if ("Size Run" = filter(<> '')) "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"))
             else
             if ("Size Run" = filter(= '')) "BET FN Sizes Total".Code;
-
+            ToolTip = 'Specifies the size of the item.';
             trigger OnValidate()
             begin
                 TestStatusOpen();
@@ -155,7 +155,7 @@ table 5079284 "BET FN Item Request Line"
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the variant code of the item.';
             trigger OnValidate()
             begin
                 TestStatusOpen();
@@ -173,7 +173,7 @@ table 5079284 "BET FN Item Request Line"
         field(10; Brand; Code[10])
         {
             Caption = 'Brand Code';
-
+            ToolTip = 'Specifies the brand of the item.';
             trigger OnValidate()
             begin
                 TestStatusOpen();
@@ -191,7 +191,7 @@ table 5079284 "BET FN Item Request Line"
         {
             Caption = 'Quantity';
             MinValue = 0;
-
+            ToolTip = 'Specifies the quantity of the item.';
             trigger OnValidate()
             var
                 Item: Record Item;
@@ -219,7 +219,7 @@ table 5079284 "BET FN Item Request Line"
         {
             AutoFormatType = 2;
             Caption = 'Unit Price';
-
+            ToolTip = 'Specifies the unit price of the item.';
             trigger OnValidate()
             var
                 GeneralLedgerSetup: Record "General Ledger Setup";
@@ -235,19 +235,21 @@ table 5079284 "BET FN Item Request Line"
         field(14; "Line Amount"; Decimal)
         {
             Caption = 'Line Amount';
+            ToolTip = 'Specifies the whole price of the line.';
         }
         field(15; "Outstanding Quantity"; Decimal)
         {
             Caption = 'Outstanding Quantity';
             DecimalPlaces = 0 : 5;
             Editable = false;
+            ToolTip = 'Specifies how much of the quantity in this line is still outstanding.';
         }
         field(16; "Quantity Received"; Decimal)
         {
             Caption = 'Quantity Received';
             DecimalPlaces = 0 : 5;
             Editable = false;
-
+            ToolTip = 'Specifies how much of the quantity has already been received.';
             trigger OnValidate()
             var
                 BETFNItemReqSourceMgt: Codeunit "BET FN Item Req. Source Mgt.";
@@ -258,7 +260,7 @@ table 5079284 "BET FN Item Request Line"
         field(17; "Expected Receipt Date"; Date)
         {
             Caption = 'Expected Receipt Date';
-
+            ToolTip = 'Specifies the expected receipt date of the items.';
             trigger OnValidate()
             var
                 BETFNItemReqSourceMgt: Codeunit "BET FN Item Req. Source Mgt.";
@@ -271,6 +273,7 @@ table 5079284 "BET FN Item Request Line"
             Caption = 'Quantity Shipped';
             DecimalPlaces = 0 : 5;
             Editable = false;
+            ToolTip = 'Specifies how much of the quantity has already been shipped.';
         }
         field(19; "Quantity In Transfer Orders"; Decimal)
         {
@@ -283,6 +286,7 @@ table 5079284 "BET FN Item Request Line"
                                                             "Derived From Line No." = filter(0),
                                                             "BET FN Source No" = field("Document No."),
                                                             "BET FN Source Line No" = field("Line No.")));
+            ToolTip = 'Specifies how much of the quantity is contained in attached transfer orders.';
         }
         field(20; "Check Availability"; Boolean)
         {
@@ -292,7 +296,7 @@ table 5079284 "BET FN Item Request Line"
         {
             Caption = 'EAN-Code';
             TableRelation = "BET FN EAN";
-
+            ToolTip = 'Specifies the EAN Code of the item.';
             trigger OnValidate()
             var
                 EAN: Record "BET FN EAN";
@@ -338,18 +342,22 @@ table 5079284 "BET FN Item Request Line"
         field(60; "Target Type"; Integer)
         {
             Caption = 'Target Type';
+            ToolTip = 'Specifies the target type of the line.';
         }
         field(61; "Target Subtype"; Integer)
         {
             Caption = 'Target Subtype';
+            ToolTip = 'Specifies the target subtype of the line.';
         }
         field(62; "Target No."; Code[20])
         {
             Caption = 'Target No.';
+            ToolTip = 'Specifies the target No. of the line.';
         }
         field(63; "Target Line No."; Integer)
         {
             Caption = 'Target Line No.';
+            ToolTip = 'Specifies the target line No. of the line.';
         }
         field(65; "Source Type"; Integer)
         {
@@ -371,7 +379,7 @@ table 5079284 "BET FN Item Request Line"
         {
             Caption = 'Transfer-from Code';
             TableRelation = Location where("Use As In-Transit" = const(false));
-
+            ToolTip = 'Specifies from which location the item is delivered.';
             trigger OnValidate()
             begin
                 CheckAssocTransferOrder(FieldCaption("Transfer-from Code"));
@@ -382,11 +390,12 @@ table 5079284 "BET FN Item Request Line"
             Caption = 'Type';
             OptionMembers = Item,Surcharge;
             OptionCaption = 'Item, Surcharge';
+            ToolTip = 'Specifies the type of the line.';
         }
         field(80; Canceled; Boolean)
         {
             Caption = 'Canceled';
-
+            ToolTip = 'Specifies the value of the Canceled field.';
             trigger OnValidate()
             var
                 BETFNItemReqSourceMgt: Codeunit "BET FN Item Req. Source Mgt.";
@@ -398,17 +407,20 @@ table 5079284 "BET FN Item Request Line"
         {
             Caption = 'Cancel Reason Code';
             TableRelation = "BET FN Cancel Reason";
+            ToolTip = 'Specifies the value of the Cancel Reason Code field.';
         }
         field(84; "Canceled Quantity"; Decimal)
         {
             Caption = 'Canceled Quantity';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the value of the Canceled Quantity field.';
         }
         field(85; "Canceled By Location"; Code[20])
         {
             Caption = 'Canceled By Location';
             DataClassification = CustomerContent;
             TableRelation = Location where("Use As In-Transit" = const(false));
+            ToolTip = 'Specifies the value of the Canceled By Location field.';
         }
 
     }

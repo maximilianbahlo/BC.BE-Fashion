@@ -17,15 +17,17 @@ table 5407539 "BET FN Import Export Path"
         {
             Caption = 'Code';
             NotBlank = true;
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "Productive Path"; Text[250])
         {
             Caption = 'Productive Path';
-
+            ToolTip = 'Specifies the Productive Path.';
             trigger OnValidate()
             begin
                 if (CopyStr("Productive Path", StrLen("Productive Path"), 1) <> '\') and not "File Name" then
@@ -35,7 +37,7 @@ table 5407539 "BET FN Import Export Path"
         field(4; "Test Path"; Text[250])
         {
             Caption = 'Test Path';
-
+            ToolTip = 'Specifies the Test Path.';
             trigger OnValidate()
             begin
                 if (CopyStr("Test Path", StrLen("Test Path"), 1) <> '\') and not "File Name" then
@@ -45,6 +47,7 @@ table 5407539 "BET FN Import Export Path"
         field(5; "File Name"; Boolean)
         {
             Caption = 'Dateiname';
+            ToolTip = 'Specifies the File Name.';
         }
     }
 

@@ -56,27 +56,21 @@ page 5079257 "BET FN Retail Action"
                     ShowCaption = false;
                     field(Matchcode; Rec."BET FN Matchcode")
                     {
-                        ToolTip = 'Specifies the Matchcode.';
                     }
                     field("Items included"; Rec."BET FN Items Included")
                     {
-                        ToolTip = 'Specifies the Items included.';
                     }
                     field("Action Price Type"; Rec."BET FN Action Price Type")
                     {
-                        ToolTip = 'Specifies the Action Price Type.';
                     }
                     field("Action Reduction %"; Rec."BET FN Action Reduction Pctg")
                     {
-                        ToolTip = 'Specifies the Action Reduction %.';
                     }
                     field("Rounded Prices"; Rec."BET FN Rounded Prices")
                     {
-                        ToolTip = 'Specifies the Rounded Prices.';
                     }
                     field(Status; Rec."BET FN Status")
                     {
-                        ToolTip = 'Specifies the Status.';
                     }
                 }
             }
@@ -89,27 +83,21 @@ page 5079257 "BET FN Retail Action"
                 Caption = 'Advertisement';
                 field("Advertising medium"; Rec."BET FN Advertising Medium")
                 {
-                    ToolTip = 'Specifies the Advertising medium.';
                 }
                 field("Editorial Date"; Rec."BET FN Editorial Date")
                 {
-                    ToolTip = 'Specifies the Editorial Date.';
                 }
                 field(Circulation; Rec."BET FN Circulation")
                 {
-                    ToolTip = 'Specifies the Circulation.';
                 }
                 field("Marketing Costs"; Rec."BET FN Marketing Costs")
                 {
-                    ToolTip = 'Specifies the Marketing Costs.';
                 }
                 field("Action Type"; Rec."BET FN Action Type")
                 {
-                    ToolTip = 'Specifies the Action Type.';
                 }
                 field("Price relevant"; Rec."BET FN Price Relevant")
                 {
-                    ToolTip = 'Specifies the Price relevant.';
                 }
             }
         }

@@ -19,7 +19,6 @@ page 5079341 "BET FN Material Description"
                 ShowCaption = false;
                 field(Text; Rec.Text)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
             }
         }

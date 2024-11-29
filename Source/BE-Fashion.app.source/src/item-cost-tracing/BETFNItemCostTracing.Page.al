@@ -71,25 +71,20 @@ page 5407749 "BET FN Item Cost Tracing"
                 }
                 field("Traced Quantity"; Rec."BET FN Traced Quantity")
                 {
-                    ToolTip = 'Specifies the Traced Quantity.';
                 }
                 field("Traced Cost Amount (Actual)"; Rec."BET FN Traced Cost Amount Actl")
                 {
-                    ToolTip = 'Specifies the Traced Cost Amount (Actual).';
                 }
                 field("Traced Cost Amount (Expected)"; Rec."BET FN Traced Cost Amount Expd")
                 {
-                    ToolTip = 'Specifies the Traced Cost Amount (Expected).';
                     Visible = false;
                 }
                 field("Traced Ind. Cost Amt. (Act.)"; Rec."BET FN Traced Ind Cst Amt Actl")
                 {
-                    ToolTip = 'Specifies the Traced Ind. Cost Amt. (Act.).';
                     Visible = false;
                 }
                 field("Traced Ind. Cost Amt. (Exp.)"; Rec."BET FN Traced Ind Cst Amt Expd")
                 {
-                    ToolTip = 'Specifies the Traced Ind. Cost Amt. (Exp.).';
                     Visible = false;
                 }
                 field("Unit Cost"; UnitCost)

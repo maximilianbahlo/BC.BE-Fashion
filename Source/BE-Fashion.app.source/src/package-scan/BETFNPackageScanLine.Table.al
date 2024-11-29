@@ -50,16 +50,19 @@ table 5079299 "BET FN Package Scan Line"
         {
             Caption = 'Warehouse Shipment No.';
             TableRelation = "Warehouse Shipment Header";
+            ToolTip = 'Specifies the Warehouse Shipment No.';
         }
         field(11; "Package No."; Code[20])
         {
             Caption = 'Package No.';
             TableRelation = "BET FN Package Header Archive";
+            ToolTip = 'Specifies the Package No.';
         }
         field(12; Weight; Decimal)
         {
             Caption = 'Weight';
             MinValue = 0;
+            ToolTip = 'Specifies the Package weight.';
         }
         field(13; "Tracking ID"; Code[20])
         {
@@ -67,6 +70,7 @@ table 5079299 "BET FN Package Scan Line"
             ObsoleteReason = '#32217 Pending - field too short for most tracking numbers';
             ObsoleteState = Pending;
             Caption = 'Tracking ID';
+            ToolTip = 'Specifies the Tracking ID No.';
         }
         field(14; "Location Code"; Code[10])
         {
@@ -76,22 +80,27 @@ table 5079299 "BET FN Package Scan Line"
         field(15; "Ship-to Name"; Text[100])
         {
             Caption = 'Ship-to Name';
+            ToolTip = 'Specifies the Ship-to name.';
         }
         field(16; "Ship-to Name 2"; Text[50])
         {
             Caption = 'Ship-to Name 2';
+            ToolTip = 'Specifies the Ship-to name 2.';
         }
         field(17; "Ship-to Address"; Text[100])
         {
             Caption = 'Ship-to Address';
+            ToolTip = 'Specifies the Ship-to address.';
         }
         field(18; "Ship-to Address 2"; Text[50])
         {
             Caption = 'Ship-to Address 2';
+            ToolTip = 'Specifies the Ship-to address 2.';
         }
         field(19; "Ship-to City"; Text[30])
         {
             Caption = 'Ship-to City';
+            ToolTip = 'Specifies the Ship-to city.';
         }
         field(20; "Ship-to Contact"; Text[100])
         {
@@ -124,10 +133,12 @@ table 5079299 "BET FN Package Scan Line"
         field(26; "External Document No."; Code[35])
         {
             Caption = 'External Document No.';
+            ToolTip = 'Specifies the External Document No.';
         }
         field(27; "Tracking ID No."; Text[50])
         {
             Caption = 'Tracking ID No.';
+            ToolTip = 'Specifies the Tracking ID No.';
         }
     }
     keys

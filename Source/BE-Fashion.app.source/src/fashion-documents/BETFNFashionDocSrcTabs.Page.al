@@ -18,8 +18,6 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
             {
                 field("Source Table No."; Rec."Source Table No.")
                 {
-                    ToolTip = 'Specifies the table id where external documents should be attached.';
-
                     trigger OnValidate()
                     begin
                         Rec.CalcFields("Source Table Name");
@@ -27,22 +25,17 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
                 }
                 field("Source Table Name"; Rec."Source Table Name")
                 {
-                    ToolTip = 'Specifies the name of the source table.';
                     Caption = 'Table Name';
                     Editable = false;
                 }
                 field("Show Colour Code"; Rec."Show Colour Code")
                 {
-                    ToolTip = 'Specifies if the colour code is visible in the external document list.';
                 }
                 field("Show Output Sequence"; Rec."Show Output Sequence")
                 {
-                    ToolTip = 'Specifies if the output sequence is visible in the external document list.';
                 }
                 field("Use Media on Source Table"; Rec."Use Media on Source Table")
                 {
-                    ToolTip = 'Specifies if the default image will also be stored on the media field of the item and colours assigned table.';
-
                     trigger OnValidate()
                     begin
                         CurrPage.SaveRecord();
@@ -50,7 +43,6 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
                 }
                 field("No. of Assigned Att. Types"; Rec."No. of Assigned Att. Types")
                 {
-                    ToolTip = 'Specifies the number of assigned attachment types.';
                 }
             }
         }

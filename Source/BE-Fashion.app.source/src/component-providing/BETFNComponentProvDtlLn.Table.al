@@ -15,41 +15,49 @@ table 5407834 "BET FN Component Prov Dtl Ln"
         {
             Caption = 'Document No.';
             TableRelation = "BET FN Component Providing Hdr"."No.";
+            ToolTip = 'Specifies the value of the Document No. field.';
         }
         field(2; "Document Line No."; Integer)
         {
             Caption = 'Document Line No.';
+            ToolTip = 'Specifies the value of the Document Line No. field.';
         }
         field(3; "Line No."; Integer)
         {
 
             Caption = 'Line No.';
+            ToolTip = 'Specifies the value of the Line No. field.';
         }
         field(10; "Purch. Comp. Document Type"; Enum "Purchase Document Type")
         {
 
             Caption = 'Purch. Comp. Document Type';
+            ToolTip = 'Specifies the value of the Purch. Comp. Document Type field.';
         }
         field(11; "Purch. Comp. Document No."; Code[20])
         {
 
             Caption = 'Purch. Comp. Document No.';
+            ToolTip = 'Specifies the value of the Purch. Comp. Document No. field.';
         }
         field(12; "Purch. Comp. Document Line No."; Integer)
         {
 
             Caption = 'Purch. Comp. Document Line No.';
+            ToolTip = 'Specifies the value of the Purch. Comp. Document Line No. field.';
         }
         field(13; "Purch. Comp. Line No."; Integer)
         {
 
             Caption = 'Purch. Comp. Line No.';
+            ToolTip = 'Specifies the value of the Purch. Comp. Line No. field.';
         }
         field(20; "Quantity Provided"; Decimal)
         {
 
             Caption = 'Quantity Provided';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the value of the Quantity Provided field.';
         }
     }
 

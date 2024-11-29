@@ -16,17 +16,20 @@ table 5079229 "BET FN Programs Assigned"
         {
             Caption = 'Vendor No.';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Vendor No.';
         }
         field(2; Brand; Code[10])
         {
             Caption = 'Brand Code';
             Description = 'USC 30.11.11 Text => Code';
             TableRelation = "BET FN Brand";
+            ToolTip = 'Specifies the Brand.';
         }
         field(3; "Program"; Code[20])
         {
             Caption = 'Program';
             TableRelation = "BET FN Program";
+            ToolTip = 'Specifies the Program.';
         }
     }
 

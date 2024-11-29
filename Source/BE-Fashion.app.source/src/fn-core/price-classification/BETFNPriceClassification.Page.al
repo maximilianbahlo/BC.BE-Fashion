@@ -20,31 +20,24 @@ page 5079240 "BET FN Price Classification"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("No. of Price Ranges"; Rec."No. of Price Ranges")
                 {
-                    ToolTip = 'Specifies the number of Price Ranges.';
                 }
                 field("No. of Low Signs"; Rec."No. of Low Signs")
                 {
-                    ToolTip = 'Specifies the number of low price classes.';
                 }
                 field("No. of Normal Signs"; Rec."No. of Normal Signs")
                 {
-                    ToolTip = 'Specifies the number of normal price classes.';
                 }
                 field("No. of High Signs"; Rec."No. of High Signs")
                 {
-                    ToolTip = 'Specifies the number of high price classes.';
                 }
                 field("No. of Exclusive Signs"; Rec."No. of Exclusive Signs")
                 {
-                    ToolTip = 'Specifies the number of exclusive price classes.';
                 }
             }
         }

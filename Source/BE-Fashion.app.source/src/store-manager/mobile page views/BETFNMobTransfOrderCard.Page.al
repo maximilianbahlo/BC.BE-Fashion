@@ -148,27 +148,21 @@ page 5407543 "BET FN Mob Transf Order Card"
                 }
                 field("BET FN Creation Date"; Rec."BET FN Creation Date")
                 {
-                    ToolTip = 'Specifies the value of the Creation Date field.';
                 }
                 field("BET FN Creation Time"; Rec."BET FN Creation Time")
                 {
-                    ToolTip = 'Specifies the value of the Creation Time field.';
                 }
                 field("BET FN Creation From User"; Rec."BET FN Creation From User")
                 {
-                    ToolTip = 'Specifies the value of the Created From User field.';
                 }
                 field("BET FN Source Type"; Rec."BET FN Source Type")
                 {
-                    ToolTip = 'Specifies the Source Type.';
                 }
                 field("BET FN Source Subtype"; Rec."BET FN Source Subtype")
                 {
-                    ToolTip = 'Specifies the value of the Source Subtype field.';
                 }
                 field("BET FN Source No"; Rec."BET FN Source No")
                 {
-                    ToolTip = 'Specifies the Source No.';
                 }
             }
 

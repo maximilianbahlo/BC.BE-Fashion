@@ -15,13 +15,14 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         {
             Caption = 'Source Table';
             TableRelation = "BET FN Fashion Doc Src Tabs";
+            ToolTip = 'Specifies the source table id where the external documents are assigned to.';
         }
         field(2; "Attachment Type"; Code[10])
         {
             Caption = 'Attachment Type';
             NotBlank = true;
             TableRelation = "BET FN Attachment Type";
-
+            ToolTip = 'Specifies the attachment type that is assigned to the source table.';
             trigger OnValidate()
             var
                 BETFNAttachmentType: Record "BET FN Attachment Type";
@@ -35,6 +36,7 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         field(3; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the description. Can be used for additional description of the assignment.';
         }
 #pragma warning disable AL0432
         field(4; "Storage Type"; Enum "BET FN FN Doc Stg Provider")
@@ -51,29 +53,35 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
             Caption = 'Attachment Type Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the description of the attachment type.';
         }
         field(6; "Output Sequence"; Integer)
         {
             Caption = 'Output Sequence';
+            ToolTip = 'Specifies the output sequence of the attached files, e.g. on reports.';
         }
         field(7; "Set Use for Factbox Scrolling"; Boolean)
         {
             Caption = 'Set Use for Factbox Scrolling';
+            ToolTip = 'Specifies if the use for factbox scrolling is set by default for this attachment type.';
         }
         field(8; "Create thumbnail"; Boolean)
         {
             Caption = 'Create thumbnail';
             InitValue = true;
+            ToolTip = 'Specifies if a thumbnail is created for external files. The thumbnail is used in images and factboxes. This is suggested for all images.';
         }
         field(9; "Delete Storage File"; Boolean)
         {
             Caption = 'Delete Storage File';
             InitValue = true;
+            ToolTip = 'Specifies if a file will be physically deleted in the implemented storage when the external document record is deleted.';
         }
         field(13; Timeout; Integer)
         {
             Caption = 'Timeout';
             MinValue = 0;
+            ToolTip = 'Specifies the duration in milliseconds to wait before the request times out.';
         }
         field(14; "Az Shared Key"; Text[100])
         {
@@ -82,7 +90,7 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
             ObsoleteState = Pending;
             ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
             ObsoleteTag = '22.0';
-
+            ToolTip = 'Specifies the Azure Blob Storage Shared Key.';
             trigger OnValidate()
             begin
                 if (Rec."Az Shared Access Signature" <> '') and (xRec."Az Shared Key" <> Rec."Az Shared Key") and (Rec."Az Shared Key" <> '') then
@@ -92,14 +100,17 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         field(15; "Az Storage Account"; Text[50])
         {
             Caption = 'Az Storage Account';
+            ToolTip = 'Specifies the Azure Blob Storage Account.';
         }
         field(16; "Az Storage Container"; Text[50])
         {
             Caption = 'Az Storage Container';
+            ToolTip = 'Specifies the Azure Blob Storage Container.';
         }
         field(17; "Az Storage Directory"; Text[50])
         {
             Caption = 'Az Storage Directory';
+            ToolTip = 'Specifies the Azure Blob Storage Directory.';
         }
         field(18; "Az Shared Access Signature"; Text[1024])
         {
@@ -108,7 +119,7 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
             ObsoleteState = Pending;
             ObsoleteReason = '#25413 Pending removal - field will be removed and replaced with Isolated Storage.';
             ObsoleteTag = '22.0';
-
+            ToolTip = 'Specifies the value of the Az Shared Access Signature field.';
             trigger OnValidate()
             begin
                 if (Rec."Az Shared Key" <> '') and (xRec."Az Shared Access Signature" <> Rec."Az Shared Access Signature") and (Rec."Az Shared Access Signature" <> '') then
@@ -118,7 +129,7 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         field(19; "Storage Type Ex"; Enum "BET FN FN Doc Stg Provider Ex")
         {
             Caption = 'Storage Type';
-
+            ToolTip = 'Specifies the value of the Storage Type field.';
             trigger OnValidate()
             var
                 BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
@@ -134,10 +145,12 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         field(20; "Shrink Image"; Boolean)
         {
             Caption = 'Shrink Image';
+            ToolTip = 'Specifies if an image will be shrunk for the thumbnail.';
         }
         field(21; "SAS Expiry Date"; DateTime)
         {
             Caption = 'SAS-token Expiry Date';
+            ToolTip = 'Specifies the SAS-token Expiry Date';
         }
     }
 

@@ -23,18 +23,15 @@ page 5232697 "BET FN Mobile Assigned Colors"
                 field("Item No."; Rec."Item No.")
                 {
                     Caption = 'Item No.';
-                    ToolTip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
                     Caption = 'Colour Code';
-                    ToolTip = 'Specifies the Colour Code.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
                     Caption = 'Colour Description';
-                    ToolTip = 'Specifies the Colour Description.';
                 }
             }
         }

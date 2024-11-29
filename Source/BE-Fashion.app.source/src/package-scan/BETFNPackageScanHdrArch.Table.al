@@ -12,10 +12,12 @@ table 5079297 "BET FN Package Scan Hdr Arch"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
+            ToolTip = 'Specifies the No.';
         }
         field(2; "Document Type"; Enum "BET FN Package Scan Type")
         {
             Caption = 'Document Type';
+            ToolTip = 'Specifies the Document Type.';
         }
         field(3; "Created Date"; Date)
         {
@@ -24,6 +26,7 @@ table 5079297 "BET FN Package Scan Hdr Arch"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Created Date.';
         }
         field(4; "Created Time"; Time)
         {
@@ -32,6 +35,7 @@ table 5079297 "BET FN Package Scan Hdr Arch"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Created Time.';
         }
         field(5; "Created by user"; Code[50])
         {
@@ -40,28 +44,34 @@ table 5079297 "BET FN Package Scan Hdr Arch"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Created by user.';
         }
         field(6; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the value of the Location Code field.';
         }
         field(15; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the No. Series.';
         }
         field(100; "Archived at Date"; Date)
         {
             Caption = 'Archived at Date';
+            ToolTip = 'Specifies the Archived at Date.';
         }
         field(101; "Archived at Time"; Time)
         {
             Caption = 'Archived at Time';
+            ToolTip = 'Specifies the Archived at Time.';
         }
         field(102; "Archived by user"; Code[50])
         {
             Caption = 'Archived by user';
+            ToolTip = 'Specifies the Archived by user.';
         }
     }
     keys

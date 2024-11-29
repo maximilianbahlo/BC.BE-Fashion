@@ -11,7 +11,6 @@ pageextension 5407683 "BET FN Assembly Order Ext" extends "Assembly Order"
             field("BET FN Item No 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Item No. 2.';
             }
         }
         addbefore("Posting Date")
@@ -19,7 +18,6 @@ pageextension 5407683 "BET FN Assembly Order Ext" extends "Assembly Order"
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Colour.';
                 Enabled = IsAsmToOrderEditable_FN;
 
                 trigger OnValidate()
@@ -30,25 +28,21 @@ pageextension 5407683 "BET FN Assembly Order Ext" extends "Assembly Order"
             field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Colour Description.';
                 Editable = false;
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size Run.';
                 Enabled = IsAsmToOrderEditable_FN;
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size.';
                 Enabled = IsAsmToOrderEditable_FN;
             }
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the EAN Code.';
             }
         }
     }

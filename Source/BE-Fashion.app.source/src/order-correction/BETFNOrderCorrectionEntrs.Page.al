@@ -20,56 +20,43 @@ page 5079264 "BET FN Order Correction Entrs"
                 ShowCaption = false;
                 field("Source Document No."; Rec."Source Document No.")
                 {
-                    ToolTip = 'Specifies the Source Document No.';
                 }
                 field("Source Document Line No."; Rec."Source Document Line No.")
                 {
-                    ToolTip = 'Specifies the Source Document Line No.';
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
-                    ToolTip = 'Specifies the Posting Date.';
                 }
                 field(Type; Rec.Type)
                 {
-                    ToolTip = 'Specifies the Type.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ToolTip = 'Specifies the Quantity.';
                     DecimalPlaces = 0 : 3;
                 }
                 field("Substitute Item No."; Rec."Substitute Item No.")
                 {
-                    ToolTip = 'Specifies the Substitute Item No.';
                 }
                 field("Substitute Colour"; Rec."Substitute Colour")
                 {
-                    ToolTip = 'Specifies the Substitute Colour.';
                 }
                 field("Substitute Size Run"; Rec."Substitute Size Run")
                 {
-                    ToolTip = 'Specifies the Substitute Size Run.';
                 }
                 field("Substitute Size"; Rec."Substitute Size")
                 {
-                    ToolTip = 'Specifies the Substitute Size.';
                 }
             }
         }

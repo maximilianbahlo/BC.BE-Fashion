@@ -18,26 +18,31 @@ table 5138632 "BET FN Fashion Statistic Entry"
         field(1; "Posting Date"; Date)
         {
             Caption = 'Posting Date';
+            ToolTip = 'Specifies the Posting Date.';
         }
         field(2; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Location Code.';
         }
         field(3; Season; Code[10])
         {
             Caption = 'Season Code';
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Season.';
         }
         field(4; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
+            ToolTip = 'Specifies the Item Category Code.';
         }
         field(5; "Vendor No."; Code[20])
         {
             Caption = 'Vendor No.';
+            ToolTip = 'Specifies the Vendor No.';
         }
         field(6; "Item No."; Code[20])
         {
@@ -70,6 +75,7 @@ table 5138632 "BET FN Fashion Statistic Entry"
         {
             Caption = 'Country Code';
             TableRelation = "Country/Region";
+            ToolTip = 'Specifies the Country Code.';
         }
         field(22; "Price Range"; Code[10])
         {
@@ -84,6 +90,7 @@ table 5138632 "BET FN Fashion Statistic Entry"
         {
             Caption = 'Entry No.';
             Description = 'PK';
+            ToolTip = 'Specifies the Entry No.';
         }
         field(51; "Entry Source Type"; Option)
         {
@@ -91,31 +98,37 @@ table 5138632 "BET FN Fashion Statistic Entry"
             Description = 'BEDAV ASH 151230';
             OptionCaption = ' ,Historical,Value Entry,Stock Value Entry';
             OptionMembers = " ",historical,valueentry,stockvalue;
+            ToolTip = 'Specifies the Entry Source Type.';
         }
         field(52; Company; Text[30])
         {
             Caption = 'Company';
             Description = 'BEDAV ASH 151230';
+            ToolTip = 'Specifies the Company.';
         }
         field(101; Division; Code[10])
         {
             Caption = 'Division';
             TableRelation = "BET FN Division";
+            ToolTip = 'Specifies the Division.';
         }
         field(102; "Main Waregroup"; Code[10])
         {
             Caption = 'Main Waregroup';
             TableRelation = "BET FN Main Waregroup";
+            ToolTip = 'Specifies the Main Waregroup.';
         }
         field(103; Brand; Text[30])
         {
             Caption = 'Brand Code';
             TableRelation = "BET FN Brand";
+            ToolTip = 'Specifies the Brand.';
         }
         field(110; Customer; Code[20])
         {
             Caption = 'Customer';
             TableRelation = Customer;
+            ToolTip = 'Specifies the Customer.';
         }
         field(111; Agent; Code[20])
         {
@@ -156,47 +169,56 @@ table 5138632 "BET FN Fashion Statistic Entry"
         {
             Caption = 'S Quantity';
             Description = 'Umsatz';
+            ToolTip = 'Specifies the S Quantity.';
         }
         field(1002; "S Cost Amount"; Decimal)
         {
             Caption = 'S Cost Amount';
             Description = 'Umsatz';
+            ToolTip = 'Specifies the S Cost Amount.';
         }
         field(1003; "S Inventory Value Sales"; Decimal)
         {
             Caption = 'S Inventory Value Sales (LCY)';
             Description = 'Umsatz';
+            ToolTip = 'Specifies the S Inventory Value Sales.';
         }
         field(1004; "S Realized Gross Sales Amount"; Decimal)
         {
             Caption = 'S Realized Gross Sales Amount';
             Description = 'Umsatz';
+            ToolTip = 'Specifies the S Realized Gross Sales Amount.';
         }
         field(1005; "S Discount Amount Gross"; Decimal)
         {
             Caption = 'S Discount Amount Gross (LCY)';
             Description = 'Umsatz';
+            ToolTip = 'Specifies the S Discount Amount Gross.';
         }
         field(1006; "S Discount Amount Gross S."; Decimal)
         {
             Caption = 'S Discount Amount Gross (LCY)';
             DecimalPlaces = 2 : 2;
             Description = 'Umsatz';
+            ToolTip = 'Specifies the S Discount Amount Gross S..';
         }
         field(1007; "S Realized GSP Reduction"; Decimal)
         {
             Caption = 'S Realized GSPR-Amount';
             Description = 'Umsatz';
+            ToolTip = 'Specifies the S Realized GSP Reduction.';
         }
         field(1008; "S Change in GS-Prices"; Decimal)
         {
             Caption = 'S Change in GS-Prices';
             Description = 'Umsatz';
+            ToolTip = 'Specifies the S Change in GS-Prices.';
         }
         field(1009; "S Real. Net Sales Amount"; Decimal)
         {
             Caption = 'S Real. Net Sales Amount';
             Description = 'Umsatz';
+            ToolTip = 'Specifies the S Real. Net Sales Amount.';
         }
         field(1010; "S Discount Amount"; Decimal)
         {
@@ -207,66 +229,79 @@ table 5138632 "BET FN Fashion Statistic Entry"
         {
             Caption = 'P Quantity';
             Description = 'Einkauf';
+            ToolTip = 'Specifies the P Quantity.';
         }
         field(2002; "P Cost Amount"; Decimal)
         {
             Caption = 'P Cost Amount';
             Description = 'Einkauf';
+            ToolTip = 'Specifies the P Cost Amount.';
         }
         field(2003; "P Inventory Value Sales"; Decimal)
         {
             Caption = 'P Inventory Value Sales (LCY)';
             Description = 'Einkauf';
+            ToolTip = 'Specifies the P Inventory Value Sales.';
         }
         field(3001; "A Quantity"; Decimal)
         {
             Caption = 'A Quantity';
             Description = 'Zugang/Abgang';
+            ToolTip = 'Specifies the A Quantity.';
         }
         field(3002; "A Cost Amount"; Decimal)
         {
             Caption = 'A Cost Amount';
             Description = 'Zugang/Abgang';
+            ToolTip = 'Specifies the A Cost Amount.';
         }
         field(3003; "A Inventory Value Sales"; Decimal)
         {
             Caption = 'A Inventory Value Sales (LCY)';
             Description = 'Zugang/Abgang';
+            ToolTip = 'Specifies the A Inventory Value Sales.';
         }
         field(4001; "T Quantity"; Decimal)
         {
             Caption = 'T Quantity';
             Description = 'Umlagerung';
+            ToolTip = 'Specifies the T Quantity.';
         }
         field(4002; "T Cost Amount"; Decimal)
         {
             Caption = 'T Cost Amount';
             Description = 'Umlagerung';
+            ToolTip = 'Specifies the T Cost Amount.';
         }
         field(4003; "T Inventory Value Sales"; Decimal)
         {
             Caption = 'T Inventory Value Sales (LCY)';
             Description = 'Umlagerung';
+            ToolTip = 'Specifies the T Inventory Value Sales.';
         }
         field(5001; "I Quantity"; Decimal)
         {
             Caption = 'I Quantity';
             Description = 'Bestand';
+            ToolTip = 'Specifies the I Quantity.';
         }
         field(5002; "I Cost Amount"; Decimal)
         {
             Caption = 'I Cost Amount';
             Description = 'Bestand';
+            ToolTip = 'Specifies the I Cost Amount.';
         }
         field(5003; "I Inventory Value Sales"; Decimal)
         {
             Caption = 'I Inventory Value Sales (LCY)';
             Description = 'Bestand';
+            ToolTip = 'Specifies the I Inventory Value Sales.';
         }
         field(6001; "D Inventory Value Sales"; Decimal)
         {
             Caption = 'D Inventory Value Sales (LCY)';
             Description = 'Bruttopreisabschrift';
+            ToolTip = 'Specifies the D Inventory Value Sales.';
         }
     }
 

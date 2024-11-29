@@ -18,18 +18,22 @@ table 5079325 "BET FN Commission Line"
             Caption = 'Commission Code';
             NotBlank = true;
             TableRelation = "BET FN Commission".Code;
+            ToolTip = 'Specifies the Commission Code.';
         }
         field(2; "Minimum Amount (Document)"; Decimal)
         {
             Caption = 'Minimum Amount';
+            ToolTip = 'Specifies the Minimum Amount.';
         }
         field(3; "Commission %"; Decimal)
         {
             Caption = 'Commission %';
+            ToolTip = 'Specifies the Commission.';
         }
         field(4; "Maximum Line Discount %"; Decimal)
         {
             Caption = 'Maximum Discount %';
+            ToolTip = 'Specifies the Maximum Line Discount.';
         }
     }
 

@@ -14,7 +14,7 @@ table 5232710 "BET FN Order Proposal Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin
@@ -27,6 +27,7 @@ table 5232710 "BET FN Order Proposal Header"
         field(2; Description; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(8; Status; Option)
         {
@@ -34,28 +35,33 @@ table 5232710 "BET FN Order Proposal Header"
             Editable = false;
             OptionCaption = 'New,Open,Ordered';
             OptionMembers = New,Open,Ordered;
+            ToolTip = 'Specifies the Status.';
         }
         field(12; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the No. Series.';
         }
         field(13; "Creation Date"; Date)
         {
             Caption = 'Creation Date';
             Editable = false;
+            ToolTip = 'Specifies the Creation Date.';
         }
         field(14; "Creation Time"; Time)
         {
             Caption = 'Creation Time';
             Editable = false;
+            ToolTip = 'Specifies the Creation Time.';
         }
         field(15; "User ID"; Code[50])
         {
             Caption = 'User ID';
             Editable = false;
             TableRelation = User;
+            ToolTip = 'Specifies the User ID.';
         }
         field(20; "Type of Calculation"; Option)
         {
@@ -64,7 +70,7 @@ table 5232710 "BET FN Order Proposal Header"
             Description = 'KBS beterna MTH 17.08.18';
             OptionCaption = 'Model,Component,Model and Component';
             OptionMembers = Model,Component,"Model and Component";
-
+            ToolTip = 'Specifies the Type of Calculation.';
             trigger OnValidate()
             begin
                 NoLines(FieldCaption("Type of Calculation"));
@@ -73,7 +79,7 @@ table 5232710 "BET FN Order Proposal Header"
         field(100; "Sales Orders until Ship.-Date"; Date)
         {
             Caption = 'Orders until Shipment Date';
-
+            ToolTip = 'Specifies the Sales Orders until Ship.-Date.';
             trigger OnValidate()
             begin
                 NoLines(FieldCaption("Sales Orders until Ship.-Date"));
@@ -82,7 +88,7 @@ table 5232710 "BET FN Order Proposal Header"
         field(101; "Purch.-Orders until Rcpt.-Date"; Date)
         {
             Caption = 'Purch. Orders until Whse. Rec. Date';
-
+            ToolTip = 'Specifies the Purch.-Orders until Rcpt.-Date.';
             trigger OnValidate()
             begin
                 NoLines(FieldCaption("Purch.-Orders until Rcpt.-Date"));
@@ -93,7 +99,7 @@ table 5232710 "BET FN Order Proposal Header"
         {
             Caption = 'Purch. Component until Providing Date';
             Description = 'KBS beterna MTH 25.07.18';
-
+            ToolTip = 'Specifies the Purch.-Comp. until Provi.-Date.';
             trigger OnValidate()
             begin
                 NoLines(FieldCaption("Purch.-Comp. until Provi.-Date"));
@@ -104,7 +110,7 @@ table 5232710 "BET FN Order Proposal Header"
             Caption = 'Order Season Filter';
             TableRelation = "BET FN Season".Code;
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the Order Season Filter.';
             trigger OnValidate()
             var
                 Season_LT: Record "BET FN Season";
@@ -119,6 +125,7 @@ table 5232710 "BET FN Order Proposal Header"
         field(111; "Item No. 2 Filter"; Text[50])
         {
             Caption = 'Item No. 2 Filter';
+            ToolTip = 'Specifies the Item No. 2 Filter.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;
@@ -144,7 +151,7 @@ table 5232710 "BET FN Order Proposal Header"
             Caption = 'Item No. Filter';
             TableRelation = Item."No.";
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the Item No. Filter.';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -161,7 +168,7 @@ table 5232710 "BET FN Order Proposal Header"
             Caption = 'Item Category Filter';
             TableRelation = "Item Category";
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the Item Category Filter.';
             trigger OnValidate()
             begin
                 NoLines(FieldCaption("Item Category Filter"));
@@ -172,7 +179,7 @@ table 5232710 "BET FN Order Proposal Header"
             Caption = 'Location Filter';
             TableRelation = Location;
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the Location Filter.';
             trigger OnValidate()
             var
                 Location_LT: Record Location;
@@ -190,7 +197,7 @@ table 5232710 "BET FN Order Proposal Header"
             Caption = 'Location Group Filter';
             TableRelation = "BET FN Location Group";
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the Location Group Filter.';
             trigger OnValidate()
             var
                 LocationAssigned_LT: Record "BET FN Location Assigned";
@@ -215,7 +222,7 @@ table 5232710 "BET FN Order Proposal Header"
             Caption = 'Vendor Filter';
             TableRelation = Vendor;
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the Vendor Filter.';
             trigger OnValidate()
             begin
                 NoLines(FieldCaption("Vendor Filter"));
@@ -224,7 +231,7 @@ table 5232710 "BET FN Order Proposal Header"
         field(118; "Replenishment Date"; Date)
         {
             Caption = 'Replenishment Date';
-
+            ToolTip = 'Specifies the Replenishment Date.';
             trigger OnValidate()
             var
                 YouCannotChangeFieldErr: Label 'You can not change field %1 in order proposal %2, because the status is %3.', Comment = '%1, %2, %3';
@@ -243,12 +250,13 @@ table 5232710 "BET FN Order Proposal Header"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Replenishment Qty.';
         }
         field(300; "Build Sum Lines"; Boolean)
         {
             Caption = 'Build Sum Lines';
             InitValue = true;
-
+            ToolTip = 'Specifies the Build Sum Lines.';
             trigger OnValidate()
             begin
                 NoLines(FieldCaption("Build Sum Lines"));

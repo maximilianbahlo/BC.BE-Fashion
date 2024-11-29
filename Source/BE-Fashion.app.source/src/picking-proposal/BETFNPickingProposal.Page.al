@@ -22,8 +22,6 @@ page 5232717 "BET FN Picking Proposal"
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
-
                     trigger OnAssistEdit()
                     begin
                         if Rec.AssistEdit(xRec) then
@@ -32,21 +30,17 @@ page 5232717 "BET FN Picking Proposal"
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Pick. Prop. Template Code"; Rec."Pick. Prop. Template Code")
                 {
-                    ToolTip = 'Specifies the Picking Proposal Template Code.';
                 }
                 field("Max. Outst. Amount Filter"; Rec."Max. Outst. Amount Filter")
                 {
-                    ToolTip = 'Specifies the filter for the maximum outstanding amount.';
                     BlankZero = true;
                     Editable = StatusOpenEditable_G;
                 }
                 field("Allocation sequence"; Rec."Allocation sequence")
                 {
-                    ToolTip = 'Specifies the Allocation sequence.';
                     Editable = AllocationSequenceEditable_G;
 
                     trigger OnValidate()
@@ -58,11 +52,9 @@ page 5232717 "BET FN Picking Proposal"
                 field("Whs. Shipments for User"; Rec."Whs. Shipments for User")
                 {
                     LookupPageId = "User Lookup";
-                    ToolTip = 'Specifies the user.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                 }
             }
             part(PickingProposalCustOrderSub; "BET FN PickgPrpsl CustOrd Subp")
@@ -82,7 +74,6 @@ page 5232717 "BET FN Picking Proposal"
                 Caption = 'Information';
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -91,7 +82,6 @@ page 5232717 "BET FN Picking Proposal"
                 }
                 field("Created by User"; Rec."Created by User")
                 {
-                    ToolTip = 'Specifies the creating user.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -100,12 +90,10 @@ page 5232717 "BET FN Picking Proposal"
                 }
                 field("Selected Filter"; Rec."Selected Filter")
                 {
-                    ToolTip = 'Specifies the Selected Filter.';
                     Editable = false;
                 }
                 field("Created From Batch"; Rec."Created From Batch")
                 {
-                    ToolTip = 'Specifies if the Document has been created from a batch process.';
                 }
             }
         }

@@ -23,7 +23,7 @@ table 5594081 "BET FN Inventory Val. Line"
         {
             Caption = 'Item No.';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the Item No.';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -46,12 +46,13 @@ table 5594081 "BET FN Inventory Val. Line"
         field(4; Description; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(5; "Variant Code"; Code[10])
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Variant Code.';
             trigger OnValidate()
             var
                 ItemVariant_LT: Record "Item Variant";
@@ -69,6 +70,7 @@ table 5594081 "BET FN Inventory Val. Line"
             TableRelation = if ("Item No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."))
             else
             if ("Item No." = filter(= '')) "BET FN Size Runs Total";
+            ToolTip = 'Specifies the Size Run.';
         }
         field(7; Size; Code[10])
         {
@@ -76,6 +78,7 @@ table 5594081 "BET FN Inventory Val. Line"
             TableRelation = if ("Size Run" = filter(<> '')) "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"))
             else
             if ("Size Run" = filter(= '')) "BET FN Sizes Total".Code;
+            ToolTip = 'Specifies the Size.';
         }
         field(8; Colour; Code[35])
         {
@@ -83,6 +86,7 @@ table 5594081 "BET FN Inventory Val. Line"
             TableRelation = if ("Item No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."))
             else
             if ("Item No." = filter(= '')) "BET FN Colour";
+            ToolTip = 'Specifies the Colour.';
         }
         field(9; Brand; Code[10])
         {
@@ -114,6 +118,7 @@ table 5594081 "BET FN Inventory Val. Line"
         field(15; "Last Receipt Date"; Date)
         {
             Caption = 'Last Receipt Date';
+            ToolTip = 'Specifies the Last Receipt Date.';
         }
         field(16; "Unit Price"; Decimal)
         {
@@ -132,6 +137,7 @@ table 5594081 "BET FN Inventory Val. Line"
         field(18; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
+            ToolTip = 'Specifies the Item No. 2.';
         }
         field(19; "Sequence Size"; Integer)
         {
@@ -140,35 +146,41 @@ table 5594081 "BET FN Inventory Val. Line"
         field(20; "First Receipt Date"; Date)
         {
             Caption = 'First Receipt Date';
+            ToolTip = 'Specifies the First Receipt Date.';
         }
         field(40; Inventory; Decimal)
         {
             Caption = 'Inventory';
             DecimalPlaces = 0 : 1;
             Editable = false;
+            ToolTip = 'Specifies the Inventory.';
         }
         field(41; "Inventory Value per Unit"; Decimal)
         {
             BlankZero = true;
             Caption = 'Inventory Value per Unit';
             DecimalPlaces = 2 : 2;
+            ToolTip = 'Specifies the Inventory Value per Unit.';
         }
         field(42; "Cost Amount Tot. (Act)"; Decimal)
         {
             BlankZero = true;
             Caption = 'Cost Amount tot. Actual';
             DecimalPlaces = 2 : 2;
+            ToolTip = 'Specifies the Cost Amount tot. Actual.';
         }
         field(43; "Cost Amount Tot. (Exp)"; Decimal)
         {
             BlankZero = true;
             Caption = 'Cost Amount Tot. Expected';
             DecimalPlaces = 2 : 2;
+            ToolTip = 'Specifies the Cost Amount Tot. Expected.';
         }
         field(46; Location; Code[10])
         {
             Caption = 'Location';
             TableRelation = Location;
+            ToolTip = 'Specifies the Location.';
         }
         field(47; "Inventory Posting Group"; Code[20])
         {
@@ -179,6 +191,7 @@ table 5594081 "BET FN Inventory Val. Line"
         {
             Caption = 'Source Season';
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Source Season.';
         }
         field(49; "Inventory Posting Gr. Descr."; Text[100])
         {
@@ -196,6 +209,7 @@ table 5594081 "BET FN Inventory Val. Line"
         {
             Caption = 'Calculated Age';
             Editable = false;
+            ToolTip = 'Specifies the Calculated Age.';
         }
         field(61; "To Reduce"; Boolean)
         {
@@ -205,28 +219,32 @@ table 5594081 "BET FN Inventory Val. Line"
         {
             Caption = 'Has Error';
             Editable = false;
+            ToolTip = 'Specifies the Has Error.';
         }
         field(71; "Open Negative Entries"; Boolean)
         {
             Caption = 'Open Negative Entries';
             Editable = false;
+            ToolTip = 'Specifies the Open Negative Entries.';
         }
         field(72; "No or negative Inventory"; Boolean)
         {
             Caption = 'No or negative Inventory';
             Editable = false;
+            ToolTip = 'Specifies the No or negative Inventory.';
         }
         field(73; "No Actual Cost Amount"; Boolean)
         {
             Caption = 'No Actual Cost Amount';
             Editable = false;
+            ToolTip = 'Specifies the No Actual Cost Amount.';
         }
         field(100; "Depreciation Pctg"; Decimal)
         {
             BlankZero = true;
             Caption = 'Depreciation %';
             DecimalPlaces = 2 : 2;
-
+            ToolTip = 'Specifies the Depreciation %.';
             trigger OnValidate()
             var
                 ReductionOnlyWithPosInvt_Err: Label 'Reduction only with positive inventory';
@@ -258,6 +276,7 @@ table 5594081 "BET FN Inventory Val. Line"
             DecimalPlaces = 2 : 2;
             Description = 'berechnet durch Buchung';
             Editable = false;
+            ToolTip = 'Specifies the Revaluation Amount.';
         }
         field(102; "Revaluation Quantity"; Decimal)
         {
@@ -266,6 +285,7 @@ table 5594081 "BET FN Inventory Val. Line"
             DecimalPlaces = 0 : 5;
             Description = 'berechnet durch Buchung';
             Editable = false;
+            ToolTip = 'Specifies the Revaluation Quantity.';
         }
         field(103; Company; Text[50])
         {
@@ -275,27 +295,32 @@ table 5594081 "BET FN Inventory Val. Line"
         {
             Caption = 'Depreciation Amount';
             Editable = false;
+            ToolTip = 'Specifies the Depreciation Amount.';
         }
         field(105; "New Total Cost Amount"; Decimal)
         {
             Caption = 'New Total Cost Amount';
             Editable = false;
+            ToolTip = 'Specifies the New Total Cost Amount.';
         }
         field(106; "Retail Amount"; Decimal)
         {
             Caption = 'Retail Amount';
             Editable = false;
+            ToolTip = 'Specifies the Retail Amount.';
         }
         field(107; "Manual Reduction"; Boolean)
         {
             Caption = 'Manual Reduction';
             Editable = false;
+            ToolTip = 'Specifies the Manual Reduction.';
         }
         field(108; "New Unit Cost"; Decimal)
         {
             Caption = 'New Unit Cost';
             BlankZero = true;
             Description = 'beterna FD 07.04.2022';
+            ToolTip = 'Specifies the value of the New Unit Cost field.';
         }
         field(1000; "Main Waregroup Description"; Text[50])
         {
@@ -310,6 +335,7 @@ table 5594081 "BET FN Inventory Val. Line"
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(1002; "Category Description"; Text[100])
         {

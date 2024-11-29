@@ -184,13 +184,11 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                     {
                         Caption = 'Package Type';
                         Editable = false;
-                        ToolTip = 'Specifies the Package Type of the current Package.';
                     }
                     field("ShippingUnit_GT.Description"; ShippingUnit_GT.Description)
                     {
                         Caption = 'Package Type Descr.';
                         Editable = false;
-                        ToolTip = 'Specifies the Package Type of the current Package.';
                     }
                     field(PackageNo; PackageHeader_GT."No.")
                     {

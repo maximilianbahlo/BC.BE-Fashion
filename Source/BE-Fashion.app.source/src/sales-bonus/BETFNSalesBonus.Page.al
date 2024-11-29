@@ -19,15 +19,12 @@ page 5079347 "BET FN Sales Bonus"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field("Sales Bonus Type"; Rec."Sales Bonus Type")
                 {
-                    ToolTip = 'Specifies the Sales Bonus Type.';
                 }
                 field(Amount; Rec.Amount)
                 {
-                    ToolTip = 'Specifies the Amount.';
                 }
             }
         }

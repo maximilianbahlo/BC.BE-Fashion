@@ -11,7 +11,6 @@ pageextension 5407875 "BET FN Purchase List Arch Ext" extends "Purchase List Arc
             field("BET FN Deleted Manually"; Rec."BET FN Deleted Manually")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the document was manually deleted.';
             }
         }
     }

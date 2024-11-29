@@ -14,7 +14,7 @@ table 5079374 "BET FN NOS Proposal Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin
@@ -27,10 +27,12 @@ table 5079374 "BET FN NOS Proposal Header"
         field(2; "Start Date"; Date)
         {
             Caption = 'Start Date';
+            ToolTip = 'Specifies the Start Date.';
         }
         field(3; Description; Text[80])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(4; Season; Code[10])
         {
@@ -49,7 +51,7 @@ table 5079374 "BET FN NOS Proposal Header"
         {
             Caption = 'Price Group';
             TableRelation = "Customer Price Group";
-
+            ToolTip = 'Specifies the Customer Price Group.';
             trigger OnValidate()
             var
                 PriceGroupChangeNotAllowedErr: Label 'Changing the Price Group after entering the Item is not allowed.';
@@ -69,6 +71,7 @@ table 5079374 "BET FN NOS Proposal Header"
         field(8; "Ending Date"; Date)
         {
             Caption = 'Ending Date';
+            ToolTip = 'Specifies the Ending Date.';
         }
         field(50; "Nos. of Item/Colours"; Integer)
         {
@@ -78,6 +81,7 @@ table 5079374 "BET FN NOS Proposal Header"
             Caption = 'Nos. of Item/Colours';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Nos. of Item/Colours.';
         }
         field(51; "Total Qantitiy"; Decimal)
         {
@@ -88,6 +92,7 @@ table 5079374 "BET FN NOS Proposal Header"
             DecimalPlaces = 0 : 3;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Total Qantitiy.';
         }
         field(56; "Unit Cost Amount"; Decimal)
         {
@@ -97,6 +102,7 @@ table 5079374 "BET FN NOS Proposal Header"
             Caption = 'Unit Cost Amount';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Unit Cost Amount.';
         }
         field(57; "Whole Sales Amount"; Decimal)
         {

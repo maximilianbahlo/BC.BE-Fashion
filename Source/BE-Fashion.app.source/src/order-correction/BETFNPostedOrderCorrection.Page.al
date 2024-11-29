@@ -21,63 +21,48 @@ page 5232570 "BET FN Posted Order Correction"
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field(Type; Rec.Type)
                 {
-                    ToolTip = 'Specifies the Type.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Cancel Reason Code"; Rec."Cancel Reason Code")
                 {
-                    ToolTip = 'Specifies the Cancel Reason Code.';
                 }
                 field("New Shipment Date"; Rec."New Shipment Date")
                 {
-                    ToolTip = 'Specifies the New Shipment Date.';
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
-                    ToolTip = 'Specifies the Posting Date.';
                 }
                 field("Customer Filter"; Rec."Customer Filter")
                 {
-                    ToolTip = 'Specifies the Customer Filter.';
                 }
                 field("Shipment Date Filter"; Rec."Shipment Date Filter")
                 {
-                    ToolTip = 'Specifies the Shipment Date Filter.';
                 }
                 field("Order Season"; Rec."Order Season")
                 {
-                    ToolTip = 'Specifies the Order Season.';
                 }
                 field("Order Type (variable)"; Rec."Order Type (variable)")
                 {
-                    ToolTip = 'Specifies the Order Type (variable).';
                 }
                 field("From Order No."; Rec."From Order No.")
                 {
-                    ToolTip = 'Specifies the From Order No.';
                 }
                 field("To Order No."; Rec."To Order No.")
                 {
-                    ToolTip = 'Specifies the To Order No.';
                 }
                 field("Location Filter"; Rec."Location Filter")
                 {
-                    ToolTip = 'Specifies the Location Filter.';
                 }
                 field("Agent Filter"; Rec."Agent Filter")
                 {
-                    ToolTip = 'Specifies the Agent Filter.';
                 }
                 field("By Substitute Save Price/Disc"; Rec."By Substitute Save Price/Disc")
                 {
-                    ToolTip = 'Specifies the By Substitute Save Price/Disc.';
                 }
             }
             part(DocLines; "BET FN Posted Order Cor Subp")

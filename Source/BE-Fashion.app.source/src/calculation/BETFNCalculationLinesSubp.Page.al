@@ -22,32 +22,27 @@ page 5138674 "BET FN Calculation Lines Subp"
                 ShowCaption = false;
                 field("Row No."; Rec."Row No.")
                 {
-                    ToolTip = 'Specifies the Row No.';
                     Style = Strong;
                     StyleExpr = "Row No.Emphasize";
                 }
                 field("Row Description"; Rec."Row Description")
                 {
-                    ToolTip = 'Specifies the Row Description.';
                     Style = Strong;
                     StyleExpr = "Row DescriptionEmphasize";
                 }
                 field(Totaling; Rec.Totaling)
                 {
-                    ToolTip = 'Specifies the Totaling.';
                     Caption = 'Summary';
                     Style = Strong;
                     StyleExpr = TotalingEmphasize;
                 }
                 field("Comment from Template"; Rec."Comment from Template")
                 {
-                    ToolTip = 'Specifies the Comment from Template.';
                     Caption = 'Comment from template';
                     Visible = false;
                 }
                 field("Calculation 1"; Rec."Calculation 1")
                 {
-                    ToolTip = 'Specifies the Calculation 1.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[1];
                     Editable = "Calculation 1Editable";
@@ -61,7 +56,6 @@ page 5138674 "BET FN Calculation Lines Subp"
                 }
                 field("Calculation 2"; Rec."Calculation 2")
                 {
-                    ToolTip = 'Specifies the Calculation 2.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[2];
                     Editable = "Calculation 2Editable";
@@ -75,7 +69,6 @@ page 5138674 "BET FN Calculation Lines Subp"
                 }
                 field("Calculation 3"; Rec."Calculation 3")
                 {
-                    ToolTip = 'Specifies the Calculation 3.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[3];
                     Editable = "Calculation 3Editable";
@@ -89,7 +82,6 @@ page 5138674 "BET FN Calculation Lines Subp"
                 }
                 field("Calculation 4"; Rec."Calculation 4")
                 {
-                    ToolTip = 'Specifies the Calculation 4.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[4];
                     Editable = "Calculation 4Editable";
@@ -104,7 +96,6 @@ page 5138674 "BET FN Calculation Lines Subp"
                 }
                 field("Calculation 5"; Rec."Calculation 5")
                 {
-                    ToolTip = 'Specifies the Calculation 5.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[5];
                     Editable = "Calculation 5Editable";
@@ -119,19 +110,16 @@ page 5138674 "BET FN Calculation Lines Subp"
                 }
                 field(Uncalculated; Rec.Uncalculated)
                 {
-                    ToolTip = 'Specifies the Uncalculated.';
                     Caption = 'Warning';
                     Editable = false;
                 }
                 field("Line Type"; Rec."Line Type")
                 {
-                    ToolTip = 'Specifies the Line Type.';
                     Style = Strong;
                     StyleExpr = "Line TypeEmphasize";
                 }
                 field("Amount / %"; Rec."Amount / %")
                 {
-                    ToolTip = 'Specifies the Amount / %.';
                     BlankZero = true;
                     Caption = 'Amount / %';
                     Style = Strong;
@@ -139,7 +127,6 @@ page 5138674 "BET FN Calculation Lines Subp"
                 }
                 field(Currency; Rec.Currency)
                 {
-                    ToolTip = 'Specifies the Currency.';
                     Caption = 'Currency';
 
                     trigger OnValidate()
@@ -149,7 +136,6 @@ page 5138674 "BET FN Calculation Lines Subp"
                 }
                 field("Currency Factor"; Rec."Currency Factor")
                 {
-                    ToolTip = 'Specifies the Currency Factor.';
                     BlankZero = true;
                     Caption = 'Currency rate';
 
@@ -160,38 +146,30 @@ page 5138674 "BET FN Calculation Lines Subp"
                 }
                 field("Target Value"; Rec."Target Value")
                 {
-                    ToolTip = 'Specifies the Target Value.';
                     BlankZero = true;
                 }
                 field("Target Value Comment"; Rec."Target Value Comment")
                 {
-                    ToolTip = 'Specifies the Target Value Comment.';
                     Style = Strong;
                     StyleExpr = "Target Value CommentEmphasize";
                 }
                 field("Sales Type"; Rec."Sales Type")
                 {
-                    ToolTip = 'Specifies the Sales Type.';
                 }
                 field("Sales Code"; Rec."Sales Code")
                 {
-                    ToolTip = 'Specifies the Sales Code.';
                 }
                 field("For Calc.List is Purch Price"; Rec."For Calc.List is Purch Price")
                 {
-                    ToolTip = 'Specifies the For Calc.List is Purch Price.';
                 }
                 field("For Calc.List is Sales Price"; Rec."For Calc.List is Sales Price")
                 {
-                    ToolTip = 'Specifies the For Calc.List is Sales Price.';
                 }
                 field("For Calc.List is GrSales Price"; Rec."For Calc.List is GrSales Price")
                 {
-                    ToolTip = 'Specifies the For Calc.List is GrSales Price.';
                 }
                 field("For Calc.List is Margin"; Rec."For Calc.List is Margin")
                 {
-                    ToolTip = 'Specifies the For Calc.List is Margin.';
                 }
             }
         }

@@ -19,24 +19,19 @@ page 5079388 "BET FN Sales Zone"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Brand; Rec.Brand)
                 {
-                    ToolTip = 'Specifies the Brand.';
                     Visible = false;
                 }
                 field("Area Type"; Rec."Area Type")
                 {
-                    ToolTip = 'Specifies the Area Type.';
                 }
                 field("Sales Area"; Rec."Sales Area")
                 {
-                    ToolTip = 'Specifies the Sales Area.';
                 }
             }
         }

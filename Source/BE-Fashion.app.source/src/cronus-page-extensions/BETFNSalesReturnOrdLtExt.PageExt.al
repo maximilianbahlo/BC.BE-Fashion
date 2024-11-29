@@ -11,23 +11,19 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
             field("BET FN Return Type"; Rec."BET FN Return Type")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the type of the return order.';
             }
             field("BET FN Return Registered"; Rec."BET FN Return Registered")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the return order was registered.';
             }
             field("BET FN Return Refused"; Rec."BET FN Return Refused")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the return was refused.';
                 Visible = false;
             }
             field("BET FN Retrieval Arranged"; Rec."BET FN Retrieval Arranged")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if a retrieval of the return was arranged.';
                 Visible = false;
             }
             field("BET FN Prices Including VAT"; Rec."Prices Including VAT")
@@ -38,17 +34,14 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
             field("BET FN Order Quantity"; Rec."BET FN Order Quantity")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Order Quantity.';
             }
             field("BET FN Outstanding Order Qty"; Rec."BET FN Outstanding Order Qty")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Outstanding Order Quantity.';
             }
             field("BET FN Net Outstanding Ord Amt"; Rec."BET FN Net Outstanding Ord Amt")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Net Outstanding Order Amount.';
                 BlankZero = true;
             }
             field("BET FN Shipment Method Code"; Rec."Shipment Method Code")
@@ -59,7 +52,6 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
             field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Shipment Method Description.';
             }
             field("BET FN Payment Method Code"; Rec."Payment Method Code")
             {
@@ -69,13 +61,11 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
             field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Payment Method Description.';
             }
 
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Payment Terms Description.';
             }
         }
 

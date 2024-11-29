@@ -21,6 +21,7 @@ table 5232715 "BET FN Picking Proposal Line"
         {
             Caption = 'Document No.';
             TableRelation = "BET FN Picking Proposal Header"."No.";
+            ToolTip = 'Specifies the Document No.';
         }
         field(2; "Line No."; Integer)
         {
@@ -30,15 +31,18 @@ table 5232715 "BET FN Picking Proposal Line"
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(4; "Variant Code"; Code[10])
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Variant Code.';
         }
         field(5; Description; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(6; Quantity; Decimal)
         {
@@ -46,7 +50,7 @@ table 5232715 "BET FN Picking Proposal Line"
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
-
+            ToolTip = 'Specifies the Quantity.';
             trigger OnValidate()
             var
                 PickingProposalHeader_LT: Record "BET FN Picking Proposal Header";
@@ -111,47 +115,56 @@ table 5232715 "BET FN Picking Proposal Line"
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the EAN Code.';
         }
         field(10; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
             TableRelation = Location where("Use As In-Transit" = const(false));
+            ToolTip = 'Specifies the Location Code.';
         }
         field(16; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour Code.';
         }
         field(17; "Size Run Code"; Code[10])
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run Code.';
         }
         field(19; Size; Code[10])
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run Code"));
+            ToolTip = 'Specifies the Size.';
         }
         field(20; "Source Type"; Integer)
         {
             Caption = 'Source Type';
             Editable = false;
+            ToolTip = 'Specifies the Source Type.';
         }
         field(21; "Source Subtype"; Enum "Sales Document Type")
         {
             Caption = 'Source Subtype';
             Editable = false;
+            ToolTip = 'Specifies the Source Subtype.';
         }
         field(22; "Source No."; Code[20])
         {
             Caption = 'Source No.';
             Editable = false;
+            ToolTip = 'Specifies the Source No.';
         }
         field(23; "Source Line No."; Integer)
         {
             Caption = 'Source Line No.';
             Editable = false;
+            ToolTip = 'Specifies the Source Line No.';
         }
         field(24; "Source Document"; Option)
         {
@@ -159,6 +172,7 @@ table 5232715 "BET FN Picking Proposal Line"
             Editable = false;
             OptionCaption = ',Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,,Outbound Transfer';
             OptionMembers = ,"Sales Order",,,"Sales Return Order","Purchase Order",,,"Purchase Return Order",,"Outbound Transfer";
+            ToolTip = 'Specifies the Source Document.';
         }
         field(25; "Source Quantity"; Decimal)
         {
@@ -166,44 +180,51 @@ table 5232715 "BET FN Picking Proposal Line"
             Caption = 'Source Quantity';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
+            ToolTip = 'Specifies the Source Quantity.';
         }
         field(26; "Outst. Qty. in Whse. Shipment"; Decimal)
         {
             BlankZero = true;
             Caption = 'Outst. Qty. in Whse. Shipment';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Outstanding Quantity in Warehouse Shipment.';
         }
         field(27; "Qty. not allocated"; Decimal)
         {
             BlankZero = true;
             Caption = 'Qty. not allocated';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the quantity that is not allocated.';
         }
         field(28; "Sell-to Customer No."; Code[20])
         {
             Caption = 'Sell-to Customer No.';
             Editable = false;
             TableRelation = Customer;
+            ToolTip = 'Specifies the Sell-to Customer No.';
         }
         field(29; "Ship-to Country/Region Code"; Code[10])
         {
             Caption = 'Ship-to Country/Region Code';
             TableRelation = "Country/Region";
+            ToolTip = 'Specifies the Ship-to Country/Region Code.';
         }
         field(30; "Sell-to Customer Name"; Text[50])
         {
             Caption = 'Sell-to Customer Name';
+            ToolTip = 'Specifies the Sell-to Customer Name.';
         }
         field(31; "Colour Description"; Text[50])
         {
             Caption = 'Colour Description';
             Description = 'BEDAV USC 21.10.15 Text30 => Text50';
             Editable = false;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(32; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
-
+            ToolTip = 'Specifies the Item No. 2.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;
@@ -216,23 +237,28 @@ table 5232715 "BET FN Picking Proposal Line"
         {
             Caption = 'Finished';
             Editable = false;
+            ToolTip = 'Specifies if the process is finished.';
         }
         field(35; "Order Date"; Date)
         {
             Caption = 'Sales Order Date';
+            ToolTip = 'Specifies the Order Date.';
         }
         field(36; "Order Type (variable)"; Code[10])
         {
             Caption = 'Order Type (variable)';
             TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
+            ToolTip = 'Specifies the Order Type (variable).';
         }
         field(40; "Amount (LCY)"; Decimal)
         {
             Caption = 'Amount (LCY)';
+            ToolTip = 'Specifies the Amount (LCY).';
         }
         field(50; "Amount (LCY) not allocated"; Decimal)
         {
             Caption = 'Amount (LCY) not allocated';
+            ToolTip = 'Specifies the Amount (LCY) that is not allocated.';
         }
         field(60; "Ship-to Code"; Code[10])
         {
@@ -241,6 +267,7 @@ table 5232715 "BET FN Picking Proposal Line"
         field(70; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
+            ToolTip = 'Specifies the Item Category Code.';
         }
         field(80; "Item Category Description"; Text[100])
         {
@@ -249,35 +276,42 @@ table 5232715 "BET FN Picking Proposal Line"
             Caption = 'Item Category Description';
             FieldClass = FlowField;
             Editable = false;
+            ToolTip = 'Specifies the Item Category Description.';
         }
         field(81; "Whs. Shipment No."; Code[20])
         {
             Caption = 'Whs. Shipmentno.';
             TableRelation = "Warehouse Shipment Header";
+            ToolTip = 'Specifies the Warehouse Shipment No.';
         }
         field(82; "Whs. Shipment Line No."; Integer)
         {
             Caption = 'Whs. Shipment Line No.';
+            ToolTip = 'Specifies the Warehouse Shipment Line No.';
         }
         field(90; "Quantity man. updated"; Boolean)
         {
             Caption = 'Quantity man. updated';
             Description = 'BEDAV USC 29.10.14';
+            ToolTip = 'Specifies if the quantity was manually updated.';
         }
         field(91; "Quantity man. updated from"; Code[50])
         {
             Caption = 'Quantity man. updated from';
             Description = 'BEDAV USC 29.10.14';
+            ToolTip = 'Specifies the user that has manually updated the quantity.';
         }
         field(92; "Quantity man. updated Date"; Date)
         {
             Caption = 'Quantity man. updated Date';
             Description = 'BEDAV USC 29.10.14';
+            ToolTip = 'Specifies when the quantity was manually updated.';
         }
         field(93; "Quantity man. updated Time"; Time)
         {
             Caption = 'Quantity man. updated Time';
             Description = 'BEDAV USC 29.10.14';
+            ToolTip = 'Specifies when the quantity was manually updated.';
         }
         field(94; "Quantity man. updated OrigQty"; Decimal)
         {
@@ -286,6 +320,7 @@ table 5232715 "BET FN Picking Proposal Line"
             DecimalPlaces = 0 : 2;
             Description = 'BEDAV USC 29.10.14';
             MinValue = 0;
+            ToolTip = 'Specifies "Quantity man. updated orig. Qty".';
         }
         field(100; "Customer Block Reason Code"; Code[10])
         {

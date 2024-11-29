@@ -19,19 +19,15 @@ page 5079449 "BET FN EDI Brand Conversion"
                 ShowCaption = false;
                 field("Vendor No. internal"; Rec."Vendor No. internal")
                 {
-                    ToolTip = 'Specifies the internal Vendor No.';
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ToolTip = 'Specifies the Vendor Name.';
                 }
                 field("Vendor Brand"; Rec."Vendor Brand")
                 {
-                    ToolTip = 'Specifies the Vendor Brand.';
                 }
                 field("Brand (internal)"; Rec."Brand (internal)")
                 {
-                    ToolTip = 'Specifies the Brand (internal).';
                 }
             }
         }

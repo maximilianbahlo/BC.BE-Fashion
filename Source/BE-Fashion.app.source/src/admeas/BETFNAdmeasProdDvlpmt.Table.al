@@ -26,7 +26,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         {
             Caption = 'Item No.';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the Item No.';
             trigger OnValidate()
             var
                 Item: Record Item;
@@ -39,10 +39,12 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(3; Description; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(4; "Template Name"; Code[10])
         {
@@ -71,12 +73,13 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
             Editable = false;
             FieldClass = FlowField;
             TableRelation = "BET FN Size Runs Total";
+            ToolTip = 'Specifies the Gradin Size Run.';
         }
         field(7; "Gradin Reference Size"; Code[10])
         {
             Caption = 'Gradin Reference Size';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Gradin Size Run"));
-
+            ToolTip = 'Specifies the Gradin Reference Size.';
             trigger OnValidate()
             begin
                 // beterna FD 21.06.17...
@@ -102,12 +105,13 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
             Editable = false;
             OptionCaption = 'Open,Released';
             OptionMembers = Open,Released;
+            ToolTip = 'Specifies the Status.';
         }
         field(10; "No."; Code[20])
         {
             Caption = 'No.';
             Description = 'beterna FD 21.06.17';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
                 // beterna FD 21.06.17...
@@ -130,7 +134,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
             Description = 'beterna FD 21.06.17';
             TableRelation = "BET FN Admeasurement Scale"."No." where("Item No." = field("Item No."),
                                                                "Size Run" = field("Size Run"));
-
+            ToolTip = 'Specifies the Admeasurement Scale No.';
             trigger OnValidate()
             var
                 BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
@@ -162,6 +166,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the timestamp of the last modification.';
         }
         field(14; "Last Modified by User"; Code[50])
         {
@@ -170,6 +175,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the modifying user.';
         }
         field(15; "Creation Date/Time"; DateTime)
         {
@@ -178,6 +184,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the creation date and the creation time.';
         }
         field(16; "Created by User"; Code[50])
         {
@@ -186,6 +193,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the creating user.';
         }
         field(17; "No. of Recordings"; Integer)
         {
@@ -195,6 +203,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
             Description = 'beterna FD 22.06.17';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Recordings.';
         }
     }
 

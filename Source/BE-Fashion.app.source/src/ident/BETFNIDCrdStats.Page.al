@@ -21,34 +21,28 @@ page 5079279 "BET FN ID Crd Stats"
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Ident Numbers Type"; Rec."Ident Numbers Type")
                 {
-                    ToolTip = 'Specifies the Ident Numbers Type.';
                     Editable = false;
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     Editable = false;
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                     Editable = false;
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.")
                 {
-                    ToolTip = 'Specifies the Vendor Item No.';
                     Editable = false;
                     Visible = false;
                     Enabled = false;
@@ -58,22 +52,18 @@ page 5079279 "BET FN ID Crd Stats"
                 }
                 field("Vendor Item No. 50"; Rec."Vendor Item No. 50")
                 {
-                    ToolTip = 'Specifies the Vendor Item No.';
                     Editable = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                     Editable = false;
                 }
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the Size.';
                     Editable = false;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                     Editable = false;
                 }
             }
@@ -115,34 +105,28 @@ page 5079279 "BET FN ID Crd Stats"
                     Visible = LotFrameVisible;
                     field("Sum Inventory"; Rec."Sum Inventory")
                     {
-                        ToolTip = 'Specifies the Inventory.';
                         Caption = 'Inventory';
                     }
                     field("Sum Purchases (Qty.)"; Rec."Sum Purchases (Qty.)")
                     {
-                        ToolTip = 'Specifies the quantity of purchases.';
                         Caption = 'Purchase (Qty)';
                         DecimalPlaces = 0 : 3;
                     }
                     field("Sum Sales (Qty.)"; Rec."Sum Sales (Qty.)")
                     {
-                        ToolTip = 'Specifies the quantity of sales.';
                         Caption = 'Sale (Qty)';
                         DecimalPlaces = 0 : 3;
                     }
                     field("Sum Pos Adjmt. (Qty.)"; Rec."Sum Pos Adjmt. (Qty.)")
                     {
-                        ToolTip = 'Specifies the quantity of positive adjustments.';
                         Caption = 'Pos. Adjmt. (Qty)';
                     }
                     field("Sum Neg Adjmt. (Qty.)"; Rec."Sum Neg Adjmt. (Qty.)")
                     {
-                        ToolTip = 'Specifies the quantity of negative adjustments.';
                         Caption = 'Neg. Adjmt. (Qty)';
                     }
                     field("Sum Transfer (Qty.)"; Rec."Sum Transfer (Qty.)")
                     {
-                        ToolTip = 'Specifies the quantity of transfers.';
                         Caption = 'Transfer (Qty)';
                     }
                 }
@@ -152,34 +136,28 @@ page 5079279 "BET FN ID Crd Stats"
                     Visible = SerialFrameVisible;
                     field(SerialInv; Rec."Serial No. Inventory")
                     {
-                        ToolTip = 'Specifies the Inventory.';
                         Caption = 'Inventory';
                     }
                     field(SerialPurch; Rec."Serial No. Purchases (Qty.)")
                     {
-                        ToolTip = 'Specifies the quantity of purchases.';
                         Caption = 'Purchase (Qty)';
                         DecimalPlaces = 0 : 3;
                     }
                     field(SerialSale; Rec."Serial No. Sales (Qty.)")
                     {
-                        ToolTip = 'Specifies the quantity of sales.';
                         Caption = 'Sale (Qty)';
                         DecimalPlaces = 0 : 3;
                     }
                     field(SerZug; Rec."Serial No. Pos Adjmt. (Qty)")
                     {
-                        ToolTip = 'Specifies the quantity of positive adjustments.';
                         Caption = 'Pos. Adjmt. (Qty)';
                     }
                     field(SerAbg; Rec."Serial No. Neg Adjmt. (Qty)")
                     {
-                        ToolTip = 'Specifies the quantity of negative adjustments.';
                         Caption = 'Neg. Adjmt. (Qty)';
                     }
                     field(SerialTransfer; Rec."Serial No. Transfer (Qty.)")
                     {
-                        ToolTip = 'Specifies the quantity of transfers.';
                         Caption = 'Transfer (Qty)';
                     }
                 }

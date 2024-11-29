@@ -37,7 +37,6 @@ page 5232655 "BET FN Item Request Archives"
                 }
                 field(LastReceiptDate; Rec."Last Receipt Date")
                 {
-                    ToolTip = 'Specifies the last receipt date.';
                     Editable = false;
                     Importance = Additional;
                 }
@@ -67,7 +66,6 @@ page 5232655 "BET FN Item Request Archives"
                 }
                 field("Version No."; Rec."Version No.")
                 {
-                    ToolTip = 'Specifies the version number of the archived document.';
                 }
             }
         }

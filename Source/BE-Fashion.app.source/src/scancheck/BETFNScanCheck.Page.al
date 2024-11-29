@@ -23,8 +23,6 @@ page 5407682 "BET FN Scan Check"
                     ShowCaption = false;
                     field("Scan Field"; Rec."Scan Field")
                     {
-                        ToolTip = 'Specifies the value of the Scan Field field.';
-
                         trigger OnValidate()
                         var
                             ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
@@ -75,7 +73,6 @@ page 5407682 "BET FN Scan Check"
                     }
                     field("Add new Lines allowed"; Rec."Add new Lines allowed")
                     {
-                        ToolTip = 'Specifies the value of the Add new Lines allowed field.';
                         QuickEntry = false;
                         Visible = AddNewLineVis_G;
 
@@ -126,7 +123,6 @@ page 5407682 "BET FN Scan Check"
                     ShowCaption = false;
                     field("Document No."; Rec."Document No.")
                     {
-                        ToolTip = 'Specifies the value of the Document No. field.';
                     }
                     field(SourceTable_G; SourceTable_G)
                     {
@@ -136,12 +132,10 @@ page 5407682 "BET FN Scan Check"
                     }
                     field("Source No."; Rec."Source No.")
                     {
-                        ToolTip = 'Specifies the value of the Source No. field.';
                         Importance = Promoted;
                     }
                     field(ScanCheckProcessType; Rec."Scan Check Process Type")
                     {
-                        ToolTip = 'Specifies in what scan check process type the current scan check is.';
                         Caption = 'Scan Check Process Type';
                     }
                     field("InfoField_G[1]"; InfoField_G[1])
@@ -174,17 +168,14 @@ page 5407682 "BET FN Scan Check"
                     }
                     field("Source Type"; Rec."Source Type")
                     {
-                        ToolTip = 'Specifies the value of the Source Type field.';
                         Visible = false;
                     }
                     field("Source Subtype"; Rec."Source Subtype")
                     {
-                        ToolTip = 'Specifies the value of the Source Subtype field.';
                         Visible = false;
                     }
                     field("Source Batch Name"; Rec."Source Batch Name")
                     {
-                        ToolTip = 'Specifies the value of the Source Batch Name field.';
                         Visible = false;
                     }
                 }
@@ -194,39 +185,30 @@ page 5407682 "BET FN Scan Check"
                     Visible = not IsTabletClient;
                     field("Creation Date"; Rec."Creation Date")
                     {
-                        ToolTip = 'Specifies the value of the Creation Date field.';
                     }
                     field("Creation User"; Rec."Creation User")
                     {
-                        ToolTip = 'Specifies the value of the Creation User field.';
                     }
                     field("Scan Finished"; Rec."Scan Finished")
                     {
-                        ToolTip = 'Specifies the value of the Finished field.';
                     }
                     field("Scan Finished Date"; Rec."Scan Finished Date")
                     {
-                        ToolTip = 'Specifies the value of the Finished Date field.';
                     }
                     field("Scan Finished User"; Rec."Scan Finished User")
                     {
-                        ToolTip = 'Specifies the value of the Finished User field.';
                     }
                     field("Approval needed"; Rec."Approval needed")
                     {
-                        ToolTip = 'Specifies the value of the Approval needed field.';
                     }
                     field("Approval Reason"; Rec."Approval Reason")
                     {
-                        ToolTip = 'Specifies the value of the Approval Reason field.';
                     }
                     field("Document is approved"; Rec."Document is approved")
                     {
-                        ToolTip = 'Specifies the value of the Document is approved field.';
                     }
                     field("Document Posted"; Rec."Document Posted")
                     {
-                        ToolTip = 'Specifies the value of the Document Posted field.';
                     }
                 }
                 group(Control5079226)
@@ -234,19 +216,15 @@ page 5407682 "BET FN Scan Check"
                     ShowCaption = false;
                     field("No. of Difference Lines"; Rec."No. of Difference Lines")
                     {
-                        ToolTip = 'Specifies the value of the No. of Difference Lines field.';
                     }
                     field("Qty. Expected"; Rec."Qty. Expected")
                     {
-                        ToolTip = 'Specifies the value of the Qty. Expected field.';
                     }
                     field("Qty. Recorded"; Rec."Qty. Recorded")
                     {
-                        ToolTip = 'Specifies the value of the Qty. Recorded field.';
                     }
                     field("Qty. Difference"; Rec."Qty. Difference")
                     {
-                        ToolTip = 'Specifies the value of the Qty. Difference field.';
                     }
                 }
             }

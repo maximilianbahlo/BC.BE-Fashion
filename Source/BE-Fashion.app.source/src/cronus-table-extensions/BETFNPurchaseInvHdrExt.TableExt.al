@@ -155,6 +155,7 @@ tableextension 5232564 "BET FN Purchase Inv Hdr Ext" extends "Purch. Inv. Header
             Caption = 'Payment Terms Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Terms Description.';
         }
         #endregion [edi]
         field(5079491; "BET FN Shipment Method Desc"; Text[100])
@@ -164,6 +165,7 @@ tableextension 5232564 "BET FN Purchase Inv Hdr Ext" extends "Purch. Inv. Header
             Caption = 'Shipment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Shipment Method Description.';
         }
         field(5079492; "BET FN Payment Method Desc"; Text[100])
         {
@@ -172,6 +174,7 @@ tableextension 5232564 "BET FN Purchase Inv Hdr Ext" extends "Purch. Inv. Header
             Caption = 'Payment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Method Description.';
         }
         field(5079493; "BET FN Source Type"; Integer)
         {

@@ -24,24 +24,28 @@ tableextension 5079438 "BET FN Value Entry Ext" extends "Value Entry"
             DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             TableRelation = "Item Category";
+            ToolTip = 'Specifies the Item Category Code.';
         }
         field(5079205; "BET FN Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Total";
+            ToolTip = 'Specifies the Size Run.';
         }
         field(5079207; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(5079215; "BET FN Colour"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(5079230; "BET FN Season"; Code[10])
         {
@@ -80,16 +84,19 @@ tableextension 5079438 "BET FN Value Entry Ext" extends "Value Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Realized Gross Sales Price (L.';
+            ToolTip = 'Specifies the Realized Gross Sales Price (LCY).';
         }
         field(5079366; "BET FN Realized Gs Sales Amt"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Realized Gross Sales Amount';
+            ToolTip = 'Specifies the Realized Gross Sales Amount.';
         }
         field(5079368; "BET FN Discount Amount Gs LCY"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Discount Amount Gross (LCY)';
+            ToolTip = 'Specifies the Discount Amount Gross (LCY).';
         }
         field(5079369; "BET FN Serial No"; Code[20])
         {
@@ -118,6 +125,7 @@ tableextension 5079438 "BET FN Value Entry Ext" extends "Value Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Cost Amount (LCY)';
+            ToolTip = 'Specifies the Cost Amount (LCY).';
         }
         field(5079386; "BET FN Fashion Quantity"; Decimal)
         {
@@ -133,11 +141,13 @@ tableextension 5079438 "BET FN Value Entry Ext" extends "Value Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Gross Sales Amount (LCY)';
+            ToolTip = 'Specifies the Gross Sales Amount (LCY).';
         }
         field(5079389; "BET FN Cost Amount Change LCY"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Cost Amount Change (LCY)';
+            ToolTip = 'Specifies the Cost Amount Change (LCY).';
         }
         field(5079390; "BET FN Shipment Posted"; Boolean)
         {
@@ -172,6 +182,7 @@ tableextension 5079438 "BET FN Value Entry Ext" extends "Value Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Is IC Sale';
+            ToolTip = 'Specifies the number of the job ledger entry that the value entry relates to.';
         }
         #endregion [intercompany]
         #region [consignment]
@@ -198,6 +209,7 @@ tableextension 5079438 "BET FN Value Entry Ext" extends "Value Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Is Innercompany Posting';
+            ToolTip = 'Specifies the number of the job ledger entry that the value entry relates to.';
         }
         #endregion [inncercompany-posting]
     }

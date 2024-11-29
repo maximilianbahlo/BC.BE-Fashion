@@ -24,45 +24,38 @@ page 5232619 "BET FN PDM Activities"
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Model List";
                     LookupPageId = "BET FN Model List";
-                    ToolTip = 'Specifies the value of the Models -All field.';
                 }
                 field("Models - Preparation"; Rec."Models - Preparation")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Model List";
                     LookupPageId = "BET FN Model List";
-                    ToolTip = 'Specifies the value of the Models - Preparation field.';
                 }
                 field("Models - Production"; Rec."Models - Production")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Model List";
                     LookupPageId = "BET FN Model List";
-                    ToolTip = 'Specifies the value of the Models - Production field.';
                 }
                 field("Models - Sale"; Rec."Models - Sale")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Model List";
                     LookupPageId = "BET FN Model List";
-                    ToolTip = 'Specifies the value of the Models - Sale field.';
                 }
                 field("Ingredients - All"; Rec."Ingredients - All")
                 {
                     ApplicationArea = All;
                     LookupPageId = "BET FN Ingredient List";
                     DrillDownPageId = "BET FN Ingredient List";
-                    ToolTip = 'Specifies the value of the Ingredients - All field.';
                 }
                 field("Production BOM - All"; Rec."Production BOM - All")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the Production BOM - All field.';
                 }
                 field("Calculations - All"; Rec."Calculations - All")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the Calculations - All field.';
                 }
             }
             cuegroup(Tasks)
@@ -71,7 +64,6 @@ page 5232619 "BET FN PDM Activities"
                 field("Model Procedure Tasks open"; Rec."Model Procedure Tasks open")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the value of the Model Procedure Tasks - Open field.';
                 }
             }
             cuegroup("Orders and Whse. Receipts")
@@ -82,11 +74,9 @@ page 5232619 "BET FN PDM Activities"
                     ApplicationArea = All;
                     DrillDownPageId = "Purchase Order List";
                     LookupPageId = "Purchase Order List";
-                    ToolTip = 'Specifies the value of the Sample Orders field.';
                 }
                 field("Warehouse Receipts"; Rec."Warehouse Receipts")
                 {
-                    ToolTip = 'Specifies the value of the Warehouse Receipts field.';
                     ApplicationArea = All;
                     DrillDownPageId = "Warehouse Receipts";
                 }
@@ -99,21 +89,18 @@ page 5232619 "BET FN PDM Activities"
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Quality Checksum";
                     LookupPageId = "BET FN Quality Checksum";
-                    ToolTip = 'Specifies the value of the QC Documents - All field.';
                 }
                 field("Not Relased QC Documents"; Rec."Not Relased QC Documents")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Quality Checksum";
                     LookupPageId = "BET FN Quality Checksum";
-                    ToolTip = 'Specifies the value of the Not Relased QC Documents field.';
                 }
                 field("Not Finished QC Documents"; Rec."Not Finished QC Documents")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Quality Checksum";
                     LookupPageId = "BET FN Quality Checksum";
-                    ToolTip = 'Specifies the value of the Not Finished QC Documents field.';
                 }
             }
         }

@@ -16,10 +16,12 @@ table 5079355 "BET FN Stock Depr Div"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
+            ToolTip = 'Specifies the No.';
         }
         field(2; "Stocktaking Date"; Date)
         {
             Caption = 'Stocktaking Date';
+            ToolTip = 'Specifies the Stocktaking Date.';
         }
         field(4; Description; Text[30])
         {
@@ -27,11 +29,13 @@ table 5079355 "BET FN Stock Depr Div"
             Caption = 'Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Description.';
         }
         field(5; Division; Code[10])
         {
             Caption = 'Divison Code';
             TableRelation = "BET FN Division";
+            ToolTip = 'Specifies the Division.';
         }
         field(7; Quantity; Decimal)
         {
@@ -41,6 +45,7 @@ table 5079355 "BET FN Stock Depr Div"
             DecimalPlaces = 0 : 0;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Quantity.';
         }
         field(8; "Value before Depreciation"; Decimal)
         {
@@ -49,6 +54,7 @@ table 5079355 "BET FN Stock Depr Div"
             Caption = 'Value before Depreciation';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Value before Depreciation.';
         }
         field(9; "Value after Depreciation"; Decimal)
         {
@@ -57,6 +63,7 @@ table 5079355 "BET FN Stock Depr Div"
             Caption = 'Value after Depreciation';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Value after Depreciation.';
         }
         field(10; "Depreciation Amount"; Decimal)
         {
@@ -65,11 +72,13 @@ table 5079355 "BET FN Stock Depr Div"
             Caption = 'Depreciation Amount';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Depreciation Amount.';
         }
         field(13; "Comparison Stocktaking"; Code[20])
         {
             Caption = 'Comparison Stocktaking';
             TableRelation = "BET FN Stocktaking Depr";
+            ToolTip = 'Specifies the Comparison Stocktaking.';
         }
         field(16; "Depreciation Type"; Enum "BET FN Depreciation Type")
         {

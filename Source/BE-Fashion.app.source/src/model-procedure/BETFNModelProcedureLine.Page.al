@@ -22,61 +22,49 @@ page 5138686 "BET FN Model Procedure Line"
                 ShowCaption = false;
                 field("Task Code"; Rec."Task Code")
                 {
-                    ToolTip = 'Specifies the Task Code.';
                     Style = Strong;
                     StyleExpr = "Task CodeEmphasize";
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                     Style = Strong;
                     StyleExpr = DescriptionEmphasize;
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ToolTip = 'Specifies the Description 2.';
                     Visible = false;
                 }
                 field(Dependency; Rec.Dependency)
                 {
-                    ToolTip = 'Specifies the Dependency.';
                 }
                 field("Start Date"; Rec."Start Date")
                 {
-                    ToolTip = 'Specifies the Start Date.';
                     Style = Strong;
                     StyleExpr = "Start DateEmphasize";
                 }
                 field(Duration; Rec.Duration)
                 {
-                    ToolTip = 'Specifies the Duration.';
                 }
                 field("Due Date"; Rec."Due Date")
                 {
-                    ToolTip = 'Specifies the Due Date.';
                     Style = Strong;
                     StyleExpr = "Due DateEmphasize";
                 }
                 field(Responsibility; Rec.Responsibility)
                 {
-                    ToolTip = 'Specifies the Responsibility.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                 }
                 field("Sample Type"; Rec."Sample Type")
                 {
-                    ToolTip = 'Specifies the Sample Type.';
                 }
                 field("Document Type"; Rec."Document Type")
                 {
-                    ToolTip = 'Specifies the Document Type.';
                     Visible = false;
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the Document No.';
                     Visible = false;
 
                     trigger OnAssistEdit()
@@ -87,15 +75,12 @@ page 5138686 "BET FN Model Procedure Line"
                 }
                 field("Kind of receiver"; Rec."Kind of receiver")
                 {
-                    ToolTip = 'Specifies the Kind of receiver.';
                 }
                 field(Receiver; Rec.Receiver)
                 {
-                    ToolTip = 'Specifies the Receiver.';
                 }
                 field("Receiver Name"; Rec."Receiver Name")
                 {
-                    ToolTip = 'Specifies the Receiver Name.';
                 }
             }
         }

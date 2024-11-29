@@ -25,28 +25,23 @@ page 5407683 "BET FN Scan Check Sub"
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ToolTip = 'Specifies the value of the Item Description field.';
                     StyleExpr = StyleNormalField_G;
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ToolTip = 'Specifies the value of the Variant Code field.';
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the value of the Colour field.';
                     StyleExpr = StyleNormalField_G;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the value of the Size Run field.';
                     StyleExpr = StyleNormalField_G;
                 }
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the value of the Size field.';
                     StyleExpr = StyleNormalField_G;
                 }
                 field("Qty. Expected"; Rec."Qty. Expected")
@@ -66,18 +61,15 @@ page 5407683 "BET FN Scan Check Sub"
                 }
                 field("Has Difference"; Rec."Has Difference")
                 {
-                    ToolTip = 'Specifies the value of the Has Difference field.';
                     StyleExpr = StyleQtyField_G;
                 }
                 field("Serial No."; Rec."Serial No.")
                 {
-                    ToolTip = 'Specifies the value of the Serial No. field.';
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
                 field("Lot No."; Rec."Lot No.")
                 {
-                    ToolTip = 'Specifies the value of the Lot No. field.';
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
@@ -88,24 +80,20 @@ page 5407683 "BET FN Scan Check Sub"
                 }
                 field(Comment; Rec.Comment)
                 {
-                    ToolTip = 'Specifies the value of the Comment field.';
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
                 field("Line Type"; Rec."Scan Line Type")
                 {
-                    ToolTip = 'Specifies the value of the Line Type field.';
                     StyleExpr = StyleNormalField_G;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the value of the Location Code field.';
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
                 field("New Location Code"; Rec."New Location Code")
                 {
-                    ToolTip = 'Specifies the value of the New Location Code field.';
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }

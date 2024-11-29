@@ -16,7 +16,7 @@ table 5079220 "BET FN EAN"
         {
             Caption = 'Code';
             NotBlank = true;
-
+            ToolTip = 'Specifies the Code.';
             trigger OnValidate()
             var
                 LengthInvalidErr: Label 'You have to enter 12 figures. Check digit will be added.';
@@ -46,6 +46,7 @@ table 5079220 "BET FN EAN"
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
             trigger OnValidate()
             begin
                 this.GetItem();
@@ -74,7 +75,7 @@ table 5079220 "BET FN EAN"
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Variant Code.';
             trigger OnValidate()
             var
                 BETFNColoursAssigned: Record "BET FN Colours Assigned";
@@ -119,11 +120,13 @@ table 5079220 "BET FN EAN"
             Editable = false;
             OptionCaption = 'Item Variant,Lot';
             OptionMembers = "Item Variant",Lot;
+            ToolTip = 'Specifies the EAN Type.';
         }
         field(7; "Lot Code"; Code[10])
         {
             Caption = 'Lot Code';
             TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Lot Code.';
         }
         field(10; "Item Category Code"; Code[20])
         {
@@ -137,6 +140,7 @@ table 5079220 "BET FN EAN"
             TableRelation = if ("Item No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."))
             else
             if ("Item No." = filter(= '')) "BET FN Size Runs Total";
+            ToolTip = 'Specifies the Size Run.';
         }
         field(13; Size; Code[10])
         {
@@ -144,28 +148,33 @@ table 5079220 "BET FN EAN"
             TableRelation = if ("Size Run" = filter(<> '')) "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"))
             else
             if ("Size Run" = filter(= '')) "BET FN Sizes Total".Code;
+            ToolTip = 'Specifies the Size.';
         }
         field(15; Season; Code[10])
         {
             Caption = 'Season Code';
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Season.';
         }
         field(16; Description; Text[100])
         {
             Caption = 'Description';
             Description = 'USC 11.06.14 Text30 => Text50';
+            ToolTip = 'Specifies the Description.';
         }
         field(17; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
             Description = 'USC 14.10.15';
             TableRelation = "BET FN Colour";
+            ToolTip = 'Specifies the Colour Code.';
         }
         field(18; "Statistic Colour Code"; Code[10])
         {
             Caption = 'Statistic Colour Code';
             Description = 'USC 14.10.15';
             TableRelation = "BET FN Statistic Colour";
+            ToolTip = 'Specifies the Statistic Colour Code.';
         }
         field(20; "Vendor Item No."; Code[35])
         {
@@ -174,18 +183,20 @@ table 5079220 "BET FN EAN"
             ObsoleteState = Pending;
             ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Vendor Item No.';
         }
         field(21; "Vendor No."; Code[20])
         {
             Caption = 'Vendor No.';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Vendor No.';
         }
         field(22; "Vendor Colour"; Code[35])
         {
             Caption = 'Vendor Colour';
             Description = 'Fashion Code 10 -> Code 35';
             TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" where("Vendor No." = field("Vendor No."));
-
+            ToolTip = 'Specifies the Vendor Colour.';
             trigger OnValidate()
             var
                 BETFNVendorColoursAssigned: Record "BET FN Vendor Colours Assigned";
@@ -204,24 +215,29 @@ table 5079220 "BET FN EAN"
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Vendor Name.';
         }
         field(24; "Vendor Size Run"; Text[35])
         {
             Caption = 'Vendor Size Run';
+            ToolTip = 'Specifies the Vendor Size Run.';
         }
         field(25; "Vendor Size"; Text[35])
         {
             Caption = 'Vendor Size';
+            ToolTip = 'Specifies the Vendor Size.';
         }
         field(26; "Vendor Colour Desription"; Text[50])
         {
             Caption = 'Vendor Colour Desription';
             Description = 'USC 14.10.15 Text30 => Text50';
+            ToolTip = 'Specifies the Description of the Vendor Colour.';
         }
         field(27; "Vendor Item No. 50"; Code[50])
         {
             Caption = 'Vendor Item No.';
             Description = 'Fashion Code35 -> Code50';
+            ToolTip = 'Specifies the Vendor Item No.';
         }
         field(30; "Unit Cost (LCY)"; Decimal)
         {
@@ -229,6 +245,7 @@ table 5079220 "BET FN EAN"
             ObsoleteState = Pending;
             ObsoleteReason = '#33693 Pending removal - field not used anymore';
             ObsoleteTag = '24.5';
+            ToolTip = 'Specifies the Unit Cost (LCY).';
         }
         field(31; "Gross Sales Price (LCY)"; Decimal)
         {
@@ -236,6 +253,7 @@ table 5079220 "BET FN EAN"
             ObsoleteState = Pending;
             ObsoleteReason = '#33693 Pending removal - field not used anymore';
             ObsoleteTag = '24.5';
+            ToolTip = 'Specifies the Gross Sales Price (LCY).';
         }
         field(32; "Label Price (LCY)"; Decimal)
         {
@@ -247,22 +265,27 @@ table 5079220 "BET FN EAN"
         field(40; "First Possible Order Date"; Date)
         {
             Caption = 'First Possible Order Date';
+            ToolTip = 'Specifies the First Possible Order Date.';
         }
         field(41; "Last Possible Order Date"; Date)
         {
             Caption = 'Last Possible Order Date';
+            ToolTip = 'Specifies the Last Possible Order Date.';
         }
         field(42; "Earliest Shipment Date"; Date)
         {
             Caption = 'Earliest Shipment Date';
+            ToolTip = 'Specifies the Earliest Shipment Date.';
         }
         field(43; "Latest Shipment Date"; Date)
         {
             Caption = 'Latest Shipment Date';
+            ToolTip = 'Specifies the Latest Shipment Date.';
         }
         field(44; "Lead Time Calculation"; Code[20])
         {
             Caption = 'Lead Time Calculation';
+            ToolTip = 'Specifies the Lead Time Calculation.';
         }
         field(50; "Document No."; Text[35])
         {
@@ -281,6 +304,7 @@ table 5079220 "BET FN EAN"
         {
             Caption = 'Currency Code';
             TableRelation = Currency;
+            ToolTip = 'Specifies the Currency Code.';
         }
         field(54; "Starting Date"; Date)
         {
@@ -387,6 +411,7 @@ table 5079220 "BET FN EAN"
             DecimalPlaces = 0 : 2;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Inventory.';
         }
         field(81; "Sales (Qty.)"; Decimal)
         {
@@ -401,6 +426,7 @@ table 5079220 "BET FN EAN"
             DecimalPlaces = 0 : 2;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the quantity of sales.';
         }
         field(83; "Purchases (Qty.)"; Decimal)
         {
@@ -415,6 +441,7 @@ table 5079220 "BET FN EAN"
             DecimalPlaces = 0 : 2;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the quantity of purchases.';
         }
         field(100; "Depository Item"; Boolean)
         {

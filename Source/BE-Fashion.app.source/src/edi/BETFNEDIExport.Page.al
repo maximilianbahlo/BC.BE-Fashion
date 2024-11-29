@@ -22,8 +22,6 @@ page 5407770 "BET FN EDI Export"
             {
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
-
                     trigger OnDrillDown()
                     begin
                         Rec.AssistEdit(Rec);
@@ -31,31 +29,24 @@ page 5407770 "BET FN EDI Export"
                 }
                 field("Document Type"; Rec."Document Type")
                 {
-                    ToolTip = 'Specifies the Document Type.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ToolTip = 'Specifies the EDI Partner Code.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("Posting Date From"; Rec."Posting Date From")
                 {
-                    ToolTip = 'Specifies the Starting Date for the Posting Date.';
                 }
                 field("Posting Date To"; Rec."Posting Date To")
                 {
-                    ToolTip = 'Specifies the Starting Date for Posting Date.';
                 }
                 field("EDI Export Entry Created"; Rec."EDI Export Entry Created")
                 {
-                    ToolTip = 'Specifies if the EDI Export Entry is created.';
                     Editable = false;
                 }
                 group("OUT INVRPT")
@@ -63,27 +54,21 @@ page 5407770 "BET FN EDI Export"
                     Visible = Rec."Document Type" = Rec."Document Type"::"OUT INVRPT";
                     field("OUT INVRPT Type"; Rec."OUT INVRPT Type")
                     {
-                        ToolTip = 'Specifies the OUT INVRPT Type.';
                     }
                     field("OUT INVRPT Document Type"; Rec."OUT INVRPT Document Type")
                     {
-                        ToolTip = 'Specifies the OUT INVRPT Document Type.';
                     }
                     field("Inventory Location Code"; Rec."Inventory Location Code")
                     {
-                        ToolTip = 'Specifies the Inventory Location Code.';
                     }
                     field("OUT INVRPT Document No."; Rec."OUT INVRPT Document No.")
                     {
-                        ToolTip = 'Specifies the OUT INVRPT Document No.';
                     }
                     field("Transfer from Location Code"; Rec."Transfer from Location Code")
                     {
-                        ToolTip = 'Specifies the Transfer from Location Code.';
                     }
                     field("Transfer To Location Code"; Rec."Transfer To Location Code")
                     {
-                        ToolTip = 'Specifies the Transfer To Location Code.';
                     }
                 }
                 group("OUT SLSRPT")
@@ -91,11 +76,9 @@ page 5407770 "BET FN EDI Export"
                     Visible = Rec."Document Type" = Rec."Document Type"::"OUT SLSRPT";
                     field("Location Code"; Rec."Location Code")
                     {
-                        ToolTip = 'Specifies the Location Code.';
                     }
                     field(Brand; Rec.Brand)
                     {
-                        ToolTip = 'Specifies the Brand.';
                     }
                 }
             }

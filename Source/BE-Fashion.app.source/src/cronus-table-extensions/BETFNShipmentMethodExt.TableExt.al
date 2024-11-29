@@ -16,6 +16,7 @@ tableextension 5232680 "BET FN Shipment Method Ext" extends "Shipment Method"
         {
             DataClassification = CustomerContent;
             Caption = 'Calculate Freight';
+            ToolTip = 'Specifies if the freight will be calculated.';
         }
     }
 }

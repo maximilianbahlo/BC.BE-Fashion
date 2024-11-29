@@ -21,6 +21,7 @@ table 5079419 "BET FN Posted Advice Header"
         {
             Caption = 'No.';
             Editable = false;
+            ToolTip = 'Specifies the No.';
         }
         field(2; "No. Series"; Code[20])
         {
@@ -36,6 +37,7 @@ table 5079419 "BET FN Posted Advice Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Creation Date.';
         }
         field(4; "Created by User"; Code[50])
         {
@@ -44,15 +46,18 @@ table 5079419 "BET FN Posted Advice Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the creating user.';
         }
         field(5; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
             TableRelation = Location where("Use As In-Transit" = const(false));
+            ToolTip = 'Specifies the Location Code.';
         }
         field(6; "Vendor Shipment No."; Code[35])
         {
             Caption = 'Vendor Shipment No.';
+            ToolTip = 'Specifies the Vendor Shipment No.';
         }
         field(9; "Posting Date"; Date)
         {
@@ -61,15 +66,18 @@ table 5079419 "BET FN Posted Advice Header"
         field(10; "Expected Receipt Date"; Date)
         {
             Caption = 'Expected Receipt Date';
+            ToolTip = 'Specifies the Expected Receipt Date.';
         }
         field(11; "Buy-from Vendor No."; Code[20])
         {
             Caption = 'Buy-from Vendor No.';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Buy-from Vendor No.';
         }
         field(12; "Buy-from Vendor Name"; Text[50])
         {
             Caption = 'Buy-from Vendor Name';
+            ToolTip = 'Specifies the Buy-from Vendor Name.';
         }
         field(13; Status; Option)
         {
@@ -81,16 +89,19 @@ table 5079419 "BET FN Posted Advice Header"
         {
             Caption = 'Receiving Location Code';
             TableRelation = Location where("Use As In-Transit" = const(false));
+            ToolTip = 'Specifies the Target Location Code.';
         }
         field(15; "Automatically created"; Boolean)
         {
             Caption = 'Automatically created';
+            ToolTip = 'Specifies if document is created automatically.';
         }
         field(16; "Purchaser Code"; Code[20])
         {
             Caption = 'Purchaser Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
+            ToolTip = 'Specifies the Purchaser Code.';
         }
         field(17; "Purchaser Name"; Text[100])
         {
@@ -99,6 +110,7 @@ table 5079419 "BET FN Posted Advice Header"
             Caption = 'Purchaser Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Purchaser Name.';
         }
         field(24; "Transf. posted to targ. loc."; Boolean)
         {
@@ -118,6 +130,7 @@ table 5079419 "BET FN Posted Advice Header"
         {
             Caption = 'First Order No.';
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
+            ToolTip = 'Specifies the First Order No.';
         }
         field(51; "Order Type (variable)"; Code[80])
         {
@@ -126,64 +139,77 @@ table 5079419 "BET FN Posted Advice Header"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Order Type (variable).';
         }
         field(52; "Transport Reference"; Text[30])
         {
             Caption = 'Transport Reference';
+            ToolTip = 'Specifies the Transport Reference.';
         }
         field(53; "Est. Time of Departure ETD"; Date)
         {
             Caption = 'Est. Time of Departure ETD';
+            ToolTip = 'Specifies the "Est. Time of Departure ETD".';
         }
         field(54; "Port of Departure"; Code[10])
         {
             Caption = 'Port of Departure';
             TableRelation = "Entry/Exit Point";
+            ToolTip = 'Specifies the Port of Departure.';
         }
         field(55; "Port of Arrival"; Code[10])
         {
             Caption = 'Port of Arrival';
             TableRelation = "Entry/Exit Point";
+            ToolTip = 'Specifies the Port of Arrival.';
         }
         field(56; "Estimated Time of Arrival ETA"; Date)
         {
             Caption = 'Estimated Time of Arrival ETA';
+            ToolTip = 'Specifies the "Estimated Time of Arrival ETA".';
         }
         field(57; "Bill of Lading No."; Code[20])
         {
             Caption = 'Bill of Lading No.';
+            ToolTip = 'Specifies the Bill of Lading No.';
         }
         field(58; "Container No."; Code[20])
         {
             Caption = 'Information Container No.';
+            ToolTip = 'Specifies the Container No.';
         }
         field(59; "No. of Boxes"; Decimal)
         {
             BlankZero = true;
             Caption = 'No. of Boxes';
             DecimalPlaces = 0 : 2;
+            ToolTip = 'Specifies the number of Boxes.';
         }
         field(60; "Type of shipment"; Option)
         {
             Caption = 'Type of shipment';
             OptionCaption = ' ,Package,Palette';
             OptionMembers = " ",Package,Palette;
+            ToolTip = 'Specifies the Type of shipment.';
         }
         field(61; "Unit Volume"; Decimal)
         {
             Caption = 'Unit Volume (m³)';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
+            ToolTip = 'Specifies the Unit Volume.';
         }
         field(62; Weight; Decimal)
         {
             Caption = 'Weight (kg)';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
+            ToolTip = 'Specifies the Weight.';
         }
         field(63; "Customs Registration No."; Text[30])
         {
             Caption = 'Customs Registration No.';
+            ToolTip = 'Specifies the Customs Registration No.';
         }
         field(64; "Whse. Receipt No."; Code[20])
         {
@@ -198,14 +224,17 @@ table 5079419 "BET FN Posted Advice Header"
         field(66; Canceled; Boolean)
         {
             Caption = 'Storniert';
+            ToolTip = 'Specifies if the advice is canceled.';
         }
         field(67; "Cancel Date"; Date)
         {
             Caption = 'Stornodatum';
+            ToolTip = 'Specifies the Cancel Date.';
         }
         field(68; "Canceled by"; Code[50])
         {
             Caption = 'Storniert von';
+            ToolTip = 'Specifies the cancelling user.';
         }
         field(69; "Shipping No."; Code[20])
         {
@@ -214,6 +243,7 @@ table 5079419 "BET FN Posted Advice Header"
         field(70; Finished; Boolean)
         {
             Caption = 'Finished';
+            ToolTip = 'Specifies if the process is finished.';
         }
         field(71; "Shipping No. Series"; Code[20])
         {
@@ -230,17 +260,20 @@ table 5079419 "BET FN Posted Advice Header"
             DecimalPlaces = 0 : 2;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the received quantity.';
         }
         field(73; "Container Type"; Option)
         {
             Caption = 'Container Type';
             OptionCaption = ' ,20ft Container,40ft Container,40ft High Cube,LCL';
             OptionMembers = " ","20ft Container","40ft Container","40ft High Cube",LCL;
+            ToolTip = 'Specifies the Container Type.';
         }
         field(74; "Transport Method"; Code[10])
         {
             Caption = 'Transport Method';
             TableRelation = "Transport Method";
+            ToolTip = 'Specifies the Transport Method.';
         }
         field(75; "Transport Method Desc."; Text[100])
         {
@@ -249,22 +282,27 @@ table 5079419 "BET FN Posted Advice Header"
             Caption = 'Transport Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Description of the Transport Method.';
         }
         field(200; "Finished from User"; Code[50])
         {
             Caption = 'Finished from User';
+            ToolTip = 'Specifies the finishing user.';
         }
         field(201; "Finished at Date"; Date)
         {
             Caption = 'Finished at Date';
+            ToolTip = 'Specifies the finishing date.';
         }
         field(202; "Finished at Time"; Time)
         {
             Caption = 'Finished at Time';
+            ToolTip = 'Specifies the finishing time.';
         }
         field(204; "Source Advice No."; Code[20])
         {
             Caption = 'Source Advice No.';
+            ToolTip = 'Specifies the Source Advice No.';
         }
         field(205; "Missing Qty. in Adv.Finished"; Decimal)
         {
@@ -275,6 +313,7 @@ table 5079419 "BET FN Posted Advice Header"
             DecimalPlaces = 0 : 2;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the missing quantity.';
         }
     }
 

@@ -18,22 +18,26 @@ table 5079388 "BET FN Sales Zone"
             Caption = 'Code';
             Description = 'BEDAV USC 30.04.2013 Property NotBlank YES';
             NotBlank = true;
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "Area Type"; Option)
         {
             Caption = 'Area Type';
             OptionCaption = 'Area,Corner,Shop';
             OptionMembers = "Area",Corner,Shop;
+            ToolTip = 'Specifies the Area Type.';
         }
         field(5; Brand; Code[10])
         {
             Caption = 'Brand Code';
             Description = 'USC 30.11.11 Text => Code';
             TableRelation = "BET FN Brand";
+            ToolTip = 'Specifies the Brand.';
         }
         field(10; "Location Filter"; Code[10])
         {
@@ -57,6 +61,7 @@ table 5079388 "BET FN Sales Zone"
             Caption = 'Sales Area';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Sales Area.';
         }
     }
 

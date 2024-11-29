@@ -12,7 +12,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             Caption = 'Process Type';
             OptionCaption = ' ,Stacking,Whse. Replenishment,Transfer,Picking';
             OptionMembers = " ",Stacking,"Whse. Replenishment",Transfer,Pick;
-
+            ToolTip = 'Specifies the Process Type.';
             trigger OnValidate()
             var
                 WarehouseActivityHeaderFunc_LC: Codeunit "BET FN Whse Activ Hdr Func";
@@ -30,6 +30,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             ObsoleteState = Pending;
             ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
             ObsoleteTag = '22.4';
+            ToolTip = 'Specifies the creation date.';
         }
         field(5232652; "BET FN Created Time"; Time)
         {
@@ -39,6 +40,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             ObsoleteState = Pending;
             ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
             ObsoleteTag = '22.4';
+            ToolTip = 'Specifies the Creation Time.';
         }
         field(5232653; "BET FN Created By User"; Code[50])
         {
@@ -48,6 +50,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             ObsoleteState = Pending;
             ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
             ObsoleteTag = '22.4';
+            ToolTip = 'Specifies the creating user.';
         }
         field(5232654; "BET FN Transport Medium"; Code[20])
         {
@@ -74,13 +77,14 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         {
             DataClassification = CustomerContent;
             Caption = 'Whse. Replenishment No.';
+            ToolTip = 'Specifies the Whse. Replenishment No.';
         }
         field(5232659; "BET FN Whse Rplnsht Frm Zn"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Whse. Replenishment from Zone';
             TableRelation = Zone.Code where("Location Code" = field("Location Code"));
-
+            ToolTip = 'Specifies the "Whse. Replenishment from Zone".';
             trigger OnValidate()
             var
                 WarehouseActivityRequest_LT: Record "BET FN Warehouse Activity Rqst";
@@ -104,6 +108,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Total Quantity Outstanding.';
         }
         field(5407520; "BET FN Total Quantity"; Decimal)
         {
@@ -115,6 +120,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Total Quantity.';
         }
         field(5407521; "BET FN Tot Qty Outstd Rplnsht"; Decimal)
         {
@@ -148,6 +154,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Total Quantity Take.';
         }
         field(5407524; "BET FN Total Quantity Place"; Decimal)
         {
@@ -160,6 +167,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Total Quantity.';
         }
         field(5407525; "BET FN Total Qty Outstd Take"; Decimal)
         {
@@ -172,6 +180,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Total Quantity Outstand. Take.';
         }
         field(5407526; "BET FN Total Qty Outstd Plc"; Decimal)
         {
@@ -184,6 +193,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Total Quantity Outstand. Place.';
         }
         field(5407527; "BET FN Pick To Bin Code"; Code[20])
         {
@@ -205,6 +215,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             DataClassification = CustomerContent;
             OptionCaption = 'Single Order,Multi Order,One Order Item';
             OptionMembers = "Single Order","Multi Order","One Item Order";
+            ToolTip = 'Specifies the Picking Type.';
         }
         field(5407531; "BET FN Whse Document Type"; Option)
         {
@@ -213,6 +224,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             Editable = false;
             OptionCaption = ' ,Receipt,Shipment,Internal Put-away,Internal Pick,Production,Movement Worksheet,,Assembly';
             OptionMembers = " ",Receipt,Shipment,"Internal Put-away","Internal Pick",Production,"Movement Worksheet",,Assembly;
+            ToolTip = 'Specifies the Warehouse Document Type.';
         }
         field(5407532; "BET FN Whse Document No"; Code[20])
         {
@@ -231,12 +243,14 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             else
             if ("BET FN Whse Document Type" = const(Assembly)) "Assembly Header"."No." where("Document Type" = const(Order),
                                                                                                            "No." = field("BET FN Whse Document No"));
+            ToolTip = 'Specifies the Warehouse Document No.';
         }
         field(5407533; "BET FN Picking Carriage No"; Code[10])
         {
             Caption = 'Picking Carriage No.';
             DataClassification = CustomerContent;
             TableRelation = "BET FN Picking Carriage Header"."No.";
+            ToolTip = 'Specifies the Picking Carriage No.';
         }
         #endregion [pmde]
     }

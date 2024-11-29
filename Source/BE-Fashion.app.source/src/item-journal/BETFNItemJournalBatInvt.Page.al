@@ -45,11 +45,9 @@ page 5232658 "BET FN Item Journal Bat Invt"
                 }
                 field("Location Code"; Rec."BET FN Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Posting Date"; Rec."BET FN Posting Date")
                 {
-                    ToolTip = 'Specifies the Posting Date.';
                 }
                 field("Inventory To Date"; Rec."BET FN Inventory To Date")
                 {
@@ -57,7 +55,6 @@ page 5232658 "BET FN Item Journal Bat Invt"
                 }
                 field("Document No."; Rec."BET FN Document No")
                 {
-                    ToolTip = 'Specifies the Document No.';
                 }
             }
         }

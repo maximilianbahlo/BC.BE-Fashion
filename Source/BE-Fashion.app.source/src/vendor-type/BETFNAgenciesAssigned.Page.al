@@ -19,25 +19,20 @@ page 5407792 "BET FN Agencies Assigned"
             {
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                     Visible = false;
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ToolTip = 'Specifies the Vendor Name.';
                     Visible = false;
                 }
                 field("Agency No."; Rec."Agency No.")
                 {
-                    ToolTip = 'Specifies the Agency No.';
                 }
                 field("Agency Name"; Rec."Agency Name")
                 {
-                    ToolTip = 'Specifies the Agency Name.';
                 }
                 field(Default; Rec.Default)
                 {
-                    ToolTip = 'Specifies the default agency.';
                 }
             }
         }

@@ -17,7 +17,7 @@ table 5079367 "BET FN Fashion Dimensions"
         {
             Caption = 'Code';
             NotBlank = true;
-
+            ToolTip = 'Specifies the Code.';
             trigger OnValidate()
             var
                 BusUnit: Record "Business Unit";
@@ -45,14 +45,17 @@ table 5079367 "BET FN Fashion Dimensions"
         field(2; Name; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Name.';
         }
         field(3; "Code Caption"; Text[30])
         {
             Caption = 'Code Caption';
+            ToolTip = 'Specifies the Code Caption.';
         }
         field(4; "Filter Caption"; Text[30])
         {
             Caption = 'Filter Caption';
+            ToolTip = 'Specifies the Filter Caption.';
         }
     }
 

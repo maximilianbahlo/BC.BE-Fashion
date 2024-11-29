@@ -17,20 +17,23 @@ table 5079444 "BET FN EDI Size Conversion"
         {
             Caption = 'Vendor No. internal';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the internal Vendor No.';
         }
         field(31; "Vendor Size Run"; Code[35])
         {
             Caption = 'Vendor Size Run';
+            ToolTip = 'Specifies the Vendor Size Run.';
         }
         field(32; "Vendor Size"; Code[35])
         {
             Caption = 'Vendor Size';
+            ToolTip = 'Specifies the Vendor Size.';
         }
         field(33; "Size Run (internal)"; Code[10])
         {
             Caption = 'Size Run (internal)';
             TableRelation = "BET FN Item Category Size Run"."Size Run" where("Item Category Code" = field("Item Category Code"));
-
+            ToolTip = 'Specifies the Size Run (internal).';
             trigger OnValidate()
             var
                 SizeRunsTotal_LT: Record "BET FN Size Runs Total";
@@ -58,6 +61,7 @@ table 5079444 "BET FN EDI Size Conversion"
         {
             Caption = 'Size (internal)';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run (internal)"));
+            ToolTip = 'Specifies the Size (internal).';
         }
         field(40; "Vendor Item Category Code"; Code[35])
         {
@@ -98,10 +102,12 @@ table 5079444 "BET FN EDI Size Conversion"
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Vendor Name.';
         }
         field(321; "Creation Date"; Date)
         {
             Caption = 'Creation Date';
+            ToolTip = 'Specifies the Creation Date.';
         }
     }
 

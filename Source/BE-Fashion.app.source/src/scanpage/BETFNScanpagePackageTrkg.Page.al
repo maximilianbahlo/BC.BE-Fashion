@@ -57,7 +57,6 @@ page 5407517 "BET FN Scanpage Package Trkg"
                     }
                     field("Shipment No."; this.PackageHeader_GT."Shipment No.")
                     {
-                        ToolTip = 'Specifies the Shipment No.';
                         Caption = 'Shipment No.';
                         Editable = false;
                     }
@@ -74,14 +73,12 @@ page 5407517 "BET FN Scanpage Package Trkg"
                         ObsoleteTag = '23.3';
                         ObsoleteReason = '#32217 Pending - field too short for most tracking numbers';
                         ObsoleteState = Pending;
-                        ToolTip = 'Specifies the Tracking ID number.';
                         Caption = 'Tracking-ID No.';
                         Editable = false;
                         Visible = false;
                     }
                     field("Tracking ID No."; this.PackageHeader_GT."Tracking ID No.")
                     {
-                        ToolTip = 'Specifies the Tracking ID number.';
                         Caption = 'Tracking-ID No.';
                         Editable = false;
                     }

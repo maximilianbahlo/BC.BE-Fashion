@@ -22,35 +22,28 @@ page 5232705 "BET FN Control Lines Job Queue"
             {
                 field(Company; Rec.Company)
                 {
-                    ToolTip = 'Specifies the Company.';
                 }
                 field("JobQueue Total"; Rec."JobQueue Total")
                 {
-                    ToolTip = 'Specifies the number of total Job Queues.';
                 }
                 field("JobQueue Ready"; Rec."JobQueue Ready")
                 {
-                    ToolTip = 'Specifies the number of ready Job Queues.';
                     Style = Favorable;
                     StyleExpr = true;
                 }
                 field("JobQueue In Process"; Rec."JobQueue In Process")
                 {
-                    ToolTip = 'Specifies the number of Job Queues In Process.';
                 }
                 field("JobQueue Error"; Rec."JobQueue Error")
                 {
-                    ToolTip = 'Specifies No. of Job Queues with error.';
                     Style = Unfavorable;
                     StyleExpr = true;
                 }
                 field("JobQueue On Hold"; Rec."JobQueue On Hold")
                 {
-                    ToolTip = 'Specifies the number of Job Queues on fold.';
                 }
                 field("JobQueue Finished"; Rec."JobQueue Finished")
                 {
-                    ToolTip = 'Specifies the number of Job Queues finished.';
                     Style = Favorable;
                     StyleExpr = true;
                 }

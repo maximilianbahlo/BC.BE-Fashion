@@ -69,25 +69,21 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 Caption = 'Next Scan (Bin | EAN | Container |Quantity)';
                 Editable = false;
                 StyleExpr = StyleNextEAN_G;
-                ToolTip = 'Specifies the next element to scan';
             }
             field(NextItem; TempBETFNMDEProcess."Next Scan Information 2")
             {
                 Caption = 'next Item';
                 Editable = false;
-                ToolTip = 'Specifies the next element to scan';
             }
             field(ItemDescription; TempBETFNMDEProcess."Next Scan Information 3")
             {
                 Caption = 'Item Description';
                 Editable = false;
-                ToolTip = 'Specifies the next element to scan';
             }
             field(ColourContainerNo; TempBETFNMDEProcess."Next Container Pic. For Pick")
             {
                 Caption = 'Colour Container No.';
                 Editable = false;
-                ToolTip = 'Specifies the colour of container, to add the item.';
             }
             field(NextScan; TempBETFNMDEProcess."Bin Code" + ' |  ' + TempBETFNMDEProcess.Barcode + ' |  ' + TempBETFNMDEProcess."Container No.")
             {

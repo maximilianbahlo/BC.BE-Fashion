@@ -33,6 +33,7 @@ table 5079441 "BET FN Job Queue Entry Cockpit"
         {
             Caption = 'Last Ready State';
             Editable = false;
+            ToolTip = 'Specifies the Last Ready State.';
         }
         field(5; "Expiration Date/Time"; DateTime)
         {
@@ -41,6 +42,7 @@ table 5079441 "BET FN Job Queue Entry Cockpit"
         field(6; "Earliest Start Date/Time"; DateTime)
         {
             Caption = 'Earliest Start Date/Time';
+            ToolTip = 'Specifies the Earliest Start Date/Time.';
         }
         field(7; "Object Type to Run"; Option)
         {
@@ -79,11 +81,13 @@ table 5079441 "BET FN Job Queue Entry Cockpit"
             Editable = false;
             OptionCaption = 'Ready,In Process,Error,On Hold,Finished';
             OptionMembers = Ready,"In Process",Error,"On Hold",Finished;
+            ToolTip = 'Specifies the Status.';
         }
         field(14; Priority; Integer)
         {
             Caption = 'Priority';
             InitValue = 1000;
+            ToolTip = 'Specifies the Priority.';
         }
         field(15; "Record ID to Process"; RecordId)
         {
@@ -92,50 +96,62 @@ table 5079441 "BET FN Job Queue Entry Cockpit"
         field(16; "Parameter String"; Text[250])
         {
             Caption = 'Parameter String';
+            ToolTip = 'Specifies the Parameter String.';
         }
         field(17; "Recurring Job"; Boolean)
         {
             Caption = 'Recurring Job';
+            ToolTip = 'Specifies the job queue is an recurring job.';
         }
         field(18; "No. of Minutes between Runs"; Integer)
         {
             Caption = 'No. of Minutes between Runs';
+            ToolTip = 'Specifies the number of Minutes between Runs.';
         }
         field(19; "Run on Mondays"; Boolean)
         {
             Caption = 'Run on Mondays';
+            ToolTip = 'Specifies if the job queue will run on Mondays.';
         }
         field(20; "Run on Tuesdays"; Boolean)
         {
             Caption = 'Run on Tuesdays';
+            ToolTip = 'Specifies if the job queue will run on Tuesdays.';
         }
         field(21; "Run on Wednesdays"; Boolean)
         {
             Caption = 'Run on Wednesdays';
+            ToolTip = 'Specifies if the job queue will run on Wednesdays.';
         }
         field(22; "Run on Thursdays"; Boolean)
         {
             Caption = 'Run on Thursdays';
+            ToolTip = 'Specifies if the job queue will run on Thursdays.';
         }
         field(23; "Run on Fridays"; Boolean)
         {
             Caption = 'Run on Fridays';
+            ToolTip = 'Specifies if the job queue will run on Fridays.';
         }
         field(24; "Run on Saturdays"; Boolean)
         {
             Caption = 'Run on Saturdays';
+            ToolTip = 'Specifies if the job queue will run on Saturdays.';
         }
         field(25; "Run on Sundays"; Boolean)
         {
             Caption = 'Run on Sundays';
+            ToolTip = 'Specifies if the job queue will run on Sundays.';
         }
         field(26; "Starting Time"; Time)
         {
             Caption = 'Starting Time';
+            ToolTip = 'Specifies the Starting Time.';
         }
         field(27; "Ending Time"; Time)
         {
             Caption = 'Ending Time';
+            ToolTip = 'Specifies the Ending Time.';
         }
         field(28; "Reference Starting Time"; DateTime)
         {
@@ -145,6 +161,7 @@ table 5079441 "BET FN Job Queue Entry Cockpit"
         field(30; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(31; "Run in User Session"; Boolean)
         {
@@ -159,6 +176,7 @@ table 5079441 "BET FN Job Queue Entry Cockpit"
         {
             Caption = 'Job Queue Category Code';
             TableRelation = "Job Queue Category";
+            ToolTip = 'Specifies the Job Queue Category Code.';
         }
         field(34; "Error Message"; Text[250])
         {
@@ -184,6 +202,7 @@ table 5079441 "BET FN Job Queue Entry Cockpit"
         {
             Caption = 'User Session Started';
             Editable = false;
+            ToolTip = 'Specifies when the user session was started.';
         }
         field(42; "Timeout (sec.)"; Integer)
         {
@@ -193,6 +212,7 @@ table 5079441 "BET FN Job Queue Entry Cockpit"
         field(43; "Notify On Success"; Boolean)
         {
             Caption = 'Notify On Success';
+            ToolTip = 'Specifies if a notification will be created after a sucessfully run.';
         }
         field(44; "User Language ID"; Integer)
         {
@@ -209,6 +229,7 @@ table 5079441 "BET FN Job Queue Entry Cockpit"
         field(50; Company; Text[30])
         {
             Description = 'FN YB 21.02.2017';
+            ToolTip = 'Specifies the Company.';
         }
         field(51; Indentation; Integer)
         {
@@ -219,18 +240,21 @@ table 5079441 "BET FN Job Queue Entry Cockpit"
             Caption = 'Delete Date Formular Job Queue Log Entry';
             Description = 'FN YB 21.02.2017';
             InitValue = '-1M';
+            ToolTip = 'Specifies the date formula that defines the log entries that will be deleted.';
         }
         field(60; "Error Notification"; Code[10])
         {
             Caption = 'Error Notification';
             Description = 'FN NOT';
             TableRelation = "BET FN Notification Use Setup".Code where("Type of Use" = const("Job Queue"));
+            ToolTip = 'Specifies the Error Notification Code.';
         }
         field(61; "Success Notification"; Code[10])
         {
             Caption = 'Success Notification';
             Description = 'FN NOT';
             TableRelation = "BET FN Notification Use Setup".Code where("Type of Use" = const("Job Queue"));
+            ToolTip = 'Specifies the Success Notification Code.';
         }
         field(62; "Next Start Calculation"; DateFormula)
         {
@@ -239,12 +263,14 @@ table 5079441 "BET FN Job Queue Entry Cockpit"
         field(63; "No. of Seconds between Runs"; Integer)
         {
             Caption = 'No. of Seconds between Runs';
+            ToolTip = 'Specifies the number of Seconds between Runs.';
         }
         field(553; "Start Job after Error"; Boolean)
         {
             Caption = 'Start Job after Error';
             Description = 'FN YB 21.02.2017';
             InitValue = true;
+            ToolTip = 'Specifies if the job queue will perform a restart after an error.';
         }
     }
 

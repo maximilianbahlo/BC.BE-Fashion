@@ -15,18 +15,21 @@ table 5232655 "BET FN Zone Assigned"
         {
             Caption = 'Zone Group';
             TableRelation = "BET FN Zone Group";
+            ToolTip = 'Specifies the Zone Group.';
         }
         field(2; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
             NotBlank = true;
             TableRelation = Location;
+            ToolTip = 'Specifies the Location Code.';
         }
         field(3; "Zone Code"; Code[10])
         {
             Caption = 'Zone Code';
             NotBlank = true;
             TableRelation = Zone.Code where("Location Code" = field("Location Code"));
+            ToolTip = 'Specifies the Zone Code.';
         }
         field(4; "Zone Description"; Text[100])
         {
@@ -36,6 +39,7 @@ table 5232655 "BET FN Zone Assigned"
             Caption = 'Zone Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Zone Description.';
         }
     }
 

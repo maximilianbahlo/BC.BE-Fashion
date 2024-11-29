@@ -39,65 +39,50 @@ page 5079410 "BET FN Item Category Card FN"
                 }
                 field("Purchaser Code"; Rec."BET FN Purchaser Code")
                 {
-                    ToolTip = 'Specifies the Purchaser Code.';
                 }
                 field(Division; Rec."BET FN Division")
                 {
-                    ToolTip = 'Specifies the Division.';
                     Visible = DivisionVisible;
                 }
                 field("Main Waregroup"; Rec."BET FN Main Waregroup")
                 {
-                    ToolTip = 'Specifies the Main Waregroup.';
                     Visible = MainWaregroupVisible;
                 }
                 field("Manage Colours"; Rec."BET FN Manage Colours")
                 {
-                    ToolTip = 'Specifies if the colours are managed.';
                 }
                 field("Manage Dimensions"; Rec."BET FN Manage Dims")
                 {
-                    ToolTip = 'Specifies the dimensions are managed.';
                 }
                 field(Ingredient; Rec."BET FN Ingredient")
                 {
-                    ToolTip = 'Specifies if the items are ingredients.';
                 }
                 field("Base Unit of Measure"; Rec."BET FN Base Unit Of Measure")
                 {
-                    ToolTip = 'Specifies the Base Unit of Measure.';
                 }
                 field("Quantity per Unit Of Measure"; Rec."BET FN Quantity Per Ut Of Meas")
                 {
-                    ToolTip = 'Specifies the Quantity per Unit Of Measure.';
                 }
                 field("Def. Calculation %"; Rec."BET FN Def Calculation Pctg")
                 {
-                    ToolTip = 'Specifies the default Calculation %.';
                 }
                 field("Def. Ident No. Type"; Rec."BET FN Def Ident No Type")
                 {
-                    ToolTip = 'Specifies the default Ident No. Type.';
                 }
                 field("Def. Size Run"; Rec."BET FN Def Size Run")
                 {
-                    ToolTip = 'Specifies the default Size Run.';
                 }
                 field("Def. Colour"; Rec."BET FN Def Colour")
                 {
-                    ToolTip = 'Specifies the default Colour.';
                 }
                 field("Def. No. Series"; Rec."BET FN Def No Series")
                 {
-                    ToolTip = 'Specifies the default number series.';
                 }
                 field("Price Class Code"; Rec."BET FN Price Class Code")
                 {
-                    ToolTip = 'Specifies the Price Class Code.';
                 }
                 field("Rounded Prices Code"; Rec."BET FN Rounded Prices Code")
                 {
-                    ToolTip = 'Specifies the Rounded Prices Code.';
                 }
             }
             group(Invoicing)
@@ -110,17 +95,14 @@ page 5079410 "BET FN Item Category Card FN"
                 }
                 field("Def. VAT Prod. Posting Group"; Rec."BET FN Def VAT Prod Post Gr")
                 {
-                    ToolTip = 'Specifies the default VAT Product Posting Group.';
                     Importance = Promoted;
                 }
                 field("Def. Inventory Posting Group"; Rec."BET FN Def Inventory Post Gr")
                 {
-                    ToolTip = 'Specifies the default Inventory Posting Group.';
                     Importance = Promoted;
                 }
                 field("Def. VAT Bus. PostingGr.(Pr.)"; Rec."BET FN Def VAT Bus Post Gr Pr")
                 {
-                    ToolTip = 'Specifies the default VAT Business Posting Group (Price).';
                     Importance = Promoted;
                 }
                 group(Consignment)
@@ -128,11 +110,9 @@ page 5079410 "BET FN Item Category Card FN"
                     Caption = 'Konsignation';
                     field("Retail Con. Def. Gen. P. P. G"; Rec."BET FN Rtl Con Def Gen Prod PG")
                     {
-                        ToolTip = 'Specifies the default General Product Posting Group for Retail Consignment.';
                     }
                     field("Retail Con. Def. Inv. Post. G."; Rec."BET FN Rtl Con Def Inv Prod PG")
                     {
-                        ToolTip = 'Specifies the default Inventory Posting Group for Retail Consignment.';
                     }
                 }
             }

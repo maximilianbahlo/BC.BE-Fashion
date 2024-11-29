@@ -79,7 +79,7 @@ table 5407595 "BET FN Quality Check Line Crit"
         field(30; "Check not o.k."; Boolean)
         {
             Caption = 'Check not o.k.';
-
+            ToolTip = 'Specifies if the check is not ok.';
             trigger OnValidate()
             begin
                 TestField("Check o.k.", false);
@@ -90,23 +90,27 @@ table 5407595 "BET FN Quality Check Line Crit"
         field(31; Checked; Boolean)
         {
             Caption = 'Checked';
+            ToolTip = 'Specifies if the line has been checked.';
         }
         field(32; "Check Date"; Date)
         {
             Caption = 'Check Date';
+            ToolTip = 'Specifies the Check Date.';
         }
         field(33; "Check Time"; Time)
         {
             Caption = 'Check Time';
+            ToolTip = 'Specifies the Check Time.';
         }
         field(34; "Checked by User"; Code[50])
         {
             Caption = 'Checked by User';
+            ToolTip = 'Specifies the checking user.';
         }
         field(35; "Check o.k. (minor defects)"; Boolean)
         {
             Caption = 'Check o.k. (minor defects)';
-
+            ToolTip = 'Specifies the Check o.k. (minor defects).';
             trigger OnValidate()
             begin
                 TestField("Check o.k.", false);
@@ -117,7 +121,7 @@ table 5407595 "BET FN Quality Check Line Crit"
         field(36; "Check o.k."; Boolean)
         {
             Caption = 'Check o.k.';
-
+            ToolTip = 'Specifies the Check o.k.';
             trigger OnValidate()
             begin
                 TestField("Check not o.k.", false);
@@ -130,6 +134,7 @@ table 5407595 "BET FN Quality Check Line Crit"
             Caption = 'Measured By Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
+            ToolTip = 'Specifies the Measured By Code.';
         }
         field(38; "Measured by Name"; Text[50])
         {
@@ -138,16 +143,19 @@ table 5407595 "BET FN Quality Check Line Crit"
             Caption = 'Measured by Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Measured by Name.';
         }
         field(40; "Post Processing Needed"; Boolean)
         {
             Caption = 'Post Processing Needed';
+            ToolTip = 'Specifies the Post Processing Needed.';
         }
         field(50; "Approved By Code"; Code[20])
         {
             Caption = 'Approved By Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
+            ToolTip = 'Specifies the Approved By Code.';
         }
         field(51; "Approved By Name"; Text[50])
         {
@@ -156,6 +164,7 @@ table 5407595 "BET FN Quality Check Line Crit"
             Caption = 'Approved By Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Approved By Name.';
         }
         field(60; "Quality Check Criteria"; Code[10])
         {
@@ -169,6 +178,7 @@ table 5407595 "BET FN Quality Check Line Crit"
             Caption = 'Quality Check Criteria Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Quality Check Criteria Description.';
         }
         field(100; "Revision No."; Integer)
         {
@@ -195,6 +205,7 @@ table 5407595 "BET FN Quality Check Line Crit"
         field(112; Comment; Text[250])
         {
             Caption = 'Comment';
+            ToolTip = 'Specifies the Comment.';
         }
     }
 

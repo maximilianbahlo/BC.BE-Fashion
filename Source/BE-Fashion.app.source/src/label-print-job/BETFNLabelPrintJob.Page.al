@@ -19,8 +19,6 @@ page 5079321 "BET FN Label Print Job"
             {
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the number of the Label Print Job according to the specific number series.';
-
                     trigger OnAssistEdit()
                     begin
                         if Rec.AssistEdit(Rec, xRec) then
@@ -31,65 +29,53 @@ page 5079321 "BET FN Label Print Job"
                 {
                     Editable = false;
                     Importance = Additional;
-                    ToolTip = 'Specifies the date when the related document was created.';
                 }
                 field("Source Type"; Rec."Source Type")
                 {
                     Editable = false;
                     Importance = Additional;
-                    ToolTip = 'Specifies the type of source document that the label print job relates to.';
                 }
                 field("Source No."; Rec."Source No.")
                 {
                     Editable = false;
                     Importance = Additional;
-                    ToolTip = 'Specifies the number of the source document that the label print job originates from.';
                 }
                 field("Label Type"; Rec."Label Type")
                 {
                     Importance = Additional;
-                    ToolTip = 'Specifies the code of the label type used in the label print job.';
                 }
                 field("Label Type Description"; Rec."Label Type Description")
                 {
                     Importance = Promoted;
-                    ToolTip = 'Specifies the description of the label type used in the label print job.';
                 }
                 field("Printer Name"; Rec."Printer Name")
                 {
                     Importance = Promoted;
-                    ToolTip = 'Specifies the printer that the user will be allowed to use or on which the labels will be printed.';
                 }
                 field(Status; Rec.Status)
                 {
                     Editable = false;
                     Importance = Promoted;
-                    ToolTip = 'Specifies whether the document is open, has been released to the next stage of processing or has already been printed.';
                 }
                 field("Sales Type"; Rec."Sales Type")
                 {
                     Importance = Additional;
-                    ToolTip = 'Specifies the sales price type, which defines whether the price is for an individual, group, all customers, or a campaign.';
                 }
                 field("Sales Code"; Rec."Sales Code")
                 {
                     Importance = Additional;
-                    ToolTip = 'Specifies the code that belongs to the Sales Type.';
                 }
                 field("Sales Price Date"; Rec."Sales Price Date")
                 {
                     Importance = Additional;
-                    ToolTip = 'Specifies the date from which the sales price should be found.';
                 }
                 field("Currency Code"; Rec."Currency Code")
                 {
                     Importance = Additional;
-                    ToolTip = 'Specifies the code for the currency of the sales price.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
                     Importance = Additional;
-                    ToolTip = 'Specifies the location of the source document or the location or the location where the label print job is used for.';
                 }
                 field(ScanField_G; ScanField_G)
                 {

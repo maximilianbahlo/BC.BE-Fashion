@@ -20,19 +20,15 @@ page 5232682 "BET FN Package Scans"
             {
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the value of the No. field.';
                 }
                 field("Document Type"; Rec."Document Type")
                 {
-                    ToolTip = 'Specifies the value of the Document Type field.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the value of the Location Code field.';
                 }
                 field("Created Date"; Rec."Created Date")
                 {
-                    ToolTip = 'Specifies the value of the Created Date field.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -41,7 +37,6 @@ page 5232682 "BET FN Package Scans"
                 }
                 field("Created Time"; Rec."Created Time")
                 {
-                    ToolTip = 'Specifies the value of the Created Time field.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -50,7 +45,6 @@ page 5232682 "BET FN Package Scans"
                 }
                 field("Created by user"; Rec."Created by user")
                 {
-                    ToolTip = 'Specifies the value of the Created by user field.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;

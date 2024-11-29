@@ -25,7 +25,6 @@ page 5232692 "BET FN Mobile Item Inf Scn"
             }
             field(Barcode; BETFNMobileItemInfScn.Barcode)
             {
-                ToolTip = 'Specifies the Barcode.';
                 Caption = 'Barcode';
 
                 trigger OnValidate()

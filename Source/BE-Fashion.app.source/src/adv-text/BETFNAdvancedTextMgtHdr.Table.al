@@ -40,24 +40,28 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         field(4; "Source Field 1"; Text[30])
         {
             Caption = 'Source No.';
+            ToolTip = 'Specifies the Source Field 1.';
         }
         field(5; "Source Field 2"; Text[30])
         {
             Caption = 'Source No. 2';
+            ToolTip = 'Specifies the Source Field 2.';
         }
         field(6; "Source Field 3"; Text[30])
         {
             Caption = 'Source No. 3';
+            ToolTip = 'Specifies the Source Field 3.';
         }
         field(7; "Source Field 4"; Text[30])
         {
             Caption = 'Source No. 4';
+            ToolTip = 'Specifies the Source Field 4.';
         }
         field(8; "Language Code"; Code[10])
         {
             Caption = 'Language Code';
             TableRelation = Language;
-
+            ToolTip = 'Specifies the Language Code.';
             trigger OnValidate()
             begin
                 "All Language Codes" := "Language Code" = '';
@@ -66,15 +70,17 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         field(9; "Starting Date"; Date)
         {
             Caption = 'Starting Date';
+            ToolTip = 'Specifies the Starting Date.';
         }
         field(10; "Ending Date"; Date)
         {
             Caption = 'Ending Date';
+            ToolTip = 'Specifies the Ending Date.';
         }
         field(11; "All Language Codes"; Boolean)
         {
             Caption = 'All Language Codes';
-
+            ToolTip = 'Specifies the All Language Codes.';
             trigger OnValidate()
             var
                 Language_LT: Record Language;
@@ -124,18 +130,20 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         field(20; "Manually Text"; Boolean)
         {
             Caption = 'Manually Text';
+            ToolTip = 'Specifies the Manually Text.';
         }
         field(21; "Section Type"; Option)
         {
             Caption = 'Section Type';
             OptionCaption = 'Header,Line,Footer';
             OptionMembers = Header,Line,Footer;
+            ToolTip = 'Specifies the Section Type.';
         }
         field(22; "Text Category Code"; Code[10])
         {
             Caption = 'Category Code';
             TableRelation = "BET FN Adv Txt Mgt Tab Cat"."Category Code" where("Source Table" = field("Source Table"));
-
+            ToolTip = 'Specifies the Text Category Code.';
             trigger OnLookup()
             var
                 BETFNAdvTxtMgtTabCat: Record "BET FN Adv Txt Mgt Tab Cat";
@@ -165,10 +173,12 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
             Caption = 'Text Category Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Text Category Description.';
         }
         field(24; "Opt. Description"; Text[50])
         {
             Caption = 'optional Description';
+            ToolTip = 'Specifies the Opt. Description.';
         }
         field(25; "Originally Table No."; Integer)
         {
@@ -178,39 +188,47 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         field(101; "Sales Quote"; Boolean)
         {
             Caption = 'Sales Quote';
+            ToolTip = 'Specifies the Sales Quote.';
         }
         field(102; "Sales Invoice"; Boolean)
         {
             Caption = 'Sales Invoice';
+            ToolTip = 'Specifies the Sales Invoice.';
         }
         field(103; "Sales Order"; Boolean)
         {
             Caption = 'Sales Order';
+            ToolTip = 'Specifies the Sales Order.';
         }
         field(104; "Sales Credit Memo"; Boolean)
         {
             Caption = 'Sales Credit Memo';
+            ToolTip = 'Specifies the Sales Credit Memo.';
         }
         field(105; "Sales Blanket Order"; Boolean)
         {
             Caption = 'Sales Blanket Order';
+            ToolTip = 'Specifies the Sales Blanket Order.';
         }
         field(106; "Sales Return Order"; Boolean)
         {
             Caption = 'Sales Return Order';
+            ToolTip = 'Specifies the Sales Return Order.';
         }
         field(107; "Prepmt. Sales Invoice"; Boolean)
         {
             Caption = 'Prepmt. Sales Invoice';
+            ToolTip = 'Specifies the Prepmt. Sales Invoice.';
         }
         field(108; "Prepmt. Sales Credit Memo"; Boolean)
         {
             Caption = 'Prepmt. Sales Credit Memo';
+            ToolTip = 'Specifies the Prepmt. Sales Credit Memo.';
         }
         field(201; "Purchase Quote"; Boolean)
         {
             Caption = 'Purchase Quote';
-
+            ToolTip = 'Specifies the Purchase Quote.';
             trigger OnValidate()
             begin
                 if "Purchase Quote" then
@@ -220,7 +238,7 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         field(202; "Purchase Invoice"; Boolean)
         {
             Caption = 'Purchase Invoice';
-
+            ToolTip = 'Specifies the Purchase Invoice.';
             trigger OnValidate()
             begin
                 if "Purchase Invoice" then
@@ -230,7 +248,7 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         field(203; "Purchase Order"; Boolean)
         {
             Caption = 'Purchase Order';
-
+            ToolTip = 'Specifies the Purchase Order.';
             trigger OnValidate()
             begin
                 if "Purchase Order" then
@@ -240,7 +258,7 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         field(204; "Purchase Credit Memo"; Boolean)
         {
             Caption = 'Purchase Credit Memo';
-
+            ToolTip = 'Specifies the Purchase Credit Memo.';
             trigger OnValidate()
             begin
                 if "Prepmt. Sales Credit Memo" then
@@ -250,7 +268,7 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         field(205; "Purchase Blanket Order"; Boolean)
         {
             Caption = 'Purchase Blanket Order';
-
+            ToolTip = 'Specifies the Purchase Blanket Order.';
             trigger OnValidate()
             begin
                 if "Purchase Blanket Order" then
@@ -260,7 +278,7 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         field(206; "Purchase Return Order"; Boolean)
         {
             Caption = 'Purchase Return Order';
-
+            ToolTip = 'Specifies the Purchase Return Order.';
             trigger OnValidate()
             begin
                 if "Purchase Return Order" then
@@ -270,7 +288,7 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         field(207; "Prepmt. Purchase Invoice"; Boolean)
         {
             Caption = 'Prepmt. Purchase Invoice';
-
+            ToolTip = 'Specifies the Prepmt. Purchase Invoice.';
             trigger OnValidate()
             begin
                 if "Prepmt. Purchase Invoice" then
@@ -280,7 +298,7 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         field(208; "Prepmt. Purchase Credit Memo"; Boolean)
         {
             Caption = 'Prepmt. Purchase Credit Memo';
-
+            ToolTip = 'Specifies the Prepmt. Purchase Credit Memo.';
             trigger OnValidate()
             begin
                 if "Prepmt. Purchase Credit Memo" then

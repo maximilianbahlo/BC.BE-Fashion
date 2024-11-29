@@ -11,7 +11,6 @@ pageextension 5407868 "BET FN Production BOM Lns Ext" extends "Production BOM Li
             field("BET FN Item Category Code"; Rec."BET FN Item Category Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Item Category Code.';
                 Visible = UseFNProductionHandling;
             }
         }
@@ -21,7 +20,6 @@ pageextension 5407868 "BET FN Production BOM Lns Ext" extends "Production BOM Li
             field("BET FN No 2"; Rec."BET FN No 2")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the No. 2.';
                 Visible = UseFNProductionHandling;
             }
         }
@@ -31,19 +29,16 @@ pageextension 5407868 "BET FN Production BOM Lns Ext" extends "Production BOM Li
             field("BET FN Will Be Provided"; Rec."BET FN Will Be Provided")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Will Be Provided.';
                 Visible = UseFNProductionHandling;
             }
             field("BET FN Ingredient Vendor No"; Rec."BET FN Ingredient Vendor No")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Ingredient Vendor No.';
                 Visible = UseFNProductionHandling;
             }
             field("BET FN Ingredient Vend Item No"; Rec."BET FN Ingredient Vend Item No")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Ingredient Vendor Item No.';
                 Visible = UseFNProductionHandling;
             }
         }

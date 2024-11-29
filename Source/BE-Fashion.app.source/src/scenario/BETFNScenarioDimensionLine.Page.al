@@ -22,19 +22,15 @@ page 5138656 "BET FN Scenario Dimension Line"
                 ShowCaption = false;
                 field("Dimension Code"; Rec."Dimension Code")
                 {
-                    ToolTip = 'Specifies the Dimension Code.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                     Editable = false;
                 }
                 field(Active; Rec.Active)
                 {
-                    ToolTip = 'Specifies the Active flag.';
-
                     trigger OnValidate()
                     begin
                         CurrPage.Update();
@@ -42,12 +38,10 @@ page 5138656 "BET FN Scenario Dimension Line"
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                     Editable = false;
                 }
                 field(Weight; Rec.Weight)
                 {
-                    ToolTip = 'Specifies the Weight.';
                     Editable = WeightEditable;
 
                     trigger OnValidate()
@@ -57,7 +51,6 @@ page 5138656 "BET FN Scenario Dimension Line"
                 }
                 field(Percentage; Rec.Percentage)
                 {
-                    ToolTip = 'Specifies the Percentage.';
                     Editable = PercentageEditable;
 
                     trigger OnValidate()
@@ -67,7 +60,6 @@ page 5138656 "BET FN Scenario Dimension Line"
                 }
                 field("Avg. Price"; Rec."Avg. Price")
                 {
-                    ToolTip = 'Specifies the Avg. Price.';
                     Editable = "Avg. PriceEditable";
                     Visible = "Avg. PriceVisible";
                 }

@@ -16,7 +16,7 @@ table 5079285 "BET FN Stock Shlf Prot Hdr"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin
@@ -29,16 +29,18 @@ table 5079285 "BET FN Stock Shlf Prot Hdr"
         field(2; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "Creation Date"; Date)
         {
             Caption = 'Creation Date';
+            ToolTip = 'Specifies the Creation Date.';
         }
         field(4; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
             TableRelation = Location.Code;
-
+            ToolTip = 'Specifies the Location Code.';
             trigger OnValidate()
             var
                 StocktakingLinesExistErr: Label 'You can not change the location, because Stoicktaking Lines exist.';
@@ -53,6 +55,7 @@ table 5079285 "BET FN Stock Shlf Prot Hdr"
         {
             Caption = 'Journal Batch Name';
             TableRelation = "Item Journal Batch".Name where("Journal Template Name" = field("Journal Template Name"));
+            ToolTip = 'Specifies the Journal Batch Name.';
         }
         field(6; "Stocktaking with Corrections"; Boolean)
         {
@@ -73,15 +76,18 @@ table 5079285 "BET FN Stock Shlf Prot Hdr"
             DecimalPlaces = 0 : 0;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Calculated Quantity.';
         }
         field(12; "Journal Template Name"; Code[10])
         {
             Caption = 'Journal Batch Name';
             TableRelation = "Item Journal Template".Name where(Type = const("Phys. Inventory"));
+            ToolTip = 'Specifies the Journal Template Name.';
         }
         field(13; Transferred; Boolean)
         {
             Caption = 'Transferred';
+            ToolTip = 'Specifies the Transferred.';
         }
     }
 

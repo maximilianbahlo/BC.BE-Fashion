@@ -57,7 +57,6 @@ report 5138643 "BET FN BOM Selctor"
                         ApplicationArea = All;
                         Caption = 'Style';
                         Editable = false;
-                        ToolTip = 'Specifies the value of the Style field';
                     }
                     field("Size Run Filter Text"; SizeRunFilterText_G)
                     {

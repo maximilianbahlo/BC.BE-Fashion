@@ -22,15 +22,12 @@ page 5232706 "BET FN Control Lines WWS"
             {
                 field(Company; Rec.Company)
                 {
-                    ToolTip = 'Specifies the Company.';
                 }
                 field("S. Shpt. Shipped Not Invoiced"; Rec."S. Shpt. Shipped Not Invoiced")
                 {
-                    ToolTip = 'Specifies the Sales Shipments that are shipped and not invoiced.';
                 }
                 field("P. Rcpt. Received Not Invoiced"; Rec."P. Rcpt. Received Not Invoiced")
                 {
-                    ToolTip = 'Specifies the Purchase Receipts that are received and not invoiced.';
                 }
             }
         }

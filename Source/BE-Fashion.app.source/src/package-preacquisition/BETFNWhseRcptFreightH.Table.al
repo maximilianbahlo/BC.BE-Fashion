@@ -10,6 +10,7 @@ table 5581074 "BET FN Whse. Rcpt. Freight H."
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
+            ToolTip = 'Specifies the number of the document.';
             trigger OnValidate()
             var
                 NoSeries: Codeunit "No. Series";
@@ -25,6 +26,7 @@ table 5581074 "BET FN Whse. Rcpt. Freight H."
         {
             Caption = 'Vendor No.';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the no. of the vendor that sent the packages.';
             trigger OnValidate()
             var
                 Vendor: Record Vendor;
@@ -41,6 +43,7 @@ table 5581074 "BET FN Whse. Rcpt. Freight H."
         field(3; "Vendor Name"; Text[100])
         {
             Caption = 'Vendor Name';
+            ToolTip = 'Specifies the name of the vendor that sent the packages.';
         }
 
         field(4; "No. Series"; Code[20])
@@ -52,36 +55,43 @@ table 5581074 "BET FN Whse. Rcpt. Freight H."
         field(5; Status; Enum "BET FN Whse. Receipt P. Status")
         {
             Caption = 'Status';
+            ToolTip = 'Specifies the status of the document.';
         }
 
         field(6; "Created From"; Code[50])
         {
             Caption = 'Created From';
+            ToolTip = 'Specifies which user created the document.';
         }
 
         field(7; "Created Date"; Date)
         {
             Caption = 'Created Date';
+            ToolTip = 'Specifies the date the document was created.';
         }
 
         field(8; "Created Time"; Time)
         {
             Caption = 'Created Time';
+            ToolTip = 'Specifies the time the document was created.';
         }
 
         field(9; "Finished From"; Code[50])
         {
             Caption = 'Finished From';
+            ToolTip = 'Specifies which user finished the document.';
         }
 
         field(10; "Finished Date"; Date)
         {
             Caption = 'Finished Date';
+            ToolTip = 'Specifies the date the document was finished.';
         }
 
         field(11; "Finished Time"; Time)
         {
             Caption = 'Finished Time';
+            ToolTip = 'Specifies the time the document was finished.';
         }
     }
 

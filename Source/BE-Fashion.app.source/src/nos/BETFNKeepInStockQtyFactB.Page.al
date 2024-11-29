@@ -19,51 +19,41 @@ page 5407556 "BET FN Keep In Stock Qty FactB"
 
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ToolTip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Lagerortcode.';
                     Visible = false;
 
                 }
                 field("Starting Date"; Rec."Starting Date")
                 {
-                    ToolTip = 'Specifies the Starting Date.';
                 }
                 field("Ending Date"; Rec."Ending Date")
                 {
-                    ToolTip = 'Specifies the Ending Date.';
                     Visible = false;
 
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                     Visible = false;
                 }
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                     Visible = false;
                 }
                 field("Colour Desription"; Rec."Colour Desription")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                     Visible = false;
                 }
                 field("Keep in Stock Quantity"; Rec."Keep in Stock Quantity")
                 {
-                    ToolTip = 'Specifies the Keep in Stock Quantity.';
                 }
             }
         }

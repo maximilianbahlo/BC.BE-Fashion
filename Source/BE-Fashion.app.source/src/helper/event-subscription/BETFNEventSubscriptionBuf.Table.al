@@ -14,55 +14,67 @@ table 5079219 "BET FN Event Subscription Buf"
         field(1; "Entry No."; Integer)
         {
             Caption = 'Entry No.';
+            ToolTip = 'Specifies the Entry No.';
         }
         field(2; "Indentation Level"; Integer)
         {
             Caption = 'Indentation Level';
+            ToolTip = 'Specifies the Indentation Level.';
         }
         field(3; "Publisher Object Type"; Option)
         {
             Caption = 'Publisher Object Type';
             OptionCaption = 'TableData,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,System,FieldNumber';
             OptionMembers = TableData,"Table",,"Report",,"Codeunit","XMLport",MenuSuite,"Page","Query",System,FieldNumber;
+            ToolTip = 'Specifies the Publisher Object Type.';
         }
         field(4; "Publisher Object ID"; Integer)
         {
             Caption = 'Publisher Object ID';
+            ToolTip = 'Specifies the Publisher Object ID.';
         }
         field(5; "Published Function"; Text[250])
         {
             Caption = 'Published Function';
+            ToolTip = 'Specifies the Published Function.';
         }
         field(6; Active; Boolean)
         {
             Caption = 'Active';
+            ToolTip = 'Specifies Active.';
         }
         field(7; "Error Information"; Text[250])
         {
             Caption = 'Error Information';
+            ToolTip = 'Specifies the error information.';
         }
         field(8; "Subscriber Codeunit ID"; Integer)
         {
             Caption = 'Subscriber Codeunit ID';
+            ToolTip = 'Specifies the Subscriber Codeunit ID.';
         }
         field(9; "Subscriber Function"; Text[250])
         {
             Caption = 'Subscriber Function';
+            ToolTip = 'Specifies the Subscriber Function.';
         }
         field(10; "Event Type"; Option)
         {
             Caption = 'Event Type';
             OptionCaption = ' ,Trigger,Business,Integration';
             OptionMembers = " ","Trigger",Business,Integration;
+            ToolTip = 'Specifies the Event Type.';
         }
         field(11; "Number of Calls"; Integer)
         {
             Caption = 'Number of Calls';
+            ToolTip = 'Specifies the number of calls.';
         }
         field(12; "Line Type"; Option)
         {
             Caption = 'Line Type';
             OptionMembers = Object,Publisher,Subscriber;
+            ToolTip = 'Specifies the Line Type.';
         }
         field(13; "Publisher Object Name"; Text[249])
         {
@@ -72,6 +84,7 @@ table 5079219 "BET FN Event Subscription Buf"
             Caption = 'Publisher Object Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Publisher Object Name.';
         }
         field(14; "Subscriber Object Name"; Text[249])
         {
@@ -81,14 +94,17 @@ table 5079219 "BET FN Event Subscription Buf"
             Caption = 'Subscriber Object Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Subscriber Object Name.';
         }
         field(15; "No. of Publishers"; Integer)
         {
             Caption = 'No. of Publishers';
+            ToolTip = 'Specifies the number of publishers.';
         }
         field(16; "No. of Subscribers"; Integer)
         {
             Caption = 'No. of Subscribers';
+            ToolTip = 'Specifies the number of subscribers.';
         }
     }
 

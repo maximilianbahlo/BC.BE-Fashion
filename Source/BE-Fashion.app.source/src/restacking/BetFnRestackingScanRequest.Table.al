@@ -16,18 +16,21 @@ table 5594115 "BET FN Restacking Scan Request"
             NotBlank = true;
             TableRelation = "BET FN Restacking Header";
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Document No..';
         }
         field(2; "From Location Code"; Code[10])
         {
             Caption = 'From Location Code';
             NotBlank = true;
             TableRelation = Location;
+            ToolTip = 'Specifies the From Location Code.';
         }
         field(5; "To Location Code"; Code[10])
         {
             Caption = 'To Location Code';
             NotBlank = true;
             TableRelation = Location;
+            ToolTip = 'Specifies the To Location Code.';
         }
         field(6; "Request Created User"; Code[50])
         {
@@ -36,6 +39,7 @@ table 5594115 "BET FN Restacking Scan Request"
             ObsoleteState = Pending;
             ObsoleteReason = '#28857 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Request Created User.';
         }
         field(7; "Request Created Date"; Date)
         {
@@ -43,6 +47,7 @@ table 5594115 "BET FN Restacking Scan Request"
             ObsoleteState = Pending;
             ObsoleteReason = '#28857 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Request Created Date.';
         }
         field(8; "Request Created Time"; Time)
         {
@@ -50,11 +55,12 @@ table 5594115 "BET FN Restacking Scan Request"
             ObsoleteState = Pending;
             ObsoleteReason = '#28857 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Request Created Time.';
         }
         field(10; "Scan started"; Boolean)
         {
             Caption = 'Scan started';
-
+            ToolTip = 'Specifies the Scan started.';
             trigger OnValidate()
             begin
                 if "Scan started" then begin
@@ -72,19 +78,22 @@ table 5594115 "BET FN Restacking Scan Request"
         {
             Caption = 'Scan started from User';
             TableRelation = User;
+            ToolTip = 'Specifies the Scan started from User.';
         }
         field(12; "Scan started Date"; Date)
         {
             Caption = 'Scan started Date';
+            ToolTip = 'Specifies the Scan started Date.';
         }
         field(13; "Scan started Time"; Time)
         {
             Caption = 'Scan started Time';
+            ToolTip = 'Specifies the Scan started Time.';
         }
         field(14; "Scan finished"; Boolean)
         {
             Caption = 'Scan finished';
-
+            ToolTip = 'Specifies the Scan finished.';
             trigger OnValidate()
             begin
                 if "Scan finished" then begin
@@ -102,18 +111,22 @@ table 5594115 "BET FN Restacking Scan Request"
         {
             Caption = 'Scan finished from User';
             TableRelation = User;
+            ToolTip = 'Specifies the Scan finished from User.';
         }
         field(16; "Scan finished Date"; Date)
         {
             Caption = 'Scan finished Date';
+            ToolTip = 'Specifies the Scan finished Date.';
         }
         field(17; "Scan finished Time"; Time)
         {
             Caption = 'Scan finished Time';
+            ToolTip = 'Specifies the Scan finished Time.';
         }
         field(18; "Requestlist Printed"; Boolean)
         {
             Caption = 'Requestlist Printed';
+            ToolTip = 'Specifies the Requestlist Printed.';
         }
         field(19; "Document finished"; Boolean)
         {
@@ -131,6 +144,7 @@ table 5594115 "BET FN Restacking Scan Request"
         field(50; "Sub Document No."; Code[20])
         {
             Caption = 'Sub Document No.';
+            ToolTip = 'Specifies the Sub Document No..';
         }
         field(100; "From Location Name"; Text[100])
         {
@@ -140,6 +154,7 @@ table 5594115 "BET FN Restacking Scan Request"
             FieldClass = FlowField;
             NotBlank = true;
             TableRelation = Location;
+            ToolTip = 'Specifies the From Location Name.';
         }
         field(110; "To Location Name"; Text[100])
         {
@@ -149,12 +164,13 @@ table 5594115 "BET FN Restacking Scan Request"
             FieldClass = FlowField;
             NotBlank = true;
             TableRelation = Location;
+            ToolTip = 'Specifies the To Location Name.';
         }
         field(3; "Shipped Quantity"; Decimal)
         {
             Caption = 'Shipped Quantity';
             DecimalPlaces = 0 : 5;
-
+            ToolTip = 'Specifies the Shipped Quantity of the document.';
             trigger OnValidate()
             var
                 BETFNRestackingMgt: Codeunit "BET FN Restacking Mgt.";

@@ -18,39 +18,30 @@ page 5407610 "BET FN Post Consumptions"
             {
                 field("Created at"; Rec."Created at")
                 {
-                    ToolTip = 'Specifies the value of the Created at field.';
                 }
                 field("Created from"; Rec."Created from")
                 {
-                    ToolTip = 'Specifies the value of the Created from field.';
                 }
                 field("Error Text"; Rec."Error Text")
                 {
-                    ToolTip = 'Specifies the value of the Error Text field.';
                 }
                 field("Has Error"; Rec."Has Error")
                 {
-                    ToolTip = 'Specifies the value of the Has Error field.';
                 }
                 field("Not Needed"; Rec."Not Needed")
                 {
-                    ToolTip = 'Specifies the value of the Not Needed field.';
                 }
                 field(Posted; Rec.Posted)
                 {
-                    ToolTip = 'Specifies the value of the Posted field.';
                 }
                 field("Posted at"; Rec."Posted at")
                 {
-                    ToolTip = 'Specifies the value of the Posted at field.';
                 }
                 field("Purch. Rcpt. No."; Rec."Purch. Rcpt. No.")
                 {
-                    ToolTip = 'Specifies the value of the Purch. Rcpt. No. field.';
                 }
                 field("Purchase Order No."; Rec."Purchase Order No.")
                 {
-                    ToolTip = 'Specifies the value of the Purchase Order No. field.';
                 }
                 field(SystemCreatedAt; Rec.SystemCreatedAt)
                 {

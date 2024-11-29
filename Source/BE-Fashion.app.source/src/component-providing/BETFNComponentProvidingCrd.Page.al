@@ -21,8 +21,6 @@ page 5407834 "BET FN Component Providing Crd"
                 field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the No.';
-
                     trigger OnAssistEdit()
                     begin
                         Rec.AssistEdit();
@@ -31,22 +29,18 @@ page 5407834 "BET FN Component Providing Crd"
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Vendor Name.';
                 }
                 field("Vendor Component Location Code"; Rec."Vendor Component Location Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Vendor Component Location Code.';
                     Editable = false;
                 }
                 group(Control5079206)
@@ -55,19 +49,16 @@ page 5407834 "BET FN Component Providing Crd"
                     field("Shipment Date"; Rec."Shipment Date")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Shipment Date.';
                     }
                     field("Initial Shipment Date"; Rec."Initial Shipment Date")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Initial Shipment Date.';
                         Editable = false;
                     }
                 }
                 field("Providing Registered"; Rec."Providing Registered")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies if the providing is registered.';
                     Editable = false;
                 }
             }

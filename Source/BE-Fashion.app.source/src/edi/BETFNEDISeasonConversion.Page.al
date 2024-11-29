@@ -19,19 +19,15 @@ page 5079446 "BET FN EDI Season Conversion"
                 ShowCaption = false;
                 field("Vendor No. internal"; Rec."Vendor No. internal")
                 {
-                    ToolTip = 'Specifies the internal Vendor No.';
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ToolTip = 'Specifies the Vendor Name.';
                 }
                 field("Vendor Season"; Rec."Vendor Season")
                 {
-                    ToolTip = 'Specifies the Vendor Season.';
                 }
                 field("Season (internal)"; Rec."Season (internal)")
                 {
-                    ToolTip = 'Specifies the Season (internal).';
                 }
             }
         }

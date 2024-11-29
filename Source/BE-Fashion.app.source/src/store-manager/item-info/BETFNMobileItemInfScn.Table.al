@@ -13,6 +13,7 @@ table 5079301 "BET FN Mobile Item Inf Scn"
         field(1; Barcode; Code[50])
         {
             Caption = 'Barcode';
+            ToolTip = 'Specifies the Barcode.';
         }
     }
 

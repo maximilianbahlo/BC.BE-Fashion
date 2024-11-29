@@ -45,15 +45,12 @@ page 5079420 "BET FN Fashion Items By Vendor"
                 }
                 field("Purchase Type"; Rec."BET FN Purchase Type")
                 {
-                    ToolTip = 'Specifies the Purchase Type.';
                 }
                 field(Season; Rec."BET FN Season")
                 {
-                    ToolTip = 'Specifies the Season.';
                 }
                 field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
                 {
-                    ToolTip = 'Specifies the Ident Numbers Type.';
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
@@ -61,12 +58,10 @@ page 5079420 "BET FN Fashion Items By Vendor"
                 }
                 field(FDim1; Rec."BET FN FDim1")
                 {
-                    ToolTip = 'Specifies the Fashion Dimension 1.';
                     CaptionClass = DimCaption_G[1];
                 }
                 field(FDim2; Rec."BET FN FDim2")
                 {
-                    ToolTip = 'Specifies the Fashion Dimension 2.';
                     CaptionClass = DimCaption_G[2];
                 }
                 field(Inventory; Rec.Inventory)

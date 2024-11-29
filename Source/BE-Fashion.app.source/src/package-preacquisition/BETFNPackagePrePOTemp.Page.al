@@ -16,7 +16,6 @@ page 5581070 "BET FN Package Pre. P. O. Temp"
             {
                 field(Transfer; Rec.Transfer)
                 {
-                    ToolTip = 'Specifies whether this purchase order is to be assigned to the document.';
                 }
                 field("Purchase Order No."; Rec."Purchase Order No.")
                 {

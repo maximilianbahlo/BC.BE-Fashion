@@ -23,31 +23,24 @@ page 5232702 "BET FN Gratification Entries"
                 ShowCaption = false;
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the Document No.';
                 }
                 field("Contact No."; Rec."Contact No.")
                 {
-                    ToolTip = 'Specifies the Contact No.';
                 }
                 field("Item Ledger Entry No."; Rec."Item Ledger Entry No.")
                 {
-                    ToolTip = 'Specifies the Item Ledger Entry No.';
                 }
                 field("Sales (LCY)"; Rec."Sales (LCY)")
                 {
-                    ToolTip = 'Specifies the Sales (LCY).';
                 }
                 field("Item Ledger Entry Posting Date"; Rec."Item Ledger Entry Posting Date")
                 {
-                    ToolTip = 'Specifies the Item Ledger Entry Posting Date.';
                 }
                 field("Gratification Amount (Exp.)"; Rec."Gratification Amount (Exp.)")
                 {
-                    ToolTip = 'Specifies the Gratification Amount (Exp.).';
                 }
                 field("Gratification Amount (Actual)"; Rec."Gratification Amount (Actual)")
                 {
-                    ToolTip = 'Specifies the Gratification Amount (Actual).';
                 }
             }
         }

@@ -21,7 +21,7 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         {
             Caption = 'Item No.';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the Item No..';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -44,7 +44,7 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Variant Code.';
             trigger OnValidate()
             var
                 SizesAssigned_LT: Record "BET FN Sizes Assigned";
@@ -67,7 +67,7 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Size Run Code.';
             trigger OnValidate()
             begin
                 GetVariant_FN(Rec);
@@ -77,7 +77,7 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         {
             Caption = 'Size';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             begin
                 GetVariant_FN(Rec);
@@ -87,7 +87,7 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         {
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Colour Code.';
             trigger OnValidate()
             begin
                 GetVariant_FN(Rec);
@@ -96,7 +96,7 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         field(15; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
-
+            ToolTip = 'Specifies the Item No. 2.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;
@@ -128,21 +128,25 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         {
             Caption = 'From Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the From Location Code.';
         }
         field(17; "To Location Code"; Code[10])
         {
             Caption = 'To Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the To Location Code.';
         }
         field(18; "Inventory Quantity"; Decimal)
         {
             BlankZero = true;
             Caption = 'Inventory Quantity';
             DecimalPlaces = 0 : 2;
+            ToolTip = 'Specifies the Inventory Quantity.';
         }
         field(19; "Size Sequence"; Integer)
         {
             Caption = 'Size Sequence';
+            ToolTip = 'Specifies the Size Sequence.';
         }
         field(20; "From Location Name"; Text[100])
         {
@@ -150,6 +154,7 @@ table 5594103 "BET FN Pull Back SKU per Loc."
             Caption = 'From Location Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the From Location Name.';
         }
         field(21; "To Location Name"; Text[100])
         {
@@ -157,6 +162,7 @@ table 5594103 "BET FN Pull Back SKU per Loc."
             Caption = 'To Location Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the To Location Name.';
         }
         field(22; "Colour Description"; Text[50])
         {
@@ -165,6 +171,7 @@ table 5594103 "BET FN Pull Back SKU per Loc."
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Text.';
         }
         field(23; "Item Description"; Text[100])
         {
@@ -172,12 +179,14 @@ table 5594103 "BET FN Pull Back SKU per Loc."
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Description.';
         }
         field(110; "Vendor No."; Code[20])
         {
             Caption = 'Vendor No.';
             TableRelation = Vendor;
             ValidateTableRelation = true;
+            ToolTip = 'Specifies the Vendor No.';
         }
         field(111; "Vendor Name"; Text[100])
         {
@@ -185,14 +194,17 @@ table 5594103 "BET FN Pull Back SKU per Loc."
             CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Vendor Name.';
         }
         field(120; "Vendor Item No."; Text[50])
         {
             Caption = 'Vendor Item No.';
+            ToolTip = 'Specifies the Vendor Item No..';
         }
         field(121; "Ignore Size"; Boolean)
         {
             Caption = 'Ignore Size';
+            ToolTip = 'Specifies if you want to ignore the size for the pull back process.';
         }
     }
 

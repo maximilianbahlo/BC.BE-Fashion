@@ -24,29 +24,24 @@ page 5232610 "BET FN Logistician Activities"
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Advice List";
-                    ToolTip = 'Specifies the value of the Advices - All field.';
                 }
                 field("Advices - Overdue"; Rec."BET FN Advices Overdue")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Advice List";
-                    ToolTip = 'Specifies the value of the Advices - Overdue field.';
                 }
                 field("BET FN Rcpt Books Not Finished"; Rec."BET FN Rcpt Books Not Finished")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Receipt Book List";
-                    ToolTip = 'Specifies the value of the Receipt Books - Not Finished field.';
                 }
                 field("Warehouse Receipts - All"; Rec."Warehouse Receipts - All")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Warehouse Receipts";
-                    ToolTip = 'Specifies the value of the Warehouse Receipts - All field.';
                 }
                 field("Transfer Orders to Location"; Rec."Transfer Orders to Location")
                 {
-                    ToolTip = 'Specifies the value of the Transfer Orders field.';
                     ApplicationArea = All;
                     DrillDownPageId = "Transfer Orders";
                 }
@@ -54,7 +49,6 @@ page 5232610 "BET FN Logistician Activities"
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Sales Return Order List";
-                    ToolTip = 'Specifies the value of the Sales Return Orders - All field.';
                 }
             }
             cuegroup(Outbound)
@@ -65,61 +59,51 @@ page 5232610 "BET FN Logistician Activities"
                     ApplicationArea = All;
                     DrillDown = true;
                     DrillDownPageId = "Warehouse Shipment List";
-                    ToolTip = 'Specifies the value of the Warehouse Receipts - All field.';
                 }
                 field("BET FN Whse Shpt Open"; Rec."BET FN Whse Shpt Open")
                 {
                     ApplicationArea = All;
                     DrillDown = true;
                     DrillDownPageId = "Warehouse Shipment List";
-                    ToolTip = 'Specifies the value of the Warehouse Shipments - Open field.';
                 }
                 field("BET FN Whse Shpt Overdued"; Rec."BET FN Whse Shpt Overdued")
                 {
                     ApplicationArea = All;
                     DrillDown = true;
                     DrillDownPageId = "Warehouse Shipment List";
-                    ToolTip = 'Specifies the value of the Warehouse Shipments - Overdue field.';
                 }
                 field("Whse.Ship.Prepayment to Create"; Rec."Whse.Ship.Prepayment to Create")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Warehouse Shipment List";
-                    ToolTip = 'Specifies the value of the Whse.Ship.Prepayment to Create field.';
                 }
                 field("Whse.Ship.Prepayment not Payed"; Rec."Whse.Ship.Prepayment not Payed")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Warehouse Shipment List";
-                    ToolTip = 'Specifies the value of the Whse.Ship.Prepayment not Payed field.';
                 }
                 field(Packages; Rec.Packages)
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Package List";
-                    ToolTip = 'Specifies the value of the Packages field.';
                 }
                 field("BET FN Freight Documents Open"; Rec."BET FN Freight Documents Open")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Freight Documents";
-                    ToolTip = 'Specifies the value of the Freight Documents - Open field.';
                 }
                 field("BET FN Component Providing"; Rec."BET FN Component Providing")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Component Providing Lt";
-                    ToolTip = 'Specifies the value of the Component Providing - Not Registered field.';
                 }
                 field("Transfer Orders from Location"; Rec."Transfer Orders from Location")
                 {
-                    ToolTip = 'Specifies the value of the Transfer Orders field.';
                     ApplicationArea = All;
                     DrillDownPageId = "Transfer Orders";
                 }
                 field("Purchase Return Orders"; Rec."Purchase Return Orders")
                 {
-                    ToolTip = 'Specifies the value of the Purchase Return Orders field.';
                     ApplicationArea = All;
                     DrillDownPageId = "Purchase Return Order List";
                 }
@@ -133,7 +117,6 @@ page 5232610 "BET FN Logistician Activities"
                     ApplicationArea = All;
                     Caption = 'Label Print Jobs - Open';
                     DrillDownPageId = "BET FN Label Print Jobs";
-                    ToolTip = 'Specifies the value of the Label Print Jobs - Open field.';
                 }
                 field("Label Print Jobs Released"; Rec."Label Print Jobs Released")
                 {
@@ -141,7 +124,6 @@ page 5232610 "BET FN Logistician Activities"
                     ApplicationArea = All;
                     Caption = 'Label Print Jobs - Released';
                     DrillDownPageId = "BET FN Label Print Jobs";
-                    ToolTip = 'Specifies the value of the Label Print Jobs - Released field.';
                 }
                 field("Logistic Corrections Open"; Rec."Logistic Corrections Open")
                 {
@@ -149,7 +131,6 @@ page 5232610 "BET FN Logistician Activities"
                     ApplicationArea = All;
                     Caption = 'Logistic Corrections - Open';
                     DrillDownPageId = "BET FN Logistic Corrections";
-                    ToolTip = 'Specifies the value of the Logistic Corrections - Open field.';
                 }
             }
             cuegroup("Quality Checks")
@@ -161,8 +142,6 @@ page 5232610 "BET FN Logistician Activities"
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Quality Checksum";
                     LookupPageId = "BET FN Quality Checksum";
-                    ToolTip = 'Specifies the value of the Not Relased QC Documents field.';
-
                 }
                 field("Not Finished QC Documents"; Rec."Not Finished QC Documents")
                 {
@@ -170,8 +149,6 @@ page 5232610 "BET FN Logistician Activities"
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Quality Checksum";
                     LookupPageId = "BET FN Quality Checksum";
-                    ToolTip = 'Specifies the value of the Not Finished QC Documents field.';
-
                 }
             }
         }

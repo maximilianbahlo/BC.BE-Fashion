@@ -67,25 +67,21 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                 Caption = 'Next Scan (Container | Bin | EAN | Quantity)';
                 Editable = false;
                 StyleExpr = StyleNextEAN_G;
-                ToolTip = 'Specifies the next element to scan';
             }
             field(NextItem; TempMDEProcess_GTT."Next Scan Information 2")
             {
                 Caption = 'next Item';
                 Editable = false;
-                ToolTip = 'Specifies the next element to scan';
             }
             field(ItemDescription; TempMDEProcess_GTT."Next Scan Information 3")
             {
                 Caption = 'Item Description';
                 Editable = false;
-                ToolTip = 'Specifies the next element to scan';
             }
             field(ColourContainerNo; TempMDEProcess_GTT."Next Container Pic. For Pick")
             {
                 Caption = 'Colour Container No.';
                 Editable = false;
-                ToolTip = 'Specifies the colour of container, to add the item.';
             }
             field(NextScan; TempMDEProcess_GTT."Container No." + ' |  ' + TempMDEProcess_GTT."Bin Code" + ' |  ' + TempMDEProcess_GTT.Barcode)
             {

@@ -147,6 +147,7 @@ tableextension 5407682 "BET FN Pstd PhysInvtRec Ln Ext" extends "Pstd. Phys. Inv
             Caption = 'No. 2';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the No. 2.';
         }
         #region [consignment]
         field(5407700; "BET FN Retail Consignment Type"; Enum "BET FN Retail Consignment Type")

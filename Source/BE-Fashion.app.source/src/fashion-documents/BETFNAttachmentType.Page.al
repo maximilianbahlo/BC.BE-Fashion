@@ -20,11 +20,9 @@ page 5138705 "BET FN Attachment Type"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies a code for the attachment type.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies a description for the attachment type.';
                 }
             }
         }

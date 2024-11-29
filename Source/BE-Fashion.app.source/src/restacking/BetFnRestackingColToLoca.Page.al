@@ -24,120 +24,92 @@ page 5594120 "BET FN Restacking Col. To-Loca"
                 field(DocumentNo; Rec."Document No.")
                 {
                     Visible = false;
-                    ToolTip = 'Specifies the Document No..';
                 }
                 field(LineNo; Rec."Line No.")
                 {
                     Visible = false;
-                    ToolTip = 'Specifies the Line No..';
                 }
                 field(ItemNo; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No..';
                 }
                 field(ItemNo2; Rec."Item No. 2")
                 {
                     Visible = false;
-                    ToolTip = 'Specifies the Item No. 2.';
                 }
                 field(ItemDescription; Rec."Item Description")
                 {
-                    ToolTip = 'Specifies the Item Description.';
                 }
                 field(SizeRun; Rec."Size Run")
                 {
                     Visible = false;
-                    ToolTip = 'Specifies the Size Run Code.';
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour Code.';
                 }
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the value of the Size field.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ToolTip = 'Specifies the value of the Variant Code field.';
                     Visible = false;
                 }
                 field(ColourDescription; Rec."Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field(ToLocationCode; Rec."To-Location Code")
                 {
-                    ToolTip = 'Specifies the To-Location Code.';
                 }
                 field(ToLocationName; Rec."To-Location Name")
                 {
-                    ToolTip = 'Specifies the To-Location Name.';
                 }
                 field(ToLocationAddress; Rec."To-Location Address")
                 {
-                    ToolTip = 'Specifies the To-Location Address.';
                 }
                 field(ToLocationCity; Rec."To-Location City")
                 {
-                    ToolTip = 'Specifies the To-Location City.';
                 }
                 field(Inventory; Rec.Inventory)
                 {
-                    ToolTip = 'Specifies the Inventory.';
                 }
                 field(FirstReceiptDate; Rec."First Receipt Date")
                 {
-                    ToolTip = 'Specifies the First Receipt Date.';
                 }
                 field(QtyToDistribute; Rec."Qty. to distribute")
                 {
-                    ToolTip = 'Specifies the Qty. to distribute.';
                 }
                 field(QtyCentralWhse; Rec."Qty. Central Whse.")
                 {
-                    ToolTip = 'Specifies the Qty. Central Whse..';
                 }
                 field(NoOfWeeksFirstReceipt; Rec."No. of Weeks First Receipt")
                 {
-                    ToolTip = 'Specifies the No. of Weeks First Receipt.';
                 }
                 field(ModifiedManually; Rec."Modified manually")
                 {
-                    ToolTip = 'Specifies the Modified manually.';
                 }
                 field(GrossSalesPrice; Rec."Gross Sales Price")
                 {
-                    ToolTip = 'Specifies the Gross Sales Price.';
                 }
                 field(DirectUnitCost; Rec."Direct Unit Cost")
                 {
-                    ToolTip = 'Specifies the Direct Unit Cost.';
                 }
                 field(SalesMargin; Rec."Sales Margin")
                 {
-                    ToolTip = 'Specifies the Sales Margin.';
                 }
                 field(CustPriceGroup; Rec."Cust. Price Group")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Customer Price Group.';
                 }
                 field(VendorNo; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No..';
                 }
                 field(ToCompany; Rec."To-Company")
                 {
-                    ToolTip = 'Specifies the To-Company.';
                 }
                 field(SalesRateColourToLoc; Rec."Sales Rate Colour To-Loc.")
                 {
-                    ToolTip = 'Specifies the Sales Rate Colour To-Loc..';
                 }
                 field(Sequence; Rec.Sequence)
                 {
-                    ToolTip = 'Specifies the Sequence.';
                 }
             }
         }

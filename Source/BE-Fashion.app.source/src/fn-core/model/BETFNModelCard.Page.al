@@ -55,7 +55,6 @@ page 5138671 "BET FN Model Card"
                     field("Item Type"; Rec."BET FN Item Type")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Item Type.';
                     }
                 }
                 group(Control5079245)
@@ -91,12 +90,10 @@ page 5138671 "BET FN Model Card"
                     field(Control5079233; Rec."BET FN Division")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Division.';
                     }
                     field("Division Description"; Rec."BET FN Division Description")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Division Description.';
                         Importance = Promoted;
                     }
                 }
@@ -107,12 +104,10 @@ page 5138671 "BET FN Model Card"
                     field(Control5079230; Rec."BET FN Main Waregroup")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Main Waregroup.';
                     }
                     field("Main Waregroup Description"; Rec."BET FN Main Waregroup Desc")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Main Waregroup Description.';
                         Importance = Promoted;
                     }
                 }
@@ -127,7 +122,6 @@ page 5138671 "BET FN Model Card"
                     field("Item Category Description"; Rec."BET FN Item Category Desc")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Item Category Description.';
                         Importance = Promoted;
                     }
                 }
@@ -138,54 +132,44 @@ page 5138671 "BET FN Model Card"
                 field(Season; Rec."BET FN Season")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Season.';
                     Importance = Promoted;
                 }
                 field(Collection; Rec."BET FN Collection")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Collection.';
                 }
                 field("Collection Description"; Rec."BET FN Collection Description")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Collection Description.';
                     Importance = Promoted;
                 }
                 field("Main Material"; Rec."BET FN Main Material")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Main Material.';
                 }
                 field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Ident Numbers Type.';
                 }
                 field("Target Group"; Rec."BET FN Target Group")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Target Group.';
                 }
                 field("Label Type"; Rec."BET FN Label Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Label Type.';
                 }
                 field("Price Level"; Rec."BET FN Price Level")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Price Level.';
                 }
                 field("BET FN Price Classification"; Rec."BET FN Price Classification")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Price Classification.';
                 }
                 field("BET FN Price Class. Text"; Rec."BET FN Price Class. Text")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Price Classification Description.';
                 }
                 field("Set Item"; Rec."BET FN Set Item")
                 {
@@ -195,12 +179,10 @@ page 5138671 "BET FN Model Card"
                 field(Ingredient; Rec."BET FN Ingredient")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies if the item is an ingredient.';
                 }
                 field("Model Status"; Rec."BET FN Model Status")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Model Status.';
                     Importance = Promoted;
                 }
                 group(Brand)
@@ -209,14 +191,12 @@ page 5138671 "BET FN Model Card"
                     field(Control5079214; Rec."BET FN Brand")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Brand.';
                         ColumnSpan = 2;
                         Importance = Promoted;
                     }
                     field("Brand Description"; Rec."BET FN Brand Description")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Brand Description.';
                     }
                 }
             }
@@ -258,7 +238,6 @@ page 5138671 "BET FN Model Card"
                 field("Replenishment by"; Rec."BET FN Replenishment By")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies how the item is Replenished.';
                 }
                 field("NOS Order Limit Quantity"; Rec."BET FN NOS Order Limit Qty")
                 {
@@ -273,7 +252,6 @@ page 5138671 "BET FN Model Card"
                 field("Depository Item"; Rec."BET FN Depository Item")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies if the item is a Depository Item.';
                 }
                 group(Control5079262)
                 {
@@ -286,7 +264,6 @@ page 5138671 "BET FN Model Card"
                     field("Providing Unit of Measure"; Rec."BET FN Providing Unit Of Meas")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Providing Unit of Measure.';
                         Editable = Rec."BET FN Ingredient";
                     }
                 }
@@ -302,7 +279,6 @@ page 5138671 "BET FN Model Card"
                     field("Vendor Name"; Rec."BET FN Vendor Name")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Vendor Name.';
                         Caption = 'Vendor Name';
                         ColumnSpan = 2;
                         Importance = Promoted;
@@ -372,112 +348,92 @@ page 5138671 "BET FN Model Card"
                     field(FDim1; Rec."BET FN FDim1")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Fashion Dimension 1.';
                         Editable = FDim1Editable;
                     }
                     field("FDim1 Description"; Rec."BET FN FDim1 Description")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Fashion Dimension 1 Description.';
                     }
                     field(FDim2; Rec."BET FN FDim2")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Fashion Dimension 2.';
                         Editable = FDim2Editable;
                     }
                     field("FDim2 Description"; Rec."BET FN FDim2 Description")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Fashion Dimension 2 Description.';
                     }
                     field(FDim3; Rec."BET FN FDim3")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Fashion Dimension 3.';
                         Editable = FDim3Editable;
                     }
                     field("FDim3 Description"; Rec."BET FN FDim3 Description")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Fashion Dimension 3 Description.';
                     }
                     field(FDim4; Rec."BET FN FDim4")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Fashion Dimension 4.';
                         Editable = FDim4Editable;
                     }
                     field("FDim4 Description"; Rec."BET FN FDim4 Description")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Fashion Dimension 4 Description.';
                     }
                     field(FDim5; Rec."BET FN FDim5")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Fashion Dimension 5.';
                         Editable = FDim5Editable;
                     }
                     field("FDim5 Description"; Rec."BET FN FDim5 Description")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Fashion Dimension 5 Description.';
                     }
                     field(FDim6; Rec."BET FN FDim6")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Fashion Dimension 6.';
                         Editable = FDim6Editable;
                     }
                     field("FDim6 Description"; Rec."BET FN FDim6 Description")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Fashion Dimension 6 Description.';
                     }
                     field(FDim7; Rec."BET FN FDim7")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Fashion Dimension 7.';
                         Editable = FDim7Editable;
                     }
                     field("FDim7 Description"; Rec."BET FN FDim7 Description")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Fashion Dimension 7 Description.';
                     }
                     field(FDim8; Rec."BET FN FDim8")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Fashion Dimension 8.';
                         Editable = FDim8Editable;
                     }
                     field("FDim8 Description"; Rec."BET FN FDim8 Description")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Fashion Dimension 8 Description.';
                     }
                     field(FDim9; Rec."BET FN FDim9")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Fashion Dimension 9.';
                         Editable = FDim9Editable;
                     }
                     field("FDim9 Description"; Rec."BET FN FDim9 Description")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Fashion Dimension 9 Description.';
                     }
                     field(FDim10; Rec."BET FN FDim10")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Fashion Dimension 10.';
                         Editable = FDim10Editable;
                     }
                     field("FDim10 Description"; Rec."BET FN FDim10 Description")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the Fashion Dimension 10 Description.';
                     }
                 }
             }

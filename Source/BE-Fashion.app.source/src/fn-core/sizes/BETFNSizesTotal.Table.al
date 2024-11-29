@@ -16,18 +16,22 @@ table 5079207 "BET FN Sizes Total"
         {
             Caption = 'Code';
             NotBlank = true;
+            ToolTip = 'Specifies the Size.';
         }
         field(2; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; Sequence; Integer)
         {
             Caption = 'Sequence';
+            ToolTip = 'Specifies the Sequence.';
         }
         field(4; "Transfer To Cash Reg."; Boolean)
         {
             Caption = 'Transfer To Cash Reg.';
+            ToolTip = 'Specifies if size is transfered to Cash Register.';
         }
     }
 

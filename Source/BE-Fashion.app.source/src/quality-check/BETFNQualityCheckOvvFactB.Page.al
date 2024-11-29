@@ -18,11 +18,9 @@ page 5232678 "BET FN Quality Check Ovv FactB"
             {
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -35,7 +33,6 @@ page 5232678 "BET FN Quality Check Ovv FactB"
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Tech. Status Comment"; Rec."Tech. Status Comment")
                 {

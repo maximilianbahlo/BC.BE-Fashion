@@ -31,6 +31,7 @@ table 5407677 "BET FN MDE Process"
         {
             Caption = 'Location Code';
             TableRelation = Location.Code;
+            ToolTip = 'Specifies the Location in the Process.';
         }
         field(60; "Source Table"; Integer)
         {
@@ -54,20 +55,24 @@ table 5407677 "BET FN MDE Process"
         field(100; "Bin Code"; Code[20])
         {
             Caption = 'Bin Code';
+            ToolTip = 'Specifies the Bin in the Location.';
         }
         field(101; Quantity; Decimal)
         {
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the quantity for recording. Start with quantity = 1.';
         }
         field(102; Barcode; Code[20])
         {
             Caption = 'Barcode';
+            ToolTip = 'Specifies the current Barcode';
         }
         field(103; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item."No.";
+            ToolTip = 'Specifies the Item Number.';
         }
         field(104; "Variant Code"; Code[10])
         {
@@ -85,6 +90,7 @@ table 5407677 "BET FN MDE Process"
         {
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour of the Item.';
         }
         field(108; "Colour Description"; Text[50])
         {
@@ -94,11 +100,13 @@ table 5407677 "BET FN MDE Process"
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run of the Item.';
         }
         field(110; Size; Code[10])
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
+            ToolTip = 'Specifies the Size from the Item.';
         }
         field(111; "First Bin allready ass."; Code[20])
         {
@@ -115,6 +123,7 @@ table 5407677 "BET FN MDE Process"
         field(114; "First Bin Text"; Text[100])
         {
             Caption = 'First Bin Text';
+            ToolTip = 'Specifies the current Bin. Additional bins are displayed. All associated bins can be displayed via functions.';
         }
         field(115; "Bin Scanned Descr."; Text[150])
         {
@@ -167,6 +176,7 @@ table 5407677 "BET FN MDE Process"
         field(304; "Next Item Descr. For Pick"; Text[100])
         {
             Caption = 'Next Item Description For Pick';
+            ToolTip = 'Specifies the next value to scan.';
         }
         field(305; "Next Bin Code For Pick"; Code[20])
         {
@@ -187,14 +197,17 @@ table 5407677 "BET FN MDE Process"
         field(310; "Next Scan Information 1"; Text[250])
         {
             Caption = 'Next Scan Information 1';
+            ToolTip = 'Specifies the next element to scan';
         }
         field(311; "Next Scan Information 2"; Text[250])
         {
             Caption = 'Next Scan Information 2';
+            ToolTip = 'Specifies the next element to scan';
         }
         field(312; "Next Scan Information 3"; Text[250])
         {
             Caption = 'Next Scan Information 3';
+            ToolTip = 'Specifies the next element to scan';
         }
         field(313; "Next Scan Information 4"; Text[250])
         {
@@ -208,6 +221,7 @@ table 5407677 "BET FN MDE Process"
         {
             Caption = 'Next Container Pic. For Pick';
             Subtype = Bitmap;
+            ToolTip = 'Specifies the colour of container, to add the item.';
         }
         field(316; "Next Source Document Line No."; Integer)
         {
@@ -228,6 +242,7 @@ table 5407677 "BET FN MDE Process"
         field(402; "Last Item Description Scanned"; Text[100])
         {
             Caption = 'Last Item Description Scanned';
+            ToolTip = 'Specifies the last scan value.';
         }
         field(403; "Last Barcode Scanned"; Code[20])
         {
@@ -252,14 +267,17 @@ table 5407677 "BET FN MDE Process"
         field(410; "Last Scan Text"; Text[100])
         {
             Caption = 'Last Scan Text';
+            ToolTip = 'Specifies the last scan value.';
         }
         field(411; "Last Scan Text 2"; Text[250])
         {
             Caption = 'Last Scan Text 2';
+            ToolTip = 'Specifies the last scan value.';
         }
         field(412; "Last Scan Text 3"; Text[250])
         {
             Caption = 'Last Scan Text 3';
+            ToolTip = 'Specifies the last scan value.';
         }
         field(450; "Inventory From Bin"; Decimal)
         {
@@ -294,16 +312,19 @@ table 5407677 "BET FN MDE Process"
         {
             Caption = 'Zone Code';
             TableRelation = Zone.Code where("Location Code" = field("Location Code"));
+            ToolTip = 'Specifies the Zone in the Location.';
         }
         field(801; "Total Quantity Expected"; Decimal)
         {
             Caption = 'Total Quantity Expected';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the expected Quantity of the SKU.';
         }
         field(802; "Total Quantity"; Decimal)
         {
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the value of the Total Quantity field.';
         }
         field(803; EAN; Code[20])
         {
@@ -313,30 +334,36 @@ table 5407677 "BET FN MDE Process"
         field(804; "Serial No."; Code[50])
         {
             Caption = 'Serial No.';
+            ToolTip = 'Specifies the current Serial Number of Item Number.';
         }
         field(805; "Lot No."; Code[50])
         {
             Caption = 'Lot No.';
+            ToolTip = 'Specifies the current Lot No. of Item Number.';
         }
         field(806; "Unit of Measure Code"; Code[10])
         {
             Caption = 'Unit of Measure Code';
             TableRelation = "Item Unit of Measure".Code where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the current Unit of Measure of Item Number.';
         }
         field(807; "Phys. Inventory Order No."; Code[20])
         {
             Caption = 'Phys. Inventory Order No.';
             TableRelation = "Phys. Invt. Order Header";
+            ToolTip = 'Specifies the current inventory order number.';
         }
         field(808; "Phys. Inventory Recording No."; Integer)
         {
             Caption = 'Phys. Inventory Recording No.';
             TableRelation = "Phys. Invt. Record Header"."Recording No." where("Order No." = field("Phys. Inventory Order No."));
+            ToolTip = 'Specifies the current recording no.';
         }
         field(809; "Reason Code"; Code[10])
         {
             Caption = 'Reason Code';
             TableRelation = "Reason Code";
+            ToolTip = 'Specifies the value of the Reason Code field.';
         }
     }
 

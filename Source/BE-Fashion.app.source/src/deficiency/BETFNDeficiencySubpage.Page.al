@@ -22,20 +22,16 @@ page 5594091 "BET FN Deficiency Subpage"
                 ShowCaption = false;
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                     Style = Strong;
                     StyleExpr = DescriptionEmphasize;
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ToolTip = 'Specifies the Description 2.';
                     Style = Strong;
                     StyleExpr = DescriptionEnglEmphasize;
                 }
                 field(Fault; Rec.Fault)
                 {
-                    ToolTip = 'Specifies the Fault.';
-
                     trigger OnValidate()
                     var
                         BETFNDeficiencyTask: Record "BET FN Deficiency Task";
@@ -46,18 +42,15 @@ page 5594091 "BET FN Deficiency Subpage"
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ToolTip = 'Specifies the Quantity.';
                     Editable = QuantityEditable;
                     HideValue = QuantityHideValue;
                 }
                 field("Unit Price (LCY)"; Rec."Unit Price (LCY)")
                 {
-                    ToolTip = 'Specifies the Unit Price (LCY).';
                     HideValue = UnitPriceLCYHideValue;
                 }
                 field("Amount (LCY)"; Rec."Amount (LCY)")
                 {
-                    ToolTip = 'Specifies the Amount (LCY).';
                     HideValue = TotalLCYHideValue;
                 }
             }

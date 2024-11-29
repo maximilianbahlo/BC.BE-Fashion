@@ -27,6 +27,7 @@ table 5138673 "BET FN Colour Position Text"
         field(4; Description; Text[80])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
     }
 

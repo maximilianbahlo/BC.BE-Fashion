@@ -20,93 +20,78 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 Caption = 'Group';
                 field("Start Date"; Rec."Start Date")
                 {
-                    ToolTip = 'Specifies the value of the Start Date field.';
                     Caption = 'Start Date';
                 }
                 field("End Date"; Rec."End Date")
                 {
-                    ToolTip = 'Specifies the value of the End Date field.';
                     Caption = 'End Date';
                 }
                 field("Error Exists"; Rec."Error Exists")
                 {
-                    ToolTip = 'Specifies the value of the Error Exists field.';
                     Caption = 'Error Exists';
                 }
                 field("Item No."; Rec."Item No.")
                 {
                     TableRelation = Item;
-                    ToolTip = 'Specifies the value of the Item No. field.';
                     Caption = 'Item No.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
                     TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
-                    ToolTip = 'Specifies the value of the Variant Code field.';
                     Caption = 'Variant Code';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
                     TableRelation = Location;
-                    ToolTip = 'Specifies the value of the Location Code field.';
                     Caption = 'Location Code';
                 }
                 field(Brand; Rec.Brand)
                 {
                     TableRelation = "BET FN Brand";
-                    ToolTip = 'Specifies the value of the Brand field.';
                     Caption = 'Brand';
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
                     TableRelation = "Item Category";
-                    ToolTip = 'Specifies the value of the Item Category Code field.';
                     Caption = 'Item Category Code';
                 }
                 field("Main Waregroup"; Rec."Main Waregroup")
                 {
                     TableRelation = "BET FN Main Waregroup";
-                    ToolTip = 'Specifies the value of the Main Waregroup field.';
                     Caption = 'Main Waregroup';
                 }
                 field(Season; Rec.Season)
                 {
                     TableRelation = "BET FN Season";
-                    ToolTip = 'Specifies the value of the Season field.';
                     Caption = 'Season';
                 }
                 field(Division; Rec.Division)
                 {
                     TableRelation = "BET FN Division";
-                    ToolTip = 'Specifies the value of the Division field.';
                     Caption = 'Division';
                 }
                 field("NAV Sale Quantity"; Rec."NAV Sale Quantity")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleQuantity;
-                    ToolTip = 'Specifies the value of the NAV Sale Quantity field.';
                     Caption = 'NAV Sale Quantity';
                 }
                 field("BI Sale Quantity"; Rec."BI Sale Quantity")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleQuantity;
-                    ToolTip = 'Specifies the value of the BI Sale Quantity field.';
                     Caption = 'BI Sale Quantity';
                 }
                 field("NAV Sale Cost Amount"; Rec."NAV Sale Cost Amount")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleCostAmount;
-                    ToolTip = 'Specifies the value of the NAV Sale Cost Amount field.';
                     Caption = 'NAV Sale Cost Amount';
                 }
                 field("BI Sale Cost Amount"; Rec."BI Sale Cost Amount")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleCostAmount;
-                    ToolTip = 'Specifies the value of the BI Sale Cost Amount field.';
                     Caption = 'BI Sale Cost Amount';
                 }
                 field("NAV Sale Gross Amount"; Rec."NAV Sale Gross Amount")
@@ -120,63 +105,54 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleCostAmount;
-                    ToolTip = 'Specifies the value of the BI Sale Gross Amount field.';
                     Caption = 'BI Sale Gross Amount';
                 }
                 field("NAV Sale Margin"; Rec."NAV Sale Margin")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleMargin;
-                    ToolTip = 'Specifies the value of the NAV Sale Margin field.';
                     Caption = 'NAV Sale Margin';
                 }
                 field("BI Sale Margin"; Rec."BI Sale Margin")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleMargin;
-                    ToolTip = 'Specifies the value of the BI Sale Margin field.';
                     Caption = 'BI Sale Margin';
                 }
                 field("NAV Sale Average Gross Price"; Rec."NAV Sale Average Gross Price")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleAvgGrossPrice;
-                    ToolTip = 'Specifies the value of the NAV Sale Average Gross Price field.';
                     Caption = 'NAV Sale Average Gross Price';
                 }
                 field("BI Sale Average Gross Price"; Rec."BI Sale Average Gross Price")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleAvgGrossPrice;
-                    ToolTip = 'Specifies the value of the BI Sale Average Gross Price field.';
                     Caption = 'BI Sale Average Gross Price';
                 }
                 field("NAV Sale Disc Amount Gross"; Rec."NAV Sale Disc Amount Gross")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleDiscAmountGross;
-                    ToolTip = 'Specifies the value of the NAV Sale Disc Amount Gross field.';
                     Caption = 'NAV Sale Disc Amount Gross';
                 }
                 field("BI Sale Disc Amount Gross"; Rec."BI Sale Disc Amount Gross")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleDiscAmountGross;
-                    ToolTip = 'Specifies the value of the BI Sale Disc Amount Gross field.';
                     Caption = 'BI Sale Disc Amount Gross';
                 }
                 field("NAV Purch Quantity Incl CrMemo"; Rec."NAV Purch Quantity Incl CrMemo")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchQuantityInclCrMemo;
-                    ToolTip = 'Specifies the value of the NAV Purch Quantity Incl CrMemo field.';
                     Caption = 'NAV Purch Quantity Incl CrMemo';
                 }
                 field("BI Purch Quantity Incl CrMemo"; Rec."BI Purch Quantity Incl CrMemo")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchQuantityInclCrMemo;
-                    ToolTip = 'Specifies the value of the BI Purch Quantity Incl CrMemo field.';
                     Caption = 'BI Purch Quantity Incl CrMemo';
                 }
                 field("NAV Purch Quantity Incl Trans"; Rec."NAV Purch Quantity Incl Trans")
@@ -197,14 +173,12 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchCostAmtInclCrMemo;
-                    ToolTip = 'Specifies the value of the NAV Purch Cost Amt Incl CrMemo field.';
                     Caption = 'NAV Purch Cost Amt Incl CrMemo';
                 }
                 field("BI Purch Cost Amt Incl CrMemo"; Rec."BI Purch Cost Amt Incl CrMemo")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchCostAmtInclCrMemo;
-                    ToolTip = 'Specifies the value of the BI Purch Cost Amt Incl CrMemo field.';
                     Caption = 'BI Purch Cost Amt Incl CrMemo';
                 }
                 field("NAV Purch Cost Amt Incl Trans"; Rec."NAV Purch Cost Amt Incl Trans")
@@ -253,56 +227,48 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchMarginInclCrMemo;
-                    ToolTip = 'Specifies the value of the NAV Purch Margin Sale Incl CrM field.';
                     Caption = 'NAV Purch Margin Sale Incl CrM';
                 }
                 field("BI Purch Margin Sale Incl CrM"; Rec."BI Purch Margin Sale Incl CrM")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchMarginInclCrMemo;
-                    ToolTip = 'Specifies the value of the BI Purch Margin Sale Incl CrM field.';
                     Caption = 'BI Purch Margin Sale Incl CrM';
                 }
                 field("NAV Purch Margin Sale Incl Tra"; Rec."NAV Purch Margin Sale Incl Tra")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchMarginInclTrans;
-                    ToolTip = 'Specifies the value of the NAV Purch Margin Sale Incl Tra field.';
                     Caption = 'NAV Purch Margin Sale Incl Tra';
                 }
                 field("BI Purch Margin Sale Incl Tra"; Rec."BI Purch Margin Sale Incl Tra")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchMarginInclTrans;
-                    ToolTip = 'Specifies the value of the BI Purch Margin Sale Incl Tra field.';
                     Caption = 'BI Purch Margin Sale Incl Tra';
                 }
                 field("NAV Inventory Quantity"; Rec."NAV Inventory Quantity")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorInvtQuantity;
-                    ToolTip = 'Specifies the value of the NAV Inventory Quantity field.';
                     Caption = 'NAV Inventory Quantity';
                 }
                 field("BI Inventory Quantity"; Rec."BI Inventory Quantity")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorInvtQuantity;
-                    ToolTip = 'Specifies the value of the BI Inventory Quantity field.';
                     Caption = 'BI Inventory Quantity';
                 }
                 field("NAV Inventory Cost Amount"; Rec."NAV Inventory Cost Amount")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorInvtCostAmount;
-                    ToolTip = 'Specifies the value of the NAV Inventory Cost Amount field.';
                     Caption = 'NAV Inventory Cost Amount';
                 }
                 field("BI Inventory Cost Amount"; Rec."BI Inventory Cost Amount")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorInvtCostAmount;
-                    ToolTip = 'Specifies the value of the BI Inventory Cost Amount field.';
                     Caption = 'BI Inventory Cost Amount';
                 }
                 field("NAV Inventory Gross Amount"; Rec."NAV Inventory Gross Amount")
@@ -323,42 +289,36 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorInvtMargin;
-                    ToolTip = 'Specifies the value of the NAV Inventory Margin Sale field.';
                     Caption = 'NAV Inventory Margin Sale';
                 }
                 field("BI Inventory Margin Sale"; Rec."BI Inventory Margin Sale")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorInvtMargin;
-                    ToolTip = 'Specifies the value of the BI Inventory Margin Sale field.';
                     Caption = 'BI Inventory Margin Sale';
                 }
                 field("NAV Order Quantity"; Rec."NAV Order Quantity")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorOrderQuantity;
-                    ToolTip = 'Specifies the value of the NAV Order Quantity field.';
                     Caption = 'NAV Order Quantity';
                 }
                 field("BI Order Quantity"; Rec."BI Order Quantity")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorOrderQuantity;
-                    ToolTip = 'Specifies the value of the BI Order Quantity field.';
                     Caption = 'BI Order Quantity';
                 }
                 field("NAV Order Cost Amount"; Rec."NAV Order Cost Amount")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorOrderCostAmount;
-                    ToolTip = 'Specifies the value of the NAV Order Cost Amount field.';
                     Caption = 'NAV Order Cost Amount';
                 }
                 field("BI Order Cost Amount"; Rec."BI Order Cost Amount")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorOrderCostAmount;
-                    ToolTip = 'Specifies the value of the BI Order Cost Amount field.';
                     Caption = 'BI Order Cost Amount';
                 }
                 field("NAV Order Gross Amount"; Rec."NAV Order Gross Amount")
@@ -379,56 +339,48 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorOrderMargin;
-                    ToolTip = 'Specifies the value of the NAV Order Margin Sale field.';
                     Caption = 'NAV Order Margin Sale';
                 }
                 field("BI Order Margin Sale"; Rec."BI Order Margin Sale")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorOrderMargin;
-                    ToolTip = 'Specifies the value of the BI Order Margin Sale field.';
                     Caption = 'BI Order Margin Sale';
                 }
                 field("NAV Disc Amt Gross Incl Deduce"; Rec."NAV Disc Amt Gross Incl Deduce")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorDiscAmtGrossInclDeduce;
-                    ToolTip = 'Specifies the value of the NAV Disc Amt Gross Incl Deduce field.';
                     Caption = 'NAV Disc Amt Gross Incl Deduce';
                 }
                 field("BI Disc Amt Gross Incl Deduce"; Rec."BI Disc Amt Gross Incl Deduce")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorDiscAmtGrossInclDeduce;
-                    ToolTip = 'Specifies the value of the BI Disc Amt Gross Incl Deduce field.';
                     Caption = 'BI Disc Amt Gross Incl Deduce';
                 }
                 field("NAV Deducer Amt Expected Rate"; Rec."NAV Deducer Amt Expected Rate")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorDeducerAmtExpectedRate;
-                    ToolTip = 'Specifies the value of the NAV Deducer Amt Expected Rate field.';
                     Caption = 'NAV Deducer Amt Expected Rate';
                 }
                 field("BI Deducer Amt Expected Rate"; Rec."BI Deducer Amt Expected Rate")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorDeducerAmtExpectedRate;
-                    ToolTip = 'Specifies the value of the BI Deducer Amt Expected Rate field.';
                     Caption = 'BI Deducer Amt Expected Rate';
                 }
                 field("NAV Disc Amt Gross Rate"; Rec."NAV Disc Amt Gross Rate")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorDiscAmtGrossRate;
-                    ToolTip = 'Specifies the value of the NAV Disc Amt Gross Rate field.';
                     Caption = 'NAV Disc Amt Gross Rate';
                 }
                 field("BI Disc Amt Gross Rate"; Rec."BI Disc Amt Gross Rate")
                 {
                     Style = Unfavorable;
                     StyleExpr = ErrorDiscAmtGrossRate;
-                    ToolTip = 'Specifies the value of the BI Disc Amt Gross Rate field.';
                     Caption = 'BI Disc Amt Gross Rate';
                 }
                 field("NAV Sale Gross Profit"; Rec."NAV Sale Gross Profit")
@@ -461,12 +413,10 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV LUG"; Rec."NAV LUG")
                 {
-                    ToolTip = 'Specifies the value of the NAV LUG field.';
                     Caption = 'NAV LUG';
                 }
                 field("BI LUG"; Rec."BI LUG")
                 {
-                    ToolTip = 'Specifies the value of the BI LUG field.';
                     Caption = 'BI LUG';
                 }
             }

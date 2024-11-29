@@ -65,13 +65,11 @@ page 5232617 "BET FN EDI Whole Sale Activs"
                 Caption = 'To Create';
                 field("EDI Export Cont. To Create"; Rec."EDI Export Cont. To Create")
                 {
-                    ToolTip = 'Specifies the value of the Export Container to Create field.';
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN EDI Export Handler List";
                 }
                 field("EDI Export Con To Create Error"; Rec."EDI Export Con To Create Error")
                 {
-                    ToolTip = 'Specifies the value of the Export Container to Create with Error field.';
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN EDI Export Handler List";
                 }
@@ -81,7 +79,6 @@ page 5232617 "BET FN EDI Whole Sale Activs"
                 Caption = 'To Export';
                 field("EDI Export Cont. To Export"; Rec."EDI Export Cont. To Export")
                 {
-                    ToolTip = 'Specifies the value of the Export Container zu exportieren without Error field.';
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN EDI Export Handler List";
                 }
@@ -91,7 +88,6 @@ page 5232617 "BET FN EDI Whole Sale Activs"
                 Caption = 'Fehler EDI Vorgangsposten';
                 field("EDI Event Journal Error"; Rec."EDI Event Journal Error")
                 {
-                    ToolTip = 'Specifies the value of the EDI Event Journal Error field.';
                     ApplicationArea = All;
                     Caption = 'EDI Event Journal Entries';
                 }

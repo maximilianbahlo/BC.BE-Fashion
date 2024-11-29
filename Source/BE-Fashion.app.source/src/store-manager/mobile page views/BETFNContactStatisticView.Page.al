@@ -23,27 +23,22 @@ page 5407567 "BET FN Contact Statistic View"
                 {
                     CaptionClass = SourceCaption;
                     Visible = ShowSource;
-                    ToolTip = 'Specifies the value of the Source No. field.';
                 }
                 field(SourceNo2; Rec."Source No. 2")
                 {
                     CaptionClass = Source2Caption;
                     Visible = ShowSource2;
-                    ToolTip = 'Specifies the value of the Source No. 2 field.';
                 }
                 field(Description; Rec.Description)
                 {
                     Visible = ShowDescription;
-                    ToolTip = 'Specifies the value of the Description field.';
                 }
                 field(ItemNo; Rec."Item No.")
                 {
                     Visible = ShowItemInfo;
-                    ToolTip = 'Specifies the value of the Item No. field.';
                 }
                 field(ItemDescription; Rec."Item Description")
                 {
-                    ToolTip = 'Specifies the value of the Item Description field.';
                     Visible = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#28332 Pending removal - field will be removed in future.';
@@ -52,52 +47,42 @@ page 5407567 "BET FN Contact Statistic View"
                 field(ItemDescription2; Rec."Item Description 2")
                 {
                     Visible = ShowItemInfo;
-                    ToolTip = 'Specifies the value of the Item Description field.';
                 }
                 field(Colour; Rec.Colour)
                 {
                     Visible = ShowItemInfo;
-                    ToolTip = 'Specifies the value of the Colour field.';
                 }
                 field(ColourText; Rec."Colour Text")
                 {
                     Visible = ShowItemInfo;
-                    ToolTip = 'Specifies the value of the Colour Description field.';
                 }
                 field(SizeRun; Rec."Size Run")
                 {
                     Visible = ShowItemInfo;
-                    ToolTip = 'Specifies the value of the Size Run field.';
                 }
                 field(Size; Rec.Size)
                 {
                     Visible = ShowItemInfo;
-                    ToolTip = 'Specifies the value of the Size field.';
                 }
                 field(PostingDate; Rec."Posting Date")
                 {
                     Visible = ShowPostingDate;
-                    ToolTip = 'Specifies the value of the Posting Date field.';
                 }
                 field(LocationCode; Rec."Location Code")
                 {
                     Visible = ShowLocation;
-                    ToolTip = 'Specifies the value of the Location Code field.';
                 }
                 field(LocationName; Rec."Location Name")
                 {
                     Visible = ShowLocation;
-                    ToolTip = 'Specifies the value of the Location Name field.';
                 }
                 field(Quantity; Rec.Quantity)
                 {
                     Visible = ShowQuantity;
-                    ToolTip = 'Specifies the value of the Quantity field.';
                 }
                 field(SalesAmount; Rec."Sales Amount")
                 {
                     Visible = ShowAmount;
-                    ToolTip = 'Specifies the value of the Sales Amount field.';
                 }
             }
         }

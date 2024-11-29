@@ -20,38 +20,30 @@ page 5079265 "BET FN Opening Times"
                 ShowCaption = false;
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field(Weekday; Rec.Weekday)
                 {
-                    ToolTip = 'Specifies the Weekday.';
                 }
                 field("Start Date"; Rec."Start Date")
                 {
-                    ToolTip = 'Specifies the Start Date.';
                     Visible = false;
                 }
                 field("Open from"; Rec."Open from")
                 {
-                    ToolTip = 'Specifies the opening time.';
                 }
                 field("Open till"; Rec."Open till")
                 {
-                    ToolTip = 'Specifies the closing time.';
                 }
                 field("Open from (2)"; Rec."Open from (2)")
                 {
-                    ToolTip = 'Specifies the opening time (2).';
                     Visible = false;
                 }
                 field("Open till (2)"; Rec."Open till (2)")
                 {
-                    ToolTip = 'Specifies the closing time (2).';
                     Visible = false;
                 }
                 field(Hours; Rec.Hours)
                 {
-                    ToolTip = 'Specifies the opening hours.';
                 }
             }
         }

@@ -17,10 +17,12 @@ table 5079481 "BET FN IN DESADV Header"
         {
             Caption = 'No.';
             Editable = false;
+            ToolTip = 'Specifies the No.';
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "No. Series"; Code[20])
         {
@@ -32,6 +34,7 @@ table 5079481 "BET FN IN DESADV Header"
         field(4; "Has Error"; Boolean)
         {
             Caption = 'Has Error';
+            ToolTip = 'Specifies if document has an error.';
         }
         field(5; "Error Text"; Text[250])
         {
@@ -43,80 +46,98 @@ table 5079481 "BET FN IN DESADV Header"
             Description = '80 -> 250 BEDAV CZ 12.02.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Error Text.';
         }
         field(6; "Document created"; Boolean)
         {
             Caption = 'Document created';
+            ToolTip = 'Specifies if the Document has been created.';
         }
         field(8; "Document No."; Code[20])
         {
             Caption = 'Document No.';
             TableRelation = "Warehouse Receipt Header"."No.";
+            ToolTip = 'Specifies the number of the last created warehouse receipt.';
         }
         field(9; "Document Creation Date"; Date)
         {
             Caption = 'Document Creation Date';
+            ToolTip = 'Specifies the Document Creation Date.';
         }
         field(10; "Import Date"; Date)
         {
             Caption = 'Import Date';
+            ToolTip = 'Specifies the Import Date.';
         }
         field(13; "File Name"; Text[2048])
         {
             Caption = 'File Name';
+            ToolTip = 'Specifies the File Name.';
         }
         field(14; "Document Creation Time"; Time)
         {
             Caption = 'Document Creation Time';
+            ToolTip = 'Specifies the Document Creation Time.';
         }
         field(15; "Import Time"; Time)
         {
             Caption = 'Import Time';
+            ToolTip = 'Specifies the Import Time.';
         }
         field(16; "Event No."; Code[20])
         {
             Caption = 'Event No.';
             TableRelation = "BET FN EDI Event Journal"."Event No.";
+            ToolTip = 'Specifies the Event No.';
         }
         field(17; "Posted Document No."; Code[20])
         {
             Caption = 'Posted Document No.';
             TableRelation = "Posted Whse. Receipt Header"."No.";
+            ToolTip = 'Specifies the number of the last posted warehouse receipt.';
         }
         field(101; "GLN Vendor (internal)"; Code[13])
         {
             Caption = 'GLN Vendor (internal)';
+            ToolTip = 'Specifies the GLN Vendor (internal).';
         }
         field(102; "Delivery Receipt No. (int.)"; Code[35])
         {
             Caption = 'Delivery Receipt No. (int.)';
+            ToolTip = 'Specifies the Delivery Receipt No. (internal).';
         }
         field(103; "Buy-from Vendor No."; Code[20])
         {
             Caption = 'Buy-from Vendor No.';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Buy-from Vendor No.';
         }
         field(104; "Delivery Receipt Date (int.)"; Date)
         {
             Caption = 'Delivery Receipt Date (int.)';
+            ToolTip = 'Specifies the Delivery Receipt Date (internal).';
         }
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
             Description = '#BTEDES';
+            ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Message Name"; Text[6])
         {
             Caption = 'Message Name';
             Description = 'DESADV';
+            ToolTip = 'Specifies the Message Name.';
         }
         field(1003; "ID Receiver"; Text[35])
         {
             Caption = 'ID Receiver';
+            ToolTip = 'Specifies the Receiver ID.';
         }
         field(1004; "ID Sender"; Text[35])
         {
             Caption = 'ID Sender';
+            ToolTip = 'Specifies the Sender ID.';
         }
         field(5407700; "Manual Archived"; Boolean)
         {
@@ -128,6 +149,7 @@ table 5079481 "BET FN IN DESADV Header"
             Caption = 'EDI Partner Code';
             Description = 'BEDAV CZ 12.02.16';
             TableRelation = "BET FN EDI Partner";
+            ToolTip = 'Specifies the EDI Partner Code.';
         }
         field(5407702; "EDI Partner Description"; Text[80])
         {
@@ -137,6 +159,7 @@ table 5079481 "BET FN IN DESADV Header"
             Description = 'BEDAV CZ 12.02.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the EDI Partner Description.';
         }
         field(5407703; "Receiver Name"; Text[100])
         {
@@ -146,6 +169,7 @@ table 5079481 "BET FN IN DESADV Header"
             Description = 'BEDAV CZ 12.02.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Receiver Name.';
         }
         field(5407704; "GLN Participant Name"; Text[100])
         {
@@ -156,6 +180,7 @@ table 5079481 "BET FN IN DESADV Header"
             Description = 'BEDAV CZ 12.02.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the GLN Participant Name.';
         }
     }
 

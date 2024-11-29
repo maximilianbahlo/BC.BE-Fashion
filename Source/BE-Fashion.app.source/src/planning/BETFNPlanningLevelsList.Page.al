@@ -24,19 +24,15 @@ page 5138657 "BET FN Planning Levels List"
                 ShowCaption = false;
                 field("Index Code"; Rec."Index Code")
                 {
-                    ToolTip = 'Specifies the Index Code.';
                 }
                 field("Index Description"; Rec."Index Description")
                 {
-                    ToolTip = 'Specifies the Index Description.';
                 }
                 field("Index Table No."; Rec."Index Table No.")
                 {
-                    ToolTip = 'Specifies the Index Table No.';
                 }
                 field("Assigned to Index"; Rec."Assigned to Index")
                 {
-                    ToolTip = 'Specifies the Assigned to Index.';
                 }
             }
         }

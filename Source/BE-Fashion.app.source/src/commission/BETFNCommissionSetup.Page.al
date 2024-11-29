@@ -21,11 +21,9 @@ page 5232636 "BET FN Commission Setup"
                 Caption = 'Numbering';
                 field("Commission Nos."; Rec."Commission Nos.")
                 {
-                    ToolTip = 'Specifies the Commission No. Series.';
                 }
                 field("Account Document Nos."; Rec."Account Document Nos.")
                 {
-                    ToolTip = 'Specifies the Account Document No. Series.';
                 }
             }
         }

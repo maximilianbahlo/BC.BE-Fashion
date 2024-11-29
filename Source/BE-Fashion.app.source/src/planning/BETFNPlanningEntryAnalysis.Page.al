@@ -23,7 +23,6 @@ page 5138666 "BET FN Planning Entry Analysis"
                 Caption = 'Levels';
                 field(SetupLevel1; PlanSetup_GT."OTB Level 1")
                 {
-                    ToolTip = 'Specifies the SetupLevel1.';
                     Caption = 'Level1';
                     TableRelation = "BET FN Planning Level"."Index Code" where(Activated = const(true));
 
@@ -34,7 +33,6 @@ page 5138666 "BET FN Planning Entry Analysis"
                 }
                 field(SetupLevel2; PlanSetup_GT."OTB Level 2")
                 {
-                    ToolTip = 'Specifies the SetupLevel2.';
                     Caption = 'Level2';
                     TableRelation = "BET FN Planning Level"."Index Code" where(Activated = const(true));
 
@@ -45,7 +43,6 @@ page 5138666 "BET FN Planning Entry Analysis"
                 }
                 field(SetupLevel3; PlanSetup_GT."OTB Level 3")
                 {
-                    ToolTip = 'Specifies the SetupLevel3.';
                     Caption = 'Level3';
                     TableRelation = "BET FN Planning Level"."Index Code" where(Activated = const(true));
 
@@ -56,7 +53,6 @@ page 5138666 "BET FN Planning Entry Analysis"
                 }
                 field(SetupLevel4; PlanSetup_GT."OTB Level 4")
                 {
-                    ToolTip = 'Specifies the SetupLevel4.';
                     Caption = 'Level4';
                     TableRelation = "BET FN Planning Level"."Index Code" where(Activated = const(true));
 
@@ -224,7 +220,6 @@ page 5138666 "BET FN Planning Entry Analysis"
                 ShowAsTree = true;
                 field(Indentation; Rec.Indentation)
                 {
-                    ToolTip = 'Specifies the Indentation.';
                     Caption = 'Level';
                     Editable = false;
                     Enabled = false;
@@ -232,92 +227,77 @@ page 5138666 "BET FN Planning Entry Analysis"
                 }
                 field("Entry No."; Rec."Entry No.")
                 {
-                    ToolTip = 'Specifies the Entry No.';
                     Visible = false;
                 }
                 field("Line Type"; Rec."Line Type")
                 {
-                    ToolTip = 'Specifies the Line Type.';
                     Visible = false;
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                     StyleExpr = Style_G;
                 }
                 field("Level 1 Description"; Rec."Level 1 Description")
                 {
-                    ToolTip = 'Specifies the Level 1 Description.';
                     Caption = 'Level 1';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
                 field("Level 2 Description"; Rec."Level 2 Description")
                 {
-                    ToolTip = 'Specifies the Level 2 Description.';
                     Caption = 'Level 2';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
                 field("Level 3 Description"; Rec."Level 3 Description")
                 {
-                    ToolTip = 'Specifies the Level 3 Description.';
                     Caption = 'Level 3';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
                 field("Level 4 Description"; Rec."Level 4 Description")
                 {
-                    ToolTip = 'Specifies the Level 4 Description.';
                     Caption = 'Level 4';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
                 field(Level1; Rec.Level1)
                 {
-                    ToolTip = 'Specifies the Level1.';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
                 field(Level2; Rec.Level2)
                 {
-                    ToolTip = 'Specifies the Level2.';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
                 field(Level3; Rec.Level3)
                 {
-                    ToolTip = 'Specifies the Level3.';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
                 field(Level4; Rec.Level4)
                 {
-                    ToolTip = 'Specifies the Level4.';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
                 field("Plan Sales Amount"; Rec."Plan Sales Amount")
                 {
-                    ToolTip = 'Specifies the Plan Sales Amount.';
                     DecimalPlaces = 0 : 0;
                     StyleExpr = Style_G;
                 }
                 field("Purchase Value Sales"; Rec."Purchase Value Sales")
                 {
-                    ToolTip = 'Specifies the Purchase Value Sales.';
                     DecimalPlaces = 0 : 0;
                     StyleExpr = Style_G;
                 }
                 field("Purchase Value"; Rec."Purchase Value")
                 {
-                    ToolTip = 'Specifies the Purchase Value.';
                     DecimalPlaces = 0 : 0;
                     StyleExpr = Style_G;
                 }
                 field("Purchase Quantity"; Rec."Purchase Quantity")
                 {
-                    ToolTip = 'Specifies the Purchase Quantity.';
                     DecimalPlaces = 0 : 0;
                     StyleExpr = Style_G;
                 }

@@ -18,20 +18,16 @@ page 5079326 "BET FN Commission Lines"
             {
                 field("Commission Code"; Rec."Commission Code")
                 {
-                    ToolTip = 'Specifies the Commission Code.';
                     Editable = false;
                 }
                 field("Minimum Amount (Document)"; Rec."Minimum Amount (Document)")
                 {
-                    ToolTip = 'Specifies the Minimum Amount.';
                 }
                 field("Maximum Line Discount %"; Rec."Maximum Line Discount %")
                 {
-                    ToolTip = 'Specifies the Maximum Line Discount.';
                 }
                 field("Commission %"; Rec."Commission %")
                 {
-                    ToolTip = 'Specifies the Commission.';
                 }
             }
         }

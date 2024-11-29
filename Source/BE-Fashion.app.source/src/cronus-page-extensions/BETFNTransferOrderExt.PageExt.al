@@ -11,7 +11,6 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
             field("BET FN Transfer-from Company"; Rec."BET FN Transfer-from Company")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Transfer-from Company name. Depends on the attached to company field for the transfer-from location';
                 QuickEntry = false;
                 Visible = ShowTransferCompanyFields;
             }
@@ -22,7 +21,6 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
             field("BET FN Transfer-to Company"; Rec."BET FN Transfer-to Company")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Transfer-to Company name. Depends on the attached to company field for the transfer-to location';
                 QuickEntry = false;
                 Visible = ShowTransferCompanyFields;
             }
@@ -33,7 +31,6 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
             field("BET FN Return Reason Code"; Rec."BET FN Return Reason Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Return Reason Code.';
             }
         }
 
@@ -42,20 +39,17 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
             field("BET FN Source Type"; Rec."BET FN Source Type")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Source Type.';
                 Editable = false;
                 Visible = false;
             }
             field("BET FN Source Type2"; Rec."BET FN Source Type2")
             {
-                ToolTip = 'Specifies the Source Type.';
                 ApplicationArea = All;
                 Editable = false;
             }
             field("BET FN Source No"; Rec."BET FN Source No")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Source No.';
                 Editable = false;
 
                 trigger OnDrillDown()

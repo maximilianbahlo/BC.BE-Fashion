@@ -18,17 +18,19 @@ table 5407833 "BET FN Component Providing Ln"
             Caption = 'Document No.';
             Description = 'PK';
             TableRelation = "BET FN Component Providing Hdr"."No.";
+            ToolTip = 'Specifies the Document No.';
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
             Description = 'PK';
+            ToolTip = 'Specifies the Line No.';
         }
         field(10; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the Item No.';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -61,7 +63,7 @@ table 5407833 "BET FN Component Providing Ln"
         {
             Caption = 'Item No. 2';
             TableRelation = Item."No. 2";
-
+            ToolTip = 'Specifies the Item No. 2.';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -79,28 +81,32 @@ table 5407833 "BET FN Component Providing Ln"
         field(12; Description; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(13; "Description 2"; Text[50])
         {
             Caption = 'Description 2';
+            ToolTip = 'Specifies the Description 2.';
         }
         field(14; "Component Base Unit of Measure"; Code[10])
         {
             Caption = 'Component Base Unit of Measure';
             TableRelation = "Unit of Measure";
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Component Base Unit of Measure.';
         }
         field(15; "Ident Numbers Type"; Option)
         {
             Caption = 'Ident Numbers Type';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
+            ToolTip = 'Specifies the Ident Numbers Type.';
         }
         field(20; "Variant Code"; Code[10])
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Item Variant Code.';
             trigger OnValidate()
             var
                 ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -137,7 +143,7 @@ table 5407833 "BET FN Component Providing Ln"
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             begin
                 if "Size Run" <> xRec."Size Run" then
@@ -150,7 +156,7 @@ table 5407833 "BET FN Component Providing Ln"
             TableRelation = if ("Size Run" = filter(<> '')) "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"))
             else
             if ("Size Run" = filter(= '')) "BET FN Sizes Total".Code;
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             begin
                 if Size <> xRec.Size then
@@ -161,7 +167,7 @@ table 5407833 "BET FN Component Providing Ln"
         {
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
                 ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -176,11 +182,13 @@ table 5407833 "BET FN Component Providing Ln"
         field(24; "Colour Description"; Text[30])
         {
             Caption = 'Colour Description';
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(30; "Providing Unit of Measure"; Code[10])
         {
             Caption = 'Providing Unit of Measure';
             TableRelation = "Item Unit of Measure".Code where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Providing Unit of Measure.';
         }
         field(31; "Qty. per Unit of Measure"; Decimal)
         {
@@ -188,37 +196,42 @@ table 5407833 "BET FN Component Providing Ln"
             DecimalPlaces = 0 : 5;
             Editable = false;
             InitValue = 1;
+            ToolTip = 'Specifies the quantity per Unit of Measure.';
         }
         field(50; "Component Location Code"; Code[10])
         {
 
             Caption = 'Component Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Component Location Code.';
         }
         field(100; "Quantity Reqiured (Base)"; Decimal)
         {
             BlankZero = true;
             Caption = 'Quantity Reqiured (Base)';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Quantity Reqiured (Base).';
         }
         field(101; "Inv.Qty. Vend. Location (Base)"; Decimal)
         {
             BlankZero = true;
             Caption = 'Inv. Qty. Vendor Location (Base)';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Inv.Qty. Vend. Location (Base).';
         }
         field(102; "Inv. Qty. Comp. Loc. (Base)"; Decimal)
         {
             BlankZero = true;
             Caption = 'Inv. Qty. Component Location (Base)';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Inv. Qty. Comp. Loc. (Base).';
         }
         field(103; "Quantity to Provide (Base)"; Decimal)
         {
             BlankZero = true;
             Caption = 'Quantity to Provide (Base)';
             DecimalPlaces = 0 : 5;
-
+            ToolTip = 'Specifies the Quantity to Provide (Base).';
             trigger OnValidate()
             begin
                 "Quantity to Provide" := CalcQty("Quantity to Provide (Base)");
@@ -229,7 +242,7 @@ table 5407833 "BET FN Component Providing Ln"
             BlankZero = true;
             Caption = 'Quantity to Transfer (Base)';
             DecimalPlaces = 0 : 5;
-
+            ToolTip = 'Specifies the Quantity to Transfer (Base).';
             trigger OnValidate()
             begin
                 "Quantity to Transfer" := CalcQty("Quantity to Transfer (Base)");
@@ -240,6 +253,7 @@ table 5407833 "BET FN Component Providing Ln"
             BlankZero = true;
             Caption = 'Quantity in Transfer (Vendor) (Base)';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Quantity in Transf (Vendor) (Base).';
         }
         field(106; "Quantity Provided (Base)"; Decimal)
         {
@@ -247,7 +261,7 @@ table 5407833 "BET FN Component Providing Ln"
             BlankZero = true;
             Caption = 'Quantity Provided (Base)';
             DecimalPlaces = 0 : 5;
-
+            ToolTip = 'Specifies the Quantity Provided (Base).';
             trigger OnValidate()
             begin
                 "Quantity Provided" := CalcQty("Quantity Provided (Base)");
@@ -258,25 +272,28 @@ table 5407833 "BET FN Component Providing Ln"
             BlankZero = true;
             Caption = 'Available Quantity (Vendor) (Base)';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Avail. Qty. (Vendor) (Base).';
         }
         field(108; "Balance to Provide"; Decimal)
         {
             BlankZero = true;
             Caption = 'Balance to Provide';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Balance to Provide.';
         }
         field(109; "Balance to Transfer"; Decimal)
         {
             BlankZero = true;
             Caption = 'Balance to Transfer';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Balance to Transfer.';
         }
         field(110; "Quantity to Provide"; Decimal)
         {
             BlankZero = true;
             Caption = 'Quantity to Provide';
             DecimalPlaces = 0 : 5;
-
+            ToolTip = 'Specifies the Quantity to Provide.';
             trigger OnValidate()
             begin
                 "Quantity to Provide (Base)" := CalcBaseQty("Quantity to Provide");
@@ -288,7 +305,7 @@ table 5407833 "BET FN Component Providing Ln"
             BlankZero = true;
             Caption = 'Quantity to Transfer';
             DecimalPlaces = 0 : 5;
-
+            ToolTip = 'Specifies the Quantity to Transfer.';
             trigger OnValidate()
             begin
                 "Quantity to Transfer (Base)" := CalcBaseQty("Quantity to Transfer");
@@ -301,6 +318,7 @@ table 5407833 "BET FN Component Providing Ln"
             BlankZero = true;
             Caption = 'Balance to Provide (Base)';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Balance to Provide (Base).';
         }
         field(113; "Balance to Transfer (Base)"; Decimal)
         {
@@ -308,6 +326,7 @@ table 5407833 "BET FN Component Providing Ln"
             BlankZero = true;
             Caption = 'Balance to Transfer (Base)';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Balance to Transfer (Base).';
         }
         field(114; "Quantity Provided"; Decimal)
         {
@@ -315,7 +334,7 @@ table 5407833 "BET FN Component Providing Ln"
             BlankZero = true;
             Caption = 'Quantity Provided';
             DecimalPlaces = 0 : 5;
-
+            ToolTip = 'Specifies the Quantity Provided.';
             trigger OnValidate()
             begin
                 "Quantity Provided (Base)" := CalcBaseQty("Quantity Provided");
@@ -325,6 +344,7 @@ table 5407833 "BET FN Component Providing Ln"
         {
 
             Caption = 'Providing Registered';
+            ToolTip = 'Specifies if Providing is Registered.';
         }
     }
 

@@ -28,27 +28,32 @@ table 5079424 "BET FN Package Line Archive"
             Caption = 'Shipment No.';
             Editable = false;
             TableRelation = "Warehouse Shipment Header";
+            ToolTip = 'Specifies the Shipment No.';
         }
         field(4; "Shipment Line No."; Integer)
         {
             Caption = 'Shipment Line No.';
+            ToolTip = 'Specifies the Shipment Line No.';
         }
         field(5; "EAN-Code"; Code[20])
         {
             Caption = 'EAN Code';
             Description = 'USC 13.04.11 Code13 => Code20';
             TableRelation = "BET FN EAN";
+            ToolTip = 'Specifies the EAN Code.';
         }
         field(6; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(7; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             Editable = false;
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(8; Colour; Code[35])
         {
@@ -56,22 +61,26 @@ table 5079424 "BET FN Package Line Archive"
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             Editable = false;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(9; Size; Code[10])
         {
             Caption = 'Size Code';
             Editable = false;
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(10; "Variant Code"; Code[20])
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Variant Code.';
         }
         field(11; "Sequence Size"; Integer)
         {
             Caption = 'Sequence Size';
             Editable = false;
+            ToolTip = 'Specifies the Sequence Size.';
         }
         field(12; "Location Code"; Code[10])
         {
@@ -83,6 +92,7 @@ table 5079424 "BET FN Package Line Archive"
             BlankZero = true;
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Quantity.';
         }
         field(100; "Source Type"; Integer)
         {
@@ -158,10 +168,12 @@ table 5079424 "BET FN Package Line Archive"
         field(5407508; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
+            ToolTip = 'Specifies the Item No. 2.';
         }
         field(5407509; "Manual Packageline"; Boolean)
         {
             Caption = 'Manual Packageline';
+            ToolTip = 'Specifies the Manual Packageline.';
         }
     }
 

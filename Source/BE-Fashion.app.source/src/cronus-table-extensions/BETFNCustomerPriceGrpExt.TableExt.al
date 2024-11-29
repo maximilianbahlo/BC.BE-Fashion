@@ -15,6 +15,7 @@ tableextension 5407852 "BET FN Customer Price Grp Ext" extends "Customer Price G
             DataClassification = CustomerContent;
             Caption = 'Currency Code';
             TableRelation = Currency;
+            ToolTip = 'Specifies the Currency Code.';
         }
     }
 

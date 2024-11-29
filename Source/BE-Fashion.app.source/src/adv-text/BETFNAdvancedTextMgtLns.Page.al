@@ -23,7 +23,6 @@ page 5232639 "BET FN Advanced Text Mgt Lns"
                 ShowCaption = false;
                 field(Text; Rec.Text)
                 {
-                    ToolTip = 'Specifies the Text.';
                 }
             }
         }

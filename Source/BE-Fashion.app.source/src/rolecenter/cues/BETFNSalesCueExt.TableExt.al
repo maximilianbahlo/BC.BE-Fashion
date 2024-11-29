@@ -37,6 +37,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             Caption = 'Sales Orders - Overdue';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Sales Orders - Overdue field.';
         }
         field(5079255; "BET FN Sales Invoices All"; Integer)
         {
@@ -45,6 +46,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             Caption = 'Sales Invoices - All';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Sales Invoices - All field.';
         }
         field(5079256; "BET FN Shipped Not Invoiced"; Integer)
         {
@@ -54,6 +56,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             Description = 'FN BEDAV LT 20.04.15';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Shipped Not Invoiced field.';
         }
         field(5079257; "BET FN Invoice Nd Frt Cst Chk"; Integer)
         {
@@ -65,6 +68,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             Description = 'FN FK BEDAV SF 26.02.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Inv. need Freight Cost Check field.';
         }
         field(5079258; "BET FN Whse Shpt Prepmt To Crt"; Integer)
         {
@@ -75,6 +79,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             Description = 'FN BEDAV SF 16.03.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Whse.Ship.Prepayment to Create field.';
         }
         field(5079259; "BET FN Whse Shpt Prepmt NotPyd"; Integer)
         {
@@ -86,6 +91,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             Description = 'FN BEDAV SF 16.03.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Whse.Ship.Prepayment not Payed field.';
         }
         field(5079260; "BET FN Posted Invoices To Prt"; Integer)
         {
@@ -96,6 +102,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             Description = 'FN BEDAV SF 24.03.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Posted Invoices to Print field.';
         }
         field(5079261; "BET FN Posted Cr Memos To Prt"; Integer)
         {
@@ -106,6 +113,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             Description = 'FN BEDAV SF 24.03.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Posted Credit Memos to Print field.';
         }
         field(5079262; "BET FN Not Released QC Docs"; Integer)
         {
@@ -116,6 +124,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             Description = 'BEDAV SF 30.05.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Not Relased QC Documents field.';
         }
         field(5079263; "BET FN Not Finished QC Docs"; Integer)
         {
@@ -126,6 +135,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             Description = 'BEDAV SF 30.05.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Not Finished QC Documents field.';
         }
         field(5079264; "BET FN Whse Shpt All"; Integer)
         {
@@ -133,6 +143,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             Caption = 'Whse. Shipments - All';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Whse. Shipments - All field.', Comment = '.';
         }
         field(5079265; "BET FN Whse Shpt Open"; Integer)
         {
@@ -140,6 +151,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             Caption = 'Whse. Shipments - Open';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Whse. Shipments - Open field.', Comment = '.';
         }
         field(5079266; "BET FN Whse Shpt Overdued"; Integer)
         {
@@ -149,6 +161,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             Caption = 'Whse. Shipments - Overdue';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Whse. Shipments - Overdue field.', Comment = '.';
         }
         field(5079267; "BET FN Sales Return Order All"; Integer)
         {
@@ -156,6 +169,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             Caption = 'Sales Return Orders - All';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Sales Return Order - All field.';
         }
         field(5079268; "BET FN Sales Credit Memo All"; Integer)
         {
@@ -163,6 +177,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             Caption = 'Sales Credit Memo - All';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Sales Credit Memos - All field.';
         }
         field(5079269; "BET FN Sales Orders Open"; Integer)
         {
@@ -172,6 +187,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             Caption = 'Sales Orders - Open';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Orders - Open field.';
         }
         field(5079270; "BET FN Re. Rec. not Credited"; Integer)
         {
@@ -179,6 +195,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
             Editable = false;
             CalcFormula = count("Return Receipt Header" where("BET FN Returned Not Credited" = filter(true))); // "Office Employee"=FIELD(Office Employee Filter) not exist
             Caption = 'Return Receipts not credited';
+            ToolTip = 'Specifies the value of the Return Receipts Not Credited field';
         }
     }
 }

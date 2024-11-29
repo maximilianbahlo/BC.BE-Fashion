@@ -22,55 +22,42 @@ page 5594080 "BET FN Inventory Val. List"
             {
                 field(No; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                 }
                 field(AgingType; Rec."Aging Type")
                 {
-                    ToolTip = 'Specifies the Aging Type.';
                 }
                 field(CreationDate; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                 }
                 field(CreatedBy; Rec."Created by")
                 {
-                    ToolTip = 'Specifies the Created by.';
                 }
                 field(ReferenceSeason; Rec."Reference Season")
                 {
-                    ToolTip = 'Specifies the Reference Season.';
                 }
                 field(ReferenceDate; Rec."Reference Date")
                 {
-                    ToolTip = 'Specifies the Reference Date.';
                 }
                 field(PostedByDate; Rec."Posted by Date")
                 {
-                    ToolTip = 'Specifies the Posted by Date.';
                 }
                 field(JournalCreated; Rec."Journal Created")
                 {
-                    ToolTip = 'Specifies the Journal Created.';
                 }
                 field(RevaluationPosted; Rec."Revaluation Posted")
                 {
-                    ToolTip = 'Specifies the Revaluation Posted.';
                 }
                 field(Inventory; Rec.Inventory)
                 {
-                    ToolTip = 'Specifies the Inventory.';
                 }
                 field(TotalDeprAmountExp; Rec."Total Depr. Amount (Exp.)")
                 {
-                    ToolTip = 'Specifies the Total Reduction Amount (Exp.).';
                 }
             }
         }

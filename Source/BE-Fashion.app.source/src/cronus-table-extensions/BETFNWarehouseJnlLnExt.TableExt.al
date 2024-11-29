@@ -49,7 +49,7 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-
+            ToolTip = 'Specifies the EAN.';
             trigger OnValidate()
             var
                 EAN_LT: Record "BET FN EAN";
@@ -72,6 +72,7 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
             DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             TableRelation = "Item Category";
+            ToolTip = 'Specifies the Item Category Code.';
         }
         field(5232653; "BET FN Item Ledger Entry No"; Integer)
         {
@@ -83,7 +84,7 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
         {
             DataClassification = CustomerContent;
             Caption = 'Item No. 2';
-
+            ToolTip = 'Specifies the Item No. 2.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;
@@ -120,7 +121,7 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             var
                 WhseJnlLineFunctions_LC: Codeunit "BET FN Warehouse Jnl Ln Funcs";
@@ -135,7 +136,7 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             var
                 WhseJnlLineFunctions_LC: Codeunit "BET FN Warehouse Jnl Ln Funcs";
@@ -150,7 +151,7 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
                 WhseJnlLineFunctions_LC: Codeunit "BET FN Warehouse Jnl Ln Funcs";

@@ -25,7 +25,6 @@ page 5232579 "BET FN Model Assgd Colrs FactB"
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field(Picture; Rec.Picture)
@@ -34,35 +33,28 @@ page 5232579 "BET FN Model Assgd Colrs FactB"
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ToolTip = 'Specifies the Colour Code.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
-                    ToolTip = 'Specifies the Statistic Colour Code.';
                     Visible = false;
                 }
                 field("RGB Value"; Rec."RGB Value")
                 {
-                    ToolTip = 'Specifies the RGB-Value.';
                     Visible = false;
                 }
                 field("RGB Value (Red)"; Rec."RGB Value (Red)")
                 {
-                    ToolTip = 'Specifies the RGB-Value (Red).';
                     Visible = false;
                 }
                 field("RGB Value (Green)"; Rec."RGB Value (Green)")
                 {
-                    ToolTip = 'Specifies the RGB-Value (Green).';
                     Visible = false;
                 }
                 field("RGB Value (Blue)"; Rec."RGB Value (Blue)")
                 {
-                    ToolTip = 'Specifies the RGB-Value (Blue).';
                     Visible = false;
                 }
             }

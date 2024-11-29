@@ -127,7 +127,6 @@ page 5407534 "BET FN Physical Inventory Devs"
                 }
                 field("Item Category Filter"; TempTempPhysInventoryDeviance_GTT."Item Category Filter")
                 {
-                    ToolTip = 'Specifies the Item Category Filter.';
                     Caption = 'Item Category Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -151,7 +150,6 @@ page 5407534 "BET FN Physical Inventory Devs"
                 }
                 field("Item No. Filter"; TempTempPhysInventoryDeviance_GTT."Item No. Filter")
                 {
-                    ToolTip = 'Specifies the Item No. Filter.';
                     Caption = 'Item Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -175,7 +173,6 @@ page 5407534 "BET FN Physical Inventory Devs"
                 }
                 field("Item No.2 Filter"; TempTempPhysInventoryDeviance_GTT."Item No.2 Filter")
                 {
-                    ToolTip = 'Specifies the Item No.2 Filter.';
                     Caption = 'Item No. 2 Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -259,68 +256,54 @@ page 5407534 "BET FN Physical Inventory Devs"
                 ShowCaption = false;
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ToolTip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
                 field(Level; Rec.Level)
                 {
-                    ToolTip = 'Specifies the Level.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Source Type"; Rec."Source Type")
                 {
-                    ToolTip = 'Specifies the Source Type.';
                 }
                 field("Source Doc. No"; Rec."Source Doc. No")
                 {
-                    ToolTip = 'Specifies the Source Doc. No.';
                 }
                 field("Qty. Expected (Base)"; Rec."Qty. Expected (Base)")
                 {
-                    ToolTip = 'Specifies the Quantity Expected (Base).';
                     BlankZero = true;
                 }
                 field("Qty. Recorded (Base)"; Rec."Qty. Recorded (Base)")
                 {
-                    ToolTip = 'Specifies the Quantity Recorded (Base).';
                     BlankZero = true;
                 }
                 field(Deviance; Rec.Deviance)
                 {
-                    ToolTip = 'Specifies the Deviance.';
                     BlankZero = true;
                 }
                 field("Pos. Qty. (Base)"; Rec."Pos. Qty. (Base)")
                 {
-                    ToolTip = 'Specifies the Pos. Qty. (Base).';
                     BlankZero = true;
                 }
                 field("Neg. Qty. (Base)"; Rec."Neg. Qty. (Base)")
                 {
-                    ToolTip = 'Specifies the Neg. Qty. (Base).';
                     BlankZero = true;
                 }
                 field("Sales Quantity"; Rec."Sales Quantity")
                 {
-                    ToolTip = 'Specifies the Sales Quantity.';
                     BlankZero = true;
                 }
                 field("Purchase Amount"; Rec."Purchase Amount")
                 {
-                    ToolTip = 'Specifies the Purchase Amount.';
                     BlankZero = true;
                     Caption = 'Purchase Amount';
                 }
                 field(HasDifferenceCol; Rec."Has Difference")
                 {
-                    ToolTip = 'Specifies the HasDifferenceCol.';
                 }
             }
         }

@@ -23,15 +23,12 @@ page 5079243 "BET FN Division"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Def. No. Series"; Rec."Def. No. Series")
                 {
-                    ToolTip = 'Specifies the default number series.';
                     Visible = false;
                 }
             }

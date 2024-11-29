@@ -24,25 +24,20 @@ page 5079251 "BET FN Price Mgt List"
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description';
                 }
                 field("Reduction Date"; Rec."Reduction Date")
                 {
-                    ToolTip = 'Specifies the Reduction Date.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                     Editable = false;
                     Visible = StatusVisible;
                 }
                 field("Created by User"; Rec."Created by User")
                 {
-                    ToolTip = 'Specifies the creating user.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -51,7 +46,6 @@ page 5079251 "BET FN Price Mgt List"
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -60,15 +54,12 @@ page 5079251 "BET FN Price Mgt List"
                 }
                 field("Expected Reduction Amount"; Rec."Expected Reduction Amount")
                 {
-                    ToolTip = 'Specifies the Expected Reduction Amount.';
                 }
                 field("Expected Quantity"; Rec."Expected Quantity")
                 {
-                    ToolTip = 'Specifies the Expected Quantity.';
                 }
                 field("Expected Inventory Sales Value"; Rec."Expected Inventory Sales Value")
                 {
-                    ToolTip = 'Specifies the Expected Inventory Sales Value.';
                     Visible = ExpectedInventorySalesValueVisible;
                 }
             }

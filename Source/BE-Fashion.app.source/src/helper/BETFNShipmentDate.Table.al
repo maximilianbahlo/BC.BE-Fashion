@@ -14,10 +14,12 @@ table 5079406 "BET FN Shipment Date"
         field(1; "Shipment Date"; Date)
         {
             Caption = 'Shipment Date';
+            ToolTip = 'Specifies the Shipment Date.';
         }
         field(2; "Latest Shipment Date"; Date)
         {
             Caption = 'Latest Shipment Date';
+            ToolTip = 'Specifies the Latest Shipment Date.';
         }
         field(3; "Entry No."; Integer)
         {

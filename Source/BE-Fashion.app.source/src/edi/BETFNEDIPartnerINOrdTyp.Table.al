@@ -15,33 +15,40 @@ table 5407721 "BET FN EDI Partner IN Ord Typ"
             Caption = 'EDI Partner Code';
             NotBlank = true;
             TableRelation = "BET FN EDI Partner".Code;
+            ToolTip = 'Specifies the EDI Partner Code.';
         }
         field(2; "Order Type IN ORDERS"; Code[10])
         {
             Caption = 'Order Type IN ORDERS';
             NotBlank = true;
+            ToolTip = 'Specifies the Order Type for IN ORDER-documents.';
         }
         field(3; "Order Type (variable)"; Code[10])
         {
             Caption = 'Order Type (variable)';
             TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
+            ToolTip = 'Specifies the Order Type (variable).';
         }
         field(4; "Transfer Customer"; Boolean)
         {
             Caption = 'Transfer Customer';
+            ToolTip = 'Specifies if Customer is a Transfer Customer.';
         }
         field(5; "Preorder Order Type (variable)"; Code[10])
         {
             Caption = 'Preorder Order Type (variable)';
             TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
+            ToolTip = 'Specifies the Preorder Order Type (variable).';
         }
         field(6; "Preorder Date Calculation"; DateFormula)
         {
             Caption = 'Preorder Date Calculation';
+            ToolTip = 'Specifies the Preorder Date Calculation Formula.';
         }
         field(11; "No Sales Order Relase"; Boolean)
         {
             Caption = 'No Sales Order Relase';
+            ToolTip = 'Specifies if Sales Orders will be released.';
         }
     }
 

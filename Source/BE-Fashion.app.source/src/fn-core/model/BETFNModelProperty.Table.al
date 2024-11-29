@@ -19,17 +19,19 @@ table 5138680 "BET FN Model Property"
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            ToolTip = 'Specifies the Line No.';
         }
         field(3; Type; Option)
         {
             Caption = 'Type';
             OptionCaption = 'Text,Number,Material,Accessoire';
             OptionMembers = Text,Number,Material,Accessoire;
-
+            ToolTip = 'Specifies the Type.';
             trigger OnValidate()
             begin
                 if (xRec.Type <> Type) and (Property <> '') then
@@ -40,7 +42,7 @@ table 5138680 "BET FN Model Property"
         {
             Caption = 'Property';
             TableRelation = "BET FN Property Definition" where(Type = field(Type));
-
+            ToolTip = 'Specifies the Property.';
             trigger OnValidate()
             var
                 PropertyDefinitions_LT: Record "BET FN Property Definition";
@@ -81,7 +83,7 @@ table 5138680 "BET FN Model Property"
             else
             if (Type = const(Text),
                                                                              "Property Class" = filter(= '')) "BET FN Property Text Header";
-
+            ToolTip = 'Specifies the Value.';
             trigger OnValidate()
             begin
                 InsertDescripLines(Rec, xRec);
@@ -90,7 +92,7 @@ table 5138680 "BET FN Model Property"
         field(6; Description; Text[80])
         {
             Caption = 'Description';
-
+            ToolTip = 'Specifies the Description.';
             trigger OnValidate()
             var
                 ModelProperty_LT: Record "BET FN Model Property";
@@ -112,11 +114,13 @@ table 5138680 "BET FN Model Property"
         field(7; "Description 2"; Text[80])
         {
             Caption = 'Description 2';
+            ToolTip = 'Specifies the Description 2.';
         }
         field(9; "Colour Position"; Code[10])
         {
             Caption = 'Colour Position';
             TableRelation = if (Type = const(Material)) "BET FN Colour Position"."Colour Position" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour Position.';
         }
         field(10; "Description Property"; Text[30])
         {
@@ -125,12 +129,13 @@ table 5138680 "BET FN Model Property"
             Caption = 'Description Property';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Description Property.';
         }
         field(11; "Property Group"; Code[20])
         {
             Caption = 'Property Group';
             TableRelation = "BET FN Property Groups";
-
+            ToolTip = 'Specifies the Property Group.';
             trigger OnValidate()
             var
                 PropGroup_LT: Record "BET FN Property Groups";
@@ -148,7 +153,7 @@ table 5138680 "BET FN Model Property"
         field(12; "Controlling finished"; Boolean)
         {
             Caption = 'Controlling finished';
-
+            ToolTip = 'Specifies if Controlling is finished.';
             trigger OnValidate()
             begin
                 if "Controlling finished" then
@@ -160,6 +165,7 @@ table 5138680 "BET FN Model Property"
         field(13; "Finishing Date"; Date)
         {
             Caption = 'Finishing Date';
+            ToolTip = 'Specifies the Finishing Date.';
         }
         field(14; "Property Class"; Code[10])
         {
@@ -169,7 +175,7 @@ table 5138680 "BET FN Model Property"
             if (Type = const(Accessoire)) "BET FN Accessory Class"
             else
             if (Type = const(Text)) "BET FN Property Text Class";
-
+            ToolTip = 'Specifies the Property Class.';
             trigger OnValidate()
             begin
                 if Type <> xRec.Type then
@@ -187,10 +193,12 @@ table 5138680 "BET FN Model Property"
         field(17; "Property Group Description"; Text[30])
         {
             Caption = 'Property Group Description';
+            ToolTip = 'Specifies the Property Group Description.';
         }
         field(18; "Property Group Description 2"; Text[30])
         {
             Caption = 'Property Group Description 2';
+            ToolTip = 'Specifies the Property Group Description 2.';
         }
     }
 

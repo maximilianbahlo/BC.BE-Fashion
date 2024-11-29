@@ -21,39 +21,30 @@ page 5407768 "BET FN EDI Export Handler List"
             {
                 field("Entry No."; Rec."Entry No.")
                 {
-                    ToolTip = 'Specifies the Entry No.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                 }
                 field("EDI Document Type"; Rec."EDI Document Type")
                 {
-                    ToolTip = 'Specifies the EDI Document Type.';
                 }
                 field("Source Type"; Rec."Source Type")
                 {
-                    ToolTip = 'Specifies the Source Type.';
                 }
                 field("Source Subtype"; Rec."Source Subtype")
                 {
-                    ToolTip = 'Specifies the Source Subtype.';
                 }
                 field("Source No."; Rec."Source No.")
                 {
-                    ToolTip = 'Specifies the Source No.';
                 }
                 field("Has Error"; Rec."Has Error")
                 {
-                    ToolTip = 'Specifies if the document has an error.';
                 }
                 field("Error Text"; Rec."Error Text")
                 {
-                    ToolTip = 'Specifies the Error Text.';
                 }
                 field("Cancel User"; Rec."Cancel User")
                 {
-                    ToolTip = 'Specifies the cancelling User.';
                 }
             }
         }

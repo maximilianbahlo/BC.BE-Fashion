@@ -17,31 +17,37 @@ table 5079306 "BET FN Whole Sale Availability"
         field(1; "Item No."; Code[20])
         {
             Caption = 'Item No.';
+            ToolTip = 'Specifies the Item No.';
         }
         field(2; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(3; Colour; Code[35])
         {
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(4; "Line Type"; Option)
         {
             Caption = 'Line Type';
             OptionCaption = 'Size,Order,Inventory,Available,To ship,Remaining,Price,PurchOrder,To pick,Picked,Not To Pack,Free';
             OptionMembers = Size,"Order",Inventory,Available,"To ship",Remaining,Price,PurchOrder,"To pick",Picked,"Not To Pack",Free;
+            ToolTip = 'Specifies the Line Type.';
         }
         field(5; Date; Date)
         {
             Caption = 'Date';
+            ToolTip = 'Specifies the Date.';
         }
         field(6; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            ToolTip = 'Specifies the Line No.';
         }
         field(7; "Item Category Code"; Code[20])
         {
@@ -51,14 +57,17 @@ table 5079306 "BET FN Whole Sale Availability"
         {
             Caption = 'Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Location Code.';
         }
         field(9; "Item Description"; Text[100])
         {
             Caption = 'Item Description';
+            ToolTip = 'Specifies the Item Description.';
         }
         field(10; Text; Text[100])
         {
             Caption = 'Text';
+            ToolTip = 'Specifies the Text.';
         }
         field(12; "Document No."; Code[20])
         {
@@ -75,6 +84,7 @@ table 5079306 "BET FN Whole Sale Availability"
         field(18; "Colour Description"; Text[50])
         {
             Caption = 'Colour Description';
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(29; "Item No. 2"; Code[20])
         {
@@ -108,6 +118,7 @@ table 5079306 "BET FN Whole Sale Availability"
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 3;
             Editable = false;
+            ToolTip = 'Specifies the Total Quantity.';
         }
         field(92; Amount; Decimal)
         {
@@ -137,15 +148,17 @@ table 5079306 "BET FN Whole Sale Availability"
         field(101; "Source Document Type"; Enum "Sales Document Type")
         {
             Caption = 'Source Document Type';
+            ToolTip = 'Specifies the Source Document Type.';
         }
         field(102; "Source Document No."; Code[20])
         {
             Caption = 'Source Document No.';
+            ToolTip = 'Specifies the Source Document No.';
         }
         field(200; "Field 1"; Code[10])
         {
             Caption = 'Size 1';
-
+            ToolTip = 'Specifies the Field 1.';
             trigger OnValidate()
             begin
                 "Total Quantity" := CalculateSummary(Rec);
@@ -154,7 +167,7 @@ table 5079306 "BET FN Whole Sale Availability"
         field(201; "Field 2"; Code[10])
         {
             Caption = 'Size 2';
-
+            ToolTip = 'Specifies the Field 2.';
             trigger OnValidate()
             begin
                 "Total Quantity" := CalculateSummary(Rec);
@@ -163,7 +176,7 @@ table 5079306 "BET FN Whole Sale Availability"
         field(202; "Field 3"; Code[10])
         {
             Caption = 'Size 3';
-
+            ToolTip = 'Specifies the Field 3.';
             trigger OnValidate()
             begin
                 "Total Quantity" := CalculateSummary(Rec);
@@ -172,7 +185,7 @@ table 5079306 "BET FN Whole Sale Availability"
         field(203; "Field 4"; Code[10])
         {
             Caption = 'Size 4';
-
+            ToolTip = 'Specifies the Field 4.';
             trigger OnValidate()
             begin
                 "Total Quantity" := CalculateSummary(Rec);
@@ -181,7 +194,7 @@ table 5079306 "BET FN Whole Sale Availability"
         field(204; "Field 5"; Code[10])
         {
             Caption = 'Size 5';
-
+            ToolTip = 'Specifies the Field 5.';
             trigger OnValidate()
             begin
                 "Total Quantity" := CalculateSummary(Rec);
@@ -190,7 +203,7 @@ table 5079306 "BET FN Whole Sale Availability"
         field(205; "Field 6"; Code[10])
         {
             Caption = 'Size 6';
-
+            ToolTip = 'Specifies the Field 6.';
             trigger OnValidate()
             begin
                 "Total Quantity" := CalculateSummary(Rec);
@@ -199,7 +212,7 @@ table 5079306 "BET FN Whole Sale Availability"
         field(206; "Field 7"; Code[10])
         {
             Caption = 'Size 7';
-
+            ToolTip = 'Specifies the Field 7.';
             trigger OnValidate()
             begin
                 "Total Quantity" := CalculateSummary(Rec);
@@ -208,7 +221,7 @@ table 5079306 "BET FN Whole Sale Availability"
         field(207; "Field 8"; Code[10])
         {
             Caption = 'Size 8';
-
+            ToolTip = 'Specifies the Field 8.';
             trigger OnValidate()
             begin
                 "Total Quantity" := CalculateSummary(Rec);
@@ -217,7 +230,7 @@ table 5079306 "BET FN Whole Sale Availability"
         field(208; "Field 9"; Code[10])
         {
             Caption = 'Size 9';
-
+            ToolTip = 'Specifies the Field 9.';
             trigger OnValidate()
             begin
                 "Total Quantity" := CalculateSummary(Rec);
@@ -226,7 +239,7 @@ table 5079306 "BET FN Whole Sale Availability"
         field(209; "Field 10"; Code[10])
         {
             Caption = 'Size 10';
-
+            ToolTip = 'Specifies the Field 10.';
             trigger OnValidate()
             begin
                 "Total Quantity" := CalculateSummary(Rec);
@@ -235,7 +248,7 @@ table 5079306 "BET FN Whole Sale Availability"
         field(210; "Field 11"; Code[10])
         {
             Caption = 'Size 11';
-
+            ToolTip = 'Specifies the Field 11.';
             trigger OnValidate()
             begin
                 "Total Quantity" := CalculateSummary(Rec);
@@ -244,7 +257,7 @@ table 5079306 "BET FN Whole Sale Availability"
         field(211; "Field 12"; Code[10])
         {
             Caption = 'Size 12';
-
+            ToolTip = 'Specifies the Field 12.';
             trigger OnValidate()
             begin
                 "Total Quantity" := CalculateSummary(Rec);
@@ -253,7 +266,7 @@ table 5079306 "BET FN Whole Sale Availability"
         field(212; "Field 13"; Code[10])
         {
             Caption = 'Size 13';
-
+            ToolTip = 'Specifies the Field 13.';
             trigger OnValidate()
             begin
                 "Total Quantity" := CalculateSummary(Rec);
@@ -262,7 +275,7 @@ table 5079306 "BET FN Whole Sale Availability"
         field(213; "Field 14"; Code[10])
         {
             Caption = 'Size 14';
-
+            ToolTip = 'Specifies the Field 14.';
             trigger OnValidate()
             begin
                 "Total Quantity" := CalculateSummary(Rec);
@@ -271,7 +284,7 @@ table 5079306 "BET FN Whole Sale Availability"
         field(214; "Field 15"; Code[10])
         {
             Caption = 'Size 15';
-
+            ToolTip = 'Specifies the Field 15.';
             trigger OnValidate()
             begin
                 "Total Quantity" := CalculateSummary(Rec);
@@ -280,7 +293,7 @@ table 5079306 "BET FN Whole Sale Availability"
         field(215; "Field 16"; Code[10])
         {
             Caption = 'Size 16';
-
+            ToolTip = 'Specifies the Field 16.';
             trigger OnValidate()
             begin
                 "Total Quantity" := CalculateSummary(Rec);
@@ -289,7 +302,7 @@ table 5079306 "BET FN Whole Sale Availability"
         field(216; "Field 17"; Code[10])
         {
             Caption = 'Size 17';
-
+            ToolTip = 'Specifies the Field 17.';
             trigger OnValidate()
             begin
                 "Total Quantity" := CalculateSummary(Rec);
@@ -298,7 +311,7 @@ table 5079306 "BET FN Whole Sale Availability"
         field(217; "Field 18"; Code[10])
         {
             Caption = 'Size 18';
-
+            ToolTip = 'Specifies the Field 18.';
             trigger OnValidate()
             begin
                 "Total Quantity" := CalculateSummary(Rec);
@@ -307,7 +320,7 @@ table 5079306 "BET FN Whole Sale Availability"
         field(218; "Field 19"; Code[10])
         {
             Caption = 'Size 19';
-
+            ToolTip = 'Specifies the Field 19.';
             trigger OnValidate()
             begin
                 "Total Quantity" := CalculateSummary(Rec);
@@ -316,7 +329,7 @@ table 5079306 "BET FN Whole Sale Availability"
         field(219; "Field 20"; Code[10])
         {
             Caption = 'Size 20';
-
+            ToolTip = 'Specifies the Field 20.';
             trigger OnValidate()
             begin
                 "Total Quantity" := CalculateSummary(Rec);
@@ -325,90 +338,112 @@ table 5079306 "BET FN Whole Sale Availability"
         field(220; "Field 21"; Code[10])
         {
             Caption = 'Size 21';
+            ToolTip = 'Specifies the Field 21.';
         }
         field(221; "Field 22"; Code[10])
         {
             Caption = 'Size 22';
+            ToolTip = 'Specifies the Field 22.';
         }
         field(222; "Field 23"; Code[10])
         {
             Caption = 'Size 23';
+            ToolTip = 'Specifies the Field 23.';
         }
         field(223; "Field 24"; Code[10])
         {
             Caption = 'Size 24';
+            ToolTip = 'Specifies the Field 24.';
         }
         field(224; "Field 25"; Code[10])
         {
             Caption = 'Size 25';
+            ToolTip = 'Specifies the Field 25.';
         }
         field(225; "Field 26"; Code[10])
         {
             Caption = 'Size 26';
+            ToolTip = 'Specifies the Field 26.';
         }
         field(226; "Field 27"; Code[10])
         {
             Caption = 'Size 27';
+            ToolTip = 'Specifies the Field 27.';
         }
         field(227; "Field 28"; Code[10])
         {
             Caption = 'Size 28';
+            ToolTip = 'Specifies the Field 28.';
         }
         field(228; "Field 29"; Code[10])
         {
             Caption = 'Size 29';
+            ToolTip = 'Specifies the Field 29.';
         }
         field(229; "Field 30"; Code[10])
         {
             Caption = 'Size 30';
+            ToolTip = 'Specifies the Field 30.';
         }
         field(230; "Field 31"; Code[10])
         {
             Caption = 'Size 31';
+            ToolTip = 'Specifies the Field 31.';
         }
         field(231; "Field 32"; Code[10])
         {
             Caption = 'Size 32';
+            ToolTip = 'Specifies the Field 32.';
         }
         field(232; "Field 33"; Code[10])
         {
             Caption = 'Size 33';
+            ToolTip = 'Specifies the Field 33.';
         }
         field(233; "Field 34"; Code[10])
         {
             Caption = 'Size 34';
+            ToolTip = 'Specifies the Field 34.';
         }
         field(234; "Field 35"; Code[10])
         {
             Caption = 'Size 35';
+            ToolTip = 'Specifies the Field 35.';
         }
         field(235; "Field 36"; Code[10])
         {
             Caption = 'Size 36';
+            ToolTip = 'Specifies the Field 36.';
         }
         field(236; "Field 37"; Code[10])
         {
             Caption = 'Size 37';
+            ToolTip = 'Specifies the Field 37.';
         }
         field(237; "Field 38"; Code[10])
         {
             Caption = 'Size 38';
+            ToolTip = 'Specifies the Field 38.';
         }
         field(238; "Field 39"; Code[10])
         {
             Caption = 'Size 39';
+            ToolTip = 'Specifies the Field 39.';
         }
         field(239; "Field 40"; Code[10])
         {
             Caption = 'Size 40';
+            ToolTip = 'Specifies the Field 40.';
         }
         field(330; "Start Date"; Date)
         {
             Caption = 'Da Data';
+            ToolTip = 'Specifies the Start Date.';
         }
         field(331; "End Date"; Date)
         {
             Caption = 'A Data';
+            ToolTip = 'Specifies the End Date.';
         }
         field(332; "No Values"; Boolean)
         {
@@ -429,6 +464,7 @@ table 5079306 "BET FN Whole Sale Availability"
             if ("Destination Type" = const(Vendor)) Vendor."No."
             else
             if ("Destination Type" = const(Location)) Location.Code;
+            ToolTip = 'Specifies the Destination No.';
         }
         field(1001; "Item No. Filter"; Code[50])
         {

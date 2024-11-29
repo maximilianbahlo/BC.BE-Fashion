@@ -20,7 +20,7 @@ table 5079250 "BET FN Item Category Vendor"
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             NotBlank = true;
             TableRelation = "Item Category";
-
+            ToolTip = 'Specifies the Item Category Code.';
             trigger OnValidate()
             begin
                 if "Item Category Code" <> '' then begin
@@ -34,6 +34,7 @@ table 5079250 "BET FN Item Category Vendor"
         {
             Caption = 'Vendor No.';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Vendor No.';
         }
         field(3; "Vendor Name"; Text[100])
         {

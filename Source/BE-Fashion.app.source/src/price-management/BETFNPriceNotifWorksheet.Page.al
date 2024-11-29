@@ -20,31 +20,26 @@ page 5407571 "BET FN Price Notif. Worksheet"
                 ShowAsTree = true;
                 field("Line Type"; Rec."Line Type")
                 {
-                    ToolTip = 'Specifies the Line Type.';
                     StyleExpr = Style;
                     Editable = false;
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     StyleExpr = Style;
                     Editable = false;
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
-                    ToolTip = 'Specifies the Item No. 2.';
                     StyleExpr = Style;
                     Editable = false;
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Location Name.';
                     StyleExpr = Style;
                     Editable = false;
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                     StyleExpr = StatusColor;
                     HideValue = HideStatus;
                     Editable = EditStatus;
@@ -56,34 +51,28 @@ page 5407571 "BET FN Price Notif. Worksheet"
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ToolTip = 'Specifies the Colour Code.';
                     HideValue = HideColorCode;
                     Editable = false;
                 }
                 field(Inventory; Rec.Inventory)
                 {
-                    ToolTip = 'Specifies the Inventory.';
                     Editable = false;
                 }
                 field("Transfer Inventory"; Rec."Transfer Inventory")
                 {
-                    ToolTip = 'Specifies the Transfer Inventory.';
                     Editable = false;
                 }
                 field("Reduction Date"; Rec."Reduction Date")
                 {
-                    ToolTip = 'Specifies the Reduction Date.';
                     Editable = false;
                 }
                 field("Current Gross Sales Price"; Rec."Current Gross Sales Price")
                 {
-                    ToolTip = 'Specifies the Current Gross Sales Price.';
                     BlankZero = true;
                     Editable = false;
                 }
                 field("New Gross Sales Price"; Rec."New Gross Sales Price")
                 {
-                    ToolTip = 'Specifies the New Gross Sales Price.';
                     BlankZero = true;
                     Editable = false;
                 }

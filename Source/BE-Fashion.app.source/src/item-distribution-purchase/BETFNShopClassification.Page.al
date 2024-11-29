@@ -19,33 +19,27 @@ page 5079266 "BET FN Shop Classification"
             {
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Sequence; Rec.Sequence)
                 {
-                    ToolTip = 'Specifies the Sequence.';
                 }
                 field("Default Turnover Distrib. %"; Rec."Default Turnover Distrib. %")
                 {
-                    ToolTip = 'Specifies the Default Turnover Distrib. %.';
                     Editable = (not ShareVisible_G);
                     Enabled = (not ShareVisible_G);
                     Visible = (not ShareVisible_G);
                 }
                 field("Share of Branches %"; Rec."Share of Branches %")
                 {
-                    ToolTip = 'Specifies the Share of Branches %.';
                     Editable = ShareVisible_G;
                     Enabled = ShareVisible_G;
                     Visible = ShareVisible_G;
                 }
                 field("Share Total %"; Rec."Share Total %")
                 {
-                    ToolTip = 'Specifies the Share Total %.';
                     DrillDown = false;
                     Lookup = false;
                     Visible = ShareVisible_G;

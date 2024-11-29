@@ -24,71 +24,56 @@ page 5079450 "BET FN IN PRICAT"
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Import Date"; Rec."Import Date")
                 {
-                    ToolTip = 'Specifies the Import Date.';
                     Editable = false;
                 }
                 field("Import Time"; Rec."Import Time")
                 {
-                    ToolTip = 'Specifies the Import Time.';
                     Editable = false;
                 }
                 field("File Name"; Rec."File Name")
                 {
-                    ToolTip = 'Specifies the File Name.';
                     Editable = false;
                 }
                 field("Event No."; Rec."Event No.")
                 {
-                    ToolTip = 'Specifies the Event No.';
                     Editable = false;
                 }
                 field("Has Error"; Rec."Has Error")
                 {
-                    ToolTip = 'Specifies if the document has an error.';
                     Editable = false;
                 }
                 field("Error Text"; Rec."Error Text")
                 {
-                    ToolTip = 'Specifies the Error Text.';
                     Editable = false;
                 }
                 field("Record Key"; Rec."Record Key")
                 {
-                    ToolTip = 'Specifies the Record Key.';
                     Editable = false;
                 }
                 field("Message Name"; Rec."Message Name")
                 {
-                    ToolTip = 'Specifies the Message Name.';
                     Editable = false;
                 }
                 field("ID Receiver"; Rec."ID Receiver")
                 {
-                    ToolTip = 'Specifies the Receiver ID.';
                 }
                 field("Receiver Name"; Rec."Receiver Name")
                 {
-                    ToolTip = 'Specifies the Receiver Name.';
                 }
                 field("ID Sender"; Rec."ID Sender")
                 {
-                    ToolTip = 'Specifies the Sender ID.';
                 }
                 field("GLN Participant Name"; Rec."GLN Participant Name")
                 {
-                    ToolTip = 'Specifies the GLN Participant Name.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                 }
             }
             part(Control7; "BET FN IN PRICAT Subpage")

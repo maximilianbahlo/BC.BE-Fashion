@@ -39,6 +39,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         {
             Caption = 'Description';
             Description = 'beterna FD 21.06.17 Length 30->80';
+            ToolTip = 'Specifies the Description.';
         }
         field(5; "Line Type"; Option)
         {
@@ -50,6 +51,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         field(6; "Admeasurement Code"; Code[10])
         {
             Caption = 'Admeasurement Code';
+            ToolTip = 'Specifies the Admeasurement Code.';
         }
         field(7; "Document No."; Code[20])
         {
@@ -60,7 +62,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         field(101; "1"; Code[20])
         {
             Caption = '1';
-
+            ToolTip = 'Specifies the 1.';
             trigger OnValidate()
             begin
                 TrasferGradierValueLine(Rec, FieldNo("1"), "1", xRec."1");
@@ -70,7 +72,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         field(102; "2"; Code[20])
         {
             Caption = '2';
-
+            ToolTip = 'Specifies the 2.';
             trigger OnValidate()
             begin
                 TrasferGradierValueLine(Rec, FieldNo("2"), "2", xRec."2");
@@ -80,7 +82,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         field(103; "3"; Code[20])
         {
             Caption = '3';
-
+            ToolTip = 'Specifies the 3.';
             trigger OnValidate()
             begin
                 TrasferGradierValueLine(Rec, FieldNo("3"), "3", xRec."3");
@@ -90,7 +92,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         field(104; "4"; Code[20])
         {
             Caption = '4';
-
+            ToolTip = 'Specifies the 4.';
             trigger OnValidate()
             begin
                 TrasferGradierValueLine(Rec, FieldNo("4"), "4", xRec."4");
@@ -100,7 +102,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         field(105; "5"; Code[20])
         {
             Caption = '5';
-
+            ToolTip = 'Specifies the 5.';
             trigger OnValidate()
             begin
                 TrasferGradierValueLine(Rec, FieldNo("5"), "5", xRec."5");
@@ -110,7 +112,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         field(106; "6"; Code[20])
         {
             Caption = '6';
-
+            ToolTip = 'Specifies the 6.';
             trigger OnValidate()
             begin
                 TrasferGradierValueLine(Rec, FieldNo("6"), "6", xRec."6");
@@ -120,7 +122,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         field(107; "7"; Code[20])
         {
             Caption = '7';
-
+            ToolTip = 'Specifies the 7.';
             trigger OnValidate()
             begin
                 TrasferGradierValueLine(Rec, FieldNo("7"), "7", xRec."7");
@@ -130,7 +132,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         field(108; "8"; Code[20])
         {
             Caption = '8';
-
+            ToolTip = 'Specifies the 8.';
             trigger OnValidate()
             begin
                 TrasferGradierValueLine(Rec, FieldNo("8"), "8", xRec."8");
@@ -140,7 +142,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         field(109; "9"; Code[20])
         {
             Caption = '9';
-
+            ToolTip = 'Specifies the 9.';
             trigger OnValidate()
             begin
                 TrasferGradierValueLine(Rec, FieldNo("9"), "9", xRec."9");
@@ -150,7 +152,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         field(110; "10"; Code[20])
         {
             Caption = '10';
-
+            ToolTip = 'Specifies the 10.';
             trigger OnValidate()
             begin
                 TrasferGradierValueLine(Rec, FieldNo("10"), "10", xRec."10");
@@ -160,7 +162,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         field(111; "11"; Code[20])
         {
             Caption = '11';
-
+            ToolTip = 'Specifies the 11.';
             trigger OnValidate()
             begin
                 TrasferGradierValueLine(Rec, FieldNo("11"), "11", xRec."11");
@@ -170,7 +172,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         field(112; "12"; Code[20])
         {
             Caption = '12';
-
+            ToolTip = 'Specifies the 12.';
             trigger OnValidate()
             begin
                 TrasferGradierValueLine(Rec, FieldNo("12"), "12", xRec."12");
@@ -180,7 +182,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         field(113; "13"; Code[20])
         {
             Caption = '13';
-
+            ToolTip = 'Specifies the 13.';
             trigger OnValidate()
             begin
                 TrasferGradierValueLine(Rec, FieldNo("13"), "13", xRec."13");
@@ -191,7 +193,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         {
             Caption = '14';
             Editable = true;
-
+            ToolTip = 'Specifies the 14.';
             trigger OnValidate()
             begin
                 TrasferGradierValueLine(Rec, FieldNo("14"), "14", xRec."14");
@@ -201,7 +203,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         field(115; "15"; Code[20])
         {
             Caption = '15';
-
+            ToolTip = 'Specifies the 15.';
             trigger OnValidate()
             begin
                 TrasferGradierValueLine(Rec, FieldNo("15"), "15", xRec."15");
@@ -211,7 +213,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         field(116; "16"; Code[20])
         {
             Caption = '16';
-
+            ToolTip = 'Specifies the 16.';
             trigger OnValidate()
             begin
                 TrasferGradierValueLine(Rec, FieldNo("16"), "16", xRec."16");
@@ -221,7 +223,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         field(117; "17"; Code[20])
         {
             Caption = '17';
-
+            ToolTip = 'Specifies the 17.';
             trigger OnValidate()
             begin
                 TrasferGradierValueLine(Rec, FieldNo("17"), "17", xRec."17");
@@ -231,7 +233,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         field(118; "18"; Code[20])
         {
             Caption = '18';
-
+            ToolTip = 'Specifies the 18.';
             trigger OnValidate()
             begin
                 TrasferGradierValueLine(Rec, FieldNo("18"), "18", xRec."18");
@@ -241,7 +243,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         field(119; "19"; Code[20])
         {
             Caption = '19';
-
+            ToolTip = 'Specifies the 19.';
             trigger OnValidate()
             begin
                 TrasferGradierValueLine(Rec, FieldNo("19"), "19", xRec."19");
@@ -252,7 +254,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         {
             Caption = '20';
             Editable = true;
-
+            ToolTip = 'Specifies the 20.';
             trigger OnValidate()
             begin
                 TrasferGradierValueLine(Rec, FieldNo("20"), "20", xRec."20");
@@ -262,6 +264,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         field(121; Tolerance; Decimal)
         {
             Caption = 'Tolerance';
+            ToolTip = 'Specifies the Tolerance.';
         }
         field(8; "Template Name"; Code[10])
         {

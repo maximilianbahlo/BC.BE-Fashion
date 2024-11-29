@@ -42,19 +42,15 @@ page 5407575 "BET FN Mobile Transfer Orders"
                 }
                 field("BET FN Quantity"; Rec."BET FN Quantity")
                 {
-                    ToolTip = 'Specifies the total quantity of the item.';
                 }
                 field("BET FN Quantity Received"; Rec."BET FN Quantity Received")
                 {
-                    ToolTip = 'Specifies the quantity of the items that are already received.';
                 }
                 field("BET FN Quantity Shipped"; Rec."BET FN Quantity Shipped")
                 {
-                    ToolTip = 'Specifies the quantity of the items that are already shipped.';
                 }
                 field("BET FN Outstanding Quantity"; Rec."BET FN Outstanding Quantity")
                 {
-                    ToolTip = 'Specifies the quantity of the items that remains to be shipped.';
                 }
                 field("Shipment Date"; Rec."Shipment Date")
                 {

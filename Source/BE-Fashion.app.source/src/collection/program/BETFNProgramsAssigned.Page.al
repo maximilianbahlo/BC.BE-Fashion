@@ -21,18 +21,15 @@ page 5079229 "BET FN Programs Assigned"
                 field("Vendor No."; Rec."Vendor No.")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Vendor No.';
                     Visible = false;
                 }
                 field(Brand; Rec.Brand)
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Brand.';
                     Visible = false;
                 }
                 field("Program"; Rec."Program")
                 {
-                    ToolTip = 'Specifies the Program.';
                 }
             }
         }

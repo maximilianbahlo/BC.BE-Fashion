@@ -20,36 +20,28 @@ page 5079320 "BET FN Label Print Jobs"
             {
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the number of the Label Print Job according to the specific number series.';
                 }
                 field("Document Date"; Rec."Document Date")
                 {
-                    ToolTip = 'Specifies the date when the related document was created.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies whether the document is open, has been released to the next stage of processing or has already been printed.';
                 }
                 field("Label Type"; Rec."Label Type")
                 {
-                    ToolTip = 'Specifies the code of the label type used in the label print job.';
                 }
                 field("Label Type Description"; Rec."Label Type Description")
                 {
-                    ToolTip = 'Specifies the description of the label type used in the label print job.';
                     Visible = false;
                 }
                 field("Printer Name"; Rec."Printer Name")
                 {
-                    ToolTip = 'Specifies the printer that the user will be allowed to use or on which the labels will be printed.';
                 }
                 field("Source No."; Rec."Source No.")
                 {
-                    ToolTip = 'Specifies the number of the source document that the label print job originates from.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the location of the source document or the location or the location where the label print job is used for.';
                     Visible = false;
                 }
             }

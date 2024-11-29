@@ -21,11 +21,9 @@ page 5594092 "BET FN Deficiency List"
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Order No."; Rec."Order No.")
                 {
@@ -33,19 +31,15 @@ page 5594092 "BET FN Deficiency List"
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ToolTip = 'Specifies the Vendor Name.';
                 }
                 field("Purchaser Code"; Rec."Purchaser Code")
                 {
-                    ToolTip = 'Specifies the Purchaser Code.';
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                 }
             }
         }

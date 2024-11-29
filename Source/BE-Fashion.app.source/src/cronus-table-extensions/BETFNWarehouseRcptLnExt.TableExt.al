@@ -43,7 +43,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             var
                 WhseRcptLineFunctions_LC: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
@@ -59,7 +59,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             var
                 WhseRcptLineFunctions_LC: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
@@ -81,7 +81,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
                 ColAss_LT: Record "BET FN Colours Assigned";
@@ -111,6 +111,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                                             "Colour Code" = field("BET FN Colour"),
                                             "Size Run" = field("BET FN Size Run"),
                                             Size = field("BET FN Size"));
+            ToolTip = 'Specifies the EAN Code.';
         }
         field(5079291; "BET FN Vendor No"; Code[20])
         {
@@ -120,6 +121,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
             //This property is currently not supported
             //TestTableRelation = true;
             ValidateTableRelation = true;
+            ToolTip = 'Specifies the Vendor No.';
         }
         field(5079292; "BET FN Vendor Item No"; Code[35])
         {
@@ -128,7 +130,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
             ObsoleteState = Pending;
             ObsoleteReason = '#29271 Pending removal - field will be replaced with field BET FN Vendor Item No 50';
             ObsoleteTag = '23.1';
-
+            ToolTip = 'Specifies the Vendor Item No.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;
@@ -197,7 +199,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
-
+            ToolTip = 'Specifies the Vendor Item No.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;
@@ -266,7 +268,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
         {
             DataClassification = CustomerContent;
             Caption = 'Change Outstanding Qty';
-
+            ToolTip = 'Specifies if outstanding quantity should be changed.';
             trigger OnValidate()
             var
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -368,6 +370,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
             DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Editable = false;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(5079295; "BET FN Direct Unit Cost"; Decimal)
         {
@@ -443,7 +446,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
             DataClassification = CustomerContent;
             Caption = 'Qty. to Receive Part QM';
             DecimalPlaces = 0 : 2;
-
+            ToolTip = 'Specifies the "Qty. to Receive Part QM".';
             trigger OnValidate()
             var
                 WhseRcptLineFunctions_LC: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
@@ -480,7 +483,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
         {
             DataClassification = CustomerContent;
             Caption = 'Item No. 2';
-
+            ToolTip = 'Specifies the Item No. 2.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;
@@ -514,11 +517,13 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
             DataClassification = CustomerContent;
             Caption = 'Purchase Order No.';
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
+            ToolTip = 'Specifies the Order No.';
         }
         field(5079308; "BET FN Order Line No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Order Line No.';
+            ToolTip = 'Specifies the Order Line No.';
         }
         field(5079309; "BET FN Size Sequence"; Integer)
         {
@@ -535,11 +540,13 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Vendor Colour Code.';
         }
         field(5079396; "BET FN Vendor Colour Desc"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Colour Description';
+            ToolTip = 'Specifies the Vendor Colour Description.';
         }
         #region [package-preacquisition]
         field(5079397; "BET FN Whse. Rcpt. Freight No."; Code[20])

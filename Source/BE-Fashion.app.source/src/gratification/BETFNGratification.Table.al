@@ -26,10 +26,12 @@ table 5079246 "BET FN Gratification"
             if (Type = const(Vendor)) Vendor."No."
             else
             if (Type = const(Contact)) Contact."No.";
+            ToolTip = 'Specifies the No.';
         }
         field(4; "Code"; Code[10])
         {
             Caption = 'Code';
+            ToolTip = 'Specifies the Code.';
         }
         field(5; "Line No."; Integer)
         {
@@ -38,7 +40,7 @@ table 5079246 "BET FN Gratification"
         field(6; "Sales from (LCY)"; Decimal)
         {
             Caption = 'Sales from (LCY)';
-
+            ToolTip = 'Specifies the Sales (LCY) Starting Value.';
             trigger OnValidate()
             begin
                 if ("Sales from (LCY)" <> 0) and ("Sales to (LCY)" <> 0) and ("Sales from (LCY)" > "Sales to (LCY)") then
@@ -48,7 +50,7 @@ table 5079246 "BET FN Gratification"
         field(7; "Sales to (LCY)"; Decimal)
         {
             Caption = 'Sales to (LCY)';
-
+            ToolTip = 'Specifies the Sales (LCY) Ending Value.';
             trigger OnValidate()
             begin
                 if ("Sales from (LCY)" <> 0) and ("Sales to (LCY)" <> 0) and ("Sales from (LCY)" > "Sales to (LCY)") then
@@ -58,11 +60,12 @@ table 5079246 "BET FN Gratification"
         field(8; "Gratification %"; Decimal)
         {
             Caption = 'Gratification %';
+            ToolTip = 'Specifies the Gratification %.';
         }
         field(9; "From Date"; Date)
         {
             Caption = 'From Date';
-
+            ToolTip = 'Specifies the Starting Date.';
             trigger OnValidate()
             begin
                 if ("From Date" <> 0D) and ("To Date" <> 0D) and ("From Date" > "To Date") then
@@ -72,7 +75,7 @@ table 5079246 "BET FN Gratification"
         field(10; "To Date"; Date)
         {
             Caption = 'To Date';
-
+            ToolTip = 'Specifies the Ending Date.';
             trigger OnValidate()
             begin
                 if ("From Date" <> 0D) and ("To Date" <> 0D) and ("From Date" > "To Date") then

@@ -17,34 +17,42 @@ table 5407716 "BET FN Customer Block Reason"
         {
             Caption = 'Code';
             NotBlank = true;
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; Disabled; Boolean)
         {
             Caption = 'Disabled';
+            ToolTip = 'Specifies if the customer block reason is disabled.';
         }
         field(4; Default; Boolean)
         {
             Caption = 'Default';
+            ToolTip = 'Specifies if this is the default Customer Block Reason.';
         }
         field(5; "Block Order"; Boolean)
         {
             Caption = 'Block Order';
+            ToolTip = 'Specifies if the creation of an order is blocked.';
         }
         field(6; "Block Allocation"; Boolean)
         {
             Caption = 'Block Allocation';
+            ToolTip = 'Specifies if the creation of an allocation is blocked.';
         }
         field(7; "Block Shipment"; Boolean)
         {
             Caption = 'Block Shipment';
+            ToolTip = 'Specifies if the posting of a Shipment is blocked.';
         }
         field(99; "Customer Block"; Enum "Customer Blocked")
         {
             Caption = 'Customer Blocked';
+            ToolTip = 'Specifies if the customer is blocked.';
         }
         field(100; "No. of Customers"; Integer)
         {
@@ -53,6 +61,7 @@ table 5407716 "BET FN Customer Block Reason"
             Caption = 'No. of Customers';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Customers.';
         }
     }
 

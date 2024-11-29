@@ -12,7 +12,7 @@ table 5079298 "BET FN Package Scan Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the value of the No. field.';
             trigger OnValidate()
             var
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -28,6 +28,7 @@ table 5079298 "BET FN Package Scan Header"
         field(2; "Document Type"; Enum "BET FN Package Scan Type")
         {
             Caption = 'Document Type';
+            ToolTip = 'Specifies the value of the Document Type field.';
         }
         field(3; "Created Date"; Date)
         {
@@ -36,6 +37,7 @@ table 5079298 "BET FN Package Scan Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the value of the Created Date field.';
         }
         field(4; "Created Time"; Time)
         {
@@ -44,6 +46,7 @@ table 5079298 "BET FN Package Scan Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the value of the Created Time field.';
         }
         field(5; "Created by user"; Code[50])
         {
@@ -52,11 +55,13 @@ table 5079298 "BET FN Package Scan Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the value of the Created by user field.';
         }
         field(6; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the value of the Location Code field.';
         }
         field(15; "No. Series"; Code[20])
         {

@@ -24,21 +24,18 @@ page 5594125 "BET FN Store Act. Requests"
                         Caption = 'Loc. Scan not started';
                         DrillDownPageId = "BET FN Pull Back Scan Req.s";
                         LookupPageId = "BET FN Pull Back Scan Req.s";
-                        ToolTip = 'Specifies the Loc. Scan not started.';
                     }
                     field(NoOfLocScanStartnotFin; Rec."No. of Loc. Scan startnot fin")
                     {
                         Caption = 'Loc. Scan started and not finished';
                         DrillDownPageId = "BET FN Pull Back Scan Req.s";
                         LookupPageId = "BET FN Pull Back Scan Req.s";
-                        ToolTip = 'Specifies the Loc. Scan started and not finished.';
                     }
                     field(NoOfLocScanFinished; Rec."No. of Loc. Scan finished")
                     {
                         Caption = 'Loc. Scan finished';
                         DrillDownPageId = "BET FN Pull Back Scan Req.s";
                         LookupPageId = "BET FN Pull Back Scan Req.s";
-                        ToolTip = 'Specifies the Loc. Scan finished.';
                     }
                 }
                 cuegroup(PullBackActions)
@@ -111,21 +108,18 @@ page 5594125 "BET FN Store Act. Requests"
                         Caption = 'Loc. Scan not started';
                         DrillDownPageId = "BET FN Restacking Scan Reqs.";
                         LookupPageId = "BET FN Restacking Scan Reqs.";
-                        ToolTip = 'Specifies the Loc. Scan not started.';
                     }
                     field(RestNoOfLScanStartNfin; Rec."Rest. No of L Scan start nfin")
                     {
                         Caption = 'Loc. Scan started and not finished';
                         DrillDownPageId = "BET FN Restacking Scan Reqs.";
                         LookupPageId = "BET FN Restacking Scan Reqs.";
-                        ToolTip = 'Specifies the Loc. Scan started and not finished.';
                     }
                     field(RestNoOfLScanFinished; Rec."Rest. No of L Scan finished")
                     {
                         Caption = 'Loc. Scan finished';
                         DrillDownPageId = "BET FN Restacking Scan Reqs.";
                         LookupPageId = "BET FN Restacking Scan Reqs.";
-                        ToolTip = 'Specifies the Loc. Scan finished.';
                     }
                 }
                 cuegroup(RestackingActions)

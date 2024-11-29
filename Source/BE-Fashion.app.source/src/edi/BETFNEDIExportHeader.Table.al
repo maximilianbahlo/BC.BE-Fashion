@@ -17,10 +17,12 @@ table 5407711 "BET FN EDI Export Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
+            ToolTip = 'Specifies the No.';
         }
         field(2; Description; Text[80])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "No. Series"; Code[20])
         {
@@ -32,39 +34,47 @@ table 5407711 "BET FN EDI Export Header"
         field(4; "EDI Partner Code"; Code[10])
         {
             Caption = 'EDI Partner Code';
+            ToolTip = 'Specifies the EDI Partner Code.';
         }
         field(5; "Vendor No."; Code[20])
         {
             Caption = 'Vendor No.';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Vendor No.';
         }
         field(6; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Location Code.';
         }
         field(7; "Posting Date From"; Date)
         {
             Caption = 'Posting Date From';
+            ToolTip = 'Specifies the Starting Date for the Posting Date.';
         }
         field(8; "Posting Date To"; Date)
         {
             Caption = 'Posting Date To';
+            ToolTip = 'Specifies the Starting Date for Posting Date.';
         }
         field(9; "Document Type"; Option)
         {
             Caption = 'Belegart';
             OptionCaption = ' ,OUT SLSRPT,OUT INVRPT';
             OptionMembers = " ","OUT SLSRPT","OUT INVRPT";
+            ToolTip = 'Specifies the Document Type.';
         }
         field(10; Brand; Code[10])
         {
             Caption = 'Brand Code';
             TableRelation = if ("Document Type" = filter("OUT INVRPT" | "OUT SLSRPT")) "BET FN Brands Assigned"."Brand Code" where("Vendor No." = field("Vendor No."));
+            ToolTip = 'Specifies the Brand.';
         }
         field(100; "EDI Export Entry Created"; Boolean)
         {
             Caption = 'EDI Export Entry Created';
+            ToolTip = 'Specifies if the EDI Export Entry is created.';
         }
         field(101; "EDI Export Handler Entry No."; Integer)
         {
@@ -74,11 +84,13 @@ table 5407711 "BET FN EDI Export Header"
         field(400; "OUT INVRPT Document Type"; Code[3])
         {
             Caption = 'OUT INVRPT Document Type';
+            ToolTip = 'Specifies the OUT INVRPT Document Type.';
         }
         field(401; "Inventory Location Code"; Code[10])
         {
             Caption = 'Inventory Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Inventory Location Code.';
         }
         field(402; "OUT INVRPT Document No."; Code[20])
         {
@@ -86,22 +98,26 @@ table 5407711 "BET FN EDI Export Header"
             TableRelation = if ("OUT INVRPT Type" = const(Transfer)) "Transfer Receipt Header"
             else
             if ("OUT INVRPT Type" = const(Inventory)) "Pstd. Phys. Invt. Order Hdr";
+            ToolTip = 'Specifies the OUT INVRPT Document No.';
         }
         field(403; "Transfer from Location Code"; Code[10])
         {
             Caption = 'Transfer from Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Transfer from Location Code.';
         }
         field(404; "Transfer To Location Code"; Code[10])
         {
             Caption = 'Transfer To Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Transfer To Location Code.';
         }
         field(406; "OUT INVRPT Type"; Option)
         {
             Caption = 'OUT INVRPT Type';
             OptionCaption = ' ,Transfer,Inventory,Adjustment';
             OptionMembers = " ",Transfer,Inventory,Adjustment;
+            ToolTip = 'Specifies the OUT INVRPT Type.';
         }
     }
 

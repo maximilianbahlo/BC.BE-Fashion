@@ -25,7 +25,7 @@ table 5594071 "BET FN Value Added Serv. Ass."
         {
             Caption = 'Value Added Service Code';
             TableRelation = "BET FN Value Added Service";
-
+            ToolTip = 'Specifies the Value Added Service Code.';
             trigger OnValidate()
             var
                 ValueAddedService_LT: Record "BET FN Value Added Service";
@@ -47,20 +47,24 @@ table 5594071 "BET FN Value Added Serv. Ass."
             Caption = 'VAS Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the VAS Description.';
         }
         field(12; "VAS Applies-To"; Option)
         {
             Caption = 'VAS Applies-to';
             OptionCaption = 'Document,Position';
             OptionMembers = Document,Position;
+            ToolTip = 'Specifies the VAS Applies-to.';
         }
         field(13; Disabled; Boolean)
         {
             Caption = 'Disabled';
+            ToolTip = 'Specifies the Disabled.';
         }
         field(14; Sequence; Integer)
         {
             Caption = 'Sequence';
+            ToolTip = 'Specifies the Sequence.';
         }
         field(15; "VAS Group Code"; Code[20])
         {
@@ -76,10 +80,12 @@ table 5594071 "BET FN Value Added Serv. Ass."
             Caption = 'Source Table';
             Editable = false;
             TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
+            ToolTip = 'Specifies the Source Table.';
         }
         field(201; "Source SystemId"; Guid)
         {
             Caption = 'Source SystemId';
+            ToolTip = 'Specifies the Source SystemId.';
         }
         field(202; "Origin Source SystemId"; Guid)
         {

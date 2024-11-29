@@ -20,7 +20,6 @@ page 5407598 "BET FN S. Shpt Lns to Reverse"
             {
                 field("BET FN Posted Whse Shpt No"; Rec."BET FN Posted Whse Shpt No")
                 {
-                    ToolTip = 'Specifies the Posted Warehouse Shipment number.';
                     Style = Strong;
                     StyleExpr = ShowDocNoStrong;
                 }
@@ -43,24 +42,19 @@ page 5407598 "BET FN S. Shpt Lns to Reverse"
                 }
                 field("BET FN Colour"; Rec."BET FN Colour")
                 {
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("BET FN Colour Description"; Rec."BET FN Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                     Visible = false;
                 }
                 field("BET FN Size Run"; Rec."BET FN Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field("BET FN Size"; Rec."BET FN Size")
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field("BET FN EAN Code"; Rec."BET FN EAN Code")
                 {
-                    ToolTip = 'Specifies the value of the EAN Code field.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
@@ -74,7 +68,6 @@ page 5407598 "BET FN S. Shpt Lns to Reverse"
                 field(ReversibleQuantity; Rec."BET FN Quantity To Package")
                 {
                     Caption = 'Reversible Quantity';
-                    ToolTip = 'Specified the quantity that was shipped and has not been returned yet.';
                 }
                 field("Unit of Measure Code"; Rec."Unit of Measure Code")
                 {
@@ -91,7 +84,6 @@ page 5407598 "BET FN S. Shpt Lns to Reverse"
                 }
                 field("BET FN Amount"; Rec."BET FN Amount")
                 {
-                    ToolTip = 'Specifies the Amount.';
                 }
             }
         }

@@ -23,6 +23,7 @@ table 5232601 "BET FN Advanced Text Mgt Ln"
         field(3; Text; Text[250])
         {
             Caption = 'Text';
+            ToolTip = 'Specifies the Text.';
         }
         field(4; "Change Date"; Date)
         {

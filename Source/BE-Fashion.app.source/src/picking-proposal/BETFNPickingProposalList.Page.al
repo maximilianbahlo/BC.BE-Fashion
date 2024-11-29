@@ -25,17 +25,14 @@ page 5232715 "BET FN Picking Proposal List"
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field("No. fixed shipment date"; Rec."No. fixed shipment date")
                 {
-                    ToolTip = 'Specifies the number of fixed warehouse shipment dates.';
                     BlankZero = true;
                     Visible = false;
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -44,7 +41,6 @@ page 5232715 "BET FN Picking Proposal List"
                 }
                 field("Created by User"; Rec."Created by User")
                 {
-                    ToolTip = 'Specifies the creating user.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -53,25 +49,20 @@ page 5232715 "BET FN Picking Proposal List"
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                     Style = Attention;
                     StyleExpr = StatusAttention;
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ToolTip = 'Specifies the Quantity.';
                 }
                 field("Qty. not allocated"; Rec."Qty. not allocated")
                 {
-                    ToolTip = 'Specifies the quantity that is not allocated.';
                 }
                 field("Pick. Prop. Template Code"; Rec."Pick. Prop. Template Code")
                 {
-                    ToolTip = 'Specifies the Picking Proposal Template Code.';
                     Editable = false;
                 }
             }

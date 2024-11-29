@@ -40,7 +40,6 @@ page 5138634 "BET FN OTB Statistic"
                     }
                     field("Season_GT.Code"; Season_GT.Code)
                     {
-                        ToolTip = 'Specifies the Season_GT.Code.';
                         Caption = 'Order Season';
                         Editable = false;
                         TableRelation = "BET FN Season";

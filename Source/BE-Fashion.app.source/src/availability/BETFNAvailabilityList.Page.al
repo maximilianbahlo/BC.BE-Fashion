@@ -25,12 +25,10 @@ page 5232537 "BET FN Availability List"
                 Caption = 'General';
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                     Editable = false;
                 }
                 field("Creation Time"; Rec."Creation Time")
                 {
-                    ToolTip = 'Specifies the Creation Time.';
                     Editable = false;
                 }
                 field("Show Sizes"; ShowSizes_G)
@@ -60,37 +58,31 @@ page 5232537 "BET FN Availability List"
                 ShowCaption = false;
                 field(Location; Rec.Location)
                 {
-                    ToolTip = 'Specifies the Location.';
                     Editable = false;
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     Editable = false;
                     Style = Attention;
                     StyleExpr = "Item No.Attention";
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
-                    ToolTip = 'Specifies the Item No. 2.';
                     Editable = false;
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                     Style = Attention;
                     StyleExpr = DescriptionAttention;
                 }
                 field("Main Waregroup"; Rec."Main Waregroup")
                 {
-                    ToolTip = 'Specifies the Main Waregroup.';
                     Style = Attention;
                     StyleExpr = "Main WaregroupAttention";
                     Visible = MainWareGroupVisible;
                 }
                 field("Main Waregroup Description"; Rec."Main Waregroup Description")
                 {
-                    ToolTip = 'Specifies the Main Waregroup Description.';
                     DrillDown = false;
                     Editable = false;
                     Lookup = false;
@@ -99,13 +91,11 @@ page 5232537 "BET FN Availability List"
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ToolTip = 'Specifies the Item Category Code.';
                     Style = Attention;
                     StyleExpr = "Item Category CodeAttention";
                 }
                 field("Item Category Description"; Rec."Item Category Description")
                 {
-                    ToolTip = 'Specifies the Item Category Description.';
                     DrillDown = false;
                     Lookup = false;
                     Style = Attention;
@@ -113,46 +103,39 @@ page 5232537 "BET FN Availability List"
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                     Style = Attention;
                     StyleExpr = ColourAttention;
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ToolTip = 'Specifies the Description 2.';
                     Style = Attention;
                     StyleExpr = "Description 2Attention";
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                     Style = Attention;
                     StyleExpr = "Size RunAttention";
                 }
                 field("Unit Price"; Rec."Unit Price")
                 {
-                    ToolTip = 'Specifies the Unit Price.';
                     Style = Attention;
                     StyleExpr = "Unit PriceAttention";
                     Visible = false;
                 }
                 field("Suggested retail price"; Rec."Suggested retail price")
                 {
-                    ToolTip = 'Specifies the Suggested retail price.';
                     Style = Attention;
                     StyleExpr = SuggestedretailpriceAttention;
                     Visible = false;
                 }
                 field(Date; Rec.Date)
                 {
-                    ToolTip = 'Specifies the Date.';
                     Editable = false;
                     Style = Attention;
                     StyleExpr = DateAttention;
                 }
                 field("Start Date"; Rec."Start Date")
                 {
-                    ToolTip = 'Specifies the Start Date.';
                     Editable = false;
                     Style = Attention;
                     StyleExpr = "Start DateAttention";
@@ -160,7 +143,6 @@ page 5232537 "BET FN Availability List"
                 }
                 field("End Date"; Rec."End Date")
                 {
-                    ToolTip = 'Specifies the End Date.';
                     Editable = false;
                     Style = Attention;
                     StyleExpr = "End DateAttention";
@@ -175,154 +157,132 @@ page 5232537 "BET FN Availability List"
                 }
                 field(Text; Rec.Text)
                 {
-                    ToolTip = 'Specifies the Text.';
                     Editable = false;
                     Style = Attention;
                     StyleExpr = TextAttention;
                 }
                 field("Total Quantity"; Rec."Total Quantity")
                 {
-                    ToolTip = 'Specifies the Total Quantity.';
                     BlankZero = true;
                     Style = Attention;
                     StyleExpr = "Total QuantityAttention";
                 }
                 field("Field 1"; Rec."Field 1")
                 {
-                    ToolTip = 'Specifies the Field 1.';
                     CaptionClass = SizeCaptions_G[1];
                     Style = Strong;
                     StyleExpr = "Field 1Emphasize";
                 }
                 field("Field 2"; Rec."Field 2")
                 {
-                    ToolTip = 'Specifies the Field 2.';
                     CaptionClass = SizeCaptions_G[2];
                     Style = Strong;
                     StyleExpr = "Field 2Emphasize";
                 }
                 field("Field 3"; Rec."Field 3")
                 {
-                    ToolTip = 'Specifies the Field 3.';
                     CaptionClass = SizeCaptions_G[3];
                     Style = Strong;
                     StyleExpr = "Field 3Emphasize";
                 }
                 field("Field 4"; Rec."Field 4")
                 {
-                    ToolTip = 'Specifies the Field 4.';
                     CaptionClass = SizeCaptions_G[4];
                     Style = Strong;
                     StyleExpr = "Field 4Emphasize";
                 }
                 field("Field 5"; Rec."Field 5")
                 {
-                    ToolTip = 'Specifies the Field 5.';
                     CaptionClass = SizeCaptions_G[5];
                     Style = Strong;
                     StyleExpr = "Field 5Emphasize";
                 }
                 field("Field 6"; Rec."Field 6")
                 {
-                    ToolTip = 'Specifies the Field 6.';
                     CaptionClass = SizeCaptions_G[6];
                     Style = Strong;
                     StyleExpr = "Field 6Emphasize";
                 }
                 field("Field 7"; Rec."Field 7")
                 {
-                    ToolTip = 'Specifies the Field 7.';
                     CaptionClass = SizeCaptions_G[7];
                     Style = Strong;
                     StyleExpr = "Field 7Emphasize";
                 }
                 field("Field 8"; Rec."Field 8")
                 {
-                    ToolTip = 'Specifies the Field 8.';
                     CaptionClass = SizeCaptions_G[8];
                     Style = Strong;
                     StyleExpr = "Field 8Emphasize";
                 }
                 field("Field 9"; Rec."Field 9")
                 {
-                    ToolTip = 'Specifies the Field 9.';
                     CaptionClass = SizeCaptions_G[9];
                     Style = Strong;
                     StyleExpr = "Field 9Emphasize";
                 }
                 field("Field 10"; Rec."Field 10")
                 {
-                    ToolTip = 'Specifies the Field 10.';
                     CaptionClass = SizeCaptions_G[10];
                     Style = Strong;
                     StyleExpr = "Field 10Emphasize";
                 }
                 field("Field 11"; Rec."Field 11")
                 {
-                    ToolTip = 'Specifies the Field 11.';
                     CaptionClass = SizeCaptions_G[11];
                     Style = Strong;
                     StyleExpr = "Field 11Emphasize";
                 }
                 field("Field 12"; Rec."Field 12")
                 {
-                    ToolTip = 'Specifies the Field 12.';
                     CaptionClass = SizeCaptions_G[12];
                     Style = Strong;
                     StyleExpr = "Field 12Emphasize";
                 }
                 field("Field 13"; Rec."Field 13")
                 {
-                    ToolTip = 'Specifies the Field 13.';
                     CaptionClass = SizeCaptions_G[13];
                     Style = Strong;
                     StyleExpr = "Field 13Emphasize";
                 }
                 field("Field 14"; Rec."Field 14")
                 {
-                    ToolTip = 'Specifies the Field 14.';
                     CaptionClass = SizeCaptions_G[14];
                     Style = Strong;
                     StyleExpr = "Field 14Emphasize";
                 }
                 field("Field 15"; Rec."Field 15")
                 {
-                    ToolTip = 'Specifies the Field 15.';
                     CaptionClass = SizeCaptions_G[15];
                     Style = Strong;
                     StyleExpr = "Field 15Emphasize";
                 }
                 field("Field 16"; Rec."Field 16")
                 {
-                    ToolTip = 'Specifies the Field 16.';
                     CaptionClass = SizeCaptions_G[16];
                     Style = Strong;
                     StyleExpr = "Field 16Emphasize";
                 }
                 field("Field 17"; Rec."Field 17")
                 {
-                    ToolTip = 'Specifies the Field 17.';
                     CaptionClass = SizeCaptions_G[17];
                     Style = Strong;
                     StyleExpr = "Field 17Emphasize";
                 }
                 field("Field 18"; Rec."Field 18")
                 {
-                    ToolTip = 'Specifies the Field 18.';
                     CaptionClass = SizeCaptions_G[18];
                     Style = Strong;
                     StyleExpr = "Field 18Emphasize";
                 }
                 field("Field 19"; Rec."Field 19")
                 {
-                    ToolTip = 'Specifies the Field 19.';
                     CaptionClass = SizeCaptions_G[19];
                     Style = Strong;
                     StyleExpr = "Field 19Emphasize";
                 }
                 field("Field 20"; Rec."Field 20")
                 {
-                    ToolTip = 'Specifies the Field 20.';
                     CaptionClass = SizeCaptions_G[20];
                     Style = Strong;
                     StyleExpr = "Field 20Emphasize";

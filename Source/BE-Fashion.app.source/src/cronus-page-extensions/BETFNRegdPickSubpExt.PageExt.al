@@ -13,7 +13,6 @@ pageextension 5079255 "BET FN Regd Pick Subp Ext" extends "Registered Pick Subfo
             {
                 ApplicationArea = All;
                 Caption = 'EAN Code';
-                ToolTip = 'Specifies the EAN Code.';
             }
             field("BET FN Whse. Document Type"; Rec."Whse. Document Type")
             {
@@ -37,13 +36,11 @@ pageextension 5079255 "BET FN Regd Pick Subp Ext" extends "Registered Pick Subfo
             {
                 ApplicationArea = All;
                 Caption = 'Picking Carriage No.';
-                ToolTip = 'Specifies the Picking Carriage No.';
             }
             field("BET FN Picking Container No"; Rec."BET FN Picking Container No")
             {
                 ApplicationArea = All;
                 Caption = 'Picking Container No.';
-                ToolTip = 'Specifies the Picking Container No.';
             }
             #endregion [pmde]
         }

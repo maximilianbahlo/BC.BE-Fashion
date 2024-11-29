@@ -13,7 +13,7 @@ table 5594111 "BET FN Restacking Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No..';
             trigger OnValidate()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -33,6 +33,7 @@ table 5594111 "BET FN Restacking Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Created Date.';
         }
         field(3; "Created Time"; Time)
         {
@@ -41,6 +42,7 @@ table 5594111 "BET FN Restacking Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Created Time.';
         }
         field(4; "Created by user"; Code[50])
         {
@@ -49,18 +51,22 @@ table 5594111 "BET FN Restacking Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Created by user.';
         }
         field(5; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(8; "Item Colour Filtertext"; Text[250])
         {
             Caption = 'Item Colour Filtertext';
+            ToolTip = 'Specifies the Item Colour Filtertext.';
         }
         field(9; "From-Location Filtertext"; Text[250])
         {
             Caption = 'From-Location Filtertext';
+            ToolTip = 'Specifies the From-Location Filtertext.';
         }
         field(10; "No. of From Locations"; Integer)
         {
@@ -69,6 +75,7 @@ table 5594111 "BET FN Restacking Header"
             Caption = 'No. of From Locations';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the No. of From Locations.';
         }
         field(11; "No. of Item Colours"; Integer)
         {
@@ -77,15 +84,17 @@ table 5594111 "BET FN Restacking Header"
             Caption = 'No. of Item Colours';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the No. of Item Colours.';
         }
         field(12; "From-Locationgroup Filter"; Code[10])
         {
             Caption = 'From-Locationgroup Filter';
+            ToolTip = 'Specifies the From-Locationgroup Filter.';
         }
         field(13; "No Item and Quantity Check"; Boolean)
         {
             Caption = 'No Item and Quantity Check';
-
+            ToolTip = 'Specifies the value of the No Item and Quantity Check field.';
             trigger OnValidate()
             var
                 AlreadyReleasedErr: Label 'The Restacking Document is already released.';
@@ -99,7 +108,7 @@ table 5594111 "BET FN Restacking Header"
             Caption = 'Status';
             OptionCaption = 'Open,Prepared,Outbound Qty. calc.,Inbound Qty. calc.,Released,Finished';
             OptionMembers = Open,Prepared,"Outbound Qty. calc.","Inbound Qty. calc.",Released,Finished;
-
+            ToolTip = 'Specifies the Status.';
             trigger OnValidate()
             var
                 RestackingScanRequest_LT: Record "BET FN Restacking Scan Request";
@@ -159,20 +168,23 @@ table 5594111 "BET FN Restacking Header"
         field(16; "Update outbound Qty. Date"; Date)
         {
             Caption = 'Update outbound Qty. Date';
+            ToolTip = 'Specifies the Update outbound Qty. Date.';
         }
         field(17; "Update outbound Qty. Time"; Time)
         {
             Caption = 'Update outbound Qty. Time';
+            ToolTip = 'Specifies the Update outbound Qty. Time.';
         }
         field(18; "Central Warehouse"; Code[10])
         {
             Caption = 'Central Warehouse';
             TableRelation = Location.Code;
+            ToolTip = 'Specifies the Central Warehouse.';
         }
         field(19; "Starting Date Sales Rate"; Date)
         {
             Caption = 'Starting Date Sales Rate';
-
+            ToolTip = 'Specifies the Starting Date Sales Rate.';
             trigger OnValidate()
             begin
                 CheckStartEndDate();
@@ -181,7 +193,7 @@ table 5594111 "BET FN Restacking Header"
         field(20; "Ending Date Sales Rate"; Date)
         {
             Caption = 'Ending Date Sales Rate';
-
+            ToolTip = 'Specifies the Ending Date Sales Rate.';
             trigger OnValidate()
             begin
                 CheckStartEndDate();
@@ -191,11 +203,13 @@ table 5594111 "BET FN Restacking Header"
         {
             Caption = 'Update inbound Qty. Date';
             Editable = false;
+            ToolTip = 'Specifies the Update inbound Qty. Date.';
         }
         field(22; "Update inbound Qty. Time"; Time)
         {
             Caption = 'Update inbound Qty. Time';
             Editable = false;
+            ToolTip = 'Specifies the Update inbound Qty. Time.';
         }
         field(23; "No. of Loc. Scan not started"; Integer)
         {
@@ -206,6 +220,7 @@ table 5594111 "BET FN Restacking Header"
             Caption = 'No. of Loc. Scan not started';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the No. of Loc. Scan not started.';
         }
         field(24; "No. of Loc. Scan startNot fin"; Integer)
         {
@@ -216,6 +231,7 @@ table 5594111 "BET FN Restacking Header"
             Caption = 'No. of Loc. Scan startNot fin';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the No. of Loc. Scan startNot fin.';
         }
         field(25; "No. of Loc. Scan finished"; Integer)
         {
@@ -226,6 +242,7 @@ table 5594111 "BET FN Restacking Header"
             Caption = 'No. of Loc. Scan finished';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the No. of Loc. Scan finished.';
         }
         // beterna CLI 10.11.21 Feld nach Absprache mit FDE auskommentiert...
         // field(102; Comment; Boolean)
@@ -249,14 +266,17 @@ table 5594111 "BET FN Restacking Header"
         {
             Caption = 'Purchaser Code';
             TableRelation = "Salesperson/Purchaser";
+            ToolTip = 'Specifies the Purchaser Code.';
         }
         field(300; "Keep in Stock Qty. Date"; Date)
         {
             Caption = 'Keep in Stock Qty. Date';
+            ToolTip = 'Specifies the Keep in Stock Qty. Date.';
         }
         field(301; "To-Location Filtertext"; Text[250])
         {
             Caption = 'To-Location Filtertext';
+            ToolTip = 'Specifies the To-Location Filtertext.';
         }
         field(302; "No. of To-Locations"; Integer)
         {
@@ -265,14 +285,17 @@ table 5594111 "BET FN Restacking Header"
             Caption = 'No. of To-Locations';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the No. of To-Locations.';
         }
         field(303; "To-Locationgroup Filter"; Code[10])
         {
             Caption = 'To-Locationgroup Filter';
+            ToolTip = 'Specifies the To-Locationgroup Filter.';
         }
         field(304; "Receipt before Date"; Date)
         {
             Caption = 'Receipt before Date';
+            ToolTip = 'Specifies the Receipt before Date.';
         }
         field(305; "Minimum Sales Rate lower then"; Decimal)
         {
@@ -281,18 +304,21 @@ table 5594111 "BET FN Restacking Header"
             DecimalPlaces = 0 : 2;
             MaxValue = 1;
             MinValue = 0;
+            ToolTip = 'Specifies the Minimum Sales Rate lower then.';
         }
         field(306; "Item Colour Inv. lower then"; Decimal)
         {
             Caption = 'Item Colour Inv. lower then';
             DecimalPlaces = 0 : 2;
             MinValue = 0;
+            ToolTip = 'Specifies the Item Colour Inv. lower then.';
         }
         field(307; "Item Colour Inv. greater then"; Decimal)
         {
             Caption = 'Item Colour Inv. greater then';
             DecimalPlaces = 0 : 2;
             MinValue = 0;
+            ToolTip = 'Specifies the Item Colour Inv. greater then.';
         }
         field(308; "Mini. Sales Rate greater then"; Decimal)
         {
@@ -301,46 +327,55 @@ table 5594111 "BET FN Restacking Header"
             DecimalPlaces = 0 : 2;
             MaxValue = 1;
             MinValue = 0;
+            ToolTip = 'Specifies the Mini. Sales Rate greater then.';
         }
         field(400; "Update inbound by user"; Code[50])
         {
             Caption = 'Update inbound by user';
             Editable = false;
+            ToolTip = 'Specifies the Update inbound by user.';
         }
         field(401; "Update outbound by user"; Code[50])
         {
             Caption = 'Update outbound by user';
             Editable = false;
+            ToolTip = 'Specifies the Update outbound by user.';
         }
         field(402; "Released Date"; Date)
         {
             Caption = 'Released Date';
             Editable = false;
+            ToolTip = 'Specifies the Released Date.';
         }
         field(403; "Released Time"; Time)
         {
             Caption = 'Released Time';
             Editable = false;
+            ToolTip = 'Specifies the Released Time.';
         }
         field(404; "Released by user"; Code[50])
         {
             Caption = 'Released by user';
             Editable = false;
+            ToolTip = 'Specifies the Released by user.';
         }
         field(405; "Finished Date"; Date)
         {
             Caption = 'Finished Date';
             Editable = false;
+            ToolTip = 'Specifies the Finished Date.';
         }
         field(406; "Finished Time"; Time)
         {
             Caption = 'Finished Time';
             Editable = false;
+            ToolTip = 'Specifies the Finished Time.';
         }
         field(407; "Finished by user"; Code[50])
         {
             Caption = 'Finished by user';
             Editable = false;
+            ToolTip = 'Specifies the Finished by user.';
         }
         field(500; "No. of Loc. To Scan"; Integer)
         {
@@ -358,10 +393,12 @@ table 5594111 "BET FN Restacking Header"
             Caption = 'No. of Loc. Req. Printed';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the No. of Loc. Req. Printed.';
         }
         field(6; "Allow partly posting"; Boolean)
         {
             Caption = 'Allow partly posting';
+            ToolTip = 'Specifies if the scan is allowed to post the document multiple times.';
         }
     }
 

@@ -23,8 +23,6 @@ page 5079374 "BET FN NOS Proposal"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ToolTip = 'Specifies the No.';
-
                         trigger OnAssistEdit()
                         begin
                             if Rec.AssistEdit(xRec) then
@@ -33,19 +31,15 @@ page 5079374 "BET FN NOS Proposal"
                     }
                     field("Start Date"; Rec."Start Date")
                     {
-                        ToolTip = 'Specifies the Start Date.';
                     }
                     field("Ending Date"; Rec."Ending Date")
                     {
-                        ToolTip = 'Specifies the Ending Date.';
                     }
                     field(Description; Rec.Description)
                     {
-                        ToolTip = 'Specifies the Description.';
                     }
                     field("Price Group"; Rec."Price Group")
                     {
-                        ToolTip = 'Specifies the Customer Price Group.';
                     }
                 }
                 group(Control1117300008)
@@ -53,15 +47,12 @@ page 5079374 "BET FN NOS Proposal"
                     ShowCaption = false;
                     field("Nos. of Item/Colours"; Rec."Nos. of Item/Colours")
                     {
-                        ToolTip = 'Specifies the Nos. of Item/Colours.';
                     }
                     field("Total Qantitiy"; Rec."Total Qantitiy")
                     {
-                        ToolTip = 'Specifies the Total Qantitiy.';
                     }
                     field("Unit Cost Amount"; Rec."Unit Cost Amount")
                     {
-                        ToolTip = 'Specifies the Unit Cost Amount.';
                     }
                 }
             }

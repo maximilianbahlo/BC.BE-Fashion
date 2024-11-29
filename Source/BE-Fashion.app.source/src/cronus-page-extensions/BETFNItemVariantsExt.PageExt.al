@@ -10,57 +10,47 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
         {
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
-                ToolTip = 'Specifies the Size Run.';
                 ApplicationArea = All;
                 Editable = false;
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
-                ToolTip = 'Specifies the Size.';
                 ApplicationArea = All;
                 Editable = false;
             }
             field("BET FN Sequence"; Rec."BET FN Sequence")
             {
-                ToolTip = 'Specifies the Sequence.';
                 ApplicationArea = All;
                 Editable = false;
             }
             field("BET FN Sequence Size"; Rec."BET FN Sequence Size")
             {
-                ToolTip = 'Specifies the Sequence Size.';
                 ApplicationArea = All;
                 Editable = false;
             }
             field("BET FN Colour"; Rec."BET FN Colour")
             {
-                ToolTip = 'Specifies the Colour.';
                 ApplicationArea = All;
                 Editable = false;
             }
             field("BET FN Statistic Colour Code"; Rec."BET FN Statistic Colour Code")
             {
-                ToolTip = 'Specifies the Statistic Colour Code.';
                 ApplicationArea = All;
             }
             field("BET FN Blocked For Purchase"; Rec."BET FN Blocked For Purchase")
             {
-                ToolTip = 'Specifies the Blocked for Purchase.';
                 ApplicationArea = All;
             }
             field("BET FN Inventory"; Rec."BET FN Inventory")
             {
-                ToolTip = 'Specifies the Inventory.';
                 ApplicationArea = All;
             }
             field("BET FN Net Weight"; Rec."BET FN Net Weight")
             {
-                ToolTip = 'Specifies the Net Weight.';
                 ApplicationArea = All;
             }
             field("BET FN Gross Weight"; Rec."BET FN Gross Weight")
             {
-                ToolTip = 'Specifies the Gross Weight.';
                 ApplicationArea = All;
             }
         }
@@ -68,7 +58,6 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
         {
             field("BET FN Manual Description"; Rec."BET FN Manual Description")
             {
-                ToolTip = 'Specifies whether the description was changed manually and was not synced from the item.';
                 ApplicationArea = All;
             }
         }
@@ -76,7 +65,6 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
         {
             field("BET FN Manual Description 2"; Rec."BET FN Manual Description 2")
             {
-                ToolTip = 'Specifies whether the description was changed manually and was not synced from the item.';
                 ApplicationArea = All;
                 Visible = false;
             }

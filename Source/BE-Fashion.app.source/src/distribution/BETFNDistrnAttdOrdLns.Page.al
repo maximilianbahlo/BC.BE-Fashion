@@ -51,19 +51,15 @@ page 5079298 "BET FN Distrn Attd Ord Lns"
                 }
                 field("Size Run"; Rec."BET FN Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec."BET FN Size")
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field(Colour; Rec."BET FN Colour")
                 {
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Lot Code"; Rec."BET FN Lot Code")
                 {
-                    ToolTip = 'Specifies the Lot Code.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {

@@ -15,6 +15,7 @@ tableextension 5079209 "BET FN Price List Line Ext" extends "Price List Line"
             Caption = 'Colour Code';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Code.';
         }
         field(5079356; "BET FN Colour Description"; Text[50])
         {
@@ -23,6 +24,7 @@ tableextension 5079209 "BET FN Price List Line Ext" extends "Price List Line"
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(5079357; "BET FN Size Run"; Code[10])
         {
@@ -31,6 +33,7 @@ tableextension 5079209 "BET FN Price List Line Ext" extends "Price List Line"
             Caption = 'Size Run Code';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Size Run.';
         }
         field(5079358; "BET FN Size"; Code[10])
         {
@@ -39,6 +42,7 @@ tableextension 5079209 "BET FN Price List Line Ext" extends "Price List Line"
             Caption = 'Size Code';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Size.';
         }
         #endregion shared
         #region sales
@@ -53,6 +57,7 @@ tableextension 5079209 "BET FN Price List Line Ext" extends "Price List Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Suggested Retail Price';
+            ToolTip = 'Specifies the Suggested Retail Price.';
         }
         #endregion
         #region sourcefields
@@ -60,12 +65,13 @@ tableextension 5079209 "BET FN Price List Line Ext" extends "Price List Line"
         {
             Caption = 'Source Type';
             DataClassification = CustomerContent;
+            ToolTip = 'Specifies the source of this price line.';
         }
         field(5079360; "BET FN Source No"; Code[20])
         {
             Caption = 'Source No.';
             DataClassification = CustomerContent;
-
+            ToolTip = 'Specifies the source no. of this price line.';
         }
         field(5079361; "BET FN Source Line No"; Integer)
         {

@@ -14,7 +14,7 @@ table 5594080 "BET FN Inventory Val. Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin
@@ -32,15 +32,18 @@ table 5594080 "BET FN Inventory Val. Header"
         field(3; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(4; Status; Enum "BET FN Inventory Val Hd Status")
         {
             Caption = 'Status';
+            ToolTip = 'Specifies the Status.';
         }
         field(6; "Aging Type"; Enum "BET FN Invt Val Hd Aging Type")
         {
             Caption = 'Aging Type';
             InitValue = Season;
+            ToolTip = 'Specifies the Aging Type.';
             trigger OnValidate()
             begin
                 TestField("Journal Created", false);
@@ -53,22 +56,25 @@ table 5594080 "BET FN Inventory Val. Header"
         {
             Caption = 'Gen. Bus. Posting Group';
             TableRelation = "Gen. Business Posting Group";
+            ToolTip = 'Specifies the Gen. Bus. Posting Group.';
         }
         field(8; "Creation Date"; Date)
         {
             Caption = 'Creation Date';
             Editable = false;
+            ToolTip = 'Specifies the Creation Date.';
         }
         field(9; "Created by"; Code[50])
         {
             Caption = 'Created by';
             Editable = false;
+            ToolTip = 'Specifies the Created by.';
         }
         field(10; "Reference Season"; Code[10])
         {
             Caption = 'Reference Season';
             TableRelation = "BET FN Season";
-
+            ToolTip = 'Specifies the Reference Season.';
             trigger OnValidate()
             begin
                 UpdateLines(FieldName("Reference Season"));
@@ -77,22 +83,25 @@ table 5594080 "BET FN Inventory Val. Header"
         field(11; "Initial Depreciation"; Boolean)
         {
             Caption = 'Initial Depreciation';
+            ToolTip = 'Initializing the inventory valuation for old items, outside of the inventory valuation levels.';
         }
         field(100; "Reference Date"; Date)
         {
             Caption = 'Reference Date';
+            ToolTip = 'Specifies the Reference Date.';
         }
         field(106; "Location Group Code"; Code[10])
         {
             Caption = 'Location Group Code';
             TableRelation = "BET FN Location Group";
+            ToolTip = 'Specifies the Location Group Code.';
         }
         field(120; "Location Filter"; Text[200])
         {
             Caption = 'Location Filter';
             TableRelation = Location;
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the Location Filter.';
             trigger OnValidate()
             var
             begin
@@ -104,31 +113,36 @@ table 5594080 "BET FN Inventory Val. Header"
             Caption = 'Item No. Filter';
             TableRelation = Item;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Item No. Filter.';
         }
         field(122; "Inventory Posting Group Filter"; Text[100])
         {
             Caption = 'Inventory Posting Group Filter';
             TableRelation = "Inventory Posting Group";
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Inventory Posting Group Filter.';
         }
         field(200; "Posted by Date"; Date)
         {
             Caption = 'Posted by Date';
+            ToolTip = 'Specifies the Posted by Date.';
         }
         field(201; "Journal Template Name"; Code[10])
         {
             Caption = 'Journal Template Name';
             TableRelation = "Item Journal Template";
+            ToolTip = 'Specifies the Journal Template Name.';
         }
         field(202; "Journal Batch Name"; Code[10])
         {
             Caption = 'Journal Batch Name';
             TableRelation = "Item Journal Batch".Name where("Journal Template Name" = field("Journal Template Name"));
+            ToolTip = 'Specifies the Journal Batch Name.';
         }
         field(204; "Posting Date Revaluation"; Date)
         {
             Caption = 'Posting Date Revaluation';
-
+            ToolTip = 'Specifies the Posting Date Revaluation.';
             trigger OnValidate()
             begin
                 TestField("Journal Created", false);
@@ -137,10 +151,12 @@ table 5594080 "BET FN Inventory Val. Header"
         field(205; "Journal Created"; Boolean)
         {
             Caption = 'Journal Created';
+            ToolTip = 'Specifies the Journal Created.';
         }
         field(207; "Revaluation Posted"; Boolean)
         {
             Caption = 'Revaluation Posted';
+            ToolTip = 'Specifies the Revaluation Posted.';
         }
         field(1000; Inventory; Decimal)
         {
@@ -150,6 +166,7 @@ table 5594080 "BET FN Inventory Val. Header"
             DecimalPlaces = 0 : 0;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Inventory.';
         }
         field(1001; "Cost Amount Tot. (Act)"; Decimal)
         {
@@ -171,6 +188,7 @@ table 5594080 "BET FN Inventory Val. Header"
             Caption = 'Total Reduction Amount (Exp.)';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Total Reduction Amount (Exp.).';
         }
         field(1006; "Inventory Value (Calculated)"; Decimal)
         {
@@ -179,6 +197,7 @@ table 5594080 "BET FN Inventory Val. Header"
             Caption = 'Inventory Value (Calculated)';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Inventory Value (Calculated).';
         }
         field(1007; "Inventory Value (Revalued)"; Decimal)
         {
@@ -187,6 +206,7 @@ table 5594080 "BET FN Inventory Val. Header"
             Caption = 'Inventory Value (Revalued)';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Inventory Value (Revalued).';
         }
         field(1010; "Total New Cost Amount"; Decimal)
         {
@@ -194,6 +214,7 @@ table 5594080 "BET FN Inventory Val. Header"
             Caption = 'Total New Cost Amount';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Total New Cost Amount.';
         }
         field(1011; "Total Revaluation Amount"; Decimal)
         {
@@ -201,6 +222,7 @@ table 5594080 "BET FN Inventory Val. Header"
             Caption = 'Total Revaluation Amount';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Total Revaluation Amount.';
         }
         field(1012; "Total Revaluation Quantity"; Decimal)
         {
@@ -209,6 +231,7 @@ table 5594080 "BET FN Inventory Val. Header"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Total Revaluation Quantity.';
         }
     }
 

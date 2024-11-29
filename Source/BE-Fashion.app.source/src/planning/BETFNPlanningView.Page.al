@@ -83,7 +83,6 @@ page 5138653 "BET FN Planning View"
                 ShowCaption = false;
                 field("Fixed"; Rec.Fixed)
                 {
-                    ToolTip = 'Specifies the Fixed.';
                     Visible = ShowFixed_G;
 
                     trigger OnValidate()
@@ -93,7 +92,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field(Date; Rec.Date)
                 {
-                    ToolTip = 'Specifies the Date.';
                     Editable = false;
                     Visible = ShowDate_G;
                 }
@@ -148,7 +146,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Sales Amount"; Rec."Ref. Sales Amount")
                 {
-                    ToolTip = 'Specifies the Ref. Sales Amount.';
                     Caption = 'Sales Prev. Year';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -156,7 +153,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Sales Percentage"; Rec."Ref. Sales Percentage")
                 {
-                    ToolTip = 'Specifies the Ref. Sales Percentage.';
                     Caption = 'Ref. Sales Percentage';
                     DecimalPlaces = 1 : 1;
                     Editable = false;
@@ -164,7 +160,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Calc. Sales %"; Rec."Ref. Calc. Sales %")
                 {
-                    ToolTip = 'Specifies the Ref. Calc. Sales %.';
                     Caption = 'Calc. Prev. Year %';
                     DecimalPlaces = 1 : 1;
                     Editable = false;
@@ -172,7 +167,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Cost of Sales"; Rec."Ref. Cost of Sales")
                 {
-                    ToolTip = 'Specifies the Ref. Cost of Sales.';
                     Caption = 'Purchase Previous Year';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -180,7 +174,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Sales Amount"; Rec."Plan Sales Amount")
                 {
-                    ToolTip = 'Specifies the Plan Sales Amount.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -194,7 +187,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Sales Percentage"; Rec."Plan Sales Percentage")
                 {
-                    ToolTip = 'Specifies the Plan Sales Percentage.';
                     Caption = 'Plan Sales Percentage';
                     DecimalPlaces = 1 : 1;
                     Editable = Editable_G;
@@ -209,7 +201,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Calc. Sales %"; Rec."Plan Calc. Sales %")
                 {
-                    ToolTip = 'Specifies the Plan Calc. Sales %.';
                     Caption = 'Calc. Plan %';
                     DecimalPlaces = 1 : 1;
                     Editable = Editable_G;
@@ -218,7 +209,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Cost of Sales"; Rec."Plan Cost of Sales")
                 {
-                    ToolTip = 'Specifies the Plan Cost of Sales.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -232,7 +222,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Sal. Am. Difference %"; Rec."Plan Sal. Am. Difference %")
                 {
-                    ToolTip = 'Specifies the Plan Sal. Am. Difference %.';
                     DecimalPlaces = 1 : 1;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -246,7 +235,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Sal. Am. incl. Discount"; Rec."Ref. Sal. Am. incl. Discount")
                 {
-                    ToolTip = 'Specifies the Ref. Sal. Am. incl. Discount.';
                     CaptionClass = CaptionArray_G[3];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -254,7 +242,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Sal. Am. incl. Discount"; Rec."Plan Sal. Am. incl. Discount")
                 {
-                    ToolTip = 'Specifies the Plan Sal. Am. incl. Discount.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -262,7 +249,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Sales Discount"; Rec."Ref. Sales Discount")
                 {
-                    ToolTip = 'Specifies the Ref. Sales Discount.';
                     CaptionClass = CaptionArray_G[4];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -270,7 +256,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Sales Discount"; Rec."Plan Sales Discount")
                 {
-                    ToolTip = 'Specifies the Plan Sales Discount.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -278,7 +263,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Sales Discount %"; Rec."Ref. Sales Discount %")
                 {
-                    ToolTip = 'Specifies the Ref. Sales Discount %.';
                     CaptionClass = CaptionArray_G[5];
                     DecimalPlaces = 1 : 1;
                     Editable = false;
@@ -286,7 +270,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Sales Discount %"; Rec."Plan Sales Discount %")
                 {
-                    ToolTip = 'Specifies the Plan Sales Discount %.';
                     DecimalPlaces = 1 : 1;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -300,7 +283,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Sales Init. Inv."; Rec."Ref. Sales Init. Inv.")
                 {
-                    ToolTip = 'Specifies the Ref. Sales Init. Inv.';
                     CaptionClass = CaptionArray_G[6];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -308,7 +290,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Sales Init. Inv."; Rec."Plan Sales Init. Inv.")
                 {
-                    ToolTip = 'Specifies the Plan Sales Init. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -322,7 +303,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Sales Closing Inv."; Rec."Ref. Sales Closing Inv.")
                 {
-                    ToolTip = 'Specifies the Ref. Sales Closing Inv.';
                     CaptionClass = CaptionArray_G[7];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -330,7 +310,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Sales Closing Inv."; Rec."Plan Sales Closing Inv.")
                 {
-                    ToolTip = 'Specifies the Plan Sales Closing Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -344,7 +323,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Sales Inv. Change"; Rec."Ref. Sales Inv. Change")
                 {
-                    ToolTip = 'Specifies the Ref. Sales Inv. Change.';
                     CaptionClass = CaptionArray_G[8];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -352,7 +330,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Sales Inv. Change"; Rec."Plan Sales Inv. Change")
                 {
-                    ToolTip = 'Specifies the Plan Sales Inv. Change.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -360,7 +337,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Gross Sales Pr. Reduction"; Rec."Ref. Gross Sales Pr. Reduction")
                 {
-                    ToolTip = 'Specifies the Ref. Gross Sales Pr. Reduction.';
                     CaptionClass = CaptionArray_G[9];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -368,7 +344,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Gross Sales Pr. Reduction"; Rec."Plan Gross Sales Pr. Reduction")
                 {
-                    ToolTip = 'Specifies the Plan Gross Sales Pr. Reduction.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -382,7 +357,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Sales Am. Purchase"; Rec."Ref. Sales Am. Purchase")
                 {
-                    ToolTip = 'Specifies the Ref. Sales Am. Purchase.';
                     CaptionClass = CaptionArray_G[11];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -390,7 +364,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Sales Am. Purchase"; Rec."Plan Sales Am. Purchase")
                 {
-                    ToolTip = 'Specifies the Plan Sales Am. Purchase.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -404,7 +377,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Sales Avg. Inv."; Rec."Ref. Sales Avg. Inv.")
                 {
-                    ToolTip = 'Specifies the Ref. Sales Avg. Inv.';
                     CaptionClass = CaptionArray_G[12];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -412,7 +384,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Sales Avg. Inv."; Rec."Plan Sales Avg. Inv.")
                 {
-                    ToolTip = 'Specifies the Plan Sales Avg. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -420,7 +391,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Qty. Sale"; Rec."Ref. Qty. Sale")
                 {
-                    ToolTip = 'Specifies the Ref. Qty. Sale.';
                     CaptionClass = CaptionArray_G[13];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -428,7 +398,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Qty. Sale"; Rec."Plan Qty. Sale")
                 {
-                    ToolTip = 'Specifies the Plan Qty. Sale.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -442,7 +411,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Qty. Sale Diff. %"; Rec."Plan Qty. Sale Diff. %")
                 {
-                    ToolTip = 'Specifies the Plan Qty. Sale Diff. %.';
                     DecimalPlaces = 1 : 1;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -456,7 +424,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Qty. Init. Inv."; Rec."Ref. Qty. Init. Inv.")
                 {
-                    ToolTip = 'Specifies the Ref. Qty. Init. Inv.';
                     CaptionClass = CaptionArray_G[15];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -464,7 +431,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Qty. Init. Inv."; Rec."Plan Qty. Init. Inv.")
                 {
-                    ToolTip = 'Specifies the Plan Qty. Init. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -478,7 +444,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Qty. Closing Inv."; Rec."Ref. Qty. Closing Inv.")
                 {
-                    ToolTip = 'Specifies the Ref. Qty. Closing Inv.';
                     CaptionClass = CaptionArray_G[16];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -486,7 +451,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Qty. Closing Inv."; Rec."Plan Qty. Closing Inv.")
                 {
-                    ToolTip = 'Specifies the Plan Qty. Closing Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -500,7 +464,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Qty. Inv. Change"; Rec."Ref. Qty. Inv. Change")
                 {
-                    ToolTip = 'Specifies the Ref. Qty. Inv. Change.';
                     CaptionClass = CaptionArray_G[17];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -508,7 +471,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Qty. Inv. Change"; Rec."Plan Qty. Inv. Change")
                 {
-                    ToolTip = 'Specifies the Plan Qty. Inv. Change.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -516,7 +478,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Qty. Closing Inv. %"; Rec."Ref. Qty. Closing Inv. %")
                 {
-                    ToolTip = 'Specifies the Ref. Qty. Closing Inv. %.';
                     CaptionClass = CaptionArray_G[18];
                     DecimalPlaces = 1 : 1;
                     Editable = false;
@@ -524,7 +485,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Qty. Closing Inv. %"; Rec."Plan Qty. Closing Inv. %")
                 {
-                    ToolTip = 'Specifies the Plan Qty. Closing Inv. %.';
                     DecimalPlaces = 1 : 1;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -538,7 +498,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Qty. Purchase"; Rec."Ref. Qty. Purchase")
                 {
-                    ToolTip = 'Specifies the Ref. Qty. Purchase.';
                     CaptionClass = CaptionArray_G[19];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -546,7 +505,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Qty. Purchase"; Rec."Plan Qty. Purchase")
                 {
-                    ToolTip = 'Specifies the Plan Qty. Purchase.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -554,7 +512,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Qty. Avg. Inv."; Rec."Ref. Qty. Avg. Inv.")
                 {
-                    ToolTip = 'Specifies the Ref. Qty. Avg. Inv.';
                     CaptionClass = CaptionArray_G[20];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -562,7 +519,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Qty. Avg. Inv."; Rec."Plan Qty. Avg. Inv.")
                 {
-                    ToolTip = 'Specifies the Plan Qty. Avg. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -570,7 +526,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Cost of Sales %"; Rec."Plan Cost of Sales %")
                 {
-                    ToolTip = 'Specifies the Plan Cost of Sales %.';
                     DecimalPlaces = 1 : 1;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -578,7 +533,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Cost Init. Inv."; Rec."Ref. Cost Init. Inv.")
                 {
-                    ToolTip = 'Specifies the Ref. Cost Init. Inv.';
                     CaptionClass = CaptionArray_G[23];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -586,7 +540,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Cost Init. Inv."; Rec."Plan Cost Init. Inv.")
                 {
-                    ToolTip = 'Specifies the Plan Cost Init. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -600,7 +553,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Cost Closing Inv."; Rec."Ref. Cost Closing Inv.")
                 {
-                    ToolTip = 'Specifies the Ref. Cost Closing Inv.';
                     CaptionClass = CaptionArray_G[24];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -608,7 +560,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Cost Closing Inv."; Rec."Plan Cost Closing Inv.")
                 {
-                    ToolTip = 'Specifies the Plan Cost Closing Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -622,7 +573,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Cost Inv. Change"; Rec."Ref. Cost Inv. Change")
                 {
-                    ToolTip = 'Specifies the Ref. Cost Inv. Change.';
                     CaptionClass = CaptionArray_G[25];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -630,7 +580,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Cost Inv. Change"; Rec."Plan Cost Inv. Change")
                 {
-                    ToolTip = 'Specifies the Plan Cost Inv. Change.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -638,7 +587,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Cost Am. Purchase"; Rec."Ref. Cost Am. Purchase")
                 {
-                    ToolTip = 'Specifies the Ref. Cost Am. Purchase.';
                     CaptionClass = CaptionArray_G[26];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -646,7 +594,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Cost Am. Purchase"; Rec."Plan Cost Am. Purchase")
                 {
-                    ToolTip = 'Specifies the Plan Cost Am. Purchase.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -660,7 +607,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Cost Avg. Inv."; Rec."Ref. Cost Avg. Inv.")
                 {
-                    ToolTip = 'Specifies the Ref. Cost Avg. Inv.';
                     CaptionClass = CaptionArray_G[27];
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -668,7 +614,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Cost Avg. Inv."; Rec."Plan Cost Avg. Inv.")
                 {
-                    ToolTip = 'Specifies the Plan Cost Avg. Inv.';
                     DecimalPlaces = 0 : 0;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -676,7 +621,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. S.Price Sales"; Rec."Ref. S.Price Sales")
                 {
-                    ToolTip = 'Specifies the Ref. S.Price Sales.';
                     CaptionClass = CaptionArray_G[28];
                     DecimalPlaces = 2 : 2;
                     Editable = false;
@@ -684,138 +628,118 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan S.Price Sales"; Rec."Plan S.Price Sales")
                 {
-                    ToolTip = 'Specifies the Plan S.Price Sales.';
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible027_G;
                 }
                 field("Ref. S.Price incl. Discount"; Rec."Ref. S.Price incl. Discount")
                 {
-                    ToolTip = 'Specifies the Ref. S.Price incl. Discount.';
                     CaptionClass = CaptionArray_G[29];
                     Editable = false;
                     Visible = Visible066_G;
                 }
                 field("Plan S.Price incl. Discount"; Rec."Plan S.Price incl. Discount")
                 {
-                    ToolTip = 'Specifies the Plan S.Price incl. Discount.';
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible028_G;
                 }
                 field("Ref. S.Price Purchase"; Rec."Ref. S.Price Purchase")
                 {
-                    ToolTip = 'Specifies the Ref. S.Price Purchase.';
                     CaptionClass = CaptionArray_G[30];
                     Editable = false;
                     Visible = Visible067_G;
                 }
                 field("Plan S.Price Purchase"; Rec."Plan S.Price Purchase")
                 {
-                    ToolTip = 'Specifies the Plan S.Price Purchase.';
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible029_G;
                 }
                 field("Ref. S.Price Init. Inv."; Rec."Ref. S.Price Init. Inv.")
                 {
-                    ToolTip = 'Specifies the Ref. S.Price Init. Inv.';
                     CaptionClass = CaptionArray_G[31];
                     Editable = false;
                     Visible = Visible068_G;
                 }
                 field("Plan S.Price Init. Inv."; Rec."Plan S.Price Init. Inv.")
                 {
-                    ToolTip = 'Specifies the Plan S.Price Init. Inv.';
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible030_G;
                 }
                 field("Ref. S.Price Closing Inv."; Rec."Ref. S.Price Closing Inv.")
                 {
-                    ToolTip = 'Specifies the Ref. S.Price Closing Inv.';
                     CaptionClass = CaptionArray_G[32];
                     Editable = false;
                     Visible = Visible069_G;
                 }
                 field("Plan S.Price Closing Inv."; Rec."Plan S.Price Closing Inv.")
                 {
-                    ToolTip = 'Specifies the Plan S.Price Closing Inv.';
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible031_G;
                 }
                 field("Ref. P.Price Sales"; Rec."Ref. P.Price Sales")
                 {
-                    ToolTip = 'Specifies the Ref. P.Price Sales.';
                     CaptionClass = CaptionArray_G[33];
                     Editable = false;
                     Visible = Visible070_G;
                 }
                 field("Plan P.Price Sales"; Rec."Plan P.Price Sales")
                 {
-                    ToolTip = 'Specifies the Plan P.Price Sales.';
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible032_G;
                 }
                 field("Ref. P.Price Purchase"; Rec."Ref. P.Price Purchase")
                 {
-                    ToolTip = 'Specifies the Ref. P.Price Purchase.';
                     CaptionClass = CaptionArray_G[34];
                     Editable = false;
                     Visible = Visible071_G;
                 }
                 field("Plan P.Price Purchase"; Rec."Plan P.Price Purchase")
                 {
-                    ToolTip = 'Specifies the Plan P.Price Purchase.';
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible033_G;
                 }
                 field("Ref. P.Price Init. Inv."; Rec."Ref. P.Price Init. Inv.")
                 {
-                    ToolTip = 'Specifies the Ref. P.Price Init. Inv.';
                     CaptionClass = CaptionArray_G[35];
                     Editable = false;
                     Visible = Visible072_G;
                 }
                 field("Plan P.Price Init. Inv."; Rec."Plan P.Price Init. Inv.")
                 {
-                    ToolTip = 'Specifies the Plan P.Price Init. Inv.';
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible034_G;
                 }
                 field("Ref. P.Price Closing Inv."; Rec."Ref. P.Price Closing Inv.")
                 {
-                    ToolTip = 'Specifies the Ref. P.Price Closing Inv.';
                     CaptionClass = CaptionArray_G[36];
                     Editable = false;
                     Visible = Visible073_G;
                 }
                 field("Plan P.Price Closing Inv."; Rec."Plan P.Price Closing Inv.")
                 {
-                    ToolTip = 'Specifies the Plan P.Price Closing Inv.';
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
                     Visible = Visible035_G;
                 }
                 field("Ref. Inv. Turnover"; Rec."Ref. Inv. Turnover")
                 {
-                    ToolTip = 'Specifies the Ref. Inv. Turnover.';
                     CaptionClass = CaptionArray_G[37];
                     Editable = false;
                     Visible = Visible074_G;
                 }
                 field("Plan Inv. Turnover"; Rec."Plan Inv. Turnover")
                 {
-                    ToolTip = 'Specifies the Plan Inv. Turnover.';
                     Visible = Visible036_G;
                 }
                 field("Ref. Calc. Sales incl. Disc. %"; Rec."Ref. Calc. Sales incl. Disc. %")
                 {
-                    ToolTip = 'Specifies the Ref. Calc. Sales incl. Disc. %.';
                     CaptionClass = CaptionArray_G[39];
                     DecimalPlaces = 1 : 1;
                     Editable = false;
@@ -823,7 +747,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Calc. Sales incl. Disc. %"; Rec."Plan Calc. Sales incl. Disc. %")
                 {
-                    ToolTip = 'Specifies the Plan Calc. Sales incl. Disc. %.';
                     DecimalPlaces = 0 : 2;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -831,7 +754,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Calc. Purchase %"; Rec."Ref. Calc. Purchase %")
                 {
-                    ToolTip = 'Specifies the Ref. Calc. Purchase %.';
                     CaptionClass = CaptionArray_G[40];
                     DecimalPlaces = 1 : 1;
                     Editable = false;
@@ -839,7 +761,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Calc. Purchase %"; Rec."Plan Calc. Purchase %")
                 {
-                    ToolTip = 'Specifies the Plan Calc. Purchase %.';
                     DecimalPlaces = 0 : 2;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -847,7 +768,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Calc. Init. Inv. %"; Rec."Ref. Calc. Init. Inv. %")
                 {
-                    ToolTip = 'Specifies the Ref. Calc. Init. Inv. %.';
                     CaptionClass = CaptionArray_G[41];
                     DecimalPlaces = 1 : 1;
                     Editable = false;
@@ -855,7 +775,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Calc. Init. Inv. %"; Rec."Plan Calc. Init. Inv. %")
                 {
-                    ToolTip = 'Specifies the Plan Calc. Init. Inv. %.';
                     DecimalPlaces = 0 : 2;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;
@@ -863,7 +782,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Ref. Calc. Closing Inv. %"; Rec."Ref. Calc. Closing Inv. %")
                 {
-                    ToolTip = 'Specifies the Ref. Calc. Closing Inv. %.';
                     CaptionClass = CaptionArray_G[42];
                     DecimalPlaces = 1 : 1;
                     Editable = false;
@@ -871,7 +789,6 @@ page 5138653 "BET FN Planning View"
                 }
                 field("Plan Calc. Closing Inv. %"; Rec."Plan Calc. Closing Inv. %")
                 {
-                    ToolTip = 'Specifies the Plan Calc. Closing Inv. %.';
                     DecimalPlaces = 0 : 2;
                     Editable = Editable_G;
                     StyleExpr = LineChangedStyle_G;

@@ -14,7 +14,7 @@ table 5594090 "BET FN Deficiency Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin
@@ -28,7 +28,7 @@ table 5594090 "BET FN Deficiency Header"
         {
             Caption = 'Purchase Order No.';
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
-
+            ToolTip = 'Specifies the Purchase Order No.';
             trigger OnValidate()
             var
                 PurchaseHeader: Record "Purchase Header";
@@ -43,7 +43,7 @@ table 5594090 "BET FN Deficiency Header"
             Caption = 'Vendor No.';
             Editable = false;
             TableRelation = Vendor;
-
+            ToolTip = 'Specifies the Vendor No.';
             trigger OnValidate()
             var
                 Vendor: Record Vendor;
@@ -57,6 +57,7 @@ table 5594090 "BET FN Deficiency Header"
         {
             Caption = 'Created at';
             Editable = false;
+            ToolTip = 'Specifies the Creation Date.';
         }
         field(5; "No. Series"; Code[20])
         {
@@ -67,11 +68,12 @@ table 5594090 "BET FN Deficiency Header"
         {
             Caption = 'Vendor Name';
             Editable = false;
+            ToolTip = 'Specifies the Vendor Name.';
         }
         field(7; Description; Text[50])
         {
             Caption = 'Description';
-
+            ToolTip = 'Specifies the Description.';
             trigger OnValidate()
             begin
                 TestField(Status, Status::Open);
@@ -81,7 +83,7 @@ table 5594090 "BET FN Deficiency Header"
         {
             Caption = 'Deficiency Template No.';
             TableRelation = "BET FN Deficiency Tmplt Header";
-
+            ToolTip = 'Specifies the Deficiency Template No.';
             trigger OnValidate()
             var
                 BETFNDeficiencyTmpltHeader: Record "BET FN Deficiency Tmplt Header";
@@ -103,6 +105,7 @@ table 5594090 "BET FN Deficiency Header"
             Caption = 'Credit Memo created';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies if a Purchase Credit Memo was created.';
         }
         field(10; "Credit Memo posted"; Boolean)
         {
@@ -112,16 +115,19 @@ table 5594090 "BET FN Deficiency Header"
             Caption = 'Credit Memo posted';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies if a Purchase Credit Memo was posted.';
         }
         field(11; Status; Option)
         {
             Caption = 'Status';
             OptionCaption = 'Open,Released,Finished';
             OptionMembers = Open,Released,Finished;
+            ToolTip = 'Specifies the Status.';
         }
         field(12; Comment; Text[80])
         {
             Caption = 'Comment';
+            ToolTip = 'Specifies the Comment.';
         }
         field(13; "Total Amount"; Decimal)
         {
@@ -130,6 +136,7 @@ table 5594090 "BET FN Deficiency Header"
             Caption = 'Total Amount';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Total Amount.';
         }
         field(14; "No. of Faults"; Integer)
         {
@@ -155,6 +162,7 @@ table 5594090 "BET FN Deficiency Header"
             Caption = 'Purchaser Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser" where("BET FN Purchaser Yes No" = const(true));
+            ToolTip = 'Specifies the Purchaser Code.';
         }
     }
 

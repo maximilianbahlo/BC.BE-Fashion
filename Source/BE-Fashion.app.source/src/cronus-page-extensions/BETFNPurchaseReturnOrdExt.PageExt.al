@@ -127,20 +127,17 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
                 field("BET FN Source No"; Rec."BET FN Source No")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Source No.';
                     Caption = 'Source No.';
                 }
                 field("BET FN Freight Charge Code"; Rec."BET FN Freight Charge Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Freight Charge Code.';
                     Caption = 'Freight Charge Code';
                 }
                 field("BET FN Freight Charge"; Rec."BET FN Freight Charge")
                 {
                     ApplicationArea = All;
                     Editable = false;
-                    ToolTip = 'Specifies the Freight Charge.';
                     Caption = 'Freight Charge';
                 }
             }

@@ -24,20 +24,16 @@ page 5407548 "BET FN Mob. Transf. Order Sub"
                 }
                 field("BET FN Item No 2"; Rec."BET FN Item No 2")
                 {
-                    ToolTip = 'Specifies the Item No. 2.';
                     Visible = false;
                 }
                 field("BET FN Colour"; Rec."BET FN Colour")
                 {
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("BET FN Size Run"; Rec."BET FN Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field("BET FN Size"; Rec."BET FN Size")
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field(Quantity; Rec.Quantity)
                 {
@@ -53,7 +49,6 @@ page 5407548 "BET FN Mob. Transf. Order Sub"
                 }
                 field("BET FN EAN Code"; Rec."BET FN EAN Code")
                 {
-                    ToolTip = 'Specifies the EAN Code.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {

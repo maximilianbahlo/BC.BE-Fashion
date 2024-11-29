@@ -18,15 +18,12 @@ page 5232656 "BET FN Zone Group"
             {
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("No. of Zones assigned"; Rec."No. of Zones assigned")
                 {
-                    ToolTip = 'Specifies the No. of Zones assigned.';
                 }
             }
         }

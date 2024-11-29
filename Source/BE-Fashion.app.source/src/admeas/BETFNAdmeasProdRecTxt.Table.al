@@ -25,6 +25,7 @@ table 5407731 "BET FN Admeas Prod Rec Txt"
         field(4; Description; Text[80])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
     }
 

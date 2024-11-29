@@ -30,27 +30,22 @@ page 5138680 "BET FN Colour Position Matrix"
                 ShowCaption = false;
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                     Editable = ColourEditable_G;
                 }
                 field("Line Type"; Rec."Line Type")
                 {
-                    ToolTip = 'Specifies the Line Type.';
                     Editable = false;
                     Visible = false;
                 }
                 field(Text; Rec.Text)
                 {
-                    ToolTip = 'Specifies the Text.';
                     Editable = TextEditable_G;
                 }
                 field("No. of Textlines"; Rec."No. of Textlines")
                 {
-                    ToolTip = 'Specifies the number of Textlines.';
                 }
                 field("1."; Rec."1.")
                 {
-                    ToolTip = 'Specifies the 1.';
                     Editable = Editable1_G;
                     Style = Strong;
                     StyleExpr = Emphasize1_G;
@@ -69,7 +64,6 @@ page 5138680 "BET FN Colour Position Matrix"
                 }
                 field("2."; Rec."2.")
                 {
-                    ToolTip = 'Specifies the 2.';
                     Editable = Editable2_G;
                     Style = Strong;
                     StyleExpr = Emphasize2_G;
@@ -88,7 +82,6 @@ page 5138680 "BET FN Colour Position Matrix"
                 }
                 field("3."; Rec."3.")
                 {
-                    ToolTip = 'Specifies the 3.';
                     Editable = Editable3_G;
                     Style = Strong;
                     StyleExpr = Emphasize3_G;
@@ -107,7 +100,6 @@ page 5138680 "BET FN Colour Position Matrix"
                 }
                 field("4."; Rec."4.")
                 {
-                    ToolTip = 'Specifies the 4.';
                     Editable = Editable4_G;
                     Style = Strong;
                     StyleExpr = Emphasize4_G;
@@ -126,7 +118,6 @@ page 5138680 "BET FN Colour Position Matrix"
                 }
                 field("5."; Rec."5.")
                 {
-                    ToolTip = 'Specifies the 5.';
                     Editable = Editable5_G;
                     Style = Strong;
                     StyleExpr = Emphasize5_G;
@@ -145,7 +136,6 @@ page 5138680 "BET FN Colour Position Matrix"
                 }
                 field("6."; Rec."6.")
                 {
-                    ToolTip = 'Specifies the 6.';
                     Editable = Editable6_G;
                     Style = Strong;
                     StyleExpr = Emphasize6_G;
@@ -164,7 +154,6 @@ page 5138680 "BET FN Colour Position Matrix"
                 }
                 field("7."; Rec."7.")
                 {
-                    ToolTip = 'Specifies the 7.';
                     Editable = Editable7_G;
                     Style = Strong;
                     StyleExpr = Emphasize7_G;
@@ -183,7 +172,6 @@ page 5138680 "BET FN Colour Position Matrix"
                 }
                 field("8."; Rec."8.")
                 {
-                    ToolTip = 'Specifies the 8.';
                     Editable = Editable8_G;
                     Style = Strong;
                     StyleExpr = Emphasize8_G;
@@ -202,7 +190,6 @@ page 5138680 "BET FN Colour Position Matrix"
                 }
                 field("9."; Rec."9.")
                 {
-                    ToolTip = 'Specifies the 9.';
                     Editable = Editable9_G;
                     Style = Strong;
                     StyleExpr = Emphasize9_G;
@@ -221,7 +208,6 @@ page 5138680 "BET FN Colour Position Matrix"
                 }
                 field("10."; Rec."10.")
                 {
-                    ToolTip = 'Specifies the 10.';
                     Editable = Editable10_G;
                     Style = Strong;
                     StyleExpr = Emphasize10_G;

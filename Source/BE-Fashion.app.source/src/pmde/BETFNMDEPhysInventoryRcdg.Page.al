@@ -69,13 +69,11 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
             field("Phys. Inventory Order No."; Rec."Phys. Inventory Order No.")
             {
                 Caption = 'Order No.';
-                ToolTip = 'Specifies the current inventory order number.';
                 Editable = false;
             }
             field("Phys. Inventory Recording No."; Rec."Phys. Inventory Recording No.")
             {
                 Caption = 'Recording No.';
-                ToolTip = 'Specifies the current recording no.';
                 Editable = false;
             }
             field("Item No."; Rec."Item No.")

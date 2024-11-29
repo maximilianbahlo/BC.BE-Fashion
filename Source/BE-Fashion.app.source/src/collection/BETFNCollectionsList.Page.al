@@ -23,35 +23,27 @@ page 5138724 "BET FN Collections List"
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Season; Rec.Season)
                 {
-                    ToolTip = 'Specifies the Season.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                 }
                 field(Producer; Rec.Producer)
                 {
-                    ToolTip = 'Specifies the Producer.';
                 }
                 field("Producer Name"; Rec."Producer Name")
                 {
-                    ToolTip = 'Specifies the Producer Name.';
                 }
                 field(Theme; Rec.Theme)
                 {
-                    ToolTip = 'Specifies the Theme.';
                 }
                 field("Theme Description"; Rec."Theme Description")
                 {
-                    ToolTip = 'Specifies the Theme Description.';
                 }
             }
         }

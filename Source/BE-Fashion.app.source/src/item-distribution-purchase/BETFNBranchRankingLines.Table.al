@@ -20,11 +20,12 @@ table 5079278 "BET FN Branch Ranking Lines"
         {
             Caption = 'Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Location Code.';
         }
         field(3; Ranking; Decimal)
         {
             Caption = 'Ranking';
-
+            ToolTip = 'Specifies the Ranking.';
             trigger OnValidate()
             begin
                 CalculatePercent();
@@ -35,25 +36,30 @@ table 5079278 "BET FN Branch Ranking Lines"
             Caption = 'Share %';
             DecimalPlaces = 5 : 5;
             Editable = false;
+            ToolTip = 'Specifies the Share %.';
         }
         field(5; "Creation Date"; Date)
         {
             Caption = 'Creation Date';
+            ToolTip = 'Specifies the Creation Date.';
         }
         field(6; Category; Option)
         {
             Caption = 'Category';
             OptionCaption = ' ,F,A,B,L,E,D';
             OptionMembers = " ",F,A,B,L,E,D;
+            ToolTip = 'Specifies the Category.';
         }
         field(7; "Direct Shipment"; Boolean)
         {
             Caption = 'Direct Shipment';
             Description = 'Feld für die Verteilung';
+            ToolTip = 'Specifies if Direct Shipment is used.';
         }
         field(8; "Last Document No."; Code[20])
         {
             Caption = 'Last Document No.';
+            ToolTip = 'Specifies the Last Document No.';
         }
         field(9; Name; Text[100])
         {
@@ -62,10 +68,12 @@ table 5079278 "BET FN Branch Ranking Lines"
             Caption = 'Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Name.';
         }
         field(11; Sequence; Integer)
         {
             Caption = 'Sequence';
+            ToolTip = 'Specifies the Sequence.';
         }
         field(100; "Location Active"; Boolean)
         {
@@ -75,6 +83,7 @@ table 5079278 "BET FN Branch Ranking Lines"
             Description = 'MTH 29.06.15';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies if the location is active.';
         }
     }
 

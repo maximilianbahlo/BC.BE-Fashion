@@ -20,16 +20,13 @@ page 5079210 "BET FN Item Category Size Runs"
                 ShowCaption = false;
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ToolTip = 'Specifies the Item Category Code.';
                     Visible = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field("Description Size Run"; Rec."Description Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run Description.';
                     Caption = 'Description Size Run';
                 }
             }

@@ -17,13 +17,14 @@ table 5079217 "BET FN Vendor Colours Assigned"
             Caption = 'Item No.';
             NotBlank = true;
             TableRelation = Item."No.";
+            ToolTip = 'Specifies the Item No.';
         }
         field(2; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
             NotBlank = true;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Colour Code.';
             trigger OnValidate()
             var
                 ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -37,6 +38,7 @@ table 5079217 "BET FN Vendor Colours Assigned"
             Caption = 'Vendor No.';
             NotBlank = true;
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Vendor No.';
         }
         field(4; "Vendor Colour Code"; Code[35])
         {
@@ -46,7 +48,7 @@ table 5079217 "BET FN Vendor Colours Assigned"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the Vendor Colour Code.';
             trigger OnValidate()
             var
                 VendorColour_LT: Record "BET FN Vendor Colour";
@@ -58,16 +60,19 @@ table 5079217 "BET FN Vendor Colours Assigned"
         field(5; "Vendor Colour Description"; Text[50])
         {
             Caption = 'Vendor Colour Description';
+            ToolTip = 'Specifies the Vendor Colour Description.';
         }
         field(6; "Colour Description"; Text[50])
         {
             Caption = 'Colour Description';
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(7; "Statistic Colour Code"; Code[10])
         {
             Caption = 'Statistic Colour Code';
             Editable = false;
             TableRelation = "BET FN Statistic Colour";
+            ToolTip = 'Specifies the Statistic Colour Code.';
         }
     }
 

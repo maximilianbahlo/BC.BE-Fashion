@@ -17,16 +17,19 @@ table 5079277 "BET FN Branch Ranking"
         field(1; "Code"; Code[10])
         {
             Caption = 'Code';
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "Purchaser Code"; Code[20])
         {
             Caption = 'Purchaser Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
+            ToolTip = 'Specifies the Purchaser Code.';
         }
         field(4; "No. of Branches"; Integer)
         {
@@ -35,6 +38,7 @@ table 5079277 "BET FN Branch Ranking"
             Caption = 'Nos. Branches';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Branches.';
         }
     }
 

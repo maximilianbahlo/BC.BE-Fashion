@@ -23,7 +23,6 @@ page 5079220 "BET FN EAN Card"
                 Caption = 'General';
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                     Importance = Promoted;
 
                     trigger OnAssistEdit()
@@ -34,30 +33,24 @@ page 5079220 "BET FN EAN Card"
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     Importance = Promoted;
                 }
                 field("EAN Type"; Rec."EAN Type")
                 {
-                    ToolTip = 'Specifies the EAN Type.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                     Importance = Promoted;
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ToolTip = 'Specifies the Vendor Name.';
                     Editable = false;
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.")
                 {
-                    ToolTip = 'Specifies the Vendor Item No.';
                     Caption = 'Vendor Item No.';
                     Visible = false;
                     Enabled = false;
@@ -67,16 +60,13 @@ page 5079220 "BET FN EAN Card"
                 }
                 field("Vendor Item No. 50"; Rec."Vendor Item No. 50")
                 {
-                    ToolTip = 'Specifies the Vendor Item No.';
                     Caption = 'Vendor Item No.';
                 }
                 field(Season; Rec.Season)
                 {
-                    ToolTip = 'Specifies the Season.';
                 }
                 field("Lot Code"; Rec."Lot Code")
                 {
-                    ToolTip = 'Specifies the Lot Code.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
@@ -85,19 +75,15 @@ page 5079220 "BET FN EAN Card"
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ToolTip = 'Specifies the Colour Code.';
                 }
                 field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
-                    ToolTip = 'Specifies the Statistic Colour Code.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
             }
             group("Order")
@@ -108,32 +94,25 @@ page 5079220 "BET FN EAN Card"
                     ShowCaption = false;
                     field("Lead Time Calculation"; Rec."Lead Time Calculation")
                     {
-                        ToolTip = 'Specifies the Lead Time Calculation.';
                         Importance = Promoted;
                     }
                     field("Vendor Colour"; Rec."Vendor Colour")
                     {
-                        ToolTip = 'Specifies the Vendor Colour.';
                     }
                     field("Vendor Colour Desription"; Rec."Vendor Colour Desription")
                     {
-                        ToolTip = 'Specifies the Description of the Vendor Colour.';
                     }
                     field("Vendor Size Run"; Rec."Vendor Size Run")
                     {
-                        ToolTip = 'Specifies the Vendor Size Run.';
                     }
                     field("Vendor Size"; Rec."Vendor Size")
                     {
-                        ToolTip = 'Specifies the Vendor Size.';
                     }
                     field("Currency Code"; Rec."Currency Code")
                     {
-                        ToolTip = 'Specifies the Currency Code.';
                     }
                     field("Unit Cost (LCY)"; Rec."Unit Cost (LCY)")
                     {
-                        ToolTip = 'Specifies the Unit Cost (LCY).';
                         Visible = false;
                         Enabled = false;
                         ObsoleteState = Pending;
@@ -143,7 +122,6 @@ page 5079220 "BET FN EAN Card"
                     }
                     field("Gross Sales Price (LCY)"; Rec."Gross Sales Price (LCY)")
                     {
-                        ToolTip = 'Specifies the Gross Sales Price (LCY).';
                         Visible = false;
                         Enabled = false;
                         ObsoleteState = Pending;
@@ -156,33 +134,26 @@ page 5079220 "BET FN EAN Card"
                     ShowCaption = false;
                     field("First Possible Order Date"; Rec."First Possible Order Date")
                     {
-                        ToolTip = 'Specifies the First Possible Order Date.';
                         Importance = Promoted;
                     }
                     field("Last Possible Order Date"; Rec."Last Possible Order Date")
                     {
-                        ToolTip = 'Specifies the Last Possible Order Date.';
                         Importance = Promoted;
                     }
                     field("Earliest Shipment Date"; Rec."Earliest Shipment Date")
                     {
-                        ToolTip = 'Specifies the Earliest Shipment Date.';
                     }
                     field("Latest Shipment Date"; Rec."Latest Shipment Date")
                     {
-                        ToolTip = 'Specifies the Latest Shipment Date.';
                     }
                     field(Inventory; Rec.Inventory)
                     {
-                        ToolTip = 'Specifies the Inventory.';
                     }
                     field("Sales (Qty.)"; Rec."Sales (Qty.)")
                     {
-                        ToolTip = 'Specifies the quantity of sales.';
                     }
                     field("Purchases (Qty.)"; Rec."Purchases (Qty.)")
                     {
-                        ToolTip = 'Specifies the quantity of purchases.';
                     }
                 }
             }

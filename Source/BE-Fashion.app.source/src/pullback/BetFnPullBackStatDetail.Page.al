@@ -17,82 +17,63 @@ page 5594108 "BET FN Pull Back Stat. Detail"
                 field(DocumentNo; Rec."Document No.")
                 {
                     Visible = false;
-                    ToolTip = 'Specifies the Document No..';
                 }
                 field(FromLocationCode; Rec."From Location Code")
                 {
-                    ToolTip = 'Specifies the From Location Code.';
                 }
                 field(FromLocationName; Rec."From Location Name")
                 {
-                    ToolTip = 'Specifies the From Location Name.';
                 }
                 field(ToLocationCode; Rec."To Location Code")
                 {
-                    ToolTip = 'Specifies the To Location Code.';
                 }
                 field(ToLocationName; Rec."To Location Name")
                 {
-                    ToolTip = 'Specifies the To Location Name.';
                 }
                 field(QuantityCalculated; Rec."Quantity Calculated")
                 {
-                    ToolTip = 'Specifies the Quantity Calculated.';
                 }
                 field(RequestCreatedUser; Rec."Request Created User")
                 {
-                    ToolTip = 'Specifies the Request Created User.';
                 }
                 field(RequestCreatedDate; Rec."Request Created Date")
                 {
-                    ToolTip = 'Specifies the Request Created Date.';
                 }
                 field(RequestCreatedTime; Rec."Request Created Time")
                 {
                     Visible = false;
-                    ToolTip = 'Specifies the Request Created Time.';
                 }
                 field(RequestlistPrinted; Rec."Requestlist Printed")
                 {
-                    ToolTip = 'Specifies the Requestlist Printed.';
                 }
                 field(ScanStarted; Rec."Scan Started")
                 {
-                    ToolTip = 'Specifies the Scan Started.';
                 }
                 field(ScanStartedFromUser; Rec."Scan Started from User")
                 {
-                    ToolTip = 'Specifies the Scan Started from User.';
                 }
                 field(ScanStartedDate; Rec."Scan Started Date")
                 {
-                    ToolTip = 'Specifies the Scan Started Date.';
                 }
                 field(ScanStartedTime; Rec."Scan Started Time")
                 {
                     Visible = false;
-                    ToolTip = 'Specifies the Scan Started Time.';
                 }
                 field(ScanFinished; Rec."Scan Finished")
                 {
-                    ToolTip = 'Specifies the Scan Finished.';
                 }
                 field(ScanFinishedFromUser; Rec."Scan Finished from User")
                 {
-                    ToolTip = 'Specifies the Scan Finished from User.';
                 }
                 field(ScanFinishedDate; Rec."Scan Finished Date")
                 {
-                    ToolTip = 'Specifies the Scan Finished Date.';
                 }
                 field(ScanFinishedTime; Rec."Scan Finished Time")
                 {
                     Visible = false;
-                    ToolTip = 'Specifies the Scan Finished Time.';
                 }
                 field(DocumentFinished; Rec."Document Finished")
                 {
-                    ToolTip = 'Specifies the Document Finished.';
                 }
             }
         }

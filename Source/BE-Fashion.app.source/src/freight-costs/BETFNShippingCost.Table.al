@@ -16,6 +16,7 @@ table 5079268 "BET FN Shipping Cost"
             Caption = 'Type of Calculation';
             OptionCaption = 'Weight,Volume,No. of Shipping Units';
             OptionMembers = Weight,Volume,"No. of Shipping Units";
+            ToolTip = 'Specifies the Type of Calculation.';
         }
         field(2; "Shipping Agent Code"; Code[20])
         {
@@ -24,17 +25,19 @@ table 5079268 "BET FN Shipping Cost"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Shipping Agent Code.';
         }
         field(3; "Shipping Agent Service Code"; Code[10])
         {
             Caption = 'Shipping Agent Service Code';
             TableRelation = "Shipping Agent Services".Code where("Shipping Agent Code" = field("Shipping Agent Code"));
+            ToolTip = 'Specifies the Shipping Agent Service Code.';
         }
         field(4; "Shipping Unit"; Code[10])
         {
             Caption = 'Shipping Unit';
             TableRelation = "BET FN Shipping Unit";
-
+            ToolTip = 'Specifies the Shipping Unit.';
             trigger OnValidate()
             begin
                 TestField("Type of Calculation", "Type of Calculation"::"No. of Shipping Units");
@@ -44,25 +47,30 @@ table 5079268 "BET FN Shipping Cost"
         {
             Caption = 'Country Code';
             TableRelation = "Country/Region";
+            ToolTip = 'Specifies the Country Code.';
         }
         field(6; "Currency Code"; Code[10])
         {
             Caption = 'Currency Code';
             TableRelation = Currency;
+            ToolTip = 'Specifies the Currency Code.';
         }
         field(7; "Weightto/Volumeto/No.ofShUnit"; Decimal)
         {
             Caption = 'Weight to / Volume to / To No. of Shipping Unit;ENU=Weight to (kg)';
             DecimalPlaces = 1 : 1;
+            ToolTip = 'Specifies the Weightto/Volumeto/No.ofShUnit.';
         }
         field(8; Costs; Decimal)
         {
             Caption = 'Costs';
             DecimalPlaces = 2 : 2;
+            ToolTip = 'Specifies the Costs.';
         }
         field(20; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(21; "Cash on Delivery"; Decimal)
         {
@@ -74,6 +82,7 @@ table 5079268 "BET FN Shipping Cost"
             Caption = 'Inland/Abroad';
             OptionCaption = 'Inland,Abroad';
             OptionMembers = Inland,Abroad;
+            ToolTip = 'Specifies the Inland/Abroad.';
         }
         field(23; "Shipping Agent Name"; Text[50])
         {
@@ -83,6 +92,7 @@ table 5079268 "BET FN Shipping Cost"
             Description = 'FF';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Shipping Agent Name.';
         }
     }
 

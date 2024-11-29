@@ -15,41 +15,48 @@ table 5407651 "BET FN Purchase Order Split Ln"
         {
             Caption = 'Document No.';
             TableRelation = "BET FN Purchase Order Spt Hdr";
+            ToolTip = 'Specifies the Document No.';
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            ToolTip = 'Specifies the Line No.';
         }
         field(3; "Line Type"; Option)
         {
             Caption = 'Line Type';
             OptionCaption = 'Possible Quantity for Split Order,Outst. Quantity in Source Purchase Order,Quantity for Split Order,----------';
             OptionMembers = "Possible Quantity for Split Order","Outst. Quantity in Source Purchase Order","Quantity for Split Order",Separator;
+            ToolTip = 'Specifies the Line Type.';
         }
         field(4; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(5; Colour; Code[35])
         {
             Caption = 'Colour Code';
             Description = 'BEDAV USC 20.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(6; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(8; "Expected Receipt Date"; Date)
         {
             Caption = 'Expected Receipt Date';
+            ToolTip = 'Specifies the Expected Receipt Date.';
         }
         field(9; "Planned Shipment Date"; Date)
         {
             Caption = 'Planned Shipment Date';
-
+            ToolTip = 'Specifies the Planned Shipment Date.';
             trigger OnValidate()
             begin
                 if ("Planned Shipment Date" <> 0D) then
@@ -72,6 +79,7 @@ table 5407651 "BET FN Purchase Order Split Ln"
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Description.';
         }
         field(14; "Colour Description"; Text[50])
         {
@@ -81,10 +89,12 @@ table 5407651 "BET FN Purchase Order Split Ln"
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(15; "Realized Shipment Date"; Date)
         {
             Caption = 'Realized Shipment Date';
+            ToolTip = 'Specifies the Realized Shipment Date.';
         }
         field(16; "Source Document No."; Code[20])
         {

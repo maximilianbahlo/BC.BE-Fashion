@@ -17,10 +17,12 @@ table 5079450 "BET FN IN PRICAT Header"
         {
             Caption = 'No.';
             Editable = false;
+            ToolTip = 'Specifies the No.';
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "No. Series"; Code[20])
         {
@@ -32,6 +34,7 @@ table 5079450 "BET FN IN PRICAT Header"
         field(4; "Has Error"; Boolean)
         {
             Caption = 'Has Error';
+            ToolTip = 'Specifies if the document has an error.';
         }
         field(5; "Error Text"; Text[250])
         {
@@ -42,41 +45,50 @@ table 5079450 "BET FN IN PRICAT Header"
             Caption = 'Error Text';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Error Text.';
         }
         field(10; "Import Date"; Date)
         {
             Caption = 'Import Date';
+            ToolTip = 'Specifies the Import Date.';
         }
         field(13; "File Name"; Text[2048])
         {
             Caption = 'File Name';
+            ToolTip = 'Specifies the File Name.';
         }
         field(15; "Import Time"; Time)
         {
             Caption = 'Import Time';
+            ToolTip = 'Specifies the Import Time.';
         }
         field(16; "Event No."; Code[20])
         {
             Caption = 'Event No.';
             TableRelation = "BET FN EDI Event Journal"."Event No.";
+            ToolTip = 'Specifies the Event No.';
         }
         field(1001; "Record Key"; Text[6])
         {
             Caption = 'Record Key';
             Description = '#BTEPRI';
+            ToolTip = 'Specifies the Record Key.';
         }
         field(1002; "Message Name"; Text[6])
         {
             Caption = 'Message Name';
             Description = 'PRICAT';
+            ToolTip = 'Specifies the Message Name.';
         }
         field(1003; "ID Receiver"; Text[35])
         {
             Caption = 'ID Receiver';
+            ToolTip = 'Specifies the Receiver ID.';
         }
         field(1004; "ID Sender"; Text[35])
         {
             Caption = 'ID Sender';
+            ToolTip = 'Specifies the Sender ID.';
         }
         field(1005; "Document created"; Boolean)
         {
@@ -94,6 +106,7 @@ table 5079450 "BET FN IN PRICAT Header"
             Caption = 'GLN Participant Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the GLN Participant Name.';
         }
         field(5407702; "Receiver Name"; Text[100])
         {
@@ -102,6 +115,7 @@ table 5079450 "BET FN IN PRICAT Header"
             Caption = 'Receiver Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Receiver Name.';
         }
         field(5407703; "Vendor No."; Code[20])
         {
@@ -110,6 +124,7 @@ table 5079450 "BET FN IN PRICAT Header"
             Caption = 'Vendor No.';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Vendor No.';
         }
     }
 

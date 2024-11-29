@@ -14,6 +14,7 @@ table 5594117 "BET FN Restacking Inbound"
         {
             Caption = 'Document No.';
             TableRelation = "BET FN Restacking Header";
+            ToolTip = 'Specifies the Document No..';
         }
         field(2; "Line No."; Integer)
         {
@@ -25,24 +26,27 @@ table 5594117 "BET FN Restacking Inbound"
             Caption = 'From Location Code';
             NotBlank = true;
             TableRelation = Location.Code;
+            ToolTip = 'Specifies the From Location Code.';
         }
         field(15; "To-Location Code"; Code[10])
         {
             Caption = 'To Location Code';
             NotBlank = true;
             TableRelation = Location.Code;
+            ToolTip = 'Specifies the To Location Code.';
         }
         field(20; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item."No.";
             Editable = false;
+            ToolTip = 'Specifies the Item No..';
         }
         field(21; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
             Editable = false;
-
+            ToolTip = 'Specifies the Item No. 2.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;
@@ -76,18 +80,21 @@ table 5594117 "BET FN Restacking Inbound"
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Description.';
         }
         field(31; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
             Editable = false;
+            ToolTip = 'Specifies the value of the Size Run Code field.';
         }
         field(32; Colour; Code[35])
         {
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             Editable = false;
+            ToolTip = 'Specifies the Colour Code.';
         }
         field(33; "Colour Description"; Text[100])
         {
@@ -96,18 +103,21 @@ table 5594117 "BET FN Restacking Inbound"
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(34; Size; Code[10])
         {
             Caption = 'Size';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
             Editable = false;
+            ToolTip = 'Specifies the value of the Size field.';
         }
         field(35; "Variant Code"; Code[10])
         {
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
             Caption = 'Variant Code';
             Editable = false;
+            ToolTip = 'Specifies the value of the Variant Code field.';
         }
         field(36; Indentation; Integer)
         {
@@ -120,7 +130,7 @@ table 5594117 "BET FN Restacking Inbound"
             BlankZero = true;
             Caption = 'Quantity';
             DecimalPlaces = 0 : 2;
-
+            ToolTip = 'Specifies the Quantity.';
             trigger OnValidate()
             begin
                 if CurrFieldNo <> 0 then
@@ -136,6 +146,7 @@ table 5594117 "BET FN Restacking Inbound"
             Caption = 'Quantity (calc.)';
             DecimalPlaces = 0 : 2;
             Editable = false;
+            ToolTip = 'Specifies the Quantity (calc.).';
         }
         field(52; "From-Location Name"; Text[100])
         {
@@ -143,6 +154,7 @@ table 5594117 "BET FN Restacking Inbound"
             Caption = 'From-Location Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the From-Location Name.';
         }
         field(53; "From-Location Address"; Text[100])
         {
@@ -150,6 +162,7 @@ table 5594117 "BET FN Restacking Inbound"
             Caption = 'From-Location Address';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the From-Location Address.';
         }
         field(54; "From-Location City"; Text[100])
         {
@@ -157,6 +170,7 @@ table 5594117 "BET FN Restacking Inbound"
             Caption = 'From-Location City';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the From-Location City.';
         }
         field(62; "To-Location Name"; Text[100])
         {
@@ -164,6 +178,7 @@ table 5594117 "BET FN Restacking Inbound"
             Caption = 'To-Location Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the To-Location Name.';
         }
         field(63; "To-Location Address"; Text[100])
         {
@@ -171,6 +186,7 @@ table 5594117 "BET FN Restacking Inbound"
             Caption = 'To-Location Address';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the To-Location Address.';
         }
         field(64; "To-Location City"; Text[100])
         {
@@ -178,16 +194,18 @@ table 5594117 "BET FN Restacking Inbound"
             Caption = 'To-Location City';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the To-Location City.';
         }
         field(100; Comment; Text[250])
         {
             Caption = 'Comment';
+            ToolTip = 'Specifies the Comment.';
         }
         field(101; "Add. To-Location Code"; Code[10])
         {
             Caption = 'Additional To-Location Code';
             TableRelation = "BET FN Restacking To-Loc."."To-Location Code" where("Document No." = field("Document No."));
-
+            ToolTip = 'Specifies the Additional To-Location Code.';
             trigger OnValidate()
             var
                 RestackingInboundQuantity_LT: Record "BET FN Restacking Inbound";
@@ -229,6 +247,7 @@ table 5594117 "BET FN Restacking Inbound"
             Caption = 'Split Qty. for No. of Location';
             FieldClass = FlowField;
             Editable = false;
+            ToolTip = 'Specifies the Split Qty. for No. of Location.';
         }
         field(109; "Modified manually"; Boolean)
         {
@@ -238,7 +257,7 @@ table 5594117 "BET FN Restacking Inbound"
         field(110; "To Ignore"; Boolean)
         {
             Caption = 'To Ignore';
-
+            ToolTip = 'Specifies the To Ignore.';
             trigger OnValidate()
             var
                 DiffSplitCount_L: Integer;
@@ -270,6 +289,7 @@ table 5594117 "BET FN Restacking Inbound"
             Caption = 'Item Category';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Category.';
         }
         field(112; "Sales Rate Colour To-Loc."; Decimal)
         {
@@ -277,6 +297,7 @@ table 5594117 "BET FN Restacking Inbound"
             Caption = 'Sales Rate Colour To-Loc.';
             DecimalPlaces = 2 : 2;
             Editable = false;
+            ToolTip = 'Specifies the Sales Rate Colour To-Loc..';
         }
     }
 

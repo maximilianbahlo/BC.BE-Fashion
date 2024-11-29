@@ -39,15 +39,12 @@ page 5407706 "BET FN MDE Scans"
                 }
                 field("Unit of Measure Code"; Rec."Unit of Measure Code")
                 {
-                    ToolTip = 'Specifies the current Unit of Measure of Item Number.';
                 }
                 field("Serial No."; Rec."Serial No.")
                 {
-                    ToolTip = 'Specifies the current Serial Number of Item Number.';
                 }
                 field("Lot No."; Rec."Lot No.")
                 {
-                    ToolTip = 'Specifies the current Lot No. of Item Number.';
                 }
             }
         }

@@ -30,24 +30,19 @@ page 5407780 "BET FN IN INVRPT Archive"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ToolTip = 'Specifies the No.';
                     }
                     field("Version No."; Rec."Version No.")
                     {
-                        ToolTip = 'Specifies the Version No.';
                     }
                     field(Description; Rec.Description)
                     {
-                        ToolTip = 'Specifies the Description.';
                     }
                     field("Has Error"; Rec."Has Error")
                     {
-                        ToolTip = 'Specifies if the document has an error.';
                         Editable = false;
                     }
                     field("Error Text"; Rec."Error Text")
                     {
-                        ToolTip = 'Specifies the Error Text.';
                     }
                 }
                 group(Control5079203)
@@ -55,19 +50,15 @@ page 5407780 "BET FN IN INVRPT Archive"
                     ShowCaption = false;
                     field("Manual Archived"; Rec."Manual Archived")
                     {
-                        ToolTip = 'Specifies if the document was manually archived.';
                     }
                     field("Time Archived"; Rec."Time Archived")
                     {
-                        ToolTip = 'Specifies the Archive Time.';
                     }
                     field("Date Archived"; Rec."Date Archived")
                     {
-                        ToolTip = 'Specifies the Archive Date.';
                     }
                     field("Archived By"; Rec."Archived By")
                     {
-                        ToolTip = 'Specifies the user that has archived the document.';
                     }
                 }
                 group(Control5079201)
@@ -75,17 +66,14 @@ page 5407780 "BET FN IN INVRPT Archive"
                     ShowCaption = false;
                     field("Document created"; Rec."Document created")
                     {
-                        ToolTip = 'Specifies if the Document has been created.';
                         Editable = false;
                     }
                     field("Document Creation Date"; Rec."Document Creation Date")
                     {
-                        ToolTip = 'Specifies the Document Creation Date.';
                         Editable = false;
                     }
                     field("Document Creation Time"; Rec."Document Creation Time")
                     {
-                        ToolTip = 'Specifies the Document Creation Time.';
                         Editable = false;
                     }
                 }
@@ -94,31 +82,25 @@ page 5407780 "BET FN IN INVRPT Archive"
                     ShowCaption = false;
                     field("Record Key"; Rec."Record Key")
                     {
-                        ToolTip = 'Specifies the Record Key.';
                         Editable = false;
                     }
                     field("Message Name"; Rec."Message Name")
                     {
-                        ToolTip = 'Specifies the Message Name.';
                         Editable = false;
                     }
                     field("Message Version"; Rec."Message Version")
                     {
-                        ToolTip = 'Specifies the Message Version.';
                         Editable = false;
                     }
                     field("Message Release"; Rec."Message Release")
                     {
-                        ToolTip = 'Specifies the Message Release.';
                         Editable = false;
                     }
                     field("ID Receiver"; Rec."ID Receiver")
                     {
-                        ToolTip = 'Specifies the Receiver ID.';
                     }
                     field("ID Sender"; Rec."ID Sender")
                     {
-                        ToolTip = 'Specifies the Sender ID.';
                     }
                 }
             }
@@ -132,77 +114,60 @@ page 5407780 "BET FN IN INVRPT Archive"
                 Caption = 'Header Data';
                 field("Record Key 2"; Rec."Record Key 2")
                 {
-                    ToolTip = 'Specifies the Record Key 2.';
                     Editable = false;
                 }
                 field("Inventory Report No."; Rec."Inventory Report No.")
                 {
-                    ToolTip = 'Specifies the Inventory Report No.';
                 }
                 field("Document Date"; Rec."Document Date")
                 {
-                    ToolTip = 'Specifies the Document Date.';
                 }
                 field("Inventory Report Date"; Rec."Inventory Report Date")
                 {
-                    ToolTip = 'Specifies the Inventory Report Date.';
                 }
                 field("Start Date"; Rec."Start Date")
                 {
-                    ToolTip = 'Specifies the Start Date.';
                     Visible = false;
                 }
                 field("End Date"; Rec."End Date")
                 {
-                    ToolTip = 'Specifies the End Date.';
                     Visible = false;
                 }
                 field("GLN Seller"; Rec."GLN Seller")
                 {
-                    ToolTip = 'Specifies the GLN Seller.';
                 }
                 field("GLN Supplier"; Rec."GLN Supplier")
                 {
-                    ToolTip = 'Specifies the GLN Supplier.';
                     Visible = false;
                 }
                 field("GLN Reporter"; Rec."GLN Reporter")
                 {
-                    ToolTip = 'Specifies the GLN Reporter.';
                 }
                 field("Purchasing Department"; Rec."Purchasing Department")
                 {
-                    ToolTip = 'Specifies the Purchasing Department.';
                     Visible = false;
                 }
                 field("GLN Location"; Rec."GLN Location")
                 {
-                    ToolTip = 'Specifies the GLN Location.';
                 }
                 field("Report Document Type"; Rec."Report Document Type")
                 {
-                    ToolTip = 'Specifies the Report Document Type.';
                 }
                 field("GLN Sender Location"; Rec."GLN Sender Location")
                 {
-                    ToolTip = 'Specifies the GLN Sender Location.';
                 }
                 field("GLN Receiver Location"; Rec."GLN Receiver Location")
                 {
-                    ToolTip = 'Specifies the GLN Receiver Location.';
                 }
                 field("Transfer Date"; Rec."Transfer Date")
                 {
-                    ToolTip = 'Specifies the Transfer Date.';
                 }
                 field("Department of Branch Inv. Rep."; Rec."Department of Branch Inv. Rep.")
                 {
-                    ToolTip = 'Specifies the Department of Branch Inv. Rep.';
                     Visible = false;
                 }
                 field("Department of Receiving Branch"; Rec."Department of Receiving Branch")
                 {
-                    ToolTip = 'Specifies the Department of Receiving Branch.';
                     Visible = false;
                 }
             }
@@ -211,47 +176,36 @@ page 5407780 "BET FN IN INVRPT Archive"
                 Caption = 'Internal Fields';
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ToolTip = 'Specifies the EDI Partner Code.';
                 }
                 field("Document Date (internal)"; Rec."Document Date (internal)")
                 {
-                    ToolTip = 'Specifies the Document Date (internal).';
                 }
                 field("Inventory Report Date (int.)"; Rec."Inventory Report Date (int.)")
                 {
-                    ToolTip = 'Specifies the Inventory Report Date (internal).';
                 }
                 field("Sell-to Customer No."; Rec."Sell-to Customer No.")
                 {
-                    ToolTip = 'Specifies the Sell-to Customer No.';
                 }
                 field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                 {
-                    ToolTip = 'Specifies the Bill-to Customer No.';
                 }
                 field("Currency Code (internal)"; Rec."Currency Code (internal)")
                 {
-                    ToolTip = 'Specifies the Currency Code (internal).';
                 }
                 field("Location Code (internal)"; Rec."Location Code (internal)")
                 {
-                    ToolTip = 'Specifies the Location Code (internal).';
                 }
                 field("Transfer-From Loc. Code (int.)"; Rec."Transfer-From Loc. Code (int.)")
                 {
-                    ToolTip = 'Specifies the Transfer-From Loc. Code (internal).';
                 }
                 field("Transfer-To Loc. Code (int.)"; Rec."Transfer-To Loc. Code (int.)")
                 {
-                    ToolTip = 'Specifies the Transfer-To Loc. Code (internal).';
                 }
                 field("Transfer Date (internal)"; Rec."Transfer Date (internal)")
                 {
-                    ToolTip = 'Specifies the Transfer Date (internal).';
                 }
                 field("New Posting Date"; Rec."New Posting Date")
                 {
-                    ToolTip = 'Specifies the New Posting Date.';
                 }
             }
             group(Processing)
@@ -259,63 +213,48 @@ page 5407780 "BET FN IN INVRPT Archive"
                 Caption = 'Processing';
                 field("Process Inventory"; Rec."Process Inventory")
                 {
-                    ToolTip = 'Specifies the Process Inventory.';
                 }
                 field("Transit Location Code Branch"; Rec."Transit Location Code Branch")
                 {
-                    ToolTip = 'Specifies the Transit Location Code Branch.';
                 }
                 field("Transit Location Code Central"; Rec."Transit Location Code Central")
                 {
-                    ToolTip = 'Specifies the Transit Location Code Central.';
                 }
                 field("Multiple INVRPTs allowed"; Rec."Multiple INVRPTs allowed")
                 {
-                    ToolTip = 'Specifies the Multiple INVRPTs allowed.';
                 }
                 field("Allow Lines without Phys. Inv"; Rec."Allow Lines without Phys. Inv")
                 {
-                    ToolTip = 'Specifies the Allow Lines without Phys. Inv.';
                 }
                 field("Process Transfer"; Rec."Process Transfer")
                 {
-                    ToolTip = 'Specifies the Process Transfer.';
                 }
                 field("Process Transit Transfer"; Rec."Process Transit Transfer")
                 {
-                    ToolTip = 'Specifies the Process Transit Transfer.';
                 }
                 field("Process Inventory Correction"; Rec."Process Inventory Correction")
                 {
-                    ToolTip = 'Specifies the Process Inventory Correction.';
                 }
                 field("Process Returned Quantity"; Rec."Process Returned Quantity")
                 {
-                    ToolTip = 'Specifies the Process Returned Quantity.';
                 }
                 field("Process Inventory Withdraw"; Rec."Process Inventory Withdraw")
                 {
-                    ToolTip = 'Specifies the Process Inventory Withdraw.';
                 }
                 field("Post INVRPT Correction as Sale"; Rec."Post INVRPT Correction as Sale")
                 {
-                    ToolTip = 'Specifies the Post INVRPT Correction as Sale.';
                 }
                 field("Post INVRPT Returned Qty Imm."; Rec."Post INVRPT Returned Qty Imm.")
                 {
-                    ToolTip = 'Specifies the Post INVRPT Returned Qty Imm.';
                 }
                 field("Post INVRPT Inventory Imm."; Rec."Post INVRPT Inventory Imm.")
                 {
-                    ToolTip = 'Specifies the Post INVRPT Inventory Imm.';
                 }
                 field("Return Order Mandatory"; Rec."Return Order Mandatory")
                 {
-                    ToolTip = 'Specifies if a return order is mandatory.';
                 }
                 field("Return Order for Invt. Withdr."; Rec."Return Order for Invt. Withdr.")
                 {
-                    ToolTip = 'Specifies the Return Order for Invt. Withdr.';
                 }
             }
             group("File Information")
@@ -324,22 +263,18 @@ page 5407780 "BET FN IN INVRPT Archive"
                 Editable = false;
                 field("File Name"; Rec."File Name")
                 {
-                    ToolTip = 'Specifies the File Name.';
                     Editable = false;
                 }
                 field("Import Date"; Rec."Import Date")
                 {
-                    ToolTip = 'Specifies the Import Date.';
                     Editable = false;
                 }
                 field("Import Time"; Rec."Import Time")
                 {
-                    ToolTip = 'Specifies the Import Time.';
                     Editable = false;
                 }
                 field("Event No."; Rec."Event No.")
                 {
-                    ToolTip = 'Specifies the Event No.';
                     Editable = false;
                 }
             }

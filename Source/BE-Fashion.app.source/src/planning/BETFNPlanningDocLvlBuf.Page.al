@@ -21,34 +21,28 @@ page 5138646 "BET FN Planning Doc Lvl Buf"
                 ShowCaption = false;
                 field("Planning Document No."; Rec."Planning Document No.")
                 {
-                    ToolTip = 'Specifies the Planning Document No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Planning Document Level"; Rec."Planning Document Level")
                 {
-                    ToolTip = 'Specifies the Planning Document Level.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Index Code"; Rec."Index Code")
                 {
-                    ToolTip = 'Specifies the Index Code.';
                     Editable = false;
                 }
                 field("Index Description"; Rec."Index Description")
                 {
-                    ToolTip = 'Specifies the Index Description.';
                     Editable = false;
                 }
                 field(Active; Rec.Active)
                 {
-                    ToolTip = 'Specifies the Active.';
                     Editable = false;
                 }
                 field(Dummy; Rec.Dummy)
                 {
-                    ToolTip = 'Specifies the Dummy.';
                     Editable = false;
                 }
             }

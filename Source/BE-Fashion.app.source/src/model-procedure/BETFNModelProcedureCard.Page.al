@@ -20,7 +20,6 @@ page 5138687 "BET FN Model Procedure Card"
                 Caption = 'General';
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     Editable = false;
                 }
                 field("FashItem_GT.Description"; FashItem_GT.Description)
@@ -35,39 +34,30 @@ page 5138687 "BET FN Model Procedure Card"
                 }
                 field("Task Code"; Rec."Task Code")
                 {
-                    ToolTip = 'Specifies the Task Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ToolTip = 'Specifies the Description 2.';
                 }
                 field("Preparation Date"; Rec."Preparation Date")
                 {
-                    ToolTip = 'Specifies the Preparation Date.';
                 }
                 field(Responsibility; Rec.Responsibility)
                 {
-                    ToolTip = 'Specifies the Responsibility.';
                 }
                 field("Due Date"; Rec."Due Date")
                 {
-                    ToolTip = 'Specifies the Due Date.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                 }
                 field("Document Type"; Rec."Document Type")
                 {
-                    ToolTip = 'Specifies the Document Type.';
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the Document No.';
                     AssistEdit = true;
 
                     trigger OnAssistEdit()
@@ -78,19 +68,15 @@ page 5138687 "BET FN Model Procedure Card"
                 }
                 field("Sample Type"; Rec."Sample Type")
                 {
-                    ToolTip = 'Specifies the Sample Type.';
                 }
                 field("Kind of receiver"; Rec."Kind of receiver")
                 {
-                    ToolTip = 'Specifies the Kind of receiver.';
                 }
                 field(Receiver; Rec.Receiver)
                 {
-                    ToolTip = 'Specifies the Receiver.';
                 }
                 field("Receiver Name"; Rec."Receiver Name")
                 {
-                    ToolTip = 'Specifies the Receiver Name.';
                 }
             }
             group(Input)
@@ -114,17 +100,14 @@ page 5138687 "BET FN Model Procedure Card"
                 }
                 field(Var1; Rec."Variant Code")
                 {
-                    ToolTip = 'Specifies the Variant Code.';
                     Editable = Var1Editable;
                 }
                 field(Var2; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                     Editable = Var2Editable;
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ToolTip = 'Specifies the Quantity.';
                     Caption = 'Qty. per Variant';
                     DecimalPlaces = 0 : 3;
                 }
@@ -136,12 +119,10 @@ page 5138687 "BET FN Model Procedure Card"
                 }
                 field(Var3; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                     Editable = Var3Editable;
                 }
                 field(Var4; Rec.Size)
                 {
-                    ToolTip = 'Specifies the Size.';
                     Caption = 'Size Code';
                     Editable = Var4Editable;
                 }

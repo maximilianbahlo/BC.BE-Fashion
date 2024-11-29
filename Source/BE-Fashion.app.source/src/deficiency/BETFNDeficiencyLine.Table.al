@@ -32,11 +32,12 @@ table 5594091 "BET FN Deficiency Line"
         {
             Caption = 'Description';
             Editable = false;
+            ToolTip = 'Specifies the Description.';
         }
         field(6; Fault; Boolean)
         {
             Caption = 'Fault';
-
+            ToolTip = 'Specifies the Fault.';
             trigger OnValidate()
             begin
                 TestStatusOpen();
@@ -51,7 +52,7 @@ table 5594091 "BET FN Deficiency Line"
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
-
+            ToolTip = 'Specifies the Quantity.';
             trigger OnValidate()
             begin
                 TestStatusOpen();
@@ -62,7 +63,7 @@ table 5594091 "BET FN Deficiency Line"
         {
             Caption = 'Unit Price (LCY)';
             Editable = false;
-
+            ToolTip = 'Specifies the Unit Price (LCY).';
             trigger OnValidate()
             begin
                 UpdateAmount();
@@ -76,11 +77,13 @@ table 5594091 "BET FN Deficiency Line"
         {
             Caption = 'Amount (LCY)';
             Editable = false;
+            ToolTip = 'Specifies the Amount (LCY).';
         }
         field(12; "Description 2"; Text[80])
         {
             Caption = 'Description 2';
             Editable = false;
+            ToolTip = 'Specifies the Description 2.';
         }
     }
 

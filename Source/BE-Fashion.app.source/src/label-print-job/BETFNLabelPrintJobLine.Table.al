@@ -17,6 +17,7 @@ table 5079321 "BET FN Label Print Job Line"
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            ToolTip = 'Specifies the Line No.';
         }
         field(3; "Source Type"; Integer)
         {
@@ -42,7 +43,7 @@ table 5079321 "BET FN Label Print Job Line"
         {
             Caption = 'Item No.';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the number of the item a label has to be printed.';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -62,7 +63,7 @@ table 5079321 "BET FN Label Print Job Line"
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the variant of the item on the line.';
             trigger OnValidate()
             begin
                 CheckItemTrackingLinesExist(Rec, FieldCaption("Variant Code"));
@@ -79,7 +80,7 @@ table 5079321 "BET FN Label Print Job Line"
         {
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the colour of the item on the line.';
             trigger OnValidate()
             begin
                 BETFNLabelPrintJobMgt.VerifyFashionAttributes(Rec, FieldNo(Colour));
@@ -89,7 +90,7 @@ table 5079321 "BET FN Label Print Job Line"
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the size run of the item on the line.';
             trigger OnValidate()
             begin
                 BETFNLabelPrintJobMgt.VerifyFashionAttributes(Rec, FieldNo("Size Run"));
@@ -99,7 +100,7 @@ table 5079321 "BET FN Label Print Job Line"
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
-
+            ToolTip = 'Specifies the size of the item on the line.';
             trigger OnValidate()
             begin
                 BETFNLabelPrintJobMgt.VerifyFashionAttributes(Rec, FieldNo(Size));
@@ -108,6 +109,7 @@ table 5079321 "BET FN Label Print Job Line"
         field(13; "Print Size"; Code[10])
         {
             Caption = 'Print Size';
+            ToolTip = 'Specifies the print description of the size that will be printed on the label.';
         }
         field(14; Status; Option)
         {
@@ -119,7 +121,7 @@ table 5079321 "BET FN Label Print Job Line"
         {
             Caption = 'Location Code';
             TableRelation = Location;
-
+            ToolTip = 'Specifies the code of the location where the items exists.';
             trigger OnValidate()
             begin
                 if "Location Code" <> xRec."Location Code" then begin
@@ -132,7 +134,7 @@ table 5079321 "BET FN Label Print Job Line"
         {
             Caption = 'Zone Code';
             TableRelation = Zone.Code where("Location Code" = field("Location Code"));
-
+            ToolTip = 'Specifies the zone in which the item exists.';
             trigger OnValidate()
             begin
                 if "Zone Code" <> xRec."Zone Code" then
@@ -143,6 +145,7 @@ table 5079321 "BET FN Label Print Job Line"
         {
             Caption = 'Bin Code';
             TableRelation = Bin.Code where("Location Code" = field("Location Code"));
+            ToolTip = 'Specifies the bin in which the item exists.';
         }
         field(18; Quantity; Decimal)
         {
@@ -150,11 +153,13 @@ table 5079321 "BET FN Label Print Job Line"
             Caption = 'Quantity';
             DecimalPlaces = 0 : 0;
             MinValue = 0;
+            ToolTip = 'Specifies the number of labels that should be printed.';
         }
         field(19; "Unit Price"; Decimal)
         {
             Caption = 'Unit Price';
             DecimalPlaces = 2 : 2;
+            ToolTip = 'Specifies the price for one unit on the line that will be printed on the label.';
         }
         field(20; "Label Price (LCY)"; Decimal)
         {
@@ -162,25 +167,29 @@ table 5079321 "BET FN Label Print Job Line"
             BlankZero = true;
             Caption = 'Label Price (LCY)';
             DecimalPlaces = 2 : 2;
+            ToolTip = 'Specifies the label price for one unit on the line that will be printed on the label.';
         }
         field(21; "Currency Code"; Code[10])
         {
             Caption = 'Currency Code';
             TableRelation = Currency;
+            ToolTip = 'Specifies the code for the currency of the sales price.';
         }
         field(22; "Item Description"; Text[100])
         {
             Caption = 'Item Description';
+            ToolTip = 'Specifies the description of the item in the line.';
         }
         field(23; "Colour Description"; Text[50])
         {
             Caption = 'Colour Description';
+            ToolTip = 'Specifies the description of the colour in the line.';
         }
         field(24; EAN; Code[20])
         {
             Caption = 'EAN';
             TableRelation = "BET FN EAN";
-
+            ToolTip = 'Specifies the EAN';
             trigger OnValidate()
             var
                 EAN: Record "BET FN EAN";

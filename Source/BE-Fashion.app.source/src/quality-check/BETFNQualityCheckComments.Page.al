@@ -22,11 +22,9 @@ page 5232680 "BET FN Quality Check Comments"
                 ShowCaption = false;
                 field(Date; Rec.Date)
                 {
-                    ToolTip = 'Specifies the Date.';
                 }
                 field(Comment; Rec.Comment)
                 {
-                    ToolTip = 'Specifies the Comment.';
                 }
             }
         }

@@ -11,7 +11,6 @@ pageextension 5079392 "BET FN Purchase Inv Subp Ext" extends "Purch. Invoice Sub
             field("BET FN No 2"; Rec."BET FN No 2")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the No. 2.';
             }
         }
 
@@ -20,32 +19,26 @@ pageextension 5079392 "BET FN Purchase Inv Subp Ext" extends "Purch. Invoice Sub
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Colour Description.';
             }
             field("BET FN Statistic Colour Code"; Rec."BET FN Statistic Colour Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Statistic Colour Code.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size.';
             }
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the EAN Code.';
             }
         }
 
@@ -54,7 +47,6 @@ pageextension 5079392 "BET FN Purchase Inv Subp Ext" extends "Purch. Invoice Sub
             field("BET FN Component Price LCY"; Rec."BET FN Component Price LCY")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Component Price (LCY).';
             }
             field("BET FN Overhead Rate"; Rec."Overhead Rate")
             {

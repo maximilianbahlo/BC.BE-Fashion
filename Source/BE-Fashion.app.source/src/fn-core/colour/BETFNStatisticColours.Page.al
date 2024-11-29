@@ -21,31 +21,24 @@ page 5079219 "BET FN Statistic Colours"
             {
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Picture; Rec.Picture)
                 {
-                    ToolTip = 'Specifies the Picture.';
                 }
                 field("RGB Value"; Rec."RGB Value")
                 {
-                    ToolTip = 'Specifies the RGB-Value.';
                 }
                 field("RGB Value (Red)"; Rec."RGB Value (Red)")
                 {
-                    ToolTip = 'Specifies the RGB-Value (Red).';
                 }
                 field("RGB Value (Green)"; Rec."RGB Value (Green)")
                 {
-                    ToolTip = 'Specifies the RGB-Value (Green).';
                 }
                 field("RGB Value (Blue)"; Rec."RGB Value (Blue)")
                 {
-                    ToolTip = 'Specifies the RGB-Value (Blue).';
                 }
             }
         }

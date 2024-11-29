@@ -27,157 +27,119 @@ page 5407779 "BET FN IN SLSRPT Archive List"
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field("Version No."; Rec."Version No.")
                 {
-                    ToolTip = 'Specifies the Version No.';
                 }
                 field("Has Error"; Rec."Has Error")
                 {
-                    ToolTip = 'Specifies if the document has an error.';
                 }
                 field("Error Text"; Rec."Error Text")
                 {
-                    ToolTip = 'Specifies the Error Text.';
                 }
                 field("Document created"; Rec."Document created")
                 {
-                    ToolTip = 'Specifies if the Document has been created.';
                 }
                 field("Document Type"; Rec."Document Type")
                 {
-                    ToolTip = 'Specifies the Document Type.';
                     Visible = false;
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the Document No.';
                 }
                 field("Document Creation Date"; Rec."Document Creation Date")
                 {
-                    ToolTip = 'Specifies the Document Creation Date.';
                 }
                 field("Document Creation Time"; Rec."Document Creation Time")
                 {
-                    ToolTip = 'Specifies the Document Creation Time.';
                 }
                 field("Manual Archived"; Rec."Manual Archived")
                 {
-                    ToolTip = 'Specifies if the document was manually archived.';
                 }
                 field("Time Archived"; Rec."Time Archived")
                 {
-                    ToolTip = 'Specifies the Archive Time.';
                 }
                 field("Date Archived"; Rec."Date Archived")
                 {
-                    ToolTip = 'Specifies the Archive Date.';
                 }
                 field("Archived By"; Rec."Archived By")
                 {
-                    ToolTip = 'Specifies the user that has archived the document.';
                 }
                 field("Import Date"; Rec."Import Date")
                 {
-                    ToolTip = 'Specifies the Import Date.';
                 }
                 field("Import Time"; Rec."Import Time")
                 {
-                    ToolTip = 'Specifies the Import Time.';
                 }
                 field("File Name"; Rec."File Name")
                 {
-                    ToolTip = 'Specifies the File Name.';
                 }
                 field("Event No."; Rec."Event No.")
                 {
-                    ToolTip = 'Specifies the Event No.';
                 }
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ToolTip = 'Specifies the EDI Partner Code.';
                 }
                 field("Document Date (internal)"; Rec."Document Date (internal)")
                 {
-                    ToolTip = 'Specifies the Document Date (internal).';
                 }
                 field("Sales Period Beginning (int.)"; Rec."Sales Period Beginning (int.)")
                 {
-                    ToolTip = 'Specifies the Sales Period Beginning (internal).';
                 }
                 field("Sales Period End (internal)"; Rec."Sales Period End (internal)")
                 {
-                    ToolTip = 'Specifies the Sales Period End (internal).';
                 }
                 field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                 {
-                    ToolTip = 'Specifies the Bill-to Customer No.';
                 }
                 field("Currency Code (internal)"; Rec."Currency Code (internal)")
                 {
-                    ToolTip = 'Specifies the Currency Code (internal).';
                 }
                 field("Record Key"; Rec."Record Key")
                 {
-                    ToolTip = 'Specifies the Record Key.';
                 }
                 field("Message Name"; Rec."Message Name")
                 {
-                    ToolTip = 'Specifies the Message Name.';
                 }
                 field("Message Version"; Rec."Message Version")
                 {
-                    ToolTip = 'Specifies the Message Version.';
                 }
                 field("Message Release"; Rec."Message Release")
                 {
-                    ToolTip = 'Specifies the Message Release.';
                 }
                 field("ID Receiver"; Rec."ID Receiver")
                 {
-                    ToolTip = 'Specifies the Receiver ID.';
                 }
                 field("ID Sender"; Rec."ID Sender")
                 {
-                    ToolTip = 'Specifies the Sender ID.';
                 }
                 field("Record Key 2"; Rec."Record Key 2")
                 {
-                    ToolTip = 'Specifies the Record Key 2.';
                 }
                 field("Salesreport No."; Rec."Salesreport No.")
                 {
-                    ToolTip = 'Specifies the Salesreport No.';
                 }
                 field("Document Date"; Rec."Document Date")
                 {
-                    ToolTip = 'Specifies the Document Date.';
                 }
                 field("Sales Period Beginning"; Rec."Sales Period Beginning")
                 {
-                    ToolTip = 'Specifies the Sales Period Beginning.';
                 }
                 field("Sales Period End"; Rec."Sales Period End")
                 {
-                    ToolTip = 'Specifies the Sales Period End.';
                 }
                 field("GLN Sender/Seller"; Rec."GLN Sender/Seller")
                 {
-                    ToolTip = 'Specifies the GLN Sender/Seller.';
                 }
                 field("GLN Receiver/Supplier"; Rec."GLN Receiver/Supplier")
                 {
-                    ToolTip = 'Specifies the GLN Receiver/Supplier.';
                     Visible = false;
                 }
                 field("Currency Code"; Rec."Currency Code")
                 {
-                    ToolTip = 'Specifies the Currency Code.';
                 }
                 field("Purchasing Department"; Rec."Purchasing Department")
                 {
-                    ToolTip = 'Specifies the Purchasing Department.';
                     Visible = false;
                 }
             }

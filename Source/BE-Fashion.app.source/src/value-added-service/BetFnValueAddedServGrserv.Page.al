@@ -23,8 +23,6 @@ page 5594073 "BET FN Value Added Serv.GrServ"
             {
                 field(ValueAddedServiceCode; Rec."Value Added Service Code")
                 {
-                    ToolTip = 'Specifies the Value Added Service Code.';
-
                     trigger OnValidate()
                     begin
                         CurrPage.Update();
@@ -32,15 +30,12 @@ page 5594073 "BET FN Value Added Serv.GrServ"
                 }
                 field(VASDescription; Rec."VAS Description")
                 {
-                    ToolTip = 'Specifies the VAS Description.';
                 }
                 field(VASAppliesTo; Rec."VAS Applies-To")
                 {
-                    ToolTip = 'Specifies the VAS Applies-To.';
                 }
                 field(Sequence; Rec.Sequence)
                 {
-                    ToolTip = 'Specifies the Sequence.';
                 }
             }
         }

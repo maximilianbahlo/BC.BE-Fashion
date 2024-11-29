@@ -23,50 +23,40 @@ page 5407661 "BET FN Posted Logistic Cor"
             {
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                     Importance = Promoted;
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                     Importance = Promoted;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                     Importance = Promoted;
                 }
                 field("Entry Type"; Rec."Entry Type")
                 {
-                    ToolTip = 'Specifies the Entry Type.';
                 }
                 field("Document Date"; Rec."Document Date")
                 {
-                    ToolTip = 'Specifies the Document Date.';
                     Importance = Additional;
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
-                    ToolTip = 'Specifies the Posting Date.';
                     Importance = Promoted;
                 }
                 field("Reason Code"; Rec."Reason Code")
                 {
-                    ToolTip = 'Specifies the Reason Code.';
                 }
                 field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
                 {
-                    ToolTip = 'Specifies the Shortcut Dimension 1 Code.';
                     Importance = Additional;
                 }
                 field("Shortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
                 {
-                    ToolTip = 'Specifies the Shortcut Dimension 2 Code.';
                     Importance = Additional;
                 }
                 field("Gen. Bus. Posting Group"; Rec."Gen. Bus. Posting Group")
                 {
-                    ToolTip = 'Specifies the General Business Posting Group.';
                     Importance = Additional;
                 }
             }
@@ -83,12 +73,10 @@ page 5407661 "BET FN Posted Logistic Cor"
                     Caption = 'Values';
                     field("Qty. Positive Adjustment"; Rec."Qty. Positive Adjustment")
                     {
-                        ToolTip = 'Specifies the positive adjustment quantity.';
                         Importance = Promoted;
                     }
                     field("Qty. Negative Adjustment"; Rec."Qty. Negative Adjustment")
                     {
-                        ToolTip = 'Specifies the negative adjustment quantity .';
                         Importance = Promoted;
                     }
                 }
@@ -101,7 +89,6 @@ page 5407661 "BET FN Posted Logistic Cor"
                     ObsoleteTag = '23.1';
                     field("Created by User"; Rec."Created by User")
                     {
-                        ToolTip = 'Specifies the creating User.';
                         Editable = false;
                         Visible = false;
                         Enabled = false;
@@ -111,7 +98,6 @@ page 5407661 "BET FN Posted Logistic Cor"
                     }
                     field("Creation Date"; Rec."Creation Date")
                     {
-                        ToolTip = 'Specifies the Creation Date.';
                         Editable = false;
                         Visible = false;
                         Enabled = false;
@@ -121,7 +107,6 @@ page 5407661 "BET FN Posted Logistic Cor"
                     }
                     field("Creation Time"; Rec."Creation Time")
                     {
-                        ToolTip = 'Specifies the Creation Time.';
                         Editable = false;
                         Visible = false;
                         Enabled = false;
@@ -135,15 +120,12 @@ page 5407661 "BET FN Posted Logistic Cor"
                     Caption = 'Posted';
                     field("Posted by User"; Rec."Posted by User")
                     {
-                        ToolTip = 'Specifies the posting user.';
                     }
                     field("Posted Date"; Rec."Posted Date")
                     {
-                        ToolTip = 'Specifies the Posting Date.';
                     }
                     field("Posted Time"; Rec."Posted Time")
                     {
-                        ToolTip = 'Specifies the Posting Time.';
                     }
                 }
             }

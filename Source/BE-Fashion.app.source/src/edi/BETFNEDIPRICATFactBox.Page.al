@@ -16,27 +16,21 @@ page 5407761 "BET FN EDI PRICAT FactBox"
         {
             field("Item Category (internal)"; Rec."Item Category (internal)")
             {
-                ToolTip = 'Specifies the Item Category (internal).';
             }
             field("Size Run (internal)"; Rec."Size Run (internal)")
             {
-                ToolTip = 'Specifies the Size Run (internal).';
             }
             field("Size (internal)"; Rec."Size (internal)")
             {
-                ToolTip = 'Specifies the Size (internal).';
             }
             field("Colour (internal)"; Rec."Colour (internal)")
             {
-                ToolTip = 'Specifies the Colour (internal).';
             }
             field("Brand (internal)"; Rec."Brand (internal)")
             {
-                ToolTip = 'Specifies the Brand (internal).';
             }
             field("Season (internal)"; Rec."Season (internal)")
             {
-                ToolTip = 'Specifies the Season (internal).';
             }
         }
     }

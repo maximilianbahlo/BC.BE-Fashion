@@ -17,10 +17,12 @@ table 5079408 "BET FN Location Group"
         {
             Caption = 'Code';
             NotBlank = true;
+            ToolTip = 'Specifies the location group code.';
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the description of the location group.';
         }
         field(3; "No. of Locations assigned"; Integer)
         {
@@ -31,6 +33,7 @@ table 5079408 "BET FN Location Group"
             Description = 'BEDAV USC 14.07.14';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of assigned locations.';
         }
     }
 

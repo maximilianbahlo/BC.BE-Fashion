@@ -16,32 +16,26 @@ page 5581079 "BET FN Whse. Rcpt. Fr. Lists"
             {
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the number of the document.';
                 }
 
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the no. of the vendor that sent the packages.';
                 }
 
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ToolTip = 'Specifies the name of the vendor that sent the packages.';
                 }
 
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the status of the document.';
                 }
 
                 field("Created Date"; Rec."Created Date")
                 {
-                    ToolTip = 'Specifies the date the document was created.';
                 }
 
                 field("Finished Date"; Rec."Finished Date")
                 {
-                    ToolTip = 'Specifies the date the document was finished.';
                 }
             }
         }

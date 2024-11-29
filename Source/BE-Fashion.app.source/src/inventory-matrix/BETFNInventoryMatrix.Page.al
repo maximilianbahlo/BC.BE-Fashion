@@ -518,7 +518,6 @@ page 5079316 "BET FN Inventory Matrix"
                         field("Start Date Keep in Stock Qty."; Rec."Start Date Keep in Stock Qty.")
                         {
                             Caption = 'Start Date Keep in Stock Qty.';
-                            ToolTip = 'Specifies the start date to be saved for the keep in stock qty. Only the qty with this specific start date will be saved later.';
                             ShowMandatory = true;
 
                             trigger OnValidate()
@@ -530,8 +529,6 @@ page 5079316 "BET FN Inventory Matrix"
                         field("End Date Keep in Stock Qty."; Rec."Ending Date Keep in Stock Qty.")
                         {
                             Caption = 'End Date Keep in Stock Qty.';
-                            ToolTip = 'Specifies the end date to be saved for the keep in stock qty. If specified only the Qty with this specific end date will be saved later.';
-
                             trigger OnValidate()
                             begin
                                 CurrPage.Update(false);

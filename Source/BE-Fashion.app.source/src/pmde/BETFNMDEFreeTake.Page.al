@@ -74,8 +74,6 @@ page 5407677 "BET FN MDE Free Take"
                 Caption = 'Quantity';
                 DecimalPlaces = 0 : 2;
                 Editable = false;
-                ToolTip = 'Specifies the quantity for recording. Start with quantity = 1.';
-
                 trigger OnAssistEdit()
                 begin
                     SetScanFactor();
@@ -90,13 +88,11 @@ page 5407677 "BET FN MDE Free Take"
             {
                 Caption = 'Last Scan (Bin | Quantity | EAN)';
                 Editable = false;
-                ToolTip = 'Specifies the last scan value.';
             }
             field(LastItem; TempBETFNMDEProcess."Last Item Description Scanned")
             {
                 Caption = 'Last Item';
                 Editable = false;
-                ToolTip = 'Specifies the last scan value.';
             }
         }
     }

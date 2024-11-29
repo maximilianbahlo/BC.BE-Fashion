@@ -19,23 +19,18 @@ page 5079286 "BET FN Stock Shlf Prot Ln"
                 ShowCaption = false;
                 field("Shelf/Bin No."; Rec."Shelf/Bin No.")
                 {
-                    ToolTip = 'Specifies the Shelf/Bin No.';
                 }
                 field(Entries; Rec.Entries)
                 {
-                    ToolTip = 'Specifies the Entries.';
                 }
                 field("Entries (incorrect)"; Rec."Entries (incorrect)")
                 {
-                    ToolTip = 'Specifies the Entries (incorrect).';
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ToolTip = 'Specifies the Quantity.';
                 }
                 field("Quantity (incorrect)"; Rec."Quantity (incorrect)")
                 {
-                    ToolTip = 'Specifies the Quantity (incorrect).';
                 }
             }
         }

@@ -36,21 +36,24 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         {
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Quantity.';
         }
         field(21; Amount; Decimal)
         {
             Caption = 'Amount';
+            ToolTip = 'Specifies the Amount.';
         }
         field(22; "Amount incl. VAT"; Decimal)
         {
             Caption = 'Amount incl. VAT';
+            ToolTip = 'Specifies the Amount incl. VAT.';
         }
         field(100; "Source Doc. Type"; Option)
         {
             Caption = 'Source Doc. Type';
             OptionCaption = 'Purch. Invoice,Purch. Cr. Memo,Sales Invoice,Sales Cr. Memo,Purch. Order,Sales Order';
             OptionMembers = "Purch. Invoice","Purch. Cr. Memo","Sales Invoice","Sales Cr. Memo","Purch. Order","Sales Order";
-
+            ToolTip = 'Specifies the Doc. Type.';
             trigger OnValidate()
             begin
                 if "Source Doc. Type" <> xRec."Source Doc. Type" then
@@ -73,6 +76,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
             else
             if ("Source Doc. Type" = const("Purch. Order")) "Purchase Header"."No." where("Document Type" = const(Order));
             ValidateTableRelation = true;
+            ToolTip = 'Specifies the Doc. No..';
         }
         field(102; "Location Code"; Code[10])
         {
@@ -111,40 +115,49 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         {
             Caption = 'Total Quantity Item';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Item.';
         }
         field(201; "Total Amt. Item"; Decimal)
         {
             Caption = 'Total Amount Item';
+            ToolTip = 'Specifies the Total Amount Item.';
         }
         field(202; "Total Amt. VAT Item"; Decimal)
         {
             Caption = 'Total Amount incl. VAT Item';
+            ToolTip = 'Specifies the Total Amount incl. VAT Item.';
         }
         field(210; "Total Qty. other"; Decimal)
         {
             Caption = 'Total Quantity other';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Other.';
         }
         field(211; "Total Amt. other"; Decimal)
         {
             Caption = 'Total Amount other';
+            ToolTip = 'Specifies the Total Amount other.';
         }
         field(212; "Total Amt. VAT other"; Decimal)
         {
             Caption = 'Total Amount incl. VAT other';
+            ToolTip = 'Specifies the Total Amount incl. VAT other.';
         }
         field(220; "Total Qty. Doc."; Decimal)
         {
             Caption = 'Total Quantity Document';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Total Document.';
         }
         field(221; "Total Amt. Doc."; Decimal)
         {
             Caption = 'Total Amount Document';
+            ToolTip = 'Specifies the Total Amount Document.';
         }
         field(222; "Total Amt. VAT Doc."; Decimal)
         {
             Caption = 'Total Amount incl. VAT Document';
+            ToolTip = 'Specifies the Total Amount incl. VAT Document.';
         }
         field(1002; Indentation; Integer)
         {
@@ -153,6 +166,7 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         field(1003; Leveltext; Text[100])
         {
             Caption = 'Level';
+            ToolTip = 'Specifies the Level.';
         }
     }
 

@@ -23,19 +23,15 @@ page 5138679 "BET FN Colour Position"
                 ShowCaption = false;
                 field("Colour Position"; Rec."Colour Position")
                 {
-                    ToolTip = 'Specifies the Colour Position.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Material; Rec.Material)
                 {
-                    ToolTip = 'Specifies the Material.';
                 }
                 field("No. of Textlines"; Rec."No. of Textlines")
                 {
-                    ToolTip = 'Specifies the number of Textlines.';
                 }
             }
         }

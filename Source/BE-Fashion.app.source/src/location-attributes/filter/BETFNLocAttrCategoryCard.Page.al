@@ -28,12 +28,9 @@ page 5079408 "BET FN Loc Attr Category Card"
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies a description of the location category.';
                 }
                 field("Parent Category"; Rec."Parent Category")
                 {
-                    ToolTip = 'Specifies the location category that this location category belongs to. Location attributes that are assigned to a parent location category also apply to the child location category.';
-
                     trigger OnValidate()
                     begin
                         if (Rec.Code <> '') and (Rec."Parent Category" <> xRec."Parent Category") then

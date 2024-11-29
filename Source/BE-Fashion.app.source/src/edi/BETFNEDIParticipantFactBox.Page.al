@@ -18,27 +18,21 @@ page 5407760 "BET FN EDI Participant FactBox"
             {
                 field(GLN; Rec.GLN)
                 {
-                    ToolTip = 'Specifies the GLN.';
                 }
                 field("Source No."; Rec."Source No.")
                 {
-                    ToolTip = 'Specifies the Source No.';
                 }
                 field("Source Type"; Rec."Source Type")
                 {
-                    ToolTip = 'Specifies the Source Type.';
                 }
                 field("Source No. 2"; Rec."Source No. 2")
                 {
-                    ToolTip = 'Specifies the Source No. 2.';
                 }
                 field("Source Name"; Rec."Source Name")
                 {
-                    ToolTip = 'Specifies the Source Name.';
                 }
                 field("Source Name 2"; Rec."Source Name 2")
                 {
-                    ToolTip = 'Specifies the Source Name 2.';
                 }
             }
             group("Ungemappte Informationen")

@@ -14,10 +14,12 @@ table 5407708 "BET FN Export Schedule"
         field(1; "Code"; Code[10])
         {
             Caption = 'Code';
+            ToolTip = 'Specifies the Code.';
         }
         field(3; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(6; Recurrence; Option)
         {
@@ -25,55 +27,68 @@ table 5407708 "BET FN Export Schedule"
             InitValue = Week;
             OptionCaption = 'Day,Week,Monthly First,Year';
             OptionMembers = Day,Week,"Monthly First",Year;
+            ToolTip = 'Specifies the Recurrence.';
         }
         field(7; "Export on Mondays"; Boolean)
         {
             Caption = 'Export on Mondays';
             InitValue = true;
+            ToolTip = 'Specifies if the Export is active on Mondays.';
         }
         field(8; "Export on Tuesdays"; Boolean)
         {
             Caption = 'Export on Tuesdays';
+            ToolTip = 'Specifies if the Export is active on Tuesdays.';
         }
         field(9; "Export on Wednesdays"; Boolean)
         {
             Caption = 'Export on Wednesdays';
+            ToolTip = 'Specifies if the Export is active on Wednesdays.';
         }
         field(10; "Export on Thursdays"; Boolean)
         {
             Caption = 'Export on Thursdays';
+            ToolTip = 'Specifies if the Export is active on Thursdays.';
         }
         field(11; "Export on Fridays"; Boolean)
         {
             Caption = 'Export on Fridays';
+            ToolTip = 'Specifies if the Export is active on Fridays.';
         }
         field(12; "Export on Saturdays"; Boolean)
         {
             Caption = 'Export on Saturdays';
+            ToolTip = 'Specifies if the Export is active on Saturdays.';
         }
         field(13; "Export on Sundays"; Boolean)
         {
             Caption = 'Export on Sundays';
+            ToolTip = 'Specifies if the Export is active on Sundays.';
         }
         field(14; "Earliest Export Date"; Date)
         {
             Caption = 'Earliest Export Date';
+            ToolTip = 'Specifies if the earliest export date.';
         }
         field(15; "Last Export Date"; Date)
         {
             Caption = 'Last Export Date';
+            ToolTip = 'Specifies the last export date.';
         }
         field(16; "Use for OUT SLSRPT"; Boolean)
         {
             Caption = 'OUT SLSRPT';
+            ToolTip = 'Specifies if used for OUT SLSRPT.';
         }
         field(17; "Use for OUT INVRPT"; Boolean)
         {
             Caption = 'OUT INVRPT';
+            ToolTip = 'Specifies if used for OUT INVRPT.';
         }
         field(18; "Use for INVRPT Full Export"; Boolean)
         {
             Caption = 'Use for INVRPT Full Export';
+            ToolTip = 'Specifies the value of the Use for INVRPT Full Export field.';
         }
     }
 

@@ -47,13 +47,14 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the outstanding quantity of the sales order.';
         }
         field(5079205; "BET FN Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             var
                 WhseShptLineFunctions_LC: Codeunit "BET FN Warehouse Shpt Ln Funcs";
@@ -66,7 +67,7 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             var
                 SizesAss_LT: Record "BET FN Sizes Assigned";
@@ -87,7 +88,7 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
                 ColAss_LT: Record "BET FN Colours Assigned";
@@ -111,6 +112,7 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
                                             "Colour Code" = field("BET FN Colour"),
                                             "Size Run" = field("BET FN Size Run"),
                                             Size = field("BET FN Size"));
+            ToolTip = 'Specifies the EAN Code.';
         }
         field(5079224; "BET FN Item Category Code"; Code[20])
         {
@@ -131,12 +133,14 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Editable = false;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(5079228; "BET FN Size Sequence"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Size Sequence';
             Editable = false;
+            ToolTip = 'Specifies the Size Sequence.';
         }
         field(5079229; "BET FN Comment"; Boolean)
         {
@@ -155,6 +159,7 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             BlankZero = true;
             Caption = 'Unit Price';
             Editable = false;
+            ToolTip = 'Specifies the Unit Price.';
         }
         field(5079231; "BET FN Line Discount Pctg"; Decimal)
         {
@@ -165,6 +170,7 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             Editable = false;
             MaxValue = 100;
             MinValue = 0;
+            ToolTip = 'Specifies the Line Discount %.';
         }
         field(5079232; "BET FN Amount"; Decimal)
         {
@@ -173,6 +179,7 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             BlankZero = true;
             Caption = 'Amount';
             Editable = false;
+            ToolTip = 'Specifies the Amount.';
         }
         field(5079233; "BET FN Amount LCY"; Decimal)
         {
@@ -181,6 +188,7 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             BlankZero = true;
             Caption = 'Amount (LCY)';
             Editable = false;
+            ToolTip = 'Specifies the Amount (LCY).';
         }
         field(5079234; "BET FN Currency Code"; Code[10])
         {
@@ -201,6 +209,7 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             BlankZero = true;
             Caption = 'Amount Qty. to Ship';
             Editable = false;
+            ToolTip = 'Specifies the Amount of the quantity that will be shipped.';
         }
         field(5079237; "BET FN Amount LCY Qty To Shp"; Decimal)
         {
@@ -209,6 +218,7 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             BlankZero = true;
             Caption = 'Amount (LCY) Qty. to Ship';
             Editable = false;
+            ToolTip = 'Specifies the Amount (LCY) of the quantity that will be shipped.';
         }
         field(5079238; "BET FN Quantity In Package"; Decimal)
         {
@@ -218,6 +228,7 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             Caption = 'Quantity in Package';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the quantity that is already in a package.';
         }
         field(5079239; "BET FN Line Discount Amount"; Decimal)
         {
@@ -225,6 +236,7 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             AutoFormatExpression = "BET FN Currency Code";
             AutoFormatType = 1;
             Caption = 'Line Discount Amount';
+            ToolTip = 'Specifies the Line Discount Amount.';
         }
         field(5079240; "BET FN Line Amount"; Decimal)
         {
@@ -232,6 +244,7 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             AutoFormatExpression = "BET FN Currency Code";
             AutoFormatType = 1;
             Caption = 'Line Amount';
+            ToolTip = 'Specifies the Line Amount.';
         }
         field(5079241; "BET FN Gross Sales Price LCY"; Decimal)
         {
@@ -239,6 +252,7 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             AutoFormatExpression = "BET FN Currency Code";
             AutoFormatType = 2;
             Caption = 'Gross Sales Price (LCY)';
+            ToolTip = 'Specifies the Gross Sales Price (LCY).';
         }
         field(5079242; "BET FN Invoice Discount Amount"; Decimal)
         {
@@ -247,22 +261,26 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             AutoFormatType = 1;
             Caption = 'Inv. Discount Amount';
             Editable = false;
+            ToolTip = 'Specifies the Inv. Discount Amount.';
         }
         field(5079243; "BET FN VAT Clause Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'VAT Clause Code';
             TableRelation = "VAT Clause";
+            ToolTip = 'Specifies the VAT Clause Code.';
         }
         field(5079244; "BET FN Suggested Retail Price"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Suggested Retail Price';
+            ToolTip = 'Specifies the Suggested Retail Price.';
         }
         field(5079245; "BET FN Curr Code Sugd Ret Pr"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Currency Code Suggested Retail Price';
+            ToolTip = 'Specifies the Currency Code of the Suggested Retail Price.';
         }
         field(5079246; "BET FN Customer Price Group"; Code[10])
         {
@@ -270,12 +288,14 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             Caption = 'Customer Price Group';
             Editable = false;
             TableRelation = "Customer Price Group";
+            ToolTip = 'Specifies the Customer Price Group.';
         }
         field(5232650; "BET FN Zone For Picking"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Zone for Picking';
             TableRelation = Zone.Code where("Location Code" = field("Location Code"));
+            ToolTip = 'Specifies the Zone for Picking.';
         }
         field(5232651; "BET FN Assigned User ID"; Code[50])
         {
@@ -287,7 +307,7 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
         {
             DataClassification = CustomerContent;
             Caption = 'Item No. 2';
-
+            ToolTip = 'Specifies the Item No. 2.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;
@@ -304,7 +324,7 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
             Caption = 'Quantity for manual Package';
             DecimalPlaces = 0 : 2;
             MinValue = 0;
-
+            ToolTip = 'Specifies the quantity for a manually created package.';
             trigger OnValidate()
             var
                 ScanMgt_LC: Codeunit "BET FN General Scan Mgt";

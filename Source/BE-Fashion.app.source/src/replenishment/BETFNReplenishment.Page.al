@@ -22,8 +22,6 @@ page 5079363 "BET FN Replenishment"
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
-
                     trigger OnAssistEdit()
                     begin
                         if Rec.AssistEdit(xRec) then
@@ -32,12 +30,9 @@ page 5079363 "BET FN Replenishment"
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Type of Replenishment"; Rec."Type of Replenishment")
                 {
-                    ToolTip = 'Specifies the Type of Replenishment.';
-
                     trigger OnValidate()
                     begin
                         SetFieldsForOrderEditable();
@@ -45,23 +40,18 @@ page 5079363 "BET FN Replenishment"
                 }
                 field("Turnover Time Calc. Formula"; Rec."Turnover Time Calc. Formula")
                 {
-                    ToolTip = 'Specifies the Turnover Time Calculation Formula.';
                 }
                 field("Order Time Calc. Formula"; Rec."Order Time Calc. Formula")
                 {
-                    ToolTip = 'Specifies the Order Time Calculation Formula.';
                 }
                 field("Location Group Filter"; Rec."Location Group Filter")
                 {
-                    ToolTip = 'Specifies the Location Group Filter.';
                 }
                 field("Location Filter"; Rec."Location Filter")
                 {
-                    ToolTip = 'Specifies the Location Filter.';
                 }
                 field("Delete after Processing"; Rec."Delete after Processing")
                 {
-                    ToolTip = 'Specifies if the replenishment lines will be deleted after the documents are created.';
                 }
                 group("New Purchase Order")
                 {
@@ -69,23 +59,18 @@ page 5079363 "BET FN Replenishment"
                     Editable = SetFieldsForOrderEditable_G;
                     field("Purchaser Code"; Rec."Purchaser Code")
                     {
-                        ToolTip = 'Specifies the Purchaser Code.';
                     }
                     field("Order Date"; Rec."Order Date")
                     {
-                        ToolTip = 'Specifies the Order Date.';
                     }
                     field("Expected Receipt Date Order"; Rec."Expected Receipt Date Order")
                     {
-                        ToolTip = 'Specifies the Expected Receipt Date Order.';
                     }
                     field("Purch. Order to Location"; Rec."Purch. Order to Location")
                     {
-                        ToolTip = 'Specifies the Purch. Order to Location.';
                     }
                     field("Create Type of Purchase Order"; Rec."Create Type of Purchase Order")
                     {
-                        ToolTip = 'Specifies the order type of the purchase order.';
                     }
                 }
             }
@@ -98,45 +83,36 @@ page 5079363 "BET FN Replenishment"
                 Caption = 'Information';
                 field("Create Date"; Rec."Create Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                     Editable = false;
                 }
                 field("Create Time"; Rec."Create Time")
                 {
-                    ToolTip = 'Specifies the creation time.';
                     Editable = false;
                 }
                 field("Create from User ID"; Rec."Create from User ID")
                 {
-                    ToolTip = 'Specifies the User ID that has created the document.';
                     Editable = false;
                 }
                 field("Sales Datefilter Text"; Rec."Sales Datefilter Text")
                 {
-                    ToolTip = 'Specifies the Sales Datefilter Text.';
                 }
                 field("Purch. Order Datefilter Text"; Rec."Purch. Order Datefilter Text")
                 {
-                    ToolTip = 'Specifies the Purch. Order Datefilter Text.';
                 }
                 field("Documents Created"; Rec."Documents Created")
                 {
-                    ToolTip = 'Specifies the Documents Created.';
                     Editable = false;
                 }
                 field("Documents Created From User"; Rec."Documents Created From User")
                 {
-                    ToolTip = 'Specifies the Documents Created From User.';
                     Editable = false;
                 }
                 field("Documents Created Date"; Rec."Documents Created Date")
                 {
-                    ToolTip = 'Specifies the Documents Created Date.';
                     Editable = false;
                 }
                 field("Documents Created Time"; Rec."Documents Created Time")
                 {
-                    ToolTip = 'Specifies the Documents Created Time.';
                     Enabled = false;
                 }
             }

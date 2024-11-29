@@ -37,135 +37,111 @@ page 5407715 "BET FN MDE Control Lines"
                 Editable = false;
                 field(Company; Rec.Company)
                 {
-                    ToolTip = 'Specifies the current Company Name.';
                     Visible = false;
                 }
                 field("Picking Type"; Rec."Picking Type")
                 {
                     StyleExpr = TotalStyle_G;
-                    ToolTip = 'Specifies Picking Type. The Value were calculated with the Picking type.';
                 }
                 field("No.of.Whse.Shipments"; Rec."No.of.Whse.Shipments")
                 {
                     StyleExpr = TotalStyle_G;
-                    ToolTip = 'Specifies No Of. Warehouse Shipments in the System.';
                     Visible = IsDocWhsShip_G;
                 }
                 field("Qty.Whse.Shipments"; Rec."Qty.Whse.Shipments")
                 {
-                    ToolTip = 'Specifies Quantity in Warehouse Shipments in the System.';
                     Visible = IsQtyWhsShip_G;
                 }
                 field("No.of.Whse.Shipments(open)"; Rec."No.of.Whse.Shipments(open)")
                 {
                     StyleExpr = TotalStyle_G;
-                    ToolTip = 'Specifies No Of. Warehouse Shipments in Status open in the System.';
                     Visible = IsDocWhsShip_G;
                 }
                 field("Qty.Whse.Shipments(open)"; Rec."Qty.Whse.Shipments(open)")
                 {
-                    ToolTip = 'Specifies Quantity in Warehouse Shipments in Status open in the System.';
                     Visible = IsQtyWhsShip_G;
                 }
                 field("No.of.Whse.Shipments(Released)"; Rec."No.of.Whse.Shipments(Released)")
                 {
                     StyleExpr = TotalStyle_G;
-                    ToolTip = 'Specifies No Of. Warehouse Shipments in Status released in the System.';
                     Visible = IsDocWhsShip_G;
                 }
                 field("Qty.Whse.Shipments(Released)"; Rec."Qty.Whse.Shipments(Released)")
                 {
-                    ToolTip = 'Specifies Quantity in Warehouse Shipments in Status released in the System.';
                     Visible = IsQtyWhsShip_G;
                 }
                 field("No.of.Whse.Shipments(InPick)"; Rec."No.of.Whse.Shipments(InPick)")
                 {
                     StyleExpr = TotalStyle_G;
-                    ToolTip = 'Specifies No Of. Warehouse Shipments in picking in the System.';
                     Visible = IsDocWhsShip_G;
                 }
                 field("Qty.Whse.Shipments(InPick)"; Rec."Qty.Whse.Shipments(InPick)")
                 {
-                    ToolTip = 'Specifies Quantity in Warehouse Shipments in picking in the System.';
                     Visible = IsQtyWhsShip_G;
                 }
                 field("No.of.Whse.Shipments(PickFin)"; Rec."No.of.Whse.Shipments(PickFin)")
                 {
                     StyleExpr = TotalStyle_G;
-                    ToolTip = 'Specifies No Of. Warehouse Shipments in picking is finished in the System.';
                     Visible = IsDocWhsShip_G;
                 }
                 field("Qty.Whse.Shipments(PickFin)"; Rec."Qty.Whse.Shipments(PickFin)")
                 {
-                    ToolTip = 'Specifies Quantity in Warehouse Shipments in picking finished in the System.';
                     Visible = IsQtyWhsShip_G;
                 }
                 field("No of.Whs.Activities"; Rec."No of.Whs.Activities")
                 {
-                    ToolTip = 'Specifies the value of the No of.Whs.Activities field.';
                     StyleExpr = TotalStyle_G;
                     Visible = IsDocWhsActivity_G;
                 }
                 field("Qty.in Whse.Activities"; Rec."Qty.in Whse.Activities")
                 {
-                    ToolTip = 'Specifies the value of the Quantity in Whse.Activities field.';
                     StyleExpr = TotalStyle_G;
                     Visible = IsQtyWhsActivity_G;
                 }
                 field("No of.Whs.Activities(not ass)"; Rec."No of.Whs.Activities(not ass)")
                 {
-                    ToolTip = 'Specifies the value of the No of.Whs.Activities (not assigned) field.';
                     StyleExpr = TotalStyle_G;
                     Visible = IsDocWhsActivity_G;
                 }
                 field("Qty.in Whse.Activities(notass)"; Rec."Qty.in Whse.Activities(notass)")
                 {
-                    ToolTip = 'Specifies the value of the Quantity in Whse.Activities (not assigned) field.';
                     StyleExpr = TotalStyle_G;
                     Visible = IsQtyWhsActivity_G;
                 }
                 field("No of.Whs.Activities(nstarted)"; Rec."No of.Whs.Activities(nstarted)")
                 {
-                    ToolTip = 'Specifies the value of the No of.Whs.Activities (not started) field.';
                     StyleExpr = TotalStyle_G;
                     Visible = IsDocWhsActivity_G;
                 }
                 field("Qty.inWhse.Activities(nstarted"; Rec."Qty.inWhse.Activities(nstarted")
                 {
-                    ToolTip = 'Specifies the value of the Quantity in Whse.Activities (not started) field.';
                     StyleExpr = TotalStyle_G;
                     Visible = IsQtyWhsActivity_G;
                 }
                 field("No of.Whs.Activities(started)"; Rec."No of.Whs.Activities(started)")
                 {
-                    ToolTip = 'Specifies the value of the Quantity in Whse.Activities (not started) field.';
                     StyleExpr = TotalStyle_G;
                     Visible = IsDocWhsActivity_G;
                 }
                 field("Qty.inWhse.Activities(started)"; Rec."Qty.inWhse.Activities(started)")
                 {
-                    ToolTip = 'Specifies the value of the Quantity in Whse.Activities (started) field.';
                     StyleExpr = TotalStyle_G;
                     Visible = IsQtyWhsActivity_G;
                 }
                 field("No of.POS Whs.Activities"; Rec."No of.POS Whs.Activities")
                 {
-                    ToolTip = 'Specifies the value of the No of.Position Whs.Activities field.';
                     Visible = IsNoWhseActPositions_G;
                 }
                 field("No of.POS Activities(not ass)"; Rec."No of.POS Activities(not ass)")
                 {
-                    ToolTip = 'Specifies the value of the No of.Position Whs.Activities (not assigned) field.';
                     Visible = IsNoWhseActPositions_G;
                 }
                 field("No of.POS Activities(nstarted)"; Rec."No of.POS Activities(nstarted)")
                 {
-                    ToolTip = 'Specifies the value of the No of.Position Whs.Activities (not started) field.';
                     Visible = IsNoWhseActPositions_G;
                 }
                 field("No of.POS Activities(started)"; Rec."No of.POS Activities(started)")
                 {
-                    ToolTip = 'Specifies the value of the No of.Position Whs.Activities (started) field.';
                     Visible = IsNoWhseActPositions_G;
                 }
             }

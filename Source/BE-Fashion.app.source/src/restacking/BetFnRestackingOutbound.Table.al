@@ -29,7 +29,7 @@ table 5594114 "BET FN Restacking Outbound"
             Caption = 'Item No.';
             Editable = false;
             TableRelation = Item;
-
+            ToolTip = 'Specifies the Item No..';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -49,18 +49,20 @@ table 5594114 "BET FN Restacking Outbound"
             Caption = 'Size Run Code';
             Editable = false;
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run Code.';
         }
         field(14; Colour; Code[35])
         {
             Caption = 'Colour Code';
             Editable = false;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour Code.';
         }
         field(15; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
             Editable = false;
-
+            ToolTip = 'Specifies the Item No. 2.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;
@@ -93,12 +95,14 @@ table 5594114 "BET FN Restacking Outbound"
             Caption = 'From-Location Code';
             Editable = false;
             TableRelation = Location;
+            ToolTip = 'Specifies the From-Location Code.';
         }
         field(17; Size; Code[10])
         {
             Caption = 'Size';
             Editable = false;
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
+            ToolTip = 'Specifies the value of the Size field.';
         }
         field(18; Indentation; Integer)
         {
@@ -118,6 +122,7 @@ table 5594114 "BET FN Restacking Outbound"
             Caption = 'Qty. to distribute (calc.)';
             DecimalPlaces = 0 : 2;
             Editable = false;
+            ToolTip = 'Specifies the Qty. to distribute (calc.).';
         }
         field(50; "Colour Description"; Text[100])
         {
@@ -126,6 +131,7 @@ table 5594114 "BET FN Restacking Outbound"
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(51; "Item Description"; Text[100])
         {
@@ -133,6 +139,7 @@ table 5594114 "BET FN Restacking Outbound"
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Description.';
         }
         field(52; "From-Location Name"; Text[100])
         {
@@ -140,6 +147,7 @@ table 5594114 "BET FN Restacking Outbound"
             Caption = 'From-Location Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the From-Location Name.';
         }
         field(53; "From-Location Address"; Text[100])
         {
@@ -147,6 +155,7 @@ table 5594114 "BET FN Restacking Outbound"
             Caption = 'From-Location Address';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the From-Location Address.';
         }
         field(54; "From-Location City"; Text[100])
         {
@@ -154,6 +163,7 @@ table 5594114 "BET FN Restacking Outbound"
             Caption = 'From-Location City';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the From-Location City.';
         }
         field(100; Inventory; Decimal)
         {
@@ -161,6 +171,7 @@ table 5594114 "BET FN Restacking Outbound"
             Caption = 'Inventory';
             DecimalPlaces = 0 : 2;
             Editable = false;
+            ToolTip = 'Specifies the Inventory.';
         }
         field(102; "Sales Rate Colour From-Loc."; Decimal)
         {
@@ -168,11 +179,13 @@ table 5594114 "BET FN Restacking Outbound"
             Caption = 'Sales Rate Colour From-Loc.';
             DecimalPlaces = 2 : 2;
             Editable = false;
+            ToolTip = 'Specifies the Sales Rate Colour From-Loc..';
         }
         field(103; "First Receipt Date"; Date)
         {
             Caption = 'First Receipt Date';
             Editable = false;
+            ToolTip = 'Specifies the First Receipt Date.';
         }
         field(104; "Qty. Central Whse."; Decimal)
         {
@@ -180,12 +193,14 @@ table 5594114 "BET FN Restacking Outbound"
             Caption = 'Qty. Central Whse.';
             DecimalPlaces = 0 : 5;
             Editable = false;
+            ToolTip = 'Specifies the Qty. Central Whse..';
         }
         field(105; "No. of Weeks First Reeipt"; Integer)
         {
             BlankZero = true;
             Caption = 'No. of Weeks First Reeipt';
             Editable = false;
+            ToolTip = 'Specifies the No. of Weeks First Reeipt.';
         }
         field(108; "Qty. in Transfer"; Decimal)
         {
@@ -193,6 +208,7 @@ table 5594114 "BET FN Restacking Outbound"
             Caption = 'Qty. in Transfer (out)';
             DecimalPlaces = 0 : 2;
             Editable = false;
+            ToolTip = 'Specifies the Qty. in Transfer (out).';
         }
         field(109; "Modified manually"; Boolean)
         {
@@ -202,6 +218,7 @@ table 5594114 "BET FN Restacking Outbound"
         field(110; "To Ignore"; Boolean)
         {
             Caption = 'To Ignore';
+            ToolTip = 'Specifies the To Ignore.';
         }
         field(201; "Gross Sales Price"; Decimal)
         {
@@ -209,6 +226,7 @@ table 5594114 "BET FN Restacking Outbound"
             Caption = 'Gross Sales Price';
             DecimalPlaces = 2 : 2;
             Editable = false;
+            ToolTip = 'Specifies the Gross Sales Price.';
         }
         field(202; "Direct Unit Cost"; Decimal)
         {
@@ -216,6 +234,7 @@ table 5594114 "BET FN Restacking Outbound"
             Caption = 'Direct Unit Cost';
             DecimalPlaces = 2 : 2;
             Editable = false;
+            ToolTip = 'Specifies the Direct Unit Cost.';
         }
         field(203; "Sales Margin"; Decimal)
         {
@@ -223,12 +242,14 @@ table 5594114 "BET FN Restacking Outbound"
             Caption = 'Sales Margin';
             DecimalPlaces = 2 : 2;
             Editable = false;
+            ToolTip = 'Specifies the Sales Margin.';
         }
         field(209; "Cust. Price Group"; Code[10])
         {
             Caption = 'Customer Price Group';
             TableRelation = "Customer Price Group".Code;
             Editable = false;
+            ToolTip = 'Specifies the Customer Price Group.';
         }
         field(300; "Vendor No."; Code[20])
         {
@@ -254,6 +275,7 @@ table 5594114 "BET FN Restacking Outbound"
             DecimalPlaces = 0 : 2;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Outbound Qty..';
         }
         field(304; "Sorting of Sequence"; Integer)
         {
@@ -266,7 +288,7 @@ table 5594114 "BET FN Restacking Outbound"
             Caption = 'Qty. to distribute';
             DecimalPlaces = 0 : 2;
             MinValue = 0;
-
+            ToolTip = 'Specifies the Qty. to distribute.';
             trigger OnValidate()
             begin
                 if CurrFieldNo <> 0 then
@@ -280,7 +302,7 @@ table 5594114 "BET FN Restacking Outbound"
         field(306; "To distribute"; Boolean)
         {
             Caption = 'To distribute';
-
+            ToolTip = 'Specifies the To distribute.';
             trigger OnValidate()
             var
                 FromLocation_LT: Record "BET FN Restacking From-Loc.";
@@ -307,6 +329,7 @@ table 5594114 "BET FN Restacking Outbound"
             Caption = 'First To-Location';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the First To-Location.';
         }
         field(308; "No. of To-Locations"; Integer)
         {
@@ -318,6 +341,7 @@ table 5594114 "BET FN Restacking Outbound"
             Caption = 'No. of To-Locations';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the No. of To-Locations.';
         }
         field(309; "Sales Margin %"; Decimal)
         {
@@ -325,6 +349,7 @@ table 5594114 "BET FN Restacking Outbound"
             Caption = 'Sales Margin Percentage';
             DecimalPlaces = 2 : 2;
             Editable = false;
+            ToolTip = 'Specifies the Sales Margin Percentage.';
         }
     }
 

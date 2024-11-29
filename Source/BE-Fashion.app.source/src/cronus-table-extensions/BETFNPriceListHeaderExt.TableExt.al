@@ -10,12 +10,13 @@ tableextension 5079210 "BET FN Price List Header Ext" extends "Price List Header
         {
             Caption = 'Source Type';
             DataClassification = CustomerContent;
+            ToolTip = 'Specifies the source of this price line.';
         }
         field(5079360; "BET FN Source No"; Code[20])
         {
             Caption = 'Source No.';
             DataClassification = CustomerContent;
-
+            ToolTip = 'Specifies the source no. of this price line.';
             trigger OnLookup()
             var
                 BETFNPriceListMgt: Codeunit "BET FN Price Calculation Mgt";

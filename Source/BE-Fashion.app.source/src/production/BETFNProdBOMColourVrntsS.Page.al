@@ -25,7 +25,6 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
                 }
                 field(ColourValue; Rec.Picture)
                 {
-                    ToolTip = 'Specifies the value of the ColourValue field.';
                     Caption = 'Farbe';
                     Style = Strong;
                     StyleExpr = true;
@@ -36,7 +35,6 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ToolTip = 'Specifies the value of the Item Description field.';
                 }
             }
         }

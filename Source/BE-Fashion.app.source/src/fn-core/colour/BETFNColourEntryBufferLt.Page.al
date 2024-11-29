@@ -27,23 +27,19 @@ page 5232599 "BET FN Colour Entry Buffer Lt"
                 Editable = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ToolTip = 'Specifies the Colour Code.';
                     Editable = false;
                 }
                 field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
-                    ToolTip = 'Specifies the Statistic Colour Code.';
                     Editable = false;
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                 }
             }
         }

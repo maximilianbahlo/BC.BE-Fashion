@@ -34,113 +34,137 @@ table 5079410 "BET FN Purchase Order Stats"
         {
             Caption = 'Document No.';
             TableRelation = "Purchase Header"."No." where("Document Type" = field("Document Type"));
+            ToolTip = 'Specifies the Document No.';
         }
         field(12; "No."; Code[20])
         {
             Caption = 'No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the No.';
         }
         field(13; Colour; Code[35])
         {
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(14; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(50; "Buy-from Vendor No."; Code[20])
         {
             Caption = 'Buy-from Vendor No.';
             Editable = false;
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Buy-from Vendor No.';
         }
         field(51; "Buy-from Vendor Name"; Text[100])
         {
             Caption = 'Buy-from Vendor Name';
+            ToolTip = 'Specifies the Buy-from Vendor Name.';
         }
         field(52; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
             TableRelation = Location where("Use As In-Transit" = const(false));
+            ToolTip = 'Specifies the Location Code.';
         }
         field(53; Brand; Code[10])
         {
             Caption = 'Brand Code';
             Description = 'USC 30.11.11 Text => Code';
             TableRelation = "BET FN Brand";
+            ToolTip = 'Specifies the Brand.';
         }
         field(55; "Item Description"; Text[100])
         {
             Caption = 'Item Description';
             Description = 'USC 17.07.14 Text30 => Text50';
+            ToolTip = 'Specifies the Item Description.';
         }
         field(56; "Colour Description"; Text[50])
         {
             Caption = 'Colour Description';
             Description = 'BEDAV USC 21.10.15 Text30 => Text50';
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(57; "No. 2"; Code[20])
         {
             Caption = 'No. 2';
+            ToolTip = 'Specifies the No. 2.';
         }
         field(63; "Expected Receipt Date"; Date)
         {
             Caption = 'Expected Receipt Date';
+            ToolTip = 'Specifies the Expected Receipt Date.';
         }
         field(69; "Shipping Agent Code"; Code[10])
         {
             Caption = 'Shipping Agent Code';
             TableRelation = "Shipping Agent";
+            ToolTip = 'Specifies the Shipping Agent Code.';
         }
         field(70; "Shipping Agent Service Code"; Code[10])
         {
             Caption = 'Shipping Agent Service Code';
             TableRelation = "Shipping Agent Services".Code where("Shipping Agent Code" = field("Shipping Agent Code"));
+            ToolTip = 'Specifies the Shipping Agent Service Code.';
         }
         field(71; "Shipping Time"; DateFormula)
         {
             Caption = 'Shipping Time';
+            ToolTip = 'Specifies the Shipping Time.';
         }
         field(73; "Order Season"; Code[10])
         {
             Caption = 'Order Season';
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Order Season.';
         }
         field(74; "Order Date"; Date)
         {
             Caption = 'Purchase Order Date';
+            ToolTip = 'Specifies the Order Date.';
         }
         field(80; Status; Enum "Purchase Document Status")
         {
             Caption = 'Status';
             Editable = false;
+            ToolTip = 'Specifies the Status.';
         }
         field(100; Quantity; Decimal)
         {
             Caption = 'Quantity';
+            ToolTip = 'Specifies the Quantity.';
         }
         field(101; "Quantity Canceled"; Decimal)
         {
             Caption = 'Quantity Canceled';
+            ToolTip = 'Specifies the canceled quantity.';
         }
         field(102; "Quantity Shipped"; Decimal)
         {
             Caption = 'Quantity Shipped';
+            ToolTip = 'Specifies the Shipped Quantity.';
         }
         field(103; "Quantity Invoiced"; Decimal)
         {
             Caption = 'Quantity Invoiced';
+            ToolTip = 'Specifies the quantity that is already invoiced.';
         }
         field(104; "Quantity in Whs. Receipt"; Decimal)
         {
             Caption = 'Quantity in Whs. Shipment';
+            ToolTip = 'Specifies the Quantity in Warehouse Receipts.';
         }
         field(105; "Quantity Outst. Order"; Decimal)
         {
             Caption = 'Quantity Outst. Order';
+            ToolTip = 'Specifies the Outstanding Quantity.';
         }
         field(106; "Quantity received"; Decimal)
         {
@@ -153,26 +177,32 @@ table 5079410 "BET FN Purchase Order Stats"
         field(120; "Amount (LCY)"; Decimal)
         {
             Caption = 'Amount (LCY)';
+            ToolTip = 'Specifies the Amount (LCY).';
         }
         field(121; "Amount (LCY) Canceled"; Decimal)
         {
             Caption = 'Amount (LCY) Canceled';
+            ToolTip = 'Specifies the canceled Amount (LCY).';
         }
         field(122; "Amount (LCY) Shipped"; Decimal)
         {
             Caption = 'Amount (LCY) Shipped';
+            ToolTip = 'Specifies the shipped Amount (LCY).';
         }
         field(123; "Amount (LCY) Invoiced"; Decimal)
         {
             Caption = 'Amount (LCY) Invoiced';
+            ToolTip = 'Specifies the invoiced Amount (LCY).';
         }
         field(124; "Amount (LCY) in Whs. Receipt"; Decimal)
         {
             Caption = 'Amount (LCY) in Whs. Receipt';
+            ToolTip = 'Specifies the Amount (LCY) in Warehouse Receipts.';
         }
         field(125; "Amount (LCY) Outst. Order"; Decimal)
         {
             Caption = 'Amount (LCY) Outst. Order';
+            ToolTip = 'Specifies the Amount (LCY).';
         }
         field(126; "Amount (LCY) received"; Decimal)
         {

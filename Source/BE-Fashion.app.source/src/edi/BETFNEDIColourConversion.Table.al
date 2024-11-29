@@ -15,22 +15,26 @@ table 5079445 "BET FN EDI Colour Conversion"
         {
             Caption = 'Vendor No. internal';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the internal Vendor No.';
         }
         field(10; "Vendor Colour"; Code[35])
         {
             Caption = 'Vendor Colour';
             Description = '10 -> 35 USC 02.10.13';
+            ToolTip = 'Specifies the Vendor Colour.';
         }
         field(11; "Vendor Colour Text"; Text[50])
         {
             Caption = 'Vendor Colour Text';
             Description = 'BEDAV USC 21.10.15 Text30 => Text50';
+            ToolTip = 'Specifies the Vendor Colour Text.';
         }
         field(12; "Colour (internal)"; Code[35])
         {
             Caption = 'Colour (internal)';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colour".Code;
+            ToolTip = 'Specifies the Colour (internal).';
         }
         field(13; "Colour Text (internal)"; Text[50])
         {
@@ -40,6 +44,7 @@ table 5079445 "BET FN EDI Colour Conversion"
             Description = 'BEDAV USC 21.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Text (internal).';
         }
         field(320; "Vendor Name"; Text[100])
         {
@@ -48,10 +53,12 @@ table 5079445 "BET FN EDI Colour Conversion"
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Vendor Name.';
         }
         field(321; "Creation Date"; Date)
         {
             Caption = 'Creation Date';
+            ToolTip = 'Specifies the Creation Date.';
         }
         field(5407700; "EDI Partner Code"; Code[10])
         {

@@ -27,7 +27,6 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                     ShowCaption = false;
                     field("Ignore Item"; Rec."Ignore Item")
                     {
-                        ToolTip = 'Specifies if the item will be ignored.';
                         Editable = false;
                         Visible = false;
 
@@ -39,77 +38,61 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                     }
                     field("In Gross Sales Price Reduction"; Rec."In Gross Sales Price Reduction")
                     {
-                        ToolTip = 'Specifies if the item is in a Price Management.';
                     }
                     field("In Inventory Restacking"; Rec."In Inventory Restacking")
                     {
-                        ToolTip = 'Specifies if the item is in an Inventory Restacking.';
                         Visible = false;
                     }
                     field("Item No."; Rec."Item No.")
                     {
-                        ToolTip = 'Specifies the Item No.';
                         Visible = ItemNoVisible_G;
                     }
                     field("No. 2"; Rec."No. 2")
                     {
-                        ToolTip = 'Specifies the No. 2.';
                         Visible = false;
                     }
                     field(Description; Rec.Description)
                     {
-                        ToolTip = 'Specifies the Description.';
                     }
                     field("Colour Code"; Rec."Colour Code")
                     {
-                        ToolTip = 'Specifies the Colour Code.';
                         Visible = ColourCodeVisible_G;
                     }
                     field("Colour Text"; Rec."Colour Text")
                     {
-                        ToolTip = 'Specifies the Colour Text.';
                         Visible = ColourTextVisible_G;
                     }
                     field(Year; Rec.Year)
                     {
-                        ToolTip = 'Specifies the Year.';
                     }
                     field("Calendar Week"; Rec."Calendar Week")
                     {
-                        ToolTip = 'Specifies the Calendar Week.';
                     }
                     field("Week No."; Rec."Week No.")
                     {
-                        ToolTip = 'Specifies the Week No.';
                         Visible = false;
                     }
                     field("From Date"; Rec."From Date")
                     {
-                        ToolTip = 'Specifies the Starting Date.';
                     }
                     field("To Date"; Rec."To Date")
                     {
-                        ToolTip = 'Specifies the Ending Date.';
                     }
                     field("Vendor No."; Rec."Vendor No.")
                     {
-                        ToolTip = 'Specifies the Vendor No.';
                         Editable = false;
                         Visible = false;
                     }
                     field("Vendor Name"; Rec."Vendor Name")
                     {
-                        ToolTip = 'Specifies the Vendor Name.';
                         Visible = false;
                     }
                     field("Vendor Country/Region Code"; Rec."Vendor Country/Region Code")
                     {
-                        ToolTip = 'Specifies the Country/Region Code of the vendor.';
                         Visible = false;
                     }
                     field("Vendor Item No."; Rec."Vendor Item No.")
                     {
-                        ToolTip = 'Specifies the Vendor Item No.';
                         Editable = false;
                         Visible = false;
                         Enabled = false;
@@ -119,67 +102,54 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                     }
                     field("Vendor Item No. 50"; Rec."Vendor Item No. 50")
                     {
-                        ToolTip = 'Specifies the Vendor Item No.';
                         Editable = false;
                         Visible = false;
                     }
                     field("Vendor Item Description"; Rec."Vendor Item Description")
                     {
-                        ToolTip = 'Specifies the Vendor Item Description.';
                         Editable = false;
                         Visible = false;
                     }
                     field("Main Waregroup"; Rec."Main Waregroup")
                     {
-                        ToolTip = 'Specifies the Main Waregroup.';
                         Visible = false;
                     }
                     field("Item Category Code"; Rec."Item Category Code")
                     {
-                        ToolTip = 'Specifies the Item Category Code.';
                         Editable = false;
                         Visible = false;
                     }
                     field(Brand; Rec.Brand)
                     {
-                        ToolTip = 'Specifies the Brand.';
                         Visible = false;
                     }
                     field("Season Code"; Rec."Season Code")
                     {
-                        ToolTip = 'Specifies the Season Code.';
                         Editable = false;
                         Visible = false;
                     }
                     field("Season Type"; Rec."Season Type")
                     {
-                        ToolTip = 'Specifies the Season Type.';
                         Visible = false;
                     }
                     field("Campaign No."; Rec."Campaign No.")
                     {
-                        ToolTip = 'Specifies the Campaign No.';
                         Visible = false;
                     }
                     field("Campaign Description"; Rec."Campaign Description")
                     {
-                        ToolTip = 'Specifies the Campaign Description.';
                     }
                     field("Weekly Stock Turnover"; Rec."Weekly Stock Turnover")
                     {
-                        ToolTip = 'Specifies the Weekly Stock Turnover.';
                     }
                     field("Total Stock Turnover"; Rec."Total Stock Turnover")
                     {
-                        ToolTip = 'Specifies the Total Stock Turnover.';
                     }
                     field("Weekly Sales Rate"; Rec."Weekly Sales Rate")
                     {
-                        ToolTip = 'Specifies the Weekly Sales Rate.';
                     }
                     field("Total Sales Rate"; Rec."Total Sales Rate")
                     {
-                        ToolTip = 'Specifies the Total Sales Rate.';
                         BlankZero = true;
                         DrillDown = true;
                         Editable = false;
@@ -191,8 +161,6 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                     }
                     field("Total Sales Quantity"; Rec."Total Sales Quantity")
                     {
-                        ToolTip = 'Specifies the Total Sales Quantity.';
-
                         trigger OnDrillDown()
                         begin
                             DrillDownMovement(Rec, Rec.FieldNo("Total Sales Quantity"));
@@ -200,8 +168,6 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                     }
                     field("Cumulated Sales Qty."; Rec."Cumulated Sales Qty.")
                     {
-                        ToolTip = 'Specifies the Cumulated Sales Quantity.';
-
                         trigger OnDrillDown()
                         begin
                             DrillDownMovement(Rec, Rec.FieldNo("Cumulated Sales Qty."));
@@ -209,16 +175,12 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                     }
                     field("Total Sales Quantity (IC)"; Rec."Total Sales Quantity (IC)")
                     {
-                        ToolTip = 'Specifies the Total Sales Quantity (Intercompany).';
                     }
                     field("Total Starting Inventory"; Rec."Total Starting Inventory")
                     {
-                        ToolTip = 'Specifies the Total Starting Inventory.';
                     }
                     field("Total Ending Inventory"; Rec."Total Ending Inventory")
                     {
-                        ToolTip = 'Specifies the Total Ending Inventory.';
-
                         trigger OnDrillDown()
                         begin
                             DrillDownMovement(Rec, 0);
@@ -226,61 +188,49 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                     }
                     field("Transfer Receipt Qty. Whse."; Rec."Transfer Receipt Qty. Whse.")
                     {
-                        ToolTip = 'Specifies the total quantity in transfer receipts for the warehouse"';
                         Editable = false;
                     }
                     field("Transfer Receipt Qty. Branch"; Rec."Transfer Receipt Qty. Branch")
                     {
-                        ToolTip = 'Specifies the total quantity in transfer receipts for shops.';
                         Editable = false;
                     }
                     field("No. of Branches with Inventory"; Rec."No. of Branches with Inventory")
                     {
-                        ToolTip = 'Specifies the number of Branches with Inventory.';
                         Visible = CalcNoOfBranches_G;
                     }
                     field("Warehouse Ending Iventory"; Rec."Warehouse Ending Iventory")
                     {
-                        ToolTip = 'Specifies the ending inventory of the warehouse.';
                         Enabled = false;
                         Visible = false;
                     }
                     field("Branch Ending Inventory"; Rec."Branch Ending Inventory")
                     {
-                        ToolTip = 'Specifies the ending inventory of the shop.';
                     }
                     field("Item Runtime Since"; Rec."Item Runtime Since")
                     {
-                        ToolTip = 'Specifies the runtime of the item in weeks.';
                         Visible = false;
                     }
                     field("Realized Calculation"; Rec."Realized Calculation")
                     {
-                        ToolTip = 'Specifies the Realized Calculation.';
                     }
                     field("Cumul. Realized Calculation"; Rec."Cumul. Realized Calculation")
                     {
-                        ToolTip = 'Specifies the Cumulated Realized Calculation.';
                         BlankZero = true;
                     }
                     field("Current Rest Range in Weeks"; Rec."Current Rest Range in Weeks")
                     {
-                        ToolTip = 'Specifies the Current Rest Range in Weeks.';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
                     field("Current Gr. Sales Price"; Rec."Current Gr. Sales Price")
                     {
-                        ToolTip = 'Specifies the Current Gross Sales Price.';
                     }
                     field("Av. Gr. SalesPr. (all colours)"; Rec."Av. Gr. SalesPr. (all colours)")
                     {
-                        ToolTip = 'Specifies the average Gross Sales Price for all colours.';
                         Visible = false;
                     }
                     field("New Gr. Sales Price"; Rec."New Gr. Sales Price")
                     {
-                        ToolTip = 'Specifies the New Gross Sales Price.';
                         Editable = Rec."Is Current Line";
                         Style = Attention;
                         StyleExpr = true;
@@ -320,7 +270,6 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                     }
                     field("Total Reduction Amount"; Rec."Total Reduction Amount")
                     {
-                        ToolTip = 'Specifies the Total Reduction Amount.';
                         BlankZero = true;
                         Editable = false;
                         Style = AttentionAccent;
@@ -328,15 +277,12 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                     }
                     field(Restacked; Rec.Restacked)
                     {
-                        ToolTip = 'Specifies if the item is Restacked.';
                     }
                     field(Reduced; Rec.Reduced)
                     {
-                        ToolTip = 'Specifies if the item is Reduced.';
                     }
                     field(Ordered; Rec.Ordered)
                     {
-                        ToolTip = 'Specifies if the item is Ordered.';
                     }
                     field("Average Inventory"; AverageInventory_G)
                     {

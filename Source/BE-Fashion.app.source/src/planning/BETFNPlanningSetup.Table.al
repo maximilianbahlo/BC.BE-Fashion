@@ -68,6 +68,7 @@ table 5138637 "BET FN Planning Setup"
         field(101; "No. of Records for Warning"; Integer)
         {
             Caption = 'No. of Records for Warning';
+            ToolTip = 'Specifies the number of Records for Warning.';
         }
         field(102; "Calc. Start Inventory"; Boolean)
         {
@@ -83,11 +84,13 @@ table 5138637 "BET FN Planning Setup"
             Caption = 'No. Series';
             Description = 'Nummernserie';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the No. Series.';
         }
         field(104; "Check For Unsaved Lines"; Boolean)
         {
             Caption = 'Check For Unsaved Lines';
             Description = 'Prüfung auf ungespeicherte Werte bei Belegfreigabe';
+            ToolTip = 'Check for unsaved lines at document release';
         }
         field(105; "No Future Seasons"; Boolean)
         {
@@ -97,6 +100,7 @@ table 5138637 "BET FN Planning Setup"
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ToolTip = 'Specifies the No Future Seasons.';
         }
         field(106; "Assume Reference Values"; Boolean)
         {
@@ -106,11 +110,13 @@ table 5138637 "BET FN Planning Setup"
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ToolTip = 'Specifies the Assume Reference Values.';
         }
         field(107; "Dateformula Outst. Orders"; DateFormula)
         {
             Caption = 'Dateformula Outst. Orders';
             Description = 'für Berechnung der Ist-Orders im Kontrollbeleg werden die x letzten Monate zusammengefaßt';
+            ToolTip = 'Specifies the Dateformula Outst. Orders.';
         }
         field(108; "Default Dependency Template"; Code[20])
         {
@@ -126,12 +132,13 @@ table 5138637 "BET FN Planning Setup"
         {
             Caption = 'Show Line Information';
             Description = 'bei Verwendung von vielen Spalten und nicht fixierbarer Spalten kann das Infofeld eingeblendet werden (zeigt Infos der akt. Zeile)';
+            ToolTip = 'Specifies the Show Line Information.';
         }
         field(110; "Export Table No."; Integer)
         {
             Caption = 'Export Table No.';
             Description = 'Export';
-
+            ToolTip = 'Specifies the Export Table No.';
             trigger OnLookup()
             var
                 Object_LT: Record AllObjWithCaption;
@@ -155,7 +162,7 @@ table 5138637 "BET FN Planning Setup"
         {
             Caption = 'Date Field in Export Table';
             Description = 'Export';
-
+            ToolTip = 'Specifies the Date Field in Export Table.';
             trigger OnLookup()
             var
                 Field_LT: Record "Field";
@@ -170,7 +177,7 @@ table 5138637 "BET FN Planning Setup"
         {
             Caption = 'PK Field in Export Table';
             Description = 'Export';
-
+            ToolTip = 'Specifies the PK Field in Export Table.';
             trigger OnLookup()
             var
                 Field_LT: Record "Field";
@@ -185,7 +192,7 @@ table 5138637 "BET FN Planning Setup"
         {
             Caption = 'Document No. Field in Export Table';
             Description = 'Export';
-
+            ToolTip = 'Specifies the Doc. No. Field in Export Table.';
             trigger OnLookup()
             var
                 Field_LT: Record "Field";
@@ -200,12 +207,13 @@ table 5138637 "BET FN Planning Setup"
         {
             Caption = 'Export Season';
             Description = 'Export';
+            ToolTip = 'Specifies the Export Season.';
         }
         field(115; "Season Field in Export Table"; Integer)
         {
             Caption = 'Season Field in Export Table';
             Description = 'Export';
-
+            ToolTip = 'Specifies the Season Field in Export Table.';
             trigger OnLookup()
             var
                 Field_LT: Record "Field";
@@ -221,11 +229,13 @@ table 5138637 "BET FN Planning Setup"
             Caption = 'Default Layout Template';
             Description = 'Standardlayouvorlage';
             TableRelation = "BET FN Planning Layout Tmplt";
+            ToolTip = 'Specifies the Default Layout Template.';
         }
         field(120; "Auto Filter On Level Changing"; Boolean)
         {
             Caption = 'Auto Filter On Level Changing';
             Description = 'automatisches Filtern beim Wechsel in untere Ebene/Datumsebene';
+            ToolTip = 'Specifies the Auto Filter On Level Changing.';
         }
         field(121; "Default Calculation Type"; Option)
         {
@@ -237,11 +247,13 @@ table 5138637 "BET FN Planning Setup"
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ToolTip = 'Specifies the Default Calculation Type.';
         }
         field(122; "Show Fixed Column"; Boolean)
         {
             Caption = 'Show Fixed Column';
             Description = '';
+            ToolTip = 'Specifies the Show Fixed Column.';
         }
         field(123; "Auto Create Forecast"; Boolean)
         {
@@ -258,6 +270,7 @@ table 5138637 "BET FN Planning Setup"
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ToolTip = 'Specifies the Next Update Fash. Stat. Entr.';
         }
         field(156; "Calculation RIT"; Option)
         {
@@ -269,6 +282,7 @@ table 5138637 "BET FN Planning Setup"
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ToolTip = 'Specifies the Calculation RIT.';
         }
         field(157; "Use Plan. Dim. Assignments"; Boolean)
         {
@@ -290,7 +304,7 @@ table 5138637 "BET FN Planning Setup"
             Caption = 'OTB Level 1';
             Description = 'für Limitüberwachung in Einkaufsbestellung';
             TableRelation = "BET FN Planning Level";
-
+            ToolTip = 'Specifies the SetupLevel1.';
             trigger OnValidate()
             var
                 LevelAlreadyExistsErr: Label 'Level already exists.';
@@ -307,7 +321,7 @@ table 5138637 "BET FN Planning Setup"
             Caption = 'OTB Level 2';
             Description = 'für Limitüberwachung in Einkaufsbestellung';
             TableRelation = "BET FN Planning Level";
-
+            ToolTip = 'Specifies the SetupLevel2.';
             trigger OnValidate()
             var
                 LevelAlreadyExistsErr: Label 'Level already exists.';
@@ -328,7 +342,7 @@ table 5138637 "BET FN Planning Setup"
             Caption = 'OTB Level 3';
             Description = 'für Limitüberwachung in Einkaufsbestellung';
             TableRelation = "BET FN Planning Level";
-
+            ToolTip = 'Specifies the SetupLevel3.';
             trigger OnValidate()
             var
                 LevelAlreadyExistsErr: Label 'Level already exists.';
@@ -349,7 +363,7 @@ table 5138637 "BET FN Planning Setup"
             Caption = 'OTB Level 4';
             Description = 'für Limitüberwachung in Einkaufsbestellung';
             TableRelation = "BET FN Planning Level";
-
+            ToolTip = 'Specifies the SetupLevel4.';
             trigger OnValidate()
             var
                 LevelAlreadyExistsErr: Label 'Level already exists.';
@@ -370,24 +384,28 @@ table 5138637 "BET FN Planning Setup"
             Caption = 'Dimension Assignment 1';
             Description = 'bei Verwendung der Zuordnungstabelle';
             TableRelation = "BET FN Planning Level";
+            ToolTip = 'Specifies the Dimension Assignment 1.';
         }
         field(302; "Dimension Assignment 2"; Code[20])
         {
             Caption = 'Dimension Assignment 2';
             Description = 'bei Verwendung der Zuordnungstabelle';
             TableRelation = "BET FN Planning Level";
+            ToolTip = 'Specifies the Dimension Assignment 2.';
         }
         field(303; "Dimension Assignment 3"; Code[20])
         {
             Caption = 'Dimension Assignment 3';
             Description = 'bei Verwendung der Zuordnungstabelle';
             TableRelation = "BET FN Planning Level";
+            ToolTip = 'Specifies the Dimension Assignment 3.';
         }
         field(304; "Dimension Assignment 4"; Code[20])
         {
             Caption = 'Dimension Assignment 4';
             Description = 'bei Verwendung der Zuordnungstabelle';
             TableRelation = "BET FN Planning Level";
+            ToolTip = 'Specifies the Dimension Assignment 4.';
         }
     }
 

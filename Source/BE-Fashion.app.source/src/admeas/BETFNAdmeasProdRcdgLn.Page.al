@@ -21,27 +21,22 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
             {
                 field("Admeasurement Code"; Rec."Admeasurement Code")
                 {
-                    ToolTip = 'Specifies the Admeasurement Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Tolerance; Rec.Tolerance)
                 {
-                    ToolTip = 'Specifies the Tolerance.';
                     Editable = false;
                 }
                 field("Reference 1"; Rec."Reference 1")
                 {
-                    ToolTip = 'Specifies the Reference 1.';
                     CaptionClass = GetCaptionClassValue(1, RefTxt);
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
                 field("Size 1"; Rec."Size 1")
                 {
-                    ToolTip = 'Specifies the Size 1.';
                     CaptionClass = GetCaptionClassValue(1, '');
 
                     trigger OnValidate()
@@ -51,21 +46,18 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                 }
                 field("Difference 1"; Rec."Difference 1")
                 {
-                    ToolTip = 'Specifies the Difference 1.';
                     CaptionClass = GetCaptionClassValue(1, DiffTxt);
                     Editable = false;
                     StyleExpr = DiffSize01Style;
                 }
                 field("Reference 2"; Rec."Reference 2")
                 {
-                    ToolTip = 'Specifies the Reference 2.';
                     CaptionClass = GetCaptionClassValue(2, RefTxt);
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
                 field("Size 2"; Rec."Size 2")
                 {
-                    ToolTip = 'Specifies the Size 2.';
                     CaptionClass = GetCaptionClassValue(2, '');
 
                     trigger OnValidate()
@@ -75,21 +67,18 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                 }
                 field("Difference 2"; Rec."Difference 2")
                 {
-                    ToolTip = 'Specifies the Difference 2.';
                     CaptionClass = GetCaptionClassValue(2, DiffTxt);
                     Editable = false;
                     StyleExpr = DiffSize02Style;
                 }
                 field("Reference 3"; Rec."Reference 3")
                 {
-                    ToolTip = 'Specifies the Reference 3.';
                     CaptionClass = GetCaptionClassValue(3, RefTxt);
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
                 field("Size 3"; Rec."Size 3")
                 {
-                    ToolTip = 'Specifies the Size 3.';
                     CaptionClass = GetCaptionClassValue(3, '');
 
                     trigger OnValidate()
@@ -99,21 +88,18 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                 }
                 field("Difference 3"; Rec."Difference 3")
                 {
-                    ToolTip = 'Specifies the Difference 3.';
                     CaptionClass = GetCaptionClassValue(3, DiffTxt);
                     Editable = false;
                     StyleExpr = DiffSize03Style;
                 }
                 field("Reference 4"; Rec."Reference 4")
                 {
-                    ToolTip = 'Specifies the Reference 4.';
                     CaptionClass = GetCaptionClassValue(4, RefTxt);
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
                 field("Size 4"; Rec."Size 4")
                 {
-                    ToolTip = 'Specifies the Size 4.';
                     CaptionClass = GetCaptionClassValue(4, '');
 
                     trigger OnValidate()
@@ -123,21 +109,18 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                 }
                 field("Difference 4"; Rec."Difference 4")
                 {
-                    ToolTip = 'Specifies the Difference 4.';
                     CaptionClass = GetCaptionClassValue(4, DiffTxt);
                     Editable = false;
                     StyleExpr = DiffSize04Style;
                 }
                 field("Reference 5"; Rec."Reference 5")
                 {
-                    ToolTip = 'Specifies the Reference 5.';
                     CaptionClass = GetCaptionClassValue(5, RefTxt);
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
                 field("Size 5"; Rec."Size 5")
                 {
-                    ToolTip = 'Specifies the Size 5.';
                     CaptionClass = GetCaptionClassValue(5, '');
 
                     trigger OnValidate()
@@ -147,21 +130,18 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                 }
                 field("Difference 5"; Rec."Difference 5")
                 {
-                    ToolTip = 'Specifies the Difference 5.';
                     CaptionClass = GetCaptionClassValue(5, DiffTxt);
                     Editable = false;
                     StyleExpr = DiffSize05Style;
                 }
                 field("Reference 6"; Rec."Reference 6")
                 {
-                    ToolTip = 'Specifies the Reference 6.';
                     CaptionClass = GetCaptionClassValue(6, RefTxt);
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
                 field("Size 6"; Rec."Size 6")
                 {
-                    ToolTip = 'Specifies the Size 6.';
                     CaptionClass = GetCaptionClassValue(6, '');
 
                     trigger OnValidate()
@@ -171,21 +151,18 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                 }
                 field("Difference 6"; Rec."Difference 6")
                 {
-                    ToolTip = 'Specifies the Difference 6.';
                     CaptionClass = GetCaptionClassValue(6, DiffTxt);
                     Editable = false;
                     StyleExpr = DiffSize06Style;
                 }
                 field("Reference 7"; Rec."Reference 7")
                 {
-                    ToolTip = 'Specifies the Reference 7.';
                     CaptionClass = GetCaptionClassValue(7, RefTxt);
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
                 field("Size 7"; Rec."Size 7")
                 {
-                    ToolTip = 'Specifies the Size 7.';
                     CaptionClass = GetCaptionClassValue(7, '');
 
                     trigger OnValidate()
@@ -195,21 +172,18 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                 }
                 field("Difference 7"; Rec."Difference 7")
                 {
-                    ToolTip = 'Specifies the Difference 7.';
                     CaptionClass = GetCaptionClassValue(7, DiffTxt);
                     Editable = false;
                     StyleExpr = DiffSize07Style;
                 }
                 field("Reference 8"; Rec."Reference 8")
                 {
-                    ToolTip = 'Specifies the Reference 8.';
                     CaptionClass = GetCaptionClassValue(8, RefTxt);
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
                 field("Size 8"; Rec."Size 8")
                 {
-                    ToolTip = 'Specifies the Size 8.';
                     CaptionClass = GetCaptionClassValue(8, '');
 
                     trigger OnValidate()
@@ -219,21 +193,18 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                 }
                 field("Difference 8"; Rec."Difference 8")
                 {
-                    ToolTip = 'Specifies the Difference 8.';
                     CaptionClass = GetCaptionClassValue(8, DiffTxt);
                     Editable = false;
                     StyleExpr = DiffSize08Style;
                 }
                 field("Reference 9"; Rec."Reference 9")
                 {
-                    ToolTip = 'Specifies the Reference 9.';
                     CaptionClass = GetCaptionClassValue(9, RefTxt);
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
                 field("Size 9"; Rec."Size 9")
                 {
-                    ToolTip = 'Specifies the Size 9.';
                     CaptionClass = GetCaptionClassValue(9, '');
 
                     trigger OnValidate()
@@ -243,21 +214,18 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                 }
                 field("Difference 9"; Rec."Difference 9")
                 {
-                    ToolTip = 'Specifies the Difference 9.';
                     CaptionClass = GetCaptionClassValue(9, DiffTxt);
                     Editable = false;
                     StyleExpr = DiffSize09Style;
                 }
                 field("Reference 10"; Rec."Reference 10")
                 {
-                    ToolTip = 'Specifies the Reference 10.';
                     CaptionClass = GetCaptionClassValue(10, RefTxt);
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
                 field("Size 10"; Rec."Size 10")
                 {
-                    ToolTip = 'Specifies the Size 10.';
                     CaptionClass = GetCaptionClassValue(10, '');
 
                     trigger OnValidate()
@@ -267,21 +235,18 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                 }
                 field("Difference 10"; Rec."Difference 10")
                 {
-                    ToolTip = 'Specifies the Difference 10.';
                     CaptionClass = GetCaptionClassValue(10, DiffTxt);
                     Editable = false;
                     StyleExpr = DiffSize10Style;
                 }
                 field("Reference 11"; Rec."Reference 11")
                 {
-                    ToolTip = 'Specifies the Reference 11.';
                     CaptionClass = GetCaptionClassValue(11, RefTxt);
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
                 field("Size 11"; Rec."Size 11")
                 {
-                    ToolTip = 'Specifies the Size 11.';
                     CaptionClass = GetCaptionClassValue(11, '');
 
                     trigger OnValidate()
@@ -291,21 +256,18 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                 }
                 field("Difference 11"; Rec."Difference 11")
                 {
-                    ToolTip = 'Specifies the Difference 11.';
                     CaptionClass = GetCaptionClassValue(11, DiffTxt);
                     Editable = false;
                     StyleExpr = DiffSize11Style;
                 }
                 field("Reference 12"; Rec."Reference 12")
                 {
-                    ToolTip = 'Specifies the Reference 12.';
                     CaptionClass = GetCaptionClassValue(12, RefTxt);
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
                 field("Size 12"; Rec."Size 12")
                 {
-                    ToolTip = 'Specifies the Size 12.';
                     CaptionClass = GetCaptionClassValue(12, '');
 
                     trigger OnValidate()
@@ -315,21 +277,18 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                 }
                 field("Difference 12"; Rec."Difference 12")
                 {
-                    ToolTip = 'Specifies the Difference 12.';
                     CaptionClass = GetCaptionClassValue(12, DiffTxt);
                     Editable = false;
                     StyleExpr = DiffSize12Style;
                 }
                 field("Reference 13"; Rec."Reference 13")
                 {
-                    ToolTip = 'Specifies the Reference 13.';
                     CaptionClass = GetCaptionClassValue(13, RefTxt);
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
                 field("Size 13"; Rec."Size 13")
                 {
-                    ToolTip = 'Specifies the Size 13.';
                     CaptionClass = GetCaptionClassValue(13, '');
 
                     trigger OnValidate()
@@ -339,21 +298,18 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                 }
                 field("Difference 13"; Rec."Difference 13")
                 {
-                    ToolTip = 'Specifies the Difference 13.';
                     CaptionClass = GetCaptionClassValue(13, DiffTxt);
                     Editable = false;
                     StyleExpr = DiffSize13Style;
                 }
                 field("Reference 14"; Rec."Reference 14")
                 {
-                    ToolTip = 'Specifies the Reference 14.';
                     CaptionClass = GetCaptionClassValue(14, RefTxt);
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
                 field("Size 14"; Rec."Size 14")
                 {
-                    ToolTip = 'Specifies the Size 14.';
                     CaptionClass = GetCaptionClassValue(14, '');
 
                     trigger OnValidate()
@@ -363,21 +319,18 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                 }
                 field("Difference 14"; Rec."Difference 14")
                 {
-                    ToolTip = 'Specifies the Difference 14.';
                     CaptionClass = GetCaptionClassValue(14, DiffTxt);
                     Editable = false;
                     StyleExpr = DiffSize14Style;
                 }
                 field("Reference 15"; Rec."Reference 15")
                 {
-                    ToolTip = 'Specifies the Reference 15.';
                     CaptionClass = GetCaptionClassValue(15, RefTxt);
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
                 field("Size 15"; Rec."Size 15")
                 {
-                    ToolTip = 'Specifies the Size 15.';
                     CaptionClass = GetCaptionClassValue(15, '');
 
                     trigger OnValidate()
@@ -387,21 +340,18 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                 }
                 field("Difference 15"; Rec."Difference 15")
                 {
-                    ToolTip = 'Specifies the Difference 15.';
                     CaptionClass = GetCaptionClassValue(15, DiffTxt);
                     Editable = false;
                     StyleExpr = DiffSize15Style;
                 }
                 field("Reference 16"; Rec."Reference 16")
                 {
-                    ToolTip = 'Specifies the Reference 16.';
                     CaptionClass = GetCaptionClassValue(16, RefTxt);
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
                 field("Size 16"; Rec."Size 16")
                 {
-                    ToolTip = 'Specifies the Size 16.';
                     CaptionClass = GetCaptionClassValue(16, '');
 
                     trigger OnValidate()
@@ -411,21 +361,18 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                 }
                 field("Difference 16"; Rec."Difference 16")
                 {
-                    ToolTip = 'Specifies the Difference 16.';
                     CaptionClass = GetCaptionClassValue(16, DiffTxt);
                     Editable = false;
                     StyleExpr = DiffSize16Style;
                 }
                 field("Reference 17"; Rec."Reference 17")
                 {
-                    ToolTip = 'Specifies the Reference 17.';
                     CaptionClass = GetCaptionClassValue(17, RefTxt);
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
                 field("Size 17"; Rec."Size 17")
                 {
-                    ToolTip = 'Specifies the Size 17.';
                     CaptionClass = GetCaptionClassValue(17, '');
 
                     trigger OnValidate()
@@ -435,21 +382,18 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                 }
                 field("Difference 17"; Rec."Difference 17")
                 {
-                    ToolTip = 'Specifies the Difference 17.';
                     CaptionClass = GetCaptionClassValue(17, DiffTxt);
                     Editable = false;
                     StyleExpr = DiffSize17Style;
                 }
                 field("Reference 18"; Rec."Reference 18")
                 {
-                    ToolTip = 'Specifies the Reference 18.';
                     CaptionClass = GetCaptionClassValue(18, RefTxt);
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
                 field("Size 18"; Rec."Size 18")
                 {
-                    ToolTip = 'Specifies the Size 18.';
                     CaptionClass = GetCaptionClassValue(18, '');
 
                     trigger OnValidate()
@@ -459,21 +403,18 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                 }
                 field("Difference 18"; Rec."Difference 18")
                 {
-                    ToolTip = 'Specifies the Difference 18.';
                     CaptionClass = GetCaptionClassValue(18, DiffTxt);
                     Editable = false;
                     StyleExpr = DiffSize18Style;
                 }
                 field("Reference 19"; Rec."Reference 19")
                 {
-                    ToolTip = 'Specifies the Reference 19.';
                     CaptionClass = GetCaptionClassValue(19, RefTxt);
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
                 field("Size 19"; Rec."Size 19")
                 {
-                    ToolTip = 'Specifies the Size 19.';
                     CaptionClass = GetCaptionClassValue(19, '');
 
                     trigger OnValidate()
@@ -483,21 +424,18 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                 }
                 field("Difference 19"; Rec."Difference 19")
                 {
-                    ToolTip = 'Specifies the Difference 19.';
                     CaptionClass = GetCaptionClassValue(19, DiffTxt);
                     Editable = false;
                     StyleExpr = DiffSize19Style;
                 }
                 field("Reference 20"; Rec."Reference 20")
                 {
-                    ToolTip = 'Specifies the Reference 20.';
                     CaptionClass = GetCaptionClassValue(20, RefTxt);
                     Editable = false;
                     Visible = ShowRefTxt;
                 }
                 field("Size 20"; Rec."Size 20")
                 {
-                    ToolTip = 'Specifies the Size 20.';
                     CaptionClass = GetCaptionClassValue(20, '');
 
                     trigger OnValidate()
@@ -507,7 +445,6 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                 }
                 field("Difference 20"; Rec."Difference 20")
                 {
-                    ToolTip = 'Specifies the Difference 20.';
                     CaptionClass = GetCaptionClassValue(20, DiffTxt);
                     Editable = false;
                     StyleExpr = DiffSize20Style;

@@ -26,49 +26,38 @@ page 5079499 "BET FN EDI Event Journal"
                 ShowCaption = false;
                 field("Event No."; Rec."Event No.")
                 {
-                    ToolTip = 'Specifies the Event No.';
                 }
                 field("Event Type"; Rec."Event Type")
                 {
-                    ToolTip = 'Specifies the Event Type.';
                 }
                 field("Event Date"; Rec."Event Date")
                 {
-                    ToolTip = 'Specifies the Event Date.';
                 }
                 field("Event Time"; Rec."Event Time")
                 {
-                    ToolTip = 'Specifies the Event Time.';
                 }
                 field("File Name"; Rec."File Name")
                 {
-                    ToolTip = 'Specifies the File Name.';
                 }
                 field("Start Time"; Rec."Start Time")
                 {
-                    ToolTip = 'Specifies the Start Time.';
                     Visible = false;
                 }
                 field("End Time"; Rec."End Time")
                 {
-                    ToolTip = 'Specifies the End Time.';
                     Visible = false;
                 }
                 field("Error Text"; Rec."Error Text")
                 {
-                    ToolTip = 'Specifies the Error Text.';
                 }
                 field("Document Type"; Rec."Document Type")
                 {
-                    ToolTip = 'Specifies the Document Type.';
                 }
                 field(Finished; Rec.Finished)
                 {
-                    ToolTip = 'Specifies if the process is finished.';
                 }
                 field("Finished By"; Rec."Finished By")
                 {
-                    ToolTip = 'Specifies the user that has finished the process.';
                 }
             }
         }

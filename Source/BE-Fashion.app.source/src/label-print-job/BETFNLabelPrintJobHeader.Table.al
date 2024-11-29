@@ -14,7 +14,7 @@ table 5079320 "BET FN Label Print Job Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the number of the Label Print Job according to the specific number series.';
             trigger OnValidate()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -35,6 +35,7 @@ table 5079320 "BET FN Label Print Job Header"
         field(3; "Source Type"; Integer)
         {
             Caption = 'Source Type';
+            ToolTip = 'Specifies the type of source document that the label print job relates to.';
         }
         field(4; "Source Subtype"; Integer)
         {
@@ -43,33 +44,38 @@ table 5079320 "BET FN Label Print Job Header"
         field(5; "Source No."; Code[20])
         {
             Caption = 'Source No.';
+            ToolTip = 'Specifies the number of the source document that the label print job originates from.';
         }
         field(6; "Label Type"; Code[10])
         {
             Caption = 'Label Type';
             TableRelation = "BET FN Label Type";
+            ToolTip = 'Specifies the code of the label type used in the label print job.';
         }
         field(7; "Printer Name"; Text[250])
         {
             Caption = 'Printer Name';
             TableRelation = Printer;
+            ToolTip = 'Specifies the printer that the user will be allowed to use or on which the labels will be printed.';
         }
         field(8; Status; Option)
         {
             Caption = 'Status';
             OptionCaption = 'Open,Released,Printed';
             OptionMembers = Open,Released,Printed;
+            ToolTip = 'Specifies whether the document is open, has been released to the next stage of processing or has already been printed.';
         }
         field(9; "Document Date"; Date)
         {
             Caption = 'Document Date';
+            ToolTip = 'Specifies the date when the related document was created.';
         }
         field(10; "Sales Type"; Option)
         {
             Caption = 'Sales Type';
             OptionCaption = 'Customer,Customer Price Group,All Customers,Campaign';
             OptionMembers = Customer,"Customer Price Group","All Customers",Campaign;
-
+            ToolTip = 'Specifies the sales price type, which defines whether the price is for an individual, group, all customers, or a campaign.';
             trigger OnValidate()
             begin
                 if "Sales Type" <> xRec."Sales Type" then
@@ -84,7 +90,7 @@ table 5079320 "BET FN Label Print Job Header"
             if ("Sales Type" = const(Customer)) Customer
             else
             if ("Sales Type" = const(Campaign)) Campaign;
-
+            ToolTip = 'Specifies the code that belongs to the Sales Type.';
             trigger OnValidate()
             var
                 Customer_LT: Record Customer;
@@ -120,16 +126,19 @@ table 5079320 "BET FN Label Print Job Header"
         field(12; "Sales Price Date"; Date)
         {
             Caption = 'Sales Price Date';
+            ToolTip = 'Specifies the date from which the sales price should be found.';
         }
         field(13; "Currency Code"; Code[10])
         {
             Caption = 'Currency Code';
             TableRelation = Currency;
+            ToolTip = 'Specifies the code for the currency of the sales price.';
         }
         field(14; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the location of the source document or the location or the location where the label print job is used for.';
         }
         field(15; "Label Type Description"; Text[30])
         {
@@ -137,6 +146,7 @@ table 5079320 "BET FN Label Print Job Header"
             Caption = 'Label Type Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the description of the label type used in the label print job.';
         }
     }
 

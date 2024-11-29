@@ -18,23 +18,18 @@ page 5079317 "BET FN Shop Class Assgd"
             {
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ToolTip = 'Specifies the Item Category Code.';
                 }
                 field("Item Category Description"; Rec."Item Category Description")
                 {
-                    ToolTip = 'Specifies the Item Category Description.';
                 }
                 field("Shop Class Code"; Rec."Shop Class Code")
                 {
-                    ToolTip = 'Specifies the Shop Class Code.';
                 }
                 field("Location Active"; Rec."Location Active")
                 {
-                    ToolTip = 'Specifies if the location is active.';
                 }
             }
         }

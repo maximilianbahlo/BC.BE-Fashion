@@ -20,31 +20,24 @@ page 5407794 "BET FN Admeas Prod Rcdg Lt"
             {
                 field("Admeas. Prod. Dev. Doc. No."; Rec."Admeas. Prod. Dev. Doc. No.")
                 {
-                    ToolTip = 'Specifies the Admeas. Prod. Dev. Doc. No.';
                 }
                 field("Recording No."; Rec."Recording No.")
                 {
-                    ToolTip = 'Specifies the Recording No.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field("Sample Type"; Rec."Sample Type")
                 {
-                    ToolTip = 'Specifies the Sample Type.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                 }
             }
         }

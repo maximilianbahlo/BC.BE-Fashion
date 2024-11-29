@@ -11,7 +11,6 @@ pageextension 5079254 "BET FN Whse Pick Subp Ext" extends "Whse. Pick Subform"
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 Editable = false;
-                ToolTip = 'Specifies the EAN Code.';
                 ApplicationArea = All;
             }
         }
@@ -31,13 +30,11 @@ pageextension 5079254 "BET FN Whse Pick Subp Ext" extends "Whse. Pick Subform"
             field("BET FN Picking Carriage No"; Rec."BET FN Picking Carriage No")
             {
                 Editable = false;
-                ToolTip = 'Specifies the Picking Carriage No.';
                 ApplicationArea = All;
             }
             field("BET FN Picking Container No."; Rec."BET FN Picking Container No")
             {
                 Editable = false;
-                ToolTip = 'Specifies the Picking Container No.';
                 ApplicationArea = All;
             }
             #endregion [pmde]

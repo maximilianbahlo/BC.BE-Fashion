@@ -19,11 +19,13 @@ table 5079209 "BET FN Item Category Size Run"
             Caption = 'Item Category Code';
             Description = 'USC 28.02.18 Code10 => Code20';
             TableRelation = "Item Category";
+            ToolTip = 'Specifies the Item Category Code.';
         }
         field(2; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Total";
+            ToolTip = 'Specifies the Size Run.';
         }
         field(4; "Description Size Run"; Text[30])
         {
@@ -33,6 +35,7 @@ table 5079209 "BET FN Item Category Size Run"
             Description = 'nicht benutzt';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Size Run Description.';
         }
     }
 

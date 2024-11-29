@@ -19,44 +19,34 @@ page 5594112 "BET FN Restacking List"
             {
                 field(No; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No..';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                 }
                 field(PurchaserCode; Rec."Purchaser Code")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Purchaser Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(NoOfFromLocations; Rec."No. of From Locations")
                 {
-                    ToolTip = 'Specifies the No. of From Locations.';
                 }
                 field(NoOfToLocations; Rec."No. of To-Locations")
                 {
-                    ToolTip = 'Specifies the No. of To-Locations.';
                 }
                 field(NoOfItemColours; Rec."No. of Item Colours")
                 {
-                    ToolTip = 'Specifies the No. of Item Colours.';
                 }
                 field(NoOfLocScanNotStarted; Rec."No. of Loc. Scan not started")
                 {
-                    ToolTip = 'Specifies the No. of Loc. Scan not started.';
                 }
                 field(NoOfLocScanStartNotFin; Rec."No. of Loc. Scan startNot fin")
                 {
-                    ToolTip = 'Specifies the No. of Loc. Scan startNot fin.';
                 }
                 field(NoOfLocScanFinished; Rec."No. of Loc. Scan finished")
                 {
-                    ToolTip = 'Specifies the No. of Loc. Scan finished.';
                 }
                 field("No. of Loc. Scan finished Ratio"; RestackingMgt_GC.CalcFinishedPercent(Rec))
                 {
@@ -67,7 +57,6 @@ page 5594112 "BET FN Restacking List"
                 }
                 field(CreatedDate; Rec."Created Date")
                 {
-                    ToolTip = 'Specifies the Created Date.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -76,7 +65,6 @@ page 5594112 "BET FN Restacking List"
                 }
                 field(CreatedTime; Rec."Created Time")
                 {
-                    ToolTip = 'Specifies the Created Time.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -85,7 +73,6 @@ page 5594112 "BET FN Restacking List"
                 }
                 field(CreatedByUser; Rec."Created by user")
                 {
-                    ToolTip = 'Specifies the Created by user.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -94,7 +81,6 @@ page 5594112 "BET FN Restacking List"
                 }
                 field("No Item and Quantity Check"; Rec."No Item and Quantity Check")
                 {
-                    ToolTip = 'Specifies the value of the No Item and Quantity Check field.';
                 }
             }
         }

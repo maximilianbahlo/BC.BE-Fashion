@@ -28,35 +28,42 @@ table 5079334 "BET FN Price Notif. Buffer"
         {
             Caption = 'No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(5; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour Code.';
         }
         field(6; Inventory; Decimal)
         {
             BlankZero = true;
             Caption = 'Inventory';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Inventory.';
         }
         field(7; "Transfer Inventory"; Decimal)
         {
             BlankZero = true;
             Caption = 'Transfer Inventory';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Transfer Inventory.';
         }
         field(8; "Current Gross Sales Price"; Decimal)
         {
             Caption = 'Current Gross Sales Price';
+            ToolTip = 'Specifies the Current Gross Sales Price.';
         }
         field(9; "New Gross Sales Price"; Decimal)
         {
             Caption = 'New Gross Sales Price';
+            ToolTip = 'Specifies the New Gross Sales Price.';
         }
         field(10; Status; Enum "BET FN Price Mgt Status")
         {
             Caption = 'Status';
+            ToolTip = 'Specifies the Status.';
         }
         field(11; Indentation; Integer)
         {
@@ -65,10 +72,12 @@ table 5079334 "BET FN Price Notif. Buffer"
         field(12; "Line Type"; Enum "BET FN Price Mgt Line Type")
         {
             Caption = 'Line Type';
+            ToolTip = 'Specifies the Line Type.';
         }
         field(13; Description; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Location Name.';
         }
         field(14; "Source Entry No."; Integer)
         {
@@ -80,10 +89,12 @@ table 5079334 "BET FN Price Notif. Buffer"
             Caption = 'No. 2';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item No. 2.';
         }
         field(16; "Reduction Date"; Date)
         {
             Caption = 'Reduction Date';
+            ToolTip = 'Specifies the Reduction Date.';
         }
     }
 

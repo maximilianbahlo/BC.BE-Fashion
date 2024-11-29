@@ -63,7 +63,6 @@ page 5407716 "BET FN MDE Warehouse Cor"
             }
             field("Reason Code"; Rec."Reason Code")
             {
-                ToolTip = 'Specifies the value of the Reason Code field.';
             }
             field("Location Code"; Rec."Location Code")
             {
@@ -104,7 +103,6 @@ page 5407716 "BET FN MDE Warehouse Cor"
             }
             field("Total Quantity"; Rec."Total Quantity")
             {
-                ToolTip = 'Specifies the value of the Total Quantity field.';
             }
         }
     }

@@ -16,7 +16,6 @@ page 5581078 "BET FN Whse. Rcpt. Fr. List"
 
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the number of the document.';
                     trigger OnAssistEdit()
                     begin
                         if Rec.AssistEdit(Rec, xRec) then
@@ -26,19 +25,16 @@ page 5581078 "BET FN Whse. Rcpt. Fr. List"
 
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the no. of the vendor that sent the packages.';
                     Editable = false;
                 }
 
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ToolTip = 'Specifies the name of the vendor that sent the packages.';
                     Editable = false;
                 }
 
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the status of the document.';
                     Editable = false;
                 }
 
@@ -60,32 +56,26 @@ page 5581078 "BET FN Whse. Rcpt. Fr. List"
 
                 field("Created From"; Rec."Created From")
                 {
-                    ToolTip = 'Specifies which user created the document.';
                 }
 
                 field("Created Date"; Rec."Created Date")
                 {
-                    ToolTip = 'Specifies the date the document was created.';
                 }
 
                 field("Created Time"; Rec."Created Time")
                 {
-                    ToolTip = 'Specifies the time the document was created.';
                 }
 
                 field("Finished From"; Rec."Finished From")
                 {
-                    ToolTip = 'Specifies which user finished the document.';
                 }
 
                 field("Finished Date"; Rec."Finished Date")
                 {
-                    ToolTip = 'Specifies the date the document was finished.';
                 }
 
                 field("Finished Time"; Rec."Finished Time")
                 {
-                    ToolTip = 'Specifies the time the document was finished.';
                 }
             }
 

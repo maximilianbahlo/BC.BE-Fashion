@@ -25,42 +25,35 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                     field("Admeas. Prod. Dev. Doc. No."; Rec."Admeas. Prod. Dev. Doc. No.")
                     {
                         Caption = 'Admeasurement Production Development Document No.';
-                        ToolTip = 'Specifies the Admeas. Prod. Dev. Doc. No.';
                         Editable = false;
                     }
                     field("Recording No."; Rec."Recording No.")
                     {
                         Caption = 'Recoding No.';
-                        ToolTip = 'Specifies the Recording No.';
                         Editable = false;
                     }
                     field("Sample Type"; Rec."Sample Type")
                     {
                         Caption = 'Sample Type';
-                        ToolTip = 'Specifies the Sample Type.';
                         ShowMandatory = true;
                     }
                     field(Description; Rec.Description)
                     {
                         Caption = 'Description';
-                        ToolTip = 'Specifies the Description.';
                     }
                     field("Item No."; Rec."Item No.")
                     {
                         Caption = 'Item No.';
-                        ToolTip = 'Specifies the Item No.';
                         Editable = false;
                     }
                     field("Size Run"; Rec."Size Run")
                     {
                         Caption = 'Size Run Code';
-                        ToolTip = 'Specifies the Size Run.';
                         Editable = false;
                     }
                     field("Admeasurement Scale No."; Rec."Admeasurement Scale No.")
                     {
                         Caption = 'Admeasurement Scale No.';
-                        ToolTip = 'Specifies the Admeasurement Scale No.';
                     }
                 }
                 group(Control5079218)
@@ -69,12 +62,10 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                     field(Status; Rec.Status)
                     {
                         Caption = 'Status';
-                        ToolTip = 'Specifies the Status.';
                     }
                     field("Last Date/Time Modified"; Rec."Last Date/Time Modified")
                     {
                         Caption = 'Last Date/Time Modified';
-                        ToolTip = 'Specifies the timestamp of the last modification.';
                         Editable = false;
                         Visible = false;
                         Enabled = false;
@@ -85,7 +76,6 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                     field("Last Modified by User"; Rec."Last Modified by User")
                     {
                         Caption = 'Last Modified by User';
-                        ToolTip = 'Specifies the modifying user.';
                         Editable = false;
                         Visible = false;
                         Enabled = false;
@@ -96,7 +86,6 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                     field("Creation Date/Time"; Rec."Creation Date/Time")
                     {
                         Caption = 'Creation Date/Time';
-                        ToolTip = 'Specifies the creation date and the creation time.';
                         Editable = false;
                         Visible = false;
                         Enabled = false;
@@ -107,7 +96,6 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                     field("Created by User"; Rec."Created by User")
                     {
                         Caption = 'Created by User';
-                        ToolTip = 'Specifies the creating user.';
                         Editable = false;
                         Visible = false;
                         Enabled = false;

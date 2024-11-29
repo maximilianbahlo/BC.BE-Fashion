@@ -198,7 +198,6 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 }
                 field(Status; Rec."BET FN Status")
                 {
-                    ToolTip = 'Specifies the Status.';
                 }
                 field("Currency Code"; Rec."Currency Code")
                 {
@@ -207,7 +206,6 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 }
                 field("Vendor Order No."; Rec."BET FN Vendor Order No")
                 {
-                    ToolTip = 'Specifies the Vendor Order No.';
                     Visible = false;
                 }
                 field("Whse. Outstanding Qty. (Base)"; Rec."Whse. Outstanding Qty. (Base)")
@@ -224,7 +222,6 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 }
                 field(Brand; Rec."BET FN Brand")
                 {
-                    ToolTip = 'Specifies the Brand.';
                     Style = Attention;
                     StyleExpr = BrandAttention;
                 }
@@ -271,23 +268,18 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 }
                 field("Statistic Colour Code"; Rec."BET FN Statistic Colour Code")
                 {
-                    ToolTip = 'Specifies the Statistic Colour Code.';
                 }
                 field(Colour; Rec."BET FN Colour")
                 {
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Colour Description"; Rec."BET FN Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Size Run"; Rec."BET FN Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec."BET FN Size")
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field(Quantity; Rec.Quantity)
                 {

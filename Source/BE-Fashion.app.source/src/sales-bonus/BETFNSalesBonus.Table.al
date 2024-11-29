@@ -14,6 +14,7 @@ table 5079347 "BET FN Sales Bonus"
         field(1; "Code"; Code[10])
         {
             Caption = 'Code';
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[30])
         {
@@ -22,6 +23,7 @@ table 5079347 "BET FN Sales Bonus"
         field(3; Amount; Decimal)
         {
             Caption = 'Amount';
+            ToolTip = 'Specifies the Amount.';
         }
         field(4; Type; Option)
         {
@@ -35,6 +37,7 @@ table 5079347 "BET FN Sales Bonus"
         field(5; "Sales Bonus Type"; Enum "BET FN Sales Bonus Type")
         {
             Caption = 'Sales Bonus Type';
+            ToolTip = 'Specifies the Sales Bonus Type.';
         }
     }
 

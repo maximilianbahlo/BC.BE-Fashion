@@ -12,6 +12,7 @@ tableextension 5079211 "BET FN Report Selections Ext" extends "Report Selections
             DataClassification = CustomerContent;
             Caption = 'Email Attachment Type';
             TableRelation = "BET FN Fashion Doc Typ Assgd"."Attachment Type" where("Source Table" = const(5079422));
+            ToolTip = 'Specifies the Email Attachment Type.';
         }
         #endregion [email]
     }

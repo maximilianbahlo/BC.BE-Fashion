@@ -35,52 +35,44 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 ShowCaption = false;
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the Document No.';
                     StyleExpr = GeneralStyle_G;
                     Visible = false;
                 }
                 field("Line No."; Rec."Line No.")
                 {
-                    ToolTip = 'Specifies the Line No.';
                     StyleExpr = GeneralStyle_G;
                     Visible = false;
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     Editable = false;
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
                 }
                 field("Item Descritption"; Rec."Item Descritption")
                 {
-                    ToolTip = 'Specifies the Item Description.';
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                     Editable = false;
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                     Editable = false;
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
                 }
                 field("Planned Shipment Date"; Rec."Planned Shipment Date")
                 {
-                    ToolTip = 'Specifies the Planned Shipment Date.';
                     Editable = false;
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
@@ -88,7 +80,6 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field("Realized Shipment Date"; Rec."Realized Shipment Date")
                 {
-                    ToolTip = 'Specifies the Realized Shipment Date.';
                     Editable = false;
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
@@ -96,7 +87,6 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field("Expected Receipt Date"; Rec."Expected Receipt Date")
                 {
-                    ToolTip = 'Specifies the Expected Receipt Date.';
                     Editable = false;
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
@@ -104,7 +94,6 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field("Line Type"; Rec."Line Type")
                 {
-                    ToolTip = 'Specifies the Line Type.';
                     Editable = false;
                     StyleExpr = GeneralStyle_G;
                 }

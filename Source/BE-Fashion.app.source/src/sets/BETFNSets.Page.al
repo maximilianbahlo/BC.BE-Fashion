@@ -33,11 +33,9 @@ page 5079362 "BET FN Sets"
                 }
                 field("No. of Size Runs"; Rec."BET FN No Of Size Runs")
                 {
-                    ToolTip = 'Specifies the number of Size Runs.';
                 }
                 field("No. of Colours"; Rec."BET FN No Of Colours")
                 {
-                    ToolTip = 'Specifies the number of Colours.';
                 }
                 field("No. of Variants"; Rec."BET FN No Of Variants")
                 {

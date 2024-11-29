@@ -21,19 +21,15 @@ page 5079275 "BET FN Combine Documents Plan."
 
                 field("Customer No."; Rec."Customer No.")
                 {
-                    ToolTip = 'Specifies the value of the Customer No. field.';
                 }
                 field("Customer Name"; Rec."Customer Name")
                 {
-                    ToolTip = 'Specifies the value of the Customer Name field.';
                 }
                 field("Document Type"; Rec."Document Type")
                 {
-                    ToolTip = 'Specifies what type of documents will be combined.';
                 }
                 field("Automatic Document Posting"; Rec."Automatic Document Posting")
                 {
-                    ToolTip = 'Specifies if the resulting document will be posted automatically, without a visual check.';
                 }
             }
             group("Execution Interval")
@@ -42,8 +38,6 @@ page 5079275 "BET FN Combine Documents Plan."
 
                 field(Interval; Rec.Interval)
                 {
-                    ToolTip = 'Specifies the value of the Interval field.';
-
                     trigger OnValidate()
                     begin
                         SetEditable(Rec, true);
@@ -52,8 +46,6 @@ page 5079275 "BET FN Combine Documents Plan."
                 field("Monthly Interval"; Rec."Monthly Interval")
                 {
                     Editable = MonthlyEdit;
-                    ToolTip = 'Specifies the value of the Monthly Interval field.';
-
                     trigger OnValidate()
                     begin
                         SetEditable(Rec, true);
@@ -62,11 +54,9 @@ page 5079275 "BET FN Combine Documents Plan."
                 field("Specific Day"; Rec."Specific Day")
                 {
                     Editable = SpecificDayEdit;
-                    ToolTip = 'Specifies the value of the Specific Day field.';
                 }
                 field("Next Execution Date"; Rec."Next Execution Date")
                 {
-                    ToolTip = 'Specifies the value of the Next Execution Date field.';
                 }
                 group(Group)
                 {
@@ -75,31 +65,24 @@ page 5079275 "BET FN Combine Documents Plan."
 
                     field(Monday; Rec.Monday)
                     {
-                        ToolTip = 'Specifies if the Combine Documents task will be executed on Modays.';
                     }
                     field(Tuesday; Rec.Tuesday)
                     {
-                        ToolTip = 'Specifies if the Combine Documents task will be executed on Tuesdays.';
                     }
                     field(Wednesday; Rec.Wednesday)
                     {
-                        ToolTip = 'Specifies if the Combine Documents task will be executed on Wednesdays.';
                     }
                     field(Thursday; Rec.Thursday)
                     {
-                        ToolTip = 'Specifies if the Combine Documents task will be executed on Thursdays.';
                     }
                     field(Friday; Rec.Friday)
                     {
-                        ToolTip = 'Specifies if the Combine Documents task will be executed on Fridays.';
                     }
                     field(Saturday; Rec.Saturday)
                     {
-                        ToolTip = 'Specifies if the Combine Documents task will be executed on Saturdays.';
                     }
                     field(Sunday; Rec.Sunday)
                     {
-                        ToolTip = 'Specifies if the Combine Documents task will be executed on Sundays.';
                     }
                 }
             }
@@ -109,15 +92,12 @@ page 5079275 "BET FN Combine Documents Plan."
 
                 field("Filter Date On"; Rec."Filter Date On")
                 {
-                    ToolTip = 'Specifies the field that will be used to filter the date on.';
                 }
                 field("Filter Date Until"; Rec."Filter Date Until")
                 {
-                    ToolTip = 'Specifies the value of the Filter Date Until field.';
                 }
                 field("Calculation Until"; Rec."Calculation Until")
                 {
-                    ToolTip = 'Specifies the maximum date of the documents to be combined.';
                 }
             }
             group(History)
@@ -126,7 +106,6 @@ page 5079275 "BET FN Combine Documents Plan."
 
                 field("Last Execution Date"; Rec."Last Execution")
                 {
-                    ToolTip = 'Specifies the value of the Last Execution field.';
                 }
             }
         }

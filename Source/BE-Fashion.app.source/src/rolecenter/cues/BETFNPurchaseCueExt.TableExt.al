@@ -23,6 +23,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
             Caption = 'Purchase Invoices - All';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Purchase Invoices - All field.';
         }
         field(5079210; "BET FN Purchase Orders All"; Integer)
         {
@@ -42,6 +43,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
             Caption = 'Purchase Orders - Overdue';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Purchase Orders - Overdue field.';
         }
         field(5079215; "BET FN Purchase Cr Memos All"; Integer)
         {
@@ -50,6 +52,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
             Caption = 'Purchase Credit Memos - All';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Purchase Credit Memos - All field.';
         }
         field(5079220; "BET FN Advices All"; Integer)
         {
@@ -58,6 +61,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
             Caption = 'Advices - All';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Advices - All field.';
         }
         field(5079221; "BET FN Advices Overdue"; Integer)
         {
@@ -66,6 +70,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
             Caption = 'Advices - Overdue';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Advices - Overdue field.';
         }
         field(5079222; "BET FN Received Not Invoiced"; Integer)
         {
@@ -75,6 +80,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
             Description = 'FN BEDAV LT 20.04.15';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Received Not Invoiced field.';
         }
         field(5079262; "BET FN Not Released QC Docs"; Integer)
         {
@@ -85,6 +91,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
             Description = 'FN BEDAV SF 30.05.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Not Relased QC Documents field.';
         }
         field(5079263; "BET FN Not Finished QC Docs"; Integer)
         {
@@ -95,6 +102,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
             Description = 'FN BEDAV SF 30.05.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Not Finished QC Documents field.';
         }
         field(5079264; "BET FN Purchase Orders Open"; Integer)
         {
@@ -103,6 +111,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
             Caption = 'Purchase Orders - Open';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Purchase Orders - Open field.';
         }
         field(5079265; "BET FN Purch Ord Pend Approval"; Integer)
         {
@@ -111,6 +120,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
             Caption = 'Purchase Orders - Pending Approval';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Purchase Orders - Pending Approval field.';
         }
         field(5079266; "BET FN Component Providing"; Integer)
         {
@@ -118,6 +128,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
             Caption = 'Component Providing - Not Registered';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Component Providing - Not Registered field.';
         }
         field(5079267; "BET FN Warehouse Receipts All"; Integer)
         {
@@ -126,6 +137,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
             Caption = 'Warehouse Receipts - All';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Warehouse Receipts - All field.';
         }
         field(5079268; "BET FN Order Proposal Open"; Integer)
         {
@@ -134,6 +146,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
             Caption = 'Order Proposals - Open';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Order Proposals - Open field.';
         }
         field(5079269; "BET FN Order Proposal Ordered"; Integer)
         {
@@ -141,6 +154,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
             Caption = 'Order Proposals - Ordered';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Order Proposals - Ordered field.';
         }
         field(5079270; "BET FN Purch Return Ords Open"; Integer)
         {
@@ -149,6 +163,7 @@ tableextension 5232568 "BET FN Purchase Cue Ext" extends "Purchase Cue"
             Caption = 'Purchase Return Orders - Open';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Purchase Return Orders - Open field.';
         }
     }
 }

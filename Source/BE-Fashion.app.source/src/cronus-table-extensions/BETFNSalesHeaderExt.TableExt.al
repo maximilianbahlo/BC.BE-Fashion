@@ -60,7 +60,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Block Order';
-
+            ToolTip = 'Specifies if the sales order is a Block Order.';
             trigger OnValidate()
             var
                 SalesLine_LT: Record "Sales Line";
@@ -91,12 +91,14 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             DataClassification = CustomerContent;
             Caption = 'Attached to Block Order No.';
             TableRelation = "Sales Header"."No." where("Document Type" = const(Order));
+            ToolTip = 'Specifies the Doument No. of the Block Order where this Sales Order is attached to.';
         }
         #endregion [distribution]
         field(5079243; "BET FN Only One Shpt Allowd"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Only One Shipment allowed';
+            ToolTip = 'Specifies if only a single sales shipment is allowed for this sales order.';
         }
         field(5079244; "BET FN Invoice Copies"; Integer)
         {
@@ -107,7 +109,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer Customer';
-
+            ToolTip = 'Specifies if the customer is a transfer customer.';
             trigger OnValidate()
             var
                 SalesLine_LT: Record "Sales Line";
@@ -125,7 +127,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             DataClassification = CustomerContent;
             Caption = 'Transfer Cust. Location Code';
             TableRelation = Location where("Use As In-Transit" = const(false));
-
+            ToolTip = 'Specifies the Location Code of the Transfer Customer.';
             trigger OnValidate()
             var
                 SalesLine_LT: Record "Sales Line";
@@ -143,7 +145,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             Caption = 'Customer Condition';
             TableRelation = "BET FN Supplier Condition".Code where(Type = const(Customer),
                                                              "Source No." = field("Sell-to Customer No."));
-
+            ToolTip = 'Specifies the Supplier Condition.';
             trigger OnValidate()
             var
                 SupplierCondition_LT: Record "BET FN Supplier Condition";
@@ -188,7 +190,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             DataClassification = CustomerContent;
             Caption = 'Order Season Code';
             TableRelation = "BET FN Season";
-
+            ToolTip = 'Specifies the Order Season.';
             trigger OnValidate()
             begin
                 UpdateSalesLines(CopyStr(FieldCaption("BET FN Order Season"), 1, 100), false);
@@ -206,7 +208,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             InitValue = "Chain Discount";
             OptionCaption = 'Addition,Chain Discount';
             OptionMembers = Addition,"Chain Discount";
-
+            ToolTip = 'Specifies the Discount Type.';
             trigger OnValidate()
             var
                 SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -220,7 +222,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             BlankZero = true;
             Caption = '1. Discount %';
             DecimalPlaces = 1 : 2;
-
+            ToolTip = 'Specifies the 1. Discount %.';
             trigger OnValidate()
             var
                 SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -234,7 +236,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             BlankZero = true;
             Caption = '2. Discount %';
             DecimalPlaces = 1 : 2;
-
+            ToolTip = 'Specifies the 2. Discount %.';
             trigger OnValidate()
             var
                 SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -248,7 +250,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             BlankZero = true;
             Caption = '3. Discount %';
             DecimalPlaces = 1 : 2;
-
+            ToolTip = 'Specifies the 3. Discount %.';
             trigger OnValidate()
             var
                 SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -262,7 +264,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             BlankZero = true;
             Caption = '4. Discount %';
             DecimalPlaces = 1 : 2;
-
+            ToolTip = 'Specifies the 4. Discount %.';
             trigger OnValidate()
             var
                 SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -276,7 +278,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             BlankZero = true;
             Caption = '5. Discount %';
             DecimalPlaces = 1 : 2;
-
+            ToolTip = 'Specifies the 5. Discount %.';
             trigger OnValidate()
             var
                 SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
@@ -289,7 +291,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             DataClassification = CustomerContent;
             Caption = 'Whole Discount %';
             DecimalPlaces = 1 : 5;
-
+            ToolTip = 'Specifies the Whole Discount %.';
             trigger OnValidate()
             begin
                 UpdateSalesLines(CopyStr(FieldCaption("BET FN Whole Discount Pctg"), 1, 100), false);
@@ -299,7 +301,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Valuta Days';
-
+            ToolTip = 'Specifies the Valuta Days.';
             trigger OnValidate()
             var
                 MaximumValutaDaysErr: Label 'The maximum for valuta days is 365.';
@@ -330,7 +332,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Valuta Date';
-
+            ToolTip = 'Specifies the Valuta Date.';
             trigger OnValidate()
             begin
                 if "Document Type" = "Document Type"::Order then begin
@@ -359,7 +361,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
             TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
-
+            ToolTip = 'Specifies the Order Type.';
             trigger OnValidate()
             var
                 OrderType_LT: Record "BET FN Order Type";
@@ -385,7 +387,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             DataClassification = CustomerContent;
             Caption = 'Receiving Location Code';
             TableRelation = Location;
-
+            ToolTip = 'Specifies the Receiving Location Code.';
             trigger OnValidate()
             var
                 BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
@@ -398,21 +400,25 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Receiving Name';
+            ToolTip = 'Specifies the Receiving Name.';
         }
         field(5079282; "BET FN Receiving Name 2"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Receiving Name 2';
+            ToolTip = 'Specifies the Receiving Name 2.';
         }
         field(5079283; "BET FN Receiving Address"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Receiving Address';
+            ToolTip = 'Specifies the Receiving Address.';
         }
         field(5079284; "BET FN Receiving Address 2"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Receiving Address 2';
+            ToolTip = 'Specifies the Receiving Address 2.';
         }
         field(5079285; "BET FN Receiving City"; Text[30])
         {
@@ -423,7 +429,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             if ("BET FN Rec. Country/Region" = filter(<> '')) "Post Code".City where("Country/Region Code" = field("BET FN Rec. Country/Region"));
 
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the Receiving City.';
             trigger OnLookup()
             var
                 PostCode: Record "Post Code";
@@ -444,6 +450,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Receiving Contact';
+            ToolTip = 'Specifies the Receiving Contact.';
         }
         field(5079287; "BET FN Receiving Post Code"; Code[20])
         {
@@ -454,7 +461,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             if ("BET FN Rec. Country/Region" = filter(<> '')) "Post Code" where("Country/Region Code" = field("BET FN Rec. Country/Region"));
 
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the Receiving Post Code.';
             trigger OnLookup()
             var
                 PostCode: Record "Post Code";
@@ -476,13 +483,14 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             DataClassification = CustomerContent;
             CaptionClass = '5,1,' + "BET FN Rec. Country/Region";
             Caption = 'Receiving County';
+            ToolTip = 'Specifies the Receiving County.';
         }
         field(5079289; "BET FN Rec. Country/Region"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Receiving Country/Region Code';
             TableRelation = "Country/Region";
-
+            ToolTip = 'Specifies the Receiving Country/Region.';
             trigger OnValidate()
             var
                 PostCode: Record "Post Code";
@@ -498,7 +506,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             DataClassification = CustomerContent;
             Caption = 'Sales Channel';
             TableRelation = "BET FN Sales Channel";
-
+            ToolTip = 'Specifies the Sales Channel Code.';
             trigger OnValidate()
             var
                 BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
@@ -529,7 +537,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             DataClassification = CustomerContent;
             Caption = 'Agent No.';
             TableRelation = "BET FN Agent";
-
+            ToolTip = 'Specifies the Agent No.';
             trigger OnValidate()
             var
                 BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
@@ -562,7 +570,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Option Order';
-
+            ToolTip = 'Specifies if the document is an Option Order.';
             trigger OnValidate()
             begin
                 UpdateSalesLines(CopyStr(FieldCaption("BET FN Option Order"), 1, 100), false);
@@ -572,7 +580,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Option Order End Date';
-
+            ToolTip = 'Specifies the ending date of the Option Order.';
             trigger OnValidate()
             begin
                 UpdateSalesLines(CopyStr(FieldCaption("BET FN Option Order End Date"), 1, 100), false);
@@ -582,7 +590,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Customer Type';
-
+            ToolTip = 'Specifies the Customer Type.';
             trigger OnValidate()
             begin
                 UpdateSalesLines(CopyStr(FieldCaption("BET FN Customer Type"), 1, 100), false);
@@ -595,7 +603,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             Editable = false;
             OptionCaption = 'Whole Sale,Retail';
             OptionMembers = "Whole Sale",Retail;
-
+            ToolTip = 'Specifies the Business Type.';
             trigger OnValidate()
             begin
                 UpdateSalesLines(CopyStr(FieldCaption("BET FN Business Type"), 1, 100), false);
@@ -610,7 +618,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#27081 Pending removal - field will be removed in the future.';
             ObsoleteTag = '22.4';
-
+            ToolTip = 'Specifies the Order Type (fix).';
             trigger OnValidate()
             begin
                 UpdateSalesLines(CopyStr(FieldCaption("BET FN Order Type Fix"), 1, 100), false);
@@ -620,7 +628,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Priority';
-
+            ToolTip = 'Specifies the Priority.';
             trigger OnValidate()
             var
                 SalesLine_LT: Record "Sales Line";
@@ -643,6 +651,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             DecimalPlaces = 0 : 3;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Order Quantity.';
         }
         field(5079382; "BET FN Outstanding Order Qty"; Decimal)
         {
@@ -654,6 +663,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             DecimalPlaces = 0 : 3;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Outstanding Order Quantity.';
         }
         field(5079383; "BET FN Order Amount"; Decimal)
         {
@@ -663,6 +673,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             Caption = 'Order Amount';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Order Amount.';
         }
         field(5079384; "BET FN Net Outstanding Ord Amt"; Decimal)
         {
@@ -672,6 +683,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             Caption = 'Net Outstanding Order Amount';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Net Outstanding Order Amount.';
         }
         field(5079385; "BET FN Outstanding Qty Base"; Decimal)
         {
@@ -717,18 +729,21 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Collective Delivery';
+            ToolTip = 'Specifies if Collective Delivery is used.';
         }
         #region [edi]
         field(5079442; "BET FN PRICAT Catalog"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'PRICAT Catalog';
+            ToolTip = 'Specifies if this sales quote is used as an PRICAT Catalog.';
         }
         #endregion [edi]
         field(5079447; "BET FN Substitute Order"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Substitute Order';
+            ToolTip = 'Specifies if the sales order is a Substitute Order.';
         }
         field(5079448; "BET FN From Return Order No"; Code[20])
         {
@@ -777,6 +792,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             Caption = 'Comment';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Customer Comment.';
         }
         field(5079490; "BET FN Payment Terms Desc"; Text[100])
         {
@@ -785,6 +801,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             Caption = 'Payment Terms Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Terms Description.';
         }
         field(5079491; "BET FN Shipment Method Desc"; Text[100])
         {
@@ -793,6 +810,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             Caption = 'Shipment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Shipment Method Description.';
         }
         field(5079492; "BET FN Payment Method Desc"; Text[100])
         {
@@ -801,11 +819,13 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             Caption = 'Payment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Method Description.';
         }
         field(5079493; "BET FN Per Order One Whse Shpt"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Per Order one Whs.Shipment';
+            ToolTip = 'Specifies that a warehouse shipment contains only lines from a single sales order and not from multiple sales orders.';
         }
         #region [intercompany]
         field(5232600; "BET FN Intercompany Source Co"; Text[30])
@@ -887,12 +907,13 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             DataClassification = CustomerContent;
             Caption = 'Need Freight Cost Check';
             Editable = false;
+            ToolTip = 'Specifies if the freight costs need to be checked.';
         }
         field(5407700; "BET FN Freight Cost Checked"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Freight Cost Checked';
-
+            ToolTip = 'Specifies if the freight costs were checked.';
             trigger OnValidate()
             var
                 WasSetToMsg: Label '%1 and %2 was set to Date %3.', Comment = '%1, %2, %3';
@@ -933,6 +954,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             DataClassification = CustomerContent;
             Caption = 'Customer Block Reason Code';
             TableRelation = "BET FN Customer Block Reason";
+            ToolTip = 'Specifies the Customer Block Reason Code.';
         }
         field(5407706; "BET FN Customer Block Rsn Desc"; Text[50])
         {
@@ -941,6 +963,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             Caption = 'Customer Block Reason Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Customer Block Reason Description.';
         }
         #endregion [customer-block]
         field(5407707; "BET FN Source System ID"; Guid)
@@ -968,21 +991,25 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             DataClassification = CustomerContent;
             OptionMembers = Return,Complaint;
             OptionCaption = 'Return,Complaint';
+            ToolTip = 'Specifies the type of the return order.';
         }
         field(5407711; "BET FN Return Registered"; Boolean)
         {
             Caption = 'Registered';
             DataClassification = CustomerContent;
+            ToolTip = 'Specifies if the return order was registered.';
         }
         field(5407712; "BET FN Return Refused"; Boolean)
         {
             Caption = 'Return refused';
             DataClassification = CustomerContent;
+            ToolTip = 'Specifies if the return was refused.';
         }
         field(5407713; "BET FN Retrieval Arranged"; Boolean)
         {
             Caption = 'Retrieval arranged';
             DataClassification = CustomerContent;
+            ToolTip = 'Specifies if a retrieval of the return was arranged.';
         }
         #endregion [return-registration]
         #region [component providing]
@@ -999,6 +1026,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             Caption = 'Shadow Location Customer';
             DataClassification = CustomerContent;
+            ToolTip = 'Specifies the Shadow Location Customer.';
         }
         field(5594091; "BET FN Shadow Location Code"; Code[10])
         {
@@ -1006,6 +1034,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             DataClassification = CustomerContent;
             TableRelation = Location where("BET FN Shadow Location" = const(true),
                                            "Use As In-Transit" = const(false));
+            ToolTip = 'Specifies the Shadow Location Code.';
         }
         field(5594092; "BET FN Shadow Location Desc"; Text[50])
         {

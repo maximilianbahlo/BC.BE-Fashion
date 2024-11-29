@@ -33,7 +33,6 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
             field("BET FN Order Season"; Rec."BET FN Order Season")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Order Season.';
             }
         }
 
@@ -70,7 +69,6 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Payment Terms Description.';
             }
         }
 
@@ -79,7 +77,6 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
             field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Payment Method Description.';
             }
         }
 
@@ -88,7 +85,6 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
             field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Shipment Method Description.';
             }
         }
 
@@ -100,7 +96,6 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
                 field("BET FN PRICAT Catalog"; Rec."BET FN PRICAT Catalog")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies if this sales quote is used as an PRICAT Catalog.';
                 }
             }
         }

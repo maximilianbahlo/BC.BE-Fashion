@@ -25,48 +25,57 @@ table 5079328 "BET FN Commission Calcu Ln"
         {
             Caption = 'Document No.';
             TableRelation = "BET FN Commission Calcu Hdr"."No.";
+            ToolTip = 'Specifies the Document No.';
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            ToolTip = 'Specifies the Line No.';
         }
         field(3; "Currency Code (Document)"; Code[10])
         {
             Caption = 'Currency Code (Document)';
             TableRelation = Currency;
+            ToolTip = 'Specifies the Currency Code (Document).';
         }
         field(4; Amount; Decimal)
         {
             AutoFormatExpression = "Currency Code (Document)";
             AutoFormatType = 1;
             Caption = 'Amount';
+            ToolTip = 'Specifies the Amount.';
         }
         field(5; "Amount (LCY)"; Decimal)
         {
             Caption = 'Amount (LCY)';
+            ToolTip = 'Specifies the Amount (LCY).';
         }
         field(6; "Amount Including VAT"; Decimal)
         {
             AutoFormatType = 1;
             Caption = 'Amount Including VAT';
+            ToolTip = 'Specifies the Amount Including VAT.';
         }
         field(7; "Amount Including VAT (LCY)"; Decimal)
         {
             AutoFormatType = 1;
             Caption = 'Amount Including VAT (LCY)';
+            ToolTip = 'Specifies the Amount Including VAT (LCY).';
         }
         field(8; "Discount Amount"; Decimal)
         {
             Caption = 'Discount Amount';
+            ToolTip = 'Specifies the Discount Amount.';
         }
         field(9; "Discount Amount (LCY)"; Decimal)
         {
             Caption = 'Discount Amount (LCY)';
+            ToolTip = 'Specifies the Discount Amount (LCY).';
         }
         field(10; "Commission %"; Decimal)
         {
             Caption = 'Commission %';
-
+            ToolTip = 'Specifies the Commission %.';
             trigger OnValidate()
             var
                 CommissionHeader_LT: Record "BET FN Commission Calcu Hdr";
@@ -110,58 +119,69 @@ table 5079328 "BET FN Commission Calcu Ln"
         {
             Caption = 'Commission Code';
             TableRelation = "BET FN Commission";
+            ToolTip = 'Specifies the Commission Code.';
         }
         field(12; "Manual Commission"; Boolean)
         {
             Caption = 'Manual Commission';
+            ToolTip = 'Specifies the Manual Commission.';
         }
         field(13; "Commission (Document)"; Decimal)
         {
             AutoFormatExpression = "Currency Code (Document)";
             AutoFormatType = 1;
             Caption = 'Commission (Document)';
+            ToolTip = 'Specifies the Commission (Document).';
         }
         field(14; "Commission (LCY)"; Decimal)
         {
             AutoFormatType = 1;
             Caption = 'Commission (LCY)';
+            ToolTip = 'Specifies the Commission (LCY).';
         }
         field(15; "Commission (Agent)"; Decimal)
         {
             AutoFormatExpression = GetAgentCurrency();
             AutoFormatType = 1;
             Caption = 'Commission (Agent)';
+            ToolTip = 'Specifies the Commission (Agent).';
         }
         field(16; "Original Commission %"; Decimal)
         {
             BlankZero = true;
             Caption = 'Original Commission %';
             Editable = false;
+            ToolTip = 'Specifies the Original Commission %.';
         }
         field(17; "Original Commission Code"; Code[10])
         {
             Caption = 'Original Commission Code';
             Editable = false;
             TableRelation = "BET FN Commission";
+            ToolTip = 'Specifies the Original Commission Code.';
         }
         field(19; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(20; "Sell-to Customer No."; Code[20])
         {
             Caption = 'Sell-to Customer No.';
+            ToolTip = 'Specifies the Sell-to Customer No.';
         }
         field(21; "Bill-to Customer No."; Code[20])
         {
             Caption = 'Bill-to Customer No.';
             TableRelation = Customer;
+            ToolTip = 'Specifies the Bill-to Customer No.';
         }
         field(22; "Source Document Type"; Option)
         {
             Caption = 'Source Document Type';
             OptionCaption = ',Sales Invoice,Sales Credit Memo,Purchase Invoice,Purchase Credit Memo';
             OptionMembers = ,"Sales Invoice","Sales Credit Memo","Purchase Invoice","Purchase Credit Memo";
+            ToolTip = 'Specifies the Source Document Type.';
         }
         field(23; "Source Document No."; Code[20])
         {
@@ -169,11 +189,13 @@ table 5079328 "BET FN Commission Calcu Ln"
             TableRelation = if ("Source Document Type" = const("Sales Invoice")) "Sales Invoice Header"
             else
             if ("Source Document Type" = const("Sales Credit Memo")) "Sales Cr.Memo Header";
+            ToolTip = 'Specifies the Source Document No.';
         }
         field(24; "Source Document Line No."; Integer)
         {
             BlankZero = true;
             Caption = 'Source Document Line No.';
+            ToolTip = 'Specifies the Source Document Line No.';
         }
         field(25; "Sell-to Customer Name"; Text[100])
         {
@@ -182,83 +204,98 @@ table 5079328 "BET FN Commission Calcu Ln"
             Caption = 'Sell-to Customer Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Sell-to Customer Name.';
         }
         field(27; "Currency Factor (Agent)"; Decimal)
         {
             Caption = 'Currency Factor (Agent)';
             DecimalPlaces = 0 : 15;
             MinValue = 0;
+            ToolTip = 'Specifies the Currency Factor (Agent).';
         }
         field(28; "Currency Factor (Document)"; Decimal)
         {
             Caption = 'Currency Factor (Document)';
             DecimalPlaces = 0 : 15;
             MinValue = 0;
+            ToolTip = 'Specifies the Currency Factor (Document).';
         }
         field(29; "Source Doc. Posting Date"; Date)
         {
             Caption = 'Source Doc. Posting Date';
+            ToolTip = 'Specifies the Source Doc. Posting Date.';
         }
         field(32; "Sales Person"; Code[20])
         {
             Caption = 'Sales Person';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser".Code;
+            ToolTip = 'Specifies the Sales Person.';
         }
         field(33; "Order No."; Code[20])
         {
             Caption = 'Order No.';
+            ToolTip = 'Specifies the Order No.';
         }
         field(34; "Order Date"; Date)
         {
             Caption = 'Order Date';
+            ToolTip = 'Specifies the Order Date.';
         }
         field(35; "Shipment Date"; Date)
         {
             Caption = 'Shipment Date';
+            ToolTip = 'Specifies the Shipment Date.';
         }
         field(37; Quantity; Decimal)
         {
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Quantity.';
         }
         field(38; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(39; "Variant Code"; Code[10])
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Item Variant Code.';
         }
         field(40; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(41; Size; Code[10])
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(42; Colour; Code[35])
         {
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(43; "Order Season"; Code[10])
         {
             Caption = 'Order Season';
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Order Season.';
         }
         field(44; "Base Amount"; Decimal)
         {
             AutoFormatExpression = "Currency Code (Document)";
             AutoFormatType = 1;
             Caption = 'Base Amount';
-
+            ToolTip = 'Specifies the Base Amount.';
             trigger OnValidate()
             var
                 Currency_LT: Record Currency;
@@ -301,7 +338,7 @@ table 5079328 "BET FN Commission Calcu Ln"
         {
             AutoFormatType = 1;
             Caption = 'Base Amount (LCY)';
-
+            ToolTip = 'Specifies the Base Amount (LCY).';
             trigger OnValidate()
             var
                 Currency_LT: Record Currency;
@@ -339,26 +376,30 @@ table 5079328 "BET FN Commission Calcu Ln"
         {
             Caption = 'Discount Amount incl. VAT';
             Description = 'NL TBL 28.10.13';
+            ToolTip = 'Specifies the Discount Amount incl. VAT.';
         }
         field(52; "Disc. Amount incl. VAT (LCY)"; Decimal)
         {
             Caption = 'Disc. Amount incl. VAT (LCY)';
             Description = 'NL TBL 28.10.13';
+            ToolTip = 'Specifies the Disc. Amount incl. VAT (LCY).';
         }
         field(100; "Commission Entry No."; Integer)
         {
             Caption = 'Commission Entry No.';
             Editable = false;
             TableRelation = "BET FN Commission Entry";
+            ToolTip = 'Specifies the Commission Entry No.';
         }
         field(101; "Paid on"; Date)
         {
             Caption = 'Paid on';
+            ToolTip = 'Specifies the payment date.';
         }
         field(102; Paid; Boolean)
         {
             Caption = 'Paid';
-
+            ToolTip = 'Specifies if the commission was paid.';
             trigger OnValidate()
             var
                 CommissionLine_LT: Record "BET FN Commission Calcu Ln";
@@ -380,15 +421,17 @@ table 5079328 "BET FN Commission Calcu Ln"
         {
             Caption = 'Agent No.';
             TableRelation = "BET FN Agent".Code;
+            ToolTip = 'Specifies the Agent No.';
         }
         field(104; "No Commission % found"; Boolean)
         {
             Caption = 'No Commission % found';
+            ToolTip = 'Specifies the No Commission % found.';
         }
         field(105; "Commission Allowed"; Boolean)
         {
             Caption = 'Commission Allowed';
-
+            ToolTip = 'Specifies the Commission Allowed.';
             trigger OnValidate()
             var
                 CommissionLine_LT: Record "BET FN Commission Calcu Ln";
@@ -436,12 +479,13 @@ table 5079328 "BET FN Commission Calcu Ln"
             Caption = 'Applies to Document Type';
             OptionCaption = ' ,Purchase Invoice,Sales Credit Memo';
             OptionMembers = " ","Purchase Invoice","Sales Credit Memo";
+            ToolTip = 'Specifies the Applies to Document Type.';
         }
         field(107; "Applies to Document No."; Code[20])
         {
             Caption = 'Attached to Document No.';
             Description = 'beterna BL 29.08.2017 Code10->Code20';
-
+            ToolTip = 'Specifies the Applies to Document No.';
             trigger OnLookup()
             var
                 CommissionHeader_LT: Record "BET FN Commission Calcu Hdr";
@@ -497,6 +541,7 @@ table 5079328 "BET FN Commission Calcu Ln"
         {
             BlankZero = true;
             Caption = 'Attached to Document Line No.';
+            ToolTip = 'Specifies the "Applies to Document Line No.".';
         }
         field(109; "Original Base Amount"; Decimal)
         {
@@ -504,17 +549,19 @@ table 5079328 "BET FN Commission Calcu Ln"
             AutoFormatType = 1;
             Caption = 'Original Base Amount';
             Editable = false;
+            ToolTip = 'Specifies the Original Base Amount.';
         }
         field(110; "Original Base Amount (LCY)"; Decimal)
         {
             AutoFormatType = 1;
             Caption = 'Original Base Amount (LCY)';
             Editable = false;
+            ToolTip = 'Specifies the Original Base Amount (LCY).';
         }
         field(111; "Cash Discount Regarded"; Boolean)
         {
             Caption = 'Cash Discount Regarded';
-
+            ToolTip = 'Specifies the Cash Discount Regarded.';
             trigger OnValidate()
             var
                 CommissionLine_LT: Record "BET FN Commission Calcu Ln";

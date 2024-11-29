@@ -319,7 +319,7 @@
         },
         {
             "id": "LC0064",
-            "action": "None",
+            "action": "Warning",
             "justification": "[modified] Missing ToolTip property on table field."
         },
         {
@@ -329,7 +329,7 @@
         },
         {
             "id": "LC0066",
-            "action": "None",
+            "action": "Wartning",
             "justification": "[modified] Duplicate ToolTip between page and table field."
         },
         {

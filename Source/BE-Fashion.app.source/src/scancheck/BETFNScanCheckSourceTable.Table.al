@@ -15,7 +15,7 @@ table 5407680 "BET FN Scan Check Source Table"
             Caption = 'Source Table No.';
             NotBlank = true;
             TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
-
+            ToolTip = 'Specifies the value of the Source Table No. field.';
             trigger OnValidate()
             begin
                 case "Source Table No." of
@@ -60,7 +60,7 @@ table 5407680 "BET FN Scan Check Source Table"
         {
             Caption = 'Sum Item';
             Description = 'Summenzeile je Artikel automatisch anlegen';
-
+            ToolTip = 'Specifies the value of the Sum Item field.';
             trigger OnValidate()
             begin
                 TestField("Allow to change Variant", false);
@@ -70,7 +70,7 @@ table 5407680 "BET FN Scan Check Source Table"
         {
             Caption = 'Sum Colour';
             Description = 'Summenzeile je Artikelfarbe automatisch anlegen';
-
+            ToolTip = 'Specifies the value of the Sum Colour field.';
             trigger OnValidate()
             begin
                 TestField("Allow to change Variant", false);
@@ -80,7 +80,7 @@ table 5407680 "BET FN Scan Check Source Table"
         {
             Caption = 'Sum Item Variant';
             Description = 'Summenzeile je Artikelvariante automatisch anlegen (sinnvoll bei Seriennummern)';
-
+            ToolTip = 'Specifies the value of the Sum Item Variant field.';
             trigger OnValidate()
             begin
                 TestField("Allow to change Variant", false);
@@ -92,16 +92,19 @@ table 5407680 "BET FN Scan Check Source Table"
             Description = 'Standardansicht beim Öffnen der Scanpage';
             OptionCaption = 'Tree,Item,Colour,Variant,SKU';
             OptionMembers = Tree,Item,Colour,Variant,SKU;
+            ToolTip = 'Specifies the value of the Default View field.';
         }
         field(14; "Create also for empty document"; Boolean)
         {
             Caption = 'Create also for empty document';
             Description = 'Scanbeleg auch anlegen, wenn keine Zeilen vorhanden (z.B. für Anlage einer Filialumlagerung)';
+            ToolTip = 'Specifies the value of the Create also for empty document field.';
         }
         field(20; "Allow complete confirmation"; Boolean)
         {
             Caption = 'Allow complete confirmation';
             Description = 'Funktion Komplettbestätigung anzeigen';
+            ToolTip = 'Specifies the value of the Allow complete confirmation field.';
         }
         field(21; "Allow unknown SKU"; Option)
         {
@@ -109,12 +112,13 @@ table 5407680 "BET FN Scan Check Source Table"
             Description = 'Erfassung von SKU die nicht im Beleg ist';
             OptionCaption = 'Yes,No,Optional (Default Yes),Optional (Default No)';
             OptionMembers = Yes,No,OptionalYes,OptionalNo;
+            ToolTip = 'Specifies the value of the Allow unknown SKU field.';
         }
         field(22; "Allow to change Variant"; Boolean)
         {
             Caption = 'Allow to change Variant';
             Description = 'Variantenänderung im Beleg ermöglichen';
-
+            ToolTip = 'Specifies the value of the Allow to change Variant field.';
             trigger OnValidate()
             begin
                 if "Allow to change Variant" then begin
@@ -128,17 +132,19 @@ table 5407680 "BET FN Scan Check Source Table"
         {
             Caption = 'Allow manual quantity input';
             Description = 'Feld erfasste Menge editierbar';
+            ToolTip = 'Specifies the value of the Allow manual quantity input field.';
         }
         field(24; "Allow Overship"; Boolean)
         {
             Caption = 'Allow Overship';
+            ToolTip = 'Specifies if overshipping should be allowed.';
         }
         field(30; "Info Field No. 1"; Integer)
         {
             Caption = 'Infofeldnr. 1';
             Description = 'Infofeld';
             TableRelation = Field."No." where(TableNo = field("Source Table No."));
-
+            ToolTip = 'Specifies the value of the information field.';
             trigger OnValidate()
             begin
                 "Info Field Name 1" := CopyStr(GetFieldname("Info Field No. 1"), 1, 50);
@@ -149,12 +155,13 @@ table 5407680 "BET FN Scan Check Source Table"
             Caption = 'Infofeldname 1';
             Description = 'Caption Infofeld';
             Editable = false;
+            ToolTip = 'Specifies the value of the information field.';
         }
         field(32; "Info Field No. 2"; Integer)
         {
             Caption = 'Infofeldnr. 2';
             TableRelation = Field."No." where(TableNo = field("Source Table No."));
-
+            ToolTip = 'Specifies the value of the information field.';
             trigger OnValidate()
             begin
                 "Info Field Name 2" := CopyStr(GetFieldname("Info Field No. 2"), 1, 50);
@@ -164,12 +171,13 @@ table 5407680 "BET FN Scan Check Source Table"
         {
             Caption = 'Infofeldname 2';
             Editable = false;
+            ToolTip = 'Specifies the value of the information field.';
         }
         field(34; "Info Field No. 3"; Integer)
         {
             Caption = 'Infofeldnr. 3';
             TableRelation = Field."No." where(TableNo = field("Source Table No."));
-
+            ToolTip = 'Specifies the value of the information field.';
             trigger OnValidate()
             begin
                 "Info Field Name 3" := CopyStr(GetFieldname("Info Field No. 3"), 1, 50);
@@ -179,12 +187,13 @@ table 5407680 "BET FN Scan Check Source Table"
         {
             Caption = 'Infofeldname 3';
             Editable = false;
+            ToolTip = 'Specifies the value of the information field.';
         }
         field(36; "Info Field No. 4"; Integer)
         {
             Caption = 'Infofeldnr. 4';
             TableRelation = Field."No." where(TableNo = field("Source Table No."));
-
+            ToolTip = 'Specifies the value of the information field.';
             trigger OnValidate()
             begin
                 "Info Field Name 4" := CopyStr(GetFieldname("Info Field No. 4"), 1, 50);
@@ -194,23 +203,27 @@ table 5407680 "BET FN Scan Check Source Table"
         {
             Caption = 'Infofeldname 4';
             Editable = false;
+            ToolTip = 'Specifies the value of the information field.';
         }
         field(40; "Correction Journal Template"; Code[10])
         {
             Caption = 'Correction Journal Template';
             Description = 'Vorgabe Korrekturbuchblatt (u.a. Abschlussfunktion Umlagerungseingang)';
             TableRelation = "Item Journal Template";
+            ToolTip = 'Specifies the value of the Correction Journal Template field.';
         }
         field(41; "Correction Journal Batch"; Code[10])
         {
             Caption = 'Correction Journal Batch';
             Description = 'Vorgabe Korrekturbuchblatt (u.a. Abschlussfunktion Umlagerungseingang)';
             TableRelation = "Item Journal Batch".Name where("Journal Template Name" = field("Correction Journal Template"));
+            ToolTip = 'Specifies the value of the Correction Journal Batch field.';
         }
         field(2; "Auto. Print after Posting"; Boolean)
         {
             Caption = 'Auto. Print after Posting';
             DataClassification = CustomerContent;
+            ToolTip = 'Specifies if the posted lines from the source document will be printed automatically.';
         }
     }
 

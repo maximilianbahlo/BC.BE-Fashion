@@ -43,7 +43,7 @@ table 5079370 "BET FN Restacking Stat. Temp"
             BlankZero = true;
             Caption = 'Quantity';
             DecimalPlaces = 0 : 2;
-
+            ToolTip = 'Specifies the Quantity.';
             trigger OnValidate()
             begin
                 CalcInvNew();
@@ -55,7 +55,7 @@ table 5079370 "BET FN Restacking Stat. Temp"
             Caption = 'Location Inventory old';
             DecimalPlaces = 0 : 2;
             Editable = false;
-
+            ToolTip = 'Specifies the Location Inventory old.';
             trigger OnValidate()
             begin
                 CalcInvNew();
@@ -67,11 +67,12 @@ table 5079370 "BET FN Restacking Stat. Temp"
             Caption = 'Location Inventory new';
             DecimalPlaces = 0 : 2;
             Editable = false;
+            ToolTip = 'Specifies the Location Inventory new.';
         }
         field(100; Grouping; Enum "BET FN Rest. Stat. Grouping")
         {
             Caption = 'Grouping';
-
+            ToolTip = 'Specifies the Grouping.';
             trigger OnValidate()
             begin
                 Indentation := Grouping.AsInteger() - 1;
@@ -85,10 +86,12 @@ table 5079370 "BET FN Restacking Stat. Temp"
         field(102; Description; Text[250])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(103; "Code"; Code[21])
         {
             Caption = 'Code';
+            ToolTip = 'Specifies the Code.';
         }
         field(200; "From-Location Code"; Code[10])
         {
@@ -116,6 +119,7 @@ table 5079370 "BET FN Restacking Stat. Temp"
         {
             BlankZero = true;
             Caption = 'No. of To-Locations';
+            ToolTip = 'Specifies the No. of To-Locations.';
         }
     }
 

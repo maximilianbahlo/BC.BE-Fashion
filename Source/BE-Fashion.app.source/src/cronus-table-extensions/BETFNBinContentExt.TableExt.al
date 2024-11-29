@@ -31,7 +31,7 @@ tableextension 5407845 "BET FN Bin Content Ext" extends "Bin Content"
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             var
                 WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
@@ -46,7 +46,7 @@ tableextension 5407845 "BET FN Bin Content Ext" extends "Bin Content"
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             var
                 WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
@@ -61,7 +61,7 @@ tableextension 5407845 "BET FN Bin Content Ext" extends "Bin Content"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
                 WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
@@ -79,22 +79,26 @@ tableextension 5407845 "BET FN Bin Content Ext" extends "Bin Content"
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(5232654; "BET FN Item Category Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             TableRelation = "Item Category";
+            ToolTip = 'Specifies the Item Category Code.';
         }
         field(5232655; "BET FN Item Description"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Item Description';
+            ToolTip = 'Specifies the Item Description.';
         }
         field(5232656; "BET FN Item No 2"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Item No. 2';
+            ToolTip = 'Specifies the Item No. 2.';
         }
         field(5232657; "BET FN Zone Description"; Text[100])
         {
@@ -104,6 +108,7 @@ tableextension 5407845 "BET FN Bin Content Ext" extends "Bin Content"
             Caption = 'Zone Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Zone Description.';
         }
         field(5232658; "BET FN Bin Description"; Text[100])
         {
@@ -113,6 +118,7 @@ tableextension 5407845 "BET FN Bin Content Ext" extends "Bin Content"
             Caption = 'Bin Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Bin Description.';
         }
         field(5232659; "BET FN First EAN"; Code[20])
         {
@@ -122,27 +128,32 @@ tableextension 5407845 "BET FN Bin Content Ext" extends "Bin Content"
             Caption = 'First EAN';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the First EAN.';
         }
         field(5232670; "BET FN Last Physical Invt Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Last Phys. Inv. Date';
+            ToolTip = 'Specifies the Date of the Last Physical Inventory.';
         }
         field(5232671; "BET FN Last Physical Invt User"; Code[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Last Phys. Inv. User';
             TableRelation = "Warehouse Employee"."User ID";
+            ToolTip = 'Specifies the User of the Last Physical Inventory.';
         }
         field(5232672; "BET FN Last Physical Invt Time"; Time)
         {
             DataClassification = CustomerContent;
             Caption = 'Last Phys. Inv. Time';
+            ToolTip = 'Specifies the Time of the Last Physical Inventory.';
         }
         field(5232680; "BET FN Registering Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Registering Date';
+            ToolTip = 'Specifies the Registering Date.';
         }
     }
 

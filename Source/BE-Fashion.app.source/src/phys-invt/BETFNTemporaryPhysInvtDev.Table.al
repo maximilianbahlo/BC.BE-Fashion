@@ -17,12 +17,14 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
         {
             Caption = 'Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Location Code.';
         }
         field(2; "Source Type"; Option)
         {
             Caption = 'Source Type';
             OptionCaption = 'Phys. Invt. Order,Post. Phys. Invt. Order';
             OptionMembers = "Phys. Invt. Order","Post. Phys. Invt. Order";
+            ToolTip = 'Specifies the Source Type.';
         }
         field(3; "Source Doc. No"; Code[20])
         {
@@ -31,7 +33,7 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
             TableRelation = if ("Source Type" = const("Post. Phys. Invt. Order")) "Pstd. Phys. Invt. Order Hdr"
             else
             if ("Source Type" = const("Phys. Invt. Order")) "Phys. Invt. Order Header";
-
+            ToolTip = 'Specifies the Source Doc. No.';
             trigger OnLookup()
             var
                 PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
@@ -60,6 +62,7 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
         field(5; Description; Text[250])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(6; "Purchase Area"; Code[10])
         {
@@ -81,6 +84,7 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Variant Code.';
         }
         field(10; "Size Run Code"; Code[10])
         {
@@ -107,12 +111,14 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
             Caption = 'Qty. Expected (Base)';
             DecimalPlaces = 0 : 5;
             Editable = false;
+            ToolTip = 'Specifies the Quantity Expected (Base).';
         }
         field(15; "Qty. Recorded (Base)"; Decimal)
         {
             Caption = 'Qty. Recorded (Base)';
             DecimalPlaces = 0 : 5;
             Editable = false;
+            ToolTip = 'Specifies the Quantity Recorded (Base).';
         }
         field(16; "Quantity (Base)"; Decimal)
         {
@@ -132,12 +138,14 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
             Caption = 'Pos. Qty. (Base)';
             DecimalPlaces = 0 : 5;
             Editable = false;
+            ToolTip = 'Specifies the Pos. Qty. (Base).';
         }
         field(19; "Neg. Qty. (Base)"; Decimal)
         {
             Caption = 'Neg. Qty. (Base)';
             DecimalPlaces = 0 : 5;
             Editable = false;
+            ToolTip = 'Specifies the Neg. Qty. (Base).';
         }
         field(20; Colour; Code[35])
         {
@@ -152,6 +160,7 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
             Editable = false;
             OptionCaption = 'Document,Division,Main Waregroup,Item Category,Item,Item Colour,Item Variant';
             OptionMembers = Document,Division,"Main Waregroup","Item Category",Item,"Item Colour","Item Variant";
+            ToolTip = 'Specifies the Level.';
         }
         field(22; "Purchase Amount"; Decimal)
         {
@@ -159,6 +168,7 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
             Caption = 'Purchase Amount';
             DecimalPlaces = 2 : 5;
             Editable = false;
+            ToolTip = 'Specifies the Purchase Amount.';
         }
         field(23; "Sales Amount"; Decimal)
         {
@@ -178,11 +188,13 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
         {
             Caption = 'Has Difference';
             Editable = false;
+            ToolTip = 'Specifies the HasDifferenceCol.';
         }
         field(26; Deviance; Decimal)
         {
             Caption = 'Deviance';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Deviance.';
         }
         field(100; "Shop Code"; Code[10])
         {
@@ -207,12 +219,14 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
 
             Caption = 'Item No. Filter';
             FieldClass = FlowFilter;
+            ToolTip = 'Specifies the Item No. Filter.';
         }
         field(105; "Item Category Filter"; Text[250])
         {
 
             Caption = 'Item Category Filter';
             FieldClass = FlowFilter;
+            ToolTip = 'Specifies the Item Category Filter.';
         }
         field(106; "Colour Filter"; Text[250])
         {
@@ -228,6 +242,7 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
         {
             Caption = 'Sales Quantity';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Sales Quantity.';
         }
         field(109; "Purchase - Sales Amount"; Decimal)
         {
@@ -238,6 +253,7 @@ table 5407534 "BET FN Temporary Phys Invt Dev"
 
             Caption = 'Item No.2 Filter';
             FieldClass = FlowFilter;
+            ToolTip = 'Specifies the Item No.2 Filter.';
         }
     }
 

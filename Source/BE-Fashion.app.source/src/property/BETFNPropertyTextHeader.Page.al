@@ -20,11 +20,9 @@ page 5138706 "BET FN Property Text Header"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                     Visible = false;
                     ObsoleteState = Pending;
                     ObsoleteTag = '22.4';
@@ -32,11 +30,9 @@ page 5138706 "BET FN Property Text Header"
                 }
                 field(Description2; Rec.Description2)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Textclass; Rec.Textclass)
                 {
-                    ToolTip = 'Specifies the Textclass.';
                 }
             }
         }

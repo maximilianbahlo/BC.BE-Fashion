@@ -14,7 +14,7 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin
@@ -43,7 +43,7 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         field(5; "Expected Receipt Date"; Date)
         {
             Caption = 'Expected Receipt Date';
-
+            ToolTip = 'Specifies the Expected Receipt Date.';
             trigger OnValidate()
             begin
                 UpdatePurchaseOrderSplitLines(Rec, FieldNo("Expected Receipt Date"));
@@ -52,11 +52,12 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         field(6; "Source Document No."; Code[20])
         {
             Caption = 'Source Document No.';
+            ToolTip = 'Specifies the Source Document No.';
         }
         field(7; Finished; Boolean)
         {
             Caption = 'Finished';
-
+            ToolTip = 'Specifies if a new split purchase order has been created.';
             trigger OnValidate()
             begin
                 UpdatePurchaseOrderSplitLines(Rec, FieldNo(Finished));
@@ -65,7 +66,7 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         field(8; "Destination Document No."; Code[20])
         {
             Caption = 'Destination Document No.';
-
+            ToolTip = 'Specifies the Destination Document No.';
             trigger OnValidate()
             begin
                 UpdatePurchaseOrderSplitLines(Rec, FieldNo("Destination Document No."));
@@ -75,7 +76,7 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         {
             Caption = 'Shipping Agent Code';
             TableRelation = "Shipping Agent";
-
+            ToolTip = 'Specifies the Shipping Agent Code.';
             trigger OnValidate()
             begin
                 TestField(Finished, false);
@@ -87,7 +88,7 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         {
             Caption = 'Shipping Agent Service Code';
             TableRelation = "Shipping Agent Services".Code where("Shipping Agent Code" = field("Shipping Agent Code"));
-
+            ToolTip = 'Specifies the Shipping Agent Service Code.';
             trigger OnLookup()
             begin
                 TestField(Finished, false);
@@ -113,16 +114,18 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         {
             Caption = 'Shipping Country/Region Code';
             TableRelation = "Country/Region";
+            ToolTip = 'Specifies the Shipping Country/Region Code.';
         }
         field(13; "Exit Point"; Code[10])
         {
             Caption = 'Exit Point';
             TableRelation = "Entry/Exit Point";
+            ToolTip = 'Specifies the Exit Point.';
         }
         field(16; "Lead Time Calculation"; DateFormula)
         {
             Caption = 'Lead Time Calculation';
-
+            ToolTip = 'Specifies the Lead Time Calculation.';
             trigger OnValidate()
             begin
                 TestField(Finished, false);
@@ -137,7 +140,7 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         field(17; "Shipment Date Ex Work"; Date)
         {
             Caption = 'Shipment Date Ex Work';
-
+            ToolTip = 'Specifies the Shipment Date Ex Work.';
             trigger OnValidate()
             begin
                 TestField(Finished, false);
@@ -151,7 +154,7 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         {
             Caption = 'Shipment Method Code';
             TableRelation = "Shipment Method";
-
+            ToolTip = 'Specifies the Shipment Method Code.';
             trigger OnValidate()
             begin
                 TestField(Finished, false);

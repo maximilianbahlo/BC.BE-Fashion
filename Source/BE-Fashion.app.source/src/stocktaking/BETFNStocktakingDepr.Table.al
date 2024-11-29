@@ -19,7 +19,7 @@ table 5079350 "BET FN Stocktaking Depr"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin
@@ -32,7 +32,7 @@ table 5079350 "BET FN Stocktaking Depr"
         field(2; "Stocktaking Date"; Date)
         {
             Caption = 'Stocktaking Date';
-
+            ToolTip = 'Specifies the Stocktaking Date.';
             trigger OnValidate()
             begin
                 CalcFields("Number of Item Categories");
@@ -42,6 +42,7 @@ table 5079350 "BET FN Stocktaking Depr"
         field(3; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(4; "Division Filter"; Code[10])
         {
@@ -62,6 +63,7 @@ table 5079350 "BET FN Stocktaking Depr"
             Caption = 'Number of Item Categories';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Number of Item Categories.';
         }
         field(7; Quantity; Decimal)
         {
@@ -70,6 +72,7 @@ table 5079350 "BET FN Stocktaking Depr"
             DecimalPlaces = 0 : 0;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Quantity.';
         }
         field(8; "Value before Depreciation"; Decimal)
         {
@@ -77,6 +80,7 @@ table 5079350 "BET FN Stocktaking Depr"
             Caption = 'Value before Depreciation';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Value before Depreciation.';
         }
         field(9; "Value after Depreciation"; Decimal)
         {
@@ -84,6 +88,7 @@ table 5079350 "BET FN Stocktaking Depr"
             Caption = 'Value after Depreciation';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Value after Depreciation.';
         }
         field(10; "Depreciation Amount"; Decimal)
         {
@@ -91,6 +96,7 @@ table 5079350 "BET FN Stocktaking Depr"
             Caption = 'Depreciation Amount';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Depreciation Amount.';
         }
         field(11; Status; Option)
         {
@@ -98,7 +104,7 @@ table 5079350 "BET FN Stocktaking Depr"
             Editable = false;
             OptionCaption = 'Open,Prepared,Calculated,Closed';
             OptionMembers = Open,Prepared,Calculated,Closed;
-
+            ToolTip = 'Specifies the Status.';
             trigger OnValidate()
             var
                 StatusCannotBeModifiedErr: Label 'Status cannot be modified from %1 to %2.', Comment = '%1, %2';
@@ -113,6 +119,7 @@ table 5079350 "BET FN Stocktaking Depr"
             Caption = 'No. of Divisions';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Divisions.';
         }
         field(13; "Comparison Stocktaking"; Code[20])
         {
@@ -145,10 +152,12 @@ table 5079350 "BET FN Stocktaking Depr"
             Caption = 'Calculation Base';
             OptionCaption = 'Current Inventory,Inventory at Stocktaking Date,Phys. Inventory Ledger Entry';
             OptionMembers = "Current Inventory","Inventory at Stocktaking Date","Phys. Inventory Ledger Entry";
+            ToolTip = 'Specifies the Calculation Base.';
         }
         field(18; "Depreciation Type"; Enum "BET FN Depreciation Type")
         {
             Caption = 'Depreciation Type';
+            ToolTip = 'Specifies the Depreciation Type.';
         }
         field(19; "Age Group Filter"; Code[10])
         {

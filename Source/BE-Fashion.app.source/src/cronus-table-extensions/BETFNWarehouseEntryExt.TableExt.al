@@ -41,6 +41,7 @@ tableextension 5232684 "BET FN Warehouse Entry Ext" extends "Warehouse Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Item No. 2';
+            ToolTip = 'Specifies the Item No. 2.';
         }
         field(5232653; "BET FN Item Category Code"; Code[20])
         {
@@ -57,11 +58,13 @@ tableextension 5232684 "BET FN Warehouse Entry Ext" extends "Warehouse Entry"
         {
             DataClassification = CustomerContent;
             Caption = 'Offen';
+            ToolTip = 'Specifies if the entry is open.';
         }
         field(5232656; "BET FN Positive"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Positive';
+            ToolTip = 'Specifies if the entry is positive.';
         }
         field(5232657; "BET FN Closed By Entry No"; Integer)
         {
@@ -73,12 +76,14 @@ tableextension 5232684 "BET FN Warehouse Entry Ext" extends "Warehouse Entry"
             DataClassification = CustomerContent;
             Caption = 'Remaining Quantity';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Remaining Quantity.';
         }
         field(5232659; "BET FN Remaining Quantity Base"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Remaining Quantity (Base)';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Remaining Quantity (Base).';
         }
         field(5232660; "BET FN Source Type Name"; Text[30])
         {
@@ -88,35 +93,41 @@ tableextension 5232684 "BET FN Warehouse Entry Ext" extends "Warehouse Entry"
             Caption = 'Source Type Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Source Type Name.';
         }
         field(5232661; "BET FN To Location Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'To Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the To Location Code.';
         }
         field(5232662; "BET FN Registering Time"; Time)
         {
             DataClassification = CustomerContent;
             Caption = 'Registering Time';
+            ToolTip = 'Specifies the Registering Time.';
         }
         field(5232670; "BET FN Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(5232671; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(5232672; "BET FN Colour"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
     }
 

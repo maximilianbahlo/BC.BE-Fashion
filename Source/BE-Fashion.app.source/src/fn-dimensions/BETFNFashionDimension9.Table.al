@@ -14,11 +14,13 @@ table 5079365 "BET FN Fashion Dimension 9"
         field(1; "Code"; Code[20])
         {
             Caption = 'Code';
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
             Description = 'USC 11.06.14 Text30 =>Text50';
+            ToolTip = 'Specifies the Description.';
         }
     }
 

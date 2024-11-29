@@ -57,6 +57,7 @@ table 5232581 "BET FN Logistician Cue"
             Caption = 'Advices - Alle';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Advices - All field.';
         }
         field(30; "Warehouse Receipts - All"; Integer)
         {
@@ -65,6 +66,7 @@ table 5232581 "BET FN Logistician Cue"
             Caption = 'Warehouse Receipts - All';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Warehouse Receipts - All field.';
         }
         field(40; "Warehouse Shipments - All"; Integer)
         {
@@ -73,6 +75,7 @@ table 5232581 "BET FN Logistician Cue"
             Caption = 'Warehouse Shipments - All';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Warehouse Receipts - All field.';
         }
         field(50; "Label Print Jobs - All"; Integer)
         {
@@ -88,6 +91,7 @@ table 5232581 "BET FN Logistician Cue"
             Caption = 'Transfer Orders';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Transfer Orders field.';
         }
         field(54; Packages; Integer)
         {
@@ -95,6 +99,7 @@ table 5232581 "BET FN Logistician Cue"
             Caption = 'Packages';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Packages field.';
         }
         field(56; "Purchase Return Orders"; Integer)
         {
@@ -103,6 +108,7 @@ table 5232581 "BET FN Logistician Cue"
             Caption = 'Purchase Return Orders';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Purchase Return Orders field.';
         }
         field(57; "Transfer Orders from Location"; Integer)
         {
@@ -111,6 +117,7 @@ table 5232581 "BET FN Logistician Cue"
             Caption = 'Transfer Orders';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Transfer Orders field.';
         }
         field(60; "Whse.Ship.Prepayment to Create"; Integer)
         {
@@ -121,6 +128,7 @@ table 5232581 "BET FN Logistician Cue"
             Description = 'BEDAV SF 16.03.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Whse.Ship.Prepayment to Create field.';
         }
         field(61; "Whse.Ship.Prepayment not Payed"; Integer)
         {
@@ -132,6 +140,7 @@ table 5232581 "BET FN Logistician Cue"
             Description = 'BEDAV SF 16.03.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Whse.Ship.Prepayment not Payed field.';
         }
         field(62; "Not Relased QC Documents"; Integer)
         {
@@ -142,6 +151,7 @@ table 5232581 "BET FN Logistician Cue"
             Description = 'BEDAV SF 30.05.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Not Relased QC Documents field.';
         }
         field(63; "Not Finished QC Documents"; Integer)
         {
@@ -152,6 +162,7 @@ table 5232581 "BET FN Logistician Cue"
             Description = 'BEDAV SF 30.05.16';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Not Finished QC Documents field.';
         }
         field(5079221; "BET FN Advices Overdue"; Integer)
         {
@@ -160,6 +171,7 @@ table 5232581 "BET FN Logistician Cue"
             Caption = 'Advices - Overdue';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Advices - Overdue field.';
         }
         field(5079265; "BET FN Whse Shpt Open"; Integer)
         {
@@ -167,6 +179,7 @@ table 5232581 "BET FN Logistician Cue"
             Caption = 'Warehouse Shipments - Open';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Warehouse Shipments - Open field.';
         }
         field(5079266; "BET FN Whse Shpt Overdued"; Integer)
         {
@@ -175,6 +188,7 @@ table 5232581 "BET FN Logistician Cue"
             Caption = 'Warehouse Shipments - Overdue';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Warehouse Shipments - Overdue field.';
         }
         field(5079267; "BET FN Sales Return Order All"; Integer)
         {
@@ -182,6 +196,7 @@ table 5232581 "BET FN Logistician Cue"
             Caption = 'Sales Return Orders - All';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Sales Return Orders - All field.';
         }
         field(5079268; "BET FN Rcpt Books Not Finished"; Integer)
         {
@@ -189,6 +204,7 @@ table 5232581 "BET FN Logistician Cue"
             Caption = 'Receipt Books - Not Finished';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Receipt Books - Not Finished field.';
         }
         field(5079269; "BET FN Freight Documents Open"; Integer)
         {
@@ -196,6 +212,7 @@ table 5232581 "BET FN Logistician Cue"
             Caption = 'Freight Documents - Open';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Freight Documents - Open field.';
         }
         field(5079270; "BET FN Component Providing"; Integer)
         {
@@ -203,6 +220,7 @@ table 5232581 "BET FN Logistician Cue"
             Caption = 'Component Providing - Not Registered';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Component Providing - Not Registered field.';
         }
         field(5079271; "Label Print Jobs Open"; Integer)
         {
@@ -210,6 +228,7 @@ table 5232581 "BET FN Logistician Cue"
             Caption = 'Label Print Jobs - Open';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Label Print Jobs - Open field.';
         }
         field(5079272; "Label Print Jobs Released"; Integer)
         {
@@ -217,6 +236,7 @@ table 5232581 "BET FN Logistician Cue"
             Caption = 'Label Print Jobs - Released';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Label Print Jobs - Released field.';
         }
         field(5079273; "Logistic Corrections Open"; Integer)
         {
@@ -224,6 +244,7 @@ table 5232581 "BET FN Logistician Cue"
             Caption = 'Logistic Corrections - Open';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Logistic Corrections - Open field.';
         }
     }
 

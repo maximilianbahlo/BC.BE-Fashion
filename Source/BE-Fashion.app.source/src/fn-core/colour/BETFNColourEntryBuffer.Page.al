@@ -29,14 +29,11 @@ page 5232544 "BET FN Colour Entry Buffer"
             {
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ToolTip = 'Specifies the Colour Code.';
-
                     trigger OnAssistEdit()
                     var
                         Colour_LT: Record "BET FN Colour";
@@ -109,27 +106,22 @@ page 5232544 "BET FN Colour Entry Buffer"
                 }
                 field(Picture; Rec.Picture)
                 {
-                    ToolTip = 'Specifies the Picture.';
                     Editable = false;
                     Enabled = false;
                 }
                 field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
-                    ToolTip = 'Specifies the Statistic Colour Code.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Vendor Colour Code"; Rec."Vendor Colour Code")
                 {
-                    ToolTip = 'Specifies the Vendor Colour Code.';
                     Editable = false;
                     Visible = VendorColourVisible_G;
                 }
                 field("Vendor Colour Description"; Rec."Vendor Colour Description")
                 {
-                    ToolTip = 'Specifies the Vendor Colour Description.';
                     Editable = false;
                     Visible = VendorColourVisible_G;
                 }

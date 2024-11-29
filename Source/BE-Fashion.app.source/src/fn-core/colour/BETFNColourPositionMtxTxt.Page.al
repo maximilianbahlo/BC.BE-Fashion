@@ -23,7 +23,6 @@ page 5138682 "BET FN Colour Position Mtx Txt"
                 ShowCaption = false;
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
             }
         }

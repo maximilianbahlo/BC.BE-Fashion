@@ -25,21 +25,25 @@ table 5407691 "BET FN Receipt Difference Buf"
         {
             Caption = 'Buy-from Vendor No.';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Buy-From Vendor No.';
         }
         field(4; "Pay-To Vendor No."; Code[20])
         {
             Caption = 'Pay-to Vendor No.';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Pay-to Vendor No.';
         }
         field(5; "Order No."; Code[20])
         {
             Caption = 'Purchase Order No.';
             TableRelation = "Purchase Header"."No.";
+            ToolTip = 'Specifies the Order No.';
         }
         field(6; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(7; "Variant Code"; Code[10])
         {
@@ -53,12 +57,14 @@ table 5407691 "BET FN Receipt Difference Buf"
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Description.';
         }
         field(9; Colour; Code[35])
         {
             Caption = 'Colour Code';
             Description = 'BEDAV USC 19.04.16 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(10; "Colour Description"; Text[50])
         {
@@ -69,43 +75,52 @@ table 5407691 "BET FN Receipt Difference Buf"
             Description = 'BEDAV USC 19.04.16 Name und Caption geändert, Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(11; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(12; Size; Code[10])
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(13; "Qty. Overshipment"; Decimal)
         {
             Caption = 'Qty. Overshipment';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the overshipment quantity.';
         }
         field(14; "Qty. Undershipment"; Decimal)
         {
             Caption = 'Qty. Undershipment';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the undershipment quantity.';
         }
         field(15; "Total Difference"; Decimal)
         {
             Caption = 'Total Difference';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Total Difference.';
         }
         field(16; "Cr. Memo Created"; Boolean)
         {
             Caption = 'Cr. Memo Created';
+            ToolTip = 'Specifies if a Credit Memo is created.';
         }
         field(17; Finished; Boolean)
         {
             Caption = 'Finished';
+            ToolTip = 'Specifies if the process is finished.';
         }
         field(18; "Create Cr. Memo"; Boolean)
         {
             Caption = 'Create Cr. Memo';
+            ToolTip = 'Specifies if a Credit Memo will be created.';
         }
         field(19; "Diff. Entry No."; Integer)
         {
@@ -121,10 +136,12 @@ table 5407691 "BET FN Receipt Difference Buf"
             Caption = 'Invoiced';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies if the position is invoiced.';
         }
         field(21; "Total Amount"; Decimal)
         {
             Caption = 'Total Amount';
+            ToolTip = 'Specifies the Total Amount.';
         }
         field(22; "Currency Factor"; Decimal)
         {
@@ -137,29 +154,35 @@ table 5407691 "BET FN Receipt Difference Buf"
         field(24; "Buy-From Vendor Name"; Text[50])
         {
             Caption = 'Buy-From Vendor Name';
+            ToolTip = 'Specifies the Buy-From Vendor Name.';
         }
         field(25; "Whse. Receipt Date"; Date)
         {
             Caption = 'Whse. Receipt Date';
+            ToolTip = 'Specifies the Whse. Receipt Date.';
         }
         field(26; "Pay-To Vendor Name"; Text[50])
         {
             Caption = 'Pay-To Vendor Name';
+            ToolTip = 'Specifies the Pay-to Vendor Name.';
         }
         field(27; "Item Ledger Entry No."; Integer)
         {
             Caption = 'Item Ledger Entry No.';
             TableRelation = "Item Ledger Entry";
+            ToolTip = 'Specifies the Item Ledger Entry No.';
         }
         field(28; "Cost Amount (Actual)"; Decimal)
         {
             AutoFormatType = 1;
             Caption = 'Cost Amount (Actual)';
             Editable = false;
+            ToolTip = 'Specifies the Cost Amount (Actual).';
         }
         field(29; "Total Amount (LCY)"; Decimal)
         {
             Caption = 'Total Amount (LCY)';
+            ToolTip = 'Specifies the Total Amount (LCY).';
         }
         field(30; Comment; Text[100])
         {
@@ -171,6 +194,7 @@ table 5407691 "BET FN Receipt Difference Buf"
             Caption = 'Order No. Filter';
             FieldClass = FlowFilter;
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
+            ToolTip = 'Specifies the Order Filter.';
         }
         field(1001; "Buy-from Vendor No. Filter"; Code[20])
         {
@@ -178,6 +202,7 @@ table 5407691 "BET FN Receipt Difference Buf"
             Caption = 'Buy-from Vendor No. Filter';
             FieldClass = FlowFilter;
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Buy-from Vendor No. Filter.';
         }
         field(1002; "Pay-to Vendor No. Filter"; Code[20])
         {
@@ -185,6 +210,7 @@ table 5407691 "BET FN Receipt Difference Buf"
             Caption = 'Pay-to Vendor No. Filter';
             FieldClass = FlowFilter;
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Pay-to Vendor No. Filter.';
         }
         field(1003; "Item No. Filter"; Code[20])
         {
@@ -192,12 +218,14 @@ table 5407691 "BET FN Receipt Difference Buf"
             Caption = 'Item No. Filter';
             FieldClass = FlowFilter;
             TableRelation = Item;
+            ToolTip = 'Specifies the Item Filter.';
         }
         field(1004; "Date Filter"; Text[30])
         {
 
             Caption = 'Date Filter';
             FieldClass = FlowFilter;
+            ToolTip = 'Specifies the Date Filter.';
         }
         field(1005; "Item No. 2"; Code[20])
         {

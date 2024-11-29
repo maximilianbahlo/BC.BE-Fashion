@@ -34,7 +34,6 @@ page 5407520 "BET FN Item Search"
                     ShowCaption = false;
                     field("Item No. Filter"; ItemSearch_GT."Item No. Filter")
                     {
-                        ToolTip = 'Specifies the Item No. Filter.';
                         Caption = 'Item No. Filter';
                         Importance = Promoted;
 
@@ -51,12 +50,10 @@ page 5407520 "BET FN Item Search"
                     }
                     field("Item Description Filter"; ItemSearch_GT."Item Description Filter")
                     {
-                        ToolTip = 'Specifies the Item Description Filter.';
                         Caption = 'Item Description Filter';
                     }
                     field("Item Category Filter"; ItemSearch_GT."Item Category Filter")
                     {
-                        ToolTip = 'Specifies the Item Category Filter.';
                         Caption = 'Item Category Filter';
                         Importance = Promoted;
 
@@ -73,7 +70,6 @@ page 5407520 "BET FN Item Search"
                     }
                     field("Main Waregroup Filter"; ItemSearch_GT."Main Waregroup Filter")
                     {
-                        ToolTip = 'Specifies the Main Waregroup Filter.';
                         Caption = 'Main Waregroup Filter';
                         Visible = MainWaregroupVisible;
 
@@ -90,7 +86,6 @@ page 5407520 "BET FN Item Search"
                     }
                     field("Brand Filter"; ItemSearch_GT."Brand Filter")
                     {
-                        ToolTip = 'Specifies the Brand Filter.';
                         Caption = 'Brand Filter';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -106,7 +101,6 @@ page 5407520 "BET FN Item Search"
                     }
                     field("Vendor No. Filter"; ItemSearch_GT."Vendor No. Filter")
                     {
-                        ToolTip = 'Specifies the Vendor No. Filter.';
                         Caption = 'Vendor No. Filter';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -122,7 +116,6 @@ page 5407520 "BET FN Item Search"
                     }
                     field("Vendor Item No. Filter"; ItemSearch_GT."Vendor Item No. Filter")
                     {
-                        ToolTip = 'Specifies the Vendor Item No. Filter.';
                         Caption = 'Vendor Item No. Filter';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -138,7 +131,6 @@ page 5407520 "BET FN Item Search"
                     }
                     field("Customer No. Filter"; ItemSearch_GT."Customer No. Filter")
                     {
-                        ToolTip = 'Specifies the Customer No. Filter.';
                         Caption = 'Customer No. Filter';
 
                         trigger OnAssistEdit()
@@ -168,7 +160,6 @@ page 5407520 "BET FN Item Search"
                     ShowCaption = false;
                     field("Purchase Order No. Filter"; ItemSearch_GT."Purchase Order No. Filter")
                     {
-                        ToolTip = 'Specifies the Purchase Order No. Filter.';
                         Caption = 'Purchase Order No. Filter';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -184,7 +175,6 @@ page 5407520 "BET FN Item Search"
                     }
                     field("Sales Order No. Filter"; ItemSearch_GT."Sales Order No. Filter")
                     {
-                        ToolTip = 'Specifies the Sales Order No. Filter.';
                         Caption = 'Sales Order No. Filter';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -200,12 +190,10 @@ page 5407520 "BET FN Item Search"
                     }
                     field("Sales Price Filter"; ItemSearch_GT."Sales Price Filter")
                     {
-                        ToolTip = 'Specifies the Sales Price Filter.';
                         Caption = 'Sales Price Filter';
                     }
                     field("Colour Filter"; ItemSearch_GT."Colour Filter")
                     {
-                        ToolTip = 'Specifies the Colour Filter.';
                         Caption = 'Colour Code Filter';
                         Importance = Promoted;
 
@@ -223,7 +211,6 @@ page 5407520 "BET FN Item Search"
                     }
                     field("Size Run Filter"; ItemSearch_GT."Size Run Filter")
                     {
-                        ToolTip = 'Specifies the Size Run Filter.';
                         Caption = 'Size Run Filter';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -239,7 +226,6 @@ page 5407520 "BET FN Item Search"
                     }
                     field("Size Filter"; ItemSearch_GT."Size Filter")
                     {
-                        ToolTip = 'Specifies the Size Filter.';
                         Caption = 'Size Filter';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -255,7 +241,6 @@ page 5407520 "BET FN Item Search"
                     }
                     field("Location Filter"; ItemSearch_GT."Location Filter")
                     {
-                        ToolTip = 'Specifies the Location Filter.';
                         Caption = 'Location Filter';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -307,52 +292,41 @@ page 5407520 "BET FN Item Search"
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("No. 2"; Rec."No. 2")
                 {
-                    ToolTip = 'Specifies the No. 2.';
                     Visible = false;
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ToolTip = 'Specifies the Item Description.';
                 }
                 field(Brand; Rec.Brand)
                 {
-                    ToolTip = 'Specifies the Brand.';
                     Visible = false;
                 }
                 field("Division Code"; Rec."Division Code")
                 {
-                    ToolTip = 'Specifies the Division Code.';
                     Visible = DivisionVisible;
                 }
                 field("Main Waregroup Code"; Rec."Main Waregroup Code")
                 {
-                    ToolTip = 'Specifies the Main Waregroup Code.';
                     Visible = MainWaregroupVisible;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ToolTip = 'Specifies the Item Category Code.';
                 }
                 field("Item Category Description"; Rec."Item Category Description")
                 {
-                    ToolTip = 'Specifies the Item Category Description.';
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.")
                 {
-                    ToolTip = 'Specifies the Vendor Item No.';
                     Visible = false;
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ToolTip = 'Specifies the Vendor Name.';
                 }
             }
             group("Search Criteria")

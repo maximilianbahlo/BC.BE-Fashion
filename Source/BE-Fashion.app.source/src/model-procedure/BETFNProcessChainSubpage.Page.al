@@ -26,103 +26,85 @@ page 5232648 "BET FN Process Chain Subpage"
             {
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                     Editable = false;
                     StyleExpr = StyleActionDesc_G;
                 }
                 field("Task Code"; Rec."Task Code")
                 {
-                    ToolTip = 'Specifies the Task Code.';
                     Editable = false;
                     StyleExpr = StyleActionDesc_G;
                     Visible = false;
                 }
                 field("Affects Ending Date"; Rec."Affects Ending Date")
                 {
-                    ToolTip = 'Specifies the affected ending date.';
                     Editable = false;
                 }
                 field("Calculation Condition"; Rec."Calculation Condition")
                 {
-                    ToolTip = 'Specifies the Calculation Condition.';
                     Editable = false;
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ToolTip = 'Specifies the Description 2.';
                     Editable = false;
                     Visible = false;
                 }
                 field(Dependency; Rec.Dependency)
                 {
-                    ToolTip = 'Specifies the Dependency.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Start Date"; Rec."Start Date")
                 {
-                    ToolTip = 'Specifies the Start Date.';
                     StyleExpr = StyleStartDate_G;
                 }
                 field(Duration; Rec.Duration)
                 {
-                    ToolTip = 'Specifies the Duration.';
                     Editable = false;
                 }
                 field("Confirmed Date"; Rec."Confirmed Date")
                 {
-                    ToolTip = 'Specifies the Confirmed Date.';
                     StyleExpr = StyleConfirmedDate_G;
                 }
                 field("Due Date"; Rec."Due Date")
                 {
-                    ToolTip = 'Specifies the Due Date.';
                     Editable = false;
                     StyleExpr = StyleDueDate_G;
                 }
                 field(Responsibility; Rec.Responsibility)
                 {
-                    ToolTip = 'Specifies the Responsibility.';
                     Editable = false;
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                     Editable = true;
                 }
                 field("Sample Type"; Rec."Sample Type")
                 {
-                    ToolTip = 'Specifies the Sample Type.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Document Type"; Rec."Document Type")
                 {
-                    ToolTip = 'Specifies the Document Type.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the Document No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Kind of receiver"; Rec."Kind of receiver")
                 {
-                    ToolTip = 'Specifies the Kind of receiver.';
                     Editable = false;
                     Visible = false;
                 }
                 field(Receiver; Rec.Receiver)
                 {
-                    ToolTip = 'Specifies the Receiver.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Receiver Name"; Rec."Receiver Name")
                 {
-                    ToolTip = 'Specifies the Receiver Name.';
                     Editable = false;
                     Visible = false;
                 }

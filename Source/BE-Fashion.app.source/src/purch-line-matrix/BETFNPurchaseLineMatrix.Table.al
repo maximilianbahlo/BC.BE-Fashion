@@ -16,22 +16,26 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
             Caption = 'Document Type';
             Editable = false;
+            ToolTip = 'Specifies the Document Type.';
         }
         field(2; "Document No."; Code[20])
         {
             Caption = 'Document No.';
             Editable = false;
+            ToolTip = 'Specifies the Document No.';
         }
         field(3; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             Editable = false;
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(4; "Entry No."; Integer)
         {
             Caption = 'Entry No.';
             Editable = false;
+            ToolTip = 'Specifies the Entry No.';
         }
         field(5; "Line Type"; Option)
         {
@@ -39,6 +43,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             Editable = false;
             OptionCaption = 'Qty.,Size,Size Run,Unit Cost,Gross Sales Price,Label Price,Print Size,Total,Amount,----------,Source Qty.,Reference Size';
             OptionMembers = "Qty.",Size,"Size Run","Unit Cost","Gross Sales Price","Label Price","Print Size",Total,Amount,Space,"Source Qty.","Reference Size";
+            ToolTip = 'Specifies the Line Type.';
         }
         field(6; Colour; Code[35])
         {
@@ -46,7 +51,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             Description = 'ValidateTableRelation=No, BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = if ("Line Type" = const("Qty.")) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
                 Colours_LT: Record "BET FN Colour";
@@ -85,7 +90,7 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
             Caption = 'Colour Description';
             Description = 'BEDAV USC 15.10.15 Text30 => Text50';
-
+            ToolTip = 'Specifies the Colour Description.';
             trigger OnValidate()
             var
                 ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -132,12 +137,14 @@ table 5079330 "BET FN Purchase Line Matrix"
             ObsoleteState = Pending;
             ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Vendor Item No.';
         }
         field(14; "Vendor Item No. 50"; Code[50])
         {
             Caption = 'Vendor Item No.';
             Description = 'Fashion Code35 -> Code50';
             Editable = false;
+            ToolTip = 'Specifies the Vendor Item No.';
         }
         field(15; Calculation; Decimal)
         {
@@ -155,6 +162,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             Caption = 'Lot Code';
             Editable = false;
             TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Lot Code.';
         }
         field(19; "Lot Quantity"; Decimal)
         {
@@ -163,6 +171,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             DecimalPlaces = 0 : 3;
             InitValue = 1;
             MinValue = 1;
+            ToolTip = 'Specifies the Lot Quantity.';
         }
         field(25; "Item Category Code"; Code[20])
         {
@@ -183,23 +192,27 @@ table 5079330 "BET FN Purchase Line Matrix"
             Caption = 'Total Qty.';
             DecimalPlaces = 0 : 3;
             Editable = false;
+            ToolTip = 'Specifies the Total Qty.';
         }
         field(42; Amount; Decimal)
         {
             BlankZero = true;
             Caption = 'Amount';
             Editable = false;
+            ToolTip = 'Specifies the Amount.';
         }
         field(53; "Assigned Order Line No."; Integer)
         {
             Caption = 'Assigned Order Line No.';
             Editable = false;
+            ToolTip = 'Specifies the Assigned Order Line No.';
         }
         field(60; "Statistic Colour Code"; Code[10])
         {
             Caption = 'Statistic Colour Code';
             Description = 'BEDAV USC 15.10.15';
             TableRelation = "BET FN Statistic Colour";
+            ToolTip = 'Specifies the Statistic Colour Code.';
         }
         field(61; "Vendor Colour Code"; Code[35])
         {
@@ -207,7 +220,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             Description = 'BEDAV USC 15.10.15';
             Editable = true;
             TableRelation = "BET FN Vendor Colour"."Vendor Colour Code";
-
+            ToolTip = 'Specifies the Vendor Colour Code.';
             trigger OnValidate()
             var
                 VendorColour_LT: Record "BET FN Vendor Colour";
@@ -258,7 +271,7 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
             Caption = 'Vendor Colour Description';
             Description = 'BEDAV USC 15.10.15';
-
+            ToolTip = 'Specifies the Vendor Colour Description.';
             trigger OnValidate()
             var
                 VendorColour_LT: Record "BET FN Vendor Colour";
@@ -284,6 +297,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             Caption = 'Size Run Code';
             Editable = false;
             TableRelation = "BET FN Size Runs Total";
+            ToolTip = 'Specifies the Size Run.';
         }
         field(100; "Document Class"; Option)
         {
@@ -296,6 +310,7 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
             Caption = 'Size Line Line No.';
             Editable = false;
+            ToolTip = 'Specifies the Size Line Line No.';
         }
         field(103; "Label Price (LCY)"; Decimal)
         {
@@ -318,7 +333,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 1.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -332,7 +347,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 2.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -346,7 +361,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 3.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -360,7 +375,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 4.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -374,7 +389,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 5.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -388,7 +403,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 6.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -402,7 +417,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 7.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -416,7 +431,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 8.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -430,7 +445,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 9.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -444,7 +459,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 10.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -458,7 +473,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 11.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -472,7 +487,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 12.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -486,7 +501,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 13.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -500,7 +515,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 14.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -514,7 +529,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 15.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -528,7 +543,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 16.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -542,7 +557,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 17.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -556,7 +571,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 18.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -570,7 +585,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 19.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -584,7 +599,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 20.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -599,7 +614,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 21.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -614,7 +629,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 22.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -629,7 +644,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 23.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -644,7 +659,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 24.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -659,7 +674,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 25.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -674,7 +689,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 26.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -689,7 +704,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 27.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -704,7 +719,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 28.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -719,7 +734,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 29.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -734,7 +749,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 30.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -749,7 +764,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 31.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -764,7 +779,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 32.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -779,7 +794,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 33.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -794,7 +809,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 34.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -809,7 +824,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 35.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -824,7 +839,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 36.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -839,7 +854,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 37.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -854,7 +869,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 38.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -869,7 +884,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 39.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";
@@ -884,7 +899,7 @@ table 5079330 "BET FN Purchase Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 40.';
             trigger OnValidate()
             var
                 BETFNPurchLnMatrixMgt: Codeunit "BET FN Purch Ln Matrix Mgt";

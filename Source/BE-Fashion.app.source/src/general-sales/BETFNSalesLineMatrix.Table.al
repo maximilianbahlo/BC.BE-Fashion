@@ -16,22 +16,26 @@ table 5079331 "BET FN Sales Line Matrix"
         {
             Caption = 'Document Type';
             Editable = false;
+            ToolTip = 'Specifies the Document Type.';
         }
         field(2; "Document No."; Code[20])
         {
             Caption = 'Document No.';
             Editable = false;
+            ToolTip = 'Specifies the Document No.';
         }
         field(3; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             Editable = false;
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(4; "Entry No."; Integer)
         {
             Caption = 'Entry No.';
             Editable = false;
+            ToolTip = 'Specifies the Entry No.';
         }
         field(5; "Line Type"; Option)
         {
@@ -39,12 +43,14 @@ table 5079331 "BET FN Sales Line Matrix"
             Editable = false;
             OptionCaption = 'Qty.,Size,Size Run,Unit Cost,Gross S. Price,Label Price,Print Size,Total,Amount,Separator';
             OptionMembers = "Qty.",Size,"Size Run","Unit Cost","Gross S. Price","Label Price","Print Size",Total,Amount,Separator;
+            ToolTip = 'Specifies the Line Type.';
         }
         field(6; Colour; Code[35])
         {
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = if ("Line Type" = const("Qty.")) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(7; Number; Decimal)
         {
@@ -101,6 +107,7 @@ table 5079331 "BET FN Sales Line Matrix"
             Caption = 'Lot Code';
             Editable = false;
             TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Lot Code.';
         }
         field(19; "Lot Quantity"; Decimal)
         {
@@ -109,6 +116,7 @@ table 5079331 "BET FN Sales Line Matrix"
             DecimalPlaces = 0 : 3;
             InitValue = 1;
             MinValue = 1;
+            ToolTip = 'Specifies the Lot Quantity.';
         }
         field(25; "Item Category Code"; Code[20])
         {
@@ -128,23 +136,27 @@ table 5079331 "BET FN Sales Line Matrix"
             BlankZero = true;
             Caption = 'Total';
             Editable = false;
+            ToolTip = 'Specifies the Total.';
         }
         field(42; Amount; Decimal)
         {
             BlankZero = true;
             Caption = 'Amount';
             Editable = false;
+            ToolTip = 'Specifies the Amount.';
         }
         field(53; "Assigned Order Line No."; Integer)
         {
             Caption = 'Assigned Order Line No.';
             Editable = false;
+            ToolTip = 'Specifies the Assigned Order Line No.';
         }
         field(92; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             Editable = false;
             TableRelation = "BET FN Size Runs Total";
+            ToolTip = 'Specifies the Size Run.';
         }
         field(100; "Document Class"; Option)
         {
@@ -157,6 +169,7 @@ table 5079331 "BET FN Sales Line Matrix"
         {
             Caption = 'Size Line Line No.';
             Editable = false;
+            ToolTip = 'Specifies the Size Line Line No.';
         }
         field(103; "Label Price (LCY)"; Decimal)
         {
@@ -183,7 +196,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 1.';
             trigger OnValidate()
             begin
                 TestCell(Rec, 401);
@@ -195,7 +208,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 2.';
             trigger OnValidate()
             begin
                 TestCell(Rec, 402);
@@ -207,7 +220,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 3.';
             trigger OnValidate()
             begin
                 TestCell(Rec, 403);
@@ -219,7 +232,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 4.';
             trigger OnValidate()
             begin
                 TestCell(Rec, 404);
@@ -231,7 +244,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 5.';
             trigger OnValidate()
             begin
                 TestCell(Rec, 405);
@@ -243,7 +256,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 6.';
             trigger OnValidate()
             begin
                 TestCell(Rec, 406);
@@ -255,7 +268,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 7.';
             trigger OnValidate()
             begin
                 TestCell(Rec, 407);
@@ -267,7 +280,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 8.';
             trigger OnValidate()
             begin
                 TestCell(Rec, 408);
@@ -279,7 +292,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 9.';
             trigger OnValidate()
             begin
                 TestCell(Rec, 409);
@@ -291,7 +304,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 10.';
             trigger OnValidate()
             begin
                 TestCell(Rec, 410);
@@ -303,7 +316,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 11.';
             trigger OnValidate()
             begin
                 TestCell(Rec, 411);
@@ -315,7 +328,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 12.';
             trigger OnValidate()
             begin
                 TestCell(Rec, 412);
@@ -327,7 +340,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 13.';
             trigger OnValidate()
             begin
                 TestCell(Rec, 413);
@@ -339,7 +352,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 14.';
             trigger OnValidate()
             begin
                 TestCell(Rec, 414);
@@ -351,7 +364,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 15.';
             trigger OnValidate()
             begin
                 TestCell(Rec, 415);
@@ -363,7 +376,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 16.';
             trigger OnValidate()
             begin
                 TestCell(Rec, 416);
@@ -375,7 +388,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 17.';
             trigger OnValidate()
             begin
                 TestCell(Rec, 417);
@@ -387,7 +400,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 18.';
             trigger OnValidate()
             begin
                 TestCell(Rec, 418);
@@ -399,7 +412,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 19.';
             trigger OnValidate()
             begin
                 TestCell(Rec, 419);
@@ -411,7 +424,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 20.';
             trigger OnValidate()
             begin
                 TestCell(Rec, 420);
@@ -424,7 +437,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 21.';
             trigger OnValidate()
             begin
                 TestCell(Rec, FieldNo("Field 21"));
@@ -437,7 +450,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 22.';
             trigger OnValidate()
             begin
                 TestCell(Rec, FieldNo("Field 22"));
@@ -450,7 +463,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 23.';
             trigger OnValidate()
             begin
                 TestCell(Rec, FieldNo("Field 23"));
@@ -463,7 +476,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 24.';
             trigger OnValidate()
             begin
                 TestCell(Rec, FieldNo("Field 24"));
@@ -476,7 +489,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 25.';
             trigger OnValidate()
             begin
                 TestCell(Rec, FieldNo("Field 25"));
@@ -489,7 +502,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 26.';
             trigger OnValidate()
             begin
                 TestCell(Rec, FieldNo("Field 26"));
@@ -502,7 +515,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 27.';
             trigger OnValidate()
             begin
                 TestCell(Rec, FieldNo("Field 27"));
@@ -515,7 +528,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 28.';
             trigger OnValidate()
             begin
                 TestCell(Rec, FieldNo("Field 28"));
@@ -528,7 +541,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 29.';
             trigger OnValidate()
             begin
                 TestCell(Rec, FieldNo("Field 29"));
@@ -541,7 +554,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 30.';
             trigger OnValidate()
             begin
                 TestCell(Rec, FieldNo("Field 30"));
@@ -554,7 +567,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 31.';
             trigger OnValidate()
             begin
                 TestCell(Rec, FieldNo("Field 31"));
@@ -567,7 +580,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 32.';
             trigger OnValidate()
             begin
                 TestCell(Rec, FieldNo("Field 32"));
@@ -580,7 +593,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 33.';
             trigger OnValidate()
             begin
                 TestCell(Rec, FieldNo("Field 33"));
@@ -593,7 +606,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 34.';
             trigger OnValidate()
             begin
                 TestCell(Rec, FieldNo("Field 34"));
@@ -606,7 +619,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 35.';
             trigger OnValidate()
             begin
                 TestCell(Rec, FieldNo("Field 35"));
@@ -619,7 +632,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 36.';
             trigger OnValidate()
             begin
                 TestCell(Rec, FieldNo("Field 36"));
@@ -632,7 +645,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 37.';
             trigger OnValidate()
             begin
                 TestCell(Rec, FieldNo("Field 37"));
@@ -645,7 +658,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 38.';
             trigger OnValidate()
             begin
                 TestCell(Rec, FieldNo("Field 38"));
@@ -658,7 +671,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 39.';
             trigger OnValidate()
             begin
                 TestCell(Rec, FieldNo("Field 39"));
@@ -671,7 +684,7 @@ table 5079331 "BET FN Sales Line Matrix"
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
-
+            ToolTip = 'Specifies the Field 40.';
             trigger OnValidate()
             begin
                 TestCell(Rec, FieldNo("Field 40"));
@@ -801,7 +814,7 @@ table 5079331 "BET FN Sales Line Matrix"
         xSizeLine_L: Integer;
     begin
         xSizeLine_L := 0;
-        
+
         // Column Sum
         SumMatrixLine_LT.Reset();
         SumMatrixLine_LT.SetRange("Document Class", MatrixLine_PT."Document Class");

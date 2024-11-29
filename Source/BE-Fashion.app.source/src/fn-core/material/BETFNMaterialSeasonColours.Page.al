@@ -20,20 +20,16 @@ page 5079343 "BET FN Material Season Colours"
                 ShowCaption = false;
                 field("Material Code"; Rec."Material Code")
                 {
-                    ToolTip = 'Specifies the Material Code.';
                     Visible = false;
                 }
                 field(Season; Rec.Season)
                 {
-                    ToolTip = 'Specifies the Season.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Catalogues Description"; Rec."Catalogues Description")
                 {
-                    ToolTip = 'Specifies the Catalogue Description.';
                 }
             }
         }

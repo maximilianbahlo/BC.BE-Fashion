@@ -24,32 +24,25 @@ page 5079443 "BET FN EDI Item Category Conv"
                 ShowCaption = false;
                 field("Vendor No. internal"; Rec."Vendor No. internal")
                 {
-                    ToolTip = 'Specifies the internal Vendor No.';
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ToolTip = 'Specifies the Vendor Name.';
                 }
                 field("Vendor Item Category Code"; Rec."Vendor Item Category Code")
                 {
-                    ToolTip = 'Specifies the Vendor Item Category Code.';
                 }
                 field("BTE Item Category Code"; Rec."BTE Item Category Code")
                 {
-                    ToolTip = 'Specifies the BTE Item Category Code.';
                 }
                 field("MODA Item Category Code"; Rec."MODA Item Category Code")
                 {
-                    ToolTip = 'Specifies the MODA Item Category Code.';
                 }
                 field("BTE Item Category Text"; Rec."BTE Item Category Text")
                 {
-                    ToolTip = 'Specifies the BTE Item Category Text.';
                     Editable = false;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ToolTip = 'Specifies the Item Category Code.';
                 }
             }
         }

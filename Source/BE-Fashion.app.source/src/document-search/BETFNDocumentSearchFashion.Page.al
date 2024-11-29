@@ -41,7 +41,6 @@ page 5407525 "BET FN Document Search Fashion"
                     }
                     field("Document No. Filter"; TempDocumentSearch_GTT."Document No. Filter")
                     {
-                        ToolTip = 'Specifies the Document No. Filter.';
                         Caption = 'Document No. Filter';
 
                         trigger OnValidate()
@@ -52,7 +51,6 @@ page 5407525 "BET FN Document Search Fashion"
                     }
                     field("Item No. Filter"; TempDocumentSearch_GTT."Item No. Filter")
                     {
-                        ToolTip = 'Specifies the Item No. Filter.';
                         AssistEdit = true;
                         Caption = 'Item No. Filter';
                         Lookup = true;
@@ -78,7 +76,6 @@ page 5407525 "BET FN Document Search Fashion"
                     }
                     field("Document Date Filter"; TempDocumentSearch_GTT."Document Date Filter")
                     {
-                        ToolTip = 'Specifies the Document Date Filter.';
                         Caption = 'Document Date Filter';
 
                         trigger OnValidate()
@@ -95,7 +92,6 @@ page 5407525 "BET FN Document Search Fashion"
                     }
                     field("Season Filter"; TempDocumentSearch_GTT."Season Filter")
                     {
-                        ToolTip = 'Specifies the Season Filter.';
                         Caption = 'Season Filter';
                         Lookup = true;
                         LookupPageId = "BET FN Season";
@@ -109,7 +105,6 @@ page 5407525 "BET FN Document Search Fashion"
                     }
                     field("Location Filter"; TempDocumentSearch_GTT."Location Filter")
                     {
-                        ToolTip = 'Specifies the Location Filter.';
                         Caption = 'Location Filter';
                         Lookup = true;
                         LookupPageId = "Location List";
@@ -127,7 +122,6 @@ page 5407525 "BET FN Document Search Fashion"
                     ShowCaption = false;
                     field("Customer No. Filter"; TempDocumentSearch_GTT."Customer No. Filter")
                     {
-                        ToolTip = 'Specifies the Customer No. Filter.';
                         Caption = 'Customer No. Filter';
                         Lookup = true;
                         LookupPageId = "Customer List";
@@ -151,7 +145,6 @@ page 5407525 "BET FN Document Search Fashion"
                     }
                     field("Vendor No. Filter"; TempDocumentSearch_GTT."Vendor No. Filter")
                     {
-                        ToolTip = 'Specifies the Vendor No. Filter.';
                         Caption = 'Vendor No. Filter';
                         Lookup = true;
                         LookupPageId = "Vendor List";
@@ -165,7 +158,6 @@ page 5407525 "BET FN Document Search Fashion"
                     }
                     field("Vendor Shipment No. Filter"; TempDocumentSearch_GTT."Vendor Shipment No. Filter")
                     {
-                        ToolTip = 'Specifies the Vendor Shipment No. Filter.';
                         Caption = 'Vendor Shipment No. Filter';
                         Importance = Additional;
 
@@ -177,7 +169,6 @@ page 5407525 "BET FN Document Search Fashion"
                     }
                     field("Vendor Invoice No. Filter"; TempDocumentSearch_GTT."Vendor Invoice No. Filter")
                     {
-                        ToolTip = 'Specifies the Vendor Invoice No. Filter.';
                         Caption = 'Vendor Invoice No. Filter';
                         Importance = Additional;
 
@@ -189,7 +180,6 @@ page 5407525 "BET FN Document Search Fashion"
                     }
                     field("External Document No. Filter"; TempDocumentSearch_GTT."External Document No. Filter")
                     {
-                        ToolTip = 'Specifies the External Document No. Filter.';
                         Caption = 'External Document No. Filter';
 
                         trigger OnValidate()
@@ -229,31 +219,26 @@ page 5407525 "BET FN Document Search Fashion"
                 ShowCaption = false;
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                     Editable = false;
                     StyleExpr = Style_G;
                 }
                 field("Source No."; Rec."Source No.")
                 {
-                    ToolTip = 'Specifies the Source No.';
                     Editable = false;
                     StyleExpr = Style_G;
                 }
                 field("Destination No."; Rec."Destination No.")
                 {
-                    ToolTip = 'Specifies the Destination No.';
                     Editable = false;
                     StyleExpr = Style_G;
                 }
                 field("Destination Name"; Rec."Destination Name")
                 {
-                    ToolTip = 'Specifies the Destination Name.';
                     Editable = false;
                     StyleExpr = Style_G;
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
-                    ToolTip = 'Specifies the Posting Date.';
                     Editable = false;
                     StyleExpr = Style_G;
                 }

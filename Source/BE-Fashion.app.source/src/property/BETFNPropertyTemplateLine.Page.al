@@ -20,17 +20,14 @@ page 5138715 "BET FN Property Template Line"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                     Visible = false;
                 }
                 field("Line No."; Rec."Line No.")
                 {
-                    ToolTip = 'Specifies the Line No.';
                     Visible = false;
                 }
                 field("Property Group"; Rec."Property Group")
                 {
-                    ToolTip = 'Specifies the Property Group.';
                     Style = Strong;
                     StyleExpr = "Property GroupEmphasize";
 
@@ -41,31 +38,25 @@ page 5138715 "BET FN Property Template Line"
                 }
                 field("Property Group Description"; Rec."Property Group Description")
                 {
-                    ToolTip = 'Specifies the Property Group Description.';
                     Style = Strong;
                     StyleExpr = PropertyGroupDescriptionEmphas;
                 }
                 field("Property Group Description 2"; Rec."Property Group Description 2")
                 {
-                    ToolTip = 'Specifies the Property Group Description 2.';
                     Style = Strong;
                     StyleExpr = PropertyGroupDescription2Empha;
                 }
                 field(Property; Rec.Property)
                 {
-                    ToolTip = 'Specifies the Property.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Type; Rec.Type)
                 {
-                    ToolTip = 'Specifies the Type.';
                 }
                 field("Property Class"; Rec."Property Class")
                 {
-                    ToolTip = 'Specifies the Property Class.';
                 }
             }
         }

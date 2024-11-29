@@ -18,37 +18,44 @@ table 5407803 "BET FN Inventory Rstkg Lns"
         field(1; "Item No."; Code[20])
         {
             Caption = 'Item No.';
+            ToolTip = 'Specifies the Item No.';
         }
         field(5; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            ToolTip = 'Specifies the Line No.';
         }
         field(7; "From Location"; Code[10])
         {
             Caption = 'From Location';
             TableRelation = Location;
+            ToolTip = 'Specifies the From Location.';
         }
         field(8; "To Location"; Code[10])
         {
             Caption = 'To Location';
             TableRelation = Location;
+            ToolTip = 'Specifies the To Location.';
         }
         field(9; Quantity; Decimal)
         {
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Quantity.';
         }
         field(10; "Variant Code"; Code[10])
         {
             Caption = 'Variant Code';
             Description = 'AC FLB 210207';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Variant Code.';
         }
         field(11; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
             Description = 'AC FLB 220207, beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
+            ToolTip = 'Specifies the Item Category Code.';
         }
         field(12; "Vendor No."; Code[20])
         {
@@ -56,34 +63,40 @@ table 5407803 "BET FN Inventory Rstkg Lns"
             Description = 'AC FLB 220207';
             Editable = false;
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Vendor No.';
         }
         field(13; "Vendor Item No."; Text[50])
         {
             Caption = 'Vendor Item No.';
             Description = 'AC FLB 220207';
+            ToolTip = 'Specifies the Vendor Item No.';
         }
         field(14; "Vendor Item Form"; Code[20])
         {
             Caption = 'Vendor Item Form';
             Description = 'AC FLB 220207';
+            ToolTip = 'Specifies the Vendor Item Form.';
         }
         field(15; Colour; Code[35])
         {
             Caption = 'Colour Code';
             Description = 'AC FLB 220207';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(16; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             Description = 'AC FLB 220207';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(17; Size; Code[10])
         {
             Caption = 'Size Code';
             Description = 'AC FLB 220207';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(18; "Colour Text"; Text[50])
         {
@@ -127,11 +140,13 @@ table 5407803 "BET FN Inventory Rstkg Lns"
         {
             Caption = 'Creation Date';
             Description = 'AC FLB 270207';
+            ToolTip = 'Specifies the Creation Date.';
         }
         field(23; "Creation Time"; Time)
         {
             Caption = 'Creation Time';
             Description = 'AC FLB 270207';
+            ToolTip = 'Specifies the Creation Time.';
         }
         field(24; "First Printing Date"; Date)
         {

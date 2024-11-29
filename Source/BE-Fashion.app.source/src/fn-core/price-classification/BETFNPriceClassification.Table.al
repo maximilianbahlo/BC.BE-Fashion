@@ -15,10 +15,12 @@ table 5079241 "BET FN Price Classification"
         field(1; "Code"; Code[10])
         {
             Caption = 'Code';
+            ToolTip = 'Specifies the Code.';
         }
         field(5; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(20; "No. of Price Ranges"; Integer)
         {
@@ -27,6 +29,7 @@ table 5079241 "BET FN Price Classification"
             Caption = 'No. of Price Ranges';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Price Ranges.';
         }
         field(21; "No. of Low"; Integer)
         {
@@ -84,6 +87,7 @@ table 5079241 "BET FN Price Classification"
             Caption = 'No. of Low';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of low price classes.';
         }
         field(26; "No. of Normal Signs"; Integer)
         {
@@ -93,6 +97,7 @@ table 5079241 "BET FN Price Classification"
             Caption = 'No. of Normal';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of normal price classes.';
         }
         field(27; "No. of High Signs"; Integer)
         {
@@ -102,6 +107,7 @@ table 5079241 "BET FN Price Classification"
             Caption = 'No. of High';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of high price classes.';
         }
         field(28; "No. of Exclusive Signs"; Integer)
         {
@@ -111,6 +117,7 @@ table 5079241 "BET FN Price Classification"
             Caption = 'No. of Exclusive';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of exclusive price classes.';
         }
     }
 

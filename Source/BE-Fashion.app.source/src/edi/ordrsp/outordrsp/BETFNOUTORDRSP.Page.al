@@ -24,67 +24,51 @@ page 5079486 "BET FN OUT ORDRSP"
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                 }
                 field("Creation Time"; Rec."Creation Time")
                 {
-                    ToolTip = 'Specifies the Creation Time.';
                 }
                 field("File created"; Rec."File created")
                 {
-                    ToolTip = 'Specifies the File created.';
                 }
                 field("File Creation Date"; Rec."File Creation Date")
                 {
-                    ToolTip = 'Specifies the File Creation Date.';
                 }
                 field("File Creation Time"; Rec."File Creation Time")
                 {
-                    ToolTip = 'Specifies the File Creation Time.';
                 }
                 field("File Name"; Rec."File Name")
                 {
-                    ToolTip = 'Specifies the File Name.';
                 }
                 field("Event No."; Rec."Event No.")
                 {
-                    ToolTip = 'Specifies the Event No.';
                 }
                 field("Source Type"; Rec."Source Type")
                 {
-                    ToolTip = 'Specifies the Source Type.';
                 }
                 field("Source Subtype"; Rec."Source Subtype")
                 {
-                    ToolTip = 'Specifies the Source Subtype.';
                 }
                 field("Source No."; Rec."Source No.")
                 {
-                    ToolTip = 'Specifies the Source No.';
                 }
                 field("Record Key"; Rec."Record Key")
                 {
-                    ToolTip = 'Specifies the Record Key.';
                 }
                 field("Message Name"; Rec."Message Name")
                 {
-                    ToolTip = 'Specifies the Message Name.';
                 }
                 field("ID Receiver"; Rec."ID Receiver")
                 {
-                    ToolTip = 'Specifies the Receiver ID.';
                 }
                 field("ID Sender"; Rec."ID Sender")
                 {
-                    ToolTip = 'Specifies the Sender ID.';
                 }
             }
             part(Control1000000042; "BET FN OUT ORDRSP Subpage")

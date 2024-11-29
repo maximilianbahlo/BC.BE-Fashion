@@ -19,35 +19,27 @@ page 5138721 "BET FN Accessory Card"
                 Caption = 'General';
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ToolTip = 'Specifies the Description 2.';
                 }
                 field(Producer; Rec.Producer)
                 {
-                    ToolTip = 'Specifies the Producer.';
                 }
                 field("Producer Name"; Rec."Producer Name")
                 {
-                    ToolTip = 'Specifies the Producer Name.';
                 }
                 field("Producer Comment"; Rec."Producer Comment")
                 {
-                    ToolTip = 'Specifies the Producer Comment.';
                 }
                 field(Class; Rec.Class)
                 {
-                    ToolTip = 'Specifies the Class.';
                 }
                 field(Season; Rec.Season)
                 {
-                    ToolTip = 'Specifies the Season.';
                 }
             }
             part(Control1117300020; "BET FN Material Description")

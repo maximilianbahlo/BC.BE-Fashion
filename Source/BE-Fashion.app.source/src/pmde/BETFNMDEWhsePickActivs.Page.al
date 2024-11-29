@@ -22,8 +22,6 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                     Caption = 'Single';
                     field("Whse. Single Picks (unsigned)"; Rec."Whse. Single Picks (unsigned)")
                     {
-                        ToolTip = 'Specifies the Picking Documents for Single Orders, which are unsigned.';
-
                         trigger OnDrillDown()
                         begin
                             MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, '', true, Enum::"BET FN Picking Type"::"Single Order");
@@ -32,8 +30,6 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                     }
                     field("Whse. Single Picks (assigned)"; Rec."Whse. Single Picks (assigned)")
                     {
-                        ToolTip = 'Specifies the Picking Documents for Single Orders, which are signed.';
-
                         trigger OnDrillDown()
                         begin
                             MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, CopyStr(UserId(), 1, 50), false, Enum::"BET FN Picking Type"::"Single Order");
@@ -46,8 +42,6 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                     Caption = 'Multi';
                     field("Whse. Multi Picks (unsigned)"; Rec."Whse. Multi Picks (unsigned)")
                     {
-                        ToolTip = 'Specifies the Picking Documents for Multi Orders, which are unsigned.';
-
                         trigger OnDrillDown()
                         begin
                             MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, '', true, Enum::"BET FN Picking Type"::"Multi Order");
@@ -56,8 +50,6 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                     }
                     field("Whse. Multi Picks (assigned)"; Rec."Whse. Multi Picks (assigned)")
                     {
-                        ToolTip = 'Specifies the Picking Documents for Multi Orders, which are signed.';
-
                         trigger OnDrillDown()
                         begin
                             MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, CopyStr(UserId(), 1, 50), false, Enum::"BET FN Picking Type"::"Multi Order");
@@ -70,8 +62,6 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                     Caption = 'Multi';
                     field("Whse.OneItemPicks (unsigned)"; Rec."Whse.OneItemPicks (unsigned)")
                     {
-                        ToolTip = 'Specifies the Picking Documents for One Item Orders, which are unsigned.';
-
                         trigger OnDrillDown()
                         begin
                             MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, '', true, Enum::"BET FN Picking Type"::"One Item Order");
@@ -80,8 +70,6 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                     }
                     field("Whse.OneItem Picks (assigned)"; Rec."Whse.OneItem Picks (assigned)")
                     {
-                        ToolTip = 'Specifies the Picking Documents for One Item Orders, which are signed.';
-
                         trigger OnDrillDown()
                         begin
                             MDEPickWhseMgt_GC.ShowWarehousePicks(LocationCode_G, CopyStr(UserId(), 1, 50), false, Enum::"BET FN Picking Type"::"One Item Order");

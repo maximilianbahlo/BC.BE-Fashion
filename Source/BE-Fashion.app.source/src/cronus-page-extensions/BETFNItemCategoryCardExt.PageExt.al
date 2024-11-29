@@ -14,84 +14,68 @@ pageextension 5079410 "BET FN Item Category Card Ext" extends "Item Category Car
                 field("BET FN Def Label Type"; Rec."BET FN Def Label Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the default Label Type.';
                 }
                 field("BET FN Purchaser Code"; Rec."BET FN Purchaser Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Purchaser Code.';
                 }
                 field("BET FN Division"; Rec."BET FN Division")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Division.';
                     Visible = DivisionVisible;
                 }
                 field("BET FN Main Waregroup"; Rec."BET FN Main Waregroup")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Main Waregroup.';
                     Visible = MainWaregroupVisible;
                 }
                 field("BET FN Manage Colours"; Rec."BET FN Manage Colours")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies if the colours are managed.';
                 }
                 field("BET FN Manage Dims"; Rec."BET FN Manage Dims")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the dimensions are managed.';
                 }
                 field("BET FN Ingredient"; Rec."BET FN Ingredient")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies if the items are ingredients.';
                 }
                 field("BET FN Base Unit Of Measure"; Rec."BET FN Base Unit Of Measure")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Base Unit of Measure.';
                 }
                 field("BET FN Quantity Per Ut Of Meas"; Rec."BET FN Quantity Per Ut Of Meas")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Quantity per Unit Of Measure.';
                 }
                 field("BET FN Def Calculation Pctg"; Rec."BET FN Def Calculation Pctg")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the default Calculation %.';
                 }
                 field("BET FN Def Ident No Type"; Rec."BET FN Def Ident No Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the default Ident No. Type.';
                 }
                 field("BET FN Def Size Run"; Rec."BET FN Def Size Run")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the default Size Run.';
                 }
                 field("BET FN Def Colour"; Rec."BET FN Def Colour")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the default Colour.';
                 }
                 field("BET FN Def No Series"; Rec."BET FN Def No Series")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the default number series.';
                 }
                 field("BET FN Price Class Code"; Rec."BET FN Price Class Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Price Class Code.';
                 }
                 field("BET FN Rounded Prices Code"; Rec."BET FN Rounded Prices Code")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Rounded Prices Code.';
                 }
             }
             group("BET FN Invoicing")
@@ -100,25 +84,21 @@ pageextension 5079410 "BET FN Item Category Card Ext" extends "Item Category Car
                 field("BET FN Def Gen Prod Post Gr"; Rec."BET FN Def Gen Prod Post Gr")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the default Gen. Product Posting Group.';
                     Importance = Promoted;
                 }
                 field("BET FN Def VAT Prod Post Gr"; Rec."BET FN Def VAT Prod Post Gr")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the default VAT Product Posting Group.';
                     Importance = Promoted;
                 }
                 field("BET FN Def Inventory Post Gr"; Rec."BET FN Def Inventory Post Gr")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the default Inventory Posting Group.';
                     Importance = Promoted;
                 }
                 field("BET FN Def VAT Bus Post Gr Pr"; Rec."BET FN Def VAT Bus Post Gr Pr")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the default VAT Business Posting Group (Price).';
                     Importance = Promoted;
                 }
                 group("BET FN Consignment")
@@ -127,12 +107,10 @@ pageextension 5079410 "BET FN Item Category Card Ext" extends "Item Category Car
                     field("BET FN Rtl Con Def Gen Prod PG"; Rec."BET FN Rtl Con Def Gen Prod PG")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the default General Product Posting Group for Retail Consignment.';
                     }
                     field("BET FN Rtl Con Def Inv Prod PG"; Rec."BET FN Rtl Con Def Inv Prod PG")
                     {
                         ApplicationArea = All;
-                        ToolTip = 'Specifies the default Inventory Posting Group for Retail Consignment.';
                     }
                 }
             }

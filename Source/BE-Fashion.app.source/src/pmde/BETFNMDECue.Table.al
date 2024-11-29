@@ -32,6 +32,7 @@ table 5407685 "BET FN MDE Cue"
             Caption = 'Whse. Single Picks (assigned)';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Picking Documents for Single Orders, which are signed.';
         }
         field(5; "Whse. Single Picks (unsigned)"; Integer)
         {
@@ -42,6 +43,7 @@ table 5407685 "BET FN MDE Cue"
             Caption = 'Whse. Single Picks (unsigned)';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Picking Documents for Single Orders, which are unsigned.';
         }
         field(6; "Whse. Multi Picks (assigned)"; Integer)
         {
@@ -52,6 +54,7 @@ table 5407685 "BET FN MDE Cue"
             Caption = 'Whse. Mulit Picks (assigned)';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Picking Documents for Multi Orders, which are signed.';
         }
         field(7; "Whse. Multi Picks (unsigned)"; Integer)
         {
@@ -62,6 +65,7 @@ table 5407685 "BET FN MDE Cue"
             Caption = 'Whse. Mulit Picks (unsigned)';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Picking Documents for Multi Orders, which are unsigned.';
         }
         field(8; "Whse.OneItem Picks (assigned)"; Integer)
         {
@@ -72,6 +76,7 @@ table 5407685 "BET FN MDE Cue"
             Caption = 'Whse.OneItem Picks (assigned)';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Picking Documents for One Item Orders, which are signed.';
         }
         field(9; "Whse.OneItemPicks (unsigned)"; Integer)
         {
@@ -82,6 +87,7 @@ table 5407685 "BET FN MDE Cue"
             Caption = 'Whse.OneItemPicks (unsigned)';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Picking Documents for One Item Orders, which are unsigned.';
         }
     }
 

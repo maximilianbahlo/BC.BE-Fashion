@@ -26,12 +26,9 @@ page 5079310 "BET FN Item Distribution"
                     ShowCaption = false;
                     field("Allocation Type"; Rec."Allocation Type")
                     {
-                        ToolTip = 'Specifies the Allocation Type.';
                     }
                     field("No."; Rec."No.")
                     {
-                        ToolTip = 'Specifies the No.';
-
                         trigger OnAssistEdit()
                         begin
                             if Rec.AssistEdit(xRec) then
@@ -40,7 +37,6 @@ page 5079310 "BET FN Item Distribution"
                     }
                     field("Item No."; Rec."Item No.")
                     {
-                        ToolTip = 'Specifies the Item No.';
                         Editable = Editable_G;
 
                         trigger OnValidate()
@@ -50,11 +46,9 @@ page 5079310 "BET FN Item Distribution"
                     }
                     field("Item Description"; Rec."Item Description")
                     {
-                        ToolTip = 'Specifies the Item Description.';
                     }
                     field(Colour; Rec.Colour)
                     {
-                        ToolTip = 'Specifies the Colour.';
                         Editable = Editable_G;
 
                         trigger OnValidate()
@@ -64,21 +58,17 @@ page 5079310 "BET FN Item Distribution"
                     }
                     field("Colour Description"; Rec."Colour Description")
                     {
-                        ToolTip = 'Specifies the Colour Description.';
                     }
                     field("Size Run"; Rec."Size Run")
                     {
-                        ToolTip = 'Specifies the Size Run.';
                         Editable = Editable_G;
                     }
                     field("Distribute from Location Code"; Rec."Distribute from Location Code")
                     {
-                        ToolTip = 'Specifies the location code from which will be distributed.';
                         Editable = Editable_G;
                     }
                     field(Stored; Rec.Stored)
                     {
-                        ToolTip = 'Specifies if Stored.';
                         Editable = Rec.Stored;
                     }
                 }
@@ -87,8 +77,6 @@ page 5079310 "BET FN Item Distribution"
                     ShowCaption = false;
                     field("Distribute %"; Rec."Distribute %")
                     {
-                        ToolTip = 'Specifies the Distribute %.';
-
                         trigger OnValidate()
                         begin
                             CurrPage.Update(false);
@@ -96,8 +84,6 @@ page 5079310 "BET FN Item Distribution"
                     }
                     field("Distribution Option"; Rec."Distribution Option")
                     {
-                        ToolTip = 'Specifies the Distribution Option.';
-
                         trigger OnValidate()
                         begin
                             CurrPage.Update();
@@ -105,24 +91,18 @@ page 5079310 "BET FN Item Distribution"
                     }
                     field("Purchaser Code"; Rec."Purchaser Code")
                     {
-                        ToolTip = 'Specifies the Purchaser Code.';
                     }
                     field("Purchasers Distribution Ranki."; Rec."Purchasers Distribution Ranki.")
                     {
-                        ToolTip = 'Specifies the Purchasers Distribution Ranking.';
                     }
                     field("Distribution Key"; Rec."Distribution Key")
                     {
-                        ToolTip = 'Specifies the Distribution Key.';
                     }
                     field("Qty. of Proposal Lines"; Rec."Qty. of Proposal Lines")
                     {
-                        ToolTip = 'Specifies the Quantity of Proposal Lines.';
                     }
                     field("Distribute Rests"; Rec."Distribute Rests")
                     {
-                        ToolTip = 'Specifies if the Distribute Rests.';
-
                         trigger OnValidate()
                         begin
                             CurrPage.Update(false);

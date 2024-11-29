@@ -25,75 +25,59 @@ page 5079203 "BET FN Event Subscription Ovv"
                 field("Entry No."; Rec."Entry No.")
                 {
                     Visible = false;
-                    ToolTip = 'Specifies the Entry No.';
                 }
                 field("Indentation Level"; Rec."Indentation Level")
                 {
                     Visible = false;
-                    ToolTip = 'Specifies the Indentation Level.';
                 }
                 field("Line Type"; Rec."Line Type")
                 {
-                    ToolTip = 'Specifies the Line Type.';
                 }
                 field("Publisher Object Type"; Rec."Publisher Object Type")
                 {
                     StyleExpr = StyleExpression_G;
-                    ToolTip = 'Specifies the Publisher Object Type.';
                 }
                 field("Publisher Object ID"; Rec."Publisher Object ID")
                 {
                     StyleExpr = StyleExpression_G;
-                    ToolTip = 'Specifies the Publisher Object ID.';
                 }
                 field("No. of Publishers"; Rec."No. of Publishers")
                 {
                     BlankZero = true;
                     StyleExpr = StyleExpression_G;
-                    ToolTip = 'Specifies the number of publishers.';
                 }
                 field("Publisher Object Name"; Rec."Publisher Object Name")
                 {
-                    ToolTip = 'Specifies the Publisher Object Name.';
                 }
                 field("Published Function"; Rec."Published Function")
                 {
                     StyleExpr = StyleExpression_G;
-                    ToolTip = 'Specifies the Published Function.';
                 }
                 field("No. of Subscribers"; Rec."No. of Subscribers")
                 {
                     BlankZero = true;
                     StyleExpr = StyleExpression_G;
-                    ToolTip = 'Specifies the number of subscribers.';
                 }
                 field("Subscriber Codeunit ID"; Rec."Subscriber Codeunit ID")
                 {
-                    ToolTip = 'Specifies the Subscriber Codeunit ID.';
                 }
                 field("Subscriber Object Name"; Rec."Subscriber Object Name")
                 {
-                    ToolTip = 'Specifies the Subscriber Object Name.';
                 }
                 field("Subscriber Function"; Rec."Subscriber Function")
                 {
-                    ToolTip = 'Specifies the Subscriber Function.';
                 }
                 field("Event Type"; Rec."Event Type")
                 {
-                    ToolTip = 'Specifies the Event Type.';
                 }
                 field(Active; Rec.Active)
                 {
-                    ToolTip = 'Specifies Active.';
                 }
                 field("Number of Calls"; Rec."Number of Calls")
                 {
-                    ToolTip = 'Specifies the number of calls.';
                 }
                 field("Error Information"; Rec."Error Information")
                 {
-                    ToolTip = 'Specifies the error information.';
                 }
             }
         }

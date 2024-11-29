@@ -22,7 +22,6 @@ page 5079261 "BET FN Order Correction"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ToolTip = 'Specifies the No.';
                         Importance = Promoted;
 
                         trigger OnAssistEdit()
@@ -33,7 +32,6 @@ page 5079261 "BET FN Order Correction"
                     }
                     field(Type; Rec.Type)
                     {
-                        ToolTip = 'Specifies the Type.';
                         Importance = Promoted;
 
                         trigger OnValidate()
@@ -48,7 +46,6 @@ page 5079261 "BET FN Order Correction"
                     }
                     field(Description; Rec.Description)
                     {
-                        ToolTip = 'Specifies the Description.';
                         Importance = Promoted;
                     }
                     group(Control5079236)
@@ -58,8 +55,6 @@ page 5079261 "BET FN Order Correction"
                         Visible = CancelReasonCodeVISIBLE_G;
                         field("Cancel Reason Code"; Rec."Cancel Reason Code")
                         {
-                            ToolTip = 'Specifies the Cancel Reason Code.';
-
                             trigger OnValidate()
                             begin
                                 Rec.CalcFields("Cancel Reason Description");
@@ -73,7 +68,6 @@ page 5079261 "BET FN Order Correction"
                         Visible = CancelReasonDescVISIBLE_G;
                         field("Cancel Reason Description"; Rec."Cancel Reason Description")
                         {
-                            ToolTip = 'Specifies the Cancel Reason Description.';
                         }
                     }
                     group(Control5079239)
@@ -83,7 +77,6 @@ page 5079261 "BET FN Order Correction"
                         Visible = NewShipmentDateVISIBLE_G;
                         field("New Shipment Date"; Rec."New Shipment Date")
                         {
-                            ToolTip = 'Specifies the New Shipment Date.';
                         }
                     }
                 }
@@ -92,21 +85,17 @@ page 5079261 "BET FN Order Correction"
                     ShowCaption = false;
                     field("Processing Date"; Rec."Processing Date")
                     {
-                        ToolTip = 'Specifies the Processing Date.';
                         Editable = false;
                     }
                     field("Shipment Date Filter"; Rec."Shipment Date Filter")
                     {
-                        ToolTip = 'Specifies the Shipment Date Filter.';
                         Caption = 'Shipment Date Filter';
                     }
                     field("Order Type (variable)"; Rec."Order Type (variable)")
                     {
-                        ToolTip = 'Specifies the Order Type (variable).';
                     }
                     field("By Substitute Save Price/Disc"; Rec."By Substitute Save Price/Disc")
                     {
-                        ToolTip = 'Specifies the By Substitute Save Price/Disc.';
                     }
                 }
                 group(Control5079215)
@@ -114,35 +103,27 @@ page 5079261 "BET FN Order Correction"
                     ShowCaption = false;
                     field("Process Sales Orders"; Rec."Process Sales Orders")
                     {
-                        ToolTip = 'Specifies the Process Sales Orders.';
                     }
                     field("From Order No."; Rec."From Order No.")
                     {
-                        ToolTip = 'Specifies the From Order No.';
                     }
                     field("To Order No."; Rec."To Order No.")
                     {
-                        ToolTip = 'Specifies the To Order No.';
                     }
                     field("Customer Filter"; Rec."Customer Filter")
                     {
-                        ToolTip = 'Specifies the Customer Filter.';
                     }
                     field("Location Filter"; Rec."Location Filter")
                     {
-                        ToolTip = 'Specifies the Location Filter.';
                     }
                     field("Agent Filter"; Rec."Agent Filter")
                     {
-                        ToolTip = 'Specifies the Agent Filter.';
                     }
                     field("Order Season"; Rec."Order Season")
                     {
-                        ToolTip = 'Specifies the Order Season.';
                     }
                     field(Status; Rec.Status)
                     {
-                        ToolTip = 'Specifies the Status.';
                     }
                 }
             }

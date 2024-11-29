@@ -20,11 +20,9 @@ page 5232665 "BET FN RECADV Diff IN Qty Typ"
             {
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
             }
         }

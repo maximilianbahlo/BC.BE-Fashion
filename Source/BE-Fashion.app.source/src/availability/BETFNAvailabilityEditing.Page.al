@@ -56,37 +56,31 @@ page 5079457 "BET FN Availability Editing"
                     ShowCaption = false;
                     field("Item No."; Rec."Item No.")
                     {
-                        ToolTip = 'Specifies the Item No.';
                         Caption = 'Item No.';
                         Editable = false;
                     }
                     field(Description; Rec.Description)
                     {
-                        ToolTip = 'Specifies the Description.';
                         Caption = 'Description';
                         Editable = false;
                     }
                     field("Size Run"; Rec."Size Run")
                     {
-                        ToolTip = 'Specifies the Size Run.';
                         Caption = 'Size Run Code';
                         Editable = false;
                     }
                     field(Colour; Rec.Colour)
                     {
-                        ToolTip = 'Specifies the Colour.';
                         Caption = 'Colour Code';
                         Editable = false;
                     }
                     field("Description 2"; Rec."Description 2")
                     {
-                        ToolTip = 'Specifies the Description 2.';
                         Caption = 'Description 2';
                         Editable = false;
                     }
                     field("Description 3"; Rec."Description 3")
                     {
-                        ToolTip = 'Specifies the Description 3.';
                         Caption = 'Description 3';
                         Editable = false;
                     }
@@ -108,20 +102,17 @@ page 5079457 "BET FN Availability Editing"
             {
                 field(Date; Rec.Date)
                 {
-                    ToolTip = 'Specifies the Date.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = DateEmphasize;
                 }
                 field("Start Date"; Rec."Start Date")
                 {
-                    ToolTip = 'Specifies the Start Date.';
                     Editable = false;
                     Visible = false;
                 }
                 field("End Date"; Rec."End Date")
                 {
-                    ToolTip = 'Specifies the End Date.';
                     Editable = false;
                     Visible = false;
                 }
@@ -135,12 +126,10 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field(Text; Rec.Text)
                 {
-                    ToolTip = 'Specifies the Text.';
                     Editable = false;
                 }
                 field("Field 1"; Rec."Field 1")
                 {
-                    ToolTip = 'Specifies the Field 1.';
                     CaptionClass = SizeCaptions_G[1];
                     Editable = "Field 1Editable";
                     Style = Strong;
@@ -161,7 +150,6 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 2"; Rec."Field 2")
                 {
-                    ToolTip = 'Specifies the Field 2.';
                     CaptionClass = SizeCaptions_G[2];
                     Editable = "Field 2Editable";
                     Style = Strong;
@@ -183,7 +171,6 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 3"; Rec."Field 3")
                 {
-                    ToolTip = 'Specifies the Field 3.';
                     CaptionClass = SizeCaptions_G[3];
                     Editable = "Field 3Editable";
                     Style = Strong;
@@ -205,7 +192,6 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 4"; Rec."Field 4")
                 {
-                    ToolTip = 'Specifies the Field 4.';
                     CaptionClass = SizeCaptions_G[4];
                     Editable = "Field 4Editable";
                     Style = Strong;
@@ -227,7 +213,6 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 5"; Rec."Field 5")
                 {
-                    ToolTip = 'Specifies the Field 5.';
                     CaptionClass = SizeCaptions_G[5];
                     Editable = "Field 5Editable";
                     Style = Strong;
@@ -249,7 +234,6 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 6"; Rec."Field 6")
                 {
-                    ToolTip = 'Specifies the Field 6.';
                     CaptionClass = SizeCaptions_G[6];
                     Editable = "Field 6Editable";
                     Style = Strong;
@@ -271,7 +255,6 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 7"; Rec."Field 7")
                 {
-                    ToolTip = 'Specifies the Field 7.';
                     CaptionClass = SizeCaptions_G[7];
                     Editable = "Field 7Editable";
                     Style = Strong;
@@ -293,7 +276,6 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 8"; Rec."Field 8")
                 {
-                    ToolTip = 'Specifies the Field 8.';
                     CaptionClass = SizeCaptions_G[8];
                     Editable = "Field 8Editable";
                     Style = Strong;
@@ -315,7 +297,6 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 9"; Rec."Field 9")
                 {
-                    ToolTip = 'Specifies the Field 9.';
                     CaptionClass = SizeCaptions_G[9];
                     Editable = "Field 9Editable";
                     Style = Strong;
@@ -337,7 +318,6 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 10"; Rec."Field 10")
                 {
-                    ToolTip = 'Specifies the Field 10.';
                     CaptionClass = SizeCaptions_G[10];
                     Editable = "Field 10Editable";
                     Style = Strong;
@@ -359,7 +339,6 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 11"; Rec."Field 11")
                 {
-                    ToolTip = 'Specifies the Field 11.';
                     CaptionClass = SizeCaptions_G[11];
                     Editable = "Field 11Editable";
                     Style = Strong;
@@ -381,7 +360,6 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 12"; Rec."Field 12")
                 {
-                    ToolTip = 'Specifies the Field 12.';
                     CaptionClass = SizeCaptions_G[12];
                     Editable = "Field 12Editable";
                     Style = Strong;
@@ -403,7 +381,6 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 13"; Rec."Field 13")
                 {
-                    ToolTip = 'Specifies the Field 13.';
                     CaptionClass = SizeCaptions_G[13];
                     Editable = "Field 13Editable";
                     Style = Strong;
@@ -425,7 +402,6 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 14"; Rec."Field 14")
                 {
-                    ToolTip = 'Specifies the Field 14.';
                     CaptionClass = SizeCaptions_G[14];
                     Editable = "Field 14Editable";
                     Style = Strong;
@@ -447,7 +423,6 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 15"; Rec."Field 15")
                 {
-                    ToolTip = 'Specifies the Field 15.';
                     CaptionClass = SizeCaptions_G[15];
                     Editable = "Field 15Editable";
                     Style = Strong;
@@ -469,7 +444,6 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 16"; Rec."Field 16")
                 {
-                    ToolTip = 'Specifies the Field 16.';
                     CaptionClass = SizeCaptions_G[16];
                     Editable = "Field 16Editable";
                     Style = Strong;
@@ -491,7 +465,6 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 17"; Rec."Field 17")
                 {
-                    ToolTip = 'Specifies the Field 17.';
                     CaptionClass = SizeCaptions_G[17];
                     Editable = "Field 17Editable";
                     Style = Strong;
@@ -513,7 +486,6 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 18"; Rec."Field 18")
                 {
-                    ToolTip = 'Specifies the Field 18.';
                     CaptionClass = SizeCaptions_G[18];
                     Editable = "Field 18Editable";
                     Style = Strong;
@@ -535,7 +507,6 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 19"; Rec."Field 19")
                 {
-                    ToolTip = 'Specifies the Field 19.';
                     CaptionClass = SizeCaptions_G[19];
                     Editable = "Field 19Editable";
                     Style = Strong;
@@ -557,7 +528,6 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 20"; Rec."Field 20")
                 {
-                    ToolTip = 'Specifies the Field 20.';
                     CaptionClass = SizeCaptions_G[20];
                     Editable = "Field 20Editable";
                     Style = Strong;
@@ -590,7 +560,6 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Amount Total"; Rec."Amount Total")
                 {
-                    ToolTip = 'Specifies the Amount Total.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = "Amount TotalEmphasize";

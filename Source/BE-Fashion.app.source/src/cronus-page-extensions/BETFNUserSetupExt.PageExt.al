@@ -29,38 +29,31 @@ pageextension 5079221 "BET FN User Setup Ext" extends "User Setup"
             field("BET FN Hide Fashion Documents"; Rec."BET FN Hide Fashion Documents")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if External Documents are hidden.';
             }
             field("BET FN Photo Camera Path"; Rec."BET FN Photo Camera Path")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Photo Camera Path.';
             }
             field("BET FN Finish Advice"; Rec."BET FN Finish Advice")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the finishing of advices is allowed.';
             }
             field("BET FN Start Item Correction"; Rec."BET FN Start Item Correction")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if starting an Item Correction is allowed.';
             }
             field("BET FN Allowance Post Log Cor"; Rec."BET FN Allowance Post Log Cor")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the posting of Logistic Corrections is allowed.';
             }
             field("BET FN Default Printer Name"; Rec."BET FN Default Printer Name")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the default printer name for that user.';
             }
             #region [package-preacquisition]
             field("BET FN Vendor No."; Rec."BET FN Vendor No.")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the vendor no. of the user in the supplier portal.';
             }
             #endregion [package-preacquisition]
         }

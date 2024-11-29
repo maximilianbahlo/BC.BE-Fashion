@@ -20,7 +20,7 @@ table 5594113 "BET FN Restacking From-Loc."
             Caption = 'From-Location Code';
             NotBlank = true;
             TableRelation = Location;
-
+            ToolTip = 'Specifies the From-Location Code.';
             trigger OnValidate()
             var
                 RestackingToLocation_LT: Record "BET FN Restacking To-Loc.";
@@ -62,19 +62,23 @@ table 5594113 "BET FN Restacking From-Loc."
         field(10; Name; Text[100])
         {
             Caption = 'Name';
+            ToolTip = 'Specifies the Name.';
         }
         field(11; Address; Text[100])
         {
             Caption = 'Address';
+            ToolTip = 'Specifies the Address.';
         }
         field(12; City; Text[30])
         {
             Caption = 'City';
+            ToolTip = 'Specifies the City.';
         }
         field(209; "Customer Price Group"; Code[10])
         {
             Caption = 'Customer Price Group';
             TableRelation = "Customer Price Group".Code;
+            ToolTip = 'Specifies the Customer Price Group.';
         }
         field(300; "Attached to Company"; Text[30])
         {
@@ -83,6 +87,7 @@ table 5594113 "BET FN Restacking From-Loc."
             Editable = false;
             FieldClass = FlowField;
             TableRelation = Company.Name;
+            ToolTip = 'Specifies the Attached to Company.';
         }
         field(301; "Max. outbound Qty."; Decimal)
         {
@@ -90,6 +95,7 @@ table 5594113 "BET FN Restacking From-Loc."
             Caption = 'Max. outbound Qty.';
             DecimalPlaces = 0 : 2;
             MinValue = 0;
+            ToolTip = 'Specifies the Max. outbound Qty..';
         }
         field(302; "Sales Qty. last 10 Days"; Decimal)
         {
@@ -97,6 +103,7 @@ table 5594113 "BET FN Restacking From-Loc."
             Caption = 'Sales Qty. last 10 Days';
             DecimalPlaces = 0 : 2;
             MinValue = 0;
+            ToolTip = 'Specifies the Sales Qty. last 10 Days.';
         }
         field(303; "Sales Qty. last 20 Days"; Decimal)
         {
@@ -104,6 +111,7 @@ table 5594113 "BET FN Restacking From-Loc."
             Caption = 'Sales Qty. last 20 Days';
             DecimalPlaces = 0 : 2;
             MinValue = 0;
+            ToolTip = 'Specifies the Sales Qty. last 20 Days.';
         }
         field(304; "Sales Qty. last 30 Days"; Decimal)
         {
@@ -111,12 +119,14 @@ table 5594113 "BET FN Restacking From-Loc."
             Caption = 'Sales Qty. last 30 Days';
             DecimalPlaces = 0 : 2;
             MinValue = 0;
+            ToolTip = 'Specifies the Sales Qty. last 30 Days.';
         }
         field(305; "Sales Margin last 30 Days"; Decimal)
         {
             BlankZero = true;
             Caption = 'Sales Margin last 30 Days';
             DecimalPlaces = 0 : 2;
+            ToolTip = 'Specifies the Sales Margin last 30 Days.';
         }
         field(306; "Outbound Qty."; Decimal)
         {
@@ -128,6 +138,7 @@ table 5594113 "BET FN Restacking From-Loc."
             DecimalPlaces = 0 : 2;
             FieldClass = FlowField;
             Editable = false;
+            ToolTip = 'Specifies the Outbound Qty..';
         }
         field(307; "Outbound Qty. (calc.)"; Decimal)
         {
@@ -138,6 +149,7 @@ table 5594113 "BET FN Restacking From-Loc."
                 "To Ignore" = const(false)));
             Caption = 'Outbound Qty. (calc.)';
             DecimalPlaces = 0 : 2;
+            ToolTip = 'Specifies the Outbound Qty. (calc.).';
             FieldClass = FlowField;
         }
         field(308; "Calculation Date"; Date)

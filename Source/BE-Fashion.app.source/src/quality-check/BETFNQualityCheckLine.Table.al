@@ -25,7 +25,7 @@ table 5407591 "BET FN Quality Check Line"
         {
             Caption = 'Item No.';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the Item No.';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -41,7 +41,7 @@ table 5407591 "BET FN Quality Check Line"
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Variant Code.';
             trigger OnValidate()
             var
                 BETFNColoursAssigned: Record "BET FN Colours Assigned";
@@ -61,16 +61,19 @@ table 5407591 "BET FN Quality Check Line"
         {
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(8; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(9; Size; Code[10])
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(10; Released; Boolean)
         {
@@ -80,6 +83,7 @@ table 5407591 "BET FN Quality Check Line"
         {
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Quantity.';
         }
         field(12; "Order No."; Code[20])
         {
@@ -94,7 +98,7 @@ table 5407591 "BET FN Quality Check Line"
         field(14; "Post Neg. Adjustment"; Boolean)
         {
             Caption = 'Post Neg. Adjustment';
-
+            ToolTip = 'Specifies if a negative adjustment will be posted.';
             trigger OnValidate()
             begin
                 CheckFinished(Rec);
@@ -107,7 +111,7 @@ table 5407591 "BET FN Quality Check Line"
             Caption = 'Qty. Neg. Adjustment';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
-
+            ToolTip = 'Specifies the quantity for a negative adjustment.';
             trigger OnValidate()
             var
                 NegativeQuantityErr: Label ' The Quantity for the negative Adjustment is higher than the Location Quantity.';
@@ -134,6 +138,7 @@ table 5407591 "BET FN Quality Check Line"
         field(16; "Neg. Adjustment Posted"; Boolean)
         {
             Caption = 'Neg. Adjustment Posted';
+            ToolTip = 'Specifies if a negative adjustment was posted.';
         }
         field(17; Blocked; Boolean)
         {
@@ -151,7 +156,7 @@ table 5407591 "BET FN Quality Check Line"
         {
             Caption = 'Quality Check Type';
             TableRelation = "BET FN Quality Check Type";
-
+            ToolTip = 'Specifies the Quality Check Type.';
             trigger OnValidate()
             var
                 WhseReceiptQualityMgt_LC: Codeunit "BET FN Warehouse Rcpt Qlty Mgt";
@@ -171,7 +176,7 @@ table 5407591 "BET FN Quality Check Line"
         field(30; "Short Comment"; Text[100])
         {
             Caption = 'Short Comment';
-
+            ToolTip = 'Specifies the Short Comment.';
             trigger OnValidate()
             begin
                 CheckFinished(Rec);
@@ -182,7 +187,7 @@ table 5407591 "BET FN Quality Check Line"
             Caption = 'Qty. Received';
             DecimalPlaces = 0 : 5;
             Editable = false;
-
+            ToolTip = 'Specifies the received quantity.';
             trigger OnValidate()
             begin
                 CalcSingleQuantity(Rec);
@@ -236,7 +241,7 @@ table 5407591 "BET FN Quality Check Line"
         {
             Caption = 'Neg. Adj. Reason Code';
             TableRelation = "Reason Code";
-
+            ToolTip = 'Specifies the Reason Code for posting a negative adjustment.';
             trigger OnValidate()
             begin
                 TestField("Post Neg. Adjustment");
@@ -249,6 +254,7 @@ table 5407591 "BET FN Quality Check Line"
             Caption = 'Neg. Adj. Reason Descr.';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Reason Code Description.';
         }
         field(97; "Release Time"; Time)
         {
@@ -265,6 +271,7 @@ table 5407591 "BET FN Quality Check Line"
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Description.';
         }
         field(102; "Colour Text"; Text[60])
         {
@@ -274,6 +281,7 @@ table 5407591 "BET FN Quality Check Line"
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Text.';
         }
         field(105; "Comments Exists"; Boolean)
         {
@@ -283,6 +291,7 @@ table 5407591 "BET FN Quality Check Line"
             Caption = 'Comments Exists';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies if comments exist.';
         }
         field(106; "Release Reason"; Code[10])
         {
@@ -313,6 +322,7 @@ table 5407591 "BET FN Quality Check Line"
             Caption = 'Net Weight in kg';
             DecimalPlaces = 3 : 3;
             Editable = false;
+            ToolTip = 'Specifies the Net Weight in kg.';
         }
         field(109; "Gross Weight in kg"; Decimal)
         {
@@ -320,6 +330,7 @@ table 5407591 "BET FN Quality Check Line"
             Caption = 'Gross Weight in kg';
             DecimalPlaces = 3 : 3;
             Editable = false;
+            ToolTip = 'Specifies the Gross Weight in kg.';
         }
         field(110; "Release Reason Text"; Text[100])
         {
@@ -358,6 +369,7 @@ table 5407591 "BET FN Quality Check Line"
             Caption = 'No. of Check Lines';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Check Lines.';
         }
         field(131; "No. of Lines to Check"; Integer)
         {
@@ -369,6 +381,7 @@ table 5407591 "BET FN Quality Check Line"
             Caption = 'No. of Lines to Check';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Lines to Check.';
         }
     }
 

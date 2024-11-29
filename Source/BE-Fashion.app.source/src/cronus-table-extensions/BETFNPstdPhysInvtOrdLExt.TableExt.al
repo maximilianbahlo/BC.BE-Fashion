@@ -41,6 +41,7 @@ tableextension 5079296 "BET FN Pstd Phys Invt OrdL Ext" extends "Pstd. Phys. Inv
             DataClassification = CustomerContent;
             Caption = 'No. 2';
             TableRelation = Item where("No. 2" = field("BET FN No 2"));
+            ToolTip = 'Specifies the No. 2.';
         }
         field(5079215; "BET FN Colour"; Code[35])
         {

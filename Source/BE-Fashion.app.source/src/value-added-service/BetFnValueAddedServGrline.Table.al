@@ -23,7 +23,7 @@ table 5594073 "BET FN Value Added Serv.GrLine"
             Caption = 'Value Added Service Code';
             NotBlank = true;
             TableRelation = "BET FN Value Added Service";
-
+            ToolTip = 'Specifies the Value Added Service Code.';
             trigger OnValidate()
             var
                 ValueAddedService_LT: Record "BET FN Value Added Service";
@@ -38,6 +38,7 @@ table 5594073 "BET FN Value Added Serv.GrLine"
             Caption = 'VAS Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the VAS Description.';
         }
         field(4; "VAS Applies-To"; Option)
         {
@@ -47,10 +48,12 @@ table 5594073 "BET FN Value Added Serv.GrLine"
             FieldClass = FlowField;
             OptionCaption = 'Document,Position';
             OptionMembers = Document,Position;
+            ToolTip = 'Specifies the VAS Applies-To.';
         }
         field(5; Sequence; Integer)
         {
             Caption = 'Sequence';
+            ToolTip = 'Specifies the Sequence.';
         }
     }
 

@@ -20,41 +20,33 @@ page 5232556 "BET FN Correction Entry Item"
                 ShowCaption = false;
                 field("Entry No."; Rec."Entry No.")
                 {
-                    ToolTip = 'Specifies the Entry No.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 #region [item-desc-sync]
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ToolTip = 'Specifies the Variant Code.';
                 }
                 #endregion [item-desc-sync]
                 field("Change Field"; Rec."Change Field")
                 {
-                    ToolTip = 'Specifies the Change Field ID.';
                 }
                 field("Field Name"; Rec."Field Name")
                 {
-                    ToolTip = 'Specifies the Field Name.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Old Value"; Rec."Old Value")
                 {
-                    ToolTip = 'Specifies the Old Value.';
                 }
                 field("New Value"; Rec."New Value")
                 {
-                    ToolTip = 'Specifies the New Value.';
                 }
 #pragma warning disable AL0432
                 field("Change From User"; Rec."Change From User")
                 {
-                    ToolTip = 'Specifies the changing user.';
                     Enabled = false;
                     Visible = false;
                     ObsoleteState = Pending;
@@ -63,7 +55,6 @@ page 5232556 "BET FN Correction Entry Item"
                 }
                 field("Change Date"; Rec."Change Date")
                 {
-                    ToolTip = 'Specifies the Change Date.';
                     Enabled = false;
                     Visible = false;
                     ObsoleteState = Pending;
@@ -72,7 +63,6 @@ page 5232556 "BET FN Correction Entry Item"
                 }
                 field("Change Time"; Rec."Change Time")
                 {
-                    ToolTip = 'Specifies the Change Time.';
                     Enabled = false;
                     Visible = false;
                     ObsoleteState = Pending;
@@ -98,19 +88,15 @@ page 5232556 "BET FN Correction Entry Item"
                 }
                 field("Correction Done"; Rec."Correction Done")
                 {
-                    ToolTip = 'Specifies if the correction is processed.';
                 }
                 field("Corrcetion Done From User"; Rec."Corrcetion Done From User")
                 {
-                    ToolTip = 'Specifies the user that has processed the correction.';
                 }
                 field("Corrcetion Done Date"; Rec."Corrcetion Done Date")
                 {
-                    ToolTip = 'Specifies the processing date the correction.';
                 }
                 field("Corrcetion Done Time"; Rec."Corrcetion Done Time")
                 {
-                    ToolTip = 'Specifies the processing time the correction.';
                 }
             }
         }

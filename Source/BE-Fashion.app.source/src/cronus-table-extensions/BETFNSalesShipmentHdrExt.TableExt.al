@@ -266,6 +266,7 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
             DataClassification = CustomerContent;
             Caption = 'Shipped Not Invoiced';
             Editable = false;
+            ToolTip = 'Specifies if the line is shipped but not invoiced.';
         }
         field(5079485; "BET FN Amount LCY"; Decimal)
         {
@@ -277,6 +278,7 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
             Caption = 'Amount (LCY)';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Amount (LCY).';
         }
         field(5079486; "BET FN Amount"; Decimal)
         {
@@ -288,6 +290,7 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
             Caption = 'Amount';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Amount.';
         }
         field(5079487; "BET FN Quantity In Invoice"; Decimal)
         {
@@ -298,6 +301,7 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the quantity that is alreade contained in an invoice.';
         }
         field(5079490; "BET FN Payment Terms Desc"; Text[100])
         {
@@ -306,6 +310,7 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
             Caption = 'Payment Terms Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Terms Description.';
         }
         field(5079491; "BET FN Shipment Method Desc"; Text[100])
         {
@@ -314,6 +319,7 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
             Caption = 'Shipment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Shipment Method Description.';
         }
         field(5079492; "BET FN Payment Method Desc"; Text[100])
         {
@@ -321,6 +327,7 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
             Caption = 'Payment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Method Description.';
         }
         field(5079493; "BET FN Per Order One Whse Shpt"; Boolean)
         {

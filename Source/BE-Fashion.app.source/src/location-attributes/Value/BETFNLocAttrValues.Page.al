@@ -15,11 +15,9 @@ page 5079391 "BET FN Loc Attr Values"
                 ShowCaption = false;
                 field(Value; Rec.Value)
                 {
-                    ToolTip = 'Specifies the value of the location attribute.';
                 }
                 field(Blocked; Rec.Blocked)
                 {
-                    ToolTip = 'Specifies that the attribute value cannot be assigned to an location. Locations to which the attribute value is already assigned are not affected.';
                 }
             }
         }

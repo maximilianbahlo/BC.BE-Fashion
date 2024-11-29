@@ -23,16 +23,13 @@ page 5232581 "BET FN Assgd Wshg Lbls FactB"
                 ShowCaption = false;
                 field(Picture; Rec."Picture Media")
                 {
-                    ToolTip = 'Specifies the Picture.';
                 }
                 field("Washing Label Type"; Rec."Washing Label Type")
                 {
-                    ToolTip = 'Specifies the Washing Label Type.';
                 }
                 field("Washing Label Description"; Rec."Washing Label Description")
                 {
                     Caption = 'Description';
-                    ToolTip = 'Specifies the Washing Label Description.';
                 }
             }
         }

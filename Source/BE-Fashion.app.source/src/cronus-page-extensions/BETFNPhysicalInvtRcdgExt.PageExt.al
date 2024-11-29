@@ -61,7 +61,6 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
             field("BET FN Source Type"; Rec."BET FN Source Type")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Source Type.';
                 Editable = false;
                 QuickEntry = false;
                 Visible = false;
@@ -69,27 +68,23 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
             field("BET FN Source No"; Rec."BET FN Source No")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Source No.';
                 Editable = false;
                 QuickEntry = false;
             }
             field("BET FN Inventory Zone"; Rec."BET FN Inventory Zone")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Inventory Zone.';
                 QuickEntry = false;
             }
             field("BET FN MDE Recording Completed"; Rec."BET FN MDE Recording Completed")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the MDE Recording is completed.';
                 Editable = false;
                 QuickEntry = false;
             }
             field("BET FN User Recorded"; Rec."BET FN User Recorded")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the User.';
                 Editable = false;
                 Importance = Additional;
                 QuickEntry = false;
@@ -97,14 +92,12 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
             field("BET FN Is Cancel Recording"; Rec."BET FN Is Cancel Recording")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the Recording is used for Canceling.';
                 Editable = false;
                 QuickEntry = false;
             }
             field("BET FN Canceled By Rcdg No"; Rec."BET FN Canceled By Rcdg No")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Recording No. that has cancelled the document.';
                 Editable = false;
                 QuickEntry = false;
             }

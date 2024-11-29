@@ -22,24 +22,19 @@ page 5407527 "BET FN Related Items FactBox"
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ToolTip = 'Specifies the Item Description.';
                 }
                 field("No. of Orders (FF)"; Rec."No. of Orders")
                 {
-                    ToolTip = 'Specifies the number of Orders.';
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
-                    ToolTip = 'Specifies the Item No. 2.';
                     Visible = false;
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.")
                 {
-                    ToolTip = 'Specifies the Vendor Item No.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -48,29 +43,23 @@ page 5407527 "BET FN Related Items FactBox"
                 }
                 field("Vendor Item No. 50"; Rec."Vendor Item No. 50")
                 {
-                    ToolTip = 'Specifies the Vendor Item No.';
                     Visible = false;
                 }
                 field(Brand; Rec.Brand)
                 {
-                    ToolTip = 'Specifies the Brand.';
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ToolTip = 'Specifies the Item Category Code.';
                 }
                 field("Item Category Description"; Rec."Item Category Description")
                 {
-                    ToolTip = 'Specifies the Item Category Description.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                     Visible = false;
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ToolTip = 'Specifies the Vendor Name.';
                     Visible = false;
                 }
             }

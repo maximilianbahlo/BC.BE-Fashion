@@ -36,6 +36,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(6; Description; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(7; "Line Type"; Option)
         {
@@ -47,6 +48,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(8; "Admeasurement Code"; Code[10])
         {
             Caption = 'Admeasurement Code';
+            ToolTip = 'Specifies the Admeasurement Code.';
         }
         field(9; "Admeas. Scale No."; Code[20])
         {
@@ -61,11 +63,12 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         {
             Caption = 'Tolerance';
             Description = 'beterna FD 25.07.17';
+            ToolTip = 'Specifies the Tolerance.';
         }
         field(101; "Size 1"; Code[20])
         {
             Caption = 'Size 1';
-
+            ToolTip = 'Specifies the Size 1.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 1"));
@@ -75,7 +78,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(102; "Size 2"; Code[20])
         {
             Caption = 'Size 2';
-
+            ToolTip = 'Specifies the Size 2.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 2"));
@@ -85,7 +88,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(103; "Size 3"; Code[20])
         {
             Caption = 'Size 3';
-
+            ToolTip = 'Specifies the Size 3.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 3"));
@@ -95,7 +98,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(104; "Size 4"; Code[20])
         {
             Caption = 'Size 4';
-
+            ToolTip = 'Specifies the Size 4.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 4"));
@@ -105,7 +108,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(105; "Size 5"; Code[20])
         {
             Caption = 'Size 5';
-
+            ToolTip = 'Specifies the Size 5.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 5"));
@@ -115,7 +118,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(106; "Size 6"; Code[20])
         {
             Caption = 'Size 6';
-
+            ToolTip = 'Specifies the Size 6.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 6"));
@@ -125,7 +128,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(107; "Size 7"; Code[20])
         {
             Caption = 'Size 7';
-
+            ToolTip = 'Specifies the Size 7.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 7"));
@@ -135,7 +138,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(108; "Size 8"; Code[20])
         {
             Caption = 'Size 8';
-
+            ToolTip = 'Specifies the Size 8.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 8"));
@@ -145,7 +148,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(109; "Size 9"; Code[20])
         {
             Caption = 'Size 9';
-
+            ToolTip = 'Specifies the Size 9.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 9"));
@@ -155,7 +158,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(110; "Size 10"; Code[20])
         {
             Caption = 'Size 10';
-
+            ToolTip = 'Specifies the Size 10.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 10"));
@@ -165,7 +168,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(111; "Size 11"; Code[20])
         {
             Caption = 'Size 11';
-
+            ToolTip = 'Specifies the Size 11.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 11"));
@@ -175,7 +178,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(112; "Size 12"; Code[20])
         {
             Caption = 'Size 12';
-
+            ToolTip = 'Specifies the Size 12.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 12"));
@@ -185,7 +188,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(113; "Size 13"; Code[20])
         {
             Caption = 'Size 13';
-
+            ToolTip = 'Specifies the Size 13.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 13"));
@@ -196,7 +199,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         {
             Caption = 'Size 14';
             Editable = true;
-
+            ToolTip = 'Specifies the Size 14.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 14"));
@@ -206,7 +209,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(115; "Size 15"; Code[20])
         {
             Caption = 'Size 15';
-
+            ToolTip = 'Specifies the Size 15.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 15"));
@@ -216,7 +219,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(116; "Size 16"; Code[20])
         {
             Caption = 'Size 16';
-
+            ToolTip = 'Specifies the Size 16.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 16"));
@@ -226,7 +229,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(117; "Size 17"; Code[20])
         {
             Caption = 'Size 17';
-
+            ToolTip = 'Specifies the Size 17.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 17"));
@@ -236,7 +239,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(118; "Size 18"; Code[20])
         {
             Caption = 'Size 18';
-
+            ToolTip = 'Specifies the Size 18.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 18"));
@@ -246,7 +249,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(119; "Size 19"; Code[20])
         {
             Caption = 'Size 19';
-
+            ToolTip = 'Specifies the Size 19.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 19"));
@@ -257,7 +260,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         {
             Caption = 'Size 20';
             Editable = true;
-
+            ToolTip = 'Specifies the Size 20.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 20"));
@@ -267,7 +270,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(201; "Difference 1"; Code[20])
         {
             Caption = 'Difference';
-
+            ToolTip = 'Specifies the Difference 1.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 1"));
@@ -276,7 +279,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(202; "Difference 2"; Code[20])
         {
             Caption = 'Difference';
-
+            ToolTip = 'Specifies the Difference 2.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 2"));
@@ -285,7 +288,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(203; "Difference 3"; Code[20])
         {
             Caption = 'Difference';
-
+            ToolTip = 'Specifies the Difference 3.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 3"));
@@ -294,7 +297,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(204; "Difference 4"; Code[20])
         {
             Caption = 'Difference';
-
+            ToolTip = 'Specifies the Difference 4.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 4"));
@@ -303,7 +306,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(205; "Difference 5"; Code[20])
         {
             Caption = 'Difference';
-
+            ToolTip = 'Specifies the Difference 5.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 5"));
@@ -312,7 +315,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(206; "Difference 6"; Code[20])
         {
             Caption = 'Difference';
-
+            ToolTip = 'Specifies the Difference 6.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 6"));
@@ -321,7 +324,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(207; "Difference 7"; Code[20])
         {
             Caption = 'Difference';
-
+            ToolTip = 'Specifies the Difference 7.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 7"));
@@ -330,7 +333,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(208; "Difference 8"; Code[20])
         {
             Caption = 'Difference';
-
+            ToolTip = 'Specifies the Difference 8.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 8"));
@@ -339,7 +342,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(209; "Difference 9"; Code[20])
         {
             Caption = 'Difference';
-
+            ToolTip = 'Specifies the Difference 9.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 9"));
@@ -348,7 +351,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(210; "Difference 10"; Code[20])
         {
             Caption = 'Difference';
-
+            ToolTip = 'Specifies the Difference 10.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 10"));
@@ -357,7 +360,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(211; "Difference 11"; Code[20])
         {
             Caption = 'Difference';
-
+            ToolTip = 'Specifies the Difference 11.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 11"));
@@ -366,7 +369,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(212; "Difference 12"; Code[20])
         {
             Caption = 'Difference';
-
+            ToolTip = 'Specifies the Difference 12.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 12"));
@@ -375,7 +378,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(213; "Difference 13"; Code[20])
         {
             Caption = 'Difference';
-
+            ToolTip = 'Specifies the Difference 13.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 13"));
@@ -385,7 +388,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         {
             Caption = 'Difference';
             Editable = true;
-
+            ToolTip = 'Specifies the Difference 14.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 14"));
@@ -394,7 +397,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(215; "Difference 15"; Code[20])
         {
             Caption = 'Difference';
-
+            ToolTip = 'Specifies the Difference 15.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 15"));
@@ -403,7 +406,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(216; "Difference 16"; Code[20])
         {
             Caption = 'Difference';
-
+            ToolTip = 'Specifies the Difference 16.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 16"));
@@ -412,7 +415,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(217; "Difference 17"; Code[20])
         {
             Caption = 'Difference';
-
+            ToolTip = 'Specifies the Difference 17.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 17"));
@@ -421,7 +424,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(218; "Difference 18"; Code[20])
         {
             Caption = 'Difference';
-
+            ToolTip = 'Specifies the Difference 18.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 18"));
@@ -430,7 +433,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(219; "Difference 19"; Code[20])
         {
             Caption = 'Difference';
-
+            ToolTip = 'Specifies the Difference 19.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 19"));
@@ -440,7 +443,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         {
             Caption = 'Difference';
             Editable = true;
-
+            ToolTip = 'Specifies the Difference 20.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 20"));
@@ -449,7 +452,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(301; "Reference 1"; Code[20])
         {
             Caption = 'Reference 1';
-
+            ToolTip = 'Specifies the Reference 1.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 1"));
@@ -459,7 +462,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(302; "Reference 2"; Code[20])
         {
             Caption = 'Reference 2';
-
+            ToolTip = 'Specifies the Reference 2.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 2"));
@@ -469,7 +472,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(303; "Reference 3"; Code[20])
         {
             Caption = 'Reference 3';
-
+            ToolTip = 'Specifies the Reference 3.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 3"));
@@ -479,7 +482,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(304; "Reference 4"; Code[20])
         {
             Caption = 'Referenz 4';
-
+            ToolTip = 'Specifies the Reference 4.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 4"));
@@ -489,7 +492,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(305; "Reference 5"; Code[20])
         {
             Caption = 'Reference 5';
-
+            ToolTip = 'Specifies the Reference 5.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 5"));
@@ -499,7 +502,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(306; "Reference 6"; Code[20])
         {
             Caption = 'Reference 6';
-
+            ToolTip = 'Specifies the Reference 6.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 6"));
@@ -509,7 +512,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(307; "Reference 7"; Code[20])
         {
             Caption = 'Reference 7';
-
+            ToolTip = 'Specifies the Reference 7.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 7"));
@@ -519,7 +522,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(308; "Reference 8"; Code[20])
         {
             Caption = 'Reference 8';
-
+            ToolTip = 'Specifies the Reference 8.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 8"));
@@ -529,7 +532,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(309; "Reference 9"; Code[20])
         {
             Caption = 'Reference 9';
-
+            ToolTip = 'Specifies the Reference 9.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 9"));
@@ -539,7 +542,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(310; "Reference 10"; Code[20])
         {
             Caption = 'Reference 10';
-
+            ToolTip = 'Specifies the Reference 10.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 10"));
@@ -549,7 +552,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(311; "Reference 11"; Code[20])
         {
             Caption = 'Reference 11';
-
+            ToolTip = 'Specifies the Reference 11.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 11"));
@@ -559,7 +562,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(312; "Reference 12"; Code[20])
         {
             Caption = 'Reference 12';
-
+            ToolTip = 'Specifies the Reference 12.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 12"));
@@ -569,7 +572,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(313; "Reference 13"; Code[20])
         {
             Caption = 'Reference 13';
-
+            ToolTip = 'Specifies the Reference 13.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 13"));
@@ -580,7 +583,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         {
             Caption = 'Reference 14';
             Editable = true;
-
+            ToolTip = 'Specifies the Reference 14.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 14"));
@@ -590,7 +593,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(315; "Reference 15"; Code[20])
         {
             Caption = 'Reference 15';
-
+            ToolTip = 'Specifies the Reference 15.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 15"));
@@ -600,7 +603,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(316; "Reference 16"; Code[20])
         {
             Caption = 'Reference 16';
-
+            ToolTip = 'Specifies the Reference 16.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 16"));
@@ -610,7 +613,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(317; "Reference 17"; Code[20])
         {
             Caption = 'Reference 17';
-
+            ToolTip = 'Specifies the Reference 17.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 17"));
@@ -620,7 +623,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(318; "Reference 18"; Code[20])
         {
             Caption = 'Reference 18';
-
+            ToolTip = 'Specifies the Reference 18.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 18"));
@@ -630,7 +633,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         field(319; "Reference 19"; Code[20])
         {
             Caption = 'Reference 19';
-
+            ToolTip = 'Specifies the Reference 19.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 19"));
@@ -641,7 +644,7 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         {
             Caption = 'Referenz 20';
             Editable = true;
-
+            ToolTip = 'Specifies the Reference 20.';
             trigger OnValidate()
             begin
                 FormatField(FieldNo("Size 20"));

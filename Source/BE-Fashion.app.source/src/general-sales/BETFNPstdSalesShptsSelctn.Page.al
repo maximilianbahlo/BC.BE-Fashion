@@ -160,7 +160,6 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                 field("Shipment Method Description"; Rec."BET FN Shipment Method Desc")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Shipment Method Description.';
                 }
                 field("Shipping Agent Code"; Rec."Shipping Agent Code")
                 {
@@ -196,7 +195,6 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                 field("Payment Method Description"; Rec."BET FN Payment Method Desc")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Payment Method Description.';
                 }
                 field("Payment Terms Code"; Rec."Payment Terms Code")
                 {
@@ -206,7 +204,6 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                 field("Payment Terms Description"; Rec."BET FN Payment Terms Desc")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Payment Terms Description.';
                 }
                 field("Shipped Not Invoiced"; Rec."BET FN Shipped Not Invoiced")
                 {
@@ -221,12 +218,10 @@ page 5079303 "BET FN Pstd Sales Shpts Selctn"
                 field("Amount (LCY)"; Rec."BET FN Amount LCY")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Amount (LCY).';
                 }
                 field(Amount; Rec."BET FN Amount")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Amount.';
                 }
                 field("External Document No."; Rec."External Document No.")
                 {

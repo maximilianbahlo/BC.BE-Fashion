@@ -22,22 +22,18 @@ page 5232694 "BET FN Mobile Size Info"
                 field("Size Run Code"; Rec."Size Run Code")
                 {
                     Caption = 'Size Run Code';
-                    ToolTip = 'Specifies the value of the Size Run Code field.';
                 }
                 field("Size Code"; Rec."Size Code")
                 {
                     Caption = 'Size Code';
-                    ToolTip = 'Specifies the value of the Size Code field.';
                 }
                 field("Unit Price"; Rec."Unit price")
                 {
                     Caption = 'Unit Price';
-                    ToolTip = 'Specifies the value of the Unit Price field.';
                 }
                 field(Inventory; Rec.Inventory)
                 {
                     Caption = 'Inventory';
-                    ToolTip = 'Specifies the value of the Inventory field.';
                     DecimalPlaces = 0 : 5;
                 }
             }

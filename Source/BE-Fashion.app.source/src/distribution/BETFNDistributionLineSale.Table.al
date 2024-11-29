@@ -22,25 +22,30 @@ table 5079292 "BET FN Distribution Line Sale"
             Editable = false;
             OptionCaption = 'Inventory,Receivable';
             OptionMembers = Inventory,Receivable;
+            ToolTip = 'Specifies the Allocation Type.';
         }
         field(2; "Distribution No."; Code[20])
         {
             Caption = 'Document No.';
+            ToolTip = 'Specifies the Distribution No.';
         }
         field(3; "Line Type"; Option)
         {
             Caption = 'Line Type';
             OptionCaption = 'Size,Inventory,Distribute,Lot,Hold,Rest,Branch,Proposal, ,Item,Size Run,Colour,Branch Lot';
             OptionMembers = Size,Inventory,Distribute,Lot,Hold,Rest,Branch,Proposal," ",Item,"Size Run",Colour,"Branch Lot";
+            ToolTip = 'Specifies the Line Type.';
         }
         field(4; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            ToolTip = 'Specifies the Line No.';
         }
         field(5; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Location Code.';
         }
         field(6; Ranking; Decimal)
         {
@@ -56,11 +61,13 @@ table 5079292 "BET FN Distribution Line Sale"
         field(8; "Attached to"; Integer)
         {
             Caption = 'Attached to';
+            ToolTip = 'Specifies the Line No. where this line is attached to.';
         }
         field(9; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(10; "Ranking Total"; Decimal)
         {
@@ -114,18 +121,20 @@ table 5079292 "BET FN Distribution Line Sale"
         field(14; "Ship directly"; Boolean)
         {
             Caption = 'Ship directly';
+            ToolTip = 'Specifies the Ship directly.';
         }
         field(15; "Order Created"; Boolean)
         {
             Caption = 'Sales Order Created';
             Editable = false;
+            ToolTip = 'Specifies the Order Created.';
         }
         field(16; "Order No."; Code[20])
         {
             Caption = 'Sales Order No.';
             Editable = false;
             TableRelation = "Sales Header"."No." where("Document Type" = const(Order));
-
+            ToolTip = 'Specifies the Order No.';
             trigger OnValidate()
             var
                 SalesheaderLoc: Record "Sales Header";
@@ -145,6 +154,7 @@ table 5079292 "BET FN Distribution Line Sale"
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             Editable = false;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(18; "Distribute from Location Code"; Code[10])
         {
@@ -181,10 +191,12 @@ table 5079292 "BET FN Distribution Line Sale"
         field(22; Sorting; Integer)
         {
             Caption = 'Sorting';
+            ToolTip = 'Specifies the Sorting.';
         }
         field(23; "Shipment Date"; Date)
         {
             Caption = 'Shipment Date';
+            ToolTip = 'Specifies the Shipment Date.';
         }
         field(24; "Branch No."; Code[20])
         {
@@ -195,12 +207,13 @@ table 5079292 "BET FN Distribution Line Sale"
         {
             Caption = 'Description';
             Description = 'BEDAV AD 12.12.09 Länge erw.';
+            ToolTip = 'Specifies the Description.';
         }
         field(26; Lot; Code[10])
         {
             Caption = 'Lot';
             TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Lot.';
             trigger OnValidate()
             begin
                 TestField("Line Type", "Line Type"::Branch);
@@ -209,7 +222,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(27; "Lot Quantity"; Decimal)
         {
             Caption = 'Lot Quantity';
-
+            ToolTip = 'Specifies the Lot Quantity.';
             trigger OnValidate()
             begin
                 TestField("Line Type", "Line Type"::Branch);
@@ -242,11 +255,12 @@ table 5079292 "BET FN Distribution Line Sale"
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(200; "Field 1"; Code[10])
         {
             Caption = 'Size 1';
-
+            ToolTip = 'Specifies the Field 1.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -261,7 +275,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(201; "Field 2"; Code[10])
         {
             Caption = 'Size 2';
-
+            ToolTip = 'Specifies the Field 2.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -276,7 +290,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(202; "Field 3"; Code[10])
         {
             Caption = 'Size 3';
-
+            ToolTip = 'Specifies the Field 3.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -291,7 +305,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(203; "Field 4"; Code[10])
         {
             Caption = 'Size 4';
-
+            ToolTip = 'Specifies the Field 4.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -306,7 +320,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(204; "Field 5"; Code[10])
         {
             Caption = 'Size 5';
-
+            ToolTip = 'Specifies the Field 5.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -321,7 +335,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(205; "Field 6"; Code[10])
         {
             Caption = 'Size 6';
-
+            ToolTip = 'Specifies the Field 6.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -336,7 +350,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(206; "Field 7"; Code[10])
         {
             Caption = 'Size 7';
-
+            ToolTip = 'Specifies the Field 7.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -351,7 +365,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(207; "Field 8"; Code[10])
         {
             Caption = 'Size 8';
-
+            ToolTip = 'Specifies the Field 8.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -366,7 +380,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(208; "Field 9"; Code[10])
         {
             Caption = 'Size 9';
-
+            ToolTip = 'Specifies the Field 9.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -381,7 +395,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(209; "Field 10"; Code[10])
         {
             Caption = 'Size 10';
-
+            ToolTip = 'Specifies the Field 10.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -396,7 +410,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(210; "Field 11"; Code[10])
         {
             Caption = 'Size 11';
-
+            ToolTip = 'Specifies the Field 11.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -411,7 +425,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(211; "Field 12"; Code[10])
         {
             Caption = 'Size 12';
-
+            ToolTip = 'Specifies the Field 12.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -426,7 +440,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(212; "Field 13"; Code[10])
         {
             Caption = 'Size 13';
-
+            ToolTip = 'Specifies the Field 13.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -441,7 +455,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(213; "Field 14"; Code[10])
         {
             Caption = 'Size 14';
-
+            ToolTip = 'Specifies the Field 14.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -456,7 +470,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(214; "Field 15"; Code[10])
         {
             Caption = 'Size 15';
-
+            ToolTip = 'Specifies the Field 15.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -471,7 +485,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(215; "Field 16"; Code[10])
         {
             Caption = 'Size 16';
-
+            ToolTip = 'Specifies the Field 16.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -486,7 +500,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(216; "Field 17"; Code[10])
         {
             Caption = 'Size 17';
-
+            ToolTip = 'Specifies the Field 17.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -501,7 +515,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(217; "Field 18"; Code[10])
         {
             Caption = 'Size 18';
-
+            ToolTip = 'Specifies the Field 18.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -516,7 +530,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(218; "Field 19"; Code[10])
         {
             Caption = 'Size 19';
-
+            ToolTip = 'Specifies the Field 19.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -531,7 +545,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(219; "Field 20"; Code[10])
         {
             Caption = 'Size 20';
-
+            ToolTip = 'Specifies the Field 20.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -546,7 +560,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(220; "Field 21"; Code[10])
         {
             Caption = 'Size 21';
-
+            ToolTip = 'Specifies the Field 21.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -561,7 +575,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(221; "Field 22"; Code[10])
         {
             Caption = 'Size 22';
-
+            ToolTip = 'Specifies the Field 22.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -576,7 +590,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(222; "Field 23"; Code[10])
         {
             Caption = 'Size 23';
-
+            ToolTip = 'Specifies the Field 23.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -591,7 +605,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(223; "Field 24"; Code[10])
         {
             Caption = 'Size 24';
-
+            ToolTip = 'Specifies the Field 24.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -606,7 +620,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(224; "Field 25"; Code[10])
         {
             Caption = 'Size 25';
-
+            ToolTip = 'Specifies the Field 25.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -621,7 +635,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(225; "Field 26"; Code[10])
         {
             Caption = 'Size 26';
-
+            ToolTip = 'Specifies the Field 26.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -636,7 +650,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(226; "Field 27"; Code[10])
         {
             Caption = 'Size 27';
-
+            ToolTip = 'Specifies the Field 27.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -651,7 +665,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(227; "Field 28"; Code[10])
         {
             Caption = 'Size 28';
-
+            ToolTip = 'Specifies the Field 28.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -666,7 +680,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(228; "Field 29"; Code[10])
         {
             Caption = 'Size 29';
-
+            ToolTip = 'Specifies the Field 29.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -681,7 +695,7 @@ table 5079292 "BET FN Distribution Line Sale"
         field(229; "Field 30"; Code[10])
         {
             Caption = 'Size 30';
-
+            ToolTip = 'Specifies the Field 30.';
             trigger OnValidate()
             begin
                 if "Line Type" in ["Line Type"::Branch, "Line Type"::Distribute] then
@@ -697,6 +711,7 @@ table 5079292 "BET FN Distribution Line Sale"
         {
             Caption = 'Description 2';
             Editable = false;
+            ToolTip = 'Specifies the Description 2.';
         }
     }
 

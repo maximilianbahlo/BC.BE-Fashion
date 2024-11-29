@@ -23,13 +23,14 @@ table 5079206 "BET FN Size Runs Assigned"
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(2; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             NotBlank = true;
             TableRelation = "BET FN Size Runs Total";
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnLookup()
             begin
                 ValidateSizeRun(Rec, true);
@@ -52,12 +53,14 @@ table 5079206 "BET FN Size Runs Assigned"
             Description = 'BEDAV USC 11.06.13';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Size Run Group.';
         }
         field(5; "Size Run Group Sequence"; Integer)
         {
             Caption = 'Size Run Group Sequence';
             Description = 'BEDAV USC 11.06.13';
             MinValue = 0;
+            ToolTip = 'Specifies the Size Run Group Sequence.';
         }
     }
 

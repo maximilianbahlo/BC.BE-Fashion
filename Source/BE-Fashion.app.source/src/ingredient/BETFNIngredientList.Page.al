@@ -46,11 +46,9 @@ page 5232585 "BET FN Ingredient List"
                 }
                 field(Season; Rec."BET FN Season")
                 {
-                    ToolTip = 'Specifies the Season.';
                 }
                 field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
                 {
-                    ToolTip = 'Specifies the Ident Numbers Type.';
                 }
                 field("Created From Nonstock Item"; Rec."Created From Nonstock Item")
                 {

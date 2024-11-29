@@ -246,6 +246,7 @@ tableextension 5232707 "BET FN Sales Cr Memo Hdr Ext" extends "Sales Cr.Memo Hea
             Caption = 'Payment Terms Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Terms Description.';
         }
         field(5079491; "BET FN Shipment Method Desc"; Text[100])
         {
@@ -254,6 +255,7 @@ tableextension 5232707 "BET FN Sales Cr Memo Hdr Ext" extends "Sales Cr.Memo Hea
             Caption = 'Shipment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Shipment Method Description.';
         }
         field(5079492; "BET FN Payment Method Desc"; Text[100])
         {
@@ -262,6 +264,7 @@ tableextension 5232707 "BET FN Sales Cr Memo Hdr Ext" extends "Sales Cr.Memo Hea
             Caption = 'Payment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Method Description.';
         }
         field(5079493; "BET FN Per Order One Whse Shpt"; Boolean)
         {

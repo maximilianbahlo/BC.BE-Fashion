@@ -22,23 +22,18 @@ page 5079437 "BET FN Control Lines Fico"
             {
                 field(Company; Rec.Company)
                 {
-                    ToolTip = 'Specifies the Company.';
                 }
                 field("Allow Posting From"; Rec."Allow Posting From")
                 {
-                    ToolTip = 'Specifies the Allow Posting From Date.';
                 }
                 field("Allow Posting To"; Rec."Allow Posting To")
                 {
-                    ToolTip = 'Specifies the Allow Posting To Date.';
                 }
                 field("Last Open Inv. Period Name"; Rec."Last Open Inv. Period Name")
                 {
-                    ToolTip = 'Specifies the Last Open Inv. Period Name.';
                 }
                 field("Last Open Inv. Period End Date"; Rec."Last Open Inv. Period End Date")
                 {
-                    ToolTip = 'Specifies the Last Open Inv. Period End Date.';
                 }
             }
         }

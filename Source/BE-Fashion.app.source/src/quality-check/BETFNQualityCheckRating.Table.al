@@ -13,10 +13,12 @@ table 5407597 "BET FN Quality Check Rating"
     {
         field(1; "Code"; Code[10])
         {
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
     }
 

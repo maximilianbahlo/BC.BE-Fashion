@@ -14,7 +14,7 @@ table 5079332 "BET FN Freight Document Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -31,6 +31,7 @@ table 5079332 "BET FN Freight Document Header"
         {
 
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(5; "Shipping Agent Code"; Code[10])
         {
@@ -38,7 +39,7 @@ table 5079332 "BET FN Freight Document Header"
             AccessByPermission = tabledata "Shipping Agent Services" = R;
             Caption = 'Shipping Agent Code';
             TableRelation = "Shipping Agent";
-
+            ToolTip = 'Specifies the Shipping Agent Code.';
             trigger OnValidate()
             begin
                 ExitsLinesNoChangesPossible();
@@ -53,7 +54,7 @@ table 5079332 "BET FN Freight Document Header"
 
             Caption = 'Shipping Agent Service Code';
             TableRelation = "Shipping Agent Services".Code where("Shipping Agent Code" = field("Shipping Agent Code"));
-
+            ToolTip = 'Specifies the Shipping Agent Service Code.';
             trigger OnValidate()
             begin
                 ExitsLinesNoChangesPossible();
@@ -66,6 +67,7 @@ table 5079332 "BET FN Freight Document Header"
             Caption = 'Shipping Agent Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Shipping Agent Name.';
         }
         field(10; "Total Weight"; Decimal)
         {
@@ -75,6 +77,7 @@ table 5079332 "BET FN Freight Document Header"
             Caption = 'Total Weight';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Total Weight.';
         }
         field(11; "Total Quantity"; Decimal)
         {
@@ -84,12 +87,13 @@ table 5079332 "BET FN Freight Document Header"
             Caption = 'Total Quantity';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Total Quantity.';
         }
         field(12; "Shipment Date Filter"; Text[30])
         {
 
             Caption = 'Shipment Date Filter';
-
+            ToolTip = 'Specifies the Shipment Date Filter.';
             trigger OnValidate()
             var
                 Date_LT: Record Date;
@@ -108,7 +112,7 @@ table 5079332 "BET FN Freight Document Header"
 
             Caption = 'Customer No.';
             TableRelation = Customer;
-
+            ToolTip = 'Specifies the Customer No.';
             trigger OnValidate()
             var
                 Customer_LT: Record Customer;
@@ -134,51 +138,61 @@ table 5079332 "BET FN Freight Document Header"
         {
 
             Caption = 'License plate truck';
+            ToolTip = 'Specifies the License plate truck.';
         }
         field(21; "Seal Number"; Text[30])
         {
 
             Caption = 'Seal Number';
+            ToolTip = 'Specifies the Seal Number.';
         }
         field(30; "Logistic Document are to post"; Boolean)
         {
 
             Caption = 'Logistic Document are to post';
+            ToolTip = 'Specifies the Logistic Document are to post.';
         }
         field(100; "Ship-to Name"; Text[100])
         {
 
             Caption = 'Ship-to Name';
+            ToolTip = 'Specifies the Ship-to Name.';
         }
         field(101; "Ship-to Name 2"; Text[50])
         {
 
             Caption = 'Ship-to Name 2';
+            ToolTip = 'Specifies the Ship-to Name 2.';
         }
         field(102; "Ship-to Name 3"; Text[50])
         {
 
             Caption = 'Ship-to Name 3';
+            ToolTip = 'Specifies the Ship-to Name 3.';
         }
         field(103; "Ship-to Address"; Text[100])
         {
 
             Caption = 'Ship-to Address';
+            ToolTip = 'Specifies the Ship-to Address.';
         }
         field(104; "Ship-to Address 2"; Text[50])
         {
 
             Caption = 'Ship-to Address 2';
+            ToolTip = 'Specifies the Ship-to Address 2.';
         }
         field(105; "Ship-to City"; Text[100])
         {
 
             Caption = 'Ship-to City';
+            ToolTip = 'Specifies the Ship-to City.';
         }
         field(106; "Ship-to Contact"; Text[50])
         {
 
             Caption = 'Ship-to Contact';
+            ToolTip = 'Specifies the Ship-to Contact.';
         }
         field(107; "Ship-to Post Code"; Code[20])
         {
@@ -188,17 +202,20 @@ table 5079332 "BET FN Freight Document Header"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Ship-to Post Code.';
         }
         field(108; "Ship-to County"; Text[30])
         {
 
             Caption = 'Ship-to County';
+            ToolTip = 'Specifies the Ship-to County.';
         }
         field(109; "Ship-to Country/Region Code"; Code[10])
         {
 
             Caption = 'Ship-to Country/Region Code';
             TableRelation = "Country/Region";
+            ToolTip = 'Specifies the Ship-to Country/Region Code.';
         }
         field(120; Status; Option)
         {
@@ -207,6 +224,7 @@ table 5079332 "BET FN Freight Document Header"
             Editable = false;
             OptionCaption = 'Open,Released';
             OptionMembers = Open,Released;
+            ToolTip = 'Specifies the Status.';
         }
         field(500; "Created Date"; Date)
         {
@@ -216,6 +234,7 @@ table 5079332 "BET FN Freight Document Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the creation date.';
         }
         field(501; "Created Time"; Time)
         {
@@ -225,6 +244,7 @@ table 5079332 "BET FN Freight Document Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Creation Time.';
         }
         field(502; "Created by user"; Text[50])
         {
@@ -234,7 +254,7 @@ table 5079332 "BET FN Freight Document Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
-
+            ToolTip = 'Specifies the creating user.';
             trigger OnValidate()
             begin
                 if "Created by user" <> '' then begin
@@ -251,19 +271,21 @@ table 5079332 "BET FN Freight Document Header"
 
             Caption = 'Printed Date';
             Editable = false;
+            ToolTip = 'Specifies the printing date.';
         }
         field(601; "Printed Time"; Time)
         {
 
             Caption = 'Printed Time';
             Editable = false;
+            ToolTip = 'Specifies the printing time.';
         }
         field(602; "Printed by user"; Text[50])
         {
 
             Caption = 'Printed by user';
             Editable = false;
-
+            ToolTip = 'Specifies the printing user.';
             trigger OnValidate()
             begin
                 if "Printed by user" <> '' then begin
@@ -279,21 +301,25 @@ table 5079332 "BET FN Freight Document Header"
         {
 
             Caption = 'Name';
+            ToolTip = 'Specifies the Sender Name.';
         }
         field(701; "Sender Name 2"; Text[50])
         {
 
             Caption = 'Name 2';
+            ToolTip = 'Specifies the Sender Name 2.';
         }
         field(702; "Sender Address"; Text[100])
         {
 
             Caption = 'Address';
+            ToolTip = 'Specifies the Sender Address.';
         }
         field(703; "Sender Address 2"; Text[50])
         {
 
             Caption = 'Address 2';
+            ToolTip = 'Specifies the Sender Address 2.';
         }
         field(704; "Sender City"; Text[30])
         {
@@ -305,7 +331,7 @@ table 5079332 "BET FN Freight Document Header"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the Sender City.';
             trigger OnValidate()
             var
                 PostCode_LT: Record "Post Code";
@@ -345,7 +371,7 @@ table 5079332 "BET FN Freight Document Header"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the Sender Post Code.';
             trigger OnValidate()
             var
                 PostCode_LT: Record "Post Code";
@@ -357,12 +383,14 @@ table 5079332 "BET FN Freight Document Header"
         {
 
             Caption = 'County';
+            ToolTip = 'Specifies the Sender County.';
         }
         field(711; "Sender Country/Region Code"; Code[10])
         {
 
             Caption = 'Country/Region Code';
             TableRelation = "Country/Region";
+            ToolTip = 'Specifies the Sender Country/Region Code.';
         }
         field(800; "Posted No. Series"; Code[20])
         {

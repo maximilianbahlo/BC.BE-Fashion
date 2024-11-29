@@ -26,13 +26,11 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
             field("BET FN Process Type"; Rec."BET FN Process Type")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Process Type.';
                 Editable = false;
             }
             field("BET FN Warehouse Rplnsht No"; Rec."BET FN Warehouse Rplnsht No")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Whse. Replenishment No.';
                 Editable = false;
             }
             group("BET FN User")
@@ -42,7 +40,6 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
             field("BET FN Created Date"; Rec."BET FN Created Date")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the creation date.';
                 Importance = Additional;
                 Visible = false;
                 ObsoleteState = Pending;
@@ -52,7 +49,6 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
             field("BET FN Created Time"; Rec."BET FN Created Time")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Creation Time.';
                 Importance = Additional;
                 Visible = false;
                 ObsoleteState = Pending;
@@ -62,7 +58,6 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
             field("BET FN Created By User"; Rec."BET FN Created By User")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the creating user.';
                 Importance = Additional;
                 Visible = false;
                 ObsoleteState = Pending;

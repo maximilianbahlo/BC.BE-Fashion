@@ -17,25 +17,30 @@ table 5138634 "BET FN Planning Entry (DWH)"
         field(1; "Entry No."; Integer)
         {
             Caption = 'Entry No.';
+            ToolTip = 'Specifies the Entry No.';
         }
         field(2; "Posting Date"; Date)
         {
             Caption = 'Posting Date';
+            ToolTip = 'Specifies the Posting Date.';
         }
         field(3; Division; Code[10])
         {
             Caption = 'Division';
             TableRelation = "BET FN Division";
+            ToolTip = 'Specifies the Division.';
         }
         field(4; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(6; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Location Code.';
         }
         field(7; Size; Code[10])
         {
@@ -46,11 +51,13 @@ table 5138634 "BET FN Planning Entry (DWH)"
         {
             Caption = 'Main Waregroup';
             TableRelation = "BET FN Main Waregroup";
+            ToolTip = 'Specifies the Main Waregroup.';
         }
         field(9; "Customer No."; Code[20])
         {
             Caption = 'Customer No.';
             TableRelation = Customer;
+            ToolTip = 'Specifies the Customer No.';
         }
         field(10; "Country Code"; Code[10])
         {
@@ -61,21 +68,25 @@ table 5138634 "BET FN Planning Entry (DWH)"
         {
             Caption = 'Vendor No.';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Vendor No.';
         }
         field(12; Brand; Text[30])
         {
             Caption = 'Brand Code';
             TableRelation = "BET FN Brand";
+            ToolTip = 'Specifies the Brand.';
         }
         field(13; "Location Group"; Code[10])
         {
             Caption = 'Location Group';
             TableRelation = "BET FN Location Group";
+            ToolTip = 'Specifies the Location Group.';
         }
         field(14; "Price Class"; Code[10])
         {
             Caption = 'Price Class';
             TableRelation = "BET FN Price Classification".Code;
+            ToolTip = 'Specifies the Price Class.';
         }
         field(15; "Financial Year"; Code[10])
         {
@@ -86,17 +97,20 @@ table 5138634 "BET FN Planning Entry (DWH)"
         {
             Caption = 'Season Code';
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Season.';
         }
         field(18; Agent; Code[20])
         {
             Caption = 'Agent';
             TableRelation = "Salesperson/Purchaser";
+            ToolTip = 'Specifies the Agent.';
         }
         field(19; "Item Category"; Code[20])
         {
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
+            ToolTip = 'Specifies the Item Category.';
         }
         field(22; "Price Range"; Code[10])
         {
@@ -111,18 +125,21 @@ table 5138634 "BET FN Planning Entry (DWH)"
         {
             Caption = 'Planning Document No.';
             TableRelation = "BET FN Planning Document";
+            ToolTip = 'Specifies the Planning Document No.';
         }
         field(102; "Planning Type"; Code[20])
         {
             Caption = 'Planning Type';
             Description = 'BEDAV ASH 151230';
             TableRelation = "BET FN Planning Type";
+            ToolTip = 'Specifies the Planning Type';
         }
         field(103; "Planning Version"; Option)
         {
             Caption = 'Planning Version';
             OptionMembers = Origin,Forecast;
             OptionCaption = 'Origin,Forecast';
+            ToolTip = 'Specifies the Planning Version';
         }
         field(201; FDim1; Code[20])
         {
@@ -158,15 +175,18 @@ table 5138634 "BET FN Planning Entry (DWH)"
         {
             Caption = 'Plan Sales Amount';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Plan Sales Amount.';
         }
         field(2011; "Plan Sales Amount Net"; Decimal)
         {
             Caption = 'Plan Sales Amount Net';
+            ToolTip = 'Specifies the Plan Sales Amount Net.';
         }
         field(2020; "Plan Sal. Am. Discount"; Decimal)
         {
             Caption = 'Plan Sal. Am. Discount';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Plan Sal. Am. Discount.';
         }
         field(2021; "Plan Discount Net"; Decimal)
         {
@@ -179,18 +199,22 @@ table 5138634 "BET FN Planning Entry (DWH)"
         field(2035; "Plan Sales Closing Inv."; Decimal)
         {
             Caption = 'Plan Sales Closing Inv.';
+            ToolTip = 'Specifies the Plan Sales Closing Inv.';
         }
         field(2040; "Plan Gross Sales Pr. Reduction"; Decimal)
         {
             Caption = 'Plan Gross Sales Pr. Reduction';
+            ToolTip = 'Specifies the Plan Gross Sales Pr. Reduction.';
         }
         field(2050; "Plan Sales Am. Purchase"; Decimal)
         {
             Caption = 'Plan Sales Am. Purchase';
+            ToolTip = 'Specifies the Plan Sales Am. Purchase.';
         }
         field(2110; "Plan Qty. Sale"; Decimal)
         {
             Caption = 'Plan Qty. Sale';
+            ToolTip = 'Specifies the Plan Qty. Sale.';
         }
         field(2130; "Plan Qty. Init. Inv."; Decimal)
         {
@@ -199,14 +223,17 @@ table 5138634 "BET FN Planning Entry (DWH)"
         field(2135; "Plan Qty. Closing Inv."; Decimal)
         {
             Caption = 'Plan Qty. Closing Inv.';
+            ToolTip = 'Specifies the Plan Qty. Closing Inv.';
         }
         field(2150; "Plan Qty. Purchase"; Decimal)
         {
             Caption = 'Plan Qty. Purchase';
+            ToolTip = 'Specifies the Plan Qty. Purchase.';
         }
         field(2210; "Plan Cost of Sales"; Decimal)
         {
             Caption = 'Plan Cost of Sales';
+            ToolTip = 'Specifies the Plan Cost of Sales.';
         }
         field(2230; "Plan Cost Init. Inv."; Decimal)
         {
@@ -215,10 +242,12 @@ table 5138634 "BET FN Planning Entry (DWH)"
         field(2235; "Plan Cost Closing Inv."; Decimal)
         {
             Caption = 'Plan Cost Closing Inv.';
+            ToolTip = 'Specifies the Plan Cost Closing Inv.';
         }
         field(2250; "Plan Cost Am. Purchase"; Decimal)
         {
             Caption = 'Plan Cost Val. Purchase';
+            ToolTip = 'Specifies the Plan Cost Am. Purchase.';
         }
         field(2514; "Plan Purch. Limit 1"; Decimal)
         {

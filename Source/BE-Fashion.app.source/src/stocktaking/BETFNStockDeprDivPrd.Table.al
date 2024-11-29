@@ -16,20 +16,23 @@ table 5079354 "BET FN Stock Depr Div Prd"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
+            ToolTip = 'Specifies the No.';
         }
         field(2; "Stocktaking Date"; Date)
         {
             Caption = 'Stocktaking Date';
+            ToolTip = 'Specifies the Stocktaking Date.';
         }
         field(3; Division; Code[10])
         {
             Caption = 'Divison Code';
             TableRelation = "BET FN Division";
+            ToolTip = 'Specifies the Division.';
         }
         field(4; "Season Age Group"; Code[10])
         {
             Caption = 'Season Age Group';
-
+            ToolTip = 'Specifies the Season Age Group.';
             trigger OnLookup()
             var
                 Season_LT: Record "BET FN Season";
@@ -57,7 +60,7 @@ table 5079354 "BET FN Stock Depr Div Prd"
         {
             Caption = 'Decrepation %';
             DecimalPlaces = 1 : 1;
-
+            ToolTip = 'Specifies the Depreciation %.';
             trigger OnValidate()
             begin
                 StocktakingInventory_GT.SetRange("No.", "No.");
@@ -90,6 +93,7 @@ table 5079354 "BET FN Stock Depr Div Prd"
             DecimalPlaces = 0 : 0;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Quantity.';
         }
         field(8; "Value before Depreciation"; Decimal)
         {
@@ -99,6 +103,7 @@ table 5079354 "BET FN Stock Depr Div Prd"
             Caption = 'Value before Depreciation';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Value before Depreciation.';
         }
         field(9; "Value after Depreciation"; Decimal)
         {
@@ -108,6 +113,7 @@ table 5079354 "BET FN Stock Depr Div Prd"
             Caption = 'Value after Depreciation';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Value after Depreciation.';
         }
         field(10; "Depreciation Amount"; Decimal)
         {
@@ -117,6 +123,7 @@ table 5079354 "BET FN Stock Depr Div Prd"
             Caption = 'Depreciation Amount';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Depreciation Amount.';
         }
         field(11; Description; Text[30])
         {
@@ -135,6 +142,7 @@ table 5079354 "BET FN Stock Depr Div Prd"
         {
             Caption = 'Description Season';
             Editable = false;
+            ToolTip = 'Specifies the Description Season.';
         }
         field(16; "Depreciation Type"; Enum "BET FN Depreciation Type")
         {

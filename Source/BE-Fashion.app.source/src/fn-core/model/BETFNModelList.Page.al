@@ -42,43 +42,34 @@ page 5138689 "BET FN Model List"
                 }
                 field(Brand; Rec."BET FN Brand")
                 {
-                    ToolTip = 'Specifies the Brand.';
                 }
                 field("Brand Description"; Rec."BET FN Brand Description")
                 {
-                    ToolTip = 'Specifies the Brand Description.';
                 }
                 field(Collection; Rec."BET FN Collection")
                 {
-                    ToolTip = 'Specifies the Collection.';
                 }
                 field("Collection Description"; Rec."BET FN Collection Description")
                 {
-                    ToolTip = 'Specifies the Collection Description.';
                 }
                 field("Model Status"; Rec."BET FN Model Status")
                 {
-                    ToolTip = 'Specifies the Model Status.';
                     Visible = false;
                 }
                 field("Division Description"; Rec."BET FN Division Description")
                 {
-                    ToolTip = 'Specifies the Division Description.';
                     Visible = DivisionVisible;
                 }
                 field(Division; Rec."BET FN Division")
                 {
-                    ToolTip = 'Specifies the Division.';
                     Visible = DivisionVisible;
                 }
                 field("Main Waregroup"; Rec."BET FN Main Waregroup")
                 {
-                    ToolTip = 'Specifies the Main Waregroup.';
                     Visible = MainWaregroupVisible;
                 }
                 field("Main Waregroup Description"; Rec."BET FN Main Waregroup Desc")
                 {
-                    ToolTip = 'Specifies the Main Waregroup Description.';
                     Visible = MainWaregroupVisible;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
@@ -87,7 +78,6 @@ page 5138689 "BET FN Model List"
                 }
                 field("Item Category Description"; Rec."BET FN Item Category Desc")
                 {
-                    ToolTip = 'Specifies the Item Category Description.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
@@ -95,7 +85,6 @@ page 5138689 "BET FN Model List"
                 }
                 field("Vendor Name"; Rec."BET FN Vendor Name")
                 {
-                    ToolTip = 'Specifies the Vendor Name.';
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.")
                 {
@@ -103,7 +92,6 @@ page 5138689 "BET FN Model List"
                 }
                 field(Season; Rec."BET FN Season")
                 {
-                    ToolTip = 'Specifies the Season.';
                 }
                 field("Routing No."; Rec."Routing No.")
                 {

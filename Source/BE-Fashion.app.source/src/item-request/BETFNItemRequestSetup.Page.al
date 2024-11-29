@@ -17,11 +17,9 @@ page 5232651 "BET FN Item Request Setup"
                 Caption = 'General';
                 field("Location Group"; Rec."Availability Location Group")
                 {
-                    ToolTip = 'Specifies the location group that is used to determine the displayed locations on the item request matrix.';
                 }
                 field("Open Matrix for Scan"; Rec."Open Matrix for Scan")
                 {
-                    ToolTip = 'Specifies if the Matrix should always be opened after an item was scanned.';
                 }
             }
             group("Transfer Options")
@@ -29,23 +27,18 @@ page 5232651 "BET FN Item Request Setup"
                 Caption = 'Transfer Options';
                 field("Forward Cancel Transfer Order"; Rec."Forward Cancel Transfer Order")
                 {
-                    ToolTip = 'Specifies if the transfer order should be forwarded to another location calculated by "Forwarding Calculation" after the item request got rejected.';
                 }
                 field("Tranfer-from Location Calc."; Rec."Tranfer-from Location Calc.") // 
                 {
-                    ToolTip = 'Specifies which interface codeunit is used to calculate the transfer-from locations.';
                 }
                 field("Release Transfer Orders"; Rec."Release Transfer Orders")
                 {
-                    ToolTip = 'Specifies if all created transfer orders by the item request document will be released immediately.';
                 }
                 field("Rejection Date Formula"; Rec."Rejection Date Formula")
                 {
-                    ToolTip = 'Specifies the period of time in which rejections exclude a re-inclusion of the location.';
                 }
                 field("Cancel Reason necessary"; Rec."Cancel Reason necessary")
                 {
-                    ToolTip = 'Specifies if a cancel reason is nessassary to reject a transfer order.';
                 }
             }
             group(NoSeries)
@@ -53,7 +46,6 @@ page 5232651 "BET FN Item Request Setup"
                 Caption = 'No. Series';
                 field(ItemRequestNos; Rec."Item Request Nos.")
                 {
-                    ToolTip = 'Specifies the Item Request number series.';
                 }
             }
             group(Archiving)
@@ -62,7 +54,6 @@ page 5232651 "BET FN Item Request Setup"
 
                 field("Archive Document"; Rec."Archive Document")
                 {
-                    ToolTip = 'Specifies if you want to archive the item request document.';
                 }
             }
             group("Mandatory Fields")
@@ -70,31 +61,24 @@ page 5232651 "BET FN Item Request Setup"
                 Caption = 'Mandatory Fields';
                 field("Salesperson mandatory"; Rec."Salesperson mandatory")
                 {
-                    ToolTip = 'Specifies if the salesperson field is nessessary for the item request.';
                 }
                 field("Address mandatory"; Rec."Address mandatory")
                 {
-                    ToolTip = 'Specifies if the address of the contact is nessessary.';
                 }
                 field("Post-Code mandatory"; Rec."Post-Code mandatory")
                 {
-                    ToolTip = 'Specifies if the post-code of the contact is nessessary.';
                 }
                 field("City mandatory"; Rec."City mandatory")
                 {
-                    ToolTip = 'Specifies if the City of the contact is nessessary.';
                 }
                 field("Country/Region mandatory"; Rec."Country/Region mandatory")
                 {
-                    ToolTip = 'Specifies if the country or region of the contact is nessessary.';
                 }
                 field("E-Mail mandatory"; Rec."E-Mail mandatory")
                 {
-                    ToolTip = 'Specifies if the E-Mail of the contact is nessessary.';
                 }
                 field("Phone No. mandatory"; Rec."Phone No. mandatory")
                 {
-                    ToolTip = 'Specifies if the phone number of the contact is nessessary.';
                 }
             }
         }

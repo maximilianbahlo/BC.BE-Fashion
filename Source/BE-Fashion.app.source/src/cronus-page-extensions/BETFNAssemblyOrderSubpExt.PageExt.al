@@ -11,7 +11,6 @@ pageextension 5407721 "BET FN Assembly Order Subp Ext" extends "Physical Invento
             field("BET FN No 2"; Rec."BET FN No 2")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the No. 2.';
             }
         }
 
@@ -20,27 +19,22 @@ pageextension 5407721 "BET FN Assembly Order Subp Ext" extends "Physical Invento
             field("BET FN Identification Nos Type"; Rec."BET FN Identification Nos Type")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Ident Numbers Type.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size.';
             }
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the EAN Code.';
             }
         }
 
@@ -49,7 +43,6 @@ pageextension 5407721 "BET FN Assembly Order Subp Ext" extends "Physical Invento
             field("BET FN Gross Sales Price LCY"; Rec."BET FN Gross Sales Price LCY")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Gross Sales Price (LCY).';
                 Editable = false;
             }
         }

@@ -24,149 +24,123 @@ page 5138703 "BET FN Admeasurement Tmplt Ln"
                 ShowCaption = false;
                 field("Template Name"; Rec."Template Name")
                 {
-                    ToolTip = 'Specifies the Template Name.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Template Description"; Rec."Template Description")
                 {
-                    ToolTip = 'Specifies the Template Description.';
                     Visible = false;
                 }
                 field("Line No."; Rec."Line No.")
                 {
-                    ToolTip = 'Specifies the Line No.';
                     Visible = false;
                 }
                 field("Admeasurement Code"; Rec."Admeasurement Code")
                 {
-                    ToolTip = 'Specifies the Admeasurement Code.';
                 }
                 field("Admeasurement Description"; Rec."Admeasurement Description")
                 {
-                    ToolTip = 'Specifies the Admeasurement Description.';
                 }
                 field(Tolerance; Rec.Tolerance)
                 {
-                    ToolTip = 'Specifies the Tolerance.';
                 }
                 field("Gradin Size 1"; Rec."Gradin Size 1")
                 {
-                    ToolTip = 'Specifies the Gradin Size 1.';
                     CaptionClass = Name[1];
                     Editable = "Gradin Size 1Editable";
                 }
                 field("Gradin Size 2"; Rec."Gradin Size 2")
                 {
-                    ToolTip = 'Specifies the Gradin Size 2.';
                     CaptionClass = Name[2];
                     Editable = "Gradin Size 2Editable";
                 }
                 field("Gradin Size 3"; Rec."Gradin Size 3")
                 {
-                    ToolTip = 'Specifies the Gradin Size 3.';
                     CaptionClass = Name[3];
                     Editable = "Gradin Size 3Editable";
                 }
                 field("Gradin Size 4"; Rec."Gradin Size 4")
                 {
-                    ToolTip = 'Specifies the Gradin Size 4.';
                     CaptionClass = Name[4];
                     Editable = "Gradin Size 4Editable";
                 }
                 field("Gradin Size 5"; Rec."Gradin Size 5")
                 {
-                    ToolTip = 'Specifies the Gradin Size 5.';
                     CaptionClass = Name[5];
                     Editable = "Gradin Size 5Editable";
                 }
                 field("Gradin Size 6"; Rec."Gradin Size 6")
                 {
-                    ToolTip = 'Specifies the Gradin Size 6.';
                     CaptionClass = Name[6];
                     Editable = "Gradin Size 6Editable";
                 }
                 field("Gradin Size 7"; Rec."Gradin Size 7")
                 {
-                    ToolTip = 'Specifies the Gradin Size 7.';
                     CaptionClass = Name[7];
                     Editable = "Gradin Size 7Editable";
                 }
                 field("Gradin Size 8"; Rec."Gradin Size 8")
                 {
-                    ToolTip = 'Specifies the Gradin Size 8.';
                     CaptionClass = Name[8];
                     Editable = "Gradin Size 8Editable";
                 }
                 field("Gradin Size 9"; Rec."Gradin Size 9")
                 {
-                    ToolTip = 'Specifies the Gradin Size 9.';
                     CaptionClass = Name[9];
                     Editable = "Gradin Size 9Editable";
                 }
                 field("Gradin Size 10"; Rec."Gradin Size 10")
                 {
-                    ToolTip = 'Specifies the Gradin Size 10.';
                     CaptionClass = Name[10];
                     Editable = "Gradin Size 10Editable";
                 }
                 field("Gradin Size 11"; Rec."Gradin Size 11")
                 {
-                    ToolTip = 'Specifies the Gradin Size 11.';
                     CaptionClass = Name[11];
                     Editable = "Gradin Size 11Editable";
                 }
                 field("Gradin Size 12"; Rec."Gradin Size 12")
                 {
-                    ToolTip = 'Specifies the Gradin Size 12.';
                     CaptionClass = Name[12];
                     Editable = "Gradin Size 12Editable";
                 }
                 field("Gradin Size 13"; Rec."Gradin Size 13")
                 {
-                    ToolTip = 'Specifies the Gradin Size 13.';
                     CaptionClass = Name[13];
                     Editable = "Gradin Size 13Editable";
                 }
                 field("Gradin Size 14"; Rec."Gradin Size 14")
                 {
-                    ToolTip = 'Specifies the Gradin Size 14.';
                     CaptionClass = Name[14];
                     Editable = "Gradin Size 14Editable";
                 }
                 field("Gradin Size 15"; Rec."Gradin Size 15")
                 {
-                    ToolTip = 'Specifies the Gradin Size 15.';
                     CaptionClass = Name[15];
                     Editable = "Gradin Size 15Editable";
                 }
                 field("Gradin Size 16"; Rec."Gradin Size 16")
                 {
-                    ToolTip = 'Specifies the Gradin Size 16.';
                     CaptionClass = Name[16];
                     Editable = "Gradin Size 16Editable";
                 }
                 field("Gradin Size 17"; Rec."Gradin Size 17")
                 {
-                    ToolTip = 'Specifies the Gradin Size 17.';
                     CaptionClass = Name[17];
                     Editable = "Gradin Size 17Editable";
                 }
                 field("Gradin Size 18"; Rec."Gradin Size 18")
                 {
-                    ToolTip = 'Specifies the Gradin Size 18.';
                     CaptionClass = Name[18];
                     Editable = "Gradin Size 18Editable";
                 }
                 field("Gradin Size 19"; Rec."Gradin Size 19")
                 {
-                    ToolTip = 'Specifies the Gradin Size 19.';
                     CaptionClass = Name[19];
                     Editable = "Gradin Size 19Editable";
                 }
                 field("Gradin Size 20"; Rec."Gradin Size 20")
                 {
-                    ToolTip = 'Specifies the Gradin Size 20.';
                     CaptionClass = Name[20];
                     Editable = "Gradin Size 20Editable";
                 }

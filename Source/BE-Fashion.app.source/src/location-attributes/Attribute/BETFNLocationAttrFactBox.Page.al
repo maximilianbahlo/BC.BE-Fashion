@@ -32,13 +32,11 @@ page 5079339 "BET FN Location Attr Factbox"
                 field("Attribute Name"; Rec."Attribute Name")
                 {
                     Caption = 'Attribute';
-                    ToolTip = 'Specifies the name of the location attribute.';
                     Visible = not TranslatedValuesVisible;
                 }
                 field(RawValue; Rec.Value)
                 {
                     Caption = 'Value';
-                    ToolTip = 'Specifies the value of the location attribute.';
                     Visible = not TranslatedValuesVisible;
                 }
             }

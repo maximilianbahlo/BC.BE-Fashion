@@ -19,7 +19,7 @@ tableextension 5232677 "BET FN Ship To Address Ext" extends "Ship-to Address"
         {
             DataClassification = CustomerContent;
             Caption = 'Distribution Center';
-
+            ToolTip = 'Specifies the Distribution Center.';
             trigger OnValidate()
             var
                 DestinationCustomer_LT: Record Customer;
@@ -57,12 +57,14 @@ tableextension 5232677 "BET FN Ship To Address Ext" extends "Ship-to Address"
             DataClassification = CustomerContent;
             Caption = 'Source Ship-to-Addr. Cust. No.';
             TableRelation = "Ship-to Address"."Customer No.";
+            ToolTip = 'Specifies the Source Ship-to-Address Customer No.';
         }
         field(5079202; "BET FN Source Ship To Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Source Ship-to Code';
             TableRelation = "Ship-to Address".Code where("Customer No." = field("Customer No."));
+            ToolTip = 'Specifies the Source Ship-to Code.';
         }
         #endregion [customer-structure]
         #region [edi]
@@ -75,6 +77,7 @@ tableextension 5232677 "BET FN Ship To Address Ext" extends "Ship-to Address"
             Caption = 'No. of GLN';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of GLN.';
         }
         #endregion [edi]
     }

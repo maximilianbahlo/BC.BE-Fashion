@@ -44,7 +44,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             InitValue = Retail;
             OptionCaption = 'Whole Sale,Retail';
             OptionMembers = "Whole Sale",Retail;
-
+            ToolTip = 'Specifies the Type.';
             trigger OnValidate()
             var
                 ItemEntry_LT: Record "Item Ledger Entry";
@@ -64,12 +64,14 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = 'Sequence';
+            ToolTip = 'Specifies the Sequence.';
         }
         #region [store-manager]
         field(5079353; "BET FN Store Manager Sequence"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Store Manager Sequence';
+            ToolTip = 'Specifies the Store Manager Sequence.';
         }
         #endregion [store-manager]
         #region [nos]
@@ -78,11 +80,13 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             DataClassification = CustomerContent;
             Caption = 'Replenishment from Location';
             TableRelation = Location;
+            ToolTip = 'Specifies the Location Code where this location is replenished from.';
         }
         field(5079243; "BET FN Sequence For Distrn"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Sequence for distribution';
+            ToolTip = 'Specifies the Sequence for distribution.';
         }
         #endregion [nos]
         field(5079244; "BET FN Ranking Base"; Integer)
@@ -97,22 +101,25 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = 'Ranking';
+            ToolTip = 'Specifies the Ranking.';
         }
         field(5079344; "BET FN Active"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Active';
+            ToolTip = 'Specifies if the location is active.';
         }
         field(5079345; "BET FN Main Warehouse"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Main Warehouse';
+            ToolTip = 'Specifies if the Location is a Main Warehouse.';
         }
         field(5079347; "BET FN Deliver With IN Transt"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Deliver with In-Transit';
-
+            ToolTip = 'Specifies if "Deliver with In-Transit" is used.';
             trigger OnValidate()
             var
                 NoTransitLocation_LT: Record Location;
@@ -177,11 +184,13 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = 'Shop';
+            ToolTip = 'Specifies if the Location is a Shop.';
         }
         field(5079349; "BET FN Direct Shipment"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Direct Shipment';
+            ToolTip = 'Specifies if Direct Shipment is used.';
         }
         #region [nos]
         field(5079350; "BET FN Allocated Transtloc"; Code[10])
@@ -197,11 +206,13 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             Caption = 'Location Price Group';
             TableRelation = "Customer Price Group".Code where("BET FN Currency Code" = filter(= ''),
                                                                "Price Includes VAT" = const(true));
+            ToolTip = 'Specifies the Location Price Group.';
         }
         field(5079352; "BET FN Posting Not Allowed"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Posting not allowed';
+            ToolTip = 'Specifies if Posting is not allowed.';
         }
         field(5079377; "BET FN Replenished Quantity"; Decimal)
         {
@@ -264,11 +275,13 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = 'Check Printjob Exists Whs. Rec.';
+            ToolTip = 'Specifies wether the existance of a printjob is checked if a warehouse receipt ist posted.';
         }
         field(5079397; "BET FN Chk PJ Exist Whse Shpt"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Check Printjob Exists Whs. Shp.';
+            ToolTip = 'Specifies wether the existance of a printjob is checked if a warehouse shipment ist posted.';
         }
         #region [advice]
         field(5079398; "BET FN Advice Def Target Loc"; Code[10])
@@ -276,7 +289,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             DataClassification = CustomerContent;
             Caption = 'Advice Default Target Location';
             TableRelation = Location.Code where("BET FN Advice Location" = const(false));
-
+            ToolTip = 'Specifies the default Target Location for advices.';
             trigger OnValidate()
             var
                 Location_LT: Record Location;
@@ -303,11 +316,13 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Advice Location for Quality Management".';
         }
         field(5079400; "BET FN Advice Location"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Advice Location';
+            ToolTip = 'Specifies the Advice Location.';
         }
         #endregion [advice]
         #region [edi]
@@ -319,6 +334,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             Caption = 'No. of GLNs';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Number of attached GLN.';
         }
         #endregion [edi]
         field(5079402; "BET FN Attached To Company"; Text[30])
@@ -326,7 +342,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             DataClassification = CustomerContent;
             Caption = 'Attached to Company';
             TableRelation = Company;
-
+            ToolTip = 'Specifies the Company where the location is attached to.';
             trigger OnValidate()
             var
                 Company_LT: Record Company;
@@ -356,7 +372,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             AccessByPermission = tabledata "Shipping Agent Services" = R;
             Caption = 'Shipping Agent Code';
             TableRelation = "Shipping Agent";
-
+            ToolTip = 'Specifies the Shipping Agent Code.';
             trigger OnValidate()
             begin
                 if "BET FN Shipping Agent Code" <> xRec."BET FN Shipping Agent Code" then
@@ -368,12 +384,13 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             DataClassification = CustomerContent;
             Caption = 'Shipping Agent Service Code';
             TableRelation = "Shipping Agent Services".Code where("Shipping Agent Code" = field("BET FN Shipping Agent Code"));
+            ToolTip = 'Specifies the Shipping Agent Service Code.';
         }
         field(5079405; "BET FN No Check Unit Cost Nec"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'No Check Unit Cost necessary';
-
+            ToolTip = 'Specifies if a check of the Unit Cost is not necessary, e.g. if you want to post a positive adjustment without unit costs.';
             trigger OnValidate()
             var
                 ConfirmManagement: Codeunit "Confirm Management";
@@ -390,7 +407,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             CaptionClass = '1,1,1';
             Caption = 'Global Dimension 1 Code';
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(1));
-
+            ToolTip = 'Specifies the Global Dimension 1 Code.';
             trigger OnValidate()
             var
                 LocationFunctions_LC: Codeunit "BET FN Location Functions";
@@ -404,7 +421,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             CaptionClass = '1,1,2';
             Caption = 'Global Dimension 2 Code';
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(2));
-
+            ToolTip = 'Specifies the Global Dimension 2 Code.';
             trigger OnValidate()
             var
                 LocationFunctions_LC: Codeunit "BET FN Location Functions";
@@ -416,38 +433,45 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(5138635; "BET FN Allow SalesInv ItemShpt"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Allow Sales Inv. with Item Ship.';
+            ToolTip = 'Specifies if Sales Invoices with Item Shipping are allowed.';
         }
         field(5138636; "BET FN Allow SalesCrM ItemShpt"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Allow Sales Cr. Mem. with Item Ship.';
+            ToolTip = 'Specifies if Sales Credit Memos with Item Shipping are allowed';
         }
         field(5138637; "BET FN Allow PurchInv ItemShpt"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Allow Purch Inv. with Item Ship.';
+            ToolTip = 'Specifies if Purchase Invoices with Item Shipping are allowed';
         }
         field(5138638; "BET FN Allow PurchCrM ItemShpt"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Allow Purch. Cr. Mem. with Item Ship.';
+            ToolTip = 'Specifies if Purchase Credit Memos with Item Shipping are allowed';
         }
         field(5232650; "BET FN Purchase Ret Bin Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Purchase Return Bin Code';
             TableRelation = Bin.Code where("Location Code" = field(Code));
+            ToolTip = 'Specifies the "Purchase Return Bin Code".';
         }
         field(5232651; "BET FN Sales Return Bin Code"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Sales Return Bin Code';
             TableRelation = Bin.Code where("Location Code" = field(Code));
+            ToolTip = 'Specifies the "Sales Return Bin Code".';
         }
         field(5232684; "BET FN Avail Loc Gr Pos Trans"; Code[10])
         {
@@ -466,54 +490,63 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             DataClassification = CustomerContent;
             Caption = 'Availabilty Location Group Production Model';
             TableRelation = "BET FN Location Group";
+            ToolTip = 'Specifies the Location Group that is used to calculate the production output.';
         }
         field(5232687; "BET FN Avail LocGr Prod Ingred"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Availabilty Location Group Production Ingredient';
             TableRelation = "BET FN Location Group";
+            ToolTip = 'Specifies the Location Group that is used to calculate the production input.';
         }
         field(5232688; "BET FN Available Loc Gr Mdl"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Availabilty Location Group Assigned Model';
             TableRelation = "BET FN Location Group";
+            ToolTip = 'Specifies the Location Group that is used to calculate the assembly output.';
         }
         field(5232689; "BET FN Avail Loc Gr Ingred"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Availabilty Location Group Assigned Ingredient';
             TableRelation = "BET FN Location Group";
+            ToolTip = 'Specifies the Location Group that is used to calculate the assembly input.';
         }
         field(5232690; "BET FN Available Loc Gr Purch"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Availabilty Location Group Purchase';
             TableRelation = "BET FN Location Group";
+            ToolTip = 'Specifies the Location Group that is used to calculate the purchase quantities.';
         }
         field(5232691; "BET FN Available Loc Gr Sales"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Availabilty Location Group Sales';
             TableRelation = "BET FN Location Group";
+            ToolTip = 'Specifies the Location Group that is used to calculate the sales quantities.';
         }
         field(5232692; "BET FN Available Loc Gr Invt"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Availabilty Location Group Inventory';
             TableRelation = "BET FN Location Group";
+            ToolTip = 'Specifies the Location Group that is used to calculate the inventory.';
         }
         field(5232693; "BET FN Available Invt Zn Gr"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Availabilty Inventory Zone Group';
             TableRelation = "BET FN Zone Group";
+            ToolTip = 'Specifies the Zone Group that is used to calculate the inventory.';
         }
         field(5232694; "BET FN Allocation Zone Group"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Allocation Zone Group';
             TableRelation = "BET FN Zone Group";
+            ToolTip = 'Specifies the Zone Group to allocate from.';
         }
         #region FN WHS Multipicking 2 Step
         field(5232695; "BET FN 2MP Allowed"; Boolean)
@@ -585,13 +618,14 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer with Invoice/Credit Memo';
+            ToolTip = 'Specifies if innercompany transfers are realized via invoices and credit memos instead of transfer orders.';
         }
         field(5232702; "BET FN Buying From Vendor No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Buy-from Vendor No.';
             TableRelation = Vendor where(Blocked = const(" "));
-
+            ToolTip = 'Specifies the Buy-from Vendor No.';
             trigger OnValidate()
             var
                 InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
@@ -605,7 +639,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             DataClassification = CustomerContent;
             Caption = 'Sell-to Customer No.';
             TableRelation = Customer;
-
+            ToolTip = 'Specifies the Sell-to Customer No.';
             trigger OnValidate()
             var
                 InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
@@ -619,17 +653,20 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             DataClassification = CustomerContent;
             Caption = 'Availability Location Group Sales Order';
             TableRelation = "BET FN Location Group";
+            ToolTip = 'Specifies the Location Group that is used to calculate the sales order quantities.';
         }
         field(5232705; "BET FN Loc Gr Fltr Ut Cst Calc"; Code[10])
         {
             Caption = 'Location Group Filter Unit Cost Calculate';
             DataClassification = CustomerContent;
             TableRelation = "BET FN Location Group";
+            ToolTip = 'Specifies "Loc.Group Filter Unit Cost Calculate".';
         }
         field(5232706; "BET FN Area"; Code[10])
         {
             Caption = 'Area';
             DataClassification = CustomerContent;
+            ToolTip = 'Specifies the Area.';
         }
         field(5232707; "BET FN Area Name"; Text[50])
         {
@@ -637,12 +674,14 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             Caption = 'Area Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Area Name.';
         }
         #region [shadow-stock]
         field(5594090; "BET FN Shadow Location"; Boolean)
         {
             Caption = 'Shadow Location';
             DataClassification = CustomerContent;
+            ToolTip = 'Specifies the Shadow Location.';
         }
         #endregion [shadow-stock]
         field(5594100; "BET FN Location Group Filter"; Code[10])
@@ -655,6 +694,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             Caption = 'Prepayment per Warehouse Shipment';
             DataClassification = CustomerContent;
+            ToolTip = 'Specifies the value of the BET FN Prepayment per Whse. Shpt. field.';
             trigger OnValidate()
             begin
                 if "BET FN Prepay. per Whse. Shpt." then
@@ -666,7 +706,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             Caption = 'Location Category Code';
             TableRelation = "BET FN Location Attr Category";
             DataClassification = CustomerContent;
-
+            ToolTip = 'Specifies the category that the Location belongs to. Location categories also contain any assigned Location attributes.';
             trigger OnValidate()
             var
                 LocationAttributeManagement: Codeunit "BET FN Loc Attr Mgt";
@@ -691,6 +731,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             Caption = 'IC Drop Shipping';
             DataClassification = CustomerContent;
+            ToolTip = 'Specifies that intercompany drop shipment is used with this location.';
             trigger OnValidate()
             var
                 BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";

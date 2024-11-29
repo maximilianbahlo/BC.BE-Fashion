@@ -22,23 +22,19 @@ page 5232709 "BET FN Control Lines IC"
             {
                 field(Company; Rec.Company)
                 {
-                    ToolTip = 'Specifies the Company.';
                 }
                 field("IC Error"; Rec."IC Error")
                 {
-                    ToolTip = 'Specifies No. of IC Errors.';
                     Style = Unfavorable;
                     StyleExpr = true;
                 }
                 field("IC Queue"; Rec."IC Queue")
                 {
-                    ToolTip = 'Specifies No. of IC Queues.';
                     Style = Unfavorable;
                     StyleExpr = true;
                 }
                 field("IC Handled Transactions"; Rec."IC Handled Transactions")
                 {
-                    ToolTip = 'Specifies No. of Handled IC Transactions.';
                 }
             }
         }

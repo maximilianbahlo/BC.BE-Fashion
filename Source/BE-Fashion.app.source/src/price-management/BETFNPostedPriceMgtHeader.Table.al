@@ -19,10 +19,12 @@ table 5079256 "BET FN Posted Price Mgt Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
+            ToolTip = 'Specifies the No.';
         }
         field(2; "Reduction Date"; Date)
         {
             Caption = 'Reduction Date';
+            ToolTip = 'Specifies the Reduction Date.';
         }
         field(4; "No. Series"; Code[20])
         {
@@ -34,10 +36,12 @@ table 5079256 "BET FN Posted Price Mgt Header"
         field(5; Description; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description';
         }
         field(6; "Posting Date"; Date)
         {
             Caption = 'Posting Date';
+            ToolTip = 'Specifies the Posting Date.';
         }
         field(10; "Expected Reduction Amount"; Decimal)
         {
@@ -46,6 +50,7 @@ table 5079256 "BET FN Posted Price Mgt Header"
             Caption = 'Expected Reduction Amount';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Expected Reduction Amount.';
         }
         field(11; "Reduction Amount"; Decimal)
         {
@@ -54,6 +59,7 @@ table 5079256 "BET FN Posted Price Mgt Header"
             Caption = 'Reduction Amount';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Reduction Amount.';
         }
         field(12; "Expected Inventory Sales Value"; Decimal)
         {
@@ -62,6 +68,7 @@ table 5079256 "BET FN Posted Price Mgt Header"
             Caption = 'Inventory Sales Value';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Expected Inventory Sales Value.';
         }
         field(13; "Inventory Sales Value"; Decimal)
         {
@@ -70,6 +77,7 @@ table 5079256 "BET FN Posted Price Mgt Header"
             Caption = 'Gross Sales Amount before Reduction';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the sales value of the inventory.';
         }
         field(15; "Created by User"; Code[50])
         {
@@ -94,6 +102,7 @@ table 5079256 "BET FN Posted Price Mgt Header"
         field(18; "Use Rounded Prices"; Boolean)
         {
             Caption = 'Use Rounded Prices';
+            ToolTip = 'Specifies the value of the Use Rounded Prices field.';
         }
         field(19; "Default Customer Price Group"; Code[10])
         {
@@ -114,6 +123,7 @@ table 5079256 "BET FN Posted Price Mgt Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Price Correction';
+            ToolTip = 'Specifies the price correction.';
         }
         field(5407700; "Source Type"; Integer)
         {
@@ -139,6 +149,7 @@ table 5079256 "BET FN Posted Price Mgt Header"
         {
             Caption = 'Rounded Price Code';
             TableRelation = "BET FN Rounded Prices Header".Code;
+            ToolTip = 'Specifies the value of the Rounded Price Code field.';
         }
     }
 

@@ -16,6 +16,7 @@ table 5079422 "BET FN Email Document Entry"
         {
             Caption = 'Entry No.';
             AutoIncrement = true;
+            ToolTip = 'Specifies the Entry No.';
         }
         field(9; "Source Type Name"; Text[249])
         {
@@ -24,11 +25,13 @@ table 5079422 "BET FN Email Document Entry"
             Caption = 'Source Type Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Source Type Name.';
         }
         field(10; "Source Type"; Integer)
         {
             Caption = 'Source Type';
             Editable = false;
+            ToolTip = 'Specifies the Source Type.';
         }
         field(11; "Entry Type"; Enum "BET FN Email Doc. Entry Type")
         {
@@ -39,15 +42,17 @@ table 5079422 "BET FN Email Document Entry"
         {
             Caption = 'Source SystemId';
             Editable = false;
+            ToolTip = 'Specifies the Source SystemId.';
         }
         field(20; "Error Email Sent"; Boolean)
         {
             Caption = 'Error Email Sent';
+            ToolTip = 'Specifies if an error occured while sending the email.';
         }
         field(21; "Email Sent"; Boolean)
         {
             Caption = 'E-Mail sent';
-
+            ToolTip = 'Specifies if the email was sent.';
             trigger OnValidate()
             begin
                 if "Email Sent" then begin
@@ -62,15 +67,17 @@ table 5079422 "BET FN Email Document Entry"
         field(22; "Email Sent at"; Date)
         {
             Caption = 'Email send date';
+            ToolTip = 'Specifies the email sending date.';
         }
         field(23; "Email Sent time"; Time)
         {
             Caption = 'Email send date';
+            ToolTip = 'Specifies the email sending time.';
         }
         field(24; "Reset Email Send"; Boolean)
         {
             Caption = 'Reset E-Mail sent';
-
+            ToolTip = 'Specifies if "Email Sending" is resetted.';
             trigger OnValidate()
             begin
                 if "Reset Email Send" then begin
@@ -85,14 +92,17 @@ table 5079422 "BET FN Email Document Entry"
         field(25; "Reset Email Send at"; Date)
         {
             Caption = 'E-mail sent reset date';
+            ToolTip = 'Specifies the reset date.';
         }
         field(26; "Reset Email Send time"; Time)
         {
             Caption = 'E-mail sent reset time';
+            ToolTip = 'Specifies the reset time.';
         }
         field(30; "Created Entry Manual"; Boolean)
         {
             Caption = 'Manually created Entry';
+            ToolTip = 'Specifies if the entry was created manually.';
         }
     }
 

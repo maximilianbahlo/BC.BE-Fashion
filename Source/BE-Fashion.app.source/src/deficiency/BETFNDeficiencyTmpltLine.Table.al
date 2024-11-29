@@ -23,12 +23,13 @@ table 5594093 "BET FN Deficiency Tmplt Line"
             Caption = 'Type';
             OptionCaption = 'Headline,Task';
             OptionMembers = Headline,Task;
+            ToolTip = 'Specifies the Type.';
         }
         field(4; "Task No."; Code[10])
         {
             Caption = 'Task No.';
             TableRelation = "BET FN Deficiency Task";
-
+            ToolTip = 'Specifies the Task No.';
             trigger OnValidate()
             var
                 BETFNDeficiencyTask: Record "BET FN Deficiency Task";
@@ -45,6 +46,7 @@ table 5594093 "BET FN Deficiency Tmplt Line"
         field(5; Description; Text[80])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(6; "Base Quantity"; Decimal)
         {
@@ -52,10 +54,12 @@ table 5594093 "BET FN Deficiency Tmplt Line"
             DecimalPlaces = 0 : 5;
             MaxValue = 1;
             MinValue = 0;
+            ToolTip = 'Specifies the Base Quantity.';
         }
         field(7; "Unit Price (LCY)"; Decimal)
         {
             Caption = 'Unit Price (LCY)';
+            ToolTip = 'Specifies the Unit Price (LCY).';
         }
         field(8; Indentation; Integer)
         {
@@ -64,6 +68,7 @@ table 5594093 "BET FN Deficiency Tmplt Line"
         field(9; "Description 2"; Text[80])
         {
             Caption = 'Description 2';
+            ToolTip = 'Specifies the Description 2.';
         }
     }
 

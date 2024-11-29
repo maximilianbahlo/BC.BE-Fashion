@@ -11,12 +11,10 @@ pageextension 5407746 "BET FN Posted Purch Rcpt Ext" extends "Posted Purchase Re
             field("BET FN Amount LCY"; Rec."BET FN Amount LCY")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Amount (LCY).';
             }
             field("BET FN Amount"; Rec."BET FN Amount")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Amount.';
             }
         }
 
@@ -25,7 +23,6 @@ pageextension 5407746 "BET FN Posted Purch Rcpt Ext" extends "Posted Purchase Re
             field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Shipment Method Description.';
             }
         }
     }

@@ -18,15 +18,12 @@ page 5407754 "BET FN EDI Error Codes"
             {
                 field("Error Code"; Rec."Error Code")
                 {
-                    ToolTip = 'Specifies the Error Code.';
                 }
                 field("Message Type"; Rec."Message Type")
                 {
-                    ToolTip = 'Specifies the Message Type.';
                 }
                 field("Error Description"; Rec."Error Description")
                 {
-                    ToolTip = 'Specifies the Error Description.';
                 }
             }
         }

@@ -14,10 +14,12 @@ table 5407593 "BET FN Quality Check Type"
         field(1; "Code"; Code[20])
         {
             Caption = 'Code';
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "No. of Criterias"; Integer)
         {
@@ -27,6 +29,7 @@ table 5407593 "BET FN Quality Check Type"
             Caption = 'No. of Criterias';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Criterias.';
         }
     }
 

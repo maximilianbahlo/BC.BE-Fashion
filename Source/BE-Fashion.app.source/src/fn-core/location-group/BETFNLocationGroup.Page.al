@@ -19,15 +19,12 @@ page 5232546 "BET FN Location Group"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the location group code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the description of the location group.';
                 }
                 field("No. of Locations assigned"; Rec."No. of Locations assigned")
                 {
-                    ToolTip = 'Specifies the number of assigned locations.';
                 }
             }
         }

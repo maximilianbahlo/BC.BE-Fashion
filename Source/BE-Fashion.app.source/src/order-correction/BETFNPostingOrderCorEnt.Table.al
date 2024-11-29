@@ -16,37 +16,44 @@ table 5079263 "BET FN Posting Order Cor Ent"
         field(4; "Posting Date"; Date)
         {
             Caption = 'Posting Date';
+            ToolTip = 'Specifies the Posting Date.';
         }
         field(7; Quantity; Decimal)
         {
             BlankZero = true;
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Quantity.';
         }
         field(10; Type; Enum "BET FN Order Correction Type")
         {
             Caption = 'Type';
+            ToolTip = 'Specifies the Type.';
         }
         field(11; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(12; Colour; Code[35])
         {
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(13; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(14; Size; Code[10])
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(15; "Variant Code"; Code[10])
         {
@@ -71,22 +78,26 @@ table 5079263 "BET FN Posting Order Cor Ent"
         {
             Caption = 'Substitute Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Substitute Item No.';
         }
         field(21; "Substitute Colour"; Code[35])
         {
             Caption = 'Substitute Colour';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Substitute Item No."));
+            ToolTip = 'Specifies the Substitute Colour.';
         }
         field(22; "Substitute Size Run"; Code[10])
         {
             Caption = 'Substitute Size Run';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Substitute Item No."));
+            ToolTip = 'Specifies the Substitute Size Run.';
         }
         field(23; "Substitute Size"; Code[10])
         {
             Caption = 'Substitute Size';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Substitute Size Run"));
+            ToolTip = 'Specifies the Substitute Size.';
         }
         field(25; "Substitute Variant Code"; Code[10])
         {
@@ -125,11 +136,13 @@ table 5079263 "BET FN Posting Order Cor Ent"
         field(42; "Source Document No."; Code[20])
         {
             Caption = 'Document No.';
+            ToolTip = 'Specifies the Source Document No.';
         }
         field(43; "Source Document Line No."; Integer)
         {
             BlankZero = true;
             Caption = 'Line No.';
+            ToolTip = 'Specifies the Source Document Line No.';
         }
         field(44; "Source Document Sub. Line No."; Integer)
         {

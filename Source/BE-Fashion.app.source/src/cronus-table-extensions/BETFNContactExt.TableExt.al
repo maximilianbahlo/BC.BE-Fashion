@@ -11,7 +11,7 @@ tableextension 5407849 "BET FN Contact Ext" extends Contact
     fields
     {
         #region FN CRM
-                field(5079203; "BET FN Salesperson"; Boolean)
+        field(5079203; "BET FN Salesperson"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Salesperson';
@@ -24,6 +24,7 @@ tableextension 5407849 "BET FN Contact Ext" extends Contact
             DataClassification = CustomerContent;
             Caption = 'Customer No.';
             TableRelation = Customer;
+            ToolTip = 'Specifies the customer no..';
         }
         field(5079205; "BET FN Turnover As Customer"; Decimal)
         {
@@ -34,6 +35,7 @@ tableextension 5407849 "BET FN Contact Ext" extends Contact
             Caption = 'Turnover as Customer';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the turnover amount that has been posted on the assigned customer no..';
         }
         field(5079206; "BET FN Salutation Description"; Text[100])
         {
@@ -41,12 +43,14 @@ tableextension 5407849 "BET FN Contact Ext" extends Contact
             Caption = 'Salutation Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the salutation description.';
         }
         field(5079207; "BET FN Regular Branch"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Default Shop';
             TableRelation = Location where("BET FN Shop" = const(true));
+            ToolTip = 'Specifies the default shop of that contact.';
         }
         field(5079210; "BET FN Retail Actions"; Integer)
         {
@@ -54,6 +58,7 @@ tableextension 5407849 "BET FN Contact Ext" extends Contact
             Caption = 'Retail Actions';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the no. of assigned retail actions.';
         }
         #endregion FN CRM
     }

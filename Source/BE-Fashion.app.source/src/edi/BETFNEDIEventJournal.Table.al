@@ -16,6 +16,7 @@ table 5079487 "BET FN EDI Event Journal"
         field(1; "File Name"; Text[2048])
         {
             Caption = 'File Name';
+            ToolTip = 'Specifies the File Name.';
         }
         field(2; "No. Series"; Code[20])
         {
@@ -27,10 +28,12 @@ table 5079487 "BET FN EDI Event Journal"
         field(4; "Event Date"; Date)
         {
             Caption = 'Event Date';
+            ToolTip = 'Specifies the Event Date.';
         }
         field(5; "Event Time"; Time)
         {
             Caption = 'Event Time';
+            ToolTip = 'Specifies the Event Time.';
         }
         field(6; "Has Error"; Boolean)
         {
@@ -41,37 +44,45 @@ table 5079487 "BET FN EDI Event Journal"
             Caption = 'Event Type';
             OptionCaption = 'Import,Export';
             OptionMembers = Import,Export;
+            ToolTip = 'Specifies the Event Type.';
         }
         field(11; "Event No."; Code[20])
         {
             Caption = 'Event No.';
+            ToolTip = 'Specifies the Event No.';
         }
         field(16; "Start Time"; Time)
         {
             Caption = 'Start Time';
+            ToolTip = 'Specifies the Start Time.';
         }
         field(17; "End Time"; Time)
         {
             Caption = 'End Time';
+            ToolTip = 'Specifies the End Time.';
         }
         field(18; "Error Text"; Text[250])
         {
             Caption = 'Error Text';
             Description = '50 --> 250 BEDAV CZ 11.03.16';
+            ToolTip = 'Specifies the Error Text.';
         }
         field(5407700; "Document Type"; Enum "BET FN EDI Ev. Jnl. Doc. Type")
         {
             Caption = 'Document Type';
+            ToolTip = 'Specifies the Document Type.';
         }
         field(5407701; Finished; Boolean)
         {
             Caption = 'Finished';
             Description = 'BEDAV CZ 10.02.16';
+            ToolTip = 'Specifies if the process is finished.';
         }
         field(5407702; "Finished By"; Text[80])
         {
             Caption = 'Finished By';
             Description = 'BEDAV CZ 10.02.16';
+            ToolTip = 'Specifies the user that has finished the process.';
         }
     }
 

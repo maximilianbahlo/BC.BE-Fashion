@@ -29,8 +29,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                     field(ExtDocStatisticBuffer_GTSourceDocType; ExtDocStatisticBuffer_GT."Source Doc. Type")
                     {
                         Caption = 'Doc. Type';
-                        ToolTip = 'Specifies the Doc. Type.';
-
                         trigger OnValidate()
                         begin
                             ExtDocStatisticBuffer_GT."Source Doc. No." := '';
@@ -40,8 +38,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                     field(ExtDocStatisticBuffer_GTSourceDocNo; ExtDocStatisticBuffer_GT."Source Doc. No.")
                     {
                         Caption = 'Doc. No.';
-                        ToolTip = 'Specifies the Doc. No..';
-
                         trigger OnLookup(var Text: Text): Boolean
                         var
                             PurchaseHeader_LT: Record "Purchase Header";
@@ -178,7 +174,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                 ShowCaption = false;
                 field(Leveltext; Rec.Leveltext)
                 {
-                    ToolTip = 'Specifies the Level.';
                 }
                 field(CalculatePercentage2; CalculatePercentage())
                 {
@@ -192,16 +187,13 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                 field(Quantity; Rec.Quantity)
                 {
                     DecimalPlaces = 0 : 2;
-                    ToolTip = 'Specifies the Quantity.';
                 }
                 field(Amount; Rec.Amount)
                 {
-                    ToolTip = 'Specifies the Amount.';
                 }
                 field(AmountInclVAT; Rec."Amount incl. VAT")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Amount incl. VAT.';
                 }
             }
             group(Totals)
@@ -246,7 +238,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                             ShowCaption = false;
                             Style = StandardAccent;
                             StyleExpr = true;
-                            ToolTip = 'Specifies the Item.';
                         }
                         field(ExtDocStatisticBuffer_GTTotalQtyOther; ExtDocStatisticBuffer_GT."Total Qty. other")
                         {
@@ -255,7 +246,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                             Editable = false;
                             ShowCaption = false;
                             StyleExpr = true;
-                            ToolTip = 'Specifies the Other.';
                         }
                         field(ExtDocStatisticBuffer_GTTotalQtyDoc; ExtDocStatisticBuffer_GT."Total Qty. Doc.")
                         {
@@ -265,7 +255,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                             ShowCaption = false;
                             Style = Strong;
                             StyleExpr = true;
-                            ToolTip = 'Specifies the Total Document.';
                         }
                     }
                     group(Amount_Grid)
@@ -277,14 +266,12 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                             ShowCaption = false;
                             Style = StandardAccent;
                             StyleExpr = true;
-                            ToolTip = 'Specifies the Total Amount Item.';
                         }
                         field(ExtDocStatisticBuffer_GTTotalAmtOther; ExtDocStatisticBuffer_GT."Total Amt. other")
                         {
                             Editable = false;
                             ShowCaption = false;
                             StyleExpr = true;
-                            ToolTip = 'Specifies the Total Amount other.';
                         }
                         field(ExtDocStatisticBuffer_GTTotalAmtDoc; ExtDocStatisticBuffer_GT."Total Amt. Doc.")
                         {
@@ -292,7 +279,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                             ShowCaption = false;
                             Style = Strong;
                             StyleExpr = true;
-                            ToolTip = 'Specifies the Total Amount Document.';
                         }
                     }
                     group(Amount_iV_Grid)
@@ -304,14 +290,12 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                             ShowCaption = false;
                             Style = StandardAccent;
                             StyleExpr = true;
-                            ToolTip = 'Specifies the Total Amount incl. VAT Item.';
                         }
                         field(ExtDocStatisticBuffer_GTTotalAmtVATOther; ExtDocStatisticBuffer_GT."Total Amt. VAT other")
                         {
                             Editable = false;
                             ShowCaption = false;
                             StyleExpr = true;
-                            ToolTip = 'Specifies the Total Amount incl. VAT other.';
                         }
                         field(ExtDocStatisticBuffer_GTTotalAmtVATDoc; ExtDocStatisticBuffer_GT."Total Amt. VAT Doc.")
                         {
@@ -319,7 +303,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                             ShowCaption = false;
                             Style = Strong;
                             StyleExpr = true;
-                            ToolTip = 'Specifies the Total Amount incl. VAT Document.';
                         }
                     }
                 }

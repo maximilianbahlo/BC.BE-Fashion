@@ -20,15 +20,12 @@ page 5594084 "BET FN Inventory Val. Levels"
             {
                 field(Level; Rec.Level)
                 {
-                    ToolTip = 'Specifies the Level.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Depreciation; Rec."Depreciation Pctg")
                 {
-                    ToolTip = 'Specifies the Depreciation %.';
                 }
             }
         }

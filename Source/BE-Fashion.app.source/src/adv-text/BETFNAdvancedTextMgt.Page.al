@@ -59,24 +59,18 @@ page 5232638 "BET FN Advanced Text Mgt"
                 FreezeColumn = "Section Type";
                 field("Language Code"; Rec."Language Code")
                 {
-                    ToolTip = 'Specifies the Language Code.';
                 }
                 field("Starting Date"; Rec."Starting Date")
                 {
-                    ToolTip = 'Specifies the Starting Date.';
                 }
                 field("Ending Date"; Rec."Ending Date")
                 {
-                    ToolTip = 'Specifies the Ending Date.';
                 }
                 field("All Language Codes"; Rec."All Language Codes")
                 {
-                    ToolTip = 'Specifies the All Language Codes.';
                 }
                 field("Text Category Code"; Rec."Text Category Code")
                 {
-                    ToolTip = 'Specifies the Text Category Code.';
-
                     trigger OnValidate()
                     begin
                         CurrPage.Update();
@@ -84,94 +78,75 @@ page 5232638 "BET FN Advanced Text Mgt"
                 }
                 field("Text Category Description"; Rec."Text Category Description")
                 {
-                    ToolTip = 'Specifies the Text Category Description.';
                 }
                 field("Opt. Description"; Rec."Opt. Description")
                 {
-                    ToolTip = 'Specifies the Opt. Description.';
                 }
                 field("Section Type"; Rec."Section Type")
                 {
-                    ToolTip = 'Specifies the Section Type.';
                 }
                 field("Sales Quote"; Rec."Sales Quote")
                 {
-                    ToolTip = 'Specifies the Sales Quote.';
                     Visible = Sale_G;
                 }
                 field("Sales Order"; Rec."Sales Order")
                 {
-                    ToolTip = 'Specifies the Sales Order.';
                     Visible = Sale_G;
                 }
                 field("Sales Invoice"; Rec."Sales Invoice")
                 {
-                    ToolTip = 'Specifies the Sales Invoice.';
                     Visible = Sale_G;
                 }
                 field("Sales Credit Memo"; Rec."Sales Credit Memo")
                 {
-                    ToolTip = 'Specifies the Sales Credit Memo.';
                     Visible = Sale_G;
                 }
                 field("Sales Blanket Order"; Rec."Sales Blanket Order")
                 {
-                    ToolTip = 'Specifies the Sales Blanket Order.';
                     Visible = Sale_G;
                 }
                 field("Sales Return Order"; Rec."Sales Return Order")
                 {
-                    ToolTip = 'Specifies the Sales Return Order.';
                     Visible = Sale_G;
                 }
                 field("Prepmt. Sales Invoice"; Rec."Prepmt. Sales Invoice")
                 {
-                    ToolTip = 'Specifies the Prepmt. Sales Invoice.';
                     Visible = Sale_G;
                 }
                 field("Prepmt. Sales Credit Memo"; Rec."Prepmt. Sales Credit Memo")
                 {
-                    ToolTip = 'Specifies the Prepmt. Sales Credit Memo.';
                     Visible = Sale_G;
                 }
                 field("Purchase Quote"; Rec."Purchase Quote")
                 {
-                    ToolTip = 'Specifies the Purchase Quote.';
                     Visible = Purchase_G;
                 }
                 field("Purchase Order"; Rec."Purchase Order")
                 {
-                    ToolTip = 'Specifies the Purchase Order.';
                     Visible = Purchase_G;
                 }
                 field("Purchase Invoice"; Rec."Purchase Invoice")
                 {
-                    ToolTip = 'Specifies the Purchase Invoice.';
                     Visible = Purchase_G;
                 }
                 field("Purchase Credit Memo"; Rec."Purchase Credit Memo")
                 {
-                    ToolTip = 'Specifies the Purchase Credit Memo.';
                     Visible = Purchase_G;
                 }
                 field("Purchase Blanket Order"; Rec."Purchase Blanket Order")
                 {
-                    ToolTip = 'Specifies the Purchase Blanket Order.';
                     Visible = Purchase_G;
                 }
                 field("Purchase Return Order"; Rec."Purchase Return Order")
                 {
-                    ToolTip = 'Specifies the Purchase Return Order.';
                     Visible = Purchase_G;
                 }
                 field("Prepmt. Purchase Invoice"; Rec."Prepmt. Purchase Invoice")
                 {
-                    ToolTip = 'Specifies the Prepmt. Purchase Invoice.';
                     Visible = Purchase_G;
                 }
                 field("Prepmt. Purchase Credit Memo"; Rec."Prepmt. Purchase Credit Memo")
                 {
-                    ToolTip = 'Specifies the Prepmt. Purchase Credit Memo.';
                     Visible = Purchase_G;
                 }
             }

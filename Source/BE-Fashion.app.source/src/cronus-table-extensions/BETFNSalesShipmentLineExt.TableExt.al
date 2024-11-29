@@ -23,12 +23,14 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
             else
             if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN Size Runs Total";
+            ToolTip = 'Specifies the Size Run.';
         }
         field(5079207; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(5079214; "BET FN Statistic Colour Code"; Code[10])
         {
@@ -45,6 +47,7 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
             else
             if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN Colour";
+            ToolTip = 'Specifies the Colour.';
         }
         field(5079217; "BET FN Lot Code"; Code[10])
         {
@@ -75,6 +78,7 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
             if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the value of the EAN Code field.';
         }
         field(5079230; "BET FN Season"; Code[10])
         {
@@ -285,6 +289,7 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
             DataClassification = CustomerContent;
             Caption = 'Qty. to Pack';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specified the quantity that was shipped and has not been returned yet.';
         }
         field(5079382; "BET FN Quantity To Pkg Base"; Decimal)
         {
@@ -382,6 +387,7 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
             DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Editable = false;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(5079402; "BET FN Comment"; Boolean)
         {
@@ -445,6 +451,7 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
         {
             DataClassification = CustomerContent;
             Caption = 'No. 2';
+            ToolTip = 'Specifies the No. 2.';
         }
         field(5079412; "BET FN Warehouse Shipment No"; Code[20])
         {
@@ -465,6 +472,7 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
         {
             DataClassification = CustomerContent;
             Caption = 'Posted Whs. Shipm. No.';
+            ToolTip = 'Specifies the Posted Warehouse Shipment number.';
         }
         field(5079416; "BET FN Posted Whse Shpt Ln No"; Integer)
         {
@@ -516,6 +524,7 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
             Caption = 'Amount (LCY)';
 
             Editable = false;
+            ToolTip = 'Specifies the Amount (LCY).';
         }
         field(5079482; "BET FN Amount"; Decimal)
         {
@@ -524,6 +533,7 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
             AutoFormatType = 1;
             Caption = 'Amount';
             Editable = false;
+            ToolTip = 'Specifies the Amount.';
         }
         #region [intercompany]
         field(5232600; "BET FN Intercompany Source Co"; Text[30])

@@ -22,38 +22,44 @@ table 5079399 "BET FN NOS Correction Factor"
         {
             Caption = 'Division';
             TableRelation = "BET FN Division";
+            ToolTip = 'Specifies the Division.';
         }
         field(2; "Main Waregroup"; Code[10])
         {
             Caption = 'Main Waregroup';
             TableRelation = "BET FN Main Waregroup".Code where(Division = field(Division));
+            ToolTip = 'Specifies the Main Waregroup.';
         }
         field(3; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category".Code where("BET FN Main Waregroup" = field("Main Waregroup"));
+            ToolTip = 'Specifies the Item Category Code.';
         }
         field(4; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(5; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
             Description = 'BEDAV USC 29.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour Code.';
         }
         field(6; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Location Code.';
         }
         field(7; "Starting Date"; Date)
         {
             Caption = 'Starting Date';
-
+            ToolTip = 'Specifies the Starting Date.';
             trigger OnValidate()
             var
                 ReplenishmentMgt_LC: Codeunit "BET FN Replenishment Mgt";
@@ -65,7 +71,7 @@ table 5079399 "BET FN NOS Correction Factor"
         {
             Caption = 'Ending Date';
             NotBlank = true;
-
+            ToolTip = 'Specifies the Ending Date.';
             trigger OnValidate()
             var
                 ReplenishmentMgt_LC: Codeunit "BET FN Replenishment Mgt";
@@ -77,6 +83,7 @@ table 5079399 "BET FN NOS Correction Factor"
         {
             Caption = 'Correction Factor';
             MinValue = 0;
+            ToolTip = 'Specifies the Correction Factor.';
         }
         field(100; "Division Description"; Text[50])
         {
@@ -85,6 +92,7 @@ table 5079399 "BET FN NOS Correction Factor"
             Caption = 'Division Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Division Description.';
         }
         field(101; "Main Waregroup Decription"; Text[50])
         {
@@ -93,6 +101,7 @@ table 5079399 "BET FN NOS Correction Factor"
             Caption = 'Main Waregroup Decription';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Main Waregroup Decription.';
         }
         field(102; "Item Category Description"; Text[100])
         {
@@ -101,6 +110,7 @@ table 5079399 "BET FN NOS Correction Factor"
             Caption = 'Item Category Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Category Description.';
         }
         field(103; "Item Description"; Text[100])
         {
@@ -109,6 +119,7 @@ table 5079399 "BET FN NOS Correction Factor"
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Description.';
         }
         field(104; "Colour Description"; Text[50])
         {
@@ -119,6 +130,7 @@ table 5079399 "BET FN NOS Correction Factor"
             Description = 'BEDAV USC 29.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Description.';
         }
     }
 

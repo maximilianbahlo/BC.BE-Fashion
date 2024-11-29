@@ -28,23 +28,18 @@ page 5079211 "BET FN Lot Card"
                     ShowCaption = false;
                     field("Item No."; Rec."Item No.")
                     {
-                        ToolTip = 'Specifies the Item No.';
                         Editable = false;
                     }
                     field("Lot Code"; Rec."Lot Code")
                     {
-                        ToolTip = 'Specifies the Lot Code.';
                         Editable = false;
                     }
                     field("Lot Description"; Rec."Lot Description")
                     {
-                        ToolTip = 'Specifies the Lot Description.';
                         Editable = false;
                     }
                     field("Size Run Group"; Rec."Size Run Group")
                     {
-                        ToolTip = 'Specifies the Size Run Group.';
-
                         trigger OnValidate()
                         begin
                             if (Rec."Size Run Group" <> '') and (Rec."Size Run Group" <> xRec."Size Run Group") then
@@ -53,8 +48,6 @@ page 5079211 "BET FN Lot Card"
                     }
                     field("Size Run"; Rec."Size Run")
                     {
-                        ToolTip = 'Specifies the Size Run.';
-
                         trigger OnValidate()
                         begin
                             if (Rec."Size Run" <> '') and (Rec."Size Run" <> xRec."Size Run") then
@@ -67,35 +60,28 @@ page 5079211 "BET FN Lot Card"
                     ShowCaption = false;
                     field("Lot Type"; Rec."Lot Type")
                     {
-                        ToolTip = 'Specifies the Lot Type.';
                         Editable = false;
                     }
                     field("No. of Colours"; Rec."No. of Colours")
                     {
-                        ToolTip = 'Specifies the number of Colours.';
                     }
                     field("Total Quantity (Base)"; Rec."Total Quantity (Base)")
                     {
-                        ToolTip = 'Specifies the Total Quantity (Base).';
                     }
                     field("Total Amount"; Rec."Total Amount")
                     {
-                        ToolTip = 'Specifies the Total Amount.';
                         Enabled = false;
                         Visible = false;
                     }
                     field("EAN-Code"; Rec."EAN-Code")
                     {
-                        ToolTip = 'Specifies the EAN Code.';
                         Editable = false;
                     }
                     field("Shop Class Code"; Rec."Shop Class Code")
                     {
-                        ToolTip = 'Specifies the Shop Class Code.';
                     }
                     field("No. of Lots"; Rec."No. of Lots")
                     {
-                        ToolTip = 'Specifies the number of Lots.';
                     }
                 }
             }

@@ -92,7 +92,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN No 2"; Rec."BET FN No 2")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the No. 2.';
                 Visible = false;
             }
             field("BET FN Vendor Item No."; Rec."Vendor Item No.")
@@ -108,7 +107,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN Brand"; Rec."BET FN Brand")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Brand.';
             }
             field("BET FN Item Category Code"; Rec."Item Category Code")
             {
@@ -123,17 +121,14 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN Gross Sales Price LCY"; Rec."BET FN Gross Sales Price LCY")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Gross Sales Price (LCY).';
             }
             field("BET FN Gross Sales Profit Pctg"; Rec."BET FN Gross Sales Profit Pctg")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Gross Sales Profit %.';
             }
             field("BET FN Label Price LCY"; Rec."BET FN Label Price LCY")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Label Price (LCY).';
             }
 
         }
@@ -143,7 +138,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN Lot Code"; Rec."BET FN Lot Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Lot Code.';
                 Visible = false;
 
                 trigger OnValidate()
@@ -154,7 +148,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN Lot Quantity"; Rec."BET FN Lot Quantity")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Lot Quantity.';
                 Visible = false;
 
                 trigger OnValidate()
@@ -165,7 +158,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN Lot Quantity Base"; Rec."BET FN Lot Quantity Base")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Lot Quantity (Base).';
                 Visible = false;
             }
         }
@@ -174,8 +166,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Colour.';
-
                 trigger OnValidate()
                 begin
                     CurrPage.Update();
@@ -184,13 +174,10 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Colour Description.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size Run.';
-
                 trigger OnValidate()
                 begin
                     CurrPage.Update();
@@ -199,8 +186,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size.';
-
                 trigger OnValidate()
                 begin
                     CurrPage.Update();
@@ -209,7 +194,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the EAN Code.';
             }
         }
 
@@ -218,7 +202,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN Quantity To Overship"; Rec."BET FN Quantity To Overship")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Qty. to overship.';
                 Visible = ShowOvershippingFields;
                 Enabled = ShowOvershippingFields;
                 ObsoleteState = Pending;
@@ -228,7 +211,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN Quantity Overshipped"; Rec."BET FN Quantity Overshipped")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the overshipped quantity.';
                 Visible = ShowOvershippingFields;
                 Enabled = ShowOvershippingFields;
                 ObsoleteState = Pending;
@@ -243,32 +225,27 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN Advertised Quantity"; Rec."BET FN Advertised Quantity")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Advertised Quantity.';
                 Visible = false;
             }
 
             field("BET FN Order Season"; Rec."BET FN Order Season")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Order Season.';
                 Visible = false;
             }
             field("BET FN Season"; Rec."BET FN Season")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Season.';
                 Visible = false;
             }
             field("BET FN Sales Zone"; Rec."BET FN Sales Zone")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Sales Zone.';
                 Visible = false;
             }
             field("BET FN Campaign No"; Rec."BET FN Campaign No")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Campaign No.';
                 Visible = false;
             }
 
@@ -281,31 +258,26 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN Vendor Colour Code"; Rec."BET FN Vendor Colour Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Vendor Colour Code.';
                 Enabled = BETFNShowVendorColours;
             }
             field("BET FN Vendor Colour Desc"; Rec."BET FN Vendor Colour Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Vendor Colour Description.';
                 Enabled = BETFNShowVendorColours;
             }
             field("BET FN Label Type"; Rec."BET FN Label Type")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Label Type.';
                 Visible = false;
             }
             field("BET FN Identification Nos Type"; Rec."BET FN Identification Nos Type")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Ident Numbers Type.';
                 Visible = false;
             }
             field("BET FN Component Price LCY"; Rec."BET FN Component Price LCY")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Component Price (LCY).';
                 Visible = false;
             }
             field("BET FN Overhead Rate"; Rec."Overhead Rate")
@@ -318,12 +290,10 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN Canceled"; Rec."BET FN Canceled")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the record is canceled.';
             }
             field("BET FN Cancel Date2"; Rec."BET FN Cancel Date")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Cancel Date.';
                 Visible = false;
                 Editable = false;
                 ObsoleteState = Pending;
@@ -333,7 +303,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN Canceled Quantity2"; Rec."BET FN Canceled Quantity")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the canceled quantity.';
                 BlankZero = true;
                 Visible = false;
                 Editable = false;
@@ -344,7 +313,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN Canceled2"; Rec."BET FN Canceled")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the record is canceled.';
                 Visible = false;
                 Editable = false;
                 ObsoleteState = Pending;
@@ -354,19 +322,16 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN Cancel Date"; Rec."BET FN Cancel Date")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Cancel Date.';
                 Visible = false;
             }
             field("BET FN Canceled Quantity"; Rec."BET FN Canceled Quantity")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the canceled quantity.';
                 Visible = false;
             }
             field("BET FN Cancel Reason Code"; Rec."BET FN Cancel Reason Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Cancel Reason Code.';
                 Visible = false;
             }
         }
@@ -378,7 +343,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN Shipment Date Ex Work"; Rec."BET FN Shipment Date Ex Work")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the "Shipment Date Ex Work".';
             }
         }
 
@@ -387,7 +351,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             field("BET FN Component Providing D"; Rec."BET FN Component Providing D")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Component Providing Date.';
                 Editable = false;
             }
         }

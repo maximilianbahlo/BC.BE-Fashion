@@ -115,6 +115,7 @@ tableextension 5232673 "BET FN Transfer Receipt Ln Ext" extends "Transfer Receip
         {
             DataClassification = CustomerContent;
             Caption = 'Item No. 2';
+            ToolTip = 'Specifies the Item No. 2.';
         }
         field(5232651; "BET FN Colour Description"; Text[50])
         {

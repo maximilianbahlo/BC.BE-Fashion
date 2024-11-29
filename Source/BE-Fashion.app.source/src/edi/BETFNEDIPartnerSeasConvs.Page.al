@@ -23,15 +23,12 @@ page 5407774 "BET FN EDI Partner Seas Convs"
                 ShowCaption = false;
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ToolTip = 'Specifies the EDI Partner Code.';
                 }
                 field("Season Code (int.)"; Rec."Season Code (int.)")
                 {
-                    ToolTip = 'Specifies the Season Code (internal).';
                 }
                 field("EDI Partner Season Code"; Rec."EDI Partner Season Code")
                 {
-                    ToolTip = 'Specifies the EDI Partner Season Code.';
                 }
             }
         }

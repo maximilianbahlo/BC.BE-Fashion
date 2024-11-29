@@ -37,6 +37,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
         {
             Caption = 'Description';
             Description = 'beterna FD 21.06.17 Length 30->80';
+            ToolTip = 'Specifies the Description.';
         }
         field(5; "Line Type"; Option)
         {
@@ -48,6 +49,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
         field(6; "Admeasurement Code"; Code[10])
         {
             Caption = 'Admeasurement Code';
+            ToolTip = 'Specifies the Admeasurement Code.';
         }
         field(7; "Document No."; Code[20])
         {
@@ -71,11 +73,12 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
             BlankZero = true;
             Caption = 'Default Value';
             DecimalPlaces = 2 : 2;
+            ToolTip = 'Specifies the Default Value.';
         }
         field(101; "1"; Code[20])
         {
             Caption = '1';
-
+            ToolTip = 'Specifies the 1.';
             trigger OnValidate()
             begin
                 FormatField(101);
@@ -85,7 +88,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
         field(102; "2"; Code[20])
         {
             Caption = '2';
-
+            ToolTip = 'Specifies the 2.';
             trigger OnValidate()
             begin
                 FormatField(102);
@@ -95,7 +98,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
         field(103; "3"; Code[20])
         {
             Caption = '3';
-
+            ToolTip = 'Specifies the 3.';
             trigger OnValidate()
             begin
                 FormatField(103);
@@ -105,7 +108,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
         field(104; "4"; Code[20])
         {
             Caption = '4';
-
+            ToolTip = 'Specifies the 4.';
             trigger OnValidate()
             begin
                 FormatField(104);
@@ -115,7 +118,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
         field(105; "5"; Code[20])
         {
             Caption = '5';
-
+            ToolTip = 'Specifies the 5.';
             trigger OnValidate()
             begin
                 FormatField(105);
@@ -125,7 +128,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
         field(106; "6"; Code[20])
         {
             Caption = '6';
-
+            ToolTip = 'Specifies the 6.';
             trigger OnValidate()
             begin
                 FormatField(106);
@@ -135,7 +138,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
         field(107; "7"; Code[20])
         {
             Caption = '7';
-
+            ToolTip = 'Specifies the 7.';
             trigger OnValidate()
             begin
                 FormatField(107);
@@ -145,7 +148,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
         field(108; "8"; Code[20])
         {
             Caption = '8';
-
+            ToolTip = 'Specifies the 8.';
             trigger OnValidate()
             begin
                 FormatField(108);
@@ -155,7 +158,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
         field(109; "9"; Code[20])
         {
             Caption = '9';
-
+            ToolTip = 'Specifies the 9.';
             trigger OnValidate()
             begin
                 FormatField(109);
@@ -165,7 +168,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
         field(110; "10"; Code[20])
         {
             Caption = '10';
-
+            ToolTip = 'Specifies the 10.';
             trigger OnValidate()
             begin
                 FormatField(110);
@@ -277,13 +280,14 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
         field(121; Tolerance; Decimal)
         {
             Caption = 'Tolerance';
+            ToolTip = 'Specifies the Tolerance.';
         }
         field(201; "Difference 1"; Decimal)
         {
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
-
+            ToolTip = 'Specifies the Difference 1.';
             trigger OnValidate()
             begin
                 FormatField(101);
@@ -294,7 +298,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
-
+            ToolTip = 'Specifies the Difference 2.';
             trigger OnValidate()
             begin
                 FormatField(102);
@@ -305,7 +309,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
-
+            ToolTip = 'Specifies the Difference 3.';
             trigger OnValidate()
             begin
                 FormatField(103);
@@ -316,7 +320,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
-
+            ToolTip = 'Specifies the Difference 4.';
             trigger OnValidate()
             begin
                 FormatField(104);
@@ -327,7 +331,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
-
+            ToolTip = 'Specifies the Difference 5.';
             trigger OnValidate()
             begin
                 FormatField(105);
@@ -338,7 +342,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
-
+            ToolTip = 'Specifies the Difference 6.';
             trigger OnValidate()
             begin
                 FormatField(106);
@@ -349,7 +353,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
-
+            ToolTip = 'Specifies the Difference 7.';
             trigger OnValidate()
             begin
                 FormatField(107);
@@ -360,7 +364,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
-
+            ToolTip = 'Specifies the Difference 8.';
             trigger OnValidate()
             begin
                 FormatField(108);
@@ -371,7 +375,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
-
+            ToolTip = 'Specifies the Difference 9.';
             trigger OnValidate()
             begin
                 FormatField(109);
@@ -382,7 +386,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
             BlankZero = true;
             Caption = 'Difference';
             DecimalPlaces = 1 : 1;
-
+            ToolTip = 'Specifies the Difference 10.';
             trigger OnValidate()
             begin
                 FormatField(110);
@@ -512,6 +516,7 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
         field(12; Hinweis; Text[250])
         {
             Caption = 'Hint';
+            ToolTip = 'Specifies the Notice.';
         }
     }
 

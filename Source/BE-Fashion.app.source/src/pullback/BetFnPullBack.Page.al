@@ -17,8 +17,6 @@ page 5594100 "BET FN Pull Back"
                 field(No; Rec."No.")
                 {
                     Importance = Promoted;
-                    ToolTip = 'Specifies the No.';
-
                     trigger OnAssistEdit()
                     begin
                         if Rec.AssistEdit(xRec) then
@@ -27,16 +25,13 @@ page 5594100 "BET FN Pull Back"
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Document Type"; Rec."Document Type")
                 {
-                    ToolTip = 'Specifies the Document Type.';
                 }
                 field(PullBackToLocation; Rec."Pull Back to Location")
                 {
                     ShowMandatory = true;
-                    ToolTip = 'Specifies the Pull Back to Location.';
                     Enabled = Rec."Document Type" = Rec."Document Type"::"Pull back-to Location";
                     trigger OnValidate()
                     begin
@@ -46,43 +41,35 @@ page 5594100 "BET FN Pull Back"
                 field(PullBackToLocationName; Rec."Pull Back to Location Name")
                 {
                     Importance = Promoted;
-                    ToolTip = 'Specifies the Pull Back to Location Name.';
                     Enabled = Rec."Document Type" = Rec."Document Type"::"Pull back-to Location";
                 }
                 field(PullBackToVendorNo; Rec."Pullback to Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                     Enabled = Rec."Document Type" = Rec."Document Type"::"Pull back-to Vendor";
                 }
                 field(PullBackToVendorName; Rec."Pullback to Vendor Name")
                 {
-                    ToolTip = 'Specifies the Vendor Name.';
                     Enabled = Rec."Document Type" = Rec."Document Type"::"Pull back-to Vendor";
                 }
                 field(ReturnReasonCode; Rec."Return Reason Code")
                 {
                     ShowMandatory = true;
-                    ToolTip = 'Specifies the Return Reason Code.';
                 }
                 field(ReturnReasonDescription; Rec."Return Reason Description")
                 {
                     Editable = false;
                     Importance = Promoted;
-                    ToolTip = 'Specifies the Return Reason Description.';
                 }
                 field(PurchaserCode; Rec."Purchaser Code")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Purchaser Code.';
                 }
                 field(Startdate; Rec.Startdate)
                 {
-                    ToolTip = 'Specifies the Start date.';
                     ShowMandatory = true;
                 }
                 field(Enddate; Rec.Enddate)
                 {
-                    ToolTip = 'Specifies the End date.';
                     ShowMandatory = true;
                 }
                 field(AllSizes; Rec."All Sizes")
@@ -93,44 +80,36 @@ page 5594100 "BET FN Pull Back"
                     ObsoleteState = Pending;
 
                     Importance = Additional;
-                    ToolTip = 'Specifies the All Sizes send back.';
                 }
                 field(ScanAllowOnlyThisItems; Rec."Scan allow only this Items")
                 {
-                    ToolTip = 'Specifies the Scan allow only this Items.';
                 }
                 field("Allow partly posting"; Rec."Allow partly posting")
                 {
-                    ToolTip = 'Specifies if the scan is allowed to post the document multiple times.';
                     Editable = not (Rec.Status = Rec.Status::Scan) or not (Rec.Status = Rec.Status::Finished);
                 }
                 field(NoOfFromLocations; Rec."No. of From Locations")
                 {
-                    ToolTip = 'Specifies the No. of From Locations.';
                 }
                 field(NoOfItemColours; Rec."No. of Item Colours")
                 {
-                    ToolTip = 'Specifies the No. of Item Colours.';
                 }
                 field(TotalInventory; Rec."Total Inventory")
                 {
                     BlankZero = true;
                     Style = Strong;
                     StyleExpr = true;
-                    ToolTip = 'Specifies the Total Inventory.';
                 }
                 field(Status; Rec.Status)
                 {
                     Editable = false;
                     Importance = Promoted;
-                    ToolTip = 'Specifies the Status.';
                 }
             }
             group(Information)
             {
                 field(CreatedDate; Rec."Created Date")
                 {
-                    ToolTip = 'Specifies the Created Date.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -139,7 +118,6 @@ page 5594100 "BET FN Pull Back"
                 }
                 field(CreatedTime; Rec."Created Time")
                 {
-                    ToolTip = 'Specifies the Created Time.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -149,7 +127,6 @@ page 5594100 "BET FN Pull Back"
                 field(CreatedByUser; Rec."Created by user")
                 {
                     Importance = Promoted;
-                    ToolTip = 'Specifies the Created by user.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -159,27 +136,22 @@ page 5594100 "BET FN Pull Back"
                 field(ItemColourFiltertext; Rec."Item Colour Filtertext")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Item Colour Filtertext.';
                 }
                 field(LocationFiltertext; Rec."Location Filtertext")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Location Filtertext.';
                 }
                 field(LocationgroupFilter; Rec."Locationgroup Filter")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Locationgroup Filter.';
                 }
                 field(UpdateSKUPerLocationDate; Rec."Update SKU per Location Date")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Update SKU per Location Date.';
                 }
                 field(UpdateSKUPerLocationTime; Rec."Update SKU per Location Time")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Update SKU per Location Time.';
                 }
             }
             group(ItemsAndLocations)

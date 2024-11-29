@@ -24,80 +24,66 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 ShowCaption = false;
                 field("Line Type"; Rec."Line Type")
                 {
-                    ToolTip = 'Specifies the Line Type.';
                     Editable = false;
                     Visible = false;
                 }
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = NoEmphasize;
                 }
                 field("Sell-to Customer No."; Rec."Sell-to Customer No.")
                 {
-                    ToolTip = 'Specifies the Sell-to Customer No.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = SelltoCustomerNoEmphasize;
                 }
                 field("Sell-to Name"; Rec."Sell-to Name")
                 {
-                    ToolTip = 'Specifies the Sell-to Name.';
                     Visible = SelltoNameVisible;
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = DescriptionEmphasize;
                 }
                 field("Ship-to Code"; Rec."Ship-to Code")
                 {
-                    ToolTip = 'Specifies the Ship-to Code.';
                     Editable = false;
                 }
                 field("Logistic Special Handling"; Rec."Logistic Special Handling")
                 {
-                    ToolTip = 'Specifies the Logistic Special Handling.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Allocation Comment"; Rec."Allocation Comment")
                 {
-                    ToolTip = 'Specifies the Allocation Comment.';
                     Visible = false;
                 }
                 field("Shipping Agent"; Rec."Shipping Agent")
                 {
-                    ToolTip = 'Specifies the Shipping Agent.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Shipping Agent Name"; Rec."Shipping Agent Name")
                 {
-                    ToolTip = 'Specifies the Shipping Agent Name.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Shipping Advice"; Rec."Shipping Advice")
                 {
-                    ToolTip = 'Specifies the Shipping Advice.';
                     Editable = false;
                     Visible = false;
                 }
                 field(Priority; Rec.Priority)
                 {
-                    ToolTip = 'Specifies the Priority.';
                     BlankZero = true;
                     Editable = false;
                 }
                 field("Block Allocation"; Rec."Block Allocation")
                 {
-                    ToolTip = 'Specifies the Block Allocation.';
-
                     trigger OnValidate()
                     begin
                         BlockAllocationOnAfterValidate();
@@ -105,38 +91,31 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 }
                 field("Blocking Code"; Rec."Blocking Code")
                 {
-                    ToolTip = 'Specifies the Blocking Code.';
                 }
                 field("Blocking Code Description"; Rec."Blocking Code Description")
                 {
-                    ToolTip = 'Specifies the Blocking Code Description.';
                 }
                 field("Order Date"; Rec."Order Date")
                 {
-                    ToolTip = 'Specifies the Order Date.';
                     Editable = false;
                 }
                 field("Shipment Date"; Rec."Shipment Date")
                 {
-                    ToolTip = 'Specifies the Shipment Date.';
                     Editable = false;
                 }
                 field("Fixed Shipment Date"; Rec."Fixed Shipment Date")
                 {
-                    ToolTip = 'Specifies the Fixed Shipment Date.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Outstanding Quantity"; Rec."Outstanding Quantity")
                 {
-                    ToolTip = 'Specifies the Outstanding Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                 }
                 field("Outstanding Amount (LCY)"; Rec."Outstanding Amount (LCY)")
                 {
-                    ToolTip = 'Specifies the Outstanding Amount (LCY).';
                     BlankZero = true;
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -145,7 +124,6 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 }
                 field("Max. Shipment Quantity"; Rec."Max. Shipment Quantity")
                 {
-                    ToolTip = 'Specifies the Max. Shipment Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -153,7 +131,6 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 }
                 field("Max. Shipment Amount (LCY)"; Rec."Max. Shipment Amount (LCY)")
                 {
-                    ToolTip = 'Specifies the Max. Shipment Amount (LCY).';
                     BlankZero = true;
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -163,19 +140,16 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 }
                 field(Allocated; Rec.Allocated)
                 {
-                    ToolTip = 'Specifies the Allocated.';
                     Editable = false;
                 }
                 field("Allocable Quantity"; Rec."Allocable Quantity")
                 {
-                    ToolTip = 'Specifies the Allocable Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
                 field("Allocable Amount (LCY)"; Rec."Allocable Amount (LCY)")
                 {
-                    ToolTip = 'Specifies the Allocable Amount (LCY).';
                     BlankZero = true;
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -188,26 +162,22 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 }
                 field("Not complete Allocated"; Rec."Not complete Allocated")
                 {
-                    ToolTip = 'Specifies the Not complete Allocated.';
                     Editable = false;
                 }
                 field("Not Allocable Quantity"; Rec."Not Allocable Quantity")
                 {
-                    ToolTip = 'Specifies the Not Allocable Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
                 field("Not Allocable Amount (LCY)"; Rec."Not Allocable Amount (LCY)")
                 {
-                    ToolTip = 'Specifies the Not Allocable Amount (LCY).';
                     BlankZero = true;
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                 }
                 field("Whs. Shipment created"; Rec."Whs. Shipment created")
                 {
-                    ToolTip = 'Specifies the Whs. Shipment created.';
                     Editable = false;
                 }
             }

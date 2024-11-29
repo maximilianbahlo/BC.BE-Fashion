@@ -39,7 +39,6 @@ page 5407596 "BET FN Store S. Return Order"
                 }
                 field("BET FN Return Type"; Rec."BET FN Return Type")
                 {
-                    ToolTip = 'Specifies the type of the return order.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {

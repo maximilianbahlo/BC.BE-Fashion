@@ -35,24 +35,19 @@ page 5407573 "BET FN Mob Return Order Sub"
                 }
                 field("BET FN No 2"; Rec."BET FN No 2")
                 {
-                    ToolTip = 'Specifies the No. 2.';
                     Visible = false;
                 }
                 field("BET FN Colour"; Rec."BET FN Colour")
                 {
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("BET FN Colour Description"; Rec."BET FN Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("BET FN Size Run"; Rec."BET FN Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field("BET FN Size"; Rec."BET FN Size")
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field(Quantity; Rec.Quantity)
                 {
@@ -64,7 +59,6 @@ page 5407573 "BET FN Mob Return Order Sub"
                 }
                 field("BET FN Cancel Reason Code"; Rec."BET FN Cancel Reason Code")
                 {
-                    ToolTip = 'Specifies the Cancel Reason Code.';
                     Visible = false;
                 }
                 field("Return Qty. to Ship"; Rec."Return Qty. to Ship")
@@ -82,7 +76,6 @@ page 5407573 "BET FN Mob Return Order Sub"
                 }
                 field("BET FN EAN Code"; Rec."BET FN EAN Code")
                 {
-                    ToolTip = 'Specifies the EAN Code.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {

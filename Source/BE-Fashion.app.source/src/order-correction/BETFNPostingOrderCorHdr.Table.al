@@ -14,18 +14,22 @@ table 5079308 "BET FN Posting Order Cor Hdr"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
+            ToolTip = 'Specifies the No.';
         }
         field(2; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "Processing Date"; Date)
         {
             Caption = 'Processing Date';
+            ToolTip = 'Specifies the Processing Date.';
         }
         field(4; "Posting Date"; Date)
         {
             Caption = 'Posting Date';
+            ToolTip = 'Specifies the Posting Date.';
         }
         field(5; "No. Series"; Code[20])
         {
@@ -41,30 +45,36 @@ table 5079308 "BET FN Posting Order Cor Hdr"
         {
             Caption = 'Cancel Reason Code';
             TableRelation = "BET FN Cancel Reason";
+            ToolTip = 'Specifies the Cancel Reason Code.';
         }
         field(8; "Order Season"; Code[10])
         {
             Caption = 'Order Season';
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Order Season.';
         }
         field(10; Type; Enum "BET FN Order Correction Type")
         {
             Caption = 'Type';
+            ToolTip = 'Specifies the Type.';
         }
         field(11; "Order Type (variable)"; Code[10])
         {
             Caption = 'Order Type (variable)';
             TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
+            ToolTip = 'Specifies the Order Type (variable).';
         }
         field(12; "From Order No."; Code[20])
         {
             Caption = 'From Order No.';
             TableRelation = "Sales Header"."No." where("Document Type" = const(Order));
+            ToolTip = 'Specifies the From Order No.';
         }
         field(13; "To Order No."; Code[20])
         {
             Caption = 'To Order No.';
             TableRelation = "Sales Header"."No." where("Document Type" = const(Order));
+            ToolTip = 'Specifies the To Order No.';
         }
         field(15; "Customer Filter"; Code[100])
         {
@@ -73,14 +83,17 @@ table 5079308 "BET FN Posting Order Cor Hdr"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Customer Filter.';
         }
         field(16; "Shipment Date Filter"; Text[30])
         {
             Caption = 'Shipment Date Filter';
+            ToolTip = 'Specifies the Shipment Date Filter.';
         }
         field(19; "New Shipment Date"; Date)
         {
             Caption = 'New Shipment Date';
+            ToolTip = 'Specifies the New Shipment Date.';
         }
         field(20; "Correction Document No."; Code[20])
         {
@@ -102,11 +115,13 @@ table 5079308 "BET FN Posting Order Cor Hdr"
         field(40; "Location Filter"; Code[10])
         {
             Caption = 'Location Filter';
+            ToolTip = 'Specifies the Location Filter.';
         }
         field(41; "Agent Filter"; Text[250])
         {
             Caption = 'Agent Filter';
             TableRelation = "BET FN Agent";
+            ToolTip = 'Specifies the Agent Filter.';
         }
         field(45; "Process Sales Orders"; Boolean)
         {
@@ -134,7 +149,7 @@ table 5079308 "BET FN Posting Order Cor Hdr"
         {
             Caption = 'By Substitute Save Price/Disc';
             Description = 'BEDAV SF 22.02.16';
-
+            ToolTip = 'Specifies the By Substitute Save Price/Disc.';
             trigger OnValidate()
             begin
                 TestField(Type, Type::Substitute);

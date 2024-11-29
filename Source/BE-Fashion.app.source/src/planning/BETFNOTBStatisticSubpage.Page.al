@@ -22,7 +22,6 @@ page 5138635 "BET FN OTB Statistic Subpage"
                 ShowCaption = false;
                 field(LevelControl1; Rec.Level1)
                 {
-                    ToolTip = 'Specifies the LevelControl1.';
                     CaptionClass = LevelCaption_G[1];
                     Visible = LevelControl1Visible_G;
 
@@ -36,7 +35,6 @@ page 5138635 "BET FN OTB Statistic Subpage"
                 }
                 field(LevelControl2; Rec.Level2)
                 {
-                    ToolTip = 'Specifies the LevelControl2.';
                     CaptionClass = LevelCaption_G[2];
                     Visible = LevelControl2Visible_G;
 
@@ -50,7 +48,6 @@ page 5138635 "BET FN OTB Statistic Subpage"
                 }
                 field(LevelControl3; Rec.Level3)
                 {
-                    ToolTip = 'Specifies the LevelControl3.';
                     CaptionClass = LevelCaption_G[3];
                     Visible = LevelControl3Visible_G;
 
@@ -64,7 +61,6 @@ page 5138635 "BET FN OTB Statistic Subpage"
                 }
                 field(LevelControl4; Rec.Level4)
                 {
-                    ToolTip = 'Specifies the LevelControl4.';
                     CaptionClass = LevelCaption_G[4];
                     Visible = LevelControl4Visible_G;
 
@@ -78,19 +74,16 @@ page 5138635 "BET FN OTB Statistic Subpage"
                 }
                 field("Limit Plan Purchase"; Rec."Limit Plan Purchase")
                 {
-                    ToolTip = 'Specifies the Limit Plan Purchase.';
                     Caption = 'Limit Plan\Purchase';
                     DecimalPlaces = 0 : 0;
                 }
                 field("Limit Act. Purchase"; Rec."Limit Act. Purchase")
                 {
-                    ToolTip = 'Specifies the Limit Act. Purchase.';
                     Caption = 'Limit Actual\Purchase';
                     DecimalPlaces = 0 : 0;
                 }
                 field("This Order Purchase"; Rec."This Order Purchase")
                 {
-                    ToolTip = 'Specifies the This Order Purchase.';
                     Caption = 'This Order\Purchase';
                     DecimalPlaces = 0 : 0;
                     Style = Unfavorable;
@@ -98,7 +91,6 @@ page 5138635 "BET FN OTB Statistic Subpage"
                 }
                 field("Limit Rest Purchase"; Rec."Limit Rest Purchase")
                 {
-                    ToolTip = 'Specifies the Limit Rest Purchase.';
                     Caption = 'Limit Rest\Purchase';
                     DecimalPlaces = 0 : 0;
                     Style = Strong;
@@ -106,21 +98,18 @@ page 5138635 "BET FN OTB Statistic Subpage"
                 }
                 field("Limit Plan Quantity"; Rec."Limit Plan Quantity")
                 {
-                    ToolTip = 'Specifies the Limit Plan Quantity.';
                     Caption = 'Limit Plan\Quantity';
                     DecimalPlaces = 0 : 0;
                     Visible = false;
                 }
                 field("Limit Act. Quantity"; Rec."Limit Act. Quantity")
                 {
-                    ToolTip = 'Specifies the Limit Act. Quantity.';
                     Caption = 'Limit Actual\Quantity';
                     DecimalPlaces = 0 : 0;
                     Visible = false;
                 }
                 field("This Order Quantity"; Rec."This Order Quantity")
                 {
-                    ToolTip = 'Specifies the This Order Quantity.';
                     Caption = 'This Order\Quantity';
                     DecimalPlaces = 0 : 0;
                     StyleExpr = ThisOrderQuantityAttention_G;
@@ -128,7 +117,6 @@ page 5138635 "BET FN OTB Statistic Subpage"
                 }
                 field("Limit Rest Quantity"; Rec."Limit Rest Quantity")
                 {
-                    ToolTip = 'Specifies the Limit Rest Quantity.';
                     Caption = 'Limit Rest\Quantity';
                     DecimalPlaces = 0 : 0;
                     Style = Strong;
@@ -137,21 +125,18 @@ page 5138635 "BET FN OTB Statistic Subpage"
                 }
                 field("Limit Plan Sale"; Rec."Limit Plan Sale")
                 {
-                    ToolTip = 'Specifies the Limit Plan Sale.';
                     Caption = 'Limit Plan\Sale Value';
                     DecimalPlaces = 0 : 0;
                     Visible = false;
                 }
                 field("Limit Act. Sale"; Rec."Limit Act. Sale")
                 {
-                    ToolTip = 'Specifies the Limit Act. Sale.';
                     Caption = 'Limit Actual Sale Value';
                     DecimalPlaces = 0 : 0;
                     Visible = false;
                 }
                 field("This Order Sale"; Rec."This Order Sale")
                 {
-                    ToolTip = 'Specifies the This Order Sale.';
                     Caption = 'This Order\Sale Value';
                     DecimalPlaces = 0 : 0;
                     Style = Strong;
@@ -160,7 +145,6 @@ page 5138635 "BET FN OTB Statistic Subpage"
                 }
                 field("Limit Rest Sale"; Rec."Limit Rest Sale")
                 {
-                    ToolTip = 'Specifies the Limit Rest Sale.';
                     Caption = 'Limit Rest\Sale Value';
                     DecimalPlaces = 0 : 0;
                     Style = Strong;
@@ -169,28 +153,24 @@ page 5138635 "BET FN OTB Statistic Subpage"
                 }
                 field("Limit Plan Calc."; Rec."Limit Plan Calc.")
                 {
-                    ToolTip = 'Specifies the Limit Plan Calc.';
                     Caption = 'Limit Plan\Calculation';
                     DecimalPlaces = 1 : 1;
                     Visible = false;
                 }
                 field("Limit Act. Calc."; Rec."Limit Act. Calc.")
                 {
-                    ToolTip = 'Specifies the Limit Act. Calc.';
                     Caption = 'Limit Actual\Calculation';
                     DecimalPlaces = 1 : 1;
                     Visible = false;
                 }
                 field("This Order Calc."; Rec."This Order Calc.")
                 {
-                    ToolTip = 'Specifies the This Order Calc.';
                     Caption = 'This Order\Calculation';
                     DecimalPlaces = 1 : 1;
                     Visible = false;
                 }
                 field("Limit Rest Calc."; Rec."Limit Rest Calc.")
                 {
-                    ToolTip = 'Specifies the Limit Rest Calc.';
                     Caption = 'Limit Rest\Calculation';
                     DecimalPlaces = 1 : 1;
                     Visible = false;

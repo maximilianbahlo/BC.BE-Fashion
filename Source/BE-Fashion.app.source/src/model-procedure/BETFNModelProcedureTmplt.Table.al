@@ -16,10 +16,12 @@ table 5138675 "BET FN Model Procedure Tmplt"
         field(1; "Code"; Code[10])
         {
             Caption = 'Code';
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(4; "Process Chain Type"; Option)
         {
@@ -28,6 +30,7 @@ table 5138675 "BET FN Model Procedure Tmplt"
             InitValue = Shipment;
             OptionCaption = 'PDM,Shipment';
             OptionMembers = PDM,Shipment;
+            ToolTip = 'Specifies the Process Chain Type.';
         }
     }
 

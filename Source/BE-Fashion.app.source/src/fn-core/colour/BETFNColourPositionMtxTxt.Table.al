@@ -38,6 +38,7 @@ table 5138674 "BET FN Colour Position Mtx Txt"
         field(5; Description; Text[250])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
     }
 

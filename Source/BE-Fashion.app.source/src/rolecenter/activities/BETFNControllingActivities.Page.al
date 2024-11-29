@@ -21,13 +21,11 @@ page 5232612 "BET FN Controlling Activities"
                 Caption = 'Purchase';
                 field("Open Purchase Orders"; Rec."Open Purchase Orders")
                 {
-                    ToolTip = 'Specifies the value of the Open Purchase Orders field.';
                     ApplicationArea = All;
                     DrillDownPageId = "Purchase Order List";
                 }
                 field("Released Purchase Orders"; Rec."Released Purchase Orders")
                 {
-                    ToolTip = 'Specifies the value of the Released Purchase Orders field.';
                     ApplicationArea = All;
                     DrillDownPageId = "Purchase Order List";
                 }

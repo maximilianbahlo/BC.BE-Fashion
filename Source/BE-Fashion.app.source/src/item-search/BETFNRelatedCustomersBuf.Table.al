@@ -15,11 +15,13 @@ table 5407521 "BET FN Related Customers Buf"
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(2; "Customer No."; Code[20])
         {
             Caption = 'Customer No.';
             TableRelation = Customer;
+            ToolTip = 'Specifies the Customer No.';
         }
         field(3; "Customer Name"; Text[100])
         {
@@ -28,15 +30,18 @@ table 5407521 "BET FN Related Customers Buf"
             Caption = 'Customer Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Customer Name.';
         }
         field(4; "Outstanding Quantity"; Decimal)
         {
             Caption = 'Outstanding Quantity';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Outstanding Quantity.';
         }
         field(5; "Outstanding Amount"; Decimal)
         {
             Caption = 'Outstanding Amount';
+            ToolTip = 'Specifies the Outstanding Amount.';
         }
     }
 

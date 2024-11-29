@@ -17,7 +17,6 @@ pageextension 5407867 "BET FN Production BOM Ext" extends "Production BOM"
             field("BET FN Model No 2"; Rec."BET FN Model No 2")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Model No. 2.';
                 Visible = UseFNProductionHandling;
             }
         }
@@ -27,13 +26,11 @@ pageextension 5407867 "BET FN Production BOM Ext" extends "Production BOM"
             field("BET FN Vendor No"; Rec."BET FN Vendor No")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Vendor No.';
                 Visible = UseFNProductionHandling;
             }
             field("BET FN Season"; Rec."BET FN Season")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Season.';
                 Visible = UseFNProductionHandling;
             }
         }

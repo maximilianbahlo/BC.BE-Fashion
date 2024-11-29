@@ -19,14 +19,17 @@ table 5079429 "BET FN Contact Statistic View"
         field(3; "Source No."; Code[20])
         {
             Caption = 'Source No.';
+            ToolTip = 'Specifies the value of the Source No. field.';
         }
         field(4; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the value of the Description field.';
         }
         field(5; "Source No. 2"; Code[20])
         {
             Caption = 'Herkunftsnr. 2';
+            ToolTip = 'Specifies the value of the Source No. 2 field.';
         }
         field(6; "Receipt No."; Code[50])
         {
@@ -35,10 +38,12 @@ table 5079429 "BET FN Contact Statistic View"
         field(10; "Posting Date"; Date)
         {
             Caption = 'Posting Date';
+            ToolTip = 'Specifies the value of the Posting Date field.';
         }
         field(11; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
+            ToolTip = 'Specifies the value of the Location Code field.';
         }
         field(12; "Location Name"; Text[100])
         {
@@ -46,10 +51,12 @@ table 5079429 "BET FN Contact Statistic View"
             Caption = 'Location Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Location Name field.';
         }
         field(20; "Item No."; Code[20])
         {
             Caption = 'Item No..';
+            ToolTip = 'Specifies the value of the Item No. field.';
         }
         field(21; "Variant Code"; Code[10])
         {
@@ -62,6 +69,7 @@ table 5079429 "BET FN Contact Statistic View"
             Caption = 'Colour';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Colour field.';
         }
         field(23; "Size Run"; Code[10])
         {
@@ -70,6 +78,7 @@ table 5079429 "BET FN Contact Statistic View"
             Caption = 'Size Run';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Size Run field.';
         }
         field(24; Size; Code[10])
         {
@@ -78,6 +87,7 @@ table 5079429 "BET FN Contact Statistic View"
             Caption = 'Size';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Size field.';
         }
         field(25; "Colour Text"; Text[50])
         {
@@ -86,6 +96,7 @@ table 5079429 "BET FN Contact Statistic View"
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Colour Description field.';
         }
         field(26; "Item Description"; Text[50])
         {
@@ -96,6 +107,7 @@ table 5079429 "BET FN Contact Statistic View"
             ObsoleteState = Pending;
             ObsoleteReason = '#28332 Pending removal - field will be removed in future.';
             ObsoleteTag = '23.0';
+            ToolTip = 'Specifies the value of the Item Description field.';
         }
         field(27; "Item Description 2"; Text[100])
         {
@@ -103,15 +115,18 @@ table 5079429 "BET FN Contact Statistic View"
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Item Description field.';
         }
         field(30; Quantity; Decimal)
         {
             Caption = 'Quantity';
             DecimalPlaces = 0 : 2;
+            ToolTip = 'Specifies the value of the Quantity field.';
         }
         field(31; "Sales Amount"; Decimal)
         {
             Caption = 'Sales Amount';
+            ToolTip = 'Specifies the value of the Sales Amount field.';
         }
         field(50; "Brick View 1"; Text[50])
         {

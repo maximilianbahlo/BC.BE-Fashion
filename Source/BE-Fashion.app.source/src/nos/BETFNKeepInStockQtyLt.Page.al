@@ -23,11 +23,9 @@ page 5079366 "BET FN Keep In Stock Qty Lt"
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ToolTip = 'Specifies the Variant Code.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
@@ -35,32 +33,25 @@ page 5079366 "BET FN Keep In Stock Qty Lt"
                 }
                 field("Starting Date"; Rec."Starting Date")
                 {
-                    ToolTip = 'Specifies the Starting Date.';
                 }
                 field("Ending Date"; Rec."Ending Date")
                 {
-                    ToolTip = 'Specifies the Ending Date.';
                     Visible = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Colour Desription"; Rec."Colour Desription")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Keep in Stock Quantity"; Rec."Keep in Stock Quantity")
                 {
-                    ToolTip = 'Specifies the Keep in Stock Quantity.';
                 }
             }
         }

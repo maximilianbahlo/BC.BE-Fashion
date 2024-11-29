@@ -25,7 +25,6 @@ page 5407578 "BET FN Feature Management"
                 field(FeatureDescription; Rec.Description)
                 {
                     Caption = 'Feature';
-                    ToolTip = 'The name of the new capability or change in design.';
                     Editable = false;
                 }
                 field(LearnMore; LearnMoreLbl)
@@ -43,7 +42,6 @@ page 5407578 "BET FN Feature Management"
                 field(EnabledFor; Rec.Enabled)
                 {
                     Caption = 'Enabled';
-                    ToolTip = 'Specifies whether the feature is enabled or not.';
                     Editable = (not Rec."Is One Way") or (Rec.Enabled = Rec.Enabled::Disabled);
                     ;
                     StyleExpr = EnabledForStyle;
@@ -92,32 +90,27 @@ page 5407578 "BET FN Feature Management"
                 {
                     Caption = 'Current Company Status';
                     Editable = false;
-                    ToolTip = 'Specifies the status of data update in the current company. Until it is complete the feature is not fully enabled in the current company.';
                     StyleExpr = DataUpdateStype;
                 }
                 field("Start Date\Time"; BETFNFeatureDataUpdateSts."Start Date/Time")
                 {
                     Caption = 'Update Start Date/Time';
                     Editable = false;
-                    ToolTip = 'Specifies the earliest date and time when the data update task should be run.';
                 }
                 field("Task Id"; BETFNFeatureDataUpdateSts."Task Id")
                 {
                     Visible = false;
                     Editable = false;
-                    ToolTip = 'Specifies the id of the scheduled task.';
                 }
                 field("Session Id"; BETFNFeatureDataUpdateSts."Session Id")
                 {
                     Visible = false;
                     Editable = false;
-                    ToolTip = 'Specifies the session id where the task is being ran.';
                 }
                 field("Server Instance ID"; BETFNFeatureDataUpdateSts."Server Instance Id")
                 {
                     Visible = false;
                     Editable = false;
-                    ToolTip = 'Specifies the service instance id where the task is being ran.';
                 }
             }
         }

@@ -29,7 +29,7 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
             TableRelation = if ("Item No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."))
             else
             if ("Item No." = filter('')) "BET FN Size Runs Total";
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             var
                 ItemVariantFunctions_LC: Codeunit "BET FN Item Variant Functions";
@@ -45,7 +45,7 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             var
                 ItemVariantFunctions_LC: Codeunit "BET FN Item Variant Functions";
@@ -60,13 +60,14 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
         {
             DataClassification = CustomerContent;
             Caption = 'Sequence Size';
+            ToolTip = 'Specifies the Sequence Size.';
         }
         field(5079215; "BET FN Colour"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
                 ItemVariantFunctions_LC: Codeunit "BET FN Item Variant Functions";
@@ -83,11 +84,13 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
             Caption = 'Statistic Colour Code';
             Editable = false;
             TableRelation = "BET FN Statistic Colour";
+            ToolTip = 'Specifies the Statistic Colour Code.';
         }
         field(5079220; "BET FN Blocked For Purchase"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Blocked for Purchase';
+            ToolTip = 'Specifies the Blocked for Purchase.';
         }
         field(5079370; "BET FN Inventory"; Decimal)
         {
@@ -97,6 +100,7 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
             Caption = 'Inventory';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Inventory.';
         }
         field(5079380; "BET FN Net Weight"; Decimal)
         {
@@ -105,7 +109,7 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
             DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
             MinValue = 0;
-
+            ToolTip = 'Specifies the Net Weight.';
             trigger OnValidate()
             begin
                 // beterna MTH 11.06.18...
@@ -129,7 +133,7 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
             DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
             MinValue = 0;
-
+            ToolTip = 'Specifies the Tara Weight.';
             trigger OnValidate()
             begin
                 // beterna MTH 27.07.18...
@@ -153,7 +157,7 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
             DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
             MinValue = 0;
-
+            ToolTip = 'Specifies the Gross Weight.';
             trigger OnValidate()
             begin
                 // beterna MTH 27.07.18...
@@ -178,22 +182,26 @@ tableextension 5407865 "BET FN Item Variant Ext" extends "Item Variant"
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(5232651; "BET FN Sequence"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Sequence';
+            ToolTip = 'Specifies the Sequence.';
         }
         #region [item-desc-sync]
         field(5079209; "BET FN Manual Description"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Manual Description';
+            ToolTip = 'Specifies whether the description was changed manually and was not synced from the item.';
         }
         field(5079210; "BET FN Manual Description 2"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Manual Description 2';
+            ToolTip = 'Specifies whether the description was changed manually and was not synced from the item.';
         }
         #endregion [item-desc-sync]
     }

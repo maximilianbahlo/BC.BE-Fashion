@@ -21,11 +21,13 @@ table 5407712 "BET FN EDI Export Line"
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(21; "Variant Code"; Code[10])
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Item Variant Code.';
         }
         field(22; "Vendor Item No."; Code[35])
         {
@@ -34,6 +36,7 @@ table 5407712 "BET FN EDI Export Line"
             ObsoleteState = Pending;
             ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Vendor Item No.';
         }
         field(23; "Size Run"; Code[10])
         {
@@ -41,16 +44,19 @@ table 5407712 "BET FN EDI Export Line"
             TableRelation = if ("Item No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."))
             else
             if ("Item No." = filter('')) "BET FN Size Runs Total";
+            ToolTip = 'Specifies the Size Run.';
         }
         field(24; Size; Code[10])
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(26; Colour; Code[35])
         {
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(27; "Item Description"; Text[100])
         {
@@ -59,6 +65,7 @@ table 5407712 "BET FN EDI Export Line"
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Description.';
         }
         field(28; "Colour Description"; Text[50])
         {
@@ -68,6 +75,7 @@ table 5407712 "BET FN EDI Export Line"
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(29; "EDI Partner Code"; Code[10])
         {
@@ -79,6 +87,7 @@ table 5407712 "BET FN EDI Export Line"
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN".Code where("Item No." = field("Item No."),
                                             "Variant Code" = field("Variant Code"));
+            ToolTip = 'Specifies the EAN.';
         }
         field(31; Brand; Code[10])
         {
@@ -87,15 +96,18 @@ table 5407712 "BET FN EDI Export Line"
             Caption = 'Brand Code';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Brand.';
         }
         field(40; "Realized Gross Sales Price"; Decimal)
         {
             Caption = 'Realized Gross Sales Amount';
+            ToolTip = 'Specifies the Realized Gross Sales Price.';
         }
         field(41; Quantity; Decimal)
         {
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the Quantity.';
         }
         field(42; "Posting Date"; Date)
         {
@@ -105,6 +117,7 @@ table 5407712 "BET FN EDI Export Line"
         {
             Caption = 'Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Location Code.';
         }
         field(51; "Location Name"; Text[100])
         {
@@ -113,11 +126,13 @@ table 5407712 "BET FN EDI Export Line"
             Caption = 'Location Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Location Name.';
         }
         field(52; "Vendor Item No. 50"; Code[50])
         {
             Caption = 'Vendor Item No.';
             TableRelation = Item."No. 2" where("No." = field("Item No."));
+            ToolTip = 'Specifies the Vendor Item No.';
         }
         field(100; "Source Entry No."; Integer)
         {

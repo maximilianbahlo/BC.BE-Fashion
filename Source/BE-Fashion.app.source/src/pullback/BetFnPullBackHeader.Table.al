@@ -13,7 +13,7 @@ table 5594100 "BET FN Pull Back Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -33,6 +33,7 @@ table 5594100 "BET FN Pull Back Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Created Date.';
         }
         field(3; "Created Time"; Time)
         {
@@ -41,6 +42,7 @@ table 5594100 "BET FN Pull Back Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Created Time.';
         }
         field(4; "Created by user"; Code[50])
         {
@@ -49,16 +51,18 @@ table 5594100 "BET FN Pull Back Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Created by user.';
         }
         field(5; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(6; "Pull Back to Location"; Code[10])
         {
             Caption = 'Pull Back to Location';
             TableRelation = Location;
-
+            ToolTip = 'Specifies the Pull Back to Location.';
             trigger OnValidate()
             begin
                 TestStatus();
@@ -70,7 +74,7 @@ table 5594100 "BET FN Pull Back Header"
         field(7; "Pull Back to all. Block. Loc."; Boolean)
         {
             Caption = 'Pull Back to all. Block. Loc.';
-
+            ToolTip = 'Specifies the Pull Back to all. Block. Loc..';
             trigger OnValidate()
             begin
                 CheckIfLinesExists(Rec, true);
@@ -80,10 +84,12 @@ table 5594100 "BET FN Pull Back Header"
         field(8; "Item Colour Filtertext"; Text[250])
         {
             Caption = 'Item Colour Filtertext';
+            ToolTip = 'Specifies the Item Colour Filtertext.';
         }
         field(9; "Location Filtertext"; Text[250])
         {
             Caption = 'Location Filtertext';
+            ToolTip = 'Specifies the Location Filtertext.';
         }
         field(10; "No. of From Locations"; Integer)
         {
@@ -92,6 +98,7 @@ table 5594100 "BET FN Pull Back Header"
             Caption = 'No. of From Locations';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the No. of From Locations.';
         }
         field(11; "No. of Item Colours"; Integer)
         {
@@ -100,22 +107,25 @@ table 5594100 "BET FN Pull Back Header"
             Caption = 'No. of Item Colours';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the No. of Item Colours.';
         }
         field(12; "Locationgroup Filter"; Code[10])
         {
             Caption = 'Locationgroup Filter';
+            ToolTip = 'Specifies the Locationgroup Filter.';
         }
         field(13; "Scan allow only this Items"; Boolean)
         {
             Caption = 'Scan allow only this Items';
             InitValue = true;
+            ToolTip = 'Specifies the Scan allow only this Items.';
         }
         field(14; Status; Option)
         {
             Caption = 'Status';
             OptionCaption = 'Open,Prepared,SKU per Location calculated,Scan,Finished';
             OptionMembers = Open,Prepared,"SKU per Location calculated",Scan,Finished;
-
+            ToolTip = 'Specifies the Status.';
             trigger OnValidate()
             var
                 PullBackScanRequest_LT: Record "BET FN Pull Back Scan Request";
@@ -135,10 +145,12 @@ table 5594100 "BET FN Pull Back Header"
         field(16; "Update SKU per Location Date"; Date)
         {
             Caption = 'Update SKU per Location Date';
+            ToolTip = 'Specifies the Update SKU per Location Date.';
         }
         field(17; "Update SKU per Location Time"; Time)
         {
             Caption = 'Update SKU per Location Time';
+            ToolTip = 'Specifies the Update SKU per Location Time.';
         }
         field(18; "No. of Loc. Scan not started"; Integer)
         {
@@ -149,6 +161,7 @@ table 5594100 "BET FN Pull Back Header"
             Caption = 'No. of Loc. Scan not started';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the No. of Loc. Scan not started.';
         }
         field(19; "No. of Loc. Scan startNot fin"; Integer)
         {
@@ -159,6 +172,7 @@ table 5594100 "BET FN Pull Back Header"
             Caption = 'No. of Loc. Scan started and not finished';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the No. of Loc. Scan started and not finished.';
         }
         field(20; "No. of Loc. Scan finished"; Integer)
         {
@@ -169,6 +183,7 @@ table 5594100 "BET FN Pull Back Header"
             Caption = 'No. of Loc. Scan finished';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the No. of Loc. Scan finished.';
         }
         field(22; "All Sizes"; Boolean)
         {
@@ -177,7 +192,7 @@ table 5594100 "BET FN Pull Back Header"
             ObsoleteReason = '#26273 Pending removal - field will be removed in future updates. Use Ignore on SKU per Loc instead.';
             ObsoleteTag = '22.1';
             ObsoleteState = Pending;
-
+            ToolTip = 'Specifies the All Sizes send back.';
             trigger OnValidate()
             begin
                 TestStatus();
@@ -186,7 +201,7 @@ table 5594100 "BET FN Pull Back Header"
         field(23; Startdate; Date)
         {
             Caption = 'Start date';
-
+            ToolTip = 'Specifies the Start date.';
             trigger OnValidate()
             begin
                 TestStatus();
@@ -195,7 +210,7 @@ table 5594100 "BET FN Pull Back Header"
         field(24; Enddate; Date)
         {
             Caption = 'End date';
-
+            ToolTip = 'Specifies the End date.';
             trigger OnValidate()
             begin
                 TestStatus();
@@ -205,7 +220,7 @@ table 5594100 "BET FN Pull Back Header"
         {
             Caption = 'Return Reason Code';
             TableRelation = "Return Reason";
-
+            ToolTip = 'Specifies the Return Reason Code.';
             trigger OnValidate()
             begin
                 TestStatus();
@@ -217,6 +232,7 @@ table 5594100 "BET FN Pull Back Header"
             Caption = 'Return Reason Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Return Reason Description.';
         }
         field(27; "Pull Back to Location Name"; Text[100])
         {
@@ -224,12 +240,13 @@ table 5594100 "BET FN Pull Back Header"
             Caption = 'Pull Back to Location Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Pull Back to Location Name.';
         }
         field(100; "Document Type"; Enum "BET FN Pull Back Doc Types")
         {
             Caption = 'Document Type';
             InitValue = "Pull back-to Vendor";
-
+            ToolTip = 'Specifies the Document Type.';
             trigger OnValidate()
             begin
                 CheckIfLinesExists(Rec, true);
@@ -252,7 +269,7 @@ table 5594100 "BET FN Pull Back Header"
             Caption = 'Pullback to Vendor No.';
             TableRelation = Vendor;
             ValidateTableRelation = true;
-
+            ToolTip = 'Specifies the Vendor No.';
             trigger OnValidate()
             var
                 Vendor: Record Vendor;
@@ -271,11 +288,13 @@ table 5594100 "BET FN Pull Back Header"
             CalcFormula = lookup(Vendor.Name where("No." = field("Pullback to Vendor No.")));
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Vendor Name.';
         }
         field(200; "Purchaser Code"; Code[10])
         {
             Caption = 'Purchaser Code';
             TableRelation = "Salesperson/Purchaser";
+            ToolTip = 'Specifies the Purchaser Code.';
         }
         field(201; "Total Inventory"; Decimal)
         {
@@ -284,10 +303,12 @@ table 5594100 "BET FN Pull Back Header"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Total Inventory.';
         }
         field(21; "Allow partly posting"; Boolean)
         {
             Caption = 'Allow partly posting';
+            ToolTip = 'Specifies if the scan is allowed to post the document multiple times.';
         }
     }
 

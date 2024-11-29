@@ -19,16 +19,19 @@ table 5079224 "BET FN Division"
             Caption = 'Code';
             Description = 'BEDAV USC 30.04.2013 Property NotBlank auf YES gesetzt';
             NotBlank = true;
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(5079312; "Def. No. Series"; Code[20])
         {
             Caption = 'Def. No. Series';
             Description = 'PDM, beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the default number series.';
         }
     }
 

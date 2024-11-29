@@ -24,39 +24,30 @@ page 5594078 "BET FN Whse. Cockpit Freight"
                 FreezeColumn = Description;
                 field(No; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                 }
                 field(ShippingAgentName; Rec."Shipping Agent Name")
                 {
-                    ToolTip = 'Specifies the Shipping Agent Name.';
                 }
                 field(ShippingAgentServiceCode; Rec."Shipping Agent Service Code")
                 {
-                    ToolTip = 'Specifies the Shipping Agent Service Code.';
                 }
                 field(ShipmentDateFilter; Rec."Shipment Date Filter")
                 {
-                    ToolTip = 'Specifies the Shipment Date Filter.';
                 }
                 field(TotalWeight; Rec."Total Weight")
                 {
-                    ToolTip = 'Specifies the Total Weight.';
                 }
                 field(TotalQuantity; Rec."Total Quantity")
                 {
-                    ToolTip = 'Specifies the Total Quantity.';
                 }
                 field(LogisticDocumentAreToPost; Rec."Logistic Document are to post")
                 {
-                    ToolTip = 'Specifies the Logistic Document are to post.';
                 }
                 field(CreatedDate; Rec."Created Date")
                 {

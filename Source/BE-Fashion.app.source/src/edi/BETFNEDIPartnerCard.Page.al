@@ -24,36 +24,28 @@ page 5407751 "BET FN EDI Partner Card"
                 Caption = 'General';
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("No. of Vendors Assigned"; Rec."No. of Vendors Assigned")
                 {
-                    ToolTip = 'Specifies the number of Vendors Assigned.';
                     Editable = false;
                 }
                 field("Message Sender Type"; Rec."Message Sender Type")
                 {
-                    ToolTip = 'Specifies the Message Sender Type.';
                 }
                 field("Message Sender"; Rec."Message Sender")
                 {
-                    ToolTip = 'Specifies the Message Sender.';
                 }
                 field("No. of Customer Assigned"; Rec."No. of Customer Assigned")
                 {
-                    ToolTip = 'Specifies the number of Customer Assigned.';
                 }
                 field("Message Receiver Type"; Rec."Message Receiver Type")
                 {
-                    ToolTip = 'Specifies the Message Receiver Type.';
                 }
                 field("Message Receiver"; Rec."Message Receiver")
                 {
-                    ToolTip = 'Specifies the Message Receiver.';
                 }
             }
             group("IN PRICAT")
@@ -64,7 +56,6 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'General';
                     field("Process Type IN PRICAT"; Rec."Process Type IN PRICAT")
                     {
-                        ToolTip = 'Specifies the Process Type IN PRICAT.';
                     }
                 }
                 group("Verarbeitung IN PRICAT")
@@ -72,16 +63,13 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'Process';
                     field("IN PRICAT no Colour Conversion"; Rec."IN PRICAT no Colour Conversion")
                     {
-                        ToolTip = 'Specifies if colours are converted to internal colours.';
                         Visible = false;
                     }
                     field("IN PRICAT V.-Col. is int. Col."; Rec."IN PRICAT V.-Col. is int. Col.")
                     {
-                        ToolTip = 'Specifies if the IN PRICAT vendor colour is the internal colour';
                     }
                     field("No Check Fields IN PRICAT"; Rec."No Check Fields IN PRICAT")
                     {
-                        ToolTip = 'Specifies if the mandatory fields will be checked in IN PRICAT-documents.';
                     }
                 }
             }
@@ -93,7 +81,6 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'General';
                     field("Process Type IN ORDRSP"; Rec."Process Type IN ORDRSP")
                     {
-                        ToolTip = 'Specifies the Process Type IN ORDRSP.';
                     }
                 }
                 group("Verarbeitung IN ORDRSP")
@@ -101,15 +88,12 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'Process';
                     field("IN ORDRSP Create Purch. Order"; Rec."IN ORDRSP Create Purch. Order")
                     {
-                        ToolTip = 'Specifies if purchase orders will be created based on IN ORDRSP documents.';
                     }
                     field("Use Net Price from ORDRSP"; Rec."Use Net Price from ORDRSP")
                     {
-                        ToolTip = 'Specifies if the "Net Price" from the IN ORDRSP document will be used as "Direct Unit Cost" for a corresponding purchase order line.';
                     }
                     field("Use Gr. Sal. Price from ORDRSP"; Rec."Use Gr. Sal. Price from ORDRSP")
                     {
-                        ToolTip = 'Specifies if the Gross Sales Price from the IN ORDRSP document will be used.';
                         Visible = false;
                     }
                 }
@@ -122,7 +106,6 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'General';
                     field("Process Type IN DESADV"; Rec."Process Type IN DESADV")
                     {
-                        ToolTip = 'Specifies the Process Type IN DESADV.';
                     }
                 }
                 group("Verarbeitung IN DESADV")
@@ -130,15 +113,12 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'Process';
                     field("Fill Del. Qty. From IN DESADV"; Rec."Fill Del. Qty. From IN DESADV")
                     {
-                        ToolTip = 'Specifies whether "Qty. to Receive" in a warehouse receipt is preset with the "Delivery Qty" from the IN DESADV document.';
                     }
                     field("IN DESADV Cr. Purch. Order"; Rec."IN DESADV Cr. Purch. Order")
                     {
-                        ToolTip = 'Specifies whether purchase orders should be automatically created from IN DESADV documents.';
                     }
                     field("IN DESADV Post Whse. Rcpt."; Rec."IN DESADV Post Whse. Rcpt.")
                     {
-                        ToolTip = 'Specifies whether the warehouse shipment created from IN DESADV documents should be posted when the DESADV document is processed.';
                     }
                 }
             }
@@ -150,7 +130,6 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'General';
                     field("Process Type IN INVOIC"; Rec."Process Type IN INVOIC")
                     {
-                        ToolTip = 'Specifies the Process Type IN INVOIC.';
                     }
                 }
                 group("Verarbeitung IN INVOIC")
@@ -158,19 +137,15 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'Process';
                     field("IN INVOIC Use Direct Unit Cost"; Rec."IN INVOIC Use Direct Unit Cost")
                     {
-                        ToolTip = 'Specifies if the "Direct Unit Cost" of a purchase invoice line will be preassigned with the "Net Price" of an IN INVOIC line.';
                     }
                     field("IN INVOIC Post Inv./Cr. Memo"; Rec."IN INVOIC Post Inv./Cr. Memo")
                     {
-                        ToolTip = 'Specifies whether purchase invoices/purchase credit memos are automatically posted when the IN INVOIC document is processed..';
                     }
                     field("IN INVOIC Doc. Type Invoice"; Rec."IN INVOIC Doc. Type Invoice")
                     {
-                        ToolTip = 'Specifies the three-digit code that the system uses to decide whether to create a purchase invoice or purchase credit memo. This code is included in the IN INVOIC file.';
                     }
                     field("IN INVOIC Doc. Type Cr. Memo"; Rec."IN INVOIC Doc. Type Cr. Memo")
                     {
-                        ToolTip = 'Specifies the three-digit code that the system uses to decide whether to create a purchase invoice or purchase credit memo. This code is included in the IN INVOIC file..';
                     }
                 }
             }
@@ -182,7 +157,6 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'General';
                     field("Process Type IN ORDERS"; Rec."Process Type IN ORDERS")
                     {
-                        ToolTip = 'Specifies the Process Type IN ORDERS.';
                     }
                 }
                 group("Verarbeitung IN ORDERS")
@@ -190,11 +164,9 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'Process';
                     field("Check Availability IN ORDERS"; Rec."Check Availability IN ORDERS")
                     {
-                        ToolTip = 'Specifies whether an availability check is carried out for the items when the IN ORDER document is processed. The document remains with an error if the quantity is not available.';
                     }
                     field("Use IN ORDERS Prices"; Rec."Use IN ORDERS Prices")
                     {
-                        ToolTip = 'Specifies if the "Net Price" of the IN ORDER document will be used as a "Unit Price" in the sales order line.';
                     }
                 }
             }
@@ -206,7 +178,6 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'General';
                     field("Process Type IN SLSRPT"; Rec."Process Type IN SLSRPT")
                     {
-                        ToolTip = 'Specifies the Process Type IN SLSRPT.';
                     }
                 }
                 group("Verarbeitung IN SLSRPT")
@@ -214,35 +185,27 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'Process';
                     field("IN SLSRPT Proccesing Type"; Rec."IN SLSRPT Proccesing Type")
                     {
-                        ToolTip = 'Specifies the IN SLSRPT Proccesing Type.';
                     }
                     field("Create Inv. per Sell-to Cust."; Rec."Create Inv. per Sell-to Cust.")
                     {
-                        ToolTip = 'Specifies if invoices are created per Sell-to Customer.';
                     }
                     field("SLSRPT Invoice Posting Date"; Rec."SLSRPT Invoice Posting Date")
                     {
-                        ToolTip = 'Specifies the date that will be used as "SLSRPT Invoice Posting Date" for all IN SLSRPT documents.';
                     }
                     field("Realized Sales Price incl. VAT"; Rec."Realized Sales Price incl. VAT")
                     {
-                        ToolTip = 'Specifies if the "Real. Gross Sales Price" on IN SLSRPT documents includes VAT.';
                     }
                     field("Realized Sales Price VAT %"; Rec."Realized Sales Price VAT %")
                     {
-                        ToolTip = 'Specifies the VAT % included in "Real. Gross Sales Price" on IN SLSRPT documents.';
                     }
                     field("Return Order Mandatory"; Rec."Return Order Mandatory")
                     {
-                        ToolTip = 'Specifies if sales return orders are mandatory.';
                     }
                     field("SLSRPT Price Type"; Rec."SLSRPT Price Type")
                     {
-                        ToolTip = 'Specifies the SLSRPT Price Type.';
                     }
                     field("SLSRPT Price Calculation %"; Rec."SLSRPT Price Calculation %")
                     {
-                        ToolTip = 'Specifies the SLSRPT Price Calculation %.';
                     }
                 }
             }
@@ -254,7 +217,6 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'General';
                     field("Process Type IN INVRPT"; Rec."Process Type IN INVRPT")
                     {
-                        ToolTip = 'Specifies the Process Type IN INVRPT.';
                     }
                 }
                 group("Verarbeitung IN INVRPT")
@@ -262,35 +224,27 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'Process';
                     field("Transit Location Code Branch"; Rec."Transit Location Code Branch")
                     {
-                        ToolTip = 'Specifies the transit location code for the shop.';
                     }
                     field("Transit Location Code Central"; Rec."Transit Location Code Central")
                     {
-                        ToolTip = 'Specifies the transit location code for the central warehouse.';
                     }
                     field("Post INVRPT Returned Qty Imm."; Rec."Post INVRPT Returned Qty Imm.")
                     {
-                        ToolTip = 'Specifies the Post INVRPT Returned Qty Imm.';
                     }
                     field("Post INVRPT Inventory Imm."; Rec."Post INVRPT Inventory Imm.")
                     {
-                        ToolTip = 'Specifies the Post INVRPT Inventory Imm.';
                     }
                     field("Allow Lines without Phys. Inv"; Rec."Allow Lines without Phys. Inv")
                     {
-                        ToolTip = 'Specifies the Allow Lines without Phys. Inv.';
                     }
                     field("Multiple INVRPTs allowed"; Rec."Multiple INVRPTs allowed")
                     {
-                        ToolTip = 'Specifies the Multiple INVRPTs allowed.';
                     }
                     field("Post INVRPT Correction as Sale"; Rec."Post INVRPT Correction as Sale")
                     {
-                        ToolTip = 'Specifies the Post INVRPT Correction as Sale.';
                     }
                     field("Return Order for Invt. Withdr."; Rec."Return Order for Invt. Withdr.")
                     {
-                        ToolTip = 'Specifies the Return Order for Invt. Withdr.';
                     }
                 }
             }
@@ -302,7 +256,6 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'General';
                     field("Create OUT ORDER"; Rec."Create OUT ORDER")
                     {
-                        ToolTip = 'Specifies if OUT ORDER-documents should be created.';
                     }
                 }
                 group("Verarbeitung OUT ORDER")
@@ -318,7 +271,6 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'General';
                     field("Create OUT SLSRPT"; Rec."Create OUT SLSRPT")
                     {
-                        ToolTip = 'Specifies if OUT SLSRPT-documents should be created.';
                     }
                 }
                 group("Verarbeitung OUT SLSRPT")
@@ -326,7 +278,6 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'Process';
                     field("OUT SLSRPT Export Schedule"; Rec."OUT SLSRPT Export Schedule")
                     {
-                        ToolTip = 'Specifies the OUT SLSRPT Export Schedule.';
                     }
                 }
             }
@@ -338,19 +289,15 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'General';
                     field("Create OUT INVRPT Transfer"; Rec."Create OUT INVRPT Transfer")
                     {
-                        ToolTip = 'Specifies if OUT INVRPT-Documents are created for Transfer.';
                     }
                     field("Create OUT INVRPT Inventory"; Rec."Create OUT INVRPT Inventory")
                     {
-                        ToolTip = 'Specifies if OUT INVRPT-Documents are created for Inventory.';
                     }
                     field("Create OUT INVRPT Adjustment"; Rec."Create OUT INVRPT Adjustment")
                     {
-                        ToolTip = 'Specifies if OUT INVRPT-Documents are created for Adjustment.';
                     }
                     field("OUT INVRPT Full Export"; Rec."OUT INVRPT Full Export")
                     {
-                        ToolTip = 'Specifies the value of the OUT INVRPT Full Export field.';
                     }
                 }
                 group("Verarbeitung OUT INVRPT")
@@ -358,29 +305,23 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'Process';
                     field("OUT INVRPT Export Schedule"; Rec."OUT INVRPT Export Schedule")
                     {
-                        ToolTip = 'Specifies the OUT INVRPT Export Schedule.';
                     }
                     field("Full Export Calc. Schedule"; Rec."Full Export Calc. Schedule")
                     {
-                        ToolTip = 'Specifies the value of the Full Export Calc. Schedule field.';
                         Editable = Rec."OUT INVRPT Full Export";
                         Enabled = Rec."OUT INVRPT Full Export";
                     }
                     field("OUT INVRPT Tr. Document Type"; Rec."OUT INVRPT Tr. Document Type")
                     {
-                        ToolTip = 'Specifies the OUT INVRPT Transfer Document Type.';
                     }
                     field("OUT INVRPT Phy. Inv. Doc Type"; Rec."OUT INVRPT Phy. Inv. Doc Type")
                     {
-                        ToolTip = 'Specifies the OUT INVRPT Physical Inventory Document Type.';
                     }
                     field("OUT INVRPT Adj. Document Type"; Rec."OUT INVRPT Adj. Document Type")
                     {
-                        ToolTip = 'Specifies the OUT INVRPT Adjustment Document Type.';
                     }
                     field("Create OUT INVRPT from Transit"; Rec."Create OUT INVRPT from Transit")
                     {
-                        ToolTip = 'Specifies if OUT INVRPT-Documents will be created from Transit postings.';
                     }
                 }
             }
@@ -392,11 +333,9 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'General';
                     field("Create OUT PRICAT"; Rec."Create OUT PRICAT")
                     {
-                        ToolTip = 'Specifies if OUT PRICAT-documents should be created.';
                     }
                     field("Additional Partner ID Customer"; Rec."Additional Partner ID Customer")
                     {
-                        ToolTip = 'Specifies the Additional Partner ID Customer.';
                     }
                 }
                 group("Verarbeitung OUT PRICAT")
@@ -404,24 +343,19 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'Process';
                     field("Use Season Conversion"; Rec."Use Season Conversion")
                     {
-                        ToolTip = 'Specifies if the Season Conversion should be used.';
                     }
                     field("Use Item Hierarchy Conversion"; Rec."Use Item Hierarchy Conversion")
                     {
-                        ToolTip = 'Specifies if the Item Hierarchy Conversion should be used.';
                     }
                     field("Use Product Group Conversion"; Rec."Use Product Group Conversion")
                     {
-                        ToolTip = 'Specifies if the Product Group Conversion should be used.';
                     }
                     field("Purch. Department Mandatory"; Rec."Purch. Department Mandatory")
                     {
-                        ToolTip = 'Specifies if a Purchase Department is mandatory.';
                         Visible = false;
                     }
                     field("Sugg. Retail Price Mandatory"; Rec."Sugg. Retail Price Mandatory")
                     {
-                        ToolTip = 'Specifies if a Suggested Retail Price is mandatory.';
                     }
                 }
             }
@@ -433,7 +367,6 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'General';
                     field("Create OUT ORDRSP"; Rec."Create OUT ORDRSP")
                     {
-                        ToolTip = 'Specifies if create OUT ORDRSP.';
                     }
                 }
             }
@@ -445,7 +378,6 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'General';
                     field("Create OUT DESADV"; Rec."Create OUT DESADV")
                     {
-                        ToolTip = 'Specifies if OUT DESADV-Documents will be created.';
                     }
                 }
                 group("Verarbeitung OUT DESADV")
@@ -453,7 +385,6 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'Process';
                     field("Send Package Data"; Rec."Send Package Data")
                     {
-                        ToolTip = 'Specifies if the package data should be sent.';
                     }
                 }
             }
@@ -465,11 +396,9 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'General';
                     field("Create OUT INVOIC for Sls Inv"; Rec."Create OUT INVOIC for Sls Inv")
                     {
-                        ToolTip = 'Specifies if OUT INVOIC-Documents will befor Sales Invoices.';
                     }
                     field("Create OUT INVOIC for Cr. Memo"; Rec."Create OUT INVOIC for Cr. Memo")
                     {
-                        ToolTip = 'Specifies if OUT INVOIC-Documents will be for Sales Credit Memos.';
                     }
                 }
                 group("Verarbeitung OUT INVOIC")
@@ -477,11 +406,9 @@ page 5407751 "BET FN EDI Partner Card"
                     Caption = 'Process';
                     field("Message Receiver Type INVOIC"; Rec."Message Receiver Type INVOIC")
                     {
-                        ToolTip = 'Specifies the Message Receiver Type for "INVOIC".';
                     }
                     field("Message Receiver INVOIC"; Rec."Message Receiver INVOIC")
                     {
-                        ToolTip = 'Specifies the Message Receiver for "INVOIC".';
                     }
                 }
             }

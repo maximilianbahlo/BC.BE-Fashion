@@ -47,17 +47,19 @@ table 5407679 "BET FN Scan Check Line"
         {
             Caption = 'Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the value of the Location Code field.';
         }
         field(21; "New Location Code"; Code[10])
         {
             Caption = 'New Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the value of the New Location Code field.';
         }
         field(22; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the Item No..';
             trigger OnValidate()
             begin
                 SetMedia();
@@ -67,7 +69,7 @@ table 5407679 "BET FN Scan Check Line"
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the value of the Variant Code field.';
             trigger OnValidate()
             begin
                 AddFNFields();
@@ -78,10 +80,12 @@ table 5407679 "BET FN Scan Check Line"
         field(24; "Serial No."; Code[20])
         {
             Caption = 'Serial No.';
+            ToolTip = 'Specifies the value of the Serial No. field.';
         }
         field(25; "Lot No."; Code[20])
         {
             Caption = 'Lot No.';
+            ToolTip = 'Specifies the value of the Lot No. field.';
         }
         field(26; "Item Ledger Entry No."; Integer)
         {
@@ -92,7 +96,7 @@ table 5407679 "BET FN Scan Check Line"
         {
             Caption = 'Qty. Expected';
             DecimalPlaces = 0 : 5;
-
+            ToolTip = 'Specifies the expected quantity for this item.';
             trigger OnValidate()
             begin
 
@@ -105,7 +109,7 @@ table 5407679 "BET FN Scan Check Line"
             Caption = 'Qty. Recorded';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
-
+            ToolTip = 'Specifies the current recorded quantity for this item.';
             trigger OnValidate()
             var
                 DiffQty_L: Decimal;
@@ -127,10 +131,12 @@ table 5407679 "BET FN Scan Check Line"
         {
             Caption = 'Qty. Difference';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the difference quantity for this item.';
         }
         field(33; "Has Difference"; Boolean)
         {
             Caption = 'Has Difference';
+            ToolTip = 'Specifies the value of the Has Difference field.';
         }
         field(34; "Manually created"; Boolean)
         {
@@ -139,6 +145,7 @@ table 5407679 "BET FN Scan Check Line"
         field(40; Comment; Text[50])
         {
             Caption = 'Comment';
+            ToolTip = 'Specifies the value of the Comment field.';
         }
 
         field(50; "Line Type"; Option)
@@ -193,6 +200,7 @@ table 5407679 "BET FN Scan Check Line"
         field(70; "Scan Line Type"; Enum "BET FN Scan Check Line Type")
         {
             Caption = 'Line Type';
+            ToolTip = 'Specifies the value of the Line Type field.';
         }
         field(100; "Item Description"; Text[100])
         {
@@ -200,6 +208,7 @@ table 5407679 "BET FN Scan Check Line"
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Item Description field.';
         }
         field(101; "Colour Description"; Text[50])
         {
@@ -213,21 +222,25 @@ table 5407679 "BET FN Scan Check Line"
         {
             Caption = 'Picture';
             Description = 'beterna DAN 28.02.18';
+            ToolTip = 'Specifies the value of the Picture field.';
         }
         field(103; "Variant Text"; Text[50])
         {
             Caption = 'Variant Text';
             Description = 'beterna DAN 28.02.18';
+            ToolTip = 'Specifies the current Variant (colour, size run, size) for this item.';
         }
         field(5079205; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Total";
+            ToolTip = 'Specifies the value of the Size Run field.';
         }
         field(5079207; Size; Code[10])
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
+            ToolTip = 'Specifies the value of the Size field.';
         }
         field(5079208; "Sequence Size"; Integer)
         {
@@ -237,7 +250,7 @@ table 5407679 "BET FN Scan Check Line"
         {
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the value of the Colour field.';
             trigger OnValidate()
             var
             begin
@@ -252,6 +265,7 @@ table 5407679 "BET FN Scan Check Line"
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the current EAN for this item.';
         }
     }
 

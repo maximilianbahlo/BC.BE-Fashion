@@ -20,11 +20,9 @@ page 5079250 "BET FN Item Category Vendor"
                 ShowCaption = false;
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ToolTip = 'Specifies the Item Category Code.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                 }
             }
         }

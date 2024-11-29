@@ -20,38 +20,31 @@ page 5138708 "BET FN Model Property"
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field("Line No."; Rec."Line No.")
                 {
-                    ToolTip = 'Specifies the Line No.';
                     Visible = false;
                 }
                 field("Property Group"; Rec."Property Group")
                 {
-                    ToolTip = 'Specifies the Property Group.';
                     Visible = false;
                 }
                 field("Property Group Description"; Rec."Property Group Description")
                 {
-                    ToolTip = 'Specifies the Property Group Description.';
                     Visible = false;
                 }
                 field("Property Group Description 2"; Rec."Property Group Description 2")
                 {
-                    ToolTip = 'Specifies the Property Group Description 2.';
                     Visible = false;
                 }
                 field(Type; Rec.Type)
                 {
-                    ToolTip = 'Specifies the Type.';
                     Style = Strong;
                     StyleExpr = TypeEmphasize;
                 }
                 field(Property; Rec.Property)
                 {
-                    ToolTip = 'Specifies the Property.';
                     Style = Strong;
                     StyleExpr = PropertyEmphasize;
 
@@ -62,23 +55,19 @@ page 5138708 "BET FN Model Property"
                 }
                 field("Description Property"; Rec."Description Property")
                 {
-                    ToolTip = 'Specifies the Description Property.';
                     Style = Strong;
                     StyleExpr = "Description PropertyEmphasize";
                 }
                 field("Property Class"; Rec."Property Class")
                 {
-                    ToolTip = 'Specifies the Property Class.';
                     Style = Strong;
                     StyleExpr = "Property ClassEmphasize";
                 }
                 field("Colour Position"; Rec."Colour Position")
                 {
-                    ToolTip = 'Specifies the Colour Position.';
                 }
                 field(Value; Rec.Value)
                 {
-                    ToolTip = 'Specifies the Value.';
                     Style = Strong;
                     StyleExpr = ValueEmphasize;
 
@@ -89,7 +78,6 @@ page 5138708 "BET FN Model Property"
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                     Style = Strong;
                     StyleExpr = DescriptionEmphasize;
 
@@ -100,16 +88,13 @@ page 5138708 "BET FN Model Property"
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ToolTip = 'Specifies the Description 2.';
                 }
                 field("Controlling finished"; Rec."Controlling finished")
                 {
-                    ToolTip = 'Specifies if Controlling is finished.';
                     Visible = false;
                 }
                 field("Finishing Date"; Rec."Finishing Date")
                 {
-                    ToolTip = 'Specifies the Finishing Date.';
                     Visible = false;
                 }
             }

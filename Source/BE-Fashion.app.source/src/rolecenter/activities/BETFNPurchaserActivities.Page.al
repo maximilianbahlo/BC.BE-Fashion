@@ -26,38 +26,32 @@ page 5232609 "BET FN Purchaser Activities"
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Purchase Order List";
-                    ToolTip = 'Specifies the value of the Purchase Orders - Open field.';
                 }
                 // !! this field may only be used if there are few data records in the purchase line table !!
                 field("Purchase Orders - Overdue"; Rec."BET FN Purchase Orders Overdue")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Purchase Order List";
-                    ToolTip = 'Specifies the value of the Purchase Orders - Overdue field.';
                 }
                 field("Purchase Orders - Pending Approval"; Rec."BET FN Purch Ord Pend Approval")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Purchase Order List";
-                    ToolTip = 'Specifies the value of the Purchase Orders - Pending Approval field.';
                 }
                 field("Component Providing"; Rec."BET FN Component Providing")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Component Providing Lt";
-                    ToolTip = 'Specifies the value of the Component Providing - Not Registered field.';
                 }
                 field("Advices - All"; Rec."BET FN Advices All")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Advice List";
-                    ToolTip = 'Specifies the value of the Advices - All field.';
                 }
                 field("Advices - Overdue"; Rec."BET FN Advices Overdue")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Advice List";
-                    ToolTip = 'Specifies the value of the Advices - Overdue field.';
                 }
             }
             cuegroup("Warehouse Receipts")
@@ -67,7 +61,6 @@ page 5232609 "BET FN Purchaser Activities"
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Warehouse Receipts";
-                    ToolTip = 'Specifies the value of the Warehouse Receipts - All field.';
                 }
             }
             cuegroup("Order Proposals")
@@ -77,13 +70,11 @@ page 5232609 "BET FN Purchaser Activities"
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Order Proposal List";
-                    ToolTip = 'Specifies the value of the Order Proposals - Open field.';
                 }
                 field("Order Proposals - Ordered"; Rec."BET FN Order Proposal Ordered")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Order Proposal List";
-                    ToolTip = 'Specifies the value of the Order Proposals - Ordered field.';
                 }
             }
             cuegroup(Invoices)
@@ -93,13 +84,11 @@ page 5232609 "BET FN Purchaser Activities"
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Purchase Invoices";
-                    ToolTip = 'Specifies the value of the Purchase Invoices - All field.';
                 }
                 field("Received Not Invoiced"; Rec."BET FN Received Not Invoiced")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Posted Purchase Receipts";
-                    ToolTip = 'Specifies the value of the Received Not Invoiced field.';
                 }
             }
             cuegroup("Returns and Cr. Memos")
@@ -115,13 +104,11 @@ page 5232609 "BET FN Purchaser Activities"
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Purchase Return Order List";
-                    ToolTip = 'Specifies the value of the Purchase Return Orders - Open field.';
                 }
                 field("Purchase Credit Memos - All"; Rec."BET FN Purchase Cr Memos All")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Purchase Credit Memos";
-                    ToolTip = 'Specifies the value of the Purchase Credit Memos - All field.';
                 }
             }
             cuegroup("Quality Checks")
@@ -132,14 +119,12 @@ page 5232609 "BET FN Purchaser Activities"
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Quality Checksum";
                     LookupPageId = "BET FN Quality Checksum";
-                    ToolTip = 'Specifies the value of the Not Relased QC Documents field.';
                 }
                 field("Not Finished QC Documents"; Rec."BET FN Not Finished QC Docs")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Quality Checksum";
                     LookupPageId = "BET FN Quality Checksum";
-                    ToolTip = 'Specifies the value of the Not Finished QC Documents field.';
                 }
             }
         }

@@ -16,12 +16,14 @@ tableextension 5232685 "BET FN User Setup Ext" extends "User Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Photo Camera Path';
+            ToolTip = 'Specifies the Photo Camera Path.';
         }
         #region [advice]
         field(5079203; "BET FN Finish Advice"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Finish Advice';
+            ToolTip = 'Specifies if the finishing of advices is allowed.';
         }
         #endregion [advice]
         #region [item-correction]
@@ -29,6 +31,7 @@ tableextension 5232685 "BET FN User Setup Ext" extends "User Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Start Item Correction';
+            ToolTip = 'Specifies if starting an Item Correction is allowed.';
         }
         #endregion [item-correction]
         #region [fashion-documents]
@@ -36,6 +39,7 @@ tableextension 5232685 "BET FN User Setup Ext" extends "User Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Hide External Documents';
+            ToolTip = 'Specifies if External Documents are hidden.';
         }
         #endregion [fashion-documents]
         field(5079206; "BET FN Whse Pos Neg Adj all"; Boolean)
@@ -52,11 +56,13 @@ tableextension 5232685 "BET FN User Setup Ext" extends "User Setup"
             Caption = 'Default Printer Name';
             DataClassification = CustomerContent;
             TableRelation = Printer;
+            ToolTip = 'Specifies the default printer name for that user.';
         }
         field(5407621; "BET FN Allowance Post Log Cor"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Allow Post Log. Correction';
+            ToolTip = 'Specifies if the posting of Logistic Corrections is allowed.';
         }
         #region [package-preacquisition]
         field(5079200; "BET FN Vendor No."; Code[20])
@@ -64,6 +70,7 @@ tableextension 5232685 "BET FN User Setup Ext" extends "User Setup"
             DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the vendor no. of the user in the supplier portal.';
         }
         #endregion [package-preacquisition]
     }

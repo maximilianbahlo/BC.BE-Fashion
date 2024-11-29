@@ -40,7 +40,7 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
             Caption = 'Size Run Code';
             Editable = false;
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             var
                 SizesAssi_LT: Record "BET FN Sizes Assigned";
@@ -62,7 +62,7 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
             Caption = 'Size Code';
             Editable = false;
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             var
                 ProdOrderLineFunctions_LC: Codeunit "BET FN Production Ord Ln Funcs";
@@ -77,7 +77,7 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
             Caption = 'Colour Code';
             Editable = false;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
                 ProdOrderLineFunctions_LC: Codeunit "BET FN Production Ord Ln Funcs";

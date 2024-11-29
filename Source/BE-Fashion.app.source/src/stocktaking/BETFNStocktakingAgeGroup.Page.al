@@ -20,23 +20,18 @@ page 5079346 "BET FN Stocktaking Age Group"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Start Date"; Rec."Start Date")
                 {
-                    ToolTip = 'Specifies the Start Date.';
                 }
                 field("End Date"; Rec."End Date")
                 {
-                    ToolTip = 'Specifies the End Date.';
                 }
                 field("Depreciation %"; Rec."Depreciation %")
                 {
-                    ToolTip = 'Specifies the Depreciation %.';
                 }
             }
         }

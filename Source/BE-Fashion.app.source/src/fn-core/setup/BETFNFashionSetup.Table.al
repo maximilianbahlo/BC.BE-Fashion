@@ -18,15 +18,18 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Central Warehouse Whole Sale';
             TableRelation = Location;
+            ToolTip = 'Specifies the Location Code for the Central Warehouse (Whole Sale).';
         }
         field(3; "Central Warehouse Retail"; Code[10])
         {
             Caption = 'Central Warehouse Retail';
             TableRelation = Location;
+            ToolTip = 'Specifies the Location Code for the Central Warehouse (Retail).';
         }
         field(4; "Single Ident Allowed"; Boolean)
         {
             Caption = 'Single Ident Allowed';
+            ToolTip = 'Specifies if Single Idents are allowed.';
         }
         field(5; "Calculation Method"; Option)
         {
@@ -40,40 +43,48 @@ table 5079200 "BET FN Fashion Setup"
             InitValue = Ranking;
             OptionCaption = 'Proposal,Packing Unit,Ranking';
             OptionMembers = Proposal,"Packing Unit",Ranking;
+            ToolTip = 'Specifies the Default Distribution Option.';
         }
         field(7; "Create EAN card automaticly"; Boolean)
         {
             Caption = 'Create EAN card automatically';
             InitValue = true;
+            ToolTip = 'Specifies if EAN-codes will be automatically created.';
         }
         field(8; "Tracking Code Group Ident"; Code[20])
         {
             Caption = 'Tracking Code Group Ident';
             TableRelation = "Item Tracking Code";
+            ToolTip = 'Specifies the Tracking Code Group Ident.';
         }
         field(9; "Tracking Code Single Ident"; Code[20])
         {
             Caption = 'Tracking Code Single Ident';
             TableRelation = "Item Tracking Code";
+            ToolTip = 'Specifies the Tracking Code Single Ident.';
         }
         field(10; "Negativ Inventory allowed"; Boolean)
         {
             Caption = 'Negativ Inventory allowed';
+            ToolTip = 'Specifies whether negative inventory is allowed for an item with item tracking (e.g. serial no. / lot no.).';
         }
         field(11; "Group Ident Nos."; Code[20])
         {
             Caption = 'Group Ident Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the Group Ident number-series.';
         }
         field(12; "Single Ident Nos."; Code[20])
         {
             Caption = 'Single Ident Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the Single Ident number-series.';
         }
         field(15; "EAN Codes"; Code[20])
         {
             Caption = 'EAN Codes';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the EAN-Codes.';
         }
         field(16; Redistribution; Code[20])
         {
@@ -82,98 +93,116 @@ table 5079200 "BET FN Fashion Setup"
             ObsoleteState = Pending;
             ObsoleteTag = '25.0';
             ObsoleteReason = '#33434 Field will be removed, because of usage.';
+            ToolTip = 'Specifies the number-series for Redistributions.';
         }
         field(17; "Label Print Job Nos."; Code[20])
         {
             Caption = 'Label Print Job Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Printjobs.';
         }
         field(18; "Retail Price Reductions"; Code[20])
         {
             Caption = 'Retail Price Reductions';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Retail Price Reductions.';
         }
         field(19; Distributions; Code[20])
         {
             Caption = 'Distributions';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Distributions.';
         }
         field(21; Gratifications; Code[20])
         {
             Caption = 'Gratifications';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Gratifications.';
         }
         field(22; Stocktakings; Code[20])
         {
             Caption = 'Stocktakings';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Stocktakings.';
         }
         field(23; Allocations; Code[20])
         {
             Caption = 'Allocations';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Picking Proposals.';
         }
         field(25; "Receipt Book"; Code[20])
         {
             Caption = 'Receipt Book';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Receipt Books.';
         }
         field(26; "Sales Order Corrections"; Code[20])
         {
             Caption = 'Sales Order Corrections';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Sales Order Corrections.';
         }
         field(27; "Sales Distribution"; Code[20])
         {
             Caption = 'Sales Distribution';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Sales Distributions.';
         }
         field(28; "Stocktaking Bin Check"; Code[20])
         {
             Caption = 'Stocktaking Bin Check';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Stocktaking Bin Check.';
         }
         field(29; Productplanning; Code[20])
         {
             Caption = 'Productplanning';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Productplanning.';
         }
         field(30; "Consignment Invoices"; Code[20])
         {
             Caption = 'Consignment Invoices';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for consignment Invoices.';
         }
         field(31; "Whole Sale Price List"; Code[20])
         {
             Caption = 'Whole Sale Price List';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Whole Sale Price Lists.';
         }
         field(33; Replenishments; Code[20])
         {
             Caption = 'Replenishments';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Replenishments.';
         }
         field(34; "Posted Sales Order Corrections"; Code[20])
         {
             Caption = 'Posted Sales Order Corrections';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Posted Sales Order Corrections.';
         }
         field(35; "Default Return Location"; Code[10])
         {
             Caption = 'Default Return Location';
             TableRelation = Location;
+            ToolTip = 'Specifies the Default Return Location Code.';
         }
         field(36; "Post direct Transfer with FN"; Boolean)
         {
 
             Caption = 'Post direct Transfer with FN';
             InitValue = true;
+            ToolTip = 'Specifies if direct transfers are posted using BE-terna Fashion posting methods.';
         }
         field(40; FDim1; Code[20])
         {
             Caption = 'Fashion Dimension 1 Code';
             TableRelation = "BET FN Fashion Dimensions";
-
+            ToolTip = 'Specifies the Fashion Dimension 1.';
             trigger OnValidate()
             begin
                 CheckEntries();
@@ -183,7 +212,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Fashion Dimension 2 Code';
             TableRelation = "BET FN Fashion Dimensions";
-
+            ToolTip = 'Specifies the Fashion Dimension 2.';
             trigger OnValidate()
             begin
                 CheckEntries();
@@ -193,7 +222,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Fashion Dimension 3 Code';
             TableRelation = "BET FN Fashion Dimensions";
-
+            ToolTip = 'Specifies the Fashion Dimension 3.';
             trigger OnValidate()
             begin
                 CheckEntries();
@@ -203,7 +232,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Fashion Dimension 4 Code';
             TableRelation = "BET FN Fashion Dimensions";
-
+            ToolTip = 'Specifies the Fashion Dimension 4.';
             trigger OnValidate()
             begin
                 CheckEntries();
@@ -213,7 +242,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Fashion Dimension 5 Code';
             TableRelation = "BET FN Fashion Dimensions";
-
+            ToolTip = 'Specifies the Fashion Dimension 5.';
             trigger OnValidate()
             begin
                 CheckEntries();
@@ -223,7 +252,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Fashion Dimension 6 Code';
             TableRelation = "BET FN Fashion Dimensions";
-
+            ToolTip = 'Specifies the Fashion Dimension 6.';
             trigger OnValidate()
             begin
                 CheckEntries();
@@ -233,7 +262,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Fashion Dimension 7 Code';
             TableRelation = "BET FN Fashion Dimensions";
-
+            ToolTip = 'Specifies the Fashion Dimension 7.';
             trigger OnValidate()
             begin
                 CheckEntries();
@@ -243,7 +272,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Fashion Dimension 8 Code';
             TableRelation = "BET FN Fashion Dimensions";
-
+            ToolTip = 'Specifies the Fashion Dimension 8.';
             trigger OnValidate()
             begin
                 CheckEntries();
@@ -253,7 +282,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Fashion Dimension 9 Code';
             TableRelation = "BET FN Fashion Dimensions";
-
+            ToolTip = 'Specifies the Fashion Dimension 9.';
             trigger OnValidate()
             begin
                 CheckEntries();
@@ -263,7 +292,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Fashion Dimension 10 Code';
             TableRelation = "BET FN Fashion Dimensions";
-
+            ToolTip = 'Specifies the Fashion Dimension 10.';
             trigger OnValidate()
             begin
                 CheckEntries();
@@ -273,31 +302,38 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Division used';
             InitValue = true;
+            ToolTip = 'Specifies if divisions are used in the master data.';
         }
         field(62; "Main Waregroups used"; Boolean)
         {
             Caption = 'Main Waregroups used';
             InitValue = true;
+            ToolTip = 'Specifies if Main Waregroups are used in the master data.';
         }
         field(63; "Brands used"; Boolean)
         {
             Caption = 'Brands used';
+            ToolTip = 'Specifies if brands are used in the master data.';
         }
         field(65; "Use Calendar for Purchase"; Boolean)
         {
             Caption = 'Use Calendar for Purchase';
+            ToolTip = 'Specifies if Calendar is used for Purchase.';
         }
         field(66; "Use Calendar for Sale"; Boolean)
         {
             Caption = 'Use Calendar for Sale';
+            ToolTip = 'Specifies if the Calendar is used for Sale.';
         }
         field(68; "Save Lot-No.-Info-Record"; Boolean)
         {
             Caption = 'Save Lot-No.-Info-Record';
+            ToolTip = 'Specifies "Save Lot-No.-Info-Record".';
         }
         field(69; "Save Serial-No.-Info-Record"; Boolean)
         {
             Caption = 'Save Serial-No.-Info-Record';
+            ToolTip = 'Specifies "Save Serial-No.-Info-Record".';
         }
         field(70; "Purch. Invoice updates Receipt"; Boolean)
         {
@@ -306,11 +342,13 @@ table 5079200 "BET FN Fashion Setup"
         field(71; "Printjob One Piece One Line"; Boolean)
         {
             Caption = 'Printjob One Piece One Line';
+            ToolTip = 'Specifies the Printjob One Piece One Line.';
         }
         field(75; "Retail Price Group"; Code[10])
         {
             Caption = 'Retail Price Group';
             TableRelation = "Customer Price Group";
+            ToolTip = 'Specifies the Retail Customer Price Group.';
         }
         field(77; "Item Creation Season Change"; Boolean)
         {
@@ -319,34 +357,40 @@ table 5079200 "BET FN Fashion Setup"
         field(78; "Filter empty lines (Purchase)"; Boolean)
         {
             Caption = 'Filter empty lines (Purchase)';
+            ToolTip = 'Specifies if empty lines are filtered (Purchase).';
         }
         field(14; "Img Attachment Type (Purchase)"; Code[10])
         {
             Caption = 'Img Attachment Type (Purchase)';
             TableRelation = "BET FN Fashion Doc Typ Assgd"."Attachment Type" where("Source Table" = const(Database::"Purchase Line"));
+            ToolTip = 'Specifies the attachment type for external documents that is beeing used when taking a picture based on a purchase document.';
         }
         field(20; "Img Attachment Type (Sales)"; Code[10])
         {
             Caption = 'Img Attachment Type (Sales)';
             TableRelation = "BET FN Fashion Doc Typ Assgd"."Attachment Type" where("Source Table" = const(Database::"Sales Line"));
+            ToolTip = 'Specifies the attachment type for external documents that is beeing used when taking a picture based on a sales document.';
         }
         field(79; "Filter empty lines (Sales)"; Boolean)
         {
             Caption = 'Filter empty lines (Sales)';
+            ToolTip = 'Specifies if empty lines are filtered (Sales).';
         }
         field(80; "Complete Whse. Receipts"; Boolean)
         {
             Caption = 'Complete Whse. Receipts';
+            ToolTip = 'Specifies if partly delivered Warehouse Receipts are deleted.';
         }
         field(81; "Complete Whse. Shipment"; Boolean)
         {
             Caption = 'Complete Whse. Shipment';
+            ToolTip = 'Specifies if partly delivered Warehouse Shipments are deleted.';
         }
         field(82; "Sales Preorder Order Type"; Code[10])
         {
             Caption = 'Sales Preorder Order Type';
             TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
-
+            ToolTip = 'Specifies the Sales Preorder Order Type.';
             trigger OnValidate()
             begin
                 if ("Sales Preorder Order Type" <> '') and ("Sales Preorder Order Type" = "Sales Reorder Order Type") then
@@ -357,7 +401,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Sales Reorder Order Type';
             TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
-
+            ToolTip = 'Specifies the Sales Reorder Order Type.';
             trigger OnValidate()
             begin
                 if ("Sales Reorder Order Type" <> '') and ("Sales Reorder Order Type" = "Sales Preorder Order Type") then
@@ -368,7 +412,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Purch. Preorder Order Type';
             TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
-
+            ToolTip = 'Specifies the Purch. Preorder Order Type.';
             trigger OnValidate()
             begin
                 if ("Purch. Preorder Order Type" <> '') and ("Purch. Preorder Order Type" = "Purch. Reorder Order Type") then
@@ -379,7 +423,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Purch. Reorder Order Type';
             TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
-
+            ToolTip = 'Specifies the Purch. Reorder Order Type.';
             trigger OnValidate()
             begin
                 if ("Purch. Reorder Order Type" <> '') and ("Purch. Reorder Order Type" = "Purch. Preorder Order Type") then
@@ -389,43 +433,51 @@ table 5079200 "BET FN Fashion Setup"
         field(86; "Sales Price per Shipment Date"; Boolean)
         {
             Caption = 'Sales Price per Shipment Date';
+            ToolTip = 'Specifies if the Sales Price in Sales Orders is calculated by using the Shipment Date of the current Sales Line.';
         }
         field(89; "Cumulative Availability"; Boolean)
         {
             Caption = 'Cumulative Availability';
+            ToolTip = 'Specifies if the availability calculation is cumulative.';
         }
         field(90; Packages; Code[20])
         {
             Caption = 'Packages';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Packages.';
         }
         field(91; "Complete Transfer Order"; Boolean)
         {
             Caption = 'Complete Transfer Order';
+            ToolTip = 'Specifies if complete Transfer Orders are used.';
         }
         field(92; "Use Colour Seasons"; Boolean)
         {
             Caption = 'Use Colour Seasons';
+            ToolTip = 'Specifies if Colour Seasons are used in the master data.';
         }
         field(94; "NOS Proposal"; Code[20])
         {
             Caption = 'NOS Proposal';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for NOS Proposals.';
         }
         field(95; Bundle; Code[20])
         {
             Caption = 'Bundles';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Bundles.';
         }
         field(96; Advices; Code[20])
         {
             Caption = 'Advices';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Advices.';
         }
         field(98; "Disable Reservation"; Boolean)
         {
             Caption = 'Disable Reservation';
-
+            ToolTip = 'Specifies if Reservation is disabled.';
             trigger OnValidate()
             var
                 ReservationEntry: Record "Reservation Entry";
@@ -441,16 +493,19 @@ table 5079200 "BET FN Fashion Setup"
         field(99; "Non Gross Sales Price necess."; Boolean)
         {
             Caption = 'Non Gross Sales Price necess.';
+            ToolTip = 'Specifies if a Gross Sales Price is not necessary.';
         }
         field(100; "Shop Class Sales Period"; DateFormula)
         {
             Caption = 'Shop Class Sales Period';
+            ToolTip = 'Specifies the Shop Class Sales Period.';
         }
         field(101; "Calculation Type Shop Class"; Option)
         {
             Caption = 'Calculation Type Shop Class';
             OptionCaption = 'Share of Branches %,Turnover Distribution %';
             OptionMembers = "Share of Branches %","Turnover Distribution %";
+            ToolTip = 'Specifies the Calculation Type Shop Class.';
         }
         field(102; "Default Sanction Account"; Code[20])
         {
@@ -482,90 +537,109 @@ table 5079200 "BET FN Fashion Setup"
             InitValue = "Item Colour";
             OptionCaption = 'Item,Item Colour';
             OptionMembers = Item,"Item Colour";
+            ToolTip = 'Specifies the Default Reduction Level.';
         }
         field(106; "Matrix View for non editable"; Code[10])
         {
             Caption = 'Matrixview for non editable';
+            ToolTip = 'Specifies if the Matrix View is not editable.';
         }
         field(107; "Posted Advice Nos."; Code[20])
         {
             Caption = 'Posted Advice Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Posted Advices.';
         }
         field(108; "Dif. AdviceGenB. Posting Group"; Code[20])
         {
             Caption = 'Dif. Advice GenBus. Posting Group';
             TableRelation = "Gen. Business Posting Group";
+            ToolTip = 'Specifies the General Business Posting Group that is used for posting differences from advices.';
         }
         field(109; "Dif. Advice Reason Code"; Code[10])
         {
             Caption = 'Dif. Advice Dif. Advice Reason Code';
             TableRelation = "Reason Code";
+            ToolTip = 'Specifies the Reason Code that is used for posting differences from advices.';
         }
         field(110; "Finish Advice automatically"; Boolean)
         {
             Caption = 'Finish Advice automatically';
+            ToolTip = 'Specifies if advices will be finished automatically.';
         }
         field(111; "Advice Qty.Diff.Type"; Option)
         {
             Caption = 'Adivce Qty.Diff.Type';
             OptionCaption = 'Pos./Neg. Adj.,Purchase';
             OptionMembers = "Pos./Neg. Adj.",Purchase;
+            ToolTip = 'Specifies how differences from advices should be posted.';
         }
         field(122; "Delete Printjobs"; DateFormula)
         {
             Caption = 'Delete Printjobs';
+            ToolTip = 'Specifies if old printjobs should be deleted.';
         }
         field(124; "Delete Picking Proposals"; DateFormula)
         {
             Caption = 'Delete Picking Proposals';
+            ToolTip = 'Specifies if old Picking Proposals should be deleted.';
         }
         field(125; "Delete Session Events"; DateFormula)
         {
             Caption = 'Delete Session Events';
+            ToolTip = 'Specifies if old Session Events should be deleted.';
         }
         field(126; "Delete EDI Event Journals"; DateFormula)
         {
             Caption = 'Delete EDI Event Journals';
+            ToolTip = 'Specifies if old EDI Event Journals should be deleted.';
         }
         field(130; "Freight List Nos."; Code[20])
         {
             Caption = 'Freight List Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Freight Lists.';
         }
         field(131; "Registered Freight List Nos."; Code[20])
         {
             Caption = 'Registered Freight List Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Registered Freight Lists.';
         }
         field(140; "Package Scan Nos."; Code[20])
         {
             Caption = 'Package Scans';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Package Scans.';
         }
         field(300; "Current Purchase Season"; Code[10])
         {
             Caption = 'Current Purchase Season';
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Current Purchase Season.';
         }
         field(301; "Current Sales Season"; Code[10])
         {
             Caption = 'Current Sales Season';
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Current Sales Season.';
         }
         field(302; "Check Current Sales Season"; Boolean)
         {
             Caption = 'Check Current Sales Season';
+            ToolTip = 'Specifies the Check Current Sales Season.';
         }
         field(308; "Current Season Of Evaluation"; Code[10])
         {
             Caption = 'Current Season Of Evaluation';
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Current Season Of Evaluation.';
         }
         field(330; "PostWithemptGen.Bus.PosGr.allo"; Boolean)
         {
             Caption = 'Posting with empty Gen. Bus. Posting Gr. allowed';
             Description = 'BEDAV SF 18.03.16';
+            ToolTip = 'Specifies if posting with an empty General Business Posting Group is allowed.';
         }
         field(352; "Item Numbering"; Option)
         {
@@ -585,6 +659,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Default Colour';
             TableRelation = "BET FN Colour";
+            ToolTip = 'Specifies the default Colour Code.';
         }
         field(550; "EDI EAN Items allowed"; Boolean)
         {
@@ -597,25 +672,30 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Process Chain Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Process Chains.';
         }
         field(613; "Delivery Distribution Nos."; Code[20])
         {
             Caption = 'Order Split Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Delivery Distributions.';
         }
         field(700; "Test E-Mail Address"; Text[80])
         {
             Caption = 'Test E-Mail Address';
+            ToolTip = 'Specifies the E-Mail Address that is used for testing.';
         }
         field(800; "Use Vendor Colour as Internal"; Boolean)
         {
             Caption = 'Use Vendor Colour as Internal';
+            ToolTip = 'Specifies if Vendor Colours are used as internal colours.';
         }
         field(801; "Source for Colour Description"; Option)
         {
             Caption = 'Source for Colour Description';
             OptionCaption = 'Internal Colour,Vendor Colour,Statistic Colour';
             OptionMembers = "Internal Colour","Vendor Colour","Statistic Colour";
+            ToolTip = 'Specifies the Source for the Colour Description.';
         }
         field(13; "Company Start ID No. Series"; Code[5])
         {
@@ -626,106 +706,129 @@ table 5079200 "BET FN Fashion Setup"
         field(5079400; "Reduction realized by transfer"; Boolean)
         {
             Caption = 'Reduction realized by transfer';
+            ToolTip = 'Specifies if reductions are realized by posted transfer orders.';
         }
         field(5079401; "Posted Retail Price Reductions"; Code[20])
         {
             Caption = 'Posted Retail Price Reductions';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Posted Retail Price Reductions.';
         }
         field(5079402; "Logistic Corr. Nos."; Code[20])
         {
             Caption = 'Logistic Corr. Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Logistic Corrections.';
         }
         field(5079403; "Logistic Corr. PostingGroup"; Code[20])
         {
             Caption = 'Logistic Corr. PostingGroup';
             TableRelation = "Gen. Business Posting Group";
+            ToolTip = 'Specifies the Posting Group for Logistic Corrections.';
         }
         field(5079404; "Logistic Corr. Reason Code"; Code[10])
         {
             Caption = 'Logistic Corr. Reason Code';
             TableRelation = "Reason Code";
+            ToolTip = 'Specifies the Reason Code for Logistic Corrections.';
         }
         field(5079405; "Posted Logistic Corr. Nos."; Code[20])
         {
             Caption = 'Posted Logistic Corr. Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Posted Logistic Corrections.';
         }
         field(5232710; "Order Proposal Nos."; Code[20])
         {
             Caption = 'Order Proposal Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Order Proposals.';
         }
         field(5232711; "Posted Gratifications"; Code[20])
         {
             Caption = 'Posted Gratifications';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Posted Gratifications.';
         }
         field(5232712; "Assembly Order with Produc.Bom"; Boolean)
         {
             Caption = 'Assembly Order with Produc.Bom';
+            ToolTip = 'Specifies if Assembly Order is used with Production Bom.';
         }
         field(5232713; "Noti.LinkAddress Legal Details"; Text[100])
         {
             Caption = 'Notification Link Address Legal Details';
+            ToolTip = 'Specifies the Notification Link-Address for Legal Details.';
         }
         field(5232714; "Use Item No. 2 in Reports"; Boolean)
         {
             Caption = 'Use Item No. 2 in Reports';
+            ToolTip = 'Specifies if Item No. 2 is used instead of Item No. in Reports.';
         }
         field(5232715; "Use Phys. Inventory Query"; Boolean)
         {
             Caption = 'Use Phys. Inventory Query';
+            ToolTip = 'Specifies if the calculation in Physical Inventory Documents uses the BE-terna Fashion-query.';
         }
         field(5232716; "Gen. Bus. Posting Group Tr."; Code[20])
         {
             Caption = 'Gen. Bus. Posting Group Tr.';
             TableRelation = "Gen. Business Posting Group";
+            ToolTip = 'Specifies the General Business Posting Group for Transfers.';
         }
         field(5232717; "Gen. Bus. Posting Gr. P. Inv."; Code[20])
         {
             Caption = 'Gen. Bus. Posting Gr. P. Inv.';
             TableRelation = "Gen. Business Posting Group";
+            ToolTip = 'Specifies the General Business Posting Group for Physical Inventory Documents.';
         }
         field(5232718; "Symb. Invalid Variants Matrix"; Code[3])
         {
             Caption = 'Symbols Invalid Variants Matrix';
+            ToolTip = 'Specifies the symbols used for invalid item variants in the matrix.';
         }
         field(5232719; "Availability with Assembly Ord"; Boolean)
         {
             Caption = 'Availability with Assembly Ord';
+            ToolTip = 'Specifies whether the availability calculation takes Assembly Orders into account';
         }
         field(5232720; "Availability with Prod.Orders"; Boolean)
         {
             Caption = 'Availability with Prod.Orders';
+            ToolTip = 'Specifies whether the availability calculation takes Production Orders into account.';
         }
         field(5232721; "Availability with Trans.Order"; Boolean)
         {
             Caption = 'Availability with Transfer Order';
+            ToolTip = 'Specifies whether the availability calculation takes Transfer Orders into account';
         }
         field(5407700; "Test Database"; Boolean)
         {
             Caption = 'Test Database';
+            ToolTip = 'Specifies the Test Database.';
         }
         field(5407701; "Check Warehouse Employee"; Boolean)
         {
             Caption = 'Check Warehouse Employee';
+            ToolTip = 'Specifies if Warehouse Employee will be checked.';
         }
         field(5407802; "Reg. Inv. Restacking Nos."; Code[20])
         {
             Caption = 'Reg. Inv. Restacking Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Reg. Inv. Restackings.';
         }
         field(5407837; "Collective Invoice Nos."; Code[20])
         {
 
             Caption = 'Collective Invoice Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Collective Invoices.';
         }
         field(5407838; "Use Order Type (Variable) Sal."; Boolean)
         {
             Caption = 'Use Order Type (Variable) (Sales)';
+            ToolTip = 'Specifies if Order Type (Variable) is mandatory.';
         }
         field(5407839; "Use Order Type (Variable) Pur."; Boolean)
         {
@@ -733,66 +836,79 @@ table 5079200 "BET FN Fashion Setup"
             ObsoleteState = Pending;
             ObsoleteReason = '#34316 Pending removal - field will be removed in the future, because of no essential usage.';
             ObsoleteTag = '25.1';
+            ToolTip = 'Specifies if Order Type (Variable) is used.';
         }
         field(5407840; "Centr. Whse. Def. Loc. In SO"; Boolean)
         {
 
             Caption = 'Use Central Whse. as Def. Location in Sales Order';
+            ToolTip = 'Specifies the default Location Code for Sales Orders.';
         }
         field(5407841; "Use Item Category"; Boolean)
         {
 
             Caption = 'Use Item Category';
+            ToolTip = 'Specifies if Item Categories are used in the master data.';
         }
         field(5407842; "Use FN Item Variant"; Boolean)
         {
 
             Caption = 'Use Fashion Item Variant';
+            ToolTip = 'Specifies if the BE-terna Fashion Item Variant is used. Each item variant represents a unique combination of a size run, size and colour';
         }
         field(5407843; "Init. Whse. Qty. to Ship"; Boolean)
         {
 
             Caption = 'Init. Qty. to Ship with 0 in Whse. Shipment';
+            ToolTip = 'Specifies if "Qty. to Ship." is initialised in warehouse shipments.';
         }
         field(5407844; "Check Sales Doc. Ret. Reason"; Boolean)
         {
 
             Caption = 'Check Return Reason in Sales Documents';
+            ToolTip = 'Specifies if the Return Reason Codes in Sales Documents will be checked.';
         }
         field(5407845; "Check Sales Doc. Unit Price"; Boolean)
         {
 
             Caption = 'Check Sales Price in Sales Documents';
+            ToolTip = 'Specifies if Unit Prices in Sales Documents will be checked.';
         }
         field(5407846; PostWithEmptVATBusPosGrAllowed; Boolean)
         {
 
             Caption = 'Posting with empty VAT Bus. Posting Gr. (Price) allowed';
+            ToolTip = 'Specifies if posting with an empty VAT Business Posting Group is allowed.';
         }
         field(5407847; "Check PO Exp. Rec. Date"; Boolean)
         {
 
             Caption = 'Check Exp. Receipt Date in Purchase Order';
+            ToolTip = 'Specifies if Expected Receipt Date is mandatory in Purchase Orders.';
         }
         field(5407848; "Check PO Order Date"; Boolean)
         {
 
             Caption = 'Check Order Date in Purchase Order';
+            ToolTip = 'Specifies if Order Date is mandatory in Purchase Orders.';
         }
         field(5407849; "Check Purch Doc. Ret. Reason"; Boolean)
         {
 
             Caption = 'Check Return Reason in Purchase Documents';
+            ToolTip = 'Specifies if Return Reason Code is mandatory in Purchase Documents.';
         }
         field(5407850; "Check Whse. Ship. Status"; Boolean)
         {
 
             Caption = 'Whse. Shipment check Status ';
+            ToolTip = 'Specifies if Warehouse Shipments will be automatically released before posting.';
         }
         field(5407851; "Check Whse. Ship Ship. Agent"; Boolean)
         {
 
             Caption = 'Whse. Shipment check Shipping Agent';
+            ToolTip = 'Specifies if a shipping agent code will be mandatory in a warehouse shipment.';
         }
         field(5407852; "Item Variant mandatory for BOM"; Boolean)
         {
@@ -803,63 +919,75 @@ table 5079200 "BET FN Fashion Setup"
         {
 
             Caption = 'Allow Whse. Ship. Del. Before';
+            ToolTip = 'Specifies if a document with a posting date before the defined date can be deleted.';
         }
         field(5407854; "Allow Whse. Rcpt. Del. Before"; Date)
         {
 
             Caption = 'Allow Whse. Rcpt. Del. Before';
+            ToolTip = 'Specifies if a document with a posting date before the defined date can be deleted.';
         }
         field(5407855; "Allow Trans. Ship. Del. Before"; Date)
         {
 
             Caption = 'Allow Trans. Ship. Del. Before';
+            ToolTip = 'Specifies if a document with a posting date before the defined date can be deleted.';
         }
         field(5407856; "Allow Trans. Rcpt. Del. Before"; Date)
         {
 
             Caption = 'Allow Trans. Rcpt. Del. Before';
+            ToolTip = 'Specifies if a document with a posting date before the defined date can be deleted.';
         }
         field(5407857; "Allow Assembly Del. Before"; Date)
         {
 
             Caption = 'Allow Assembly Del. Before';
+            ToolTip = 'Specifies if a document with a posting date before the defined date can be deleted.';
         }
         field(5407858; "Allow Phys. Invt. Mod. Before"; Date)
         {
 
             Caption = 'Allow Phys. Invt. Mod. Before';
+            ToolTip = 'Specifies if a document with a posting date before the defined date can be deleted.';
         }
         field(5407859; "Allow Phys. Invt. Del. Before"; Date)
         {
 
             Caption = 'Allow Phys. Invt. Del. Before';
+            ToolTip = 'Specifies if a document with a posting date before the defined date can be deleted.';
         }
         field(5407860; "Default Rounded Price Code"; Code[10])
         {
             Caption = 'Default Rounded Price Code';
             TableRelation = "BET FN Rounded Prices Header".Code;
+            ToolTip = 'Specifies the default Default Rounded Price Code.';
         }
         #region [scancheck]
         field(5407861; "Scan Check Nos."; Code[20])
         {
             Caption = 'Scan Check Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Scan Check.';
         }
         #endregion [scancheck]
         #region [core-data-creation]
         field(5407862; "Item Creation Purchase Price"; Enum "BET FN Item Creation Pr Lt Typ")
         {
             Caption = 'Item Creation Purchase Price List';
+            ToolTip = 'Specifies which price list is used when an item is created from a purchase order.';
         }
         field(5407863; "Item Creation Sales Price"; Enum "BET FN Item Creation Pr Lt Typ")
         {
             Caption = 'Item Creation Sales Price List';
+            ToolTip = 'Specifies which price list is used when an item is created from a purchase order.';
         }
         #endregion [core-data-creation]
         #region [price-management]
         field(5407864; "Price Mgt Sales Price List"; Enum "BET FN Item Creation Pr Lt Typ")
         {
             Caption = 'Price Mgt Sales Price List';
+            ToolTip = 'Specifies which price list is used for new sales prices by the price management.';
         }
         field(5407865; "Use Price Notif. Entry"; Boolean)
         {
@@ -868,6 +996,7 @@ table 5079200 "BET FN Fashion Setup"
             ObsoleteState = Pending;
             ObsoleteReason = '#31289 - Will be removed in the future';
             ObsoleteTag = '24.0';
+            ToolTip = 'Use new Price Notification Entry table and pages instead of Price Mgt. Location';
             trigger OnValidate()
             var
                 BETFNPriceMgt: Codeunit "BET FN Price Mgt";
@@ -887,16 +1016,19 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Inventory Valuation Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the Inventory Valuation Nos.';
         }
         field(5594081; "Revaluation Journal Template"; Code[10])
         {
             Caption = 'Revaluation Journal Template';
             TableRelation = "Item Journal Template";
+            ToolTip = 'Specifies the Revaluation Journal Template.';
         }
         field(5594082; "Gen. Bus. Posting Group Reval."; Code[20])
         {
             Caption = 'Gen. Bus. Posting Group Reval.';
             TableRelation = "Gen. Business Posting Group";
+            ToolTip = 'Specifies the Gen. Bus. Posting Group Reval.';
         }
         #endregion [inventory-valuation]
         #region [purch-order-split]
@@ -904,6 +1036,7 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Split Order Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies a separate number-series for purchase split orders. Leave this field empty to use standard numbering of split orders (PurchaseOrderNo+1, PurchaseOrderNo+2 etc.)';
         }
         #endregion [purch-order-split]
         #region [shadow-stock]
@@ -911,31 +1044,37 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Pos.Adj.Shadow Posting Group';
             TableRelation = "Gen. Business Posting Group";
+            ToolTip = 'Specifies the Pos.Adj.Shadow Posting Group.';
         }
         field(5594091; "Pos.Adj.Shadow Inv.PostingGrp"; Code[20])
         {
             Caption = 'Pos.Adj.Shadow Inv.PostingGrp';
             TableRelation = "Inventory Posting Group";
+            ToolTip = 'Specifies the Pos.Adj.Shadow Inv.PostingGrp.';
         }
         field(5594092; "Neg.Adj.Shadow Posting Group"; Code[20])
         {
             Caption = 'Neg.Adj.Shadow Posting Group';
             TableRelation = "Gen. Business Posting Group";
+            ToolTip = 'Specifies the Neg.Adj.Shadow Posting Group.';
         }
         field(5594093; "Neg.Adj.Shadow Inv.PostingGrp"; Code[20])
         {
             Caption = 'Neg.Adj.Shadow Inv.PostingGrp';
             TableRelation = "Inventory Posting Group";
+            ToolTip = 'Specifies the Neg.Adj.Shadow Inv.PostingGrp.';
         }
         field(5594094; "Transfer Shadow Inv.PostingGrp"; Code[20])
         {
             Caption = 'Transfer Shadow Inv.PostingGrp';
             TableRelation = "Inventory Posting Group";
+            ToolTip = 'Specifies the Transfer Shadow Inv.PostingGrp.';
         }
         field(5594095; "Transfer Shadow Posting Group"; Code[20])
         {
             Caption = 'Transfer Shadow Posting Group';
             TableRelation = "Gen. Business Posting Group";
+            ToolTip = 'Specifies the Transfer Shadow Posting Group.';
         }
         #endregion [shadow-stock]
         #region [restacking and pullback]
@@ -943,40 +1082,46 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Pullback Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the Pullback Nos.';
         }
         field(5594101; "Restacking Nos."; Code[20])
         {
             Caption = 'Restacking Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the Restacking Nos.';
         }
         field(5594102; "Rest. default Max. Qty. To-Loc"; Decimal)
         {
             Caption = 'Restacking Default Max. Qty. To-Loc';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
+            ToolTip = 'Specifies the Restacking Default Max. Qty. To-Loc.';
         }
         field(5594103; "Restacking Scan Nos."; Code[20])
         {
             Caption = 'Restacking Scan Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the Restacking Scan Nos.';
         }
         #endregion [restacking and pullback]
         field(5594104; "Use FN Whse. Posting CODs"; Boolean)
         {
             Caption = 'Use BE-terna Fashion Posting';
             InitValue = true;
+            ToolTip = 'Specifies if the BE-terna Fashion posting codeunits will be used for warehouse receipt and shipment posting.';
         }
         field(5594105; "Create Barcodes with BE-Code"; Boolean)
         {
             Caption = 'Create Barcodes with BE-Code';
             InitValue = true;
+            ToolTip = 'Specifies whether Barcodes are generated with the BE-Code App.';
         }
         #region [deficiency]
         field(5594106; "Default Deficiency Account"; Code[20])
         {
             Caption = 'Default Deficiency Acount';
             TableRelation = "G/L Account" where("Direct Posting" = const(true));
-
+            ToolTip = 'Specifies the Default Deficiency Account.';
             trigger OnValidate()
             var
                 GLAccount: Record "G/L Account";
@@ -995,16 +1140,19 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Deficiency Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Deficiencies .';
         }
         field(5594108; "Deficiency Tmplt Nos."; Code[20])
         {
             Caption = 'Deficiency Tmplt. Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the number-series for Deficiency Templates.';
         }
         # endregion [deficiency]
         field(5594110; "Consignment Calculation"; Enum "BET FN Consignment Calculation")
         {
             Caption = 'Consignment Calculation';
+            ToolTip = 'Specifies consignment calculation.';
         }
         field(5594111; "Advanced Consignment Handling"; Boolean)
         {
@@ -1013,43 +1161,52 @@ table 5079200 "BET FN Fashion Setup"
             ObsoleteState = Pending;
             ObsoleteReason = '#31289 - Will be removed in the future.';
             ObsoleteTag = '24.0';
+            ToolTip = 'Specifies if advanced consignment handling should be used.';
         }
         field(5594112; "Consignment Invoicing"; Enum "BET FN Consignment Invoicing")
         {
             Caption = 'Consignment Invoicing';
+            ToolTip = 'Specifies consignment invoicing.';
         }
         field(5594113; "Suppress Commit"; Boolean)
         {
             Caption = 'Suppress Commit';
             InitValue = true;
+            ToolTip = 'Specifies whether suppress commit should be checked.';
         }
         field(5594114; "CsdrRets in SalesEntrsToRplnsh"; Boolean)
         {
             Caption = 'Consider Returns in Sales Entries to Replenish';
+            ToolTip = 'Specifies if returns will be considered in "Sales Entries to Replenish".';
         }
         field(5594115; "Item Picture Level"; Enum "BET FN Item Picture Level")
         {
             Caption = 'Item Picture Level';
+            ToolTip = 'Specifies to which table the Item images are assigned. The corresponding factbox is displayed on the documents.';
         }
         field(5594116; "Skip manual whse event test"; Boolean)
         {
             Caption = 'Skip Manual Whse.-Event Test';
+            ToolTip = 'Specifies whether it should be checked whether posting should be made with the be-terna fashion codeunit.';
         }
         #region [intercompany]
         field(5594117; "IC Order Nos."; Code[20])
         {
             Caption = 'IC Order Nos.';
             TableRelation = "No. Series".Code;
+            ToolTip = 'Specifies the IC Order Numberseries.';
         }
         field(5594118; "IC Order Type (Sale)"; Code[10])
         {
             Caption = 'IC Order Type (Sale)';
             TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
+            ToolTip = 'Specifies the Sales Order Type for Intercompany.';
         }
         field(24; "IC Order Type (Purchase)"; Code[10])
         {
             Caption = 'IC Order Type (Purchase)';
             TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
+            ToolTip = 'Specifies the Purchase Order Type for Intercompany.';
         }
         #endregion
         field(32; "Check Identcard existing"; Boolean)
@@ -1057,28 +1214,32 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Check Identcard existing';
             DataClassification = CustomerContent;
             InitValue = true;
+            ToolTip = 'Specifies whether it should be checked whether an Identcard exists.';
         }
         field(5594119; "Use FN Production Handling"; Boolean)
         {
             Caption = 'Use Fashion Production Handling';
             DataClassification = CustomerContent;
+            ToolTip = 'Specifies whether the Fashion Production Handling is used.';
         }
         field(5594120; "Overwrite ExtDocNo on SlsHdr"; Boolean)
         {
             Caption = 'Overwrite External Document No. on Sales Order';
             DataClassification = CustomerContent;
             InitValue = true;
+            ToolTip = 'Specifies if Warehouse Shipment posting will overwrite External Document No. on Sales Order.';
         }
         field(37; "Advanced Invt Inf with Lots"; Boolean)
         {
             Caption = 'Advanced Inventory Information with Lots';
             DataClassification = CustomerContent;
+            ToolTip = 'Specifies if Lot Nos. will be shown in the Advanced Inventory Information.';
         }
         field(38; "Over-Receipt Percent Handling"; Enum "BET FN Over-Receipt Check Type")
         {
             Caption = 'Over-Receipt Percent Handling';
             DataClassification = CustomerContent;
-
+            ToolTip = 'Specifies the value of the Over-Receipt Percent Handling field.';
             trigger OnValidate()
             begin
                 if Rec."Over-Receipt Percent Handling" <> xRec."Over-Receipt Percent Handling" then
@@ -1091,7 +1252,7 @@ table 5079200 "BET FN Fashion Setup"
             DataClassification = CustomerContent;
             DecimalPlaces = 0 : 2;
             MinValue = 0;
-
+            ToolTip = 'Specifies the value of the Maximum Over-Receipt % field.';
             trigger OnValidate()
             begin
                 if Rec."Max. Over-Receipt %" <> 0 then
@@ -1102,12 +1263,14 @@ table 5079200 "BET FN Fashion Setup"
         {
             DataClassification = CustomerContent;
             Caption = 'Allow Over-Receipt without Whse. Rec.';
+            ToolTip = 'Specifies the value of the Allow Over-Receipt without Whse. Rec. field.';
         }
         field(64; "Under-Rec. Cancel Reason Code"; Code[10])
         {
             Caption = 'Under-Receipt Cancel Reason Code';
             DataClassification = CustomerContent;
             TableRelation = "BET FN Cancel Reason".Code;
+            ToolTip = 'Specifies the value of the Under-Receipt Cancel Reason Code field.';
         }
     }
 

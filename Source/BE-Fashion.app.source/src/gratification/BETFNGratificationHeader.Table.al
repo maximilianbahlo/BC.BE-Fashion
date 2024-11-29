@@ -18,7 +18,7 @@ table 5079247 "BET FN Gratification Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin
@@ -31,15 +31,18 @@ table 5079247 "BET FN Gratification Header"
         field(2; "Creation Date"; Date)
         {
             Caption = 'Creation Date';
+            ToolTip = 'Specifies the Creation Date.';
         }
         field(4; "Evaluation Period"; Text[250])
         {
             Caption = 'Evaluation Period';
             Editable = false;
+            ToolTip = 'Specifies the Evaluation Period.';
         }
         field(5; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(7; "No. Lines"; Integer)
         {
@@ -48,6 +51,7 @@ table 5079247 "BET FN Gratification Header"
             Caption = 'No. Lines';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the No. Lines.';
         }
         field(8; "Calculated Grat. Amount (LCY)"; Decimal)
         {
@@ -56,6 +60,7 @@ table 5079247 "BET FN Gratification Header"
             Caption = 'Calculated Grat. Amount (LCY)';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Calculated Grat. Amount (LCY).';
         }
         field(15; Status; Option)
         {
@@ -63,6 +68,7 @@ table 5079247 "BET FN Gratification Header"
             Editable = false;
             OptionCaption = 'Open,Released,Posted';
             OptionMembers = Open,Released,Posted;
+            ToolTip = 'Specifies the Status.';
         }
         field(16; "No. with Gratification"; Integer)
         {
@@ -72,6 +78,7 @@ table 5079247 "BET FN Gratification Header"
             Caption = 'Nos. wit Gratification';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the No. with Gratification.';
         }
         field(17; "No. without Gratification"; Integer)
         {
@@ -81,6 +88,7 @@ table 5079247 "BET FN Gratification Header"
             Caption = 'Nos. without Gratification';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the No. without Gratification.';
         }
         field(18; "No. Series"; Code[20])
         {
@@ -91,24 +99,29 @@ table 5079247 "BET FN Gratification Header"
         field(19; "Create Voucher"; Boolean)
         {
             Caption = 'Create Voucher';
+            ToolTip = 'Specifies if Voucher is created.';
         }
         field(20; "Gratification Type"; Option)
         {
             Caption = 'Gratification Type';
             OptionCaption = 'Sales,Date';
             OptionMembers = Umsatz,Datum;
+            ToolTip = 'Specifies the Gratification Type.';
         }
         field(23; "Starting Date"; Date)
         {
             Caption = 'Starting Date';
+            ToolTip = 'Specifies the Starting Date.';
         }
         field(24; "Ending Date"; Date)
         {
             Caption = 'Ending Date';
+            ToolTip = 'Specifies the Ending Date.';
         }
         field(25; "Created by"; Code[50])
         {
             Caption = 'Created by';
+            ToolTip = 'Specifies the Created by.';
         }
     }
 

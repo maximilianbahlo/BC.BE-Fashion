@@ -19,7 +19,7 @@ table 5407837 "BET FN Collective Inv Lt Hdr"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin
@@ -33,11 +33,12 @@ table 5407837 "BET FN Collective Inv Lt Hdr"
         field(2; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "Association No."; Code[20])
         {
             Caption = 'Association No.';
-
+            ToolTip = 'Specifies the Association No.';
             trigger OnValidate()
             begin
                 CheckIfLineExists(Rec, true);
@@ -46,7 +47,7 @@ table 5407837 "BET FN Collective Inv Lt Hdr"
         field(4; "Date Filter"; Text[30])
         {
             Caption = 'Date Filter';
-
+            ToolTip = 'Specifies the date filter. All posted sales invoices and posted credit memos with a posting date within the filter will be added to the document.';
             trigger OnValidate()
             var
                 Date_LT: Record Date;
@@ -71,15 +72,17 @@ table 5407837 "BET FN Collective Inv Lt Hdr"
         {
             Caption = 'Bill-to Customer No.';
             TableRelation = Customer;
+            ToolTip = 'Specifies the Bill-to Customer No.';
         }
         field(10; "Document Date"; Date)
         {
             Caption = 'Document Date';
+            ToolTip = 'Specifies the Document Date.';
         }
         field(100; Canceled; Boolean)
         {
             Caption = 'Canceled';
-
+            ToolTip = 'Specifies if document is canceled.';
             trigger OnValidate()
             begin
                 if Canceled then begin
@@ -94,10 +97,12 @@ table 5407837 "BET FN Collective Inv Lt Hdr"
         field(101; "Cancel DateTime"; DateTime)
         {
             Caption = 'Cancel DateTime';
+            ToolTip = 'Specifies the date and time of the cancellation.';
         }
         field(102; "Cancel User ID"; Code[50])
         {
             Caption = 'Cancel User ID';
+            ToolTip = 'Specifies the user that has cancelled the document.';
         }
         field(150; Status; Option)
         {
@@ -105,6 +110,7 @@ table 5407837 "BET FN Collective Inv Lt Hdr"
             Caption = 'Status';
             OptionCaption = 'Open,Released';
             OptionMembers = Open,Released;
+            ToolTip = 'Specifies the Status.';
         }
     }
 

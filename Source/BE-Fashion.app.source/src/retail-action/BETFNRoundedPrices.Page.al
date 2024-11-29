@@ -20,19 +20,15 @@ page 5079235 "BET FN Rounded Prices"
                 Caption = 'General';
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Date; Rec.Date)
                 {
-                    ToolTip = 'Specifies the Date.';
                 }
                 field("Currency Code"; Rec."Currency Code")
                 {
-                    ToolTip = 'Specifies the Currency Code.';
                 }
             }
             part(Control9; "BET FN Rounded Prices Lines")

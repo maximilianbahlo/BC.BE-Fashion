@@ -21,39 +21,32 @@ page 5594122 "BET FN Restacking Scan Reqs."
             {
                 field(DocumentNo; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the Document No..';
                 }
                 field(SubDocumentNo; Rec."Sub Document No.")
                 {
                     Visible = false;
-                    ToolTip = 'Specifies the Sub Document No..';
                 }
                 field(FromLocationCode; Rec."From Location Code")
                 {
-                    ToolTip = 'Specifies the From Location Code.';
                 }
                 field(ToLocationCode; Rec."To Location Code")
                 {
-                    ToolTip = 'Specifies the To Location Code.';
                 }
                 field(RequestCreatedUser; Rec."Request Created User")
                 {
                     Visible = false;
                     Enabled = false;
-                    ToolTip = 'Specifies the Request Created User.';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#28857 Pending removal - field will be replaced with System field';
                     ObsoleteTag = '23.1';
                 }
                 field("Shipped Quantity"; Rec."Shipped Quantity")
                 {
-                    ToolTip = 'Specifies the Shipped Quantity of the document.';
                 }
                 field(RequestCreatedDate; Rec."Request Created Date")
                 {
                     Visible = false;
                     Enabled = false;
-                    ToolTip = 'Specifies the Request Created Date.';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#28857 Pending removal - field will be replaced with System field';
                     ObsoleteTag = '23.1';
@@ -62,45 +55,36 @@ page 5594122 "BET FN Restacking Scan Reqs."
                 {
                     Visible = false;
                     Enabled = false;
-                    ToolTip = 'Specifies the Request Created Time.';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#28857 Pending removal - field will be replaced with System field';
                     ObsoleteTag = '23.1';
                 }
                 field(RequestlistPrinted; Rec."Requestlist Printed")
                 {
-                    ToolTip = 'Specifies the Requestlist Printed.';
                 }
                 field(ScanStarted; Rec."Scan started")
                 {
-                    ToolTip = 'Specifies the Scan started.';
                 }
                 field(ScanStartedFromUser; Rec."Scan started from User")
                 {
                     Visible = false;
-                    ToolTip = 'Specifies the Scan started from User.';
                 }
                 field(ScanStartedDate; Rec."Scan started Date")
                 {
-                    ToolTip = 'Specifies the Scan started Date.';
                 }
                 field(ScanStartedTime; Rec."Scan started Time")
                 {
                     Visible = false;
-                    ToolTip = 'Specifies the Scan started Time.';
                 }
                 field(ScanFinished; Rec."Scan finished")
                 {
-                    ToolTip = 'Specifies the Scan finished.';
                 }
                 field(ScanFinishedFromUser; Rec."Scan finished from User")
                 {
                     Visible = false;
-                    ToolTip = 'Specifies the Scan finished from User.';
                 }
                 field(ScanFinishedDate; Rec."Scan finished Date")
                 {
-                    ToolTip = 'Specifies the Scan finished Date.';
                 }
             }
         }

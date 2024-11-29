@@ -10,12 +10,13 @@ table 5079274 "BET FN Location Attr Category"
         {
             Caption = 'Code';
             NotBlank = true;
+            ToolTip = 'Specifies the code for the location category.';
         }
         field(2; "Parent Category"; Code[20])
         {
             Caption = 'Parent Category';
             TableRelation = "BET FN Location Attr Category";
-
+            ToolTip = 'Specifies the location category that this location category belongs to. Location attributes that are assigned to a parent location category also apply to the child location category.';
             trigger OnValidate()
             var
                 LocationCategory: Record "BET FN Location Attr Category";
@@ -35,6 +36,7 @@ table 5079274 "BET FN Location Attr Category"
         field(3; Description; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies a description of the location category.';
         }
         field(9; Indentation; Integer)
         {

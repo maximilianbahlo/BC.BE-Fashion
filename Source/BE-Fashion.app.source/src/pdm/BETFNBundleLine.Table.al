@@ -22,6 +22,7 @@ table 5138700 "BET FN Bundle Line"
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(4; "Line No."; Integer)
         {
@@ -32,13 +33,14 @@ table 5138700 "BET FN Bundle Line"
             Caption = 'Line Type';
             OptionCaption = 'Colour,Size';
             OptionMembers = Colour,Size;
+            ToolTip = 'Specifies the Line Type.';
         }
         field(6; Colour; Code[35])
         {
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
                 SizeRunsAssi_LT: Record "BET FN Size Runs Assigned";
@@ -101,7 +103,7 @@ table 5138700 "BET FN Bundle Line"
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             var
                 BundlLine_LT: Record "BET FN Bundle Line";
@@ -123,6 +125,7 @@ table 5138700 "BET FN Bundle Line"
         field(10; Text; Text[50])
         {
             Caption = 'Text';
+            ToolTip = 'Specifies the Text.';
         }
         field(11; "Unit Cost"; Decimal)
         {
@@ -154,7 +157,7 @@ table 5138700 "BET FN Bundle Line"
         field(30; "Field 1"; Code[10])
         {
             Caption = 'Size 1';
-
+            ToolTip = 'Specifies the Field 1.';
             trigger OnValidate()
             begin
                 case "Line Type" of
@@ -177,7 +180,7 @@ table 5138700 "BET FN Bundle Line"
         field(31; "Field 2"; Code[10])
         {
             Caption = 'Size 2';
-
+            ToolTip = 'Specifies the Field 2.';
             trigger OnValidate()
             begin
                 case "Line Type" of
@@ -200,7 +203,7 @@ table 5138700 "BET FN Bundle Line"
         field(32; "Field 3"; Code[10])
         {
             Caption = 'Size 3';
-
+            ToolTip = 'Specifies the Field 3.';
             trigger OnValidate()
             begin
                 case "Line Type" of
@@ -223,7 +226,7 @@ table 5138700 "BET FN Bundle Line"
         field(33; "Field 4"; Code[10])
         {
             Caption = 'Size 4';
-
+            ToolTip = 'Specifies the Field 4.';
             trigger OnValidate()
             begin
                 case "Line Type" of
@@ -246,7 +249,7 @@ table 5138700 "BET FN Bundle Line"
         field(34; "Field 5"; Code[10])
         {
             Caption = 'Size 5';
-
+            ToolTip = 'Specifies the Field 5.';
             trigger OnValidate()
             begin
                 case "Line Type" of
@@ -269,7 +272,7 @@ table 5138700 "BET FN Bundle Line"
         field(35; "Field 6"; Code[10])
         {
             Caption = 'Size 6';
-
+            ToolTip = 'Specifies the Field 6.';
             trigger OnValidate()
             begin
                 case "Line Type" of
@@ -292,7 +295,7 @@ table 5138700 "BET FN Bundle Line"
         field(36; "Field 7"; Code[10])
         {
             Caption = 'Size 7';
-
+            ToolTip = 'Specifies the Field 7.';
             trigger OnValidate()
             begin
                 case "Line Type" of
@@ -315,7 +318,7 @@ table 5138700 "BET FN Bundle Line"
         field(37; "Field 8"; Code[10])
         {
             Caption = 'Size 8';
-
+            ToolTip = 'Specifies the Field 8.';
             trigger OnValidate()
             begin
                 case "Line Type" of
@@ -338,7 +341,7 @@ table 5138700 "BET FN Bundle Line"
         field(38; "Field 9"; Code[10])
         {
             Caption = 'Size 9';
-
+            ToolTip = 'Specifies the Field 9.';
             trigger OnValidate()
             begin
                 case "Line Type" of
@@ -361,7 +364,7 @@ table 5138700 "BET FN Bundle Line"
         field(39; "Field 10"; Code[10])
         {
             Caption = 'Size 10';
-
+            ToolTip = 'Specifies the Field 10.';
             trigger OnValidate()
             begin
                 case "Line Type" of
@@ -384,7 +387,7 @@ table 5138700 "BET FN Bundle Line"
         field(40; "Field 11"; Code[10])
         {
             Caption = 'Size 11';
-
+            ToolTip = 'Specifies the Field 11.';
             trigger OnValidate()
             begin
                 case "Line Type" of
@@ -407,7 +410,7 @@ table 5138700 "BET FN Bundle Line"
         field(41; "Field 12"; Code[10])
         {
             Caption = 'Size 12';
-
+            ToolTip = 'Specifies the Field 12.';
             trigger OnValidate()
             begin
                 case "Line Type" of
@@ -430,7 +433,7 @@ table 5138700 "BET FN Bundle Line"
         field(42; "Field 13"; Code[10])
         {
             Caption = 'Size 13';
-
+            ToolTip = 'Specifies the Field 13.';
             trigger OnValidate()
             begin
                 case "Line Type" of
@@ -453,7 +456,7 @@ table 5138700 "BET FN Bundle Line"
         field(43; "Field 14"; Code[10])
         {
             Caption = 'Size 14';
-
+            ToolTip = 'Specifies the Field 14.';
             trigger OnValidate()
             begin
                 case "Line Type" of
@@ -476,7 +479,7 @@ table 5138700 "BET FN Bundle Line"
         field(44; "Field 15"; Code[10])
         {
             Caption = 'Size 15';
-
+            ToolTip = 'Specifies the Field 15.';
             trigger OnValidate()
             begin
                 case "Line Type" of
@@ -499,7 +502,7 @@ table 5138700 "BET FN Bundle Line"
         field(45; "Field 16"; Code[10])
         {
             Caption = 'Size 16';
-
+            ToolTip = 'Specifies the Field 16.';
             trigger OnValidate()
             begin
                 case "Line Type" of
@@ -522,7 +525,7 @@ table 5138700 "BET FN Bundle Line"
         field(46; "Field 17"; Code[10])
         {
             Caption = 'Size 17';
-
+            ToolTip = 'Specifies the Field 17.';
             trigger OnValidate()
             begin
                 case "Line Type" of
@@ -545,7 +548,7 @@ table 5138700 "BET FN Bundle Line"
         field(47; "Field 18"; Code[10])
         {
             Caption = 'Size 18';
-
+            ToolTip = 'Specifies the Field 18.';
             trigger OnValidate()
             begin
                 case "Line Type" of
@@ -568,7 +571,7 @@ table 5138700 "BET FN Bundle Line"
         field(48; "Field 19"; Code[10])
         {
             Caption = 'Size 19';
-
+            ToolTip = 'Specifies the Field 19.';
             trigger OnValidate()
             begin
                 case "Line Type" of
@@ -591,7 +594,7 @@ table 5138700 "BET FN Bundle Line"
         field(49; "Field 20"; Code[10])
         {
             Caption = 'Size 20';
-
+            ToolTip = 'Specifies the Field 20.';
             trigger OnValidate()
             begin
                 case "Line Type" of
@@ -617,6 +620,7 @@ table 5138700 "BET FN Bundle Line"
             DecimalPlaces = 0 : 3;
             Description = 'Anzahl=1';
             Editable = false;
+            ToolTip = 'Specifies the Quantity per Lot Colour.';
         }
         field(61; "Quantity per Lot"; Decimal)
         {
@@ -628,6 +632,7 @@ table 5138700 "BET FN Bundle Line"
             Description = 'Anzahl=1 FF';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Quantity per Lot.';
         }
         field(62; "Amount per Lot Colour"; Decimal)
         {
@@ -679,6 +684,7 @@ table 5138700 "BET FN Bundle Line"
             Caption = 'Status';
             OptionCaption = 'Open,Released';
             OptionMembers = Open,Released;
+            ToolTip = 'Specifies the Status.';
         }
     }
 

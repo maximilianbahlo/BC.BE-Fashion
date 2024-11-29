@@ -17,39 +17,31 @@ page 5581082 "BET FN Whse. Receipt Package"
 
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the number of the document.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the no. of the vendor that created the packages.';
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ToolTip = 'Specifies the name of the vendor that created the packages.';
                     Importance = Additional;
                 }
                 field("Package Preacquisition No."; Rec."Package Preacquisition No.")
                 {
-                    ToolTip = 'Specifies the number of the package preacquisition document from which the package was created.';
                 }
                 field("Created From"; Rec."Created From")
                 {
-                    ToolTip = 'Specifies which user created the package.';
                     Importance = Additional;
                 }
                 field("Created Date"; Rec."Created Date")
                 {
-                    ToolTip = 'Specifies the date the package was created.';
                     Importance = Additional;
                 }
                 field("Created Time"; Rec."Created Time")
                 {
-                    ToolTip = 'Specifies the time the package was created.';
                     Importance = Additional;
                 }
                 field("Total Quantity"; Rec."Total Quantity")
                 {
-                    ToolTip = 'Specifies the total quantity of items in the package.';
                 }
             }
 
@@ -59,32 +51,25 @@ page 5581082 "BET FN Whse. Receipt Package"
 
                 field(Lenght; Rec.Lenght)
                 {
-                    ToolTip = 'Specifies the length in cm of the package.';
                 }
                 field(Width; Rec.Width)
                 {
-                    ToolTip = 'Specifies the width in cm of the package.';
                 }
                 field(Height; Rec.Height)
                 {
-                    ToolTip = 'Specifies the height in cm of the package.';
                 }
                 field("Net Weight"; Rec."Net Weight")
                 {
-                    ToolTip = 'Specifies the net weight in kg of the package.';
                 }
                 field("Gross Weight"; Rec."Gross Weight")
                 {
-                    ToolTip = 'Specifies the gross weight in kg of the package.';
                 }
                 field("Shipping Label printed"; Rec."Shipping Label printed")
                 {
-                    ToolTip = 'Specifies that a shipping label has already been printed for the package.';
                     Editable = false;
                 }
                 field("Allow Overship"; Rec."Allow Overship")
                 {
-                    ToolTip = 'Specifies that the package can overship the purchase order.';
                 }
             }
 

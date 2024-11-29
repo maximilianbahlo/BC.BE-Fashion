@@ -11,19 +11,16 @@ pageextension 5407890 "BET FN Rlsd Prod Ord Lns Ext" extends "Released Prod. Ord
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Colour.';
                 Visible = UseFNProductionHandling;
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size Run.';
                 Visible = UseFNProductionHandling;
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size.';
                 Visible = UseFNProductionHandling;
             }
         }

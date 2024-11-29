@@ -50,7 +50,6 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 Caption = 'General';
                 field(CompressionType; InSeasonControllingMatrix_GT."Compression Type")
                 {
-                    ToolTip = 'Specifies the Compression Type.';
                     Caption = 'Compression Type';
                     Importance = Promoted;
 
@@ -62,7 +61,6 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(CompanyFilter; InSeasonControllingMatrix_GT."Company Filter")
                 {
-                    ToolTip = 'Specifies the Company Filter.';
                     Caption = 'Company Filter';
                     Enabled = false;
                     Importance = Additional;
@@ -85,7 +83,6 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(ItemCategoryFilter; InSeasonControllingMatrix_GT."Item Category Filter")
                 {
-                    ToolTip = 'Specifies the Item Category Filter.';
                     Caption = 'Item Category Filter';
                     Importance = Additional;
 
@@ -108,7 +105,6 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(ItemFilter; InSeasonControllingMatrix_GT."Item No. Filter")
                 {
-                    ToolTip = 'Specifies the Item Filter.';
                     Caption = 'Item Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -139,7 +135,6 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(ColourFiler; InSeasonControllingMatrix_GT."Colour Filter")
                 {
-                    ToolTip = 'Specifies the Colour Filer.';
                     Caption = 'Colour Filter';
                     Importance = Additional;
 
@@ -163,7 +158,6 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(SeasonFilter; InSeasonControllingMatrix_GT."Season Filter")
                 {
-                    ToolTip = 'Specifies the Season Filter.';
                     Caption = 'Season Filter';
                     Importance = Promoted;
 
@@ -199,7 +193,6 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(VendorFilter; InSeasonControllingMatrix_GT."Vendor Filter")
                 {
-                    ToolTip = 'Specifies the Vendor Filter.';
                     Caption = 'Vendor Filter';
                     Importance = Promoted;
 
@@ -222,7 +215,6 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(LocationFilter; InSeasonControllingMatrix_GT."Location Filter")
                 {
-                    ToolTip = 'Specifies the Location Filter.';
                     Caption = 'Location / Branch Filter';
                     Importance = Additional;
 
@@ -245,7 +237,6 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(PriceGroupFilter; InSeasonControllingMatrix_GT."Price Group Filter")
                 {
-                    ToolTip = 'Specifies the Customer Price Group Filter.';
                     Caption = 'Price Group Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -264,7 +255,6 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(DateFilter; InSeasonControllingMatrix_GT."Date Filter")
                 {
-                    ToolTip = 'Specifies the Date Filter.';
                     Caption = 'Start Date Filter';
 
                     trigger OnValidate()
@@ -274,7 +264,6 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(SeasonTypeFilter; InSeasonControllingMatrix_GT."Season Type Filter")
                 {
-                    ToolTip = 'Specifies the Season Type Filter.';
                     Caption = 'Season Type';
 
                     trigger OnValidate()
@@ -284,7 +273,6 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(ReducedFilter; InSeasonControllingMatrix_GT."Reduced Filter")
                 {
-                    ToolTip = 'Specifies the Reduced Filter.';
                     Caption = 'Reduced Filter';
                     OptionCaption = 'All Items,Reduced,Not Reduced';
 
@@ -297,7 +285,6 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(SalesRateTo; InSeasonControllingMatrix_GT."Sales Rate To Filter")
                 {
-                    ToolTip = 'Specifies "Sales Rate to".';
                     BlankZero = true;
                     Caption = 'Sales Rate to';
 
@@ -321,7 +308,6 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 Caption = 'Settings';
                 field("InSeasonControllingMatrix_GT.Summary"; InSeasonControllingMatrix_GT.Summary)
                 {
-                    ToolTip = 'Specifies the Summary.';
                     Caption = 'Summary';
 
                     trigger OnValidate()
@@ -331,12 +317,10 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(OnlyWithInventory; InSeasonControllingMatrix_GT."Only With Inventory")
                 {
-                    ToolTip = 'Specifies if "Only Items with Inventory" is enabled.';
                     Caption = 'Only Items with Inventory';
                 }
                 field("Show Ignored Items"; InSeasonControllingMatrix_GT."Show Ignored Items")
                 {
-                    ToolTip = 'Specifies if "Ignored Items (Yes/No)" is enabled.';
                     Caption = 'Ignored Items (Yes/No)';
                 }
                 field("Calc. No. Of Branches"; CalcNoOfBranches_G)

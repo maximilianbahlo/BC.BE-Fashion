@@ -18,6 +18,7 @@ table 5138731 "BET FN Status Colours"
             NotBlank = true;
             OptionCaption = 'Not used,Open,Finished,Delayed,Canceled';
             OptionMembers = "Not used",Open,Finished,Delayed,Canceled;
+            ToolTip = 'Specifies the Status.';
         }
         field(20; Picture; Blob)
         {
@@ -26,11 +27,12 @@ table 5138731 "BET FN Status Colours"
             ObsoleteState = Pending;
             ObsoleteReason = '#20573 - Pending removal - field will be replaced with field Picture (Media).';
             ObsoleteTag = '22.0';
+            ToolTip = 'Specifies the Picture.';
         }
         field(21; "RGB Value"; Integer)
         {
             Caption = 'RGB Value';
-
+            ToolTip = 'Specifies the RGB-Value.';
             trigger OnValidate()
             begin
                 ValidateColorRGB("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)");
@@ -41,7 +43,7 @@ table 5138731 "BET FN Status Colours"
         field(22; "RGB Value (Red)"; Integer)
         {
             Caption = 'RGB Value (Red)';
-
+            ToolTip = 'Specifies the RGB-Value (Red).';
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
@@ -51,7 +53,7 @@ table 5138731 "BET FN Status Colours"
         field(23; "RGB Value (Green)"; Integer)
         {
             Caption = 'RGB Value (Green)';
-
+            ToolTip = 'Specifies the RGB-Value (Green).';
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
@@ -61,7 +63,7 @@ table 5138731 "BET FN Status Colours"
         field(24; "RGB Value (Blue)"; Integer)
         {
             Caption = 'RGB Value (Blue)';
-
+            ToolTip = 'Specifies the RGB-Value (Blue).';
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
@@ -70,7 +72,7 @@ table 5138731 "BET FN Status Colours"
         }
         field(25; "Picture (Media)"; Media)
         {
-
+            ToolTip = 'Specifies the Picture.';
         }
     }
 

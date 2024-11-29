@@ -27,28 +27,22 @@ page 5079230 "BET FN Season"
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Season To Compare"; Rec."Season To Compare")
                 {
-                    ToolTip = 'Specifies the Season To Compare.';
                 }
                 field("Season Type"; Rec."Season Type")
                 {
-                    ToolTip = 'Specifies the Season Type.';
                 }
                 field("Starting Date"; Rec."Starting Date")
                 {
-                    ToolTip = 'Specifies the Starting Date.';
                 }
                 field("End Date"; Rec."End Date")
                 {
-                    ToolTip = 'Specifies the Ending Date.';
                 }
                 #region [inventory-valuation]
                 field(AgingSequence; Rec."Aging Sequence")
                 {
-                    ToolTip = 'Specifies the Aging Sequence.';
                 }
                 #endregion [inventory-valuation]
             }

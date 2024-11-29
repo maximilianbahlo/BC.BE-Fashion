@@ -13,12 +13,13 @@ table 5079356 "BET FN Standard Unit Cost"
             Caption = 'Type';
             OptionCaption = 'Season,Date';
             OptionMembers = Season,Date;
+            ToolTip = 'Specifies the value of the Typ field.';
         }
         field(2; "Season Code"; Code[20])
         {
             Caption = 'Season';
             TableRelation = "BET FN Season";
-
+            ToolTip = 'Specifies the value of the Typ field.';
             trigger OnValidate()
             begin
                 if "Season Code" <> '' then begin
@@ -30,7 +31,7 @@ table 5079356 "BET FN Standard Unit Cost"
         field(3; "Start Date"; Date)
         {
             Caption = 'start date';
-
+            ToolTip = 'Specifies the value of the Typ field.';
             trigger OnValidate()
             begin
                 if "Start Date" > 0D then begin
@@ -44,6 +45,7 @@ table 5079356 "BET FN Standard Unit Cost"
             Caption = 'Item No.';
             TableRelation = Item."No.";
             NotBlank = true;
+            ToolTip = 'Specifies the value of the Item No. field.';
         }
         field(5; "Colour Code"; Code[20])
         {
@@ -51,7 +53,7 @@ table 5079356 "BET FN Standard Unit Cost"
             TableRelation = if ("Item No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."))
             else
             if ("Item No." = filter(= '')) "BET FN Colour";
-
+            ToolTip = 'Specifies the value of the Colour field.';
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(FieldNo("Colour Code"));
@@ -61,7 +63,7 @@ table 5079356 "BET FN Standard Unit Cost"
         {
             Caption = 'Variant';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the value of the Variant Code field.';
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(FieldNo("Variant Code"));
@@ -71,7 +73,7 @@ table 5079356 "BET FN Standard Unit Cost"
         {
             Caption = 'Size Run';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the value of the Size Run Code field.';
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(FieldNo("Size Run Code"));
@@ -83,7 +85,7 @@ table 5079356 "BET FN Standard Unit Cost"
             TableRelation = if ("Size Run Code" = filter(<> '')) "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run Code"))
             else
             if ("Size Run Code" = filter(= '')) "BET FN Sizes Total".Code;
-
+            ToolTip = 'Specifies the value of the Size Code field.';
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(FieldNo("Size Run Code"));
@@ -93,6 +95,7 @@ table 5079356 "BET FN Standard Unit Cost"
         {
             Caption = 'Unit Cost (LCY)';
             BlankZero = true;
+            ToolTip = 'Specifies the value of the Unit Cost (LCY) field.';
         }
     }
     keys

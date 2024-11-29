@@ -29,19 +29,15 @@ page 5079431 "BET FN IN DESADV Archive"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ToolTip = 'Specifies the No.';
                     }
                     field(Description; Rec.Description)
                     {
-                        ToolTip = 'Specifies the Description.';
                     }
                     field("Has Error"; Rec."Has Error")
                     {
-                        ToolTip = 'Specifies if the document has an error.';
                     }
                     field("Error Text"; Rec."Error Text")
                     {
-                        ToolTip = 'Specifies the Error Text.';
                     }
                 }
                 group(Control5079201)
@@ -49,23 +45,18 @@ page 5079431 "BET FN IN DESADV Archive"
                     ShowCaption = false;
                     field("Manual Archived"; Rec."Manual Archived")
                     {
-                        ToolTip = 'Specifies if the document was manually archived.';
                     }
                     field("Date Archived"; Rec."Date Archived")
                     {
-                        ToolTip = 'Specifies the Archive Date.';
                     }
                     field("Time Archived"; Rec."Time Archived")
                     {
-                        ToolTip = 'Specifies the Archive Time.';
                     }
                     field("Archived By"; Rec."Archived By")
                     {
-                        ToolTip = 'Specifies the archiving user.';
                     }
                     field("Version No."; Rec."Version No.")
                     {
-                        ToolTip = 'Specifies the Version No.';
                     }
                 }
                 group(Control5079205)
@@ -73,23 +64,18 @@ page 5079431 "BET FN IN DESADV Archive"
                     ShowCaption = false;
                     field("Document created"; Rec."Document created")
                     {
-                        ToolTip = 'Specifies if the Document has been created.';
                     }
                     field("Document Creation Date"; Rec."Document Creation Date")
                     {
-                        ToolTip = 'Specifies the Document Creation Date.';
                     }
                     field("Document Creation Time"; Rec."Document Creation Time")
                     {
-                        ToolTip = 'Specifies the Document Creation Time.';
                     }
                     field("Document No."; Rec."Document No.")
                     {
-                        ToolTip = 'Specifies the Document No.';
                     }
                     field("Posted Document No."; Rec."Posted Document No.")
                     {
-                        ToolTip = 'Specifies the Posted Document No.';
                     }
                 }
                 group(Control5079206)
@@ -97,23 +83,18 @@ page 5079431 "BET FN IN DESADV Archive"
                     ShowCaption = false;
                     field("Record Key"; Rec."Record Key")
                     {
-                        ToolTip = 'Specifies the Record Key.';
                     }
                     field("Message Name"; Rec."Message Name")
                     {
-                        ToolTip = 'Specifies the Message Name.';
                     }
                     field("ID Receiver"; Rec."ID Receiver")
                     {
-                        ToolTip = 'Specifies the Receiver ID.';
                     }
                     field("Receiver Name"; Rec."Receiver Name")
                     {
-                        ToolTip = 'Specifies the Receiver Name.';
                     }
                     field("ID Sender"; Rec."ID Sender")
                     {
-                        ToolTip = 'Specifies the Sender ID.';
                     }
                 }
             }
@@ -127,32 +108,25 @@ page 5079431 "BET FN IN DESADV Archive"
                 Caption = 'Internal Fields';
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ToolTip = 'Specifies the EDI Partner Code.';
                     Editable = false;
                 }
                 field("EDI Partner Description"; Rec."EDI Partner Description")
                 {
-                    ToolTip = 'Specifies the EDI Partner Description.';
                 }
                 field("GLN Vendor (internal)"; Rec."GLN Vendor (internal)")
                 {
-                    ToolTip = 'Specifies the GLN Vendor (internal).';
                 }
                 field("GLN Participant Name"; Rec."GLN Participant Name")
                 {
-                    ToolTip = 'Specifies the GLN Participant Name.';
                 }
                 field("Delivery Receipt No. (int.)"; Rec."Delivery Receipt No. (int.)")
                 {
-                    ToolTip = 'Specifies the Delivery Receipt No. (internal).';
                 }
                 field("Delivery Receipt Date (int.)"; Rec."Delivery Receipt Date (int.)")
                 {
-                    ToolTip = 'Specifies the Delivery Receipt Date (internal).';
                 }
                 field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                 {
-                    ToolTip = 'Specifies the Buy-from Vendor No.';
                 }
             }
             group(Processing)
@@ -165,19 +139,15 @@ page 5079431 "BET FN IN DESADV Archive"
                 Editable = false;
                 field("File Name"; Rec."File Name")
                 {
-                    ToolTip = 'Specifies the File Name.';
                 }
                 field("Import Date"; Rec."Import Date")
                 {
-                    ToolTip = 'Specifies the Import Date.';
                 }
                 field("Import Time"; Rec."Import Time")
                 {
-                    ToolTip = 'Specifies the Import Time.';
                 }
                 field("Event No."; Rec."Event No.")
                 {
-                    ToolTip = 'Specifies the Event No.';
                 }
             }
         }

@@ -16,25 +16,29 @@ table 5079204 "BET FN Order Type"
             Caption = 'Type';
             OptionCaption = 'Purchase,Sale';
             OptionMembers = Purchase,Sale;
+            ToolTip = 'Specifies the Type.';
         }
         field(2; "Code"; Code[10])
         {
             Caption = 'Code';
             NotBlank = true;
+            ToolTip = 'Specifies the Code.';
         }
         field(3; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(4; "Check Availability"; Boolean)
         {
             Caption = 'Check Availability';
+            ToolTip = 'Specifies if the item availability will be for sales orders with this order type.';
         }
         field(5; "Check Season Colours"; Boolean)
         {
             Caption = 'Check Season Colours';
             Description = 'Fashion beterna SFI 09.07.18';
-
+            ToolTip = 'Specifies if Season Colours are checked.';
             trigger OnValidate()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";

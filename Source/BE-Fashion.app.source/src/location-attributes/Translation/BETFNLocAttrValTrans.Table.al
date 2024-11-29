@@ -20,10 +20,12 @@ table 5079272 "BET FN Loc Attr Val Trans"
             Caption = 'Language Code';
             NotBlank = true;
             TableRelation = Language;
+            ToolTip = 'Specifies the language that is used when translating specified text on documents to foreign business partner, such as an item description on an order confirmation.';
         }
         field(5; Name; Text[250])
         {
             Caption = 'Name';
+            ToolTip = 'Specifies the translated name of the item attribute value.';
         }
     }
 

@@ -14,6 +14,7 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
+            ToolTip = 'Specifies the No.';
         }
         field(2; "No. Series"; Code[20])
         {
@@ -25,25 +26,30 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
         field(3; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(4; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
             TableRelation = Location where("BET FN Active" = const(true));
+            ToolTip = 'Specifies the Location Code.';
         }
         field(5; "Posting Date"; Date)
         {
             Caption = 'Posting Date';
+            ToolTip = 'Specifies the Posting Date.';
         }
         field(6; "Entry Type"; Option)
         {
             Caption = 'Entry Type';
             OptionCaption = 'Positive Adjmt.,Negative Adjmt.';
             OptionMembers = "Positive Adjmt.","Negative Adjmt.";
+            ToolTip = 'Specifies the Entry Type.';
         }
         field(7; "Document Date"; Date)
         {
             Caption = 'Document Date';
+            ToolTip = 'Specifies the Document Date.';
         }
         field(8; "Creation Date"; Date)
         {
@@ -51,6 +57,7 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Creation Date.';
         }
         field(9; "Creation Time"; Time)
         {
@@ -58,6 +65,7 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Creation Time.';
         }
         field(10; "Created by User"; Code[50])
         {
@@ -65,17 +73,20 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the creating User.';
         }
         field(11; "Reason Code"; Code[10])
         {
             Caption = 'Reason Code';
             TableRelation = "Reason Code";
+            ToolTip = 'Specifies the Reason Code.';
         }
         field(12; "Gen. Bus. Posting Group"; Code[20])
         {
             Caption = 'Gen. Bus. Posting Group';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Gen. Business Posting Group";
+            ToolTip = 'Specifies the General Business Posting Group.';
         }
         field(13; "Dimension Set ID"; Integer)
         {
@@ -93,12 +104,14 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
             CaptionClass = '1,2,1';
             Caption = 'Shortcut Dimension 1 Code';
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(1));
+            ToolTip = 'Specifies the Shortcut Dimension 1 Code.';
         }
         field(15; "Shortcut Dimension 2 Code"; Code[20])
         {
             CaptionClass = '1,2,2';
             Caption = 'Shortcut Dimension 2 Code';
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(2));
+            ToolTip = 'Specifies the Shortcut Dimension 2 Code.';
         }
         field(50; "Qty. Positive Adjustment"; Decimal)
         {
@@ -110,6 +123,7 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
             DecimalPlaces = 0 : 2;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the positive adjustment quantity.';
         }
         field(51; "Qty. Negative Adjustment"; Decimal)
         {
@@ -121,6 +135,7 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
             DecimalPlaces = 0 : 2;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the negative adjustment quantity .';
         }
         field(100; "Source Type"; Integer)
         {
@@ -140,6 +155,7 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
         field(900; "Source Document No."; Code[20])
         {
             Caption = 'Source Document No.';
+            ToolTip = 'Specifies the Source Document No.';
         }
         field(901; "Source No. Series"; Code[20])
         {
@@ -147,18 +163,22 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the Source No. Series.';
         }
         field(902; "Posted Date"; Date)
         {
             Caption = 'Posted Date';
+            ToolTip = 'Specifies the Posting Date.';
         }
         field(903; "Posted Time"; Time)
         {
             Caption = 'Posted Time';
+            ToolTip = 'Specifies the Posting Time.';
         }
         field(904; "Posted by User"; Code[50])
         {
             Caption = 'Posted by User';
+            ToolTip = 'Specifies the posting user.';
         }
     }
 

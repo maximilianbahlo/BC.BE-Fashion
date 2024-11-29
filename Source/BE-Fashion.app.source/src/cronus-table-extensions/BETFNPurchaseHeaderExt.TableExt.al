@@ -85,7 +85,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             Caption = 'Supplier Condition';
             TableRelation = "BET FN Supplier Condition".Code where("Source No." = field("Buy-from Vendor No."),
                                                              Type = const(Vendor));
-
+            ToolTip = 'Specifies the Supplier Condition.';
             trigger OnValidate()
             var
                 SupplierCondition_LT: Record "BET FN Supplier Condition";
@@ -138,7 +138,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             DataClassification = CustomerContent;
             Caption = 'Order Season Code';
             TableRelation = "BET FN Season";
-
+            ToolTip = 'Specifies the Order Season.';
             trigger OnValidate()
             begin
                 UpdatePurchLines(CopyStr(FieldCaption("BET FN Order Season"), 1, 100), CurrFieldNo <> 0);
@@ -151,7 +151,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             InitValue = "Chain Discount";
             OptionCaption = 'Addition,Chain Discount';
             OptionMembers = Addition,"Chain Discount";
-
+            ToolTip = 'Specifies the Discount Type.';
             trigger OnValidate()
             var
                 PurchaseHeaderFunctions_LC: Codeunit "BET FN Purchase Header Funcs";
@@ -165,7 +165,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             BlankZero = true;
             Caption = '1. Discount %';
             DecimalPlaces = 1 : 2;
-
+            ToolTip = 'Specifies the 1. Discount %.';
             trigger OnValidate()
             var
                 PurchaseHeaderFunctions_LC: Codeunit "BET FN Purchase Header Funcs";
@@ -179,7 +179,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             BlankZero = true;
             Caption = '2. Discount %';
             DecimalPlaces = 1 : 2;
-
+            ToolTip = 'Specifies the 2. Discount %.';
             trigger OnValidate()
             var
                 PurchaseHeaderFunctions_LC: Codeunit "BET FN Purchase Header Funcs";
@@ -193,7 +193,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             BlankZero = true;
             Caption = '3. Discount %';
             DecimalPlaces = 1 : 2;
-
+            ToolTip = 'Specifies the 3. Discount %.';
             trigger OnValidate()
             var
                 PurchaseHeaderFunctions_LC: Codeunit "BET FN Purchase Header Funcs";
@@ -207,7 +207,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             BlankZero = true;
             Caption = '4. Discount %';
             DecimalPlaces = 1 : 2;
-
+            ToolTip = 'Specifies the 4. Discount %.';
             trigger OnValidate()
             var
                 PurchaseHeaderFunctions_LC: Codeunit "BET FN Purchase Header Funcs";
@@ -221,7 +221,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             BlankZero = true;
             Caption = '5. Discount %';
             DecimalPlaces = 1 : 2;
-
+            ToolTip = 'Specifies the 5. Discount %.';
             trigger OnValidate()
             var
                 PurchaseHeaderFunctions_LC: Codeunit "BET FN Purchase Header Funcs";
@@ -235,12 +235,13 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             Caption = 'Total Discount %';
             DecimalPlaces = 1 : 5;
             Editable = false;
+            ToolTip = 'Specifies the Total Discount %.';
         }
         field(5079264; "BET FN Value Date Days"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Value Date Days';
-
+            ToolTip = 'Specifies the Valuta Days.';
             trigger OnValidate()
             var
                 TooManyValutaDaysErr: Label 'Too many value date days.';
@@ -271,7 +272,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Value Date';
-
+            ToolTip = 'Specifies the Valuta Date.';
             trigger OnValidate()
             begin
                 if "Document Type" = "Document Type"::Order then begin
@@ -300,7 +301,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
             TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
-
+            ToolTip = 'Specifies the Order Type (variable).';
             trigger OnValidate()
             begin
                 UpdatePurchLines(CopyStr(FieldCaption("BET FN Order Type Variable"), 1, 100), CurrFieldNo <> 0);
@@ -317,7 +318,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             DataClassification = CustomerContent;
             Caption = 'Agent No.';
             TableRelation = "BET FN Agent";
-
+            ToolTip = 'Specifies the Agent No.';
             trigger OnValidate()
             begin
                 TestStatusOpen();
@@ -334,7 +335,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#27081 Pending removal - field will be removed in the future.';
             ObsoleteTag = '22.4';
-
+            ToolTip = 'Specifies the Order Type (fix).';
             trigger OnValidate()
             begin
                 UpdatePurchLines(CopyStr(FieldCaption("BET FN Order Type Fix"), 1, 100), CurrFieldNo <> 0);
@@ -346,6 +347,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             DataClassification = CustomerContent;
             Caption = 'Replenishment No.';
             Editable = false;
+            ToolTip = 'Specifies the Replenishment No.';
         }
         field(5079368; "BET FN No Of Order"; Integer)
         {
@@ -358,6 +360,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             DataClassification = CustomerContent;
             Caption = 'NOS Order';
             Editable = false;
+            ToolTip = 'Specifies if the order is a NOS-Order.';
         }
         #endregion [nos]
         field(5079382; "BET FN Purchase Type"; Option)
@@ -366,7 +369,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             Caption = 'Purchase Type';
             OptionCaption = 'Default,Consigned Goods';
             OptionMembers = Default,"Consigned Goods";
-
+            ToolTip = 'Specifies the Purchase Type.';
             trigger OnValidate()
             begin
                 UpdatePurchLines(CopyStr(FieldCaption("BET FN Purchase Type"), 1, 100), CurrFieldNo <> 0);
@@ -382,11 +385,13 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         {
             DataClassification = CustomerContent;
             Caption = 'EDI Order No. Vendor';
+            ToolTip = 'Specifies the "EDI Order No. Vendor".';
         }
         field(5079446; "BET FN EDI Number Order Vfyn"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'EDI Number Order Verification';
+            ToolTip = 'Specifies the "EDI Number Order Verification".';
         }
         #endregion [edi]
         field(5079447; "BET FN Total Quantity Items"; Decimal)
@@ -399,6 +404,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             DecimalPlaces = 0 : 3;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the total quantity of items in the purchase order.';
         }
         field(5079448; "BET FN Total Outstd Qty Items"; Decimal)
         {
@@ -410,13 +416,14 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             DecimalPlaces = 0 : 3;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Total Outstanding Quantity of Items.';
         }
         field(5079449; "BET FN Shipping Agent Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Shipping Agent Code';
             TableRelation = "Shipping Agent";
-
+            ToolTip = 'Specifies the Shipping Agent Code.';
             trigger OnValidate()
             begin
                 TestStatusOpen();
@@ -431,7 +438,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             DataClassification = CustomerContent;
             Caption = 'Shipping Agent Service Code';
             TableRelation = "Shipping Agent Services".Code where("Shipping Agent Code" = field("BET FN Shipping Agent Code"));
-
+            ToolTip = 'Specifies the Shipping Agent Service Code.';
             trigger OnValidate()
             var
                 ShippingAgentServices_LT: Record "Shipping Agent Services";
@@ -459,7 +466,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Shipment Date Ex Work';
-
+            ToolTip = 'Specifies the "Shipment Date Ex Work".';
             trigger OnValidate()
             var
                 PurchaseHeaderFunctions_LC: Codeunit "BET FN Purchase Header Funcs";
@@ -510,6 +517,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             Caption = 'Payment Terms Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Terms Description.';
         }
         field(5079491; "BET FN Shipment Method Desc"; Text[100])
         {
@@ -518,6 +526,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             Caption = 'Shipment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Shipment Method Description.';
         }
         field(5079492; "BET FN Payment Method Desc"; Text[100])
         {
@@ -526,24 +535,28 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             Caption = 'Payment Method Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Payment Method Description.';
         }
         field(5079493; "BET FN Source Type"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Type';
             Editable = false;
+            ToolTip = 'Specifies the value of the Source Type field.';
         }
         field(5079494; "BET FN Source Subtype"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Subtype';
             Editable = false;
+            ToolTip = 'Specifies the value of the Source Subtype field.';
         }
         field(5079495; "BET FN Source No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
+            ToolTip = 'Specifies the Source No.';
         }
         #region [intercompany]
         field(5232600; "BET FN Intercompany Dest Co"; Text[30])
@@ -617,7 +630,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;
             Caption = 'Check Total (Document)';
-
+            ToolTip = 'Specifies the total amount of the invoice including VAT.';
             trigger OnValidate()
             begin
                 TestStatusOpen();
@@ -627,21 +640,25 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Invoice Amount Difference';
+            ToolTip = 'Specifies the difference of the invoice amount.';
         }
         field(5407704; "BET FN Released User"; Code[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Released User';
+            ToolTip = 'Specifies the user that has released the document.';
         }
         field(5407705; "BET FN Released Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Released Date';
+            ToolTip = 'Specifies the Release Date.';
         }
         field(5407706; "BET FN Released Time"; Time)
         {
             DataClassification = CustomerContent;
             Caption = 'Released Time';
+            ToolTip = 'Specifies the Release Time.';
         }
         field(5407707; "BET FN Freight Charge"; Decimal)
         {
@@ -650,7 +667,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             Caption = 'Freight Charge (Document Currency)';
             DecimalPlaces = 2 : 2;
             MinValue = 0;
-
+            ToolTip = 'Specifies the Freight Charge.';
             trigger OnValidate()
             begin
                 // Fashion BEDAV CZ 24.02.16
@@ -665,6 +682,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             DataClassification = CustomerContent;
             Caption = 'Freight Charge Code';
             TableRelation = "Item Charge";
+            ToolTip = 'Specifies the Freight Charge Code.';
         }
         field(5407709; "BET FN OUT SLSRPT No Consgt"; Code[35])
         {
@@ -677,7 +695,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             DataClassification = CustomerContent;
             Caption = 'Agency No.';
             TableRelation = "BET FN Agencies Assigned"."Agency No." where("Vendor No." = field("Buy-from Vendor No."));
-
+            ToolTip = 'Specifies the Agency No.';
             trigger OnValidate()
             var
                 BETFNVendorTypeMgt: Codeunit "BET FN Vendor Type Mgt";
@@ -691,7 +709,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             DataClassification = CustomerContent;
             Caption = 'Factory No.';
             TableRelation = "BET FN Factories Assigned"."Factory No." where("Vendor No." = field("Buy-from Vendor No."));
-
+            ToolTip = 'Specifies the Factory No.';
             trigger OnValidate()
             var
                 BETFNVendorTypeMgt: Codeunit "BET FN Vendor Type Mgt";
@@ -706,7 +724,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
 
             Caption = 'Component Providing Date';
             DataClassification = CustomerContent;
-
+            ToolTip = 'Specifies the Component Providing Date.';
             trigger OnValidate()
             begin
                 UpdatePurchLines(CopyStr(FieldCaption("BET FN Component Providing D"), 1, 100), false);    // beterna MTH 25.07.18
@@ -727,27 +745,32 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             Caption = 'Send as EDI';
             DataClassification = CustomerContent;
             InitValue = true;
+            ToolTip = 'Specifies if the document is exported as an EDI-document.';
         }
         #endregion [edi]
         field(5407711; "BET FN Agency Name"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Agency Name';
+            ToolTip = 'Specifies the Agency Name.';
         }
         field(5407712; "BET FN Agency Name 2"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Agency Name 2';
+            ToolTip = 'Specifies the Agency Name 2.';
         }
         field(5407713; "BET FN Agency Address"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Agency Address';
+            ToolTip = 'Specifies the Agency Address.';
         }
         field(5407714; "BET FN Agency Address 2"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Agency Address 2';
+            ToolTip = 'Specifies the Agency Address 2.';
         }
         field(5407715; "BET FN Agency City"; Text[30])
         {
@@ -757,6 +780,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             else
             if ("BET FN Agency Country Rgn Code" = filter(<> '')) "Post Code".City where("Country/Region Code" = field("BET FN Agency Country Rgn Code"));
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Agency City.';
             trigger OnValidate()
             var
                 BETFNVendorTypeMgt: Codeunit "BET FN Vendor Type Mgt";
@@ -773,6 +797,7 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
             else
             if ("BET FN Agency Country Rgn Code" = filter(<> '')) "Post Code" where("Country/Region Code" = field("BET FN Agency Country Rgn Code"));
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Agency Post Code.';
             trigger OnValidate()
             var
                 BETFNVendorTypeMgt: Codeunit "BET FN Vendor Type Mgt";
@@ -785,16 +810,19 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Agency County';
+            ToolTip = 'Specifies the Agency County.';
         }
         field(5407718; "BET FN Agency Country Rgn Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Agency Country Region Code';
+            ToolTip = 'Specifies the Agency Country/Region Code.';
         }
         field(5407720; "BET FN Factory Name"; Text[100])
         {
             DataClassification = CustomerContent;
             Caption = 'Factory Name';
+            ToolTip = 'Specifies the Factory Name.';
         }
     }
 

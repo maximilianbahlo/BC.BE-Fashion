@@ -22,7 +22,6 @@ page 5079375 "BET FN NOS Proposal Subpage"
                 ShowCaption = false;
                 field("Line Type"; Rec."Line Type")
                 {
-                    ToolTip = 'Specifies the Line Type.';
                     Editable = false;
                     Visible = false;
                 }
@@ -38,209 +37,175 @@ page 5079375 "BET FN NOS Proposal Subpage"
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     Caption = 'Item No.';
                     Editable = false;
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                     Editable = false;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                     Editable = false;
                 }
                 field("Lot Code"; Rec."Lot Code")
                 {
-                    ToolTip = 'Specifies the Lot Code.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Field 1"; Rec."Field 1")
                 {
-                    ToolTip = 'Specifies the Field 1.';
                     Editable = "Field 1Editable";
                     Style = Strong;
                     StyleExpr = "Field 1Emphasize";
                 }
                 field("Field 2"; Rec."Field 2")
                 {
-                    ToolTip = 'Specifies the Field 2.';
                     Editable = "Field 2Editable";
                     Style = Strong;
                     StyleExpr = "Field 2Emphasize";
                 }
                 field("Field 3"; Rec."Field 3")
                 {
-                    ToolTip = 'Specifies the Field 3.';
                     Editable = "Field 3Editable";
                     Style = Strong;
                     StyleExpr = "Field 3Emphasize";
                 }
                 field("Field 4"; Rec."Field 4")
                 {
-                    ToolTip = 'Specifies the Field 4.';
                     Editable = "Field 4Editable";
                     Style = Strong;
                     StyleExpr = "Field 4Emphasize";
                 }
                 field("Field 5"; Rec."Field 5")
                 {
-                    ToolTip = 'Specifies the Field 5.';
                     Editable = "Field 5Editable";
                     Style = Strong;
                     StyleExpr = "Field 5Emphasize";
                 }
                 field("Field 6"; Rec."Field 6")
                 {
-                    ToolTip = 'Specifies the Field 6.';
                     Editable = "Field 6Editable";
                     Style = Strong;
                     StyleExpr = "Field 6Emphasize";
                 }
                 field("Field 7"; Rec."Field 7")
                 {
-                    ToolTip = 'Specifies the Field 7.';
                     Editable = "Field 7Editable";
                     Style = Strong;
                     StyleExpr = "Field 7Emphasize";
                 }
                 field("Field 8"; Rec."Field 8")
                 {
-                    ToolTip = 'Specifies the Field 8.';
                     Editable = "Field 8Editable";
                     Style = Strong;
                     StyleExpr = "Field 8Emphasize";
                 }
                 field("Field 9"; Rec."Field 9")
                 {
-                    ToolTip = 'Specifies the Field 9.';
                     Editable = "Field 9Editable";
                     Style = Strong;
                     StyleExpr = "Field 9Emphasize";
                 }
                 field("Field 10"; Rec."Field 10")
                 {
-                    ToolTip = 'Specifies the Field 10.';
                     Editable = "Field 10Editable";
                     Style = Strong;
                     StyleExpr = "Field 10Emphasize";
                 }
                 field("Field 11"; Rec."Field 11")
                 {
-                    ToolTip = 'Specifies the Field 11.';
                     Editable = "Field 11Editable";
                     Style = Strong;
                     StyleExpr = "Field 11Emphasize";
                 }
                 field("Field 12"; Rec."Field 12")
                 {
-                    ToolTip = 'Specifies the Field 12.';
                     Editable = "Field 12Editable";
                     Style = Strong;
                     StyleExpr = "Field 12Emphasize";
                 }
                 field("Field 13"; Rec."Field 13")
                 {
-                    ToolTip = 'Specifies the Field 13.';
                     Editable = "Field 13Editable";
                     Style = Strong;
                     StyleExpr = "Field 13Emphasize";
                 }
                 field("Field 14"; Rec."Field 14")
                 {
-                    ToolTip = 'Specifies the Field 14.';
                     Editable = "Field 14Editable";
                     Style = Strong;
                     StyleExpr = "Field 14Emphasize";
                 }
                 field("Field 15"; Rec."Field 15")
                 {
-                    ToolTip = 'Specifies the Field 15.';
                     Editable = "Field 15Editable";
                     Style = Strong;
                     StyleExpr = "Field 15Emphasize";
                 }
                 field("Field 16"; Rec."Field 16")
                 {
-                    ToolTip = 'Specifies the Field 16.';
                     Editable = "Field 16Editable";
                     Style = Strong;
                     StyleExpr = "Field 16Emphasize";
                 }
                 field("Field 17"; Rec."Field 17")
                 {
-                    ToolTip = 'Specifies the Field 17.';
                     Editable = "Field 17Editable";
                     Style = Strong;
                     StyleExpr = "Field 17Emphasize";
                 }
                 field("Field 18"; Rec."Field 18")
                 {
-                    ToolTip = 'Specifies the Field 18.';
                     Editable = "Field 18Editable";
                     Style = Strong;
                     StyleExpr = "Field 18Emphasize";
                 }
                 field("Field 19"; Rec."Field 19")
                 {
-                    ToolTip = 'Specifies the Field 19.';
                     Editable = "Field 19Editable";
                     Style = Strong;
                     StyleExpr = "Field 19Emphasize";
                 }
                 field("Field 20"; Rec."Field 20")
                 {
-                    ToolTip = 'Specifies the Field 20.';
                     Editable = "Field 20Editable";
                     Style = Strong;
                     StyleExpr = "Field 20Emphasize";
                 }
                 field("Total Quantity"; Rec."Total Quantity")
                 {
-                    ToolTip = 'Specifies the Total Quantity.';
                 }
                 field("Unit Cost"; Rec."Unit Cost")
                 {
-                    ToolTip = 'Specifies the Unit Cost.';
                 }
                 field("Unit Price"; Rec."Unit Price")
                 {
-                    ToolTip = 'Specifies the Unit Price.';
                 }
                 field("Gross Sales Price"; Rec."Gross Sales Price")
                 {
-                    ToolTip = 'Specifies the Gross Sales Price.';
                 }
                 field("Unit Cost Amount"; Rec."Unit Cost Amount")
                 {
-                    ToolTip = 'Specifies the Unit Cost Amount.';
                 }
                 field("Whole Sales Amount"; Rec."Whole Sales Amount")
                 {
-                    ToolTip = 'Specifies the Whole Sales Amount.';
                 }
                 field("Gross Sales Amount"; Rec."Gross Sales Amount")
                 {
-                    ToolTip = 'Specifies the Gross Sales Amount.';
                 }
                 field("Start Date"; Rec."Start Date")
                 {
-                    ToolTip = 'Specifies the Start Date.';
                 }
             }
         }

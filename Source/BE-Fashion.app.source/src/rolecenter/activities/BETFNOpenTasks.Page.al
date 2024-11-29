@@ -32,13 +32,11 @@ page 5232574 "BET FN Open Tasks"
                 field("Received not informed"; Rec."Received not informed")
                 {
                     Visible = Rec."Received not informed" > 0;
-                    ToolTip = 'Specifies the amount of item requests in which the customer has not been informed about the receipt of the item.';
                     DrillDownPageId = "BET FN Item Requests";
                 }
                 field("Canceled not informed"; Rec."Canceled not informed")
                 {
                     Visible = Rec."Canceled not informed" > 0;
-                    ToolTip = 'Specifies the amount of item requests in which the customer has not been informed about the cancellation.';
                     DrillDownPageId = "BET FN Item Requests";
                 }
             }
@@ -57,7 +55,6 @@ page 5232574 "BET FN Open Tasks"
                 {
                     Visible = Rec."Price Management - Posted" > 0;
                     Caption = 'Price Management - Posted';
-                    ToolTip = 'Specifies the amount of posted prices.';
                     DrillDownPageId = "BET FN Posted Price Mgt Lt";
                 }
             }
@@ -95,7 +92,6 @@ page 5232574 "BET FN Open Tasks"
                 {
                     Visible = Rec."Warehouse Receipts" > 0;
                     Caption = 'Warehouse Receipt to process';
-                    ToolTip = 'Specifies how many warehouse receipt are to be processed.';
                     DrillDownPageId = "Warehouse Receipts";
                 }
             }
@@ -165,7 +161,6 @@ page 5232574 "BET FN Open Tasks"
                 {
                     Visible = Rec."Open Scan Check Phys. Inv. Rec" > 0;
                     Caption = 'Phys. Inventory Recording';
-                    ToolTip = 'Specifies the amount of open phys. inventory to scan.';
                     DrillDownPageId = "Phys. Inventory Recording List";
                 }
             }

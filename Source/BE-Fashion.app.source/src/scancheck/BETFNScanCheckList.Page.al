@@ -21,17 +21,14 @@ page 5407681 "BET FN Scan Check List"
             {
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the value of the Document No. field.';
                     Visible = false;
                 }
                 field("Source Type"; Rec."Source Type")
                 {
-                    ToolTip = 'Specifies the value of the Source Type field.';
                     Visible = false;
                 }
                 field("Source Subtype"; Rec."Source Subtype")
                 {
-                    ToolTip = 'Specifies the value of the Source Subtype field.';
                     Visible = false;
                 }
                 field(SourceTable_G; SourceTable_G)
@@ -50,11 +47,9 @@ page 5407681 "BET FN Scan Check List"
                 }
                 field("Source No."; Rec."Source No.")
                 {
-                    ToolTip = 'Specifies the value of the Source No. field.';
                 }
                 field("Source Batch Name"; Rec."Source Batch Name")
                 {
-                    ToolTip = 'Specifies the value of the Source Batch Name field.';
                     Visible = false;
                 }
                 field("InfoField_G[1]"; InfoField_G[1])
@@ -87,21 +82,17 @@ page 5407681 "BET FN Scan Check List"
                 }
                 field("Document Location Code"; Rec."Document Location Code")
                 {
-                    ToolTip = 'Specifies the value of the Document Location Code field.';
                     Visible = false;
                 }
                 field("New Document Location Code"; Rec."New Document Location Code")
                 {
-                    ToolTip = 'Specifies the value of the New Document Location Code field.';
                     Visible = false;
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the value of the Creation Date field.';
                 }
                 field("Creation User"; Rec."Creation User")
                 {
-                    ToolTip = 'Specifies the value of the Creation User field.';
                     Visible = false;
                 }
                 field("Scan Finished"; Rec."Scan Finished")
@@ -110,12 +101,10 @@ page 5407681 "BET FN Scan Check List"
                 }
                 field("Scan Finished Date"; Rec."Scan Finished Date")
                 {
-                    ToolTip = 'Specifies the value of the Finished Date field.';
                     Visible = false;
                 }
                 field("Scan Finished User"; Rec."Scan Finished User")
                 {
-                    ToolTip = 'Specifies the value of the Finished User field.';
                     Visible = false;
                 }
             }

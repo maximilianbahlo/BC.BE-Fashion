@@ -25,31 +25,24 @@ page 5407833 "BET FN Component Providing Lt"
             {
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ToolTip = 'Specifies the Vendor Name.';
                 }
                 field("Vendor Component Location Code"; Rec."Vendor Component Location Code")
                 {
-                    ToolTip = 'Specifies the Vendor Component Location Code.';
                 }
                 field("Shipment Date"; Rec."Shipment Date")
                 {
-                    ToolTip = 'Specifies the Shipment Date.';
                 }
                 field("Providing Registered"; Rec."Providing Registered")
                 {
-                    ToolTip = 'Specifies if the providing is registered.';
                 }
             }
         }

@@ -19,10 +19,12 @@ table 5138671 "BET FN Colour Position"
         field(2; "Colour Position"; Code[10])
         {
             Caption = 'Colour Position';
+            ToolTip = 'Specifies the Colour Position.';
         }
         field(3; Description; Text[25])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(4; Material; Code[10])
         {
@@ -33,6 +35,7 @@ table 5138671 "BET FN Colour Position"
             Caption = 'Material';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Material.';
         }
         field(5; "No. of Textlines"; Integer)
         {
@@ -43,6 +46,7 @@ table 5138671 "BET FN Colour Position"
             Caption = 'No. of Textlines';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Textlines.';
         }
     }
 

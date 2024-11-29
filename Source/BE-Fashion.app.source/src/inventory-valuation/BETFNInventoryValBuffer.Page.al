@@ -27,8 +27,6 @@ page 5594085 "BET FN Inventory Val. Buffer"
                     field(InventoryValBuffer_GTTSourceDocType; TempInventoryValBuffer_GTT."Source Doc. Type")
                     {
                         Caption = 'Doc. Type';
-                        ToolTip = 'Specifies the Doc. Type.';
-
                         trigger OnValidate()
                         begin
                             TempInventoryValBuffer_GTT."Source Doc. No." := '';
@@ -38,8 +36,6 @@ page 5594085 "BET FN Inventory Val. Buffer"
                     field(InventoryValBuffer_GTTSourceDocNo; TempInventoryValBuffer_GTT."Source Doc. No.")
                     {
                         Caption = 'Doc. No.';
-                        ToolTip = 'Specifies the Doc. No.';
-
                         trigger OnLookup(var Text: Text): Boolean
                         var
                             InventoryValHeader_LT: Record "BET FN Inventory Val. Header";
@@ -148,25 +144,20 @@ page 5594085 "BET FN Inventory Val. Buffer"
                 ShowAsTree = true;
                 field(Leveltext; Rec.Leveltext)
                 {
-                    ToolTip = 'Specifies the Level.';
                 }
                 field(Inventory; Rec.Inventory)
                 {
                     DecimalPlaces = 0 : 5;
-                    ToolTip = 'Specifies the Inventory.';
                 }
                 field(InventoryAmount; Rec."Inventory Amount")
                 {
-                    ToolTip = 'Specifies the Inventory Amount.';
                 }
                 field(DepreciationAmount; Rec."Depreciation Amount")
                 {
-                    ToolTip = 'Specifies the Depreciation Amount.';
                 }
                 field(Depreciation; Rec."Depreciation %")
                 {
                     ExtendedDatatype = Ratio;
-                    ToolTip = 'Specifies the Depreciation %.';
                 }
             }
             group(Totals)
@@ -197,7 +188,6 @@ page 5594085 "BET FN Inventory Val. Buffer"
                             ShowCaption = false;
                             Style = StandardAccent;
                             StyleExpr = true;
-                            ToolTip = 'Specifies the Total Inventory.';
                         }
                     }
                     group(TotalInventoryAmount)
@@ -208,7 +198,6 @@ page 5594085 "BET FN Inventory Val. Buffer"
                             Editable = false;
                             ShowCaption = false;
                             StyleExpr = true;
-                            ToolTip = 'Specifies the Total Inventory Amount.';
                         }
                     }
                     group(TotalDepreciation)
@@ -220,7 +209,6 @@ page 5594085 "BET FN Inventory Val. Buffer"
                             ShowCaption = false;
                             Style = Strong;
                             StyleExpr = true;
-                            ToolTip = 'Specifies the Total Depreciation Amount.';
                         }
                     }
                 }

@@ -21,55 +21,42 @@ page 5138722 "BET FN Calculation Template"
                 Caption = 'General';
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Compare Type"; Rec."Compare Type")
                 {
-                    ToolTip = 'Specifies the Compare Type.';
                 }
                 field("Compare Code 1"; Rec."Compare Code 1")
                 {
-                    ToolTip = 'Specifies the Compare Code 1.';
                 }
                 field("Description Calculation 1"; Rec."Description Calculation 1")
                 {
-                    ToolTip = 'Specifies the Description Calculation 1.';
                 }
                 field("Compare Code 2"; Rec."Compare Code 2")
                 {
-                    ToolTip = 'Specifies the Compare Code 2.';
                 }
                 field("Description Calculation 2"; Rec."Description Calculation 2")
                 {
-                    ToolTip = 'Specifies the Description Calculation 2.';
                 }
                 field("Compare Code 3"; Rec."Compare Code 3")
                 {
-                    ToolTip = 'Specifies the Compare Code 3.';
                 }
                 field("Description Calculation 3"; Rec."Description Calculation 3")
                 {
-                    ToolTip = 'Specifies the Description Calculation 3.';
                 }
                 field("Compare Code 4"; Rec."Compare Code 4")
                 {
-                    ToolTip = 'Specifies the Compare Code 4.';
                 }
                 field("Description Calculation 4"; Rec."Description Calculation 4")
                 {
-                    ToolTip = 'Specifies the Description Calculation 4.';
                 }
                 field("Compare Code 5"; Rec."Compare Code 5")
                 {
-                    ToolTip = 'Specifies the Compare Code 5.';
                 }
                 field("Description Calculation 5"; Rec."Description Calculation 5")
                 {
-                    ToolTip = 'Specifies the Description Calculation 5.';
                 }
             }
             part(Control1140016; "BET FN Calculation Template Ln")

@@ -42,6 +42,7 @@ table 5079336 "BET FN Document Commission Ln"
             Caption = 'Agent No.';
             NotBlank = true;
             TableRelation = "BET FN Agent";
+            ToolTip = 'Specifies the Agent No.';
         }
         field(7; "Agent Name"; Text[50])
         {
@@ -50,17 +51,19 @@ table 5079336 "BET FN Document Commission Ln"
             Caption = 'Agent Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Agent Name.';
         }
         field(10; "Main Agent"; Boolean)
         {
             Caption = 'Main Agent';
             Editable = false;
+            ToolTip = 'Specifies the Main Agent.';
         }
         field(14; "Commission Code"; Code[20])
         {
             Caption = 'Commission Code';
             TableRelation = "BET FN Commission";
-
+            ToolTip = 'Specifies the Commission Code.';
             trigger OnValidate()
             var
                 User: Record User;
@@ -85,7 +88,7 @@ table 5079336 "BET FN Document Commission Ln"
         field(15; "Commission %"; Decimal)
         {
             Caption = 'Commission %';
-
+            ToolTip = 'Specifies the Commission.';
             trigger OnValidate()
             var
                 USer: Record User;
@@ -110,15 +113,18 @@ table 5079336 "BET FN Document Commission Ln"
         field(16; "Manual Commission"; Boolean)
         {
             Caption = 'Manual Commission';
+            ToolTip = 'Specifies the Manual Commission.';
         }
         field(17; "Original Commission %"; Decimal)
         {
             Caption = 'Original Commission %';
+            ToolTip = 'Specifies the Original Commission.';
         }
         field(18; "Original Commission Code"; Code[20])
         {
             Caption = 'Original Commission Code';
             TableRelation = "BET FN Commission";
+            ToolTip = 'Specifies the Original Commission Code.';
         }
         field(20; "Commission From Posted Invoice"; Boolean)
         {
@@ -129,47 +135,57 @@ table 5079336 "BET FN Document Commission Ln"
         {
             Caption = 'Changed by';
             TableRelation = User."User Name";
+            ToolTip = 'Specifies the changing user.';
         }
         field(101; "Changing Date"; DateTime)
         {
             Caption = 'Changing Date';
             Editable = false;
+            ToolTip = 'Specifies the Changing Date.';
         }
         field(102; Amount; Decimal)
         {
             Caption = 'Amount';
+            ToolTip = 'Specifies the Amount.';
         }
         field(103; "Amount Including VAT"; Decimal)
         {
             AutoFormatType = 1;
             Caption = 'Amount Including VAT';
+            ToolTip = 'Specifies the Amount Including VAT.';
         }
         field(104; "Discount Amount"; Decimal)
         {
             Caption = 'Discount Amount';
+            ToolTip = 'Specifies the Discount Amount.';
         }
         field(105; "Base Amount"; Decimal)
         {
             AutoFormatType = 1;
             Caption = 'Base Amount';
+            ToolTip = 'Specifies the Base Amount.';
         }
         field(106; "Commission Amount"; Decimal)
         {
             AutoFormatType = 1;
             Caption = 'Commission Amount';
+            ToolTip = 'Specifies the Commission Amount.';
         }
         field(107; "Currency Code"; Code[10])
         {
             Caption = 'Currency Code';
             TableRelation = Currency;
+            ToolTip = 'Specifies the Currency Code.';
         }
         field(108; "Posting Date"; Date)
         {
             Caption = 'Posting Date';
+            ToolTip = 'Specifies the Posting Date.';
         }
         field(109; "Calculated Commission %"; Decimal)
         {
             Caption = 'Calculated Commission %';
+            ToolTip = 'Specifies the Calculated Commission.';
         }
         field(110; Status; Option)
         {
@@ -190,7 +206,7 @@ table 5079336 "BET FN Document Commission Ln"
         {
             Caption = 'Manually Created Line';
             Description = 'BEDAV SF 04.05.15';
-
+            ToolTip = 'Specifies the if line is manually created.';
             trigger OnValidate()
             begin
                 "Manually Created Line by" := BETFNHelpersGeneral.ReturnUserId();
@@ -201,11 +217,13 @@ table 5079336 "BET FN Document Commission Ln"
         {
             Caption = 'Manually Created Line by';
             Description = 'BEDAV SF 04.05.15';
+            ToolTip = 'Specifies the creation user.';
         }
         field(122; "Manually Created Line at"; Date)
         {
             Caption = 'Manually Created Line at';
             Description = 'BEDAV SF 04.05.15';
+            ToolTip = 'Specifies the creation date.';
         }
     }
 

@@ -23,51 +23,41 @@ page 5079293 "BET FN Distribution Order"
                 Caption = 'General';
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the Document No.';
                 }
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field("Allocation Type"; Rec."Allocation Type")
                 {
-                    ToolTip = 'Specifies the Allocation Type.';
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Item Allocation Type"; Rec."Item Allocation Type")
                 {
-                    ToolTip = 'Specifies the Item Allocation Type.';
                     Editable = false;
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ToolTip = 'Specifies the Item Description.';
                     Importance = Promoted;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                     Editable = false;
                 }
                 field("Distribute from Location Code"; Rec."Distribute from Location Code")
                 {
-                    ToolTip = 'Specifies the location code from which will be distributed.';
                     Importance = Promoted;
                 }
                 field("Shipment Date"; Rec."Shipment Date")
                 {
-                    ToolTip = 'Specifies the Shipment Date.';
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Contract Quantity"; Rec."Contract Quantity")
                 {
-                    ToolTip = 'Specifies the Contract Quantity.';
                 }
             }
             part(DistributionLineSub; "BET FN Distribution Order Subp")

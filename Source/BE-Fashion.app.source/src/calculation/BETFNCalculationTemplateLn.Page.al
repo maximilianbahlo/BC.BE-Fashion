@@ -21,25 +21,21 @@ page 5138677 "BET FN Calculation Template Ln"
                 ShowCaption = false;
                 field("Row No."; Rec."Row No.")
                 {
-                    ToolTip = 'Specifies the Row No.';
                     Style = Strong;
                     StyleExpr = "Row No.Emphasize";
                 }
                 field("Row Description"; Rec."Row Description")
                 {
-                    ToolTip = 'Specifies the Row Description.';
                     Style = Strong;
                     StyleExpr = "Row DescriptionEmphasize";
                 }
                 field(Totaling; Rec.Totaling)
                 {
-                    ToolTip = 'Specifies the Totaling.';
                     Style = Strong;
                     StyleExpr = TotalingEmphasize;
                 }
                 field("Template Amount 1"; Rec."Template Amount 1")
                 {
-                    ToolTip = 'Specifies the Template Amount 1.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[1];
                     Editable = "Template Amount 1Editable";
@@ -48,7 +44,6 @@ page 5138677 "BET FN Calculation Template Ln"
                 }
                 field("Template Amount 2"; Rec."Template Amount 2")
                 {
-                    ToolTip = 'Specifies the Template Amount 2.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[2];
                     Editable = "Template Amount 2Editable";
@@ -57,7 +52,6 @@ page 5138677 "BET FN Calculation Template Ln"
                 }
                 field("Template Amount 3"; Rec."Template Amount 3")
                 {
-                    ToolTip = 'Specifies the Template Amount 3.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[3];
                     Editable = "Template Amount 3Editable";
@@ -66,7 +60,6 @@ page 5138677 "BET FN Calculation Template Ln"
                 }
                 field("Template Amount 4"; Rec."Template Amount 4")
                 {
-                    ToolTip = 'Specifies the Template Amount 4.';
                     Editable = "Template Amount 4Editable";
                     Style = Attention;
                     StyleExpr = "Template Amount 4Attention";
@@ -74,7 +67,6 @@ page 5138677 "BET FN Calculation Template Ln"
                 }
                 field("Template Amount 5"; Rec."Template Amount 5")
                 {
-                    ToolTip = 'Specifies the Template Amount 5.';
                     Editable = "Template Amount 5Editable";
                     Style = Attention;
                     StyleExpr = "Template Amount 5Attention";
@@ -82,13 +74,11 @@ page 5138677 "BET FN Calculation Template Ln"
                 }
                 field("Line Type"; Rec."Line Type")
                 {
-                    ToolTip = 'Specifies the Line Type.';
                     Style = Strong;
                     StyleExpr = "Line TypeEmphasize";
                 }
                 field("Amount / %"; Rec."Amount / %")
                 {
-                    ToolTip = 'Specifies the Amount / %.';
                     BlankZero = true;
                     Editable = "Amount / %Editable";
                     Style = Strong;
@@ -96,47 +86,37 @@ page 5138677 "BET FN Calculation Template Ln"
                 }
                 field(Currency; Rec.Currency)
                 {
-                    ToolTip = 'Specifies the Currency.';
                     Editable = CurrencyEditable;
                 }
                 field("Currency Factor"; Rec."Currency Factor")
                 {
-                    ToolTip = 'Specifies the Currency Factor.';
                     BlankZero = true;
                     Editable = "Currency FactorEditable";
                 }
                 field("Target Value"; Rec."Target Value")
                 {
-                    ToolTip = 'Specifies the Target Value.';
                 }
                 field(Comment; Rec.Comment)
                 {
-                    ToolTip = 'Specifies the Comment.';
                     MultiLine = true;
                 }
                 field("Sales Type"; Rec."Sales Type")
                 {
-                    ToolTip = 'Specifies the Sales Type.';
                 }
                 field("Sales Code"; Rec."Sales Code")
                 {
-                    ToolTip = 'Specifies the Sales Code.';
                 }
                 field("For Calc.List is Purch Price"; Rec."For Calc.List is Purch Price")
                 {
-                    ToolTip = 'Specifies the For Calc.List is Purch Price.';
                 }
                 field("For Calc.List is Sales Price"; Rec."For Calc.List is Sales Price")
                 {
-                    ToolTip = 'Specifies the For Calc.List is Sales Price.';
                 }
                 field("For Calc.List is GrSales Price"; Rec."For Calc.List is GrSales Price")
                 {
-                    ToolTip = 'Specifies the For Calc.List is GrSales Price.';
                 }
                 field("For Calc.List is Margin"; Rec."For Calc.List is Margin")
                 {
-                    ToolTip = 'Specifies the For Calc.List is Margin.';
                 }
             }
         }

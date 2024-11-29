@@ -14,10 +14,12 @@ table 5407672 "BET FN Transport Medium"
         field(1; "Code"; Code[20])
         {
             Caption = 'Code';
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(10; "In Use in Whse. Act. Header"; Boolean)
         {

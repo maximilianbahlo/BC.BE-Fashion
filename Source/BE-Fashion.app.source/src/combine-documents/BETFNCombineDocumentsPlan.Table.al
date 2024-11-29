@@ -18,6 +18,7 @@ table 5079260 "BET FN Combine Documents Plan."
             NotBlank = true;
             TableRelation = Customer;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the value of the Customer No. field.';
         }
         field(2; "Line No."; Integer)
         {
@@ -28,13 +29,14 @@ table 5079260 "BET FN Combine Documents Plan."
             Caption = 'Document Type';
             OptionCaption = 'Shipments,Return Receipts';
             OptionMembers = Shipments,"Return Receipts";
+            ToolTip = 'Specifies what type of documents will be combined.';
         }
         field(4; Interval; Option)
         {
             Caption = 'Interval';
             OptionCaption = 'Daily,Weekly,Decade,Monthly';
             OptionMembers = Daily,Weekly,Decade,Monthly;
-
+            ToolTip = 'Specifies the value of the Interval field.';
             trigger OnValidate()
             begin
                 CalcDates(Rec, WorkDate(), "Next Execution Date", "Calculation Until");
@@ -45,7 +47,7 @@ table 5079260 "BET FN Combine Documents Plan."
             Caption = 'Monthly Interval';
             OptionCaption = 'First day,Last day,Specific day,Mid and end of month';
             OptionMembers = "First Day","Last Day","Specific Day","Mid End of Month";
-
+            ToolTip = 'Specifies the value of the Monthly Interval field.';
             trigger OnValidate()
             begin
                 CalcDates(Rec, WorkDate(), "Next Execution Date", "Calculation Until");
@@ -56,7 +58,7 @@ table 5079260 "BET FN Combine Documents Plan."
             Caption = 'Specific Day';
             OptionCaption = '1.,2.,3.,4.,5.,6.,7.,8.,9.,10.,11.,12.,13.,14.,15.,16.,17.,18.,19.,20.,21.,22.,23.,24.,25.,26.,27.,28.,29.,30.,31.';
             OptionMembers = "1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31";
-
+            ToolTip = 'Specifies the value of the Specific Day field.';
             trigger OnValidate()
             begin
                 CalcDates(Rec, WorkDate(), "Next Execution Date", "Calculation Until");
@@ -66,11 +68,12 @@ table 5079260 "BET FN Combine Documents Plan."
         {
             Caption = 'Next Execution Date';
             Editable = false;
+            ToolTip = 'Specifies the value of the Next Execution Date field.';
         }
         field(8; Monday; Boolean)
         {
             Caption = 'Monday';
-
+            ToolTip = 'Specifies if the Combine Documents task will be executed on Modays.';
             trigger OnValidate()
             begin
                 CalcDates(Rec, WorkDate(), "Next Execution Date", "Calculation Until");
@@ -79,7 +82,7 @@ table 5079260 "BET FN Combine Documents Plan."
         field(9; Tuesday; Boolean)
         {
             Caption = 'Tuesday';
-
+            ToolTip = 'Specifies if the Combine Documents task will be executed on Tuesdays.';
             trigger OnValidate()
             begin
                 CalcDates(Rec, WorkDate(), "Next Execution Date", "Calculation Until");
@@ -88,7 +91,7 @@ table 5079260 "BET FN Combine Documents Plan."
         field(10; Wednesday; Boolean)
         {
             Caption = 'Wednesday';
-
+            ToolTip = 'Specifies if the Combine Documents task will be executed on Wednesdays.';
             trigger OnValidate()
             begin
                 CalcDates(Rec, WorkDate(), "Next Execution Date", "Calculation Until");
@@ -97,7 +100,7 @@ table 5079260 "BET FN Combine Documents Plan."
         field(11; Thursday; Boolean)
         {
             Caption = 'Thursday';
-
+            ToolTip = 'Specifies if the Combine Documents task will be executed on Thursdays.';
             trigger OnValidate()
             begin
                 CalcDates(Rec, WorkDate(), "Next Execution Date", "Calculation Until");
@@ -106,7 +109,7 @@ table 5079260 "BET FN Combine Documents Plan."
         field(12; Friday; Boolean)
         {
             Caption = 'Friday';
-
+            ToolTip = 'Specifies if the Combine Documents task will be executed on Fridays.';
             trigger OnValidate()
             begin
                 CalcDates(Rec, WorkDate(), "Next Execution Date", "Calculation Until");
@@ -115,7 +118,7 @@ table 5079260 "BET FN Combine Documents Plan."
         field(13; Saturday; Boolean)
         {
             Caption = 'Saturday';
-
+            ToolTip = 'Specifies if the Combine Documents task will be executed on Saturdays.';
             trigger OnValidate()
             begin
                 CalcDates(Rec, WorkDate(), "Next Execution Date", "Calculation Until");
@@ -124,7 +127,7 @@ table 5079260 "BET FN Combine Documents Plan."
         field(14; Sunday; Boolean)
         {
             Caption = 'Sunday';
-
+            ToolTip = 'Specifies if the Combine Documents task will be executed on Sundays.';
             trigger OnValidate()
             begin
                 CalcDates(Rec, WorkDate(), "Next Execution Date", "Calculation Until");
@@ -135,13 +138,14 @@ table 5079260 "BET FN Combine Documents Plan."
             Caption = 'Filter Date On';
             OptionCaption = 'Posting Date,Order Date';
             OptionMembers = "Posting Date","Order Date";
+            ToolTip = 'Specifies the field that will be used to filter the date on.';
         }
         field(16; "Filter Date Until"; Option)
         {
             Caption = 'Filter Date Until';
             OptionCaption = 'Execution date,End of last month,End of last week';
             OptionMembers = "Execution Date","End of last month","End of last week";
-
+            ToolTip = 'Specifies the value of the Filter Date Until field.';
             trigger OnValidate()
             begin
                 "Calculation Until" := GetCalcUntilDate(Rec, "Next Execution Date");
@@ -151,15 +155,18 @@ table 5079260 "BET FN Combine Documents Plan."
         {
             Caption = 'Calculation Until';
             Editable = false;
+            ToolTip = 'Specifies the maximum date of the documents to be combined.';
         }
         field(18; "Automatic Document Posting"; Boolean)
         {
             Caption = 'Automatic Document Posting';
+            ToolTip = 'Specifies if the resulting document will be posted automatically, without a visual check.';
         }
         field(19; "Last Execution"; DateTime)
         {
             Caption = 'Last Execution';
             Editable = false;
+            ToolTip = 'Specifies the value of the Last Execution field.';
         }
         field(20; "Customer Name"; Text[100])
         {
@@ -167,6 +174,7 @@ table 5079260 "BET FN Combine Documents Plan."
             Caption = 'Customer Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Customer Name field.';
         }
 
     }

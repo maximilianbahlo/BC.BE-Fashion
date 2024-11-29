@@ -24,27 +24,21 @@ page 5232608 "BET FN Sales Agent Activities"
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Sales Order List";
-                    ToolTip = 'Specifies the value of the Orders - Open field.';
                 }
                 field("Sales Orders - Overdue"; Rec."BET FN Sales Orders Overdue")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Sales Order List";
-                    ToolTip = 'Specifies the value of the Sales Orders - Overdue field.';
                 }
                 field("Whse.Ship.Prepayment to Create"; Rec."BET FN Whse Shpt Prepmt To Crt")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Warehouse Shipment List";
-                    // LookupPageID = "Warehouse Shipment List";
-                    ToolTip = 'Specifies the value of the Whse.Ship.Prepayment to Create field.';
                 }
                 field("Whse.Ship.Prepayment not Payed"; Rec."BET FN Whse Shpt Prepmt NotPyd")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Warehouse Shipment List";
-                    // LookupPageID = "Warehouse Shipment List";
-                    ToolTip = 'Specifies the value of the Whse.Ship.Prepayment not Payed field.';
                 }
             }
             cuegroup(Shipments)
@@ -54,19 +48,16 @@ page 5232608 "BET FN Sales Agent Activities"
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Warehouse Shipment List";
-                    ToolTip = 'Specifies the value of the Whse. Shipments - All field.', Comment = '.';
                 }
                 field("Whse. Shipments - Open"; Rec."BET FN Whse Shpt Open")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Warehouse Shipment List";
-                    ToolTip = 'Specifies the value of the Whse. Shipments - Open field.', Comment = '.';
                 }
                 field("Whse. Shipments - Overdue"; Rec."BET FN Whse Shpt Overdued")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Warehouse Shipment List";
-                    ToolTip = 'Specifies the value of the Whse. Shipments - Overdue field.', Comment = '.';
                 }
             }
             cuegroup(Invoices)
@@ -76,19 +67,16 @@ page 5232608 "BET FN Sales Agent Activities"
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Sales Invoice List";
-                    ToolTip = 'Specifies the value of the Sales Invoices - All field.';
                 }
                 field("Inv. need Freight Cost Check"; Rec."BET FN Invoice Nd Frt Cst Chk")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Sales Invoice List";
-                    ToolTip = 'Specifies the value of the Inv. need Freight Cost Check field.';
                 }
                 field("Shipped Not Invoiced"; Rec."BET FN Shipped Not Invoiced")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Posted Sales Shipments";
-                    ToolTip = 'Specifies the value of the Shipped Not Invoiced field.';
                 }
             }
             cuegroup("Returns and Cr. Memos")
@@ -99,7 +87,6 @@ page 5232608 "BET FN Sales Agent Activities"
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Sales Return Order List";
-                    ToolTip = 'Specifies the value of the Sales Return Order - All field.';
                 }
                 field("Sales Return Orders - Open"; Rec."Sales Return Orders - Open")
                 {
@@ -111,13 +98,11 @@ page 5232608 "BET FN Sales Agent Activities"
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Sales Credit Memos";
-                    ToolTip = 'Specifies the value of the Sales Credit Memos - All field.';
                 }
                 field("Return Receipts Not Credited"; Rec."BET FN Re. Rec. not Credited")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Posted Return Receipts";
-                    ToolTip = 'Specifies the value of the Return Receipts Not Credited field';
                 }
             }
             cuegroup(Print)
@@ -128,14 +113,12 @@ page 5232608 "BET FN Sales Agent Activities"
                     ApplicationArea = All;
                     DrillDownPageId = "Posted Sales Invoices";
                     LookupPageId = "Posted Sales Invoices";
-                    ToolTip = 'Specifies the value of the Posted Invoices to Print field.';
                 }
                 field("Posted Cr.Memos to Print"; Rec."BET FN Posted Cr Memos To Prt")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "Posted Sales Credit Memos";
                     LookupPageId = "Posted Sales Credit Memos";
-                    ToolTip = 'Specifies the value of the Posted Credit Memos to Print field.';
                 }
             }
             cuegroup("Quality Checks")
@@ -146,14 +129,12 @@ page 5232608 "BET FN Sales Agent Activities"
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Quality Checksum";
                     LookupPageId = "BET FN Quality Checksum";
-                    ToolTip = 'Specifies the value of the Not Relased QC Documents field.';
                 }
                 field("Not Finished QC Documents"; Rec."BET FN Not Finished QC Docs")
                 {
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Quality Checksum";
                     LookupPageId = "BET FN Quality Checksum";
-                    ToolTip = 'Specifies the value of the Not Finished QC Documents field.';
                 }
             }
         }

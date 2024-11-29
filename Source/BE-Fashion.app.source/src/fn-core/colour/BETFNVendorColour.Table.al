@@ -23,12 +23,13 @@ table 5079214 "BET FN Vendor Colour"
         {
             Caption = 'Vendor No.';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Vendor No.';
         }
         field(2; "Vendor Colour Code"; Code[35])
         {
             Caption = 'Vendor Colour Code';
             Description = 'BEDAV CZ 10 -> 35';
-
+            ToolTip = 'Specifies the Vendor Colour Code.';
             trigger OnValidate()
             var
                 Colour_LT: Record "BET FN Colour";
@@ -54,16 +55,18 @@ table 5079214 "BET FN Vendor Colour"
             ObsoleteState = Pending;
             ObsoleteReason = '#26370 Pending removal - field will be replaced by new field Vendor Colour Description 2';
             ObsoleteTag = '22.2';
+            ToolTip = 'Specifies the Vendor Colour Description.';
         }
         field(4; "Vendor Colour Description 2"; Text[50])
         {
             Caption = 'Vendor Colour Description';
+            ToolTip = 'Specifies the Vendor Colour Description.';
         }
         field(5; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
             TableRelation = "BET FN Colour";
-
+            ToolTip = 'Specifies the Colour Code.';
             trigger OnValidate()
             var
                 Colour_LT: Record "BET FN Colour";
@@ -85,11 +88,13 @@ table 5079214 "BET FN Vendor Colour"
             Editable = false;
             FieldClass = FlowField;
             TableRelation = "BET FN Statistic Colour";
+            ToolTip = 'Specifies the Statistic Colour Code.';
         }
         field(8; "Edit Statistic Colour Code"; Code[10])
         {
             Caption = 'Statistic Colour Code';
             TableRelation = "BET FN Statistic Colour";
+            ToolTip = 'Specifies the Edit Statistic Colour Code.';
         }
         field(9; "Statistic Colour Description"; Text[30])
         {
@@ -98,6 +103,7 @@ table 5079214 "BET FN Vendor Colour"
             Caption = 'Statistic Colour Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Statistic Colour Description.';
         }
         field(5407700; "Entry No."; Integer)
         {

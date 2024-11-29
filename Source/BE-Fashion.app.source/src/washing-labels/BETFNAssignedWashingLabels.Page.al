@@ -24,13 +24,10 @@ page 5079345 "BET FN Assigned Washing Labels"
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field("Washing Label Code"; Rec."Washing Label Code")
                 {
-                    ToolTip = 'Specifies the Washing Label Code.';
-
                     trigger OnValidate()
                     begin
                         CurrPage.Update();
@@ -38,19 +35,15 @@ page 5079345 "BET FN Assigned Washing Labels"
                 }
                 field("Washing Label Type"; Rec."Washing Label Type")
                 {
-                    ToolTip = 'Specifies the Washing Label Type.';
                 }
                 field("Washing Label Description"; Rec."Washing Label Description")
                 {
-                    ToolTip = 'Specifies the Washing Label Description.';
                 }
                 field(Picture; Rec."Picture Media")
                 {
-                    ToolTip = 'Specifies the Picture.';
                 }
                 field(Sequence; Rec.Sequence)
                 {
-                    ToolTip = 'Specifies the Sequence.';
                 }
             }
         }

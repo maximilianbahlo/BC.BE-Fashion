@@ -59,19 +59,15 @@ page 5079297 "BET FN Distrn Assgd Sales Subp"
                 }
                 field("Order Quantity"; Rec."BET FN Order Quantity")
                 {
-                    ToolTip = 'Specifies the Order Quantity.';
                 }
                 field("Outstanding Order Quantity"; Rec."BET FN Outstanding Order Qty")
                 {
-                    ToolTip = 'Specifies the Outstanding Order Quantity.';
                 }
                 field("Order Amount"; Rec."BET FN Order Amount")
                 {
-                    ToolTip = 'Specifies the Order Amount.';
                 }
                 field("Net Outstanding Order Amount"; Rec."BET FN Net Outstanding Ord Amt")
                 {
-                    ToolTip = 'Specifies the Net Outstanding Order Amount.';
                 }
             }
         }

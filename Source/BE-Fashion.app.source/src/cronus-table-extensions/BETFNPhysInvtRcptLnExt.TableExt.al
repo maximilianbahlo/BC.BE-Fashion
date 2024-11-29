@@ -37,7 +37,7 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
             Caption = 'Ident Numbers Type';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
-
+            ToolTip = 'Specifies the Ident Numbers Type.';
             trigger OnValidate()
             var
                 Item: Record Item;
@@ -60,7 +60,7 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             var
                 SizesAssi_LT: Record "BET FN Sizes Assigned";
@@ -87,7 +87,7 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             var
                 PhysInvtRecordLineFunc_LC: Codeunit "BET FN Phys Invt Rec Ln Func";
@@ -107,7 +107,7 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
                 PhysInvtRecordLineFunc_LC: Codeunit "BET FN Phys Invt Rec Ln Func";
@@ -136,7 +136,7 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
             TableRelation = if ("Item No." = const('')) "BET FN EAN" else
             "BET FN EAN".Code where("Item No." = field("Item No."));
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the EAN Code.';
             trigger OnValidate()
             var
                 PhysInvtRecordLineFunc_LC: Codeunit "BET FN Phys Invt Rec Ln Func";
@@ -158,27 +158,32 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
             DataClassification = CustomerContent;
             Caption = 'Has Error';
             Editable = false;
+            ToolTip = 'Specifies if the line has an error.';
         }
         field(5079223; "BET FN Error Text"; Text[250])
         {
             DataClassification = CustomerContent;
             Caption = 'Fehlertext';
+            ToolTip = 'Specifies the Error Text.';
         }
         field(5079224; "BET FN Loc Code Phys Invt File"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Location Code.';
         }
         field(5079225; "BET FN Quantity Phys Invt File"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Quantity (Phys. Invt. File)';
+            ToolTip = 'Specifies the Quantity.';
         }
         field(5079226; "BET FN EAN Code Phys Invt File"; Code[30])
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code (Phys. Invt. File)';
+            ToolTip = 'Specifies the EAN-Code.';
         }
         field(5079227; "BET FN Inventory Zone"; Code[10])
         {
@@ -248,16 +253,19 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
         {
             DataClassification = CustomerContent;
             Caption = 'Recording Fingerprint';
+            ToolTip = 'Specifies the Recording Fingerprint.';
         }
         field(5407891; "BET FN Orig Data PhysInvt File"; Code[30])
         {
             DataClassification = CustomerContent;
             Caption = 'Orig. Data (Phys. Inv. File)';
+            ToolTip = 'Specifies the Origin Data.';
         }
         field(5407892; "BET FN User Recorded"; Code[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Recorded by';
+            ToolTip = 'Specifies the User.';
         }
         #endregion FN BEM
     }

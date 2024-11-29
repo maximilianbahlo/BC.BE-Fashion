@@ -38,7 +38,6 @@ page 5407557 "BET FN Mobile Whse Receipts"
                 field("Vendor No"; Rec."BET FN Vendor No")
                 {
                     ApplicationArea = Location;
-                    ToolTip = 'Specifies the vendor of warehouse receipt.';
                 }
                 field("Total Quantity"; Rec."BET FN Total Quantity")
                 {

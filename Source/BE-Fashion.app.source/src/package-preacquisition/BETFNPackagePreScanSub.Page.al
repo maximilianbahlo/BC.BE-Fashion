@@ -15,42 +15,34 @@ page 5581072 "BET FN Package Pre. Scan Sub."
             {
                 field("EAN Code"; Rec."EAN Code")
                 {
-                    ToolTip = 'Specifies the EAN Code of the scanned item.';
                 }
 
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the item no. of the scanned item.';
                 }
 
                 field("Item No. 2"; Rec."Item No. 2")
                 {
-                    ToolTip = 'Specifies the item no. 2 of the scanned item.';
                 }
 
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ToolTip = 'Specifies the variant code of the scanned item.';
                 }
 
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the colour of the scanned item.';
                 }
 
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the size run of the scanned item.';
                 }
 
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the size of the scanned item.';
                 }
 
                 field(Quantity; Rec.Quantity)
                 {
-                    ToolTip = 'Specifies how often the item was scanned.';
                 }
             }
         }

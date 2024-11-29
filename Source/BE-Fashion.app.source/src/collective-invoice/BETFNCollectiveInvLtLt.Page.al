@@ -21,15 +21,12 @@ page 5407839 "BET FN Collective Inv Lt Lt"
             {
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Association No."; Rec."Association No.")
                 {
-                    ToolTip = 'Specifies the Association No.';
                 }
                 field("Date Filter"; Rec."Date Filter")
                 {
@@ -37,19 +34,15 @@ page 5407839 "BET FN Collective Inv Lt Lt"
                 }
                 field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                 {
-                    ToolTip = 'Specifies the Bill-to Customer No.';
                 }
                 field("Document Date"; Rec."Document Date")
                 {
-                    ToolTip = 'Specifies the Document Date.';
                 }
                 field(Canceled; Rec.Canceled)
                 {
-                    ToolTip = 'Specifies if document is canceled.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                 }
             }
         }

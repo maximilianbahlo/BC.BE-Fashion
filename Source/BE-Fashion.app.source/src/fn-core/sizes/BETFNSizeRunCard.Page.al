@@ -21,27 +21,21 @@ page 5079207 "BET FN Size Run Card"
                 Caption = 'Options';
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Short Description"; Rec."Short Description")
                 {
-                    ToolTip = 'Specifies the Short Description.';
                 }
                 field("Size Run Group"; Rec."Size Run Group")
                 {
-                    ToolTip = 'Specifies the Size Run Group.';
                 }
                 field("Size Run Group Sequence"; Rec."Size Run Group Sequence")
                 {
-                    ToolTip = 'Specifies the Size Run Group Sequence.';
                 }
                 field("No. of Sizes"; Rec."No. of Sizes")
                 {
-                    ToolTip = 'Specifies the number of Sizes.';
                 }
             }
             part(Control11; "BET FN Sizes Assigned Subpage")

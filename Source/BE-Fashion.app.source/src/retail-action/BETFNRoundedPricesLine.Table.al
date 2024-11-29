@@ -17,21 +17,25 @@ table 5079236 "BET FN Rounded Prices Line"
             //This property is currently not supported
             //TestTableRelation = true;
             ValidateTableRelation = true;
+            ToolTip = 'Specifies the Rounded Price Code.';
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            ToolTip = 'Specifies the Line No.';
         }
         field(4; "Price To"; Decimal)
         {
             AutoFormatType = 2;
             BlankZero = true;
             Caption = 'Price To';
+            ToolTip = 'Specifies the Price To.';
         }
         field(5; "Price On Label"; Decimal)
         {
             AutoFormatType = 2;
             Caption = 'Price On Label';
+            ToolTip = 'Specifies the Price On Label.';
         }
     }
 

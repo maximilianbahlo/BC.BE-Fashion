@@ -21,15 +21,12 @@ page 5232716 "BET FN Picking Proposal Stats"
                 Caption = 'General';
                 field(Quantity; Rec.Quantity)
                 {
-                    ToolTip = 'Specifies the Quantity.';
                 }
                 field("Source Quantity"; Rec."Source Quantity")
                 {
-                    ToolTip = 'Specifies the Source Quantity.';
                 }
                 field("Outst. Qty. in Whse. Shipment"; Rec."Outst. Qty. in Whse. Shipment")
                 {
-                    ToolTip = 'Specifies the Outstanding Qty. in Warehouse Shipments.';
                 }
                 field("Qty. not allocated"; Rec."Qty. not allocated")
                 {
@@ -39,7 +36,6 @@ page 5232716 "BET FN Picking Proposal Stats"
                 }
                 field("Whse. Shipments"; Rec."Whse. Shipments")
                 {
-                    ToolTip = 'Specifies the number of Warehouse Shipments.';
                 }
             }
         }

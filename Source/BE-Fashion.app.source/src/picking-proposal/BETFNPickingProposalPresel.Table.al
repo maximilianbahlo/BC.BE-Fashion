@@ -26,6 +26,7 @@ table 5232718 "BET FN Picking Proposal Presel"
             Caption = 'Line Type';
             OptionCaption = 'Customer,Sales Order,Empty Line';
             OptionMembers = Customer,"Sales Order","Empty Line";
+            ToolTip = 'Specifies the Line Type.';
         }
         field(10; "No."; Code[20])
         {
@@ -33,19 +34,22 @@ table 5232718 "BET FN Picking Proposal Presel"
             TableRelation = if ("Line Type" = const(Customer)) Customer."No."
             else
             if ("Line Type" = const("Sales Order")) "Sales Header"."No." where("Document Type" = const(Order));
+            ToolTip = 'Specifies the No.';
         }
         field(11; Description; Text[200])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(12; Priority; Integer)
         {
             Caption = 'Priority';
+            ToolTip = 'Specifies the Priority.';
         }
         field(13; "Block Allocation"; Boolean)
         {
             Caption = 'Block Allocation';
-
+            ToolTip = 'Specifies the Block Allocation.';
             trigger OnValidate()
             var
                 PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
@@ -67,25 +71,30 @@ table 5232718 "BET FN Picking Proposal Presel"
         field(14; "Order Date"; Date)
         {
             Caption = 'Sales Order Date';
+            ToolTip = 'Specifies the Order Date.';
         }
         field(15; "Shipment Date"; Date)
         {
             Caption = 'Shipment Date';
+            ToolTip = 'Specifies the Shipment Date.';
         }
         field(16; "Sell-to Customer No."; Code[20])
         {
             Caption = 'Sell-to Customer No.';
             Editable = false;
             TableRelation = Customer;
+            ToolTip = 'Specifies the Sell-to Customer No.';
         }
         field(17; "Sell-to Name"; Text[50])
         {
             Caption = 'Sell-to Name';
             Editable = false;
+            ToolTip = 'Specifies the Sell-to Name.';
         }
         field(18; "Fixed Shipment Date"; Boolean)
         {
             Caption = 'Fixed Shipment Date';
+            ToolTip = 'Specifies the Fixed Shipment Date.';
         }
         field(20; "Not complete Allocated"; Boolean)
         {
@@ -96,17 +105,19 @@ table 5232718 "BET FN Picking Proposal Presel"
             Caption = 'Not complete Allocated';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Not complete Allocated.';
         }
         field(21; "Shipping Advice"; Option)
         {
             Caption = 'Shipping Advice';
             OptionCaption = ' ,Partial,Complete';
             OptionMembers = " ",Partial,Complete;
+            ToolTip = 'Specifies the Shipping Advice.';
         }
         field(22; "Allocation Comment"; Text[80])
         {
             Caption = 'Allocation Comment';
-
+            ToolTip = 'Specifies the Allocation Comment.';
             trigger OnValidate()
             var
                 SalesHeader_LT: Record "Sales Header";
@@ -121,14 +132,17 @@ table 5232718 "BET FN Picking Proposal Presel"
             Caption = 'Ship-to Code';
             TableRelation = if ("Line Type" = const("Sales Order")) "Ship-to Address".Code where("Customer No." = field("Sell-to Customer No."),
                                                                                                 Code = field("Ship-to Code"));
+            ToolTip = 'Specifies the Ship-to Code.';
         }
         field(25; "Shipping Agent"; Code[10])
         {
             Caption = 'Shipping Agent';
+            ToolTip = 'Specifies the Shipping Agent.';
         }
         field(26; "Shipping Agent Name"; Text[50])
         {
             Caption = 'Shipping Agent Name';
+            ToolTip = 'Specifies the Shipping Agent Name.';
         }
         field(30; "Customer Group"; Code[20])
         {
@@ -140,10 +154,12 @@ table 5232718 "BET FN Picking Proposal Presel"
         field(50; Allocated; Boolean)
         {
             Caption = 'Allocated';
+            ToolTip = 'Specifies the Allocated.';
         }
         field(51; "Whs. Shipment created"; Boolean)
         {
             Caption = 'Whs. Shipment created';
+            ToolTip = 'Specifies the Whs. Shipment created.';
         }
         field(60; "Blocking Code"; Code[10])
         {
@@ -151,7 +167,7 @@ table 5232718 "BET FN Picking Proposal Presel"
             Description = 'BEDAV FD 26.01.17 TableRelation';
             Editable = false;
             TableRelation = "BET FN Customer Block Reason";
-
+            ToolTip = 'Specifies the Blocking Code.';
             trigger OnValidate()
             var
                 CustBlockReason_LT: Record "BET FN Customer Block Reason";
@@ -189,23 +205,27 @@ table 5232718 "BET FN Picking Proposal Presel"
             Description = 'BEDAV FD 26.01.17 FieldClass + CalcFormula';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Blocking Code Description.';
         }
         field(80; "Logistic Special Handling"; Boolean)
         {
             Caption = 'Logistic Special Handling';
+            ToolTip = 'Specifies the Logistic Special Handling.';
         }
         field(100; "Outstanding Amount (LCY)"; Decimal)
         {
             Caption = 'Outstanding Amount (LCY)';
+            ToolTip = 'Specifies the Outstanding Amount (LCY).';
         }
         field(101; "Outstanding Quantity"; Decimal)
         {
             Caption = 'Outstanding Quantity';
+            ToolTip = 'Specifies the Outstanding Quantity.';
         }
         field(102; "Max. Shipment Amount (LCY)"; Decimal)
         {
             Caption = 'Max. Shipment Amount (LCY)';
-
+            ToolTip = 'Specifies the Max. Shipment Amount (LCY).';
             trigger OnLookup()
             var
                 PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
@@ -221,7 +241,7 @@ table 5232718 "BET FN Picking Proposal Presel"
         field(103; "Max. Shipment Quantity"; Decimal)
         {
             Caption = 'Max. Shipment Quantity';
-
+            ToolTip = 'Specifies the Max. Shipment Quantity.';
             trigger OnLookup()
             var
                 PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
@@ -237,7 +257,7 @@ table 5232718 "BET FN Picking Proposal Presel"
         field(200; "Allocable Amount (LCY)"; Decimal)
         {
             Caption = 'Allocable Amount (LCY)';
-
+            ToolTip = 'Specifies the Allocable Amount (LCY).';
             trigger OnLookup()
             var
                 PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
@@ -253,7 +273,7 @@ table 5232718 "BET FN Picking Proposal Presel"
         field(201; "Allocable Quantity"; Decimal)
         {
             Caption = 'Allocable Quantity';
-
+            ToolTip = 'Specifies the Allocable Quantity.';
             trigger OnLookup()
             var
                 PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
@@ -269,7 +289,7 @@ table 5232718 "BET FN Picking Proposal Presel"
         field(202; "Not Allocable Amount (LCY)"; Decimal)
         {
             Caption = 'Not Allocable Amount (LCY)';
-
+            ToolTip = 'Specifies the Not Allocable Amount (LCY).';
             trigger OnLookup()
             var
                 PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
@@ -285,7 +305,7 @@ table 5232718 "BET FN Picking Proposal Presel"
         field(203; "Not Allocable Quantity"; Decimal)
         {
             Caption = 'Not Allocable Quantity';
-
+            ToolTip = 'Specifies the Not Allocable Quantity.';
             trigger OnLookup()
             var
                 PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";

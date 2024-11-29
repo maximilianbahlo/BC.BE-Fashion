@@ -25,50 +25,39 @@ page 5079216 "BET FN Assigned Colours"
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ToolTip = 'Specifies the Colour Code.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
-                    ToolTip = 'Specifies the Statistic Colour Code.';
                 }
                 field("Nos. Seasons"; Rec."Nos. Seasons")
                 {
-                    ToolTip = 'Specifies the number of seasons.';
                     Visible = false;
                 }
                 field("Last Season"; Rec."Last Season")
                 {
-                    ToolTip = 'Specifies the Last Season.';
                     Visible = false;
                 }
                 field(NOS; Rec.NOS)
                 {
-                    ToolTip = 'Specifies if the Item is a "Never Out of Stock"-Item.';
                 }
                 field("Restocking by"; Rec."Restocking by")
                 {
-                    ToolTip = 'Specifies how the item will be restocked.';
                 }
                 field("NOS Starting Date"; Rec."NOS Starting Date")
                 {
-                    ToolTip = 'Specifies the NOS Starting Date.';
                 }
                 field("NOS Ending Date"; Rec."NOS Ending Date")
                 {
-                    ToolTip = 'Specifies the NOS Ending Date.';
                 }
                 field("RGB Value"; Rec."RGB Value")
                 {
-                    ToolTip = 'Specifies the RGB-Value.';
                     Visible = false;
                 }
             }

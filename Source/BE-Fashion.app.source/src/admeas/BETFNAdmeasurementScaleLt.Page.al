@@ -24,27 +24,21 @@ page 5138700 "BET FN Admeasurement Scale Lt"
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Version No."; Rec."Version No.")
                 {
-                    ToolTip = 'Specifies the Version No.';
                 }
                 field("Active Version"; Rec."Active Version")
                 {
-                    ToolTip = 'Specifies the Active Version.';
                 }
             }
         }

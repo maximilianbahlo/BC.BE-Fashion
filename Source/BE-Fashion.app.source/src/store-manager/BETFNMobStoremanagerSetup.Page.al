@@ -19,32 +19,26 @@ page 5407542 "BET FN Mob Storemanager Setup"
                 Caption = 'General';
                 field("Contact Statistic Source Type"; Rec."Contact Statistic Source Type")
                 {
-                    ToolTip = 'Specifies if the contact statistic factbox calculation is based on customers or contacts.';
                 }
                 field("Default Label Type"; Rec."Default Label Type")
                 {
-                    ToolTip = 'Specifies the label type that is used for label print jobs created via the store manager.';
                 }
                 field("Allow Pr. Ship. Lbl Pb./Rest."; Rec."Allow Pr. Ship. Lbl Pb./Rest.")
                 {
-                    ToolTip = 'Specifies the value of the Allow Print Shipping Label Pullback/Restacking field.'; //TODO not working yet!
                 }
                 field("Type of sorting"; Rec."Type of Sorting")
                 {
-                    ToolTip = 'Specifies how locations will be sorted in the inventory matrix.';
                 }
                 field("Show Inventory"; Rec."Show Inventory")
                 {
                     Visible = false;
                     Editable = false;
-                    ToolTip = 'Show Inventory';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#26677 Pending - field will be reomved in future updates';
                     ObsoleteTag = '22.2';
                 }
                 field("Price Notif. auto complete"; Rec."Price Notif. auto complete")
                 {
-                    ToolTip = 'Specifies if a Price Notifications should automaticlly marked as "complete" after an Label Print Jobs was printed.';
                 }
             }
 
@@ -54,19 +48,15 @@ page 5407542 "BET FN Mob Storemanager Setup"
 
                 field("Price Mgt Compl Date Formula"; Rec."Price Mgt Compl Date Formula")
                 {
-                    ToolTip = 'Specifies the Price Mgt Completed Date Formula to control the visibility of the records inside the cue in the store manager role center.';
                 }
                 field("Pull Backs Compl Date Formula"; Rec."Pull Backs Compl Date Formula")
                 {
-                    ToolTip = 'Specifies the Pull Backs Completed Date Formula  to control the visibility of the cue in the store manager role center.';
                 }
                 field("Restacking Compl Date Formula"; Rec."Restacking Compl Date Formula")
                 {
-                    ToolTip = 'Specifies the Restacking Completed Date Formula  to control the visibility of the records inside the cue in the store manager role center.';
                 }
                 field("Rejected Items Date Formula"; Rec."Rejected Items Date Formula")
                 {
-                    ToolTip = 'Specifies the Rejected Items Date Formula to control the visibility of the records inside the cue in the store manager role center.';
                 }
                 field("ItemRequest Compl Date Formula"; Rec."ItemRequest Compl Date Formula") { }
             }
@@ -76,7 +66,6 @@ page 5407542 "BET FN Mob Storemanager Setup"
 
                 field("Delete Old Docs"; Rec."Delete Old and Empty Docs")
                 {
-                    ToolTip = 'Specifies if you want to activate the job queue to delete old documents with empty lines.';
                     trigger OnValidate()
                     var
                         JobQueueEntry: Record "Job Queue Entry";
@@ -96,7 +85,6 @@ page 5407542 "BET FN Mob Storemanager Setup"
                     field("Go To Job Queue"; Rec."Go To Job Queue")
                     {
                         Caption = 'Go To Job Queue: ';
-                        ToolTip = 'This field is a drilldown to find your way to the job queue to specify it further.';
                         Editable = false;
                         DrillDown = true;
 
@@ -113,7 +101,6 @@ page 5407542 "BET FN Mob Storemanager Setup"
                     }
                     field("Delete Old Docs Date Formula"; Rec."Delete Old Docs Date Formula")
                     {
-                        ToolTip = 'Specifies a date formula that calculates from when old documents without lines should be deleted. This is only used to clean up unused documents.';
                     }
                 }
             }
@@ -122,43 +109,33 @@ page 5407542 "BET FN Mob Storemanager Setup"
                 Caption = 'Cue Visibilities';
                 field("Show Warehouse Receipt tiles"; Rec."Show Warehouse Receipt tiles")
                 {
-                    ToolTip = 'Specifies if Warehouse Receipt tiles will be shown in the Role Center.';
                 }
                 field("Show Transfer Order tiles"; Rec."Show Transfer Order tiles")
                 {
-                    ToolTip = 'Specifies if Transfer Order tiles will be shown in the Role Center.';
                 }
                 field("Show Scan Check WR tiles"; Rec."Show Scan Check WR tiles")
                 {
-                    ToolTip = 'Specifies if Scan Check (Warehouse Receipt) tiles will be shown in the Role Center.';
                 }
                 field("Show Scan Check TO tiles"; Rec."Show Scan Check TO tiles")
                 {
-                    ToolTip = 'Specifies if Scan Check (Transfer Order) tiles will be shown in the Role Center.';
                 }
                 field("Show Item Request tiles"; Rec."Show Item Request tiles")
                 {
-                    ToolTip = 'Specifies if Item Request tiles will be shown in the Role Center.';
                 }
                 field("Show Price Mgt tiles"; Rec."Show Price Mgt tiles")
                 {
-                    ToolTip = 'Specifies if Price Mgt tiles will be shown in the Role Center.';
                 }
                 field("Show Print Jobs tiles"; Rec."Show Print Jobs tiles")
                 {
-                    ToolTip = 'Specifies if Print Jobs tiles will be shown in the Role Center.';
                 }
                 field("Show Pull Back tiles"; Rec."Show Pull Back tiles")
                 {
-                    ToolTip = 'Specifies if Pull Back tiles will be shown in the Role Center.';
                 }
                 field("Show Restacking tiles"; Rec."Show Restacking tiles")
                 {
-                    ToolTip = 'Specifies if Restacking tiles will be shown in the Role Center.';
                 }
                 field("Show Multi-Channel tiles"; Rec."Show Multi-Channel tiles")
                 {
-                    ToolTip = 'Specifies if Multi-Channel tiles will be shown in the Role Center.';
                 }
             }
             group("Action Visibilities")
@@ -167,23 +144,18 @@ page 5407542 "BET FN Mob Storemanager Setup"
 
                 field("Show Item Actions"; Rec."Show Item Actions")
                 {
-                    ToolTip = 'Specifies if Item Actions will be shown in the Role Center.';
                 }
                 field("Show Contact Actions"; Rec."Show Contact Actions")
                 {
-                    ToolTip = 'Specifies if Contact Actions will be shown in the Role Center.';
                 }
                 field("Show Document Actions"; Rec."Show Document Actions")
                 {
-                    ToolTip = 'Specifies if Document Actions will be shown in the Role Center.';
                 }
                 field("Show Multi-Channel Actions"; Rec."Show Multi-Channel Actions")
                 {
-                    ToolTip = 'Specifies if Multi-Channel Actions will be shown in the Role Center.';
                 }
                 field("Show Setup"; Rec."Show Setup")
                 {
-                    ToolTip = 'Specifies if the setup tile will be shown in the role center.';
                 }
             }
         }

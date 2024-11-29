@@ -22,7 +22,6 @@ page 5232607 "BET FN Store Manager Activs"
                 Caption = 'Receipts';
                 field("Purchase Orders"; Rec."Purchase Orders")
                 {
-                    ToolTip = 'Specifies the value of the Purchase Orders field.';
                     ApplicationArea = All;
                     DrillDownPageId = "Purchase Order List";
                 }
@@ -34,7 +33,6 @@ page 5232607 "BET FN Store Manager Activs"
                 }
                 field("Sales Return Orders"; Rec."Sales Return Orders")
                 {
-                    ToolTip = 'Specifies the value of the Sales Return Orders field.';
                     ApplicationArea = All;
                     DrillDownPageId = "Sales Return Order List";
                 }
@@ -46,7 +44,6 @@ page 5232607 "BET FN Store Manager Activs"
                 }
                 field(Packages; Rec.Packages)
                 {
-                    ToolTip = 'Specifies the value of the Packages field.';
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Package List";
                 }
@@ -56,13 +53,11 @@ page 5232607 "BET FN Store Manager Activs"
                 Caption = 'Shipments';
                 field("Warehouse Shipments"; Rec."Warehouse Shipments")
                 {
-                    ToolTip = 'Specifies the value of the Warehouse Shipments field.';
                     ApplicationArea = All;
                     DrillDownPageId = "Warehouse Shipment List";
                 }
                 field("Purchase Return Orders"; Rec."Purchase Return Orders")
                 {
-                    ToolTip = 'Specifies the value of the Purchase Return Orders field.';
                     ApplicationArea = All;
                     DrillDownPageId = "Purchase Return Order List";
                 }
@@ -81,13 +76,11 @@ page 5232607 "BET FN Store Manager Activs"
                 field("Received not informed"; Rec."Received not informed")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the amount of item requests in which the customer has not been informed about the receipt of the item.';
                     DrillDownPageId = "BET FN Item Requests";
                 }
                 field("Canceled not informed"; Rec."Canceled not informed")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the amount of item requests in which the customer has not been informed about the cancellation.';
                     DrillDownPageId = "BET FN Item Requests";
                 }
             }

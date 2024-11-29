@@ -23,22 +23,26 @@ table 5079338 "BET FN Posted Document Comm Ln"
         {
             Caption = 'Document Type';
             NotBlank = true;
+            ToolTip = 'Specifies the Source Document Type.';
         }
         field(3; "Source Document No."; Code[20])
         {
             Caption = 'Document No.';
             NotBlank = true;
+            ToolTip = 'Specifies the Source Document No.';
         }
         field(4; "Source Document Line No."; Integer)
         {
             Caption = 'Source Document Line No.';
             NotBlank = true;
+            ToolTip = 'Specifies the Source Document Line No.';
         }
         field(5; "Agent No."; Code[20])
         {
             Caption = 'Agent No.';
             NotBlank = true;
             TableRelation = "BET FN Agent";
+            ToolTip = 'Specifies the Agent No.';
         }
         field(7; "Agent Name"; Text[50])
         {
@@ -47,41 +51,50 @@ table 5079338 "BET FN Posted Document Comm Ln"
             Caption = 'Vertretername';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Agent Name.';
         }
         field(10; "Main Agent"; Boolean)
         {
             Caption = 'Main Agent';
             Editable = false;
+            ToolTip = 'Specifies the Main Agent.';
         }
         field(11; "Posted Document No."; Code[20])
         {
             Caption = 'Posted Document No.';
+            ToolTip = 'Specifies the Posted Document No.';
         }
         field(12; "Posted Document Line No."; Integer)
         {
             Caption = 'Posted Document Line No.';
+            ToolTip = 'Specifies the Posted Document Line No.';
         }
         field(14; "Commission Code"; Code[10])
         {
             Caption = 'Commission Code';
             TableRelation = "BET FN Commission";
+            ToolTip = 'Specifies the Commission Code.';
         }
         field(15; "Commission %"; Decimal)
         {
             Caption = 'Commission %';
+            ToolTip = 'Specifies the Commission.';
         }
         field(16; "Manual Commission"; Boolean)
         {
             Caption = 'Manual Commission';
+            ToolTip = 'Specifies the Manual Commission.';
         }
         field(17; "Original Commission %"; Decimal)
         {
             Caption = 'Original Commission %';
+            ToolTip = 'Specifies the Original Commission.';
         }
         field(18; "Original Commission Code"; Code[10])
         {
             Caption = 'Original Commission Code';
             TableRelation = "BET FN Commission";
+            ToolTip = 'Specifies the Original Commission Code.';
         }
         field(20; "Commission From Posted Invoice"; Boolean)
         {
@@ -92,11 +105,13 @@ table 5079338 "BET FN Posted Document Comm Ln"
         {
             Caption = 'Changed by';
             TableRelation = User."User Name";
+            ToolTip = 'Specifies the Changed by.';
         }
         field(101; "Changing Date"; DateTime)
         {
             Caption = 'Changing Date';
             Editable = false;
+            ToolTip = 'Specifies the Changing Date.';
         }
     }
 

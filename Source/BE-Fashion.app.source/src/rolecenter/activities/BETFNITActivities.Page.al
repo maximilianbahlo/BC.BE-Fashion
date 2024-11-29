@@ -20,22 +20,18 @@ page 5407551 "BET FN IT Activities"
                 Caption = 'NAS';
                 field("Job Que Entry Ready"; Rec."Job Que Entry Ready")
                 {
-                    ToolTip = 'Specifies the value of the Job Que Entry Ready field.';
                     ApplicationArea = All;
                 }
                 field("Job Que Entry In Process"; Rec."Job Que Entry In Process")
                 {
-                    ToolTip = 'Specifies the value of the Job Que Entry In Process field.';
                     ApplicationArea = All;
                 }
                 field("Job Que Entry On Hold"; Rec."Job Que Entry On Hold")
                 {
-                    ToolTip = 'Specifies the value of the Job Que Entry On Hold field.';
                     ApplicationArea = All;
                 }
                 field("Job Que Entry Error"; Rec."Job Que Entry Error")
                 {
-                    ToolTip = 'Specifies the value of the Job Que Entry Error field.';
                     ApplicationArea = All;
                 }
             }
@@ -44,7 +40,6 @@ page 5407551 "BET FN IT Activities"
                 Caption = 'General';
                 field("Active Sessions"; Rec."Active Sessions")
                 {
-                    ToolTip = 'Specifies the value of the Active Sessions field.';
                     ApplicationArea = All;
                     DrillDownPageId = "Concurrent Session List";
                     LookupPageId = "Concurrent Session List";
@@ -55,28 +50,24 @@ page 5407551 "BET FN IT Activities"
                 Caption = 'E-Mail';
                 field("No. of Open EMail Invoiced"; Rec."No. of Open EMail Invoiced")
                 {
-                    ToolTip = 'Specifies the value of the No. of Open EMail Invoiced field.';
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Email Document Entries";
                     LookupPageId = "BET FN Email Document Entries";
                 }
                 field("No. of Open EMail Credit Memo"; Rec."No. of Open EMail Credit Memo")
                 {
-                    ToolTip = 'Specifies the value of the No. of Open EMail Credit Memo field.';
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Email Document Entries";
                     LookupPageId = "BET FN Email Document Entries";
                 }
                 field("No. of Errors EMail Invoiced"; Rec."No. of Errors EMail Invoiced")
                 {
-                    ToolTip = 'Specifies the value of the No. of Errors EMail Invoiced field.';
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Email Document Entries";
                     LookupPageId = "BET FN Email Document Entries";
                 }
                 field("No. of Errors EMail CrMemo"; Rec."No. of Errors EMail CrMemo")
                 {
-                    ToolTip = 'Specifies the value of the No. of Errors EMail CrMemo field.';
                     ApplicationArea = All;
                     DrillDownPageId = "BET FN Email Document Entries";
                     LookupPageId = "BET FN Email Document Entries";

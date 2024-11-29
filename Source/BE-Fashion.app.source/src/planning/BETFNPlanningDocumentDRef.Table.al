@@ -16,14 +16,17 @@ table 5138647 "BET FN Planning Document D Ref"
             Caption = 'Planning Document No.';
             NotBlank = true;
             TableRelation = "BET FN Planning Document";
+            ToolTip = 'Specifies the Planning Document No.';
         }
         field(2; Date; Date)
         {
             Caption = 'Date';
+            ToolTip = 'Specifies the Date.';
         }
         field(3; "Reference Date"; Date)
         {
             Caption = 'Reference Date';
+            ToolTip = 'Specifies the Reference Date.';
         }
         field(1003; Percentage; Decimal)
         {
@@ -32,6 +35,7 @@ table 5138647 "BET FN Planning Document D Ref"
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
+            ToolTip = 'Specifies the Percentage.';
         }
         field(1005; Weight; Decimal)
         {
@@ -40,7 +44,7 @@ table 5138647 "BET FN Planning Document D Ref"
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
             ObsoleteReason = '#19247 Pending removal - field will be removed in future updates';
-
+            ToolTip = 'Specifies the Weight.';
             trigger OnValidate()
             begin
 #pragma warning disable AL0432

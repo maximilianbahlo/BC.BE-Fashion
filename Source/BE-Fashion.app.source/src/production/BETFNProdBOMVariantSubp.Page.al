@@ -34,18 +34,15 @@ page 5079429 "BET FN Prod BOM Variant Subp"
                 }
                 field("Model No."; Rec."BET FN Model No")
                 {
-                    ToolTip = 'Specifies the value of the Model No. field.';
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                     Visible = false;
                 }
                 field("Model No. 2"; Rec."BET FN Model No 2")
                 {
-                    ToolTip = 'Specifies the value of the Model No. 2 field.';
                 }
                 field("Model Variant"; Rec."BET FN Model Variant")
                 {
-                    ToolTip = 'Specifies the value of the Model Variant field.';
                     Caption = 'Model Variant';
                     Visible = false;
                 }
@@ -56,20 +53,16 @@ page 5079429 "BET FN Prod BOM Variant Subp"
                 }
                 field("Prod. BOM Line No. Base"; Rec."BET FN Prod BOM Ln No Base")
                 {
-                    ToolTip = 'Specifies the value of the Prod. BOM Line No. Base field.';
                     Visible = false;
                 }
                 field("Model Size Run"; Rec."BET FN Model Size Run")
                 {
-                    ToolTip = 'Specifies the value of the Model Size Run field.';
                 }
                 field("Model Size"; Rec."BET FN Model Size")
                 {
-                    ToolTip = 'Specifies the value of the Model Size field.';
                 }
                 field("Model Colour"; Rec."BET FN Model Colour")
                 {
-                    ToolTip = 'Specifies the value of the Model Colour field.';
                 }
                 field("No."; Rec."No.")
                 {
@@ -97,15 +90,12 @@ page 5079429 "BET FN Prod BOM Variant Subp"
                 }
                 field("Ingredient Size Run"; Rec."BET FN Ingredient Size Run")
                 {
-                    ToolTip = 'Specifies the value of the Ingredient Size Run field.';
                 }
                 field("Ingredient Size"; Rec."BET FN Ingredient Size")
                 {
-                    ToolTip = 'Specifies the value of the Ingredient Size field.';
                 }
                 field("Ingredient Colour"; Rec."BET FN Ingredient Colour")
                 {
-                    ToolTip = 'Specifies the value of the Ingredient Colour field.';
                 }
                 field(Position; Rec.Position)
                 {

@@ -22,7 +22,6 @@ page 5407576 "BET FN Click Collect Activs"
                     {
                         DrillDownPageId = "Sales Order List";
                         Caption = 'Open';
-                        ToolTip = 'Specifies the Open Sales Orders for In-house Collection.';
                     }
                 }
             }
@@ -37,13 +36,11 @@ page 5407576 "BET FN Click Collect Activs"
                     {
                         DrillDownPageId = "Warehouse Shipment List";
                         Caption = 'To Pick';
-                        ToolTip = 'Specifies the Warehouse Shipments for In-house Collection to be picked.';
                     }
                     field("Posted WS to collect"; Rec."Posted WS to collect")
                     {
                         DrillDownPageId = "Posted Whse. Shipment List";
                         Caption = 'Posted - to Collect';
-                        ToolTip = 'Specifies the Posted Warehouse Shipments to be collected in-house.';
                     }
                 }
 

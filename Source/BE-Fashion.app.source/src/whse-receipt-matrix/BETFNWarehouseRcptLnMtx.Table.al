@@ -22,31 +22,37 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(1; "Item No."; Code[20])
         {
             Caption = 'Item No.';
+            ToolTip = 'Specifies the Item No.';
         }
         field(2; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(3; Colour; Code[35])
         {
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(4; "Line Type"; Option)
         {
             Caption = 'Line Type';
             OptionCaption = 'Size,Receipt,Outstanding,Ordered,To Receive';
             OptionMembers = Size,Receipt,Outstanding,Ordered,"To Receive";
+            ToolTip = 'Specifies the Line Type.';
         }
         field(5; Date; Date)
         {
             Caption = 'Date';
+            ToolTip = 'Specifies the Date.';
         }
         field(6; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            ToolTip = 'Specifies the Line No.';
         }
         field(7; "Item Category Code"; Code[10])
         {
@@ -114,6 +120,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 3;
             Editable = false;
+            ToolTip = 'Specifies the Total Quantity.';
         }
         field(94; "Attached to"; Integer)
         {
@@ -134,11 +141,12 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(102; "Document No."; Code[20])
         {
             Caption = 'Doument No.';
+            ToolTip = 'Specifies the Document No.';
         }
         field(200; "Field 1"; Code[10])
         {
             Caption = 'Size 1';
-
+            ToolTip = 'Specifies the Field 1.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 1", FieldNo("Field 1"));
@@ -147,7 +155,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(201; "Field 2"; Code[10])
         {
             Caption = 'Size 2';
-
+            ToolTip = 'Specifies the Field 2.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 2", FieldNo("Field 2"));
@@ -156,7 +164,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(202; "Field 3"; Code[10])
         {
             Caption = 'Size 3';
-
+            ToolTip = 'Specifies the Field 3.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 3", FieldNo("Field 3"));
@@ -165,7 +173,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(203; "Field 4"; Code[10])
         {
             Caption = 'Size 4';
-
+            ToolTip = 'Specifies the Field 4.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 4", FieldNo("Field 4"));
@@ -174,7 +182,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(204; "Field 5"; Code[10])
         {
             Caption = 'Size 5';
-
+            ToolTip = 'Specifies the Field 5.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 5", FieldNo("Field 5"));
@@ -183,7 +191,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(205; "Field 6"; Code[10])
         {
             Caption = 'Size 6';
-
+            ToolTip = 'Specifies the Field 6.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 6", FieldNo("Field 6"));
@@ -192,7 +200,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(206; "Field 7"; Code[10])
         {
             Caption = 'Size 7';
-
+            ToolTip = 'Specifies the Field 7.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 7", FieldNo("Field 7"));
@@ -201,7 +209,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(207; "Field 8"; Code[10])
         {
             Caption = 'Size 8';
-
+            ToolTip = 'Specifies the Field 8.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 8", FieldNo("Field 8"));
@@ -210,7 +218,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(208; "Field 9"; Code[10])
         {
             Caption = 'Size 9';
-
+            ToolTip = 'Specifies the Field 9.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 9", FieldNo("Field 9"));
@@ -219,7 +227,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(209; "Field 10"; Code[10])
         {
             Caption = 'Size 10';
-
+            ToolTip = 'Specifies the Field 10.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 10", FieldNo("Field 10"));
@@ -228,7 +236,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(210; "Field 11"; Code[10])
         {
             Caption = 'Size 11';
-
+            ToolTip = 'Specifies the Field 11.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 11", FieldNo("Field 11"));
@@ -237,7 +245,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(211; "Field 12"; Code[10])
         {
             Caption = 'Size 12';
-
+            ToolTip = 'Specifies the Field 12.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 12", FieldNo("Field 12"));
@@ -246,7 +254,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(212; "Field 13"; Code[10])
         {
             Caption = 'Size 13';
-
+            ToolTip = 'Specifies the Field 13.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 13", FieldNo("Field 13"));
@@ -255,7 +263,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(213; "Field 14"; Code[10])
         {
             Caption = 'Size 14';
-
+            ToolTip = 'Specifies the Field 14.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 14", FieldNo("Field 14"));
@@ -264,7 +272,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(214; "Field 15"; Code[10])
         {
             Caption = 'Size 15';
-
+            ToolTip = 'Specifies the Field 15.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 15", FieldNo("Field 15"));
@@ -273,7 +281,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(215; "Field 16"; Code[10])
         {
             Caption = 'Size 16';
-
+            ToolTip = 'Specifies the Field 16.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 16", FieldNo("Field 16"));
@@ -282,7 +290,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(216; "Field 17"; Code[10])
         {
             Caption = 'Size 17';
-
+            ToolTip = 'Specifies the Field 17.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 17", FieldNo("Field 17"));
@@ -291,7 +299,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(217; "Field 18"; Code[10])
         {
             Caption = 'Size 18';
-
+            ToolTip = 'Specifies the Field 18.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 18", FieldNo("Field 18"));
@@ -300,7 +308,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(218; "Field 19"; Code[10])
         {
             Caption = 'Size 19';
-
+            ToolTip = 'Specifies the Field 19.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 19", FieldNo("Field 19"));
@@ -309,7 +317,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(219; "Field 20"; Code[10])
         {
             Caption = 'Size 20';
-
+            ToolTip = 'Specifies the Field 20.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 20", FieldNo("Field 20"));
@@ -318,7 +326,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(220; "Field 21"; Code[10])
         {
             Caption = 'Size 21';
-
+            ToolTip = 'Specifies the Field 21.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 21", FieldNo("Field 21"));
@@ -327,7 +335,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(221; "Field 22"; Code[10])
         {
             Caption = 'Size 22';
-
+            ToolTip = 'Specifies the Field 22.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 22", FieldNo("Field 22"));
@@ -336,7 +344,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(222; "Field 23"; Code[10])
         {
             Caption = 'Size 23';
-
+            ToolTip = 'Specifies the Field 23.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 23", FieldNo("Field 23"));
@@ -345,7 +353,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(223; "Field 24"; Code[10])
         {
             Caption = 'Size 24';
-
+            ToolTip = 'Specifies the Field 24.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 24", FieldNo("Field 24"));
@@ -354,7 +362,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(224; "Field 25"; Code[10])
         {
             Caption = 'Size 25';
-
+            ToolTip = 'Specifies the Field 25.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 25", FieldNo("Field 25"));
@@ -363,7 +371,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(225; "Field 26"; Code[10])
         {
             Caption = 'Size 26';
-
+            ToolTip = 'Specifies the Field 26.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 26", FieldNo("Field 26"));
@@ -372,7 +380,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(226; "Field 27"; Code[10])
         {
             Caption = 'Size 27';
-
+            ToolTip = 'Specifies the Field 27.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 27", FieldNo("Field 27"));
@@ -381,7 +389,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(227; "Field 28"; Code[10])
         {
             Caption = 'Size 28';
-
+            ToolTip = 'Specifies the Field 28.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 28", FieldNo("Field 28"));
@@ -390,7 +398,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(228; "Field 29"; Code[10])
         {
             Caption = 'Size 29';
-
+            ToolTip = 'Specifies the Field 29.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 29", FieldNo("Field 29"));
@@ -399,7 +407,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(229; "Field 30"; Code[10])
         {
             Caption = 'Size 30';
-
+            ToolTip = 'Specifies the Field 30.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 30", FieldNo("Field 30"));
@@ -408,7 +416,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(230; "Field 31"; Code[10])
         {
             Caption = 'Size 31';
-
+            ToolTip = 'Specifies the Field 31.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 31", FieldNo("Field 31"));
@@ -417,7 +425,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(231; "Field 32"; Code[10])
         {
             Caption = 'Size 32';
-
+            ToolTip = 'Specifies the Field 32.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 32", FieldNo("Field 32"));
@@ -426,7 +434,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(232; "Field 33"; Code[10])
         {
             Caption = 'Size 33';
-
+            ToolTip = 'Specifies the Field 33.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 33", FieldNo("Field 33"));
@@ -435,7 +443,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(233; "Field 34"; Code[10])
         {
             Caption = 'Size 34';
-
+            ToolTip = 'Specifies the Field 34.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 34", FieldNo("Field 34"));
@@ -444,7 +452,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(234; "Field 35"; Code[10])
         {
             Caption = 'Size 35';
-
+            ToolTip = 'Specifies the Field 35.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 35", FieldNo("Field 35"));
@@ -453,7 +461,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(235; "Field 36"; Code[10])
         {
             Caption = 'Size 36';
-
+            ToolTip = 'Specifies the Field 36.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 36", FieldNo("Field 36"));
@@ -462,7 +470,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(236; "Field 37"; Code[10])
         {
             Caption = 'Size 37';
-
+            ToolTip = 'Specifies the Field 37.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 37", FieldNo("Field 37"));
@@ -471,7 +479,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(237; "Field 38"; Code[10])
         {
             Caption = 'Size 38';
-
+            ToolTip = 'Specifies the Field 38.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 38", FieldNo("Field 38"));
@@ -480,7 +488,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(238; "Field 39"; Code[10])
         {
             Caption = 'Size 39';
-
+            ToolTip = 'Specifies the Field 39.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 39", FieldNo("Field 39"));
@@ -489,7 +497,7 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         field(239; "Field 40"; Code[10])
         {
             Caption = 'Size 40';
-
+            ToolTip = 'Specifies the Field 40.';
             trigger OnValidate()
             begin
                 ProcessInputNew(Rec, "Field 40", FieldNo("Field 40"));

@@ -17,7 +17,7 @@ table 5594102 "BET FN Pull Back From Location"
         {
             Caption = 'From Location Code';
             TableRelation = Location;
-
+            ToolTip = 'Specifies the From Location Code.';
             trigger OnValidate()
             var
                 Location_LT: Record Location;
@@ -38,14 +38,17 @@ table 5594102 "BET FN Pull Back From Location"
         field(10; Name; Text[100])
         {
             Caption = 'Name';
+            ToolTip = 'Specifies the Name.';
         }
         field(11; Address; Text[100])
         {
             Caption = 'Address';
+            ToolTip = 'Specifies the Address.';
         }
         field(12; City; Text[30])
         {
             Caption = 'City';
+            ToolTip = 'Specifies the City.';
         }
     }
 

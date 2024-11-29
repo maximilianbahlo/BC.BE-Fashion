@@ -19,18 +19,22 @@ table 5138713 "BET FN Washing Labels"
         {
             Caption = 'Code';
             NotBlank = true;
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "Washing Type"; Enum "BET FN Washing Type")
         {
             Caption = 'Washing Type';
+            ToolTip = 'Specifies the Washing Type.';
         }
         field(4; "Long Text"; Text[250])
         {
             Caption = 'Long Text';
+            ToolTip = 'Specifies the Long Text.';
         }
         field(10; Picture; Blob)
         {
@@ -43,27 +47,33 @@ table 5138713 "BET FN Washing Labels"
         field(11; "Picture Media"; Media)
         {
             Caption = 'Washing Label';
+            ToolTip = 'Specifies the Picture.';
         }
         field(100; "Picture Text"; Text[30])
         {
             Caption = 'Picture Text';
+            ToolTip = 'Specifies the Picture Text.';
         }
         field(101; Fontsize; Integer)
         {
             Caption = 'Fontsize';
+            ToolTip = 'Specifies the Fontsize.';
         }
         field(102; Width; Integer)
         {
             Caption = 'Width';
+            ToolTip = 'Specifies the Width.';
         }
         field(103; Height; Integer)
         {
             Caption = 'Height';
+            ToolTip = 'Specifies the Height.';
         }
         field(104; Sequence; Integer)
         {
             Caption = 'Sequence';
             Description = 'beterna FD 09.03.17';
+            ToolTip = 'Specifies the Sequence.';
         }
     }
 

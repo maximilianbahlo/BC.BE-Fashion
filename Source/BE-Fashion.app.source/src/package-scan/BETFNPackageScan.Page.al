@@ -61,12 +61,10 @@ page 5232575 "BET FN Package Scan"
 
                 field("Document Type"; Rec."Document Type")
                 {
-                    ToolTip = 'Specifies the value of the Document Type field.';
                     Editable = false;
                 }
                 field("Created Date"; Rec."Created Date")
                 {
-                    ToolTip = 'Specifies the value of the Created Date field.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -75,7 +73,6 @@ page 5232575 "BET FN Package Scan"
                 }
                 field("Created Time"; Rec."Created Time")
                 {
-                    ToolTip = 'Specifies the value of the Created Time field.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -84,7 +81,6 @@ page 5232575 "BET FN Package Scan"
                 }
                 field("Created by user"; Rec."Created by user")
                 {
-                    ToolTip = 'Specifies the value of the Created by user field.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;

@@ -26,7 +26,7 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
                 AssemblyHeaderFunctions_LC: Codeunit "BET FN Assembly Header Funcs";
@@ -42,13 +42,14 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(5079202; "BET FN Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             var
                 AssemblyHeaderFunctions_LC: Codeunit "BET FN Assembly Header Funcs";
@@ -61,7 +62,7 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             var
                 AssemblyHeaderFunctions_LC: Codeunit "BET FN Assembly Header Funcs";
@@ -78,7 +79,7 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
                                             "Size Run" = field("BET FN Size Run"),
                                             Size = field("BET FN Size"));
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the EAN Code.';
             trigger OnValidate()
             var
                 AssemblyHeader_LT: Record "Assembly Header";
@@ -104,7 +105,7 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
         {
             DataClassification = CustomerContent;
             Caption = 'No. 2';
-
+            ToolTip = 'Specifies the Item No. 2.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;

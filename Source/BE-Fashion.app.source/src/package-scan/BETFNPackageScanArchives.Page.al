@@ -20,19 +20,15 @@ page 5232681 "BET FN Package Scan Archives"
             {
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field("Document Type"; Rec."Document Type")
                 {
-                    ToolTip = 'Specifies the Document Type.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the value of the Location Code field.';
                 }
                 field("Created Date"; Rec."Created Date")
                 {
-                    ToolTip = 'Specifies the Created Date.';
                     Enabled = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
@@ -40,7 +36,6 @@ page 5232681 "BET FN Package Scan Archives"
                 }
                 field("Created Time"; Rec."Created Time")
                 {
-                    ToolTip = 'Specifies the Created Time.';
                     Enabled = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
@@ -48,7 +43,6 @@ page 5232681 "BET FN Package Scan Archives"
                 }
                 field("Created by user"; Rec."Created by user")
                 {
-                    ToolTip = 'Specifies the Created by user.';
                     Enabled = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
@@ -56,15 +50,12 @@ page 5232681 "BET FN Package Scan Archives"
                 }
                 field("Archived at Date"; Rec."Archived at Date")
                 {
-                    ToolTip = 'Specifies the Archived at Date.';
                 }
                 field("Archived at Time"; Rec."Archived at Time")
                 {
-                    ToolTip = 'Specifies the Archived at Time.';
                 }
                 field("Archived by user"; Rec."Archived by user")
                 {
-                    ToolTip = 'Specifies the Archived by user.';
                 }
             }
         }

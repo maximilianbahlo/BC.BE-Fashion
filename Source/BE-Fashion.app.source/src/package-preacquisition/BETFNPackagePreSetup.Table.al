@@ -14,23 +14,27 @@ table 5581066 "BET FN Package Pre. Setup"
         {
             Caption = 'Package Preacquisition Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the No. Series for Package Preacquisition Nos.';
         }
 
         field(3; "Whse. Receipt Freight Nos."; Code[20])
         {
             Caption = 'Whse. Receipt Freight Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the No. Series for Whse. Receipt Freight Nos.';
         }
 
         field(4; "Whse. Receipt Package Nos."; Code[20])
         {
             Caption = 'Whse. Receipt Package Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the No. Series for Whse. Receipt Package Nos.';
         }
 
         field(5; "Print Package Label"; Boolean)
         {
             Caption = 'Print Package Label';
+            ToolTip = 'Specifies that a package label is always ceated during the scan process.';
         }
     }
 

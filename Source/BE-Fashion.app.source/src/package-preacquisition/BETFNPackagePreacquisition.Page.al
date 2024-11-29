@@ -15,7 +15,6 @@ page 5581062 "BET FN Package Preacquisition"
 
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the number of the document.';
                     trigger OnAssistEdit()
                     begin
                         if Rec.AssistEdit(Rec, xRec) then
@@ -24,57 +23,47 @@ page 5581062 "BET FN Package Preacquisition"
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the number of the vendor that creates the packages.';
                     Importance = Additional;
                     Editable = VendorNoEditable;
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ToolTip = 'Specifies the name of the vendor that creates the packages.';
                     Editable = false;
                 }
                 field("Quantity Type"; Rec."Quantity Type")
                 {
-                    ToolTip = 'Specifies the type of quantity that should be packaged.';
                     Visible = false;
                 }
                 field("Purchase Order No."; Rec."Purchase Order No.")
                 {
-                    ToolTip = 'Specifies from which order items should be packaged.';
                     Importance = Promoted;
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the number of the item to pack.';
                     Importance = Promoted;
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
-                    ToolTip = 'Specifies the number 2 of the item to pack.';
                     Importance = Additional;
                     Editable = false;
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ToolTip = 'Specifies the description of the item to pack.';
                     Importance = Additional;
                     Editable = false;
                 }
                 field("Unit of Measure Code"; Rec."Unit of Measure Code")
                 {
-                    ToolTip = 'Specifies the Unit of Measure Code of the items.';
                     Importance = Additional;
                     Editable = false;
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the status of the document.';
                     Importance = Promoted;
                     Editable = false;
                 }
                 field("Allow Overship"; Rec."Allow Overship")
                 {
-                    ToolTip = 'Specifies wheather overship of the package shipment is allowed or not.';
                     Importance = Additional;
                 }
             }
@@ -85,23 +74,18 @@ page 5581062 "BET FN Package Preacquisition"
 
                 field("Shipping Unit"; Rec."Shipping Unit")
                 {
-                    ToolTip = 'Specifies the format of the shipping unit or package.';
                 }
                 field(Lenght; Rec.Lenght)
                 {
-                    ToolTip = 'Specifies which default length the packages should have in cm.';
                 }
                 field(Width; Rec.Width)
                 {
-                    ToolTip = 'Specifies which default width the packages should have in cm.';
                 }
                 field(Height; Rec.Height)
                 {
-                    ToolTip = 'Specifies which default height the packages should have in cm.';
                 }
                 field("No. of Matrix Fields"; Rec."No. of Matrix Fields")
                 {
-                    ToolTip = 'Specifies how many size columns to represent in the matrix.';
                 }
             }
 
@@ -112,27 +96,21 @@ page 5581062 "BET FN Package Preacquisition"
 
                 field("Created From"; Rec."Created From")
                 {
-                    ToolTip = 'Specifies which user created the document.';
                 }
                 field("Created Date"; Rec."Created Date")
                 {
-                    ToolTip = 'Specifies the date the document was created.';
                 }
                 field("Created Time"; Rec."Created Time")
                 {
-                    ToolTip = 'Specifies the time the document was created.';
                 }
                 field("Finished From"; Rec."Finished From")
                 {
-                    ToolTip = 'Specifies which user finished the document.';
                 }
                 field("Finished Date"; Rec."Finished Date")
                 {
-                    ToolTip = 'Specifies the date the document was finished.';
                 }
                 field("Finished Time"; Rec."Finished Time")
                 {
-                    ToolTip = 'Specifies the time the document was finished.';
                 }
             }
 

@@ -39,7 +39,7 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
             Caption = 'Ident Numbers Type';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
-
+            ToolTip = 'Specifies the Ident Numbers Type.';
             trigger OnValidate()
             var
                 Item: Record Item;
@@ -62,7 +62,7 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             var
                 SizesAssi_LT: Record "BET FN Sizes Assigned";
@@ -83,7 +83,7 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             var
                 PhysInvtOrderLineFunct_LC: Codeunit "BET FN Phys Invt Ord Ln Func";
@@ -102,13 +102,14 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
             DataClassification = CustomerContent;
             Caption = 'No. 2';
             TableRelation = Item where("No. 2" = field("BET FN No 2"));
+            ToolTip = 'Specifies the No. 2.';
         }
         field(5079215; "BET FN Colour"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
                 PhysInvtOrderLineFunct_LC: Codeunit "BET FN Phys Invt Ord Ln Func";
@@ -132,7 +133,7 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
             else
             if ("Item No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the EAN Code.';
             trigger OnValidate()
             var
                 PhysInvtOrderLineFunct_LC: Codeunit "BET FN Phys Invt Ord Ln Func";
@@ -179,6 +180,7 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
             DataClassification = CustomerContent;
             AutoFormatType = 2;
             Caption = 'Gross Sales Price (LCY)';
+            ToolTip = 'Specifies the Gross Sales Price (LCY).';
         }
         #region [consignment]
         field(5407700; "BET FN Retail Consignment Type"; Enum "BET FN Retail Consignment Type")

@@ -16,23 +16,18 @@ page 5581083 "BET FN Whse. Receipt Packages"
             {
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the number of the document.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the no. of the vendor that created the packages.';
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ToolTip = 'Specifies the name of the vendor that created the packages.';
                 }
                 field("Total Quantity"; Rec."Total Quantity")
                 {
-                    ToolTip = 'Specifies the total quantity of items in the package.';
                 }
                 field("Package Preacquisition No."; Rec."Package Preacquisition No.")
                 {
-                    ToolTip = 'Specifies the number of the package preacquisition document from which the package was created.';
                 }
             }
         }

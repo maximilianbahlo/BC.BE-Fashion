@@ -15,21 +15,17 @@ page 5407762 "BET FN EDI Item Information"
         {
             field("Code"; Rec.Code)
             {
-                ToolTip = 'Specifies the Code.';
                 Caption = 'Code';
             }
             field("Item No."; Rec."Item No.")
             {
-                ToolTip = 'Specifies the Item No.';
                 Visible = false;
             }
             field("Vendor No."; Rec."Vendor No.")
             {
-                ToolTip = 'Specifies the Vendor No.';
             }
             field("Vendor Item No."; Rec."Vendor Item No.")
             {
-                ToolTip = 'Specifies the Vendor Item No.';
                 Visible = false;
                 Enabled = false;
                 ObsoleteState = Pending;
@@ -38,7 +34,6 @@ page 5407762 "BET FN EDI Item Information"
             }
             field("Vendor Item No. 50"; Rec."Vendor Item No. 50")
             {
-                ToolTip = 'Specifies the Vendor Item No.';
                 Visible = false;
             }
             field("Item Category Code"; Item_GT."Item Category Code")
@@ -49,23 +44,19 @@ page 5407762 "BET FN EDI Item Information"
             }
             field("Item_GT.Brand"; Item_GT."BET FN Brand")
             {
-                ToolTip = 'Specifies the Brand.';
                 Caption = 'Brand Code';
                 TableRelation = "BET FN Brands Assigned"."Brand Code" where("Vendor No." = field("Vendor No."));
             }
             field("Size Run"; ItemVariant_GT."BET FN Size Run")
             {
-                ToolTip = 'Specifies the Size Run.';
                 Caption = 'Size Run Code';
             }
             field("ItemVariant_GT.Size"; ItemVariant_GT."BET FN Size")
             {
-                ToolTip = 'Specifies the Size.';
                 Caption = 'Size Code';
             }
             field("ItemVariant_GT.Colour"; ItemVariant_GT."BET FN Colour")
             {
-                ToolTip = 'Specifies the Colour.';
                 Caption = 'Colour Code';
             }
         }

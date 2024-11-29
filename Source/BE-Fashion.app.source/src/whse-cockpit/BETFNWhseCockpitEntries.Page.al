@@ -84,7 +84,6 @@ page 5594069 "BET FN Whse. Cockpit Entries"
                 }
                 field(RemainingQuantityBase; Rec."BET FN Remaining Quantity Base")
                 {
-                    ToolTip = 'Specifies the Remaining Quantity (Base).';
                 }
                 field(SourceType; Rec."Source Type")
                 {

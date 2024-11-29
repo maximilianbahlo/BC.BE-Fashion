@@ -23,19 +23,15 @@ page 5138701 "BET FN Admeasurement Tmplt Lt"
                 ShowCaption = false;
                 field("Template Name"; Rec."Template Name")
                 {
-                    ToolTip = 'Specifies the Template Name.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Gradin Size Run"; Rec."Gradin Size Run")
                 {
-                    ToolTip = 'Specifies the Gradin Size Run.';
                 }
                 field("Gradin Reference Size"; Rec."Gradin Reference Size")
                 {
-                    ToolTip = 'Specifies the Gradin Reference Size.';
                 }
             }
         }

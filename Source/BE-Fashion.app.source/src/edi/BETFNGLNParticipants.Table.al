@@ -18,10 +18,12 @@ table 5407702 "BET FN GLN Participants"
             Caption = 'GLN';
             NotBlank = true;
             TableRelation = "BET FN GLN".GLN;
+            ToolTip = 'Specifies the GLN.';
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            ToolTip = 'Specifies the Line No.';
         }
         field(5; "Source Type"; Option)
         {
@@ -29,6 +31,7 @@ table 5407702 "BET FN GLN Participants"
             Description = 'BEDAV BL 27.05.2016 keine EDI Adresse mehr';
             OptionCaption = 'Vendor,Customer,Location,Ship-to Address,,Own ILN';
             OptionMembers = Vendor,Customer,Location,"Ship-to Address",,"Own ILN";
+            ToolTip = 'Specifies the Source Type.';
         }
         field(6; "Source No."; Code[20])
         {
@@ -40,7 +43,7 @@ table 5407702 "BET FN GLN Participants"
             if ("Source Type" = const(Location)) Location
             else
             if ("Source Type" = const("Ship-to Address")) Customer;
-
+            ToolTip = 'Specifies the Source No.';
             trigger OnValidate()
             var
                 Customer_LT: Record Customer;
@@ -82,7 +85,7 @@ table 5407702 "BET FN GLN Participants"
         {
             Caption = 'Source No. 2';
             TableRelation = if ("Source Type" = const("Ship-to Address")) "Ship-to Address".Code where("Customer No." = field("Source No."));
-
+            ToolTip = 'Specifies the Source No. 2.';
             trigger OnValidate()
             var
                 ShipToAdress_LT: Record "Ship-to Address";
@@ -100,29 +103,35 @@ table 5407702 "BET FN GLN Participants"
         {
             Caption = 'Participant Name';
             Editable = false;
+            ToolTip = 'Specifies the Source Name.';
         }
         field(21; "Source Name 2"; Text[50])
         {
             Caption = 'Participant Name 2';
             Editable = false;
+            ToolTip = 'Specifies the Source Name 2.';
         }
         field(100; "Blocked For Export"; Boolean)
         {
             Caption = 'Blocked for Export';
+            ToolTip = 'Specifies if the GLN is blocked for the document export.';
         }
         field(101; "Attached to Company"; Text[30])
         {
             Caption = 'Attached to Company';
             TableRelation = Company.Name;
+            ToolTip = 'Specifies the Attached Company.';
         }
         field(102; "Parameter 1"; Code[10])
         {
             Caption = 'Brand Code';
             TableRelation = "BET FN Brand";
+            ToolTip = 'Specifies the Parameter 1.';
         }
         field(103; "Parameter 2"; Code[10])
         {
             Caption = 'Brand Description';
+            ToolTip = 'Specifies the Parameter 2.';
         }
     }
 

@@ -14,7 +14,7 @@ table 5594092 "BET FN Deficiency Tmplt Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin
@@ -27,6 +27,7 @@ table 5594092 "BET FN Deficiency Tmplt Header"
         field(2; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(6; "No. Series"; Code[20])
         {
@@ -36,7 +37,7 @@ table 5594092 "BET FN Deficiency Tmplt Header"
         field(7; "Default Template"; Boolean)
         {
             Caption = 'Default Template';
-
+            ToolTip = 'Specifies the Default Template.';
             trigger OnValidate()
             var
                 BETFNDeficiencyTmpltHeader: Record "BET FN Deficiency Tmplt Header";

@@ -20,6 +20,7 @@ tableextension 5232679 "BET FN Shipping Agent Ext" extends "Shipping Agent"
             DataClassification = CustomerContent;
             Caption = 'Resource No.';
             TableRelation = Resource;
+            ToolTip = 'Specifies the Resource No.';
         }
         #region [shipping-agent-label]
 #pragma warning disable AL0432

@@ -24,11 +24,9 @@ page 5079221 "BET FN EAN List"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field(Beschreibung; Item_GT.Description)
                 {
@@ -37,11 +35,9 @@ page 5079221 "BET FN EAN List"
                 }
                 field("EAN Type"; Rec."EAN Type")
                 {
-                    ToolTip = 'Specifies the EAN Type.';
                 }
                 field("Lot Code"; Rec."Lot Code")
                 {
-                    ToolTip = 'Specifies the Lot Code.';
                     Visible = false;
                 }
                 field("Variant Code"; Rec."Variant Code")
@@ -50,38 +46,30 @@ page 5079221 "BET FN EAN List"
                 }
                 field("Vendor Colour"; Rec."Vendor Colour")
                 {
-                    ToolTip = 'Specifies the Vendor Colour.';
                 }
                 field("Vendor Colour Desription"; Rec."Vendor Colour Desription")
                 {
-                    ToolTip = 'Specifies the Description of the Vendor Colour.';
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ToolTip = 'Specifies the Colour Code.';
                 }
                 field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
-                    ToolTip = 'Specifies the Statistic Colour Code.';
                     Visible = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field("Item_GT.Season"; Item_GT."BET FN Season")
                 {
-                    ToolTip = 'Specifies the Season.';
                     Caption = 'Season Code';
                     Editable = false;
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                 }
             }
         }

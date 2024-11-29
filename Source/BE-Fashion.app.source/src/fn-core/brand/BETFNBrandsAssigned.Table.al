@@ -17,6 +17,7 @@ table 5079227 "BET FN Brands Assigned"
             Caption = 'Vendor No.';
             NotBlank = true;
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Vendor No.';
         }
         field(2; "Brand Code"; Code[10])
         {
@@ -24,6 +25,7 @@ table 5079227 "BET FN Brands Assigned"
             Description = 'USC 30.11.11 Text => Code';
             NotBlank = true;
             TableRelation = "BET FN Brand";
+            ToolTip = 'Specifies the Brand Code.';
         }
         field(3; "Vendor Name"; Text[100])
         {
@@ -41,6 +43,7 @@ table 5079227 "BET FN Brands Assigned"
             Description = 'USC 23.10.13';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Brand Name.';
         }
     }
 

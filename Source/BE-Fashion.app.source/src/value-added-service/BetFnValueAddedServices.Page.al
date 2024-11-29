@@ -22,19 +22,15 @@ page 5594070 "BET FN Value Added Services"
             {
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(AppliesTo; Rec."Applies-To")
                 {
-                    ToolTip = 'Specifies the Applies-To.';
                 }
                 field(Sequence; Rec.Sequence)
                 {
-                    ToolTip = 'Specifies the Sequence.';
                 }
             }
         }

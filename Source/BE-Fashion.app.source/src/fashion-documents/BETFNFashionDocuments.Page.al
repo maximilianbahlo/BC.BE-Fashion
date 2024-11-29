@@ -28,7 +28,6 @@ page 5138707 "BET FN Fashion Documents"
                 ShowCaption = false;
                 field("Attachment Type"; Rec."Attachment Type")
                 {
-                    ToolTip = 'Specifies the attachment type for the external document.';
                     ShowMandatory = true;
 
                     trigger OnValidate()
@@ -40,45 +39,35 @@ page 5138707 "BET FN Fashion Documents"
                 }
                 field("Attachment Type Description"; Rec."Attachment Type Description")
                 {
-                    ToolTip = 'Specifies the attachment type description for the external document.';
                 }
                 field("Default Picture"; Rec."Default Picture")
                 {
-                    ToolTip = 'Specifies if this picture is used as default picture, e.g. on item card.';
                 }
                 field("Use for Factbox Scrolling"; Rec."Use for Factbox Scrolling")
                 {
-                    ToolTip = 'Specifies is picture is used for scrolling from a factbox, e.g. on the item card.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the description of this external document.';
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
                     Visible = ColourVisible;
-                    ToolTip = 'Specifies the colour code where the external document is assigned to, e.g. a picture in a specific colour.';
                 }
                 field("Show in Colours Assigned"; Rec."Show in Colours Assigned")
                 {
                     Visible = ColourVisible;
-                    ToolTip = 'Specifies if picture is used on assigned colours as default picture.';
                 }
                 field("Output Sequence"; Rec."Output Sequence")
                 {
                     Visible = OutputSequenceVisible;
-                    ToolTip = 'Specifies the output seqeuence of the picture, e.g. on reports.';
                 }
                 field("Storage Type Ex"; Rec."Storage Type Ex")
                 {
-                    ToolTip = 'Specifies the value of the Storage Type field.';
                     Editable = false;
                 }
                 field("Storage Pointer"; Rec."Storage Pointer")
                 {
                     Editable = StoragePointerVisibleEx;
-                    ToolTip = 'Specifies the storage pointer of the file.';
-
                     trigger OnValidate()
                     begin
                         CurrPage.SaveRecord();
@@ -88,33 +77,27 @@ page 5138707 "BET FN Fashion Documents"
                 {
                     Editable = false;
                     Visible = false;
-                    ToolTip = 'Specifies the file name of the picture.';
                 }
                 field("Read Only"; Rec."Read Only")
                 {
                     Editable = false;
                     Visible = false;
-                    ToolTip = 'Specifies if external document can be edited.';
                 }
                 field("Original File Name"; Rec."Original File Name")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the original file name of the picture.';
                 }
                 field("Entry No."; Rec."Entry No.")
                 {
-                    ToolTip = 'Specifies the entry no. of the external document.';
                     Visible = false;
                     Editable = false;
                 }
                 field("Source Table"; Rec."Source Table")
                 {
-                    ToolTip = 'Specifies the source table of the external document.';
                     Visible = false;
                 }
                 field("Source Id"; Rec."Source SystemId")
                 {
-                    ToolTip = 'Specifies the source systemid of the source table record.';
                     Visible = false;
                 }
                 field(SystemModifiedAt; Rec.SystemModifiedAt)

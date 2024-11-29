@@ -22,15 +22,12 @@ page 5079237 "BET FN Rounded Prices List"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Date; Rec.Date)
                 {
-                    ToolTip = 'Specifies the Date.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
             }
         }

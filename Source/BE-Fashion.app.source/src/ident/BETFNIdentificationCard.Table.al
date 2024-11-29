@@ -23,45 +23,54 @@ table 5079201 "BET FN Identification Card"
         {
             Caption = 'No.';
             NotBlank = true;
+            ToolTip = 'Specifies the No.';
         }
         field(2; "Document No."; Code[20])
         {
             Caption = 'Document No.';
+            ToolTip = 'Specifies the Document No.';
         }
         field(3; "Posting Date"; Date)
         {
             Caption = 'Posting Date';
             Editable = false;
+            ToolTip = 'Specifies the Posting Date.';
         }
         field(4; "Vendor No."; Code[20])
         {
             Caption = 'Vendor No.';
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Vendor No.';
         }
         field(5; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(6; Description; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(7; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(8; Size; Code[10])
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(9; Colour; Code[35])
         {
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(10; "Date Filter"; Date)
         {
@@ -88,6 +97,7 @@ table 5079201 "BET FN Identification Card"
             DecimalPlaces = 0 : 3;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Inventory.';
         }
         field(13; "Sum Purchases (Qty.)"; Decimal)
         {
@@ -102,6 +112,7 @@ table 5079201 "BET FN Identification Card"
             DecimalPlaces = 0 : 3;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the quantity of purchases.';
         }
         field(14; "Sum Sales (Qty.)"; Decimal)
         {
@@ -116,6 +127,7 @@ table 5079201 "BET FN Identification Card"
             DecimalPlaces = 0 : 3;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the quantity of sales.';
         }
         field(18; "Vendor Item No."; Code[35])
         {
@@ -124,20 +136,24 @@ table 5079201 "BET FN Identification Card"
             ObsoleteState = Pending;
             ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Vendor Item No.';
         }
         field(19; "Vendor Item No. 50"; Code[50])
         {
             Caption = 'Vendor Item No.';
             Description = 'Fashion Code35 -> Code50';
+            ToolTip = 'Specifies the Vendor Item No.';
         }
         field(20; "Main Ident No."; Code[20])
         {
             Caption = 'Main Ident No.';
+            ToolTip = 'Specifies the Main Ident No.';
         }
         field(21; "Variant Code"; Code[10])
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Item Variant Code.';
         }
         field(22; "Serial No. Inventory"; Decimal)
         {
@@ -151,6 +167,7 @@ table 5079201 "BET FN Identification Card"
             DecimalPlaces = 0 : 3;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Inventory.';
         }
         field(23; "Serial No. Purchases (Qty.)"; Decimal)
         {
@@ -164,6 +181,7 @@ table 5079201 "BET FN Identification Card"
             Caption = 'Sum Purchases (Qty.)';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the quantity of purchases.';
         }
         field(24; "Serial No. Sales (Qty.)"; Decimal)
         {
@@ -177,6 +195,7 @@ table 5079201 "BET FN Identification Card"
             Caption = 'Serial No. Sales (Qty.)';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the quantity of sales.';
         }
         field(26; "Sum Pos Adjmt. (Qty.)"; Decimal)
         {
@@ -191,6 +210,7 @@ table 5079201 "BET FN Identification Card"
             DecimalPlaces = 0 : 3;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the quantity of positive adjustments.';
         }
         field(27; "Sum Neg Adjmt. (Qty.)"; Decimal)
         {
@@ -205,6 +225,7 @@ table 5079201 "BET FN Identification Card"
             DecimalPlaces = 0 : 3;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the quantity of negative adjustments.';
         }
         field(28; "Serial No. Pos Adjmt. (Qty)"; Decimal)
         {
@@ -219,6 +240,7 @@ table 5079201 "BET FN Identification Card"
             DecimalPlaces = 0 : 3;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the quantity of positive adjustments.';
         }
         field(29; "Serial No. Neg Adjmt. (Qty)"; Decimal)
         {
@@ -233,6 +255,7 @@ table 5079201 "BET FN Identification Card"
             DecimalPlaces = 0 : 3;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the quantity of negative adjustments.';
         }
         field(30; "Sum Transfer (Qty.)"; Decimal)
         {
@@ -247,6 +270,7 @@ table 5079201 "BET FN Identification Card"
             DecimalPlaces = 0 : 3;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the quantity of transfers.';
         }
         field(31; "Serial No. Transfer (Qty.)"; Decimal)
         {
@@ -261,6 +285,7 @@ table 5079201 "BET FN Identification Card"
             DecimalPlaces = 0 : 3;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the quantity of transfers.';
         }
         field(50; "Unit Cost (LCY)"; Decimal)
         {
@@ -280,6 +305,7 @@ table 5079201 "BET FN Identification Card"
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             Editable = false;
             TableRelation = "Item Category";
+            ToolTip = 'Specifies the Item Category Code.';
         }
         field(55; "Inventory Posting Group"; Code[20])
         {
@@ -298,18 +324,21 @@ table 5079201 "BET FN Identification Card"
             Editable = false;
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
+            ToolTip = 'Specifies the Ident Numbers Type.';
         }
         field(58; Season; Code[10])
         {
             Caption = 'Season Code';
             Editable = false;
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Season.';
         }
         field(59; "Campaign No."; Code[20])
         {
             Caption = 'Campaign No.';
             Editable = false;
             TableRelation = Campaign;
+            ToolTip = 'Specifies the Campaign No.';
         }
         field(60; Brand; Code[10])
         {
@@ -317,68 +346,81 @@ table 5079201 "BET FN Identification Card"
             Description = 'USC 30.11.11 Text => Code';
             Editable = false;
             TableRelation = "BET FN Brand";
+            ToolTip = 'Specifies the Brand.';
         }
         field(61; FDim1; Code[20])
         {
             Caption = 'Fashion Dimension 1 Code';
             TableRelation = "BET FN Fashion Dimension 1";
+            ToolTip = 'Specifies the Fashion Dimension 1.';
         }
         field(62; FDim2; Code[20])
         {
             Caption = 'Fashion Dimension 2 Code';
             TableRelation = "BET FN Fashion Dimension 2";
+            ToolTip = 'Specifies the Fashion Dimension 2.';
         }
         field(63; FDim3; Code[20])
         {
             Caption = 'Fashion Dimension 3 Code';
             TableRelation = "BET FN Fashion Dimension 3";
+            ToolTip = 'Specifies the Fashion Dimension 3.';
         }
         field(64; FDim4; Code[20])
         {
             Caption = 'Fashion Dimension 4 Code';
             TableRelation = "BET FN Fashion Dimension 4";
+            ToolTip = 'Specifies the Fashion Dimension 4.';
         }
         field(65; FDim5; Code[20])
         {
             Caption = 'Fashion Dimension 5 Code';
             TableRelation = "BET FN Fashion Dimension 5";
+            ToolTip = 'Specifies the Fashion Dimension 5.';
         }
         field(66; FDim6; Code[20])
         {
             Caption = 'Fashion Dimension 6 Code';
             TableRelation = "BET FN Fashion Dimension 6";
+            ToolTip = 'Specifies the Fashion Dimension 6.';
         }
         field(67; FDim7; Code[20])
         {
             Caption = 'Fashion Dimension 7 Code';
             TableRelation = "BET FN Fashion Dimension 7";
+            ToolTip = 'Specifies the Fashion Dimension 7.';
         }
         field(68; FDim8; Code[20])
         {
             Caption = 'Fashion Dimension 8 Code';
             TableRelation = "BET FN Fashion Dimension 8";
+            ToolTip = 'Specifies the Fashion Dimension 8.';
         }
         field(69; FDim9; Code[20])
         {
             Caption = 'Fashion Dimension 9 Code';
             TableRelation = "BET FN Fashion Dimension 9";
+            ToolTip = 'Specifies the Fashion Dimension 9.';
         }
         field(70; FDim10; Code[20])
         {
             Caption = 'Fashion Dimension 10 Code';
             TableRelation = "BET FN Fashion Dimension 10";
+            ToolTip = 'Specifies the Fashion Dimension 10.';
         }
         field(80; Division; Code[10])
         {
             Caption = 'Divison Code';
             Editable = false;
             TableRelation = "BET FN Division";
+            ToolTip = 'Specifies the Division.';
         }
         field(81; "Main Waregroup"; Code[10])
         {
             Caption = 'Main Waregroup Code';
             Editable = false;
             TableRelation = "BET FN Main Waregroup";
+            ToolTip = 'Specifies the Main Waregroup.';
         }
         field(99; "Transfer To Cash Reg."; Boolean)
         {

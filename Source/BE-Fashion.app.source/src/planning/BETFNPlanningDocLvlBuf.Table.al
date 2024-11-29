@@ -15,18 +15,22 @@ table 5138645 "BET FN Planning Doc Lvl Buf"
         {
             Caption = 'Planning Document No.';
             TableRelation = "BET FN Planning Document";
+            ToolTip = 'Specifies the Planning Document No.';
         }
         field(2; "Planning Document Level"; Integer)
         {
             Caption = 'Planning Document Level';
+            ToolTip = 'Specifies the Planning Document Level.';
         }
         field(1000; "Index Code"; Code[20])
         {
             Caption = 'Index Code';
+            ToolTip = 'Specifies the Index Code.';
         }
         field(1001; "Index Description"; Text[50])
         {
             Caption = 'Index Description';
+            ToolTip = 'Specifies the Index Description.';
         }
         field(1003; Percentage; Decimal)
         {
@@ -39,6 +43,7 @@ table 5138645 "BET FN Planning Doc Lvl Buf"
         field(1007; Active; Boolean)
         {
             Caption = 'Active';
+            ToolTip = 'Specifies the Active.';
         }
         field(1008; Weight; Decimal)
         {
@@ -58,6 +63,7 @@ table 5138645 "BET FN Planning Doc Lvl Buf"
         field(1009; Dummy; Boolean)
         {
             Caption = 'Dummy';
+            ToolTip = 'Specifies the Dummy.';
         }
     }
 

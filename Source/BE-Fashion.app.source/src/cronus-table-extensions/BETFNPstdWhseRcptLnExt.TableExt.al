@@ -35,12 +35,14 @@ tableextension 5407876 "BET FN Pstd Whse Rcpt Ln Ext" extends "Posted Whse. Rece
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(5079207; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(5079214; "BET FN Statistic Colour Code"; Code[10])
         {
@@ -53,6 +55,7 @@ tableextension 5407876 "BET FN Pstd Whse Rcpt Ln Ext" extends "Posted Whse. Rece
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(5079220; "BET FN EAN Code"; Code[20])
         {
@@ -62,6 +65,7 @@ tableextension 5407876 "BET FN Pstd Whse Rcpt Ln Ext" extends "Posted Whse. Rece
                                             "Colour Code" = field("BET FN Colour"),
                                             "Size Run" = field("BET FN Size Run"),
                                             Size = field("BET FN Size"));
+            ToolTip = 'Specifies the EAN Code.';
         }
         field(5079291; "BET FN Vendor No"; Code[20])
         {
@@ -98,6 +102,7 @@ tableextension 5407876 "BET FN Pstd Whse Rcpt Ln Ext" extends "Posted Whse. Rece
             DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Editable = false;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(5079295; "BET FN Direct Unit Cost"; Decimal)
         {
@@ -106,6 +111,7 @@ tableextension 5407876 "BET FN Pstd Whse Rcpt Ln Ext" extends "Posted Whse. Rece
             BlankZero = true;
             Caption = 'Direct Unit Cost';
             Editable = false;
+            ToolTip = 'Specifies the Direct Unit Cost.';
         }
         field(5079296; "BET FN Line Discount Pctg"; Decimal)
         {
@@ -116,6 +122,7 @@ tableextension 5407876 "BET FN Pstd Whse Rcpt Ln Ext" extends "Posted Whse. Rece
             Editable = false;
             MaxValue = 100;
             MinValue = 0;
+            ToolTip = 'Specifies the Line Discount %.';
         }
         field(5079297; "BET FN Amount"; Decimal)
         {
@@ -124,6 +131,7 @@ tableextension 5407876 "BET FN Pstd Whse Rcpt Ln Ext" extends "Posted Whse. Rece
             BlankZero = true;
             Caption = 'Amount';
             Editable = false;
+            ToolTip = 'Specifies the Amount.';
         }
         field(5079298; "BET FN Amount LCY"; Decimal)
         {
@@ -132,6 +140,7 @@ tableextension 5407876 "BET FN Pstd Whse Rcpt Ln Ext" extends "Posted Whse. Rece
             BlankZero = true;
             Caption = 'Amount (LCY)';
             Editable = false;
+            ToolTip = 'Specifies the Amount (LCY).';
         }
         field(5079299; "BET FN Currency Code"; Code[10])
         {
@@ -146,6 +155,7 @@ tableextension 5407876 "BET FN Pstd Whse Rcpt Ln Ext" extends "Posted Whse. Rece
             BlankZero = true;
             Caption = 'Qty. to Receive Part QM';
             DecimalPlaces = 0 : 2;
+            ToolTip = 'Specifies the "Qty. to Receive Part QM".';
         }
         field(5079303; "BET FN Quantity To Rcd Part QM"; Decimal)
         {
@@ -153,13 +163,14 @@ tableextension 5407876 "BET FN Pstd Whse Rcpt Ln Ext" extends "Posted Whse. Rece
             BlankZero = true;
             Caption = 'Qty. to Received Part QM';
             DecimalPlaces = 0 : 2;
+            ToolTip = 'Specifies the "Qty. to Received Part QM".';
         }
         field(5079306; "BET FN Item No 2"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Item No. 2';
             Editable = false;
-
+            ToolTip = 'Specifies the Item No. 2.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;

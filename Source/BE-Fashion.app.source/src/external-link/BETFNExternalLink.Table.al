@@ -22,6 +22,7 @@ table 5407840 "BET FN External Link"
         {
 
             Caption = 'Code';
+            ToolTip = 'Specifies the Code.';
         }
         field(3; Type; Option)
         {
@@ -30,21 +31,25 @@ table 5407840 "BET FN External Link"
             InitValue = PATH;
             OptionCaption = 'URL,Path';
             OptionMembers = URL,PATH;
+            ToolTip = 'Specifies the Type.';
         }
         field(11; Path1; Text[250])
         {
 
             Caption = 'Path 1';
+            ToolTip = 'Specifies the Path1.';
         }
         field(12; Path2; Text[250])
         {
 
             Caption = 'Path 2';
+            ToolTip = 'Specifies the Path2.';
         }
         field(13; Path3; Text[250])
         {
 
             Caption = 'Path 3';
+            ToolTip = 'Specifies the Path3.';
         }
     }
 

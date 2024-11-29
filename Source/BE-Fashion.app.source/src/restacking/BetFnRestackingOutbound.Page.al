@@ -20,70 +20,54 @@ page 5594115 "BET FN Restacking Outbound"
 
                 field(ItemNo; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No..';
                 }
                 field(ItemNo2; Rec."Item No. 2")
                 {
                     Visible = false;
-                    ToolTip = 'Specifies the Item No. 2.';
                 }
                 field(ItemDescription; Rec."Item Description")
                 {
-                    ToolTip = 'Specifies the Item Description.';
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour Code.';
                 }
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the value of the Size field.';
                 }
                 field(ColourDescription; Rec."Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field(SizeRun; Rec."Size Run")
                 {
                     Visible = false;
-                    ToolTip = 'Specifies the Size Run Code.';
                 }
                 field(FromLocationCode; Rec."From-Location Code")
                 {
-                    ToolTip = 'Specifies the From-Location Code.';
                 }
                 field(FromLocationName; Rec."From-Location Name")
                 {
-                    ToolTip = 'Specifies the From-Location Name.';
                 }
                 field(FromLocationAddress; Rec."From-Location Address")
                 {
-                    ToolTip = 'Specifies the From-Location Address.';
                 }
                 field(FromLocationCity; Rec."From-Location City")
                 {
-                    ToolTip = 'Specifies the From-Location City.';
                 }
                 field(Inventory; Rec.Inventory)
                 {
-                    ToolTip = 'Specifies the Inventory.';
                 }
                 field(QtyInTransfer; Rec."Qty. in Transfer")
                 {
-                    ToolTip = 'Specifies the Qty. in Transfer (out).';
                 }
                 field(OutboundQtyCalc; Rec."Outbound Qty. (calc.)")
                 {
                     Editable = false;
                     Style = Attention;
                     StyleExpr = true;
-                    ToolTip = 'Specifies the Qty. to distribute (calc.).';
                 }
                 field(QtyToDistribute; Rec."Qty. to distribute")
                 {
                     Editable = (not Rec."To Ignore") and (Rec."Variant Code" <> '');
-                    ToolTip = 'Specifies the Qty. to distribute.';
-
                     trigger OnValidate()
                     begin
                         Rec.CheckMaxDistrQty(Rec."Qty. to distribute", xRec."Qty. to distribute");
@@ -93,8 +77,6 @@ page 5594115 "BET FN Restacking Outbound"
                 field(ToDistribute; Rec."To distribute")
                 {
                     Editable = (not Rec."To Ignore") and (Rec."Variant Code" <> '');
-                    ToolTip = 'Specifies the To distribute.';
-
                     trigger OnValidate()
                     begin
                         CurrPage.Update();
@@ -102,8 +84,6 @@ page 5594115 "BET FN Restacking Outbound"
                 }
                 field(ToIgnore; Rec."To Ignore")
                 {
-                    ToolTip = 'Specifies the To Ignore.';
-
                     trigger OnValidate()
                     var
                         BETFNRestackingOutbound: Record "BET FN Restacking Outbound";
@@ -123,57 +103,45 @@ page 5594115 "BET FN Restacking Outbound"
                 }
                 field(FirstToLocation; Rec."First To-Location")
                 {
-                    ToolTip = 'Specifies the First To-Location.';
                 }
                 field(ToLocationCount; Rec."No. of To-Locations")
                 {
-                    ToolTip = 'Specifies the No. of To-Locations.';
                 }
                 field(OutboundQty; Rec."Outbound Qty.")
                 {
-                    ToolTip = 'Specifies the Outbound Qty..';
                 }
                 field(SalesRateColourFromLoc; Rec."Sales Rate Colour From-Loc.")
                 {
-                    ToolTip = 'Specifies the Sales Rate Colour From-Loc..';
                 }
                 field(FirstReceiptDate; Rec."First Receipt Date")
                 {
-                    ToolTip = 'Specifies the First Receipt Date.';
                 }
                 field(NoOfWeeksFirstReeipt; Rec."No. of Weeks First Reeipt")
                 {
-                    ToolTip = 'Specifies the No. of Weeks First Reeipt.';
                 }
                 field(QtyCentralWhse; Rec."Qty. Central Whse.")
                 {
-                    ToolTip = 'Specifies the Qty. Central Whse..';
                 }
                 field(GrossSalesPrice; Rec."Gross Sales Price")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Gross Sales Price.';
                 }
                 field(DirectUnitCost; Rec."Direct Unit Cost")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Direct Unit Cost.';
                 }
                 field(SalesMargin; Rec."Sales Margin")
                 {
                     Editable = false;
                     Visible = false;
-                    ToolTip = 'Specifies the Sales Margin.';
                 }
                 field(SalesMargin2; Rec."Sales Margin %")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Sales Margin Percentage.';
                 }
                 field(CustPriceGroup; Rec."Cust. Price Group")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Customer Price Group.';
                 }
             }
         }

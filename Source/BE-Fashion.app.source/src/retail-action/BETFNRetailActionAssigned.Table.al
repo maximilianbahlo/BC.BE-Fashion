@@ -21,12 +21,14 @@ table 5079257 "BET FN Retail Action Assigned"
             Caption = 'Item No.';
             NotBlank = true;
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(2; "Action"; Code[20])
         {
             Caption = 'Action';
             NotBlank = true;
             TableRelation = Campaign;
+            ToolTip = 'Specifies the Action.';
         }
         field(3; Description; Text[100])
         {
@@ -35,10 +37,12 @@ table 5079257 "BET FN Retail Action Assigned"
             Caption = 'Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Description.';
         }
         field(4; "Page"; Integer)
         {
             Caption = 'Page';
+            ToolTip = 'Specifies the Page.';
         }
         field(5; "Item Description"; Text[100])
         {
@@ -47,6 +51,7 @@ table 5079257 "BET FN Retail Action Assigned"
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Description.';
         }
         field(17; "Current Inventory"; Decimal)
         {
@@ -56,6 +61,7 @@ table 5079257 "BET FN Retail Action Assigned"
             Caption = 'Current Inventory';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Current Inventory.';
         }
         field(18; "Date Filter"; Date)
         {
@@ -72,6 +78,7 @@ table 5079257 "BET FN Retail Action Assigned"
             Caption = 'Quantity in Order';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Quantity in Order.';
         }
         field(20; "Quantity Saled"; Decimal)
         {
@@ -83,6 +90,7 @@ table 5079257 "BET FN Retail Action Assigned"
             DecimalPlaces = 0 : 0;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Quantity Saled.';
         }
         field(21; "Unit Price"; Decimal)
         {
@@ -90,16 +98,19 @@ table 5079257 "BET FN Retail Action Assigned"
             AutoFormatType = 2;
             Caption = 'Unit Price';
             MinValue = 0;
+            ToolTip = 'Specifies the Unit Price.';
         }
         field(22; "Price Includes VAT"; Boolean)
         {
             Caption = 'Price Includes VAT';
             InitValue = true;
+            ToolTip = 'Specifies if the price includes VAT.';
         }
         field(23; "Currency Code"; Code[10])
         {
             Caption = 'Currency Code';
             TableRelation = Currency;
+            ToolTip = 'Specifies the Currency Code.';
         }
         field(24; "Default Price"; Decimal)
         {
@@ -108,12 +119,14 @@ table 5079257 "BET FN Retail Action Assigned"
             Caption = 'Default Price';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Default Price.';
         }
         field(25; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour Code.';
         }
         field(26; "Campaign Starting Date"; Date)
         {
@@ -149,12 +162,14 @@ table 5079257 "BET FN Retail Action Assigned"
 
             Caption = 'Action Profit %';
             Description = 'beterna FD 05.09.18';
+            ToolTip = 'Specifies the Action Profit %.';
         }
         field(31; "Gross Sales Profit %"; Decimal)
         {
 
             Caption = 'Gross Sales Profit %';
             Description = 'beterna FD 05.09.18';
+            ToolTip = 'Specifies the Gross Sales Profit %.';
         }
         field(32; "Action Reduction %"; Decimal)
         {
@@ -163,6 +178,7 @@ table 5079257 "BET FN Retail Action Assigned"
             Description = 'beterna FD 05.09.18';
             MaxValue = 100;
             MinValue = 0;
+            ToolTip = 'Specifies the Action Reduction %.';
         }
         field(33; "Rounded Prices"; Boolean)
         {
@@ -178,6 +194,7 @@ table 5079257 "BET FN Retail Action Assigned"
             ObsoleteState = Pending;
             ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Vendor Item No.';
         }
         field(35; "Enter Sequence No."; Integer)
         {
@@ -196,6 +213,7 @@ table 5079257 "BET FN Retail Action Assigned"
 
             Caption = 'Campaign Unit Price';
             Description = 'beterna FD 05.09.18';
+            ToolTip = 'Specifies the Campaign Unit Price.';
         }
         field(38; "Expected Receipt Date"; Date)
         {
@@ -203,6 +221,7 @@ table 5079257 "BET FN Retail Action Assigned"
             Caption = 'Expected Receipt Date';
             Description = 'beterna FD 05.09.18';
             Editable = false;
+            ToolTip = 'Specifies the Expected Receipt Date.';
         }
         field(39; "Order No."; Code[20])
         {
@@ -224,6 +243,7 @@ table 5079257 "BET FN Retail Action Assigned"
         field(41; "Vendor Item No. 50"; Code[50])
         {
             Caption = 'Vendor Item No.';
+            ToolTip = 'Specifies the Vendor Item No.';
         }
     }
 

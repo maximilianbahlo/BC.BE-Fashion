@@ -11,27 +11,22 @@ pageextension 5407712 "BET FN Item Ledger Entries Ext" extends "Item Ledger Entr
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size.';
             }
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the EAN Code.';
             }
             field("BET FN Order Season"; Rec."BET FN Order Season")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Order Season.';
             }
             field("BET FN Item Category Code"; Rec."Item Category Code")
             {
@@ -44,7 +39,6 @@ pageextension 5407712 "BET FN Item Ledger Entries Ext" extends "Item Ledger Entr
             field("BET FN Sales Stock Value"; Rec."BET FN Sales Stock Value")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Sales Stock Value.';
             }
         }
         addafter("Drop Shipment")
@@ -52,13 +46,11 @@ pageextension 5407712 "BET FN Item Ledger Entries Ext" extends "Item Ledger Entr
             field("BET FN Is Intercompany Sale"; Rec."BET FN Is Intercompany Sale")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies whether the items on the line have been shipped directly to the customer.';
                 Visible = false;
             }
             field("BET FN Is Innercompany Posting"; Rec."BET FN Is Innercompany Posting")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies whether the items on the line have been shipped directly to the customer.';
                 Visible = false;
             }
         }

@@ -15,31 +15,24 @@ page 5594079 "BET FN Whse. Cockpit Advices"
                 FreezeColumn = FirstOrderNo;
                 field(No; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field(FirstOrderNo; Rec."First Order No.")
                 {
-                    ToolTip = 'Specifies the First Order No.';
                 }
                 field(VendorShipmentNo; Rec."Vendor Shipment No.")
                 {
-                    ToolTip = 'Specifies the Vendor Shipment No.';
                 }
                 field(VendorInvoiceNo; Rec."Vendor Invoice No.")
                 {
-                    ToolTip = 'Specifies the Vendor Invoice No.';
                 }
                 field(ExpectedReceiptDate; Rec."Expected Receipt Date")
                 {
-                    ToolTip = 'Specifies the Expected Receipt Date.';
                 }
                 field(BuyFromVendorNo; Rec."Buy-from Vendor No.")
                 {
-                    ToolTip = 'Specifies the Buy-from Vendor No.';
                 }
                 field(BuyFromVendorName; Rec."Buy-from Vendor Name")
                 {
-                    ToolTip = 'Specifies the Buy-from Vendor Name.';
                 }
                 field(QtyOutstanding; Rec."Qty. Outstanding")
                 {
@@ -59,23 +52,18 @@ page 5594079 "BET FN Whse. Cockpit Advices"
                 }
                 field(TransportReference; Rec."Transport Reference")
                 {
-                    ToolTip = 'Specifies the Transport Reference.';
                 }
                 field(PortOfDeparture; Rec."Port of Departure")
                 {
-                    ToolTip = 'Specifies the Port of Departure.';
                 }
                 field(PortOfArrival; Rec."Port of Arrival")
                 {
-                    ToolTip = 'Specifies the Port of Arrival.';
                 }
                 field(BillOfLadingNo; Rec."Bill of Lading No.")
                 {
-                    ToolTip = 'Specifies the Bill of Lading No.';
                 }
                 field(TypeOfShipment; Rec."Type of shipment")
                 {
-                    ToolTip = 'Specifies the Type of shipment.';
                 }
                 field(TransportMethodDesc; Rec."Transport Method Desc.")
                 {
@@ -83,7 +71,6 @@ page 5594079 "BET FN Whse. Cockpit Advices"
                 }
                 field(ContainerType; Rec."Container Type")
                 {
-                    ToolTip = 'Specifies the Container Type.';
                 }
                 field(ContainerNo; Rec."Container No.")
                 {
@@ -91,7 +78,6 @@ page 5594079 "BET FN Whse. Cockpit Advices"
                 }
                 field(CustomsRegistrationNo; Rec."Customs Registration No.")
                 {
-                    ToolTip = 'Specifies the Customs Registration No.';
                 }
             }
         }

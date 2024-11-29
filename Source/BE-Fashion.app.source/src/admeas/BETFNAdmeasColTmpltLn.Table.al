@@ -26,7 +26,7 @@ table 5138696 "BET FN Admeas Col Tmplt Ln"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the Caption.';
             trigger OnValidate()
             var
                 BETFNSampleType: Record "BET FN Sample Type";
@@ -38,10 +38,12 @@ table 5138696 "BET FN Admeas Col Tmplt Ln"
         field(3; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(4; Sequence; Integer)
         {
             Caption = 'Sequence';
+            ToolTip = 'Specifies the Sequence.';
         }
     }
 

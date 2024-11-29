@@ -20,39 +20,30 @@ page 5407657 "BET FN Logistic Corrections"
             {
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Entry Type"; Rec."Entry Type")
                 {
-                    ToolTip = 'Specifies the Entry Type.';
                 }
                 field("Reason Code"; Rec."Reason Code")
                 {
-                    ToolTip = 'Specifies the Reason Code.';
                 }
                 field("Gen. Bus. Posting Group"; Rec."Gen. Bus. Posting Group")
                 {
-                    ToolTip = 'Specifies the General Business Posting Group.';
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
-                    ToolTip = 'Specifies the Posting Date.';
                 }
                 field("Document Date"; Rec."Document Date")
                 {
-                    ToolTip = 'Specifies the Document Date.';
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                     Editable = false;
                     Visible = false;
                     Enabled = false;
@@ -62,7 +53,6 @@ page 5407657 "BET FN Logistic Corrections"
                 }
                 field("Created by User"; Rec."Created by User")
                 {
-                    ToolTip = 'Specifies the Creating User.';
                     Editable = false;
                     Visible = false;
                     Enabled = false;
@@ -72,11 +62,9 @@ page 5407657 "BET FN Logistic Corrections"
                 }
                 field("Qty. Positive Adjustment"; Rec."Qty. Positive Adjustment")
                 {
-                    ToolTip = 'Specifies the positive adjustment quantity.';
                 }
                 field("Qty. Negative Adjustment"; Rec."Qty. Negative Adjustment")
                 {
-                    ToolTip = 'Specifies the negative adjustment quantity .';
                 }
             }
         }

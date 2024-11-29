@@ -21,105 +21,84 @@ page 5232630 "BET FN Document Commission Lns"
             {
                 field("Agent No."; Rec."Agent No.")
                 {
-                    ToolTip = 'Specifies the Agent No.';
                     Editable = false;
                 }
                 field("Agent Name"; Rec."Agent Name")
                 {
-                    ToolTip = 'Specifies the Agent Name.';
                 }
                 field("Main Agent"; Rec."Main Agent")
                 {
-                    ToolTip = 'Specifies the Main Agent.';
                 }
                 field("Commission Code"; Rec."Commission Code")
                 {
-                    ToolTip = 'Specifies the Commission Code.';
                     Editable = Editable_G;
                 }
                 field("Commission %"; Rec."Commission %")
                 {
-                    ToolTip = 'Specifies the Commission.';
                     Editable = Editable_G;
                 }
                 field("Calculated Commission %"; Rec."Calculated Commission %")
                 {
-                    ToolTip = 'Specifies the Calculated Commission.';
                     Editable = false;
                 }
                 field("Manual Commission"; Rec."Manual Commission")
                 {
-                    ToolTip = 'Specifies the Manual Commission.';
                     Editable = false;
                 }
                 field("Original Commission %"; Rec."Original Commission %")
                 {
-                    ToolTip = 'Specifies the Original Commission.';
                     Editable = Editable_G;
                 }
                 field("Original Commission Code"; Rec."Original Commission Code")
                 {
-                    ToolTip = 'Specifies the Original Commission Code.';
                     Editable = false;
                 }
                 field("Changed by"; Rec."Changed by")
                 {
-                    ToolTip = 'Specifies the changing user.';
                     Editable = false;
                 }
                 field("Changing Date"; Rec."Changing Date")
                 {
-                    ToolTip = 'Specifies the Changing Date.';
                     Editable = false;
                 }
                 field(Amount; Rec.Amount)
                 {
-                    ToolTip = 'Specifies the Amount.';
                     Editable = false;
                 }
                 field("Amount Including VAT"; Rec."Amount Including VAT")
                 {
-                    ToolTip = 'Specifies the Amount Including VAT.';
                     Editable = false;
                 }
                 field("Discount Amount"; Rec."Discount Amount")
                 {
-                    ToolTip = 'Specifies the Discount Amount.';
                     Editable = false;
                 }
                 field("Base Amount"; Rec."Base Amount")
                 {
-                    ToolTip = 'Specifies the Base Amount.';
                     Editable = false;
                 }
                 field("Commission Amount"; Rec."Commission Amount")
                 {
-                    ToolTip = 'Specifies the Commission Amount.';
                     Editable = false;
                 }
                 field("Currency Code"; Rec."Currency Code")
                 {
-                    ToolTip = 'Specifies the Currency Code.';
                     Editable = false;
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
-                    ToolTip = 'Specifies the Posting Date.';
                     Editable = false;
                 }
                 field("Manually Created Line"; Rec."Manually Created Line")
                 {
-                    ToolTip = 'Specifies the if line is manually created.';
                     Editable = false;
                 }
                 field("Manually Created Line by"; Rec."Manually Created Line by")
                 {
-                    ToolTip = 'Specifies the creation user.';
                     Editable = false;
                 }
                 field("Manually Created Line at"; Rec."Manually Created Line at")
                 {
-                    ToolTip = 'Specifies the creation date.';
                     Editable = false;
                 }
             }

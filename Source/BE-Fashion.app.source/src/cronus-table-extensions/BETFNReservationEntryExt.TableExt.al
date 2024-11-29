@@ -13,18 +13,21 @@ tableextension 5232695 "BET FN Reservation Entry Ext" extends "Reservation Entry
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Total";
+            ToolTip = 'Specifies the Size Run.';
         }
         field(5079207; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(5079215; "BET FN Colour"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(5079315; "BET FN Gross Sales Price LCY"; Decimal)
         {
@@ -35,6 +38,7 @@ tableextension 5232695 "BET FN Reservation Entry Ext" extends "Reservation Entry
         {
             DataClassification = CustomerContent;
             Caption = 'Printed';
+            ToolTip = 'Specifies the entry was printed.';
         }
     }
 

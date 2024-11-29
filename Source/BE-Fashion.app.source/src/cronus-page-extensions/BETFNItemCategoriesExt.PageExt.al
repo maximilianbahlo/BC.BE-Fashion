@@ -11,29 +11,24 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
             field("BET FN Main Waregroup"; Rec."BET FN Main Waregroup")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Main Waregroup.';
                 Visible = MainWaregroupVisible;
             }
             field("BET FN Division"; Rec."BET FN Division")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Division.';
                 Visible = DivisionVisible;
             }
             field("BET FN Def VAT Bus Post Gr Pr"; Rec."BET FN Def VAT Bus Post Gr Pr")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the default VAT Business Posting Group (Price).';
             }
             field("BET FN Rtl Con Def Gen Prod PG"; Rec."BET FN Rtl Con Def Gen Prod PG")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the default General Product Posting Group for Retail Consignment.';
             }
             field("BET FN Rtl Con Def Inv Prod PG"; Rec."BET FN Rtl Con Def Inv Prod PG")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the default Inventory Posting Group for Retail Consignment.';
             }
         }
     }

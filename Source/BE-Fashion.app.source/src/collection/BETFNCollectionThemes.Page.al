@@ -19,19 +19,15 @@ page 5138723 "BET FN Collection Themes"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("First Delivery Date"; Rec."First Delivery Date")
                 {
-                    ToolTip = 'Specifies the First Delivery Date.';
                 }
                 field("Last Delivery Date"; Rec."Last Delivery Date")
                 {
-                    ToolTip = 'Specifies the Last Delivery Date.';
                 }
             }
         }

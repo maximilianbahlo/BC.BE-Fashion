@@ -20,13 +20,14 @@ table 5138714 "BET FN Washing Labels Assigned"
             Caption = 'Item No.';
             NotBlank = true;
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(2; "Washing Label Code"; Code[10])
         {
             Caption = 'Washing Label Code';
             NotBlank = true;
             TableRelation = "BET FN Washing Labels";
-
+            ToolTip = 'Specifies the Washing Label Code.';
             trigger OnValidate()
             var
                 WashingLabels_LT: Record "BET FN Washing Labels";
@@ -43,6 +44,7 @@ table 5138714 "BET FN Washing Labels Assigned"
             Caption = 'Type';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Washing Label Type.';
         }
         field(6; "Washing Label Description"; Text[30])
         {
@@ -50,6 +52,7 @@ table 5138714 "BET FN Washing Labels Assigned"
             Caption = 'Washing Label Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Washing Label Description.';
         }
         field(10; Picture; Blob)
         {
@@ -63,10 +66,12 @@ table 5138714 "BET FN Washing Labels Assigned"
         {
             Caption = 'Sequence';
             Description = 'beterna FD 09.03.17';
+            ToolTip = 'Specifies the Sequence.';
         }
         field(12; "Picture Media"; Media)
         {
             Caption = 'Picture Media';
+            ToolTip = 'Specifies the Picture.';
         }
     }
 

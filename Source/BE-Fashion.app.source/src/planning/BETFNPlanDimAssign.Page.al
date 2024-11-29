@@ -14,23 +14,18 @@ page 5407581 "BET FN Plan. Dim. Assign."
             {
                 field("Entry No."; Rec."Entry No.")
                 {
-                    ToolTip = 'Specifies the value of the Entry No. field.';
                 }
                 field("Purchaser Code"; Rec."Purchaser Code")
                 {
-                    ToolTip = 'Specifies the value of the Purchaser Code field.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the value of the Vendor No. field.';
                 }
                 field(Brand; Rec.Brand)
                 {
-                    ToolTip = 'Specifies the value of the Brand field.';
                 }
                 field("Main Waregroup"; Rec."Main Waregroup")
                 {
-                    ToolTip = 'Specifies the value of the Main Waregroup field.';
                 }
             }
         }

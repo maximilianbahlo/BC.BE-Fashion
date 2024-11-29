@@ -27,6 +27,7 @@ table 5138703 "BET FN Material Description"
         field(3; Text; Text[80])
         {
             Caption = 'Text';
+            ToolTip = 'Specifies the Description.';
         }
         field(4; Type; Option)
         {

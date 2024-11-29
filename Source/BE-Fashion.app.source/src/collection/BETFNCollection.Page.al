@@ -19,8 +19,6 @@ page 5138726 "BET FN Collection"
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
-
                     trigger OnAssistEdit()
                     begin
                         if Rec.AssistEdit(xRec) then
@@ -29,35 +27,27 @@ page 5138726 "BET FN Collection"
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Brand Code"; Rec."Brand Code")
                 {
-                    ToolTip = 'Specifies the Brand Code.';
                 }
                 field(Theme; Rec.Theme)
                 {
-                    ToolTip = 'Specifies the Theme.';
                 }
                 field("Theme Description"; Rec."Theme Description")
                 {
-                    ToolTip = 'Specifies the Theme Description.';
                 }
                 field(Season; Rec.Season)
                 {
-                    ToolTip = 'Specifies the Season.';
                 }
                 field("Program"; Rec."Program")
                 {
-                    ToolTip = 'Specifies the Program.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                 }
             }
             part(MainwareGroupSub; "BET FN Collection Line Gr Subp")
@@ -75,11 +65,9 @@ page 5138726 "BET FN Collection"
                 Caption = 'Details';
                 field(Producer; Rec.Producer)
                 {
-                    ToolTip = 'Specifies the Producer.';
                 }
                 field("Producer Name"; Rec."Producer Name")
                 {
-                    ToolTip = 'Specifies the Producer Name.';
                 }
             }
         }

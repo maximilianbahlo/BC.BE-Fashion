@@ -29,7 +29,6 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                 }
                 field(AllocationDocumentNo; Rec."BET FN Allocation Document No")
                 {
-                    ToolTip = 'Specifies the Allocation Document No.';
                     Editable = false;
                     StyleExpr = LineStyle_G;
                 }
@@ -41,7 +40,6 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                 }
                 field(PickingType; Rec."BET FN Picking Type")
                 {
-                    ToolTip = 'Specifies the Picking Type.';
                     StyleExpr = LineStyle_G;
                 }
                 field(Status; Rec.Status)
@@ -62,7 +60,6 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                 }
                 field(SourceNo; Rec."BET FN Source No")
                 {
-                    ToolTip = 'Specifies the Source No..';
                     Editable = false;
                     StyleExpr = LineStyle_G;
                 }
@@ -80,7 +77,6 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                 }
                 field(CommentCustomer; Rec."BET FN Comment Customer")
                 {
-                    ToolTip = 'Specifies the Comment Customer.';
                     StyleExpr = LineStyle_G;
                 }
                 field(DestinationNo; Rec."BET FN Destination No")
@@ -91,37 +87,30 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                 }
                 field(ShipToName; Rec."BET FN Ship To Name")
                 {
-                    ToolTip = 'Specifies the Ship-to Name.';
                     StyleExpr = LineStyle_G;
                 }
                 field(ShipToAddress; Rec."BET FN Ship To Address")
                 {
-                    ToolTip = 'Specifies the Ship-to Address.';
                     StyleExpr = LineStyle_G;
                 }
                 field(ShipToCity; Rec."BET FN Ship To City")
                 {
-                    ToolTip = 'Specifies the Ship-to City.';
                     StyleExpr = LineStyle_G;
                 }
                 field(ShipToPostCode; Rec."BET FN Ship To Posting Code")
                 {
-                    ToolTip = 'Specifies the Ship-to Post Code.';
                     StyleExpr = LineStyle_G;
                 }
                 field(ShipToCountryRegionCode; Rec."BET FN Ship To Cntry Rgn Code")
                 {
-                    ToolTip = 'Specifies the Ship-to Country/Region Code.';
                     StyleExpr = LineStyle_G;
                 }
                 field(TotalQuantityOutstanding; Rec."BET FN Total Quantity Outstd")
                 {
-                    ToolTip = 'Specifies the Total Quantity Outstanding.';
                     StyleExpr = LineStyle_G;
                 }
                 field(TotalAmountLCY; Rec."BET FN Total Amount LCY")
                 {
-                    ToolTip = 'Specifies the Total Amount (LCY).';
                     Editable = false;
                     StyleExpr = LineStyle_G;
                 }

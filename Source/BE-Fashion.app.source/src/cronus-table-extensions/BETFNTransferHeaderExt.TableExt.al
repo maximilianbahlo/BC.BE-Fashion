@@ -47,16 +47,19 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Created From User';
+            ToolTip = 'Specifies the value of the Created From User field.';
         }
         field(5232652; "BET FN Creation Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Creation Date';
+            ToolTip = 'Specifies the value of the Creation Date field.';
         }
         field(5232653; "BET FN Creation Time"; Time)
         {
             DataClassification = CustomerContent;
             Caption = 'Creation Time';
+            ToolTip = 'Specifies the value of the Creation Time field.';
         }
         field(5232654; "BET FN Picking Status"; Option)
         {
@@ -88,6 +91,7 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the quantity of the items that are already received.';
         }
         field(5232660; "BET FN Outstanding Quantity"; Decimal)
         {
@@ -97,6 +101,7 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the quantity of the items that remains to be shipped.';
         }
         field(5232661; "BET FN Quantity Shipped"; Decimal)
         {
@@ -107,6 +112,7 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the quantity of the items that are already shipped.';
         }
         field(5232662; "BET FN Quantity"; Decimal)
         {
@@ -118,6 +124,7 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
             Editable = false;
             FieldClass = FlowField;
             MinValue = 0;
+            ToolTip = 'Specifies the total quantity of the item.';
         }
         field(5232663; "BET FN Transfer From Zone Code"; Code[10])
         {
@@ -158,30 +165,35 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
             DataClassification = CustomerContent;
             Caption = 'Return Reason Code';
             TableRelation = "Return Reason";
+            ToolTip = 'Specifies the Return Reason Code.';
         }
         field(5407541; "BET FN Source Type"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Type';
             Editable = false;
+            ToolTip = 'Specifies the Source Type.';
         }
         field(5079200; "BET FN Source Type2"; Enum "BET FN Trans Order Source Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Source Type';
             Editable = false;
+            ToolTip = 'Specifies the Source Type.';
         }
         field(5407542; "BET FN Source Subtype"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Subtype';
             Editable = false;
+            ToolTip = 'Specifies the value of the Source Subtype field.';
         }
         field(5407543; "BET FN Source No"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
+            ToolTip = 'Specifies the Source No.';
         }
         field(5407544; "BET FN Post As Sales"; Boolean)
         {
@@ -203,6 +215,7 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
             Caption = 'Transfer-from Company Name';
             Editable = false;
             TableRelation = Company.Name;
+            ToolTip = 'Specifies the Transfer-from Company name. Depends on the attached to company field for the transfer-from location';
         }
         field(5079203; "BET FN Transfer-to Company"; Text[30])
         {
@@ -210,6 +223,7 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
             Caption = 'Transfer-to Company Name';
             Editable = false;
             TableRelation = Company.Name;
+            ToolTip = 'Specifies the Transfer-to Company name. Depends on the attached to company field for the transfer-to location';
         }
     }
 

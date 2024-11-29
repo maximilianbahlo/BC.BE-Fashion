@@ -73,19 +73,15 @@ page 5079404 "BET FN Item Journal Sale"
                 }
                 field(Colour; Rec."BET FN Colour")
                 {
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Size Run"; Rec."BET FN Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec."BET FN Size")
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field("EAN-Code"; Rec."BET FN EAN Code")
                 {
-                    ToolTip = 'Specifies the EAN Code.';
                 }
                 field(Description; Rec.Description)
                 {
@@ -118,11 +114,9 @@ page 5079404 "BET FN Item Journal Sale"
                 }
                 field("Gross Sales Price (LCY)"; Rec."BET FN Gross Sales Price LCY")
                 {
-                    ToolTip = 'Specifies the Gross Sales Price (LCY).';
                 }
                 field("Label Price (LCY)"; Rec."BET FN Label Price LCY")
                 {
-                    ToolTip = 'Specifies the Label Price (LCY).';
                 }
                 field("Indirect Cost %"; Rec."Indirect Cost %")
                 {
@@ -131,11 +125,9 @@ page 5079404 "BET FN Item Journal Sale"
                 }
                 field("Cash Register No."; Rec."BET FN Cash Register No")
                 {
-                    ToolTip = 'Specifies the Cash Register No.';
                 }
                 field("Sale Time"; Rec."BET FN Sale Time")
                 {
-                    ToolTip = 'Specifies the Sale Time.';
                 }
                 field("Salespers./Purch. Code"; Rec."Salespers./Purch. Code")
                 {
@@ -165,11 +157,9 @@ page 5079404 "BET FN Item Journal Sale"
                 }
                 field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
                 {
-                    ToolTip = 'Specifies the Ident Numbers Type.';
                 }
                 field("Realized Gross Sales Price (L."; Rec."BET FN Real Gs Sales Pr LCY")
                 {
-                    ToolTip = 'Specifies the Realized Gross Sales Price (LCY).';
                 }
                 field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
                 {

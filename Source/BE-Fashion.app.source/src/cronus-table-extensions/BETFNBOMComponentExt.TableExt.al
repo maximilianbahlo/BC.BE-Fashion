@@ -17,7 +17,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
             DataClassification = CustomerContent;
             Caption = 'Parent Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Parent Item No."));
-
+            ToolTip = 'Specifies the Parent Variant Code.';
             trigger OnValidate()
             var
                 BOMComponentFunctions_LC: Codeunit "BET FN BOM Component Functions";
@@ -30,7 +30,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
             DataClassification = CustomerContent;
             Caption = 'Parent Colour';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Parent Item No."));
-
+            ToolTip = 'Specifies the Parent Colour.';
             trigger OnValidate()
             var
                 BOMComponentFunctions_LC: Codeunit "BET FN BOM Component Functions";
@@ -43,7 +43,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
             DataClassification = CustomerContent;
             Caption = 'Parent Size Run';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Parent Item No."));
-
+            ToolTip = 'Specifies the Parent Size Run.';
             trigger OnValidate()
             var
                 BOMComponentFunctions_LC: Codeunit "BET FN BOM Component Functions";
@@ -56,7 +56,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
             DataClassification = CustomerContent;
             Caption = 'Parent Size';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Parent Size Run"));
-
+            ToolTip = 'Specifies the Parent Size.';
             trigger OnValidate()
             var
                 BOMComponentFunctions_LC: Codeunit "BET FN BOM Component Functions";
@@ -69,7 +69,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
             DataClassification = CustomerContent;
             Caption = 'Comp. Colour';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("No."));
-
+            ToolTip = 'Specifies the Component Colour.';
             trigger OnValidate()
             var
                 BOMComponentFunctions_LC: Codeunit "BET FN BOM Component Functions";
@@ -82,7 +82,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
             DataClassification = CustomerContent;
             Caption = 'Comp. Size Run';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("No."));
-
+            ToolTip = 'Specifies the Component Size Run.';
             trigger OnValidate()
             var
                 BOMComponentFunctions_LC: Codeunit "BET FN BOM Component Functions";
@@ -95,7 +95,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
             DataClassification = CustomerContent;
             Caption = 'Comp. Size';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Component Size Run"));
-
+            ToolTip = 'Specifies the Component Size.';
             trigger OnValidate()
             var
                 BOMComponentFunctions_LC: Codeunit "BET FN BOM Component Functions";
@@ -146,7 +146,7 @@ tableextension 5407846 "BET FN BOM Component Ext" extends "BOM Component"
             Caption = 'Parent Item No. 2';
             FieldClass = FlowField;
             Editable = false;
-
+            ToolTip = 'Specifies the Parent Item No. 2.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;

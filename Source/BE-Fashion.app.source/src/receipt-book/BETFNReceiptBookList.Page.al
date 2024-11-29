@@ -23,83 +23,63 @@ page 5079394 "BET FN Receipt Book List"
                 ShowCaption = false;
                 field("Receipt Date"; Rec."Receipt Date")
                 {
-                    ToolTip = 'Specifies the Receipt Date.';
                 }
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field("Vendor/Customer No."; Rec."Vendor/Customer No.")
                 {
-                    ToolTip = 'Specifies the Vendor/Customer No.';
                 }
                 field(Name; Rec.Name)
                 {
-                    ToolTip = 'Specifies the Name.';
                 }
                 field("Source Document"; Rec."Source Document")
                 {
-                    ToolTip = 'Specifies the Source Document.';
                 }
                 field("Source Document No."; Rec."Source Document No.")
                 {
-                    ToolTip = 'Specifies the Source Document No.';
                 }
                 field("Qty. Units Of Measure"; Rec."Qty. Units Of Measure")
                 {
-                    ToolTip = 'Specifies the Quantity Units Of Measure.';
                 }
                 field("Units Of Measure"; Rec."Units Of Measure")
                 {
-                    ToolTip = 'Specifies the Units Of Measure.';
                 }
                 field("Receipt Qty."; Rec."Receipt Qty.")
                 {
-                    ToolTip = 'Specifies the Receipt Qty.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Hang/Lie Goods"; Rec."Hang/Lie Goods")
                 {
-                    ToolTip = 'Specifies the Hang/Lie Goods.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Purchaser Code"; Rec."Purchaser Code")
                 {
-                    ToolTip = 'Specifies the Purchaser Code.';
                 }
                 field(Comment; Rec.Comment)
                 {
-                    ToolTip = 'Specifies the Comment.';
                 }
                 field("Package Nos."; Rec."Package Nos.")
                 {
-                    ToolTip = 'Specifies the Package number-series.';
                 }
                 field("End Date"; Rec."End Date")
                 {
-                    ToolTip = 'Specifies the End Date.';
                 }
                 field("Shipping Agent Code"; Rec."Shipping Agent Code")
                 {
-                    ToolTip = 'Specifies the Shipping Agent Code.';
                 }
                 field(Costs; Rec.Costs)
                 {
-                    ToolTip = 'Specifies the Costs.';
                 }
                 field("Vendor/Customer"; Rec."Vendor/Customer")
                 {
-                    ToolTip = 'Specifies the Vendor/Customer.';
                 }
             }
         }

@@ -103,13 +103,11 @@ page 5407676 "BET FN MDE Put Away"
             {
                 Caption = 'Last Scan (EAN | Quantity | Bin)';
                 Editable = false;
-                ToolTip = 'Specifies the last scan value.';
             }
             field(LastScanValue; TempBETFNMDEProcess."Last Item Description Scanned")
             {
                 Caption = 'Last Item';
                 Editable = false;
-                ToolTip = 'Specifies the last scan value.';
             }
         }
     }

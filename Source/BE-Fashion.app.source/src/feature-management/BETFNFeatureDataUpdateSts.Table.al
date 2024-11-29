@@ -25,11 +25,12 @@ table 5079376 "BET FN Feature Data Update Sts"
         field(4; "Feature Status"; Enum "BET FN Feature Status")
         {
             Caption = 'Current Company Status';
+            ToolTip = 'Specifies the status of data update in the current company. Until it is complete the feature is not fully enabled in the current company.';
         }
         field(5; "Start Date/Time"; DateTime)
         {
             Caption = 'Start Date/Time';
-
+            ToolTip = 'Specifies the earliest date and time when the data update task should be run.';
             trigger OnLookup()
             var
                 BETFNFeatureMgtImpl: Codeunit "BET FN Feature Mgt Impl.";
@@ -52,21 +53,24 @@ table 5079376 "BET FN Feature Data Update Sts"
         {
             Caption = 'Task Id';
             DataClassification = SystemMetadata;
+            ToolTip = 'Specifies the id of the scheduled task.';
         }
         field(8; "Session Id"; Integer)
         {
             Caption = 'Session Id';
             DataClassification = SystemMetadata;
+            ToolTip = 'Specifies the session id where the task is being ran.';
         }
         field(9; "Server Instance Id"; Integer)
         {
             Caption = 'Server Instance Id';
             DataClassification = SystemMetadata;
+            ToolTip = 'Specifies the service instance id where the task is being ran.';
         }
         field(10; "Background Task"; Boolean)
         {
             Caption = 'Background Task';
-
+            ToolTip = 'Specifies whether the task should be run in the current or in the background session.';
             trigger OnValidate()
             begin
                 if "Background Task" then

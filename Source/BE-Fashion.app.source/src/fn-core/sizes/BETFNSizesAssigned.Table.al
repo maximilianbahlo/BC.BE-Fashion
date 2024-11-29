@@ -20,13 +20,14 @@ table 5079208 "BET FN Sizes Assigned"
             Caption = 'Size Run Code';
             NotBlank = true;
             TableRelation = "BET FN Size Runs Total";
+            ToolTip = 'Specifies the Size Run.';
         }
         field(2; Size; Code[10])
         {
             Caption = 'Size Code';
             NotBlank = true;
             TableRelation = "BET FN Sizes Total";
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             var
                 SizesTotal_LT: Record "BET FN Sizes Total";
@@ -45,6 +46,7 @@ table 5079208 "BET FN Sizes Assigned"
         field(3; Sequence; Integer)
         {
             Caption = 'Sequence';
+            ToolTip = 'Specifies the sequence of the size in the size run.';
         }
         field(4; Description; Text[50])
         {
@@ -54,16 +56,19 @@ table 5079208 "BET FN Sizes Assigned"
         {
             Caption = 'Statistic Size Run';
             TableRelation = "BET FN Size Runs Total";
+            ToolTip = 'Specifies the Statistic Size Run.';
         }
         field(13; "Statistic Size"; Code[10])
         {
             Caption = 'Statistic Size';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Statistic Size Run"));
+            ToolTip = 'Specifies the Statistic Size.';
         }
         field(20; "Print Size"; Code[10])
         {
             Caption = 'Print Size';
             Description = 'BEDAV USC 20.05.14';
+            ToolTip = 'Specifies the Size that is printed on reports.';
         }
         field(5; "Capture Disabled"; Boolean)
         {

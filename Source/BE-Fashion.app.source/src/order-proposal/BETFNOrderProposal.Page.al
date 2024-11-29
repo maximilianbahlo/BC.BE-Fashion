@@ -24,8 +24,6 @@ page 5232713 "BET FN Order Proposal"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ToolTip = 'Specifies the No.';
-
                         trigger OnAssistEdit()
                         begin
                             if Rec.AssistEdit(xRec) then
@@ -34,31 +32,24 @@ page 5232713 "BET FN Order Proposal"
                     }
                     field(Description; Rec.Description)
                     {
-                        ToolTip = 'Specifies the Description.';
                     }
                     field(Status; Rec.Status)
                     {
-                        ToolTip = 'Specifies the Status.';
                     }
                     field("Type of Calculation"; Rec."Type of Calculation")
                     {
-                        ToolTip = 'Specifies the Type of Calculation.';
                     }
                     field("Sales Orders until Ship.-Date"; Rec."Sales Orders until Ship.-Date")
                     {
-                        ToolTip = 'Specifies the Sales Orders until Ship.-Date.';
                     }
                     field("Purch.-Orders until Rcpt.-Date"; Rec."Purch.-Orders until Rcpt.-Date")
                     {
-                        ToolTip = 'Specifies the Purch.-Orders until Rcpt.-Date.';
                     }
                     field("Purch.-Comp. until Provi.-Date"; Rec."Purch.-Comp. until Provi.-Date")
                     {
-                        ToolTip = 'Specifies the Purch.-Comp. until Provi.-Date.';
                     }
                     field("Build Sum Lines"; Rec."Build Sum Lines")
                     {
-                        ToolTip = 'Specifies the Build Sum Lines.';
                     }
                 }
                 group(Control5079221)
@@ -66,31 +57,24 @@ page 5232713 "BET FN Order Proposal"
                     ShowCaption = false;
                     field("Order Season Filter"; Rec."Order Season Filter")
                     {
-                        ToolTip = 'Specifies the Order Season Filter.';
                     }
                     field("Item No. Filter"; Rec."Item No. Filter")
                     {
-                        ToolTip = 'Specifies the Item No. Filter.';
                     }
                     field("Item No. 2 Filter"; Rec."Item No. 2 Filter")
                     {
-                        ToolTip = 'Specifies the Item No. 2 Filter.';
                     }
                     field("Item Category Filter"; Rec."Item Category Filter")
                     {
-                        ToolTip = 'Specifies the Item Category Filter.';
                     }
                     field("Location Group Filter"; Rec."Location Group Filter")
                     {
-                        ToolTip = 'Specifies the Location Group Filter.';
                     }
                     field("Location Filter"; Rec."Location Filter")
                     {
-                        ToolTip = 'Specifies the Location Filter.';
                     }
                     field("Vendor Filter"; Rec."Vendor Filter")
                     {
-                        ToolTip = 'Specifies the Vendor Filter.';
                     }
                 }
             }
@@ -105,21 +89,17 @@ page 5232713 "BET FN Order Proposal"
                 Caption = 'Information';
                 field("User ID"; Rec."User ID")
                 {
-                    ToolTip = 'Specifies the User ID.';
                     Importance = Promoted;
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                     Importance = Promoted;
                 }
                 field("Creation Time"; Rec."Creation Time")
                 {
-                    ToolTip = 'Specifies the Creation Time.';
                 }
                 field("Replenishment Qty."; Rec."Replenishment Qty.")
                 {
-                    ToolTip = 'Specifies the Replenishment Qty.';
                     Importance = Promoted;
                 }
             }
@@ -128,7 +108,6 @@ page 5232713 "BET FN Order Proposal"
                 Caption = 'Purchase Order';
                 field("Replenishment Date"; Rec."Replenishment Date")
                 {
-                    ToolTip = 'Specifies the Replenishment Date.';
                     Importance = Promoted;
                 }
             }

@@ -20,19 +20,22 @@ table 5138658 "BET FN Scenario Dimension Line"
         {
             Caption = 'Dimension Code';
             Description = 'Dimension';
+            ToolTip = 'Specifies the Dimension Code.';
         }
         field(3; "Code"; Code[20])
         {
             Caption = 'Code';
+            ToolTip = 'Specifies the Code.';
         }
         field(4; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(5; Active; Boolean)
         {
             Caption = 'Active';
-
+            ToolTip = 'Specifies the Active flag.';
             trigger OnValidate()
             var
                 ScenarioDimension_LT: Record "BET FN Scenario Dimension";
@@ -57,7 +60,7 @@ table 5138658 "BET FN Scenario Dimension Line"
         field(10; Weight; Decimal)
         {
             Caption = 'Weight';
-
+            ToolTip = 'Specifies the Weight.';
             trigger OnValidate()
             begin
                 if Active then
@@ -67,11 +70,13 @@ table 5138658 "BET FN Scenario Dimension Line"
         field(11; Percentage; Decimal)
         {
             Caption = 'Percentage';
+            ToolTip = 'Specifies the Percentage.';
         }
         field(12; "Avg. Price"; Decimal)
         {
             Caption = 'Avg. Price';
             Description = 'für Ermittlung v. Mengen';
+            ToolTip = 'Specifies the Avg. Price.';
         }
     }
 

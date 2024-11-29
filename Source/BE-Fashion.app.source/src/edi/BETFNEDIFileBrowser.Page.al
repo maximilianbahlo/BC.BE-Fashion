@@ -24,31 +24,24 @@ page 5079441 "BET FN EDI File Browser"
                 ShowCaption = false;
                 field("File Name"; Rec."File Name")
                 {
-                    ToolTip = 'Specifies the File Name.';
                 }
                 field("Full File Name"; Rec."Full File Name")
                 {
-                    ToolTip = 'Specifies the Full File Name.';
                 }
                 field("Record Key"; Rec."Record Key")
                 {
-                    ToolTip = 'Specifies the Record Key.';
                 }
                 field("Message Name"; Rec."Message Name")
                 {
-                    ToolTip = 'Specifies the Message Name.';
                 }
                 field("ID Receiver"; Rec."ID Receiver")
                 {
-                    ToolTip = 'Specifies the Receiver ID.';
                 }
                 field("ID Sender"; Rec."ID Sender")
                 {
-                    ToolTip = 'Specifies the Sender ID.';
                 }
                 field("For Current Company"; Rec."For Current Company")
                 {
-                    ToolTip = 'Specifies whether the file is intended for the current company.';
                 }
             }
         }

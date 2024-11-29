@@ -20,53 +20,41 @@ page 5407561 "BET FN Price Notif. Entries"
             {
                 field("Entry No."; Rec."Entry No.")
                 {
-                    ToolTip = 'Specifies the Entry No.';
                     Visible = EntryNoVisible;
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the Document No.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Location Name"; Rec."Location Name")
                 {
-                    ToolTip = 'Specifies the Location Name.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ToolTip = 'Specifies the Colour Code.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                     StyleExpr = StatusColor;
                 }
                 field(Inventory; Rec.Inventory)
                 {
-                    ToolTip = 'Specifies the Inventory.';
                 }
                 field("Transfer Inventory"; Rec."Transfer Inventory")
                 {
-                    ToolTip = 'Specifies the Transfer Inventory.';
                 }
                 field("Reduction Date"; Rec."Reduction Date")
                 {
-                    ToolTip = 'Specifies the Reduction Date.';
                 }
                 field("Current Gross Sales Price"; Rec."Current Gross Sales Price")
                 {
-                    ToolTip = 'Specifies the Current Gross Sales Price.';
                 }
                 field("New Gross Sales Price"; Rec."New Gross Sales Price")
                 {
-                    ToolTip = 'Specifies the New Gross Sales Price.';
                 }
             }
         }

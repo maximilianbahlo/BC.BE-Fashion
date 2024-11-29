@@ -11,17 +11,14 @@ pageextension 5079247 "BET FN Job Queue Entry Crd Ext" extends "Job Queue Entry 
             field("BET FN No. of Seconds between Runs"; Rec."BET FN No of Sec betw Runs")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Number of Seconds between Runs.';
             }
             field("BET FN Next Start Calculation"; Rec."BET FN Next Start Calculation")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Start of the next Calculation.';
             }
             field("BET FN Delete Date Formular Job Q. L."; Rec."BET FN Del Date Form Job Q L")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the period after which the log entries are deleted.';
             }
         }
 
@@ -33,7 +30,6 @@ pageextension 5079247 "BET FN Job Queue Entry Crd Ext" extends "Job Queue Entry 
                 field("BET FN Error Notification"; Rec."BET FN Error Notification")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Code of the Error Notification.';
                 }
                 field("BET FN Notify On Success"; Rec."Notify On Success")
                 {
@@ -43,7 +39,6 @@ pageextension 5079247 "BET FN Job Queue Entry Crd Ext" extends "Job Queue Entry 
                 field("BET FN Success Notification"; Rec."BET FN Success Notification")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the Code of the Success Notification.';
                 }
             }
         }

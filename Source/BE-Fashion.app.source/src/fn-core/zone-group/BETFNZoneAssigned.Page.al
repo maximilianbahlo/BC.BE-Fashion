@@ -19,20 +19,16 @@ page 5232657 "BET FN Zone Assigned"
             {
                 field("Zone Group"; Rec."Zone Group")
                 {
-                    ToolTip = 'Specifies the Zone Group.';
                     Visible = false;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Zone Code"; Rec."Zone Code")
                 {
-                    ToolTip = 'Specifies the Zone Code.';
                 }
                 field("Zone Description"; Rec."Zone Description")
                 {
-                    ToolTip = 'Specifies the Zone Description.';
                 }
             }
         }

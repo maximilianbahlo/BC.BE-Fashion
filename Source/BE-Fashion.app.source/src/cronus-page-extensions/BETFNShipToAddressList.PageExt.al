@@ -11,18 +11,15 @@ pageextension 5079216 "BET FN Ship To Address List" extends "Ship-to Address Lis
             field("BET FN Distribution Center"; Rec."BET FN Distribution Center")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Distribution Center.';
             }
             field("BET FN Src Shp To Addr Cust No"; Rec."BET FN Src Shp To Addr Cust No")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Source Ship-to-Address Customer No.';
                 Editable = false;
             }
             field("BET FN Source Ship To Code"; Rec."BET FN Source Ship To Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Source Ship-to Code.';
                 Editable = false;
             }
         }

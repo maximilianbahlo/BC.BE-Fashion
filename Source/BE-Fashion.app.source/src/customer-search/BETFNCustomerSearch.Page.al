@@ -25,7 +25,6 @@ page 5407526 "BET FN Customer Search"
                 Caption = 'General';
                 field("Customer No. Filter"; CustomerSearch_GT."Customer No. Filter")
                 {
-                    ToolTip = 'Specifies the Customer No. Filter.';
                     Caption = 'Customer No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -41,17 +40,14 @@ page 5407526 "BET FN Customer Search"
                 }
                 field("Name Filter"; CustomerSearch_GT."Name Filter")
                 {
-                    ToolTip = 'Specifies the Customer Name Filter.';
                     Caption = 'Customer Name Filter';
                 }
                 field("Address Filter"; CustomerSearch_GT."Address Filter")
                 {
-                    ToolTip = 'Specifies the Customer Address Filter.';
                     Caption = 'Customer Address Filter';
                 }
                 field("Post Code Filter"; CustomerSearch_GT."Post Code Filter")
                 {
-                    ToolTip = 'Specifies the Post Code Filter.';
                     Caption = 'Post Code Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -69,7 +65,6 @@ page 5407526 "BET FN Customer Search"
                 }
                 field("City Filter"; CustomerSearch_GT."City Filter")
                 {
-                    ToolTip = 'Specifies the City Filter.';
                     Caption = 'City Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -87,7 +82,6 @@ page 5407526 "BET FN Customer Search"
                 }
                 field("Country/Region Filter"; CustomerSearch_GT."Country/Region Filter")
                 {
-                    ToolTip = 'Specifies the Country/Region Filter.';
                     Caption = 'Country Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -103,7 +97,6 @@ page 5407526 "BET FN Customer Search"
                 }
                 field("Season Filter"; CustomerSearch_GT."Season Filter")
                 {
-                    ToolTip = 'Specifies the Season Filter.';
                     Caption = 'Season Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -121,7 +114,6 @@ page 5407526 "BET FN Customer Search"
                 }
                 field("Item No. Filter"; CustomerSearch_GT."Item No. Filter")
                 {
-                    ToolTip = 'Specifies the Item No. Filter.';
                     Caption = 'Item No. Filter';
 
                     trigger OnAssistEdit()
@@ -161,36 +153,28 @@ page 5407526 "BET FN Customer Search"
                 ShowCaption = false;
                 field("Customer No."; Rec."Customer No.")
                 {
-                    ToolTip = 'Specifies the Customer No.';
                 }
                 field(Name; Rec.Name)
                 {
-                    ToolTip = 'Specifies the Name.';
                 }
                 field("Name 2"; Rec."Name 2")
                 {
-                    ToolTip = 'Specifies the Name 2.';
                 }
                 field(Address; Rec.Address)
                 {
-                    ToolTip = 'Specifies the Address.';
                 }
                 field("Address 2"; Rec."Address 2")
                 {
-                    ToolTip = 'Specifies the Address 2.';
                     Visible = false;
                 }
                 field("Post Code"; Rec."Post Code")
                 {
-                    ToolTip = 'Specifies the Post Code.';
                 }
                 field(City; Rec.City)
                 {
-                    ToolTip = 'Specifies the City.';
                 }
                 field("Country/Region Code"; Rec."Country/Region Code")
                 {
-                    ToolTip = 'Specifies the Country/Region Code.';
                 }
             }
             group("Search Criteria")

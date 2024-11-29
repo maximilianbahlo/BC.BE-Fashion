@@ -21,7 +21,6 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             field("BET FN Vendor Name"; Rec."BET FN Vendor Name")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Vendor Name.';
             }
         }
 
@@ -30,7 +29,6 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             field("BET FN Item Category Desc"; Rec."BET FN Item Category Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Item Category Description.';
             }
             field("BET FN Country/Region of Origin Code"; Rec."Country/Region of Origin Code")
             {
@@ -55,7 +53,6 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             field("BET FN No Check Unit Cost Nec"; Rec."BET FN No Check Unit Cost Nec")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if a check of the Unit Cost is not necessary.';
             }
         }
 
@@ -69,54 +66,44 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             field("BET FN Model Status"; Rec."BET FN Model Status")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Model Status.';
             }
             field("BET FN Division"; Rec."BET FN Division")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Division.';
             }
             field("BET FN Division Description"; Rec."BET FN Division Description")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Division Description.';
                 Visible = DivisionVisible;
             }
             field("BET FN Main Waregroup"; Rec."BET FN Main Waregroup")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Main Waregroup.';
                 Visible = MainWaregroupVisible;
             }
             field("BET FN Main Waregroup Desc"; Rec."BET FN Main Waregroup Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Main Waregroup Description.';
             }
             field("BET FN Brand"; Rec."BET FN Brand")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Brand.';
             }
             field("BET FN Brand Description"; Rec."BET FN Brand Description")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Brand Description.';
             }
             field("BET FN Collection"; Rec."BET FN Collection")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Collection.';
             }
             field("BET FN Collection Description"; Rec."BET FN Collection Description")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Collection Description.';
             }
             field("BET FN Season"; Rec."BET FN Season")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Season.';
             }
         }
 

@@ -20,11 +20,9 @@ page 5138688 "BET FN Model Procedure Cal"
                 ShowCaption = false;
                 field("Due Date"; Rec."Due Date")
                 {
-                    ToolTip = 'Specifies the Due Date.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Item_LT.Description"; Item_LT.Description)
                 {
@@ -41,30 +39,24 @@ page 5138688 "BET FN Model Procedure Cal"
                 }
                 field("Task Code"; Rec."Task Code")
                 {
-                    ToolTip = 'Specifies the Task Code.';
                     Visible = false;
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the Document No.';
                     Visible = false;
                 }
                 field("Preparation Date"; Rec."Preparation Date")
                 {
-                    ToolTip = 'Specifies the Preparation Date.';
                     Visible = false;
                 }
                 field(Responsibility; Rec.Responsibility)
                 {
-                    ToolTip = 'Specifies the Responsibility.';
                 }
             }
         }

@@ -19,8 +19,6 @@ page 5079328 "BET FN Commission Calculation"
             {
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
-
                     trigger OnAssistEdit()
                     begin
                         Rec.AssistEdit(Rec);
@@ -28,50 +26,40 @@ page 5079328 "BET FN Commission Calculation"
                 }
                 field("Agent No."; Rec."Agent No.")
                 {
-                    ToolTip = 'Specifies the Agent No.';
                     Editable = Editable_G;
                 }
                 field("Agent Name"; Rec."Agent Name")
                 {
-                    ToolTip = 'Specifies the Agent Name.';
                 }
                 field("Personal Accounting"; Rec."Personal Accounting")
                 {
-                    ToolTip = 'Specifies if Personal Accounting.';
                     Editable = false;
                 }
                 field("Currency Code (Agent)"; Rec."Currency Code (Agent)")
                 {
-                    ToolTip = 'Specifies the Currency Code of the Agent.';
                     Editable = Editable_G;
                 }
                 field(Control5079206; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                     Editable = false;
                 }
                 field("Only Paid Documents"; Rec."Only Paid Documents")
                 {
-                    ToolTip = 'Specifies if Only Paid Documents are used.';
                 }
                 field("Payment Status"; Rec."Payment Status")
                 {
-                    ToolTip = 'Specifies the Payment Status.';
                     Editable = false;
                 }
                 field("Applies to Document Type"; Rec."Applies to Document Type")
                 {
-                    ToolTip = 'Specifies the Applies to Document Type.';
                     Editable = false;
                 }
                 field("Applies to Document No."; Rec."Applies to Document No.")
                 {
-                    ToolTip = 'Specifies the Applies to Document No.';
                     Editable = false;
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                     Editable = false;
                     Visible = false;
                     Enabled = false;
@@ -81,7 +69,6 @@ page 5079328 "BET FN Commission Calculation"
                 }
                 field("Created by User"; Rec."Created by User")
                 {
-                    ToolTip = 'Specifies the creating user.';
                     Editable = false;
                     Visible = false;
                     Enabled = false;
@@ -91,12 +78,10 @@ page 5079328 "BET FN Commission Calculation"
                 }
                 field("Calculation Period"; Rec."Calculation Period")
                 {
-                    ToolTip = 'Specifies the Calculation Period.';
                     Editable = false;
                 }
                 field("Calculated Automatically"; Rec."Calculated Automatically")
                 {
-                    ToolTip = 'Specifies if the document was calculated automatically.';
                     Editable = false;
                 }
             }

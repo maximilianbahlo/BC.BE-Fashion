@@ -24,18 +24,15 @@ page 5232582 "BET FN Purchase Order Lines"
                 ShowCaption = false;
                 field(Colour; Rec."BET FN Colour")
                 {
-                    ToolTip = 'Specifies the Colour.';
                     Style = Strong;
                     StyleExpr = ShowAsBold_G;
                 }
                 field("Statistic Colour Code"; Rec."BET FN Statistic Colour Code")
                 {
-                    ToolTip = 'Specifies the Statistic Colour Code.';
                     Visible = false;
                 }
                 field("Colour Description"; Rec."BET FN Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                     Style = Strong;
                     StyleExpr = ShowAsBold_G;
                 }
@@ -65,7 +62,6 @@ page 5232582 "BET FN Purchase Order Lines"
                 }
                 field(Brand; Rec."BET FN Brand")
                 {
-                    ToolTip = 'Specifies the Brand.';
                 }
                 field(Description; Rec.Description)
                 {
@@ -80,11 +76,9 @@ page 5232582 "BET FN Purchase Order Lines"
                 }
                 field("Size Run"; Rec."BET FN Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec."BET FN Size")
                 {
-                    ToolTip = 'Specifies the Size.';
                     Style = Strong;
                     StyleExpr = ShowAsBold_G = false;
                 }

@@ -22,7 +22,7 @@ table 5079251 "BET FN Price Mgt Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -37,7 +37,7 @@ table 5079251 "BET FN Price Mgt Header"
         field(2; "Reduction Date"; Date)
         {
             Caption = 'Reduction Date';
-
+            ToolTip = 'Specifies the Reduction Date.';
             trigger OnValidate()
             var
                 PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
@@ -74,6 +74,7 @@ table 5079251 "BET FN Price Mgt Header"
         field(5; Description; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description';
         }
         field(10; "Expected Reduction Amount"; Decimal)
         {
@@ -82,6 +83,7 @@ table 5079251 "BET FN Price Mgt Header"
             Caption = 'Expected Reduction Amount';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Expected Reduction Amount.';
         }
         field(11; "Reduction Amount"; Decimal)
         {
@@ -98,6 +100,7 @@ table 5079251 "BET FN Price Mgt Header"
             Caption = 'Inventory Sales Value';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Expected Inventory Sales Value.';
         }
         field(13; "Inventory Sales Value"; Decimal)
         {
@@ -112,6 +115,7 @@ table 5079251 "BET FN Price Mgt Header"
             Caption = 'Status';
             OptionCaption = 'Open,Processed,Released';
             OptionMembers = Open,Processed,Released;
+            ToolTip = 'Specifies the Status.';
         }
         field(15; "Created by User"; Code[50])
         {
@@ -119,6 +123,7 @@ table 5079251 "BET FN Price Mgt Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the creating user.';
         }
         field(16; "Creation Date"; Date)
         {
@@ -126,6 +131,7 @@ table 5079251 "BET FN Price Mgt Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Creation Date.';
         }
         field(17; "Default Reduction %"; Decimal)
         {
@@ -142,7 +148,7 @@ table 5079251 "BET FN Price Mgt Header"
         field(18; "Use Rounded Prices"; Boolean)
         {
             Caption = 'Use Rounded Prices';
-
+            ToolTip = 'Specifies if rounded prices should be used.';
             trigger OnValidate()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -175,7 +181,7 @@ table 5079251 "BET FN Price Mgt Header"
             Caption = 'Customer Price Group';
             Description = 'beterna TK 14.09.2017 Default Customer Price Group -> Customer Price Group';
             TableRelation = "Customer Price Group";
-
+            ToolTip = 'Specifies the Customer Price Group.';
             trigger OnValidate()
             var
                 PriceManagementLine_LT: Record "BET FN Price Mgt Line";
@@ -211,6 +217,7 @@ table 5079251 "BET FN Price Mgt Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Price Correction';
+            ToolTip = 'Specifies the Price Correction';
             trigger OnValidate()
             begin
                 TestField(Status, Status::Open);
@@ -223,6 +230,7 @@ table 5079251 "BET FN Price Mgt Header"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Expected Quantity.';
         }
         field(5407700; "Source Type"; Integer)
         {
@@ -248,7 +256,7 @@ table 5079251 "BET FN Price Mgt Header"
         {
             Caption = 'Rounded Price Code';
             TableRelation = "BET FN Rounded Prices Header".Code;
-
+            ToolTip = 'Specifies the Rounded Price Code.';
             trigger OnValidate()
             var
                 PriceManagementLine_LT: Record "BET FN Price Mgt Line";

@@ -15,20 +15,24 @@ table 5138701 "BET FN Accessory"
         {
             Caption = 'Code';
             NotBlank = true;
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "Description 2"; Text[50])
         {
             Caption = 'Description 2';
+            ToolTip = 'Specifies the Description 2.';
         }
         field(4; Producer; Code[20])
         {
             Caption = 'Producer';
             TableRelation = Vendor;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Producer.';
         }
         field(5; "Producer Name"; Text[100])
         {
@@ -36,20 +40,24 @@ table 5138701 "BET FN Accessory"
             Caption = 'Producer Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Producer Name.';
         }
         field(7; Class; Code[10])
         {
             Caption = 'Class';
             TableRelation = "BET FN Accessory Class";
+            ToolTip = 'Specifies the Class.';
         }
         field(8; "Producer Comment"; Text[30])
         {
             Caption = 'Producer Comment';
+            ToolTip = 'Specifies the Producer Comment.';
         }
         field(9; Season; Code[10])
         {
             Caption = 'Season Code';
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Season.';
         }
         field(13; "Nos. Description Lines"; Integer)
         {
@@ -58,6 +66,7 @@ table 5138701 "BET FN Accessory"
             Caption = 'Nos. Description Lines';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Nos. Description Lines.';
         }
     }
 

@@ -45,17 +45,14 @@ page 5079283 "BET FN ID No Reserv Entrs"
                 }
                 field(Colour; Rec."BET FN Colour")
                 {
-                    ToolTip = 'Specifies the Colour.';
                     Editable = false;
                 }
                 field("Size Run"; Rec."BET FN Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                     Editable = false;
                 }
                 field(Size; Rec."BET FN Size")
                 {
-                    ToolTip = 'Specifies the Size.';
                     Editable = false;
                 }
                 field("Serial No."; Rec."Serial No.")
@@ -93,7 +90,6 @@ page 5079283 "BET FN ID No Reserv Entrs"
                 }
                 field(Printed; Rec."BET FN Printed")
                 {
-                    ToolTip = 'Specifies the entry was printed.';
                 }
                 field(Description; Rec.Description)
                 {

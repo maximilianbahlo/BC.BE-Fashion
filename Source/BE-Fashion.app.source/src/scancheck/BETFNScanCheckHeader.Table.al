@@ -14,36 +14,43 @@ table 5407678 "BET FN Scan Check Header"
         field(1; "Document No."; Code[20])
         {
             Caption = 'Document No.';
+            ToolTip = 'Specifies the value of the Document No. field.';
         }
         field(10; "Source Type"; Integer)
         {
             Caption = 'Source Type';
+            ToolTip = 'Specifies the value of the Source Type field.';
         }
         field(11; "Source Subtype"; Option)
         {
             Caption = 'Source Subtype';
             OptionCaption = '0,1,2,3,4,5,6,7,8,9,10';
             OptionMembers = "0","1","2","3","4","5","6","7","8","9","10";
+            ToolTip = 'Specifies the value of the Source Subtype field.';
         }
         field(12; "Source No."; Code[20])
         {
             Caption = 'Source No.';
+            ToolTip = 'Specifies the value of the Source No. field.';
         }
         field(13; "Source Batch Name"; Code[10])
         {
             Caption = 'Source Batch Name';
+            ToolTip = 'Specifies the value of the Source Batch Name field.';
         }
         field(15; "Document Location Code"; Code[10])
         {
             Caption = 'Document Location Code';
             Description = 'aus Beleg';
             TableRelation = Location;
+            ToolTip = 'Specifies the value of the Document Location Code field.';
         }
         field(16; "New Document Location Code"; Code[10])
         {
             Caption = 'New Document Location Code';
             Description = 'aus Beleg';
             TableRelation = Location;
+            ToolTip = 'Specifies the value of the New Document Location Code field.';
         }
         field(17; "Store Location Code"; Code[10])
         {
@@ -62,14 +69,17 @@ table 5407678 "BET FN Scan Check Header"
         field(20; "Creation Date"; DateTime)
         {
             Caption = 'Creation Date';
+            ToolTip = 'Specifies the value of the Creation Date field.';
         }
         field(21; "Creation User"; Code[50])
         {
             Caption = 'Creation User';
+            ToolTip = 'Specifies the value of the Creation User field.';
         }
         field(22; "Add new Lines allowed"; Boolean)
         {
             Caption = 'Add new Lines allowed';
+            ToolTip = 'Specifies the value of the Add new Lines allowed field.';
         }
         field(23; "Only Qty. Recorded avail."; Boolean)
         {
@@ -86,7 +96,7 @@ table 5407678 "BET FN Scan Check Header"
         field(30; "Scan Finished"; Boolean)
         {
             Caption = 'Finished';
-
+            ToolTip = 'Specifies the value of the Finished field.';
             trigger OnValidate()
             begin
 
@@ -102,18 +112,22 @@ table 5407678 "BET FN Scan Check Header"
         field(31; "Scan Finished Date"; DateTime)
         {
             Caption = 'Finished Date';
+            ToolTip = 'Specifies the value of the Finished Date field.';
         }
         field(32; "Scan Finished User"; Code[50])
         {
             Caption = 'Finished User';
+            ToolTip = 'Specifies the value of the Finished User field.';
         }
         field(40; "Approval needed"; Boolean)
         {
             Caption = 'Approval needed';
+            ToolTip = 'Specifies the value of the Approval needed field.';
         }
         field(41; "Document is approved"; Boolean)
         {
             Caption = 'Document is approved';
+            ToolTip = 'Specifies the value of the Document is approved field.';
         }
         field(42; "Approval User"; Code[50])
         {
@@ -126,14 +140,17 @@ table 5407678 "BET FN Scan Check Header"
         field(44; "Approval Reason"; Text[100])
         {
             Caption = 'Approval Reason';
+            ToolTip = 'Specifies the value of the Approval Reason field.';
         }
         field(50; "Document Posted"; Boolean)
         {
             Caption = 'Beleg verarbeitet';
+            ToolTip = 'Specifies the value of the Document Posted field.';
         }
         field(60; "Scan Field"; Text[50])
         {
             Caption = 'Scannen';
+            ToolTip = 'Specifies the value of the Scan Field field.';
         }
         field(100; "No. of Difference Lines"; Integer)
         {
@@ -143,6 +160,7 @@ table 5407678 "BET FN Scan Check Header"
             Caption = 'No. of Difference Lines';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the No. of Difference Lines field.';
         }
         field(101; "Qty. Expected"; Decimal)
         {
@@ -152,6 +170,7 @@ table 5407678 "BET FN Scan Check Header"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Qty. Expected field.';
         }
         field(102; "Qty. Recorded"; Decimal)
         {
@@ -161,6 +180,7 @@ table 5407678 "BET FN Scan Check Header"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Qty. Recorded field.';
         }
         field(103; "Qty. Difference"; Decimal)
         {
@@ -170,6 +190,7 @@ table 5407678 "BET FN Scan Check Header"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Qty. Difference field.';
         }
         field(110; "Document Location Name"; Text[100])
         {
@@ -204,14 +225,17 @@ table 5407678 "BET FN Scan Check Header"
         field(113; "Vendor Shipment No."; Code[35]) // Warehouse Receipt
         {
             Caption = 'Vendor Shipment No.';
+            ToolTip = 'Specifies the Vendor Shipment No.';
         }
         field(115; "Vendor Cr. Memo No."; Code[35]) // Purchase Return Order
         {
             Caption = 'Vendor Cr. Memo No.';
+            ToolTip = 'Specifies the Vendor Cr. Memo No.';
         }
         field(116; "Scan Check Process Type"; Enum "BET FN Scan Check Process Type")
         {
             Caption = 'Scan Check Process Type';
+            ToolTip = 'Specifies in what scan check process type the current scan check is.';
         }
     }
 

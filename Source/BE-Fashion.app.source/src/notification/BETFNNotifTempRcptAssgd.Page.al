@@ -18,11 +18,9 @@ page 5407545 "BET FN Notif Temp Rcpt Assgd"
             {
                 field("User ID"; Rec."User ID")
                 {
-                    ToolTip = 'Specifies the User ID.';
                 }
                 field("Receiver Type"; Rec."Receiver Type")
                 {
-                    ToolTip = 'Specifies the Receiver Type.';
                 }
             }
         }

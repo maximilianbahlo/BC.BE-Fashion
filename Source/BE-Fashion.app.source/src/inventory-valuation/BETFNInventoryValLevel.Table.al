@@ -15,16 +15,19 @@ table 5594082 "BET FN Inventory Val. Level"
         {
             Caption = 'Level';
             MinValue = 0;
+            ToolTip = 'Specifies the Level.';
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "Depreciation Pctg"; Decimal)
         {
             Caption = 'Depreciation %';
             MaxValue = 100;
             MinValue = 0;
+            ToolTip = 'Specifies the Depreciation %.';
         }
     }
 

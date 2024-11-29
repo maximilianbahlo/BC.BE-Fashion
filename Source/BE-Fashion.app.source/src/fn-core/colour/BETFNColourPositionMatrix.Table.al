@@ -24,7 +24,7 @@ table 5138672 "BET FN Colour Position Matrix"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
                 ColAssi_LT: Record "BET FN Colours Assigned";
@@ -44,12 +44,14 @@ table 5138672 "BET FN Colour Position Matrix"
         field(3; Text; Text[120])
         {
             Caption = 'Text';
+            ToolTip = 'Specifies the Text.';
         }
         field(4; "Line Type"; Option)
         {
             Caption = 'Line Type';
             OptionCaption = 'Colour,Code,Text,Position';
             OptionMembers = Colour,"Code",Text,Position;
+            ToolTip = 'Specifies the Line Type.';
         }
         field(5; "Line No."; Integer)
         {
@@ -58,42 +60,52 @@ table 5138672 "BET FN Colour Position Matrix"
         field(11; "1."; Text[250])
         {
             Caption = '1.';
+            ToolTip = 'Specifies the 1.';
         }
         field(12; "2."; Text[250])
         {
             Caption = '2.';
+            ToolTip = 'Specifies the 2.';
         }
         field(13; "3."; Text[250])
         {
             Caption = '3.';
+            ToolTip = 'Specifies the 3.';
         }
         field(14; "4."; Text[250])
         {
             Caption = '4.';
+            ToolTip = 'Specifies the 4.';
         }
         field(15; "5."; Text[250])
         {
             Caption = '5.';
+            ToolTip = 'Specifies the 5.';
         }
         field(16; "6."; Text[250])
         {
             Caption = '6.';
+            ToolTip = 'Specifies the 6.';
         }
         field(17; "7."; Text[250])
         {
             Caption = '7.';
+            ToolTip = 'Specifies the 7.';
         }
         field(18; "8."; Text[250])
         {
             Caption = '8.';
+            ToolTip = 'Specifies the 8.';
         }
         field(19; "9."; Text[250])
         {
             Caption = '9.';
+            ToolTip = 'Specifies the 9.';
         }
         field(20; "10."; Text[250])
         {
             Caption = '10.';
+            ToolTip = 'Specifies the 10.';
         }
         field(30; "No. of Textlines"; Integer)
         {
@@ -105,6 +117,7 @@ table 5138672 "BET FN Colour Position Matrix"
             Caption = 'No. of Textlines';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Textlines.';
         }
     }
 

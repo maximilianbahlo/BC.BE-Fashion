@@ -20,13 +20,11 @@ page 5232653 "BET FN BE Warehouse Activities"
                 Caption = 'Orders & Advices';
                 field("Purchase Orders"; Rec."Purchase Orders")
                 {
-                    ToolTip = 'Specifies the value of the Purchase Orders field.';
                     ApplicationArea = All;
                     DrillDownPageId = "Purchase Order List";
                 }
                 field(Advices; Rec.Advices)
                 {
-                    ToolTip = 'Specifies the value of the Advices field.';
                     ApplicationArea = All;
                 }
             }
@@ -35,7 +33,6 @@ page 5232653 "BET FN BE Warehouse Activities"
                 Caption = 'Warehouse Receipt';
                 field("Whse. Receipt Documents"; Rec."Whse. Receipt Documents")
                 {
-                    ToolTip = 'Specifies the value of the Whse. Receipt Documents field.';
                     ApplicationArea = All;
                     DrillDownPageId = "Warehouse Receipts";
                 }
@@ -45,7 +42,6 @@ page 5232653 "BET FN BE Warehouse Activities"
                 Caption = 'Warehouse Shipment';
                 field("Whse. Shipments Documents"; Rec."Whse. Shipments Documents")
                 {
-                    ToolTip = 'Specifies the value of the Whse. Shipments Documents field.';
                     ApplicationArea = All;
                     DrillDownPageId = "Warehouse Shipment List";
                 }
@@ -55,19 +51,16 @@ page 5232653 "BET FN BE Warehouse Activities"
                 Caption = 'Transfers';
                 field("From Transfer Orders"; Rec."From Transfer Orders")
                 {
-                    ToolTip = 'Specifies the value of the Transfer Orders field.';
                     ApplicationArea = All;
                     DrillDownPageId = "Transfer Orders";
                 }
                 field("To Transfer Orders"; Rec."To Transfer Orders")
                 {
-                    ToolTip = 'Specifies the value of the Transfer Orders field.';
                     ApplicationArea = All;
                     DrillDownPageId = "Transfer Orders";
                 }
                 field("Whse. Activities"; Rec."Whse. Activities")
                 {
-                    ToolTip = 'Specifies the value of the Whse. Activities field.';
                     ApplicationArea = All;
                     DrillDownPageId = "Warehouse Movements";
                 }

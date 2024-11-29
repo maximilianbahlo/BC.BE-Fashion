@@ -25,102 +25,78 @@ page 5232589 "BET FN Stock Value Entries"
             {
                 field("Entry No."; Rec."Entry No.")
                 {
-                    ToolTip = 'Specifies the Entry No.';
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
-                    ToolTip = 'Specifies the Posting Date.';
                 }
                 field("Item Ledger Entry Type"; Rec."Item Ledger Entry Type")
                 {
-                    ToolTip = 'Specifies the Item Ledger Entry Type.';
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the Document No.';
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field("EAN-Code"; Rec."EAN-Code")
                 {
-                    ToolTip = 'Specifies the EAN Code.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ToolTip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Equation Location Code"; Rec."Equation Location Code")
                 {
-                    ToolTip = 'Specifies the Equation Location Code.';
                     Visible = false;
                 }
                 field("Valued Quantity"; Rec."Valued Quantity")
                 {
-                    ToolTip = 'Specifies the Valued Quantity.';
                 }
                 field("Valuation Price"; Rec."Valuation Price")
                 {
-                    ToolTip = 'Specifies the Valuation Price.';
                 }
                 field("Sales Stock Value"; Rec."Sales Stock Value")
                 {
-                    ToolTip = 'Specifies the Sales Stock Value.';
                 }
                 field("Reduction Quantity"; Rec."Reduction Quantity")
                 {
-                    ToolTip = 'Specifies the Reduction Quantity.';
                     DecimalPlaces = 0 : 5;
                 }
                 field("Reduction (Expected)"; Rec."Reduction (Expected)")
                 {
-                    ToolTip = 'Specifies the expected Reduction.';
                 }
                 field("Reduction (Actual)"; Rec."Reduction (Actual)")
                 {
-                    ToolTip = 'Specifies the actual Reduction.';
                 }
                 field("Item Ledger Entry No."; Rec."Item Ledger Entry No.")
                 {
-                    ToolTip = 'Specifies the Item Ledger Entry No.';
                 }
                 field("Stock Value Entry Type"; Rec."Stock Value Entry Type")
                 {
-                    ToolTip = 'Specifies the Stock Value Entry Type.';
                 }
                 field(Expected; Rec.Expected)
                 {
-                    ToolTip = 'Specifies if the entry is expected.';
                 }
                 field(Positive; Rec.Positive)
                 {
-                    ToolTip = 'Specifies if the entry is positive.';
                 }
                 field(Adjustment; Rec.Adjustment)
                 {
-                    ToolTip = 'Specifies if the entry is an adjustment.';
                 }
                 field(PriceCorrection; Rec."Price Correction")
                 {
-                    ToolTip = 'Specifies if entry have price correction.';
                 }
             }
         }

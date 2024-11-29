@@ -21,23 +21,18 @@ page 5407861 "BET FN External Links"
             {
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Type; Rec.Type)
                 {
-                    ToolTip = 'Specifies the Type.';
                 }
                 field(Path1; Rec.Path1)
                 {
-                    ToolTip = 'Specifies the Path1.';
                 }
                 field(Path2; Rec.Path2)
                 {
-                    ToolTip = 'Specifies the Path2.';
                 }
                 field(Path3; Rec.Path3)
                 {
-                    ToolTip = 'Specifies the Path3.';
                 }
             }
         }

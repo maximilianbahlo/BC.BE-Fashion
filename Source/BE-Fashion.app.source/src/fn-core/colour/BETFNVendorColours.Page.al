@@ -22,15 +22,12 @@ page 5079214 "BET FN Vendor Colours"
                 // ShowCaption = false;
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Colour Code"; Rec."Vendor Colour Code")
                 {
-                    ToolTip = 'Specifies the Vendor Colour Code.';
                 }
                 field("Vendor Colour Description"; Rec."Vendor Colour Description")
                 {
-                    ToolTip = 'Specifies the Vendor Colour Description.';
                     Visible = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#26370 Pending removal - field will be replaced by new field Vendor Colour Description 2';
@@ -38,20 +35,16 @@ page 5079214 "BET FN Vendor Colours"
                 }
                 field("Vendor Colour Description 2"; Rec."Vendor Colour Description 2")
                 {
-                    ToolTip = 'Specifies the Vendor Colour Description.';
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ToolTip = 'Specifies the Colour Code.';
                 }
                 field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
-                    ToolTip = 'Specifies the Statistic Colour Code.';
                     Visible = (not UseVendorColourInternal_G);
                 }
                 field("Edit Statistic Colour Code"; Rec."Edit Statistic Colour Code")
                 {
-                    ToolTip = 'Specifies the Edit Statistic Colour Code.';
                     Visible = UseVendorColourInternal_G;
 
                     trigger OnValidate()
@@ -61,7 +54,6 @@ page 5079214 "BET FN Vendor Colours"
                 }
                 field("Statistic Colour Description"; Rec."Statistic Colour Description")
                 {
-                    ToolTip = 'Specifies the Statistic Colour Description.';
                     Visible = UseVendorColourInternal_G;
                 }
             }

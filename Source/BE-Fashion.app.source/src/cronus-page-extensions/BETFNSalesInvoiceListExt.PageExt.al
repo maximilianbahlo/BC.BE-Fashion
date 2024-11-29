@@ -11,7 +11,6 @@ pageextension 5407898 "BET FN Sales Invoice List Ext" extends "Sales Invoice Lis
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Payment Terms Description.';
             }
         }
 
@@ -20,7 +19,6 @@ pageextension 5407898 "BET FN Sales Invoice List Ext" extends "Sales Invoice Lis
             field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Shipment Method Description.';
             }
         }
 
@@ -34,7 +32,6 @@ pageextension 5407898 "BET FN Sales Invoice List Ext" extends "Sales Invoice Lis
             field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Payment Method Description.';
             }
         }
 
@@ -48,7 +45,6 @@ pageextension 5407898 "BET FN Sales Invoice List Ext" extends "Sales Invoice Lis
             field("BET FN Order Quantity"; Rec."BET FN Order Quantity")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Order Quantity.';
             }
         }
 
@@ -68,12 +64,10 @@ pageextension 5407898 "BET FN Sales Invoice List Ext" extends "Sales Invoice Lis
             field("BET FN Outstanding Order Qty"; Rec."BET FN Outstanding Order Qty")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Outstanding Order Quantity.';
             }
             field("BET FN Net Outstanding Ord Amt"; Rec."BET FN Net Outstanding Ord Amt")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Net Outstanding Order Amount.';
                 BlankZero = true;
             }
         }

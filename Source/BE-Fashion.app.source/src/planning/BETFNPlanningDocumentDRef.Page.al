@@ -21,24 +21,19 @@ page 5138642 "BET FN Planning Document D Ref"
                 ShowCaption = false;
                 field("Planning Document No."; Rec."Planning Document No.")
                 {
-                    ToolTip = 'Specifies the Planning Document No.';
                     Editable = false;
                 }
                 field(Date; Rec.Date)
                 {
-                    ToolTip = 'Specifies the Date.';
                     Editable = false;
                 }
                 field("Reference Date"; Rec."Reference Date")
                 {
-                    ToolTip = 'Specifies the Reference Date.';
                     Editable = false;
                 }
 #pragma warning disable AL0432
                 field(Weight; Rec.Weight)
                 {
-                    ToolTip = 'Specifies the Weight.';
-
                     trigger OnValidate()
                     begin
                         CurrPage.Update();
@@ -48,7 +43,6 @@ page 5138642 "BET FN Planning Document D Ref"
 #pragma warning disable AL0432
                 field(Percentage; Rec.Percentage)
                 {
-                    ToolTip = 'Specifies the Percentage.';
                     Editable = false;
 
                     trigger OnValidate()

@@ -18,6 +18,7 @@ table 5407732 "BET FN Campaign Location Sched"
             Editable = false;
             NotBlank = true;
             TableRelation = Campaign;
+            ToolTip = 'Specifies the Campaign No.';
         }
         field(2; "Location Code"; Code[10])
         {
@@ -25,12 +26,13 @@ table 5407732 "BET FN Campaign Location Sched"
             NotBlank = true;
             TableRelation = Location where("Use As In-Transit" = const(false),
                                             "BET FN Shop" = const(true));
+            ToolTip = 'Specifies the Location Code.';
         }
         field(3; "Starting Date"; Date)
         {
             Caption = 'Starting Date';
             NotBlank = true;
-
+            ToolTip = 'Specifies the Starting Date.';
             trigger OnValidate()
             var
                 Campaign_LT: Record Campaign;
@@ -54,7 +56,7 @@ table 5407732 "BET FN Campaign Location Sched"
         {
             Caption = 'Ending Date';
             NotBlank = true;
-
+            ToolTip = 'Specifies the Ending Date.';
             trigger OnValidate()
             var
                 Campaign_LT: Record Campaign;
@@ -77,6 +79,7 @@ table 5407732 "BET FN Campaign Location Sched"
         field(5; Description; Text[50])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(10; "Location Name"; Text[100])
         {
@@ -85,6 +88,7 @@ table 5407732 "BET FN Campaign Location Sched"
             Caption = 'Location Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Location Name.';
         }
         field(11; "Campaign Description"; Text[100])
         {
@@ -93,6 +97,7 @@ table 5407732 "BET FN Campaign Location Sched"
             Caption = 'Campaign Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Campaign Description.';
         }
         field(102; Status; Option)
         {
@@ -104,7 +109,7 @@ table 5407732 "BET FN Campaign Location Sched"
         field(103; Canceled; Boolean)
         {
             Caption = 'Canceled';
-
+            ToolTip = 'Specifies if document is canceled.';
             trigger OnValidate()
             begin
                 TestStatusOpen();

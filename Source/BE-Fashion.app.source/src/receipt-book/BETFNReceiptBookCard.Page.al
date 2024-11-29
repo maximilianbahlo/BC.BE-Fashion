@@ -21,8 +21,6 @@ page 5079393 "BET FN Receipt Book Card"
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
-
                     trigger OnAssistEdit()
                     begin
                         if Rec.AssistEdit(xRec) then
@@ -31,81 +29,62 @@ page 5079393 "BET FN Receipt Book Card"
                 }
                 field("Receipt Date"; Rec."Receipt Date")
                 {
-                    ToolTip = 'Specifies the Receipt Date.';
                 }
                 field("Vendor/Customer"; Rec."Vendor/Customer")
                 {
-                    ToolTip = 'Specifies the Vendor/Customer.';
                 }
                 field("Vendor/Customer No."; Rec."Vendor/Customer No.")
                 {
-                    ToolTip = 'Specifies the Vendor/Customer No.';
                 }
                 field(Name; Rec.Name)
                 {
-                    ToolTip = 'Specifies the Name.';
                     Editable = false;
                 }
                 field("Source Document"; Rec."Source Document")
                 {
-                    ToolTip = 'Specifies the Source Document.';
                 }
                 field("Source Document No."; Rec."Source Document No.")
                 {
-                    ToolTip = 'Specifies the Source Document No.';
                 }
                 field("Shipping Agent Code"; Rec."Shipping Agent Code")
                 {
-                    ToolTip = 'Specifies the Shipping Agent Code.';
                 }
                 field(LocationCode; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Units Of Measure"; Rec."Units Of Measure")
                 {
-                    ToolTip = 'Specifies the Units Of Measure.';
                 }
                 field("Qty. Units Of Measure"; Rec."Qty. Units Of Measure")
                 {
-                    ToolTip = 'Specifies the Quantity Units Of Measure.';
                 }
                 field("Hang/Lie Goods"; Rec."Hang/Lie Goods")
                 {
-                    ToolTip = 'Specifies the Hang/Lie Goods.';
                 }
                 field(Costs; Rec.Costs)
                 {
-                    ToolTip = 'Specifies the Costs.';
                 }
                 field("Package Nos."; Rec."Package Nos.")
                 {
-                    ToolTip = 'Specifies the Package number-series.';
                 }
                 field(Comment; Rec.Comment)
                 {
-                    ToolTip = 'Specifies the Comment.';
                 }
                 field(Time; Rec.Time)
                 {
                     Caption = 'Time';
-                    ToolTip = 'Specifies the Time.';
                 }
                 field("User ID"; Rec."User ID")
                 {
-                    ToolTip = 'Specifies the User ID.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                 }
                 field("Receipt Qty."; Rec."Receipt Qty.")
                 {
-                    ToolTip = 'Specifies the Receipt Qty.';
                 }
                 field("End Date"; Rec."End Date")
                 {
-                    ToolTip = 'Specifies the End Date.';
                 }
             }
             group(Comments)
@@ -113,15 +92,12 @@ page 5079393 "BET FN Receipt Book Card"
                 Caption = 'Comments';
                 field("Purchaser Code"; Rec."Purchaser Code")
                 {
-                    ToolTip = 'Specifies the Purchaser Code.';
                 }
                 field("<Comment_>"; Rec.Comment)
                 {
-                    ToolTip = 'Specifies the Comment.';
                 }
                 field("<Package Nos._>"; Rec."Package Nos.")
                 {
-                    ToolTip = 'Specifies the Package number-series.';
                 }
             }
         }

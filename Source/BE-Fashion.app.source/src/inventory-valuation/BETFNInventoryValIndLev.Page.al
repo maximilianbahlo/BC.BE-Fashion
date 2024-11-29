@@ -20,27 +20,21 @@ page 5594086 "BET FN Inventory Val. Ind. Lev"
             {
                 field(ReferenceType; Rec."Reference Type")
                 {
-                    ToolTip = 'Specifies the Reference Type.';
                 }
                 field(SourceNo1; Rec."Source No. 1")
                 {
-                    ToolTip = 'Specifies the Source No. 1.';
                 }
                 field(SourceNo2; Rec."Source No. 2")
                 {
-                    ToolTip = 'Specifies the Source No. 2.';
                 }
                 field(Level; Rec.Level)
                 {
-                    ToolTip = 'Specifies the Level.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Depreciation; Rec."Depreciation Pctg")
                 {
-                    ToolTip = 'Specifies the Depreciation %.';
                 }
             }
         }

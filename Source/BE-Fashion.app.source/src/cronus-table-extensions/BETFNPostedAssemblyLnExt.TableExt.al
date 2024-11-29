@@ -14,6 +14,7 @@ tableextension 5407874 "BET FN Posted Assembly Ln Ext" extends "Posted Assembly 
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(5079201; "BET FN Colour Description"; Text[50])
         {
@@ -23,18 +24,21 @@ tableextension 5407874 "BET FN Posted Assembly Ln Ext" extends "Posted Assembly 
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(5079202; "BET FN Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(5079203; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(5079204; "BET FN EAN Code"; Code[20])
         {
@@ -45,11 +49,13 @@ tableextension 5407874 "BET FN Posted Assembly Ln Ext" extends "Posted Assembly 
                                             "Size Run" = field("BET FN Size Run"),
                                             Size = field("BET FN Size"));
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the EAN Code.';
         }
         field(5079205; "BET FN Item No 2"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'No. 2';
+            ToolTip = 'Specifies the Item No. 2.';
         }
     }
 

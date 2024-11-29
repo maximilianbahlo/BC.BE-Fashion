@@ -223,7 +223,6 @@ page 5079307 "BET FN Whole Sale Availability"
                     field("Item No."; Rec."Item No.")
                     {
                         Caption = 'Item No.';
-                        ToolTip = 'Specifies the Item No.';
                     }
                     field("Item Description"; Rec."Item Description")
                     {
@@ -233,17 +232,14 @@ page 5079307 "BET FN Whole Sale Availability"
                     field("Colour Code"; Rec."Colour Code")
                     {
                         Caption = 'Colour Code';
-                        ToolTip = 'Specifies the Colour Code.';
                     }
                     field("Colour Description"; Rec."Colour Description")
                     {
                         Caption = 'Colour Description';
-                        ToolTip = 'Specifies the Colour Description.';
                     }
                     field("Statistic Colour Code"; Rec."Statistic Colour Code")
                     {
                         Caption = 'Statistic Colour Code';
-                        ToolTip = 'Specifies the Statistic Colour Code.';
                     }
                 }
             }

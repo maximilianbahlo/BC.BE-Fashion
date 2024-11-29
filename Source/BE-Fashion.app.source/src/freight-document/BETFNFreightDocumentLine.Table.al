@@ -14,10 +14,12 @@ table 5079333 "BET FN Freight Document Line"
         field(1; "Document No."; Code[20])
         {
             Caption = 'Document No.';
+            ToolTip = 'Specifies the Document No.';
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            ToolTip = 'Specifies the Line No.';
         }
         field(5; Type; Option)
         {
@@ -25,24 +27,28 @@ table 5079333 "BET FN Freight Document Line"
             Caption = 'Typ';
             OptionCaption = ' ,Package,Posted Package,Warehouse,Posted Warehouse';
             OptionMembers = " ",Package,"Posted Package",Warehouse,"Posted Warehouse";
+            ToolTip = 'Specifies the Type.';
         }
         field(6; "Source Type"; Integer)
         {
 
             Caption = 'Source Type';
             Editable = false;
+            ToolTip = 'Specifies the Source Type.';
         }
         field(7; "Source Subtype"; Integer)
         {
 
             Caption = 'Source Subtype';
             Editable = false;
+            ToolTip = 'Specifies the Source Subtype.';
         }
         field(8; "Source No."; Code[20])
         {
 
             Caption = 'Source No.';
             Editable = false;
+            ToolTip = 'Specifies the Source No.';
         }
         field(9; "Source Type Name"; Text[249])
         {
@@ -52,17 +58,20 @@ table 5079333 "BET FN Freight Document Line"
             Caption = 'Source Type Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Source Type Name.';
         }
         field(10; Weight; Decimal)
         {
 
             Caption = 'Weight';
+            ToolTip = 'Specifies the Weight.';
         }
         field(11; "Destination No."; Code[20])
         {
 
             Caption = 'Destination No.';
             Editable = false;
+            ToolTip = 'Specifies the Destination No.';
         }
         field(12; "Destination Name"; Text[100])
         {
@@ -71,6 +80,7 @@ table 5079333 "BET FN Freight Document Line"
             Caption = 'Destination Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Destination Name.';
         }
         field(13; Quantity; Decimal)
         {
@@ -79,16 +89,19 @@ table 5079333 "BET FN Freight Document Line"
             Caption = 'Quantity';
             DecimalPlaces = 0 : 2;
             Editable = false;
+            ToolTip = 'Specifies the Quantity.';
         }
         field(20; "Shipment Date"; Date)
         {
 
             Caption = 'Shipment Date';
+            ToolTip = 'Specifies the Shipment Date.';
         }
         field(21; "Logistic Document"; Code[20])
         {
 
             Caption = 'Logistic Document';
+            ToolTip = 'Specifies the Logistic Document.';
         }
     }
 

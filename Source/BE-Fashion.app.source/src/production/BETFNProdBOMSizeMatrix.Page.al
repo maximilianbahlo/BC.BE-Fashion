@@ -57,17 +57,14 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 ShowCaption = false;
                 field("Ingredient No."; Rec."Ingredient No.")
                 {
-                    ToolTip = 'Specifies the value of the Ingredient No. field.';
                     Editable = false;
                 }
                 field("Ingredient No. 2"; Rec."Ingredient No. 2")
                 {
-                    ToolTip = 'Specifies the value of the Ingredient No. 2 field.';
                     Editable = false;
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ToolTip = 'Specifies the value of the Item Description field.';
                     AssistEdit = false;
                     Caption = 'Ingredient Description';
                     DrillDown = false;
@@ -75,17 +72,14 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Ingredient Size Run"; Rec."Ingredient Size Run")
                 {
-                    ToolTip = 'Specifies the value of the Ingredient Size Run field.';
                     Editable = false;
                 }
                 field("Ingredient Unit of Measure"; Rec."Ingredient Unit of Measure")
                 {
-                    ToolTip = 'Specifies the value of the Ingredient Unit of Measure field.';
                     Editable = false;
                 }
                 field("Line Type"; Rec."Line Type")
                 {
-                    ToolTip = 'Specifies the value of the Line Type field.';
                     Editable = false;
                     Visible = false;
                 }

@@ -47,12 +47,14 @@ tableextension 5232700 "BET FN Sales Line Archive Ext" extends "Sales Line Archi
             else
             if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN Size Runs Total";
+            ToolTip = 'Specifies the Size Run.';
         }
         field(5079207; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(5079214; "BET FN Statistic Colour Code"; Code[10])
         {
@@ -69,6 +71,7 @@ tableextension 5232700 "BET FN Sales Line Archive Ext" extends "Sales Line Archi
             else
             if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN Colour";
+            ToolTip = 'Specifies the Colour.';
         }
         field(5079217; "BET FN Lot Code"; Code[10])
         {
@@ -439,6 +442,7 @@ tableextension 5232700 "BET FN Sales Line Archive Ext" extends "Sales Line Archi
             DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Editable = false;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(5079403; "BET FN Latest Shipment Date"; Date)
         {

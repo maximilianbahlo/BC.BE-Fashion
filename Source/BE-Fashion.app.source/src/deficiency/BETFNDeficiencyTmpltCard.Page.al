@@ -18,8 +18,6 @@ page 5594093 "BET FN Deficiency Tmplt Card"
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
-
                     trigger OnAssistEdit()
                     begin
                         if Rec.AssistEdit() then
@@ -28,11 +26,9 @@ page 5594093 "BET FN Deficiency Tmplt Card"
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Default Template"; Rec."Default Template")
                 {
-                    ToolTip = 'Specifies the Default Template.';
                 }
             }
             part(Lines_Ctrl; "BET FN Deficiency Tmplt Subp")

@@ -42,7 +42,7 @@ table 5079262 "BET FN Order Correction Line"
         {
             Caption = 'Item No.';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the Item No.';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -76,7 +76,7 @@ table 5079262 "BET FN Order Correction Line"
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(FieldNo(Colour));
@@ -87,7 +87,7 @@ table 5079262 "BET FN Order Correction Line"
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(FieldNo("Size Run"));
@@ -98,7 +98,7 @@ table 5079262 "BET FN Order Correction Line"
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             begin
                 VerifyFashionAttributes(FieldNo(Size));
@@ -109,7 +109,7 @@ table 5079262 "BET FN Order Correction Line"
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Variant Code.';
             trigger OnValidate()
             begin
                 if ItemVariant_GT.Get("Item No.", "Variant Code") then begin
@@ -134,12 +134,13 @@ table 5079262 "BET FN Order Correction Line"
             Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(20; "Substitute Item No."; Code[20])
         {
             Caption = 'Substitute Item No.';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the Substitute Item No.';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -168,7 +169,7 @@ table 5079262 "BET FN Order Correction Line"
             Caption = 'Substitute Colour';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Substitute Item No."));
-
+            ToolTip = 'Specifies the Substitute Colour.';
             trigger OnValidate()
             begin
                 GetAlternativeVariant(FieldNo("Substitute Colour"));
@@ -178,7 +179,7 @@ table 5079262 "BET FN Order Correction Line"
         {
             Caption = 'Substitute Size Run';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Substitute Item No."));
-
+            ToolTip = 'Specifies the Substitute Size Run.';
             trigger OnValidate()
             begin
                 GetAlternativeVariant(FieldNo("Substitute Size Run"));
@@ -188,7 +189,7 @@ table 5079262 "BET FN Order Correction Line"
         {
             Caption = 'Substitute Size';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Substitute Size Run"));
-
+            ToolTip = 'Specifies the Substitute Size.';
             trigger OnValidate()
             begin
                 GetAlternativeVariant(FieldNo("Substitute Size"));
@@ -198,7 +199,7 @@ table 5079262 "BET FN Order Correction Line"
         {
             Caption = 'Substitute Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Substitute Item No."));
-
+            ToolTip = 'Specifies the Substitute Variant Code.';
             trigger OnValidate()
             begin
                 if ItemVariant_GT.Get("Substitute Item No.", "Substitute Variant Code") then begin
@@ -223,11 +224,12 @@ table 5079262 "BET FN Order Correction Line"
             Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Substitute Colour Description.';
         }
         field(27; "New Shipment Date"; Date)
         {
             Caption = 'New Shipment Date';
-
+            ToolTip = 'Specifies the New Shipment Date.';
             trigger OnValidate()
             var
                 CorrectionDocument_LT: Record "BET FN Order Correction Header";
@@ -239,15 +241,17 @@ table 5079262 "BET FN Order Correction Line"
         field(30; Description; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(31; "Description 2"; Text[50])
         {
             Caption = 'Description 2';
+            ToolTip = 'Specifies the Description 2.';
         }
         field(40; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
-
+            ToolTip = 'Specifies the Item No. 2.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;
@@ -290,7 +294,7 @@ table 5079262 "BET FN Order Correction Line"
         field(41; "Substitute Item No. 2"; Code[20])
         {
             Caption = 'Substitute Item No. 2';
-
+            ToolTip = 'Specifies the Substitute Item No. 2.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;

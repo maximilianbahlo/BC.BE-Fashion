@@ -19,7 +19,7 @@ table 5138688 "BET FN Process Chain Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
                 FashionSetup_GT.Get();
@@ -42,7 +42,7 @@ table 5138688 "BET FN Process Chain Header"
         {
             Caption = 'Procedure Template PDM';
             TableRelation = "BET FN Model Procedure Tmplt" where("Process Chain Type" = const(PDM));
-
+            ToolTip = 'Specifies the Procedure Template PDM.';
             trigger OnValidate()
             var
                 ModelProcLine_LT: Record "BET FN Model Procedure Line";
@@ -107,7 +107,7 @@ table 5138688 "BET FN Process Chain Header"
         {
             Caption = 'Procedure Template Shipment';
             TableRelation = "BET FN Model Procedure Tmplt" where("Process Chain Type" = const(Shipment));
-
+            ToolTip = 'Specifies the Procedure Template Shipment.';
             trigger OnValidate()
             var
                 ModelProcLine_LT: Record "BET FN Model Procedure Line";
@@ -179,7 +179,7 @@ table 5138688 "BET FN Process Chain Header"
         {
             Caption = 'Assigned Order No.';
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
-
+            ToolTip = 'Specifies the Assigned Order No.';
             trigger OnValidate()
             var
                 ProcLine_LT: Record "BET FN Model Procedure Line";
@@ -228,6 +228,7 @@ table 5138688 "BET FN Process Chain Header"
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(10; "Creation Date"; Date)
         {
@@ -235,6 +236,7 @@ table 5138688 "BET FN Process Chain Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Creation Date.';
         }
         field(11; "Created by User"; Code[50])
         {
@@ -242,6 +244,7 @@ table 5138688 "BET FN Process Chain Header"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the creating user.';
         }
     }
 

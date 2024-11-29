@@ -25,43 +25,33 @@ page 5079239 "BET FN Agent List"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field("Commission %"; Rec."Commission %")
                 {
-                    ToolTip = 'Specifies the value of the Commission % field';
                 }
                 field("Commission Code"; Rec."Commission Code")
                 {
-                    ToolTip = 'Specifies the Commission Code.';
                 }
                 field("No Commission"; Rec."No Commission")
                 {
-                    ToolTip = 'Specifies if "no commission" is active.';
                 }
                 field("Only Paid Documents"; Rec."Only Paid Documents")
                 {
-                    ToolTip = 'Specifies if "Only Paid Documents" is active.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("No. of Sub Agents"; Rec."No. of Sub Agents")
                 {
-                    ToolTip = 'Specifies the No. of Sub Agents.';
                 }
                 field("Accounting Type"; Rec."Accounting Type")
                 {
-                    ToolTip = 'Specifies the value of the Accounting Type field';
                 }
                 field("Assigned No."; Rec."Assigned No.")
                 {
-                    ToolTip = 'Specifies the value of the Assigned No. field';
                 }
                 field("G/L Account Commission"; Rec."G/L Account Commission")
                 {
-                    ToolTip = 'Specifies the value of the G/L Account Commission field';
                 }
             }
         }

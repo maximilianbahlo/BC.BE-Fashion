@@ -18,12 +18,10 @@ page 5138729 "BET FN Collection Ln Item Subp"
                 ShowCaption = false;
                 field(Division; Rec."BET FN Division")
                 {
-                    ToolTip = 'Specifies the Division.';
                     Visible = false;
                 }
                 field("Main Waregroup"; Rec."BET FN Main Waregroup")
                 {
-                    ToolTip = 'Specifies the Main Waregroup.';
                     Visible = false;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
@@ -33,7 +31,6 @@ page 5138729 "BET FN Collection Ln Item Subp"
                 }
                 field("Model Status"; Rec."BET FN Model Status")
                 {
-                    ToolTip = 'Specifies the Model Status.';
                 }
                 field("No."; Rec."No.")
                 {
@@ -52,16 +49,13 @@ page 5138729 "BET FN Collection Ln Item Subp"
                 }
                 field(Season; Rec."BET FN Season")
                 {
-                    ToolTip = 'Specifies the Season.';
                 }
                 field("Target Group"; Rec."BET FN Target Group")
                 {
-                    ToolTip = 'Specifies the Target Group.';
                     Editable = false;
                 }
                 field("Price Level"; Rec."BET FN Price Level")
                 {
-                    ToolTip = 'Specifies the Price Level.';
                     Editable = false;
                 }
                 field("Unit Price"; Rec."Unit Price")

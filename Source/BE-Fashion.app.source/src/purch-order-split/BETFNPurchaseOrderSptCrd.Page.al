@@ -23,7 +23,6 @@ page 5407536 "BET FN Purchase Order Spt Crd"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ToolTip = 'Specifies the No.';
                         Editable = false;
 
                         trigger OnAssistEdit()
@@ -34,32 +33,26 @@ page 5407536 "BET FN Purchase Order Spt Crd"
                     }
                     field("Source Document No."; Rec."Source Document No.")
                     {
-                        ToolTip = 'Specifies the Source Document No.';
                         Editable = false;
                     }
                     field("Destination Document No."; Rec."Destination Document No.")
                     {
-                        ToolTip = 'Specifies the Destination Document No.';
                         Editable = false;
                     }
                     field("Expected Receipt Date"; Rec."Expected Receipt Date")
                     {
-                        ToolTip = 'Specifies the Expected Receipt Date.';
                         Editable = Editable_G;
                     }
                     field("Lead Time Calculation"; Rec."Lead Time Calculation")
                     {
-                        ToolTip = 'Specifies the Lead Time Calculation.';
                         Editable = false;
                     }
                     field("Shipment Date Ex Work"; Rec."Shipment Date Ex Work")
                     {
-                        ToolTip = 'Specifies the Shipment Date Ex Work.';
                         Editable = Editable_G;
                     }
                     field("Shipment Method Code"; Rec."Shipment Method Code")
                     {
-                        ToolTip = 'Specifies the Shipment Method Code.';
                         Editable = Editable_G;
                     }
                 }
@@ -68,27 +61,22 @@ page 5407536 "BET FN Purchase Order Spt Crd"
                     ShowCaption = false;
                     field("Shipping Agent Code"; Rec."Shipping Agent Code")
                     {
-                        ToolTip = 'Specifies the Shipping Agent Code.';
                         Editable = Editable_G;
                     }
                     field("Shipping Agent Service Code"; Rec."Shipping Agent Service Code")
                     {
-                        ToolTip = 'Specifies the Shipping Agent Service Code.';
                         Editable = Editable_G;
                     }
                     field("Shipping Country/Region Code"; Rec."Shipping Country/Region Code")
                     {
-                        ToolTip = 'Specifies the Shipping Country/Region Code.';
                         Editable = false;
                     }
                     field("Exit Point"; Rec."Exit Point")
                     {
-                        ToolTip = 'Specifies the Exit Point.';
                         Editable = false;
                     }
                     field(Finished; Rec.Finished)
                     {
-                        ToolTip = 'Specifies if a new split purchase order has been created.';
                         Editable = false;
                     }
                 }

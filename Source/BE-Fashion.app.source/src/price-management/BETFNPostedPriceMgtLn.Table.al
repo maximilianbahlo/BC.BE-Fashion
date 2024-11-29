@@ -48,11 +48,13 @@ table 5079258 "BET FN Posted Price Mgt Ln"
         {
             Caption = 'Item No.';
             Description = 'BEDAV USC 22.07.15 DataType und Length korrigiert';
+            ToolTip = 'Specifies the Item No.';
         }
         field(12; Description; Text[100])
         {
             Caption = 'Description';
             Description = 'BEDAV USC 22.07.15 Length korrigiert';
+            ToolTip = 'Specifies the Description.';
         }
         field(14; "Item Category Code"; Code[20])
         {
@@ -62,12 +64,14 @@ table 5079258 "BET FN Posted Price Mgt Ln"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Item Category Code.';
         }
         field(30; "Reduction Method"; Option)
         {
             Caption = 'Reduction Method';
             OptionCaption = 'New Gross Sales Price,Reduction %,Reduction Amount';
             OptionMembers = "New Gross Sales Price","Reduction %","Reduction Amount";
+            ToolTip = 'Specifies the Reduction Method.';
         }
         field(31; Value; Decimal)
         {
@@ -100,6 +104,7 @@ table 5079258 "BET FN Posted Price Mgt Ln"
         field(37; "Use Rounded Prices Table"; Boolean)
         {
             Caption = 'Use Rounded Prices Table';
+            ToolTip = 'Specifies if the prices will be rounded according to the defined rounded prices.';
         }
         field(42; "Colour Code"; Code[35])
         {
@@ -118,6 +123,7 @@ table 5079258 "BET FN Posted Price Mgt Ln"
             Caption = 'Expected Quantity';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Expected Quantity.';
         }
         field(51; "Exp. Inventory Sales Value"; Decimal)
         {
@@ -127,6 +133,7 @@ table 5079258 "BET FN Posted Price Mgt Ln"
             Caption = 'Exp. Inventory Sales Value';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the sales value for the expected inventory.';
         }
         field(52; "Exp. New Inventory Sales Value"; Decimal)
         {
@@ -136,6 +143,7 @@ table 5079258 "BET FN Posted Price Mgt Ln"
             Caption = 'Exp. New Inventory Sales Value';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the sales value for the expected new inventory .';
         }
         field(53; "Exp. Reduction Amount"; Decimal)
         {
@@ -145,6 +153,7 @@ table 5079258 "BET FN Posted Price Mgt Ln"
             Caption = 'Exp. Reduction Amount';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the expected reduction amount.';
         }
         field(60; "Inventory Sales Value"; Decimal)
         {
@@ -154,6 +163,7 @@ table 5079258 "BET FN Posted Price Mgt Ln"
             Caption = 'Inventory Sales Value';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the sales value of the inventory.';
         }
         field(61; Quantity; Decimal)
         {
@@ -163,6 +173,7 @@ table 5079258 "BET FN Posted Price Mgt Ln"
             Caption = 'Quantity';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Quantity.';
         }
         field(62; "New Inventory Sales Value"; Decimal)
         {
@@ -172,6 +183,7 @@ table 5079258 "BET FN Posted Price Mgt Ln"
             Caption = 'New Inventory Sales Value';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the sales value of the new inventory.';
         }
         field(63; "Reduction Amount"; Decimal)
         {
@@ -181,11 +193,13 @@ table 5079258 "BET FN Posted Price Mgt Ln"
             Caption = 'Reduction Amount';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Reduction Amount.';
         }
         field(64; Brand; Code[10])
         {
             Caption = 'Brand Code';
             TableRelation = "BET FN Brand";
+            ToolTip = 'Specifies the Brand.';
         }
         field(65; "Perform Reduction"; Boolean)
         {
@@ -218,6 +232,7 @@ table 5079258 "BET FN Posted Price Mgt Ln"
             Caption = 'Vendor Item No.';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Vendor Item No.';
         }
         field(70; "Default Customer Price Group"; Code[10])
         {
@@ -236,6 +251,7 @@ table 5079258 "BET FN Posted Price Mgt Ln"
         {
             Caption = 'Item No. 2';
             Description = 'BEDAV FD 31.01.17';
+            ToolTip = 'Specifies the Item No. 2.';
         }
         field(100; "Source Document No."; Code[20])
         {

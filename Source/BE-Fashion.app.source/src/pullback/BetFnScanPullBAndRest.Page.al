@@ -117,14 +117,12 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Caption = 'Document No.';
                     Editable = false;
                     Enabled = false;
-                    ToolTip = 'Specifies the Document No..';
                 }
                 field(PullBackScanRequest_GTFromLocationCode; PullBackScanRequest_GT."From Location Code")
                 {
                     Caption = 'From Location Code';
                     Editable = false;
                     Enabled = false;
-                    ToolTip = 'Specifies the From Location Code.';
                 }
                 field(FromLocation_GTName2; FromLocation_GT.Name)
                 {
@@ -138,7 +136,6 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Caption = 'To Location Code';
                     Editable = false;
                     Enabled = false;
-                    ToolTip = 'Specifies the To Location Code.';
                 }
                 field(ToLocation_GTName; ToLocation_GT.Name)
                 {
@@ -152,7 +149,6 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Caption = 'Request Created Date';
                     Editable = false;
                     Enabled = false;
-                    ToolTip = 'Specifies the Request Created Date.';
                 }
             }
             group(Restacking)
@@ -164,14 +160,12 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Caption = 'Document No.';
                     Editable = false;
                     Enabled = false;
-                    ToolTip = 'Specifies the Document No..';
                 }
                 field(RestackingScanRequest_GTFromLocationCode; RestackingScanRequest_GT."From Location Code")
                 {
                     Caption = 'From Location Code';
                     Editable = false;
                     Enabled = false;
-                    ToolTip = 'Specifies the From Location Code.';
                 }
                 field(FromLocationName; FromLocation_GT.Name)
                 {
@@ -185,7 +179,6 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Caption = 'To Location Code';
                     Editable = false;
                     Enabled = false;
-                    ToolTip = 'Specifies the To Location Code.';
                 }
                 field(ToLocation_GTName2; ToLocation_GT.Name)
                 {
@@ -200,7 +193,6 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Editable = false;
                     Enabled = false;
                     Visible = false;
-                    ToolTip = 'Specifies the Request Created Date.';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#28857 Pending removal - field will be replaced with System field';
                     ObsoleteTag = '23.1';
@@ -327,11 +319,11 @@ page 5594109 "BET FN Scan Pull B. and Rest."
         BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
         BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
     begin
-        BETFNPullBackMgt.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType_G, CopyStr(SourceDocumentNo_G,1,20), FromLocation_GT.Code, ToLocation_GT.Code, TransferHeader, false);
+        BETFNPullBackMgt.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType_G, CopyStr(SourceDocumentNo_G, 1, 20), FromLocation_GT.Code, ToLocation_GT.Code, TransferHeader, false);
         Commit();
 
         if TransferHeader."No." <> '' then
-            BETFNScanCheckMgt.CreateScanDocument(TransferHeader, true);   
+            BETFNScanCheckMgt.CreateScanDocument(TransferHeader, true);
 
         CurrPage.Close();
     end;
@@ -341,7 +333,7 @@ page 5594109 "BET FN Scan Pull B. and Rest."
         PurchaseHeader: Record "Purchase Header";
         BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
     begin
-        BETFNPullBackMgt.CreatePurchaseReturnOrderToPullBackOrRestackingDocument(SourceDocumentType_G, CopyStr(SourceDocumentNo_G,1,20), FromLocation_GT.Code, ToLocation_GT.Code, PurchaseHeader, true);
+        BETFNPullBackMgt.CreatePurchaseReturnOrderToPullBackOrRestackingDocument(SourceDocumentType_G, CopyStr(SourceDocumentNo_G, 1, 20), FromLocation_GT.Code, ToLocation_GT.Code, PurchaseHeader, true);
         Commit();
 
         if PurchaseHeader."No." <> '' then
@@ -354,7 +346,7 @@ page 5594109 "BET FN Scan Pull B. and Rest."
     var
         BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
     begin
-        BETFNPullBackMgt.FinishPullBackOrRestackingDocument(SourceDocumentType_G, CopyStr(SourceDocumentNo_G,1,20), FromLocation_GT.Code, ToLocation_GT.Code, true, true);
+        BETFNPullBackMgt.FinishPullBackOrRestackingDocument(SourceDocumentType_G, CopyStr(SourceDocumentNo_G, 1, 20), FromLocation_GT.Code, ToLocation_GT.Code, true, true);
         CurrPage.Close();
     end;
 
@@ -367,7 +359,7 @@ page 5594109 "BET FN Scan Pull B. and Rest."
 
         BETFNPullBackMgt.FindSourcePullBackOrRestackingDocument(
             SourceDocumentType_G,
-            CopyStr(SourceDocumentNo_G,1,20),
+            CopyStr(SourceDocumentNo_G, 1, 20),
             FromLocation_GT.Code,
             ToLocation_GT.Code,
             PullBackScanRequest_GT,

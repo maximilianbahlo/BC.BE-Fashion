@@ -21,27 +21,22 @@ page 5079323 "BET FN Label Prt Job Trkg Lns"
                 field("Item No."; Rec."Item No.")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the number of the item of the assigned label print job line.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the variant of the item of the assigned label print job line.';
                 }
                 field(Colour; Rec.Colour)
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the colour of the item of the assigned label print job line.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the size run of the item of the assigned label print job line.';
                 }
                 field(Size; Rec.Size)
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the size of the item of the assigned label print job line.';
                 }
             }
             group(Quantity)
@@ -73,16 +68,12 @@ page 5079323 "BET FN Label Prt Job Trkg Lns"
             {
                 field("Serial No."; Rec."Serial No.")
                 {
-                    ToolTip = 'Specifies the serial number associated with the line.';
                 }
                 field("Lot No."; Rec."Lot No.")
                 {
-                    ToolTip = 'Specifies the lot number of the item being handled for the associated document line.';
                 }
                 field(Control5079209; Rec.Quantity)
                 {
-                    ToolTip = 'Specifies the number of labels that should be printed for this tracking line.';
-
                     trigger OnValidate()
                     begin
                         CalcQuantities(Rec, Rec.Quantity - xRec.Quantity);
@@ -91,7 +82,6 @@ page 5079323 "BET FN Label Prt Job Trkg Lns"
                 field("Line No."; Rec."Line No.")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the line number of the tracking line.';
                 }
             }
         }

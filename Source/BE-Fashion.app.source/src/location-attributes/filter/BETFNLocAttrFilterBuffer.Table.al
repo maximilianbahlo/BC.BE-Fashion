@@ -10,7 +10,7 @@ table 5079275 "BET FN Loc Attr Filter Buffer"
         {
             Caption = 'Attribute';
             DataClassification = SystemMetadata;
-
+            ToolTip = 'Specifies the name of the attribute to filter on.';
             trigger OnValidate()
             var
                 LocationAttribute: Record "BET FN Location Attribute";
@@ -25,7 +25,7 @@ table 5079275 "BET FN Loc Attr Filter Buffer"
         {
             Caption = 'Value';
             DataClassification = SystemMetadata;
-
+            ToolTip = 'Specifies the value of the filter. You can use single values or filter expressions, such as >,<,>=,<=,|,, and 1..100.';
             trigger OnValidate()
             var
                 LocationAttribute: Record "BET FN Location Attribute";

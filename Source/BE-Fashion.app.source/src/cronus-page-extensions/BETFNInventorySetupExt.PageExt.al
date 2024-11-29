@@ -11,7 +11,6 @@ pageextension 5407706 "BET FN Inventory Setup Ext" extends "Inventory Setup"
             field("BET FN Logo Position On Docs"; Rec."BET FN Logo Position On Docs")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Logo Position on Documents.';
             }
         }
     }

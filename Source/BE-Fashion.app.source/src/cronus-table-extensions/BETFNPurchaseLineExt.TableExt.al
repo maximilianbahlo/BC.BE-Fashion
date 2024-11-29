@@ -102,7 +102,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             Caption = 'Ident Numbers Type';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
-
+            ToolTip = 'Specifies the Ident Numbers Type.';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -129,7 +129,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             Caption = 'Size Run Code';
             TableRelation = if (Type = const(Item), "No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("No."))
             else if (Type = const(Item), "No." = filter(= '')) "BET FN Size Runs Total";
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             var
                 PurchaseHeader_LT: Record "Purchase Header";
@@ -158,7 +158,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
-
+            ToolTip = 'Specifies the Size.';
             trigger OnLookup()
             var
                 SizesAssigned_LT: Record "BET FN Sizes Assigned";
@@ -215,7 +215,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             Caption = 'Statistic Colour Code';
             TableRelation = "BET FN Statistic Colour";
-
+            ToolTip = 'Specifies the Statistic Colour Code.';
             trigger OnValidate()
             var
                 FashSetup_LT: Record "BET FN Fashion Setup";
@@ -238,7 +238,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             else
             if ("No." = filter('')) "BET FN Colour".Code;
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
                 PurchaseHeader_LT: Record "Purchase Header";
@@ -267,7 +267,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             Caption = 'Lot Code';
             TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = field("No."));
-
+            ToolTip = 'Specifies the Lot Code.';
             trigger OnValidate()
             var
                 PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
@@ -297,7 +297,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             Caption = 'Lot Quantity';
             DecimalPlaces = 0 : 3;
             MinValue = 1;
-
+            ToolTip = 'Specifies the Lot Quantity.';
             trigger OnValidate()
             var
                 PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
@@ -310,7 +310,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Editable = true;
-
+            ToolTip = 'Specifies the Colour Description.';
             trigger OnValidate()
             var
                 ColoursAssigned_LT: Record "BET FN Colours Assigned";
@@ -339,7 +339,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the EAN Code.';
             trigger OnValidate()
             var
                 EAN_LT: Record "BET FN EAN";
@@ -379,6 +379,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             Caption = 'Lot Quantity (Base)';
             DecimalPlaces = 0 : 3;
             Editable = false;
+            ToolTip = 'Specifies the Lot Quantity (Base).';
         }
         field(5079227; "BET FN Advertised Quantity"; Decimal)
         {
@@ -391,6 +392,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DecimalPlaces = 0 : 3;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Advertised Quantity.';
         }
         field(5079228; "BET FN Quantity To Overship"; Decimal)
         {
@@ -400,7 +402,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ObsoleteState = Pending;
             ObsoleteReason = '#30848 Pending removal - field will be replaced wih field Over-Receipt Quantity.';
             ObsoleteTag = '23.5';
-
+            ToolTip = 'Specifies the Qty. to overship.';
             trigger OnValidate()
             var
                 Diff_L: Decimal;
@@ -425,18 +427,21 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             ObsoleteState = Pending;
             ObsoleteReason = '#30848 Pending removal - field will be replaced wih field Over-Receipt Quantity.';
             ObsoleteTag = '23.5';
+            ToolTip = 'Specifies the overshipped quantity.';
         }
         field(5079230; "BET FN Season"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Season Code';
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Season.';
         }
         field(5079231; "BET FN Sales Zone"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Sales Zone Code';
             TableRelation = "BET FN Sales Zone";
+            ToolTip = 'Specifies the Sales Zone.';
         }
         field(5079232; "BET FN Attached To Order No"; Code[20])
         {
@@ -449,7 +454,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             Caption = 'Order Season Code';
             TableRelation = "BET FN Season";
-
+            ToolTip = 'Specifies the Order Season.';
             trigger OnValidate()
             begin
                 if (Type = Type::Item) and ("No." = '') then
@@ -472,7 +477,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Canceled';
-
+            ToolTip = 'Specifies if the record is canceled.';
             trigger OnValidate()
             begin
                 if "BET FN Canceled" then begin
@@ -487,12 +492,14 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             Caption = 'Cancel Date';
             Editable = false;
+            ToolTip = 'Specifies the Cancel Date.';
         }
         field(5079263; "BET FN Canceled Quantity"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Canceled Quantity';
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the canceled quantity.';
             trigger OnValidate()
             var
                 PurchaseLineCopy_LT: Record "Purchase Line";
@@ -536,11 +543,13 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             Caption = 'Brand Code';
             TableRelation = "BET FN Brands Assigned"."Brand Code" where("Vendor No." = field("Buy-from Vendor No."));
+            ToolTip = 'Specifies the Brand.';
         }
         field(5079267; "BET FN Vendor Order No"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Order No.';
+            ToolTip = 'Specifies the Vendor Order No.';
         }
         field(5079270; "BET FN Order Type Variable"; Code[10])
         {
@@ -582,6 +591,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             Caption = 'Campaign';
             TableRelation = Campaign;
+            ToolTip = 'Specifies the Campaign No.';
         }
         field(5079305; "BET FN Assigned Order Line No"; Integer)
         {
@@ -599,12 +609,14 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 2;
             Caption = 'Label Price (LCY)';
+            ToolTip = 'Specifies the Label Price (LCY).';
         }
         field(5079311; "BET FN Label Type"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Label Type';
             TableRelation = "BET FN Label Type";
+            ToolTip = 'Specifies the Label Type.';
         }
         field(5079315; "BET FN Gross Sales Price LCY"; Decimal)
         {
@@ -612,7 +624,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 2;
             Caption = 'Gross Sales Price (LCY)';
-
+            ToolTip = 'Specifies the Gross Sales Price (LCY).';
             trigger OnValidate()
             var
                 VATPostingSetup_LT: Record "VAT Posting Setup";
@@ -816,6 +828,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             Caption = 'Gross Sales Profit %';
             DecimalPlaces = 1 : 1;
             Editable = false;
+            ToolTip = 'Specifies the Gross Sales Profit %.';
         }
         field(5079373; "BET FN Outstd Gs Sales Amt"; Decimal)
         {
@@ -855,6 +868,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             Caption = 'Cancel Reason Code';
             TableRelation = "BET FN Cancel Reason";
+            ToolTip = 'Specifies the Cancel Reason Code.';
         }
         field(5079384; "BET FN Canceled Amount LCY"; Decimal)
         {
@@ -868,17 +882,19 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             Caption = 'Status';
             Editable = false;
+            ToolTip = 'Specifies the Status.';
         }
         field(5079386; "BET FN Shipment Date Ex Work"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Shipment Date Ex Work';
+            ToolTip = 'Specifies the "Shipment Date Ex Work".';
         }
         field(5079387; "BET FN No 2"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'No. 2';
-
+            ToolTip = 'Specifies the No. 2.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;
@@ -991,7 +1007,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             Editable = true;
             TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" where("Vendor No." = field("Buy-from Vendor No."));
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the Vendor Colour Code.';
             trigger OnValidate()
             var
                 PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
@@ -1004,7 +1020,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Colour Description';
-
+            ToolTip = 'Specifies the Vendor Colour Description.';
             trigger OnValidate()
             var
                 VendorColour_LT: Record "BET FN Vendor Colour";
@@ -1255,7 +1271,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
             Caption = 'Component Providing Date';
             DataClassification = CustomerContent;
-
+            ToolTip = 'Specifies the Component Providing Date.';
             trigger OnValidate()
             var
                 PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
@@ -1276,7 +1292,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             Caption = 'Component Price (LCY)';
             DecimalPlaces = 0 : 5;
             Editable = false;
-
+            ToolTip = 'Specifies the Component Price (LCY).';
             trigger OnValidate()
             var
                 Item_LT: Record Item;

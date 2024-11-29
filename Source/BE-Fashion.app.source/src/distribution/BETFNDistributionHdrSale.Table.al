@@ -25,12 +25,13 @@ table 5079291 "BET FN Distribution Hdr Sale"
             Editable = false;
             OptionCaption = 'Inventory,Receivable';
             OptionMembers = Inventory,Receivable;
+            ToolTip = 'Specifies the Allocation Type.';
         }
         field(2; "No."; Code[20])
         {
             Caption = 'No.';
             Editable = false;
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin
@@ -43,13 +44,14 @@ table 5079291 "BET FN Distribution Hdr Sale"
         field(3; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(4; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             Editable = false;
             TableRelation = Item;
-
+            ToolTip = 'Specifies the Item No.';
             trigger OnValidate()
             var
                 ColourAssi_LT: Record "BET FN Colours Assigned";
@@ -89,6 +91,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
             Caption = 'Size Run Code';
             Editable = false;
             TableRelation = "BET FN Size Runs Assigned" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(7; Colour; Code[35])
         {
@@ -96,21 +99,24 @@ table 5079291 "BET FN Distribution Hdr Sale"
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             Editable = false;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour.';
         }
         field(8; "Distribute from Location Code"; Code[10])
         {
             Caption = 'Distribute from Location Code';
             Editable = false;
             TableRelation = Location;
+            ToolTip = 'Specifies the location code from which will be distributed.';
         }
         field(9; "Inventory Filter"; Text[250])
         {
             Caption = 'Inventory Filter';
+            ToolTip = 'Specifies the Inventory Filter.';
         }
         field(10; "Shipment Date"; Date)
         {
             Caption = 'Shipment Date';
-
+            ToolTip = 'Specifies the Shipment Date.';
             trigger OnValidate()
             begin
                 CheckIfOrdersCreated(Rec);
@@ -155,6 +161,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Description.';
         }
         field(26; "Colour Description"; Text[50])
         {
@@ -165,6 +172,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
             Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(66; "No. Series"; Code[20])
         {
@@ -177,13 +185,14 @@ table 5079291 "BET FN Distribution Hdr Sale"
         {
             Caption = 'Document Type';
             Editable = false;
+            ToolTip = 'Specifies the Document Type.';
         }
         field(101; "Document No."; Code[20])
         {
             Caption = 'Document No.';
             Editable = false;
             TableRelation = "Sales Header"."No." where("Document Type" = field("Document Type"));
-
+            ToolTip = 'Specifies the Document No.';
             trigger OnValidate()
             var
                 SalesHeader_LT: Record "Sales Header";
@@ -198,7 +207,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
             Caption = 'Sell-to Customer No.';
             Editable = false;
             TableRelation = Customer;
-
+            ToolTip = 'Specifies the Sell-to Customer No.';
             trigger OnValidate()
             var
                 SalesHeader_LT: Record "Sales Header";
@@ -214,7 +223,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
             Caption = 'Item Allocation Type';
             OptionCaption = 'Size,Lot';
             OptionMembers = Size,Lot,Branch;
-
+            ToolTip = 'Specifies the Item Allocation Type.';
             trigger OnValidate()
             var
                 LotHead_LT: Record "BET FN Lot Header";
@@ -237,6 +246,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
         {
             Caption = 'Contract Quantity';
             InitValue = true;
+            ToolTip = 'Specifies the Contract Quantity.';
         }
         field(106; "Item No. 2"; Code[20])
         {
@@ -255,6 +265,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
             Caption = 'Orders created';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Orders created.';
         }
         field(108; "Sell-to Customer Name"; Text[100])
         {
@@ -263,6 +274,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
             Caption = 'Sell-to Customer Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Sell-to Customer Name.';
         }
     }
 

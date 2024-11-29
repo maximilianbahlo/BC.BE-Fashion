@@ -11,7 +11,6 @@ pageextension 5407876 "BET FN Purchase Order Arch Ext" extends "Purchase Order A
             field("BET FN Deleted Manually"; Rec."BET FN Deleted Manually")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the document was manually deleted.';
             }
         }
 
@@ -20,7 +19,6 @@ pageextension 5407876 "BET FN Purchase Order Arch Ext" extends "Purchase Order A
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Payment Terms Description.';
             }
         }
 
@@ -29,7 +27,6 @@ pageextension 5407876 "BET FN Purchase Order Arch Ext" extends "Purchase Order A
             field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Payment Method Description.';
             }
         }
 
@@ -38,7 +35,6 @@ pageextension 5407876 "BET FN Purchase Order Arch Ext" extends "Purchase Order A
             field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Shipment Method Description.';
             }
         }
     }

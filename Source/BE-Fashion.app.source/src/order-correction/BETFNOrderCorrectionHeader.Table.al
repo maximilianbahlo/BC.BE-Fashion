@@ -14,7 +14,7 @@ table 5079261 "BET FN Order Correction Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin
@@ -27,14 +27,17 @@ table 5079261 "BET FN Order Correction Header"
         field(2; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; "Processing Date"; Date)
         {
             Caption = 'Processing Date';
+            ToolTip = 'Specifies the Processing Date.';
         }
         field(4; "Posting Date"; Date)
         {
             Caption = 'Posting Date';
+            ToolTip = 'Specifies the Posting Date.';
         }
         field(5; "No. Series"; Code[20])
         {
@@ -50,11 +53,13 @@ table 5079261 "BET FN Order Correction Header"
         {
             Caption = 'Cancel Reason Code';
             TableRelation = "BET FN Cancel Reason";
+            ToolTip = 'Specifies the Cancel Reason Code.';
         }
         field(8; "Order Season"; Code[10])
         {
             Caption = 'Order Season';
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Order Season.';
         }
         field(9; Status; Option)
         {
@@ -62,11 +67,13 @@ table 5079261 "BET FN Order Correction Header"
             Editable = false;
             OptionCaption = 'Open,Released';
             OptionMembers = Open,Released;
+            ToolTip = 'Specifies the Status.';
         }
         field(10; Type; Enum "BET FN Order Correction Type")
         {
             Caption = 'Type';
             InitValue = Cancel;
+            ToolTip = 'Specifies the Type.';
             trigger OnValidate()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -106,12 +113,13 @@ table 5079261 "BET FN Order Correction Header"
         {
             Caption = 'Order Type (variable)';
             TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
+            ToolTip = 'Specifies the Order Type (variable).';
         }
         field(12; "From Order No."; Code[20])
         {
             Caption = 'From Order No.';
             TableRelation = "Sales Header"."No." where("Document Type" = const(Order));
-
+            ToolTip = 'Specifies the From Order No.';
             trigger OnValidate()
             begin
                 if ("From Order No." <> '') and ("To Order No." = '') then
@@ -125,7 +133,7 @@ table 5079261 "BET FN Order Correction Header"
         {
             Caption = 'To Order No.';
             TableRelation = "Sales Header"."No." where("Document Type" = const(Order));
-
+            ToolTip = 'Specifies the To Order No.';
             trigger OnValidate()
             begin
                 if ("From Order No." <> '') and (("To Order No." = '') or ("To Order No." < "From Order No.")) then
@@ -137,11 +145,12 @@ table 5079261 "BET FN Order Correction Header"
             Caption = 'Customer Filter';
             TableRelation = Customer;
             ValidateTableRelation = false;
+            ToolTip = 'Specifies the Customer Filter.';
         }
         field(16; "Shipment Date Filter"; Text[30])
         {
             Caption = 'Shipment Date Filter';
-
+            ToolTip = 'Specifies the Shipment Date Filter.';
             trigger OnValidate()
             var
                 TextManagement_LC: Codeunit "BET FN Text Mgt Functions";
@@ -154,7 +163,7 @@ table 5079261 "BET FN Order Correction Header"
         field(19; "New Shipment Date"; Date)
         {
             Caption = 'New Shipment Date';
-
+            ToolTip = 'Specifies the New Shipment Date.';
             trigger OnValidate()
             begin
                 if "New Shipment Date" <> 0D then
@@ -165,15 +174,18 @@ table 5079261 "BET FN Order Correction Header"
         field(40; "Location Filter"; Code[10])
         {
             Caption = 'Location Filter';
+            ToolTip = 'Specifies the Location Filter.';
         }
         field(41; "Agent Filter"; Text[250])
         {
             Caption = 'Agent Filter';
             TableRelation = "BET FN Agent";
+            ToolTip = 'Specifies the Agent Filter.';
         }
         field(45; "Process Sales Orders"; Boolean)
         {
             Caption = 'Process Sales Orders';
+            ToolTip = 'Specifies the Process Sales Orders.';
         }
         field(46; "Posted Corr. Document No."; Code[20])
         {
@@ -187,12 +199,13 @@ table 5079261 "BET FN Order Correction Header"
             Editable = false;
             FieldClass = FlowField;
             TableRelation = "BET FN Cancel Reason";
+            ToolTip = 'Specifies the Cancel Reason Description.';
         }
         field(60; "By Substitute Save Price/Disc"; Boolean)
         {
             Caption = 'By Substitute Save Price/Disc';
             Description = 'BEDAV SF 22.02.16';
-
+            ToolTip = 'Specifies the By Substitute Save Price/Disc.';
             trigger OnValidate()
             begin
                 TestField(Type, Type::Substitute);

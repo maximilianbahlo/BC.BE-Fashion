@@ -22,7 +22,6 @@ page 5407554 "BET FN Col Assi Picture Part"
             field("Picture (Media)"; Rec."Picture (Media)")
             {
                 ShowCaption = false;
-                ToolTip = 'Specifies the picture of the assigned colour.';
             }
             field(NoOfPicturesText; NoOfPicturesText)
             {

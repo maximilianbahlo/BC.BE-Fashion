@@ -21,16 +21,19 @@ table 5079255 "BET FN Supplier Condition"
             TableRelation = if (Type = const(Vendor)) Vendor
             else
             if (Type = const(Customer)) Customer;
+            ToolTip = 'Specifies the Source No.';
         }
         field(2; "Code"; Code[10])
         {
             Caption = 'Code';
             NotBlank = true;
+            ToolTip = 'Specifies the Code.';
         }
         field(3; Season; Code[10])
         {
             Caption = 'Season Code';
             TableRelation = "BET FN Season";
+            ToolTip = 'Specifies the Season.';
         }
         field(4; Type; Option)
         {
@@ -46,12 +49,13 @@ table 5079255 "BET FN Supplier Condition"
             ObsoleteState = Pending;
             ObsoleteReason = '#27081 Pending removal - field will be removed in the future.';
             ObsoleteTag = '22.4';
+            ToolTip = 'Specifies the default Order Type (fix).';
         }
         field(7; "Payment Terms Code"; Code[10])
         {
             Caption = 'Payment Terms Code';
             TableRelation = "Payment Terms";
-
+            ToolTip = 'Specifies the Payment Terms Code.';
             trigger OnValidate()
             begin
                 TestField("Fixed Due Date", 0D);
@@ -60,6 +64,7 @@ table 5079255 "BET FN Supplier Condition"
         field(8; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(9; "Reducing Type"; Option)
         {
@@ -67,7 +72,7 @@ table 5079255 "BET FN Supplier Condition"
             InitValue = "Chain Discount";
             OptionCaption = 'Addition,Chain Discount';
             OptionMembers = Addition,"Chain Discount";
-
+            ToolTip = 'Specifies the Reducing Type.';
             trigger OnValidate()
             begin
                 CalculateDiscount();
@@ -78,7 +83,7 @@ table 5079255 "BET FN Supplier Condition"
             BlankZero = true;
             Caption = '1. Reduce %';
             DecimalPlaces = 1 : 2;
-
+            ToolTip = 'Specifies the 1st percentage reduction.';
             trigger OnValidate()
             begin
                 CalculateDiscount();
@@ -89,7 +94,7 @@ table 5079255 "BET FN Supplier Condition"
             BlankZero = true;
             Caption = '2. Reduce %';
             DecimalPlaces = 1 : 2;
-
+            ToolTip = 'Specifies the 2nd percentage reduction.';
             trigger OnValidate()
             begin
                 CalculateDiscount();
@@ -100,7 +105,7 @@ table 5079255 "BET FN Supplier Condition"
             BlankZero = true;
             Caption = '3. Reduce %';
             DecimalPlaces = 1 : 2;
-
+            ToolTip = 'Specifies the 3rd percentage reduction.';
             trigger OnValidate()
             begin
                 CalculateDiscount();
@@ -111,7 +116,7 @@ table 5079255 "BET FN Supplier Condition"
             BlankZero = true;
             Caption = '4. Reduce %';
             DecimalPlaces = 1 : 2;
-
+            ToolTip = 'Specifies the 4th percentage reduction.';
             trigger OnValidate()
             begin
                 CalculateDiscount();
@@ -122,7 +127,7 @@ table 5079255 "BET FN Supplier Condition"
             BlankZero = true;
             Caption = '5. Reduce %';
             DecimalPlaces = 1 : 2;
-
+            ToolTip = 'Specifies the 5th percentage reduction.';
             trigger OnValidate()
             begin
                 CalculateDiscount();
@@ -131,7 +136,7 @@ table 5079255 "BET FN Supplier Condition"
         field(18; "Valuta Days"; Integer)
         {
             Caption = 'Valuta-Days';
-
+            ToolTip = 'Specifies the Valuta Days.';
             trigger OnValidate()
             var
                 TooManyValutaDaysErr: Label 'Too many Valuta Days.';
@@ -143,7 +148,7 @@ table 5079255 "BET FN Supplier Condition"
         field(19; "Fixed Due Date"; Date)
         {
             Caption = 'Fixed Due Date';
-
+            ToolTip = 'Specifies the Fixed Due Date.';
             trigger OnValidate()
             begin
                 TestField("Payment Terms Code", '');
@@ -155,7 +160,7 @@ table 5079255 "BET FN Supplier Condition"
             Caption = 'Whole Reduce %';
             DecimalPlaces = 1 : 5;
             Editable = false;
-
+            ToolTip = 'Specifies the total percentage reduction.';
             trigger OnValidate()
             begin
                 "1. Reduce %" := "Whole Reduce %";
@@ -169,6 +174,7 @@ table 5079255 "BET FN Supplier Condition"
         field(30; "Vendor Labelling"; Boolean)
         {
             Caption = 'Vendor Labelling';
+            ToolTip = 'Specifies the Vendor Labelling.';
         }
         field(31; "Program"; Code[20])
         {
@@ -185,7 +191,7 @@ table 5079255 "BET FN Supplier Condition"
         {
             Caption = 'Agent No.';
             TableRelation = "BET FN Agent";
-
+            ToolTip = 'Specifies the Agent No.';
             trigger OnValidate()
             begin
                 GetCurrency();
@@ -195,6 +201,7 @@ table 5079255 "BET FN Supplier Condition"
         {
             Caption = 'Shipment Method Code';
             TableRelation = "Shipment Method";
+            ToolTip = 'Specifies the Shipment Method Code.';
         }
         field(103; Conversion; Decimal)
         {
@@ -204,17 +211,19 @@ table 5079255 "BET FN Supplier Condition"
         field(104; "Duty free"; Text[50])
         {
             Caption = 'Duty free';
+            ToolTip = 'Specifies the Duty free.';
         }
         field(105; "Shipment Plan"; Code[10])
         {
             Caption = 'Shipment Plan';
             DateFormula = true;
+            ToolTip = 'Specifies the Shipment Plan.';
         }
         field(106; "Currency Code"; Code[10])
         {
             Caption = 'Currency Code';
             TableRelation = Currency;
-
+            ToolTip = 'Specifies the Currency Code.';
             trigger OnValidate()
             begin
                 GetExchangeRate(Rec);
@@ -229,11 +238,12 @@ table 5079255 "BET FN Supplier Condition"
         {
             Caption = 'Entry/Exit Point';
             TableRelation = "Entry/Exit Point";
+            ToolTip = 'Specifies the Entry/Exit Point.';
         }
         field(109; "Start Date"; Date)
         {
             Caption = 'Start Date';
-
+            ToolTip = 'Specifies the Start Date.';
             trigger OnValidate()
             begin
                 GetCurrency();

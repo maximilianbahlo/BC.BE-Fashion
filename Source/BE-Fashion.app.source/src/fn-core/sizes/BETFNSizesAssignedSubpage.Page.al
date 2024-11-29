@@ -18,7 +18,6 @@ page 5079209 "BET FN Sizes Assigned Subpage"
                 ShowCaption = false;
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the Size.';
                 }
                 field(Sequence; Rec.Sequence)
                 {
@@ -38,12 +37,10 @@ page 5079209 "BET FN Sizes Assigned Subpage"
                 }
                 field("Statistic Size Run"; Rec."Statistic Size Run")
                 {
-                    ToolTip = 'Specifies the Statistic Size Run.';
                     Visible = false;
                 }
                 field("Statistic Size"; Rec."Statistic Size")
                 {
-                    ToolTip = 'Specifies the Statistic Size.';
                     Visible = false;
                 }
                 field("Country Size 1"; SizeTranslationArray_G[1])

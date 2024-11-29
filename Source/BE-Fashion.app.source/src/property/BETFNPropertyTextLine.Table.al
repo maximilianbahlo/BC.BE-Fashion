@@ -16,10 +16,12 @@ table 5138685 "BET FN Property Text Line"
         {
             Caption = 'Text Code';
             TableRelation = "BET FN Property Text Header";
+            ToolTip = 'Specifies the Text Code.';
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
+            ToolTip = 'Specifies the Line No.';
         }
         field(3; Text; Text[30])
         {
@@ -27,10 +29,12 @@ table 5138685 "BET FN Property Text Line"
             ObsoleteState = Pending;
             ObsoleteTag = '22.4';
             ObsoleteReason = '#17645 Pending removal - field will be replaced with field Text 2';
+            ToolTip = 'Specifies the Text.';
         }
         field(4; Text2; Text[80])
         {
             Caption = 'Text';
+            ToolTip = 'Specifies the Text.';
         }
     }
 

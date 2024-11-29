@@ -21,39 +21,31 @@ page 5079358 "BET FN Stock Item Cat Seas"
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                     Visible = false;
                 }
                 field("Stocktaking Date"; Rec."Stocktaking Date")
                 {
-                    ToolTip = 'Specifies the Stocktaking Date.';
                     Visible = false;
                 }
                 field(Division; Rec.Division)
                 {
-                    ToolTip = 'Specifies the Division.';
                     Visible = false;
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                     Visible = false;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ToolTip = 'Specifies the Item Category Code.';
                 }
                 field("Season Age Group"; Rec."Season Age Group")
                 {
-                    ToolTip = 'Specifies the Season Age Group.';
                 }
                 field("Season Description"; Rec."Season Description")
                 {
-                    ToolTip = 'Specifies the Season Description.';
                 }
                 field("Depreciation %"; Rec."Depreciation %")
                 {
-                    ToolTip = 'Specifies the Depreciation %.';
                     Style = Strong;
                     StyleExpr = true;
 
@@ -64,22 +56,18 @@ page 5079358 "BET FN Stock Item Cat Seas"
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ToolTip = 'Specifies the Quantity.';
                     BlankZero = true;
                 }
                 field("Value before Depreciation"; Rec."Value before Depreciation")
                 {
-                    ToolTip = 'Specifies the Value before Depreciation.';
                     BlankZero = true;
                 }
                 field("Value after Depreciation"; Rec."Value after Depreciation")
                 {
-                    ToolTip = 'Specifies the Value after Depreciation.';
                     BlankZero = true;
                 }
                 field("Depreciation Amount"; Rec."Depreciation Amount")
                 {
-                    ToolTip = 'Specifies the Depreciation Amount.';
                     BlankZero = true;
                 }
             }

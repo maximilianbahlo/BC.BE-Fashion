@@ -12,13 +12,14 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             Caption = 'Ident Numbers Type';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
+            ToolTip = 'Specifies the Ident Numbers Type.';
         }
         field(5079205; "BET FN Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             var
                 ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
@@ -35,7 +36,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             var
                 ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
@@ -52,7 +53,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
                 ColourAssi_LT: Record "BET FN Colours Assigned";
@@ -76,12 +77,14 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             Caption = 'Statistic Colour Code';
             Editable = false;
             TableRelation = "BET FN Statistic Colour";
+            ToolTip = 'Specifies the Statistic Colour Code.';
         }
         field(5079219; "BET FN Colour Description"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Editable = true;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(5079220; "BET FN EAN Code"; Code[20])
         {
@@ -89,7 +92,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             Caption = 'EAN Code';
             TableRelation = if ("Item No." = filter(<> '')) "BET FN EAN".Code where("Item No." = field("Item No."));
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the EAN Code.';
             trigger OnValidate()
             var
                 ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
@@ -299,6 +302,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             DataClassification = CustomerContent;
             AutoFormatType = 2;
             Caption = 'Label Price (LCY)';
+            ToolTip = 'Specifies the Label Price (LCY).';
         }
         field(5079311; "BET FN Label Type"; Code[10])
         {
@@ -311,7 +315,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             DataClassification = CustomerContent;
             AutoFormatType = 2;
             Caption = 'Gross Sales Price (LCY)';
-
+            ToolTip = 'Specifies the Gross Sales Price (LCY).';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -363,7 +367,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             DataClassification = CustomerContent;
             AutoFormatType = 2;
             Caption = 'Realized Gross Sales Price (L.';
-
+            ToolTip = 'Specifies the Realized Gross Sales Price (LCY).';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -434,11 +438,13 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         {
             DataClassification = CustomerContent;
             Caption = 'Sale Time';
+            ToolTip = 'Specifies the Sale Time.';
         }
         field(5079336; "BET FN Cash Register No"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Cash Register No.';
+            ToolTip = 'Specifies the Cash Register No.';
         }
         field(5079337; "BET FN Sales Bonus"; Code[10])
         {
@@ -616,6 +622,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             DataClassification = CustomerContent;
             Caption = 'Valuation Price';
             Editable = false;
+            ToolTip = 'Specifies the Valuation Price.';
         }
         field(5079401; "BET FN Contact No"; Code[20])
         {
@@ -680,7 +687,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         {
             DataClassification = CustomerContent;
             Caption = 'Item No. 2';
-
+            ToolTip = 'Specifies the Item No. 2';
             trigger OnLookup()
             var
                 Item_LT: Record Item;
@@ -713,7 +720,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             DataClassification = CustomerContent;
             AutoFormatType = 2;
             Caption = 'New Gross Sales Price (LCY)';
-
+            ToolTip = 'Specifies the New Gross Sales Price (LCY).';
             trigger OnValidate()
             begin
                 "BET FN New Valuation Price" := "BET FN New Gross Sales Pr LCY";
@@ -724,6 +731,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
             DataClassification = CustomerContent;
             Caption = 'New Valuation Price';
             Editable = false;
+            ToolTip = 'Specifies the New Valuation Price.';
         }
         #region [intercompany]
         field(5232661; "BET FN Is Intercompany Sale"; Boolean)

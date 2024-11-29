@@ -35,7 +35,7 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
             InitValue = EAN;
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
-
+            ToolTip = 'Specifies the default Ident No. Type.';
             trigger OnValidate()
             var
                 FashSetup_LT: Record "BET FN Fashion Setup";
@@ -52,19 +52,21 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
             DataClassification = CustomerContent;
             Caption = 'Def. Size Run';
             TableRelation = "BET FN Size Runs Total";
+            ToolTip = 'Specifies the default Size Run.';
         }
         field(5079215; "BET FN Def Colour"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Def. Colour';
             TableRelation = "BET FN Colour";
+            ToolTip = 'Specifies the default Colour.';
         }
         field(5079265; "BET FN Rounded Prices Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Rounded Prices Code';
             TableRelation = "BET FN Rounded Prices Header";
-
+            ToolTip = 'Specifies the Rounded Prices Code.';
             trigger OnValidate()
             var
                 RoundedPricesHeader_LT: Record "BET FN Rounded Prices Header";
@@ -78,7 +80,7 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
             DataClassification = CustomerContent;
             Caption = 'Divison Code';
             TableRelation = "BET FN Division";
-
+            ToolTip = 'Specifies the Division.';
             trigger OnValidate()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -104,7 +106,7 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
             DataClassification = CustomerContent;
             Caption = 'Main Waregroup Code';
             TableRelation = "BET FN Main Waregroup";
-
+            ToolTip = 'Specifies the Main Waregroup.';
             trigger OnValidate()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -125,30 +127,35 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
             DataClassification = CustomerContent;
             Caption = 'Def. VAT Bus. Posting Gr. (Price)';
             TableRelation = "VAT Business Posting Group";
+            ToolTip = 'Specifies the default VAT Business Posting Group (Price).';
         }
         field(5079310; "BET FN Def Calculation Pctg"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Def. Calculation %';
             DecimalPlaces = 1 : 3;
+            ToolTip = 'Specifies the default Calculation %.';
         }
         field(5079311; "BET FN Def Label Type"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Def. Label Type';
             TableRelation = "BET FN Label Type";
+            ToolTip = 'Specifies the default Label Type.';
         }
         field(5079312; "BET FN Def No Series"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Def. No. Series';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the default number series.';
         }
         field(5079313; "BET FN Price Class Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Price Class Code';
             TableRelation = "BET FN Price Classification".Code;
+            ToolTip = 'Specifies the Price Class Code.';
         }
         field(5079314; "BET FN Retail Trade Comm Pctg"; Decimal)
         {
@@ -165,6 +172,7 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
             DataClassification = CustomerContent;
             Caption = 'Manage Colours';
             InitValue = true;
+            ToolTip = 'Specifies if the colours are managed.';
         }
         field(5079343; "BET FN Description 2"; Text[50])
         {
@@ -176,12 +184,14 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
             DataClassification = CustomerContent;
             Caption = 'Purchaser Code';
             TableRelation = "Salesperson/Purchaser";
+            ToolTip = 'Specifies the Purchaser Code.';
         }
         field(5079346; "BET FN Base Unit Of Measure"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Base Unit of Measure';
             TableRelation = "Unit of Measure";
+            ToolTip = 'Specifies the Base Unit of Measure.';
         }
         field(5079347; "BET FN Quantity Per Ut Of Meas"; Decimal)
         {
@@ -190,6 +200,7 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
             Caption = 'Quantity per Unit Of Measure';
             DecimalPlaces = 0 : 2;
             InitValue = 1;
+            ToolTip = 'Specifies the Quantity per Unit Of Measure.';
         }
         field(5079348; "BET FN Manage Dims"; Boolean)
         {
@@ -199,11 +210,13 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
             Caption = 'Manage Dimensions';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the dimensions are managed.';
         }
         field(5079402; "BET FN Ingredient"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Ingredient';
+            ToolTip = 'Specifies if the items are ingredients.';
         }
         #region [consignment]
         field(5407700; "BET FN Rtl Con Def Gen Prod PG"; Code[20])
@@ -211,12 +224,14 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
             DataClassification = CustomerContent;
             Caption = 'Retail Consignment Def. Gen. Prod. Posting Group';
             TableRelation = "Gen. Product Posting Group".Code;
+            ToolTip = 'Specifies the default General Product Posting Group for Retail Consignment.';
         }
         field(5407701; "BET FN Rtl Con Def Inv Prod PG"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Retail Consignment Def. Inventory Posting Group';
             TableRelation = "Inventory Posting Group".Code;
+            ToolTip = 'Specifies the default Inventory Posting Group for Retail Consignment.';
         }
         #endregion [consignment]
         field(5407702; "BET FN Def Gen Prod Post Gr"; Code[20])
@@ -224,12 +239,14 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
             DataClassification = CustomerContent;
             Caption = 'Def. Gen. Prod. Posting Group';
             TableRelation = "Gen. Product Posting Group".Code;
+            ToolTip = 'Specifies the default Gen. Product Posting Group.';
         }
         field(5407703; "BET FN Def Inventory Post Gr"; Code[20])
         {
             DataClassification = CustomerContent;
             Caption = 'Def. Inventory Posting Group';
             TableRelation = "Inventory Posting Group".Code;
+            ToolTip = 'Specifies the default Inventory Posting Group.';
         }
         field(5407704; "BET FN Def Tax Group Code"; Code[20])
         {
@@ -247,6 +264,7 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
             DataClassification = CustomerContent;
             Caption = 'Def. VAT Prod. Posting Group';
             TableRelation = "VAT Product Posting Group".Code;
+            ToolTip = 'Specifies the default VAT Product Posting Group.';
         }
         field(5407707; "BET FN Def Cost. M. Rtl. Cons."; Enum "Costing Method")
         {

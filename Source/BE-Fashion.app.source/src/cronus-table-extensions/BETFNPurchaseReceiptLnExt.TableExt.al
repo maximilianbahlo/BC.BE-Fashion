@@ -28,6 +28,7 @@ tableextension 5232567 "BET FN Purchase Receipt Ln Ext" extends "Purch. Rcpt. Li
             AutoFormatType = 1;
             Caption = 'Amount (LCY)';
             Editable = false;
+            ToolTip = 'Specifies the Amount (LCY).';
         }
         field(5079203; "BET FN Amount"; Decimal)
         {
@@ -36,6 +37,7 @@ tableextension 5232567 "BET FN Purchase Receipt Ln Ext" extends "Purch. Rcpt. Li
             AutoFormatType = 1;
             Caption = 'Amount';
             Editable = false;
+            ToolTip = 'Specifies the Amount.';
         }
         field(5079204; "BET FN Identification Nos Type"; Option)
         {
@@ -53,12 +55,14 @@ tableextension 5232567 "BET FN Purchase Receipt Ln Ext" extends "Purch. Rcpt. Li
             else
             if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN Size Runs Total";
+            ToolTip = 'Specifies the Size Run.';
         }
         field(5079207; "BET FN Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
+            ToolTip = 'Specifies the Size.';
         }
         field(5079214; "BET FN Statistic Colour Code"; Code[10])
         {
@@ -75,6 +79,7 @@ tableextension 5232567 "BET FN Purchase Receipt Ln Ext" extends "Purch. Rcpt. Li
             else
             if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN Colour";
+            ToolTip = 'Specifies the Colour.';
         }
         field(5079217; "BET FN Lot Code"; Code[10])
         {
@@ -95,6 +100,7 @@ tableextension 5232567 "BET FN Purchase Receipt Ln Ext" extends "Purch. Rcpt. Li
             DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Editable = true;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(5079220; "BET FN EAN Code"; Code[20])
         {
@@ -148,7 +154,7 @@ tableextension 5232567 "BET FN Purchase Receipt Ln Ext" extends "Purch. Rcpt. Li
             Caption = 'Qty. overshipde';
             DecimalPlaces = 0 : 3;
             Editable = false;
-             ObsoleteState = Pending;
+            ObsoleteState = Pending;
             ObsoleteReason = '#30848 Pending removal - field will be replaced with field Over-Receipt Quantity.';
             ObsoleteTag = '23.5';
         }
@@ -158,7 +164,7 @@ tableextension 5232567 "BET FN Purchase Receipt Ln Ext" extends "Purch. Rcpt. Li
             Caption = 'Qty. overshipped';
             DecimalPlaces = 0 : 3;
             Editable = false;
-             ObsoleteState = Pending;
+            ObsoleteState = Pending;
             ObsoleteReason = '#30848 Pending removal - field will be replaced with field Over-Receipt Quantity.';
             ObsoleteTag = '23.5';
         }
@@ -400,6 +406,7 @@ tableextension 5232567 "BET FN Purchase Receipt Ln Ext" extends "Purch. Rcpt. Li
         {
             DataClassification = CustomerContent;
             Caption = 'No. 2';
+            ToolTip = 'Specifies the No. 2.';
         }
         field(5079393; "BET FN Posted Whse Rcpt No"; Code[20])
         {
@@ -431,6 +438,7 @@ tableextension 5232567 "BET FN Purchase Receipt Ln Ext" extends "Purch. Rcpt. Li
             DataClassification = CustomerContent;
             Caption = 'Vendor Shipment No.';
             Editable = false;
+            ToolTip = 'Specifies the Vendor Shipment No.';
         }
         field(5079441; "BET FN Quantity In Invoice"; Decimal)
         {

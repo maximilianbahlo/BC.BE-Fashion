@@ -17,11 +17,12 @@ table 5232602 "BET FN Advanced Text Mgt Tab"
             Caption = 'Table';
             NotBlank = true;
             TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
+            ToolTip = 'Specifies the Table No.';
         }
         field(2; Sale; Boolean)
         {
             Caption = 'Sale';
-
+            ToolTip = 'Specifies the Sale.';
             trigger OnValidate()
             begin
                 if not Sale then
@@ -31,7 +32,7 @@ table 5232602 "BET FN Advanced Text Mgt Tab"
         field(3; Purchase; Boolean)
         {
             Caption = 'Purchase';
-
+            ToolTip = 'Specifies the Purchase.';
             trigger OnValidate()
             begin
                 if not Purchase then
@@ -41,7 +42,7 @@ table 5232602 "BET FN Advanced Text Mgt Tab"
         field(4; Service; Boolean)
         {
             Caption = 'Service';
-
+            ToolTip = 'Specifies the Service.';
             trigger OnValidate()
             begin
                 if not Service then

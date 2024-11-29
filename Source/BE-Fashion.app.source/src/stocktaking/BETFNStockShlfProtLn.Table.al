@@ -18,6 +18,7 @@ table 5079287 "BET FN Stock Shlf Prot Ln"
         field(2; "Shelf/Bin No."; Code[10])
         {
             Caption = 'Shelf/Bin No.';
+            ToolTip = 'Specifies the Shelf/Bin No.';
         }
         field(11; Quantity; Decimal)
         {
@@ -28,6 +29,7 @@ table 5079287 "BET FN Stock Shlf Prot Ln"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Quantity.';
         }
         field(12; Entries; Integer)
         {
@@ -37,6 +39,7 @@ table 5079287 "BET FN Stock Shlf Prot Ln"
             Caption = 'Entries';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Entries.';
         }
         field(13; "Entries (incorrect)"; Integer)
         {
@@ -47,6 +50,7 @@ table 5079287 "BET FN Stock Shlf Prot Ln"
             Caption = 'Entries (incorrect)';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Entries (incorrect).';
         }
         field(14; "Quantity (incorrect)"; Decimal)
         {
@@ -58,6 +62,7 @@ table 5079287 "BET FN Stock Shlf Prot Ln"
             DecimalPlaces = 0 : 5;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Quantity (incorrect).';
         }
     }
 

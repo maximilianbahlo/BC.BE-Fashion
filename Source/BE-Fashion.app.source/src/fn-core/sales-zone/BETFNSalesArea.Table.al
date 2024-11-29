@@ -15,15 +15,18 @@ table 5079389 "BET FN Sales Area"
         {
             Caption = 'Area Code';
             TableRelation = "BET FN Sales Zone";
+            ToolTip = 'Specifies the Area Code.';
         }
         field(2; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Location Code.';
         }
         field(3; "Start Date"; Date)
         {
             Caption = 'Start Date';
+            ToolTip = 'Specifies the Start Date.';
         }
         field(4; Type; Option)
         {
@@ -31,7 +34,7 @@ table 5079389 "BET FN Sales Area"
             InitValue = "Sales Zone";
             OptionCaption = 'Division,Main Waregroup,Item Category,Sales Zone';
             OptionMembers = Division,"Main Waregroup","Item Category","Sales Zone";
-
+            ToolTip = 'Specifies the Type.';
             trigger OnValidate()
             begin
                 if Type = Type::"Sales Zone" then
@@ -48,7 +51,7 @@ table 5079389 "BET FN Sales Area"
             if (Type = const("Item Category")) "Item Category"
             else
             if (Type = const("Sales Zone")) "BET FN Sales Zone";
-
+            ToolTip = 'Specifies the Code.';
             trigger OnValidate()
             begin
                 case Type of
@@ -71,10 +74,12 @@ table 5079389 "BET FN Sales Area"
         {
             Caption = 'Description';
             Editable = false;
+            ToolTip = 'Specifies the Description.';
         }
         field(7; "Area"; Decimal)
         {
             Caption = 'Area';
+            ToolTip = 'Specifies the Area.';
         }
     }
 

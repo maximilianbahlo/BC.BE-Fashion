@@ -13,7 +13,7 @@ table 5138640 "BET FN Planning Export Fld Ref"
         {
             Caption = 'Export Field No.';
             NotBlank = true;
-
+            ToolTip = 'Specifies the Export Field No.';
             trigger OnLookup()
             begin
                 PlanSetup_GT.FindFirst();
@@ -44,7 +44,7 @@ table 5138640 "BET FN Planning Export Fld Ref"
         {
             Caption = 'Cube Field No.';
             NotBlank = true;
-
+            ToolTip = 'Specifies the Cube Field No.';
             trigger OnLookup()
             begin
                 Field_GT.Reset();
@@ -73,15 +73,18 @@ table 5138640 "BET FN Planning Export Fld Ref"
         {
             Caption = 'Cube Field Description';
             Editable = false;
+            ToolTip = 'Specifies the Cube Field Description.';
         }
         field(5; "Export Field Description"; Text[50])
         {
             Caption = 'Export Field Description';
             Editable = false;
+            ToolTip = 'Specifies the Export Field Description.';
         }
         field(6; "Reverse Sign"; Boolean)
         {
             Caption = 'Reverse Sign';
+            ToolTip = 'Specifies the Reverse Sign.';
         }
     }
 

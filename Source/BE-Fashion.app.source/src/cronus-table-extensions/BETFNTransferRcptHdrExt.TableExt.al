@@ -63,6 +63,7 @@ tableextension 5232576 "BET FN Transfer Rcpt Hdr Ext" extends "Transfer Receipt 
             DataClassification = CustomerContent;
             Caption = 'Source Type';
             Editable = false;
+            ToolTip = 'Specifies the Source Type.';
         }
         field(5407542; "BET FN Source Subtype"; Integer)
         {
@@ -75,6 +76,7 @@ tableextension 5232576 "BET FN Transfer Rcpt Hdr Ext" extends "Transfer Receipt 
             DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
+            ToolTip = 'Specifies the Source No.';
         }
         field(5079201; "BET FN Transfer-from Company"; Text[30])
         {

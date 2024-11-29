@@ -21,23 +21,18 @@ page 5594106 "BET FN Pull Back Statistic"
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                 }
                 field(NoOfLocScanNotStarted; Rec."No. of Loc. Scan not started")
                 {
-                    ToolTip = 'Specifies the No. of Loc. Scan not started.';
                 }
                 field(NoOfLocScanStartNotFin; Rec."No. of Loc. Scan startNot fin")
                 {
-                    ToolTip = 'Specifies the No. of Loc. Scan started and not finished.';
                 }
                 field(NoOfLocScanFinished; Rec."No. of Loc. Scan finished")
                 {
-                    ToolTip = 'Specifies the No. of Loc. Scan finished.';
                 }
                 field("No. of Loc. Scan finished"; IndicatorScanFinished_G)
                 {

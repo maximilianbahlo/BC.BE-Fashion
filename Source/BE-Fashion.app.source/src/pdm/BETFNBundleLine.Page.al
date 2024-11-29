@@ -20,12 +20,10 @@ page 5079218 "BET FN Bundle Line"
                 Caption = 'General';
                 field("Quantity per Lot"; Rec."Quantity per Lot")
                 {
-                    ToolTip = 'Specifies the Quantity per Lot.';
                     Editable = false;
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                     Editable = false;
                 }
             }
@@ -34,18 +32,14 @@ page 5079218 "BET FN Bundle Line"
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     Editable = "Item No.Editable";
                 }
                 field("Line Type"; Rec."Line Type")
                 {
-                    ToolTip = 'Specifies the Line Type.';
                     Editable = false;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
-
                     trigger OnValidate()
                     begin
                         ColourOnAfterValidate();
@@ -53,8 +47,6 @@ page 5079218 "BET FN Bundle Line"
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
-
                     trigger OnValidate()
                     begin
                         SizeRunOnAfterValidate();
@@ -62,16 +54,13 @@ page 5079218 "BET FN Bundle Line"
                 }
                 field(Text; Rec.Text)
                 {
-                    ToolTip = 'Specifies the Text.';
                 }
                 field("Qty. per Lot Colour"; Rec."Qty. per Lot Colour")
                 {
-                    ToolTip = 'Specifies the Quantity per Lot Colour.';
                     BlankZero = true;
                 }
                 field("Field 1"; Rec."Field 1")
                 {
-                    ToolTip = 'Specifies the Field 1.';
                     CaptionClass = SizeCaption[1];
                     Editable = "Field 1Editable";
                     Style = Strong;
@@ -84,7 +73,6 @@ page 5079218 "BET FN Bundle Line"
                 }
                 field("Field 2"; Rec."Field 2")
                 {
-                    ToolTip = 'Specifies the Field 2.';
                     CaptionClass = SizeCaption[2];
                     Editable = "Field 2Editable";
                     Style = Strong;
@@ -97,7 +85,6 @@ page 5079218 "BET FN Bundle Line"
                 }
                 field("Field 3"; Rec."Field 3")
                 {
-                    ToolTip = 'Specifies the Field 3.';
                     CaptionClass = SizeCaption[3];
                     Editable = "Field 3Editable";
                     Style = Strong;
@@ -110,7 +97,6 @@ page 5079218 "BET FN Bundle Line"
                 }
                 field("Field 4"; Rec."Field 4")
                 {
-                    ToolTip = 'Specifies the Field 4.';
                     CaptionClass = SizeCaption[4];
                     Editable = "Field 4Editable";
                     Style = Strong;
@@ -123,7 +109,6 @@ page 5079218 "BET FN Bundle Line"
                 }
                 field("Field 5"; Rec."Field 5")
                 {
-                    ToolTip = 'Specifies the Field 5.';
                     CaptionClass = SizeCaption[5];
                     Editable = "Field 5Editable";
                     Style = Strong;
@@ -136,7 +121,6 @@ page 5079218 "BET FN Bundle Line"
                 }
                 field("Field 6"; Rec."Field 6")
                 {
-                    ToolTip = 'Specifies the Field 6.';
                     CaptionClass = SizeCaption[6];
                     Editable = "Field 6Editable";
                     Style = Strong;
@@ -149,7 +133,6 @@ page 5079218 "BET FN Bundle Line"
                 }
                 field("Field 7"; Rec."Field 7")
                 {
-                    ToolTip = 'Specifies the Field 7.';
                     CaptionClass = SizeCaption[7];
                     Editable = "Field 7Editable";
                     Style = Strong;
@@ -162,7 +145,6 @@ page 5079218 "BET FN Bundle Line"
                 }
                 field("Field 8"; Rec."Field 8")
                 {
-                    ToolTip = 'Specifies the Field 8.';
                     CaptionClass = SizeCaption[8];
                     Editable = "Field 8Editable";
                     Style = Strong;
@@ -175,7 +157,6 @@ page 5079218 "BET FN Bundle Line"
                 }
                 field("Field 9"; Rec."Field 9")
                 {
-                    ToolTip = 'Specifies the Field 9.';
                     CaptionClass = SizeCaption[9];
                     Editable = "Field 9Editable";
                     Style = Strong;
@@ -188,7 +169,6 @@ page 5079218 "BET FN Bundle Line"
                 }
                 field("Field 10"; Rec."Field 10")
                 {
-                    ToolTip = 'Specifies the Field 10.';
                     CaptionClass = SizeCaption[10];
                     Editable = "Field 10Editable";
                     Style = Strong;
@@ -201,28 +181,24 @@ page 5079218 "BET FN Bundle Line"
                 }
                 field("Field 11"; Rec."Field 11")
                 {
-                    ToolTip = 'Specifies the Field 11.';
                     CaptionClass = SizeCaption[11];
                     Style = Strong;
                     StyleExpr = "Field 11Emphasize";
                 }
                 field("Field 12"; Rec."Field 12")
                 {
-                    ToolTip = 'Specifies the Field 12.';
                     CaptionClass = SizeCaption[12];
                     Style = Strong;
                     StyleExpr = "Field 12Emphasize";
                 }
                 field("Field 13"; Rec."Field 13")
                 {
-                    ToolTip = 'Specifies the Field 13.';
                     CaptionClass = SizeCaption[13];
                     Style = Strong;
                     StyleExpr = "Field 13Emphasize";
                 }
                 field("Field 14"; Rec."Field 14")
                 {
-                    ToolTip = 'Specifies the Field 14.';
                     CaptionClass = SizeCaption[14];
                     Style = Strong;
                     StyleExpr = "Field 14Emphasize";
@@ -234,7 +210,6 @@ page 5079218 "BET FN Bundle Line"
                 }
                 field("Field 15"; Rec."Field 15")
                 {
-                    ToolTip = 'Specifies the Field 15.';
                     CaptionClass = SizeCaption[15];
                     Style = Strong;
                     StyleExpr = "Field 15Emphasize";
@@ -246,7 +221,6 @@ page 5079218 "BET FN Bundle Line"
                 }
                 field("Field 16"; Rec."Field 16")
                 {
-                    ToolTip = 'Specifies the Field 16.';
                     CaptionClass = SizeCaption[16];
                     Style = Strong;
                     StyleExpr = "Field 16Emphasize";
@@ -259,7 +233,6 @@ page 5079218 "BET FN Bundle Line"
                 }
                 field("Field 17"; Rec."Field 17")
                 {
-                    ToolTip = 'Specifies the Field 17.';
                     CaptionClass = SizeCaption[17];
                     Style = Strong;
                     StyleExpr = "Field 17Emphasize";
@@ -272,7 +245,6 @@ page 5079218 "BET FN Bundle Line"
                 }
                 field("Field 18"; Rec."Field 18")
                 {
-                    ToolTip = 'Specifies the Field 18.';
                     CaptionClass = SizeCaption[18];
                     Style = Strong;
                     StyleExpr = "Field 18Emphasize";
@@ -285,7 +257,6 @@ page 5079218 "BET FN Bundle Line"
                 }
                 field("Field 19"; Rec."Field 19")
                 {
-                    ToolTip = 'Specifies the Field 19.';
                     CaptionClass = SizeCaption[19];
                     Style = Strong;
                     StyleExpr = "Field 19Emphasize";
@@ -298,7 +269,6 @@ page 5079218 "BET FN Bundle Line"
                 }
                 field("Field 20"; Rec."Field 20")
                 {
-                    ToolTip = 'Specifies the Field 20.';
                     CaptionClass = SizeCaption[18];
                     Style = Strong;
                     StyleExpr = "Field 20Emphasize";

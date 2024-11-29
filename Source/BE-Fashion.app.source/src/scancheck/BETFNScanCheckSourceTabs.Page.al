@@ -18,8 +18,6 @@ page 5407684 "BET FN Scan Check Source Tabs"
             {
                 field("Source Table No."; Rec."Source Table No.")
                 {
-                    ToolTip = 'Specifies the value of the Source Table No. field.';
-
                     trigger OnValidate()
                     begin
                         CurrPage.Update();
@@ -34,28 +32,22 @@ page 5407684 "BET FN Scan Check Source Tabs"
                 field("Scan Check Sum Item"; Rec."Scan Check Sum Item")
                 {
                     Caption = 'Scan Check Sum Item';
-                    ToolTip = 'Specifies the value of the Sum Item field.';
                 }
                 field("Scan Check Sum Item Colour"; Rec."Scan Check Sum Item Colour")
                 {
                     Caption = 'Scan Check Sum Item Colour';
-                    ToolTip = 'Specifies the value of the Sum Colour field.';
                 }
                 field("Scan Check Sum Item Variant"; Rec."Scan Check Sum Item Variant")
                 {
                     Caption = 'Scan Check Sum Item Variant';
-                    ToolTip = 'Specifies the value of the Sum Item Variant field.';
                 }
                 field("Default View"; Rec."Default View")
                 {
                     Caption = 'Default View';
-                    ToolTip = 'Specifies the value of the Default View field.';
                 }
                 field("Allow unknown SKU"; Rec."Allow unknown SKU")
                 {
                     Caption = 'Allow unknown SKU';
-                    ToolTip = 'Specifies the value of the Allow unknown SKU field.';
-
                     trigger OnValidate()
                     begin
                         CheckForDocument()
@@ -64,27 +56,21 @@ page 5407684 "BET FN Scan Check Source Tabs"
                 field("Allow complete confirmation"; Rec."Allow complete confirmation")
                 {
                     Caption = 'Allow complete confirmation';
-                    ToolTip = 'Specifies the value of the Allow complete confirmation field.';
                 }
                 field("Create also for empty document"; Rec."Create also for empty document")
                 {
                     Caption = 'Create also for empty document';
-                    ToolTip = 'Specifies the value of the Create also for empty document field.';
                 }
                 field("Allow to change Variant"; Rec."Allow to change Variant")
                 {
                     Caption = 'Allow to change Variant';
-                    ToolTip = 'Specifies the value of the Allow to change Variant field.';
                 }
                 field("Allow manual quantity input"; Rec."Allow manual quantity input")
                 {
                     Caption = 'Allow manual quantity input';
-                    ToolTip = 'Specifies the value of the Allow manual quantity input field.';
                 }
                 field("Allow Overship"; Rec."Allow Overship")
                 {
-                    ToolTip = 'Specifies if overshipping should be allowed.';
-
                     trigger OnValidate()
                     begin
                         CheckForDocument()
@@ -92,53 +78,42 @@ page 5407684 "BET FN Scan Check Source Tabs"
                 }
                 field("Print after Posting"; Rec."Auto. Print after Posting")
                 {
-                    ToolTip = 'Specifies if the posted lines from the source document will be printed automatically.';
                 }
                 field("Info Field No. 1"; Rec."Info Field No. 1")
                 {
                     Caption = 'Info Field No. 1';
-                    ToolTip = 'Specifies the value of the information field.';
                     // LookupPageID = "Fields";
                 }
                 field("Info Field Name 1"; Rec."Info Field Name 1")
                 {
                     Caption = 'Info Field Name 1';
-                    ToolTip = 'Specifies the value of the information field.';
                 }
                 field("Info Field No. 2"; Rec."Info Field No. 2")
                 {
-                    ToolTip = 'Specifies the value of the information field.';
                     // LookupPageID = "Fields";
                 }
                 field("Info Field Name 2"; Rec."Info Field Name 2")
                 {
-                    ToolTip = 'Specifies the value of the information field.';
                 }
                 field("Info Field No. 3"; Rec."Info Field No. 3")
                 {
-                    ToolTip = 'Specifies the value of the information field.';
                     // LookupPageID = "Fields";
                 }
                 field("Info Field Name 3"; Rec."Info Field Name 3")
                 {
-                    ToolTip = 'Specifies the value of the information field.';
                 }
                 field("Info Field No. 4"; Rec."Info Field No. 4")
                 {
-                    ToolTip = 'Specifies the value of the information field.';
                     // LookupPageID = "Fields";
                 }
                 field("Info Field Name 4"; Rec."Info Field Name 4")
                 {
-                    ToolTip = 'Specifies the value of the information field.';
                 }
                 field("Correction Journal Template"; Rec."Correction Journal Template")
                 {
-                    ToolTip = 'Specifies the value of the Correction Journal Template field.';
                 }
                 field("Correction Journal Batch"; Rec."Correction Journal Batch")
                 {
-                    ToolTip = 'Specifies the value of the Correction Journal Batch field.';
                 }
             }
         }

@@ -22,7 +22,7 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
             DataClassification = CustomerContent;
             Caption = 'Model No.';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the value of the Model No. field.';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -38,42 +38,49 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
             DataClassification = CustomerContent;
             Caption = 'Model Variant';
             TableRelation = "Item Variant".Code where("Item No." = field("BET FN Model No"));
+            ToolTip = 'Specifies the value of the Model Variant field.';
         }
         field(5138663; "BET FN Model Colour"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Model Colour';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("BET FN Model No"));
+            ToolTip = 'Specifies the value of the Model Colour field.';
         }
         field(5138664; "BET FN Model Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Model Size Run';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("BET FN Model No"));
+            ToolTip = 'Specifies the value of the Model Size Run field.';
         }
         field(5138665; "BET FN Model Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Model Size';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Model Size Run"));
+            ToolTip = 'Specifies the value of the Model Size field.';
         }
         field(5138666; "BET FN Ingredient Colour"; Code[35])
         {
             DataClassification = CustomerContent;
             Caption = 'Comp. Colour';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("No."));
+            ToolTip = 'Specifies the value of the Ingredient Colour field.';
         }
         field(5138667; "BET FN Ingredient Size Run"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Comp. Size Run';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("No."));
+            ToolTip = 'Specifies the value of the Ingredient Size Run field.';
         }
         field(5138668; "BET FN Ingredient Size"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Comp. Size';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Ingredient Size Run"));
+            ToolTip = 'Specifies the value of the Ingredient Size field.';
         }
         field(5138669; "BET FN Base BOM"; Boolean)
         {
@@ -84,6 +91,7 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
         {
             DataClassification = CustomerContent;
             Caption = 'Prod. BOM Line No. Base';
+            ToolTip = 'Specifies the value of the Prod. BOM Line No. Base field.';
         }
         field(5138671; "BET FN Dispose"; Boolean)
         {
@@ -121,6 +129,7 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
             DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             TableRelation = "Item Category" where("BET FN Ingredient" = const(true));
+            ToolTip = 'Specifies the Item Category Code.';
         }
         field(5138677; "BET FN Ingredient Vendor No"; Code[20])
         {
@@ -128,12 +137,14 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
             Caption = 'Ingredient Vendor No.';
             Editable = false;
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Ingredient Vendor No.';
         }
         field(5138678; "BET FN Ingredient Vend Item No"; Text[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Ingredient Vendor Item No.';
             Editable = false;
+            ToolTip = 'Specifies the Ingredient Vendor Item No.';
         }
         field(5138679; "BET FN Description 3"; Text[65])
         {
@@ -149,7 +160,7 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
         {
             DataClassification = CustomerContent;
             Caption = ' No. 2';
-
+            ToolTip = 'Specifies the No. 2.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;
@@ -189,7 +200,7 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
             DataClassification = CustomerContent;
             Caption = 'Model No. 2';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the value of the Model No. 2 field.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;
@@ -231,7 +242,7 @@ tableextension 5079294 "BET FN Production BOM Line Ext" extends "Production BOM 
 
             Caption = 'Will Be Provided';
             DataClassification = CustomerContent;
-
+            ToolTip = 'Specifies the Will Be Provided.';
             trigger OnValidate()
             var
                 ProductionBOMLine_LT: Record "Production BOM Line";

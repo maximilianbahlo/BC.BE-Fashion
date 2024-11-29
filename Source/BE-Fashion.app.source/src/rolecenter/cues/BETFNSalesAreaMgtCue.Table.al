@@ -34,6 +34,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             Caption = 'Transfer Orders - All';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Transfer Orders - All field.';
         }
         field(62; "Purchase Orders All"; Integer)
         {
@@ -41,6 +42,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             Caption = 'Purchase Orders - All';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Purchase Orders - All field.';
         }
         field(100; "Label Print Jobs - All"; Integer)
         {
@@ -49,6 +51,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             Description = 'beterna THK 17.04.20';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Label Print Jobs - All field.';
         }
         field(101; "Label Print Jobs Released"; Integer)
         {
@@ -57,6 +60,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             Description = 'beterna THK 17.04.20';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Label Print Jobs - Released field.';
         }
         field(102; "Distribution - All"; Integer)
         {
@@ -65,6 +69,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             Caption = 'Distribution - All';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Distribution - All field.';
         }
         field(103; "Distribution - Open"; Integer)
         {
@@ -73,6 +78,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             Caption = 'Distribution - Open';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Distribution - Open field.';
         }
         field(104; "NOS from Location Inventory"; Integer)
         {
@@ -81,6 +87,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             Caption = 'NOS from Location Inventory';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the NOS from Location Inventory field.';
         }
         field(105; "NOS from Order"; Integer)
         {
@@ -89,6 +96,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             Caption = 'NOS from Order';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the NOS from Order field.';
         }
         field(106; "Price Management - Open"; Integer)
         {
@@ -97,6 +105,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             Caption = 'Price Management - Open';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Price Management - Open field.';
         }
         field(107; "Price Management - Released"; Integer)
         {
@@ -105,6 +114,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             Caption = 'Price Management - Released';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Price Management - Released field.';
         }
         field(108; "Price Management - Posted"; Integer)
         {
@@ -113,6 +123,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             Caption = 'Price Management - Posted';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the Price Management - Posted field.';
         }
         field(111; "NOS Items"; Integer)
         {
@@ -121,6 +132,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             Caption = 'NOS Items';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the NOS Items field.';
         }
         field(112; "NOS Item Colours"; Integer)
         {
@@ -129,6 +141,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             Caption = 'NOS Item Colours';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the NOS Item Colours field.';
         }
         field(113; "NOS Locations"; Integer)
         {
@@ -137,6 +150,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             Caption = 'NOS Locations';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the value of the NOS Locations field.';
         }
         field(121; "No. of Loc. Scan not started"; Integer)
         {
@@ -145,6 +159,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             Caption = 'Loc. Scan not started';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Loc. Scan not started.';
         }
         field(122; "No. of Loc. Scan startnot fin"; Integer)
         {
@@ -154,6 +169,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             Caption = 'Loc. Scan started and not finished';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Loc. Scan started and not finished.';
         }
         field(123; "No. of Loc. Scan finished"; Integer)
         {
@@ -164,6 +180,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             Caption = 'Loc. Scan finished';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Loc. Scan finished.';
         }
         field(124; "Rest. No of L Scan not starte"; Integer)
         {
@@ -172,6 +189,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             Caption = 'Loc. Scan not started';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Loc. Scan not started.';
         }
         field(125; "Rest. No of L Scan start nfin"; Integer)
         {
@@ -181,6 +199,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             Caption = 'Loc. Scan started and not finished';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Loc. Scan started and not finished.';
         }
         field(126; "Rest. No of L Scan finished"; Integer)
         {
@@ -191,6 +210,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
             Caption = 'Loc. Scan finished';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Loc. Scan finished.';
         }
         field(127; "Open Pull Back Documents"; Integer)
         {

@@ -24,40 +24,32 @@ page 5079355 "BET FN Stocktaking Depr Div"
                 Caption = 'General';
                 field(Division; Rec.Division)
                 {
-                    ToolTip = 'Specifies the Division.';
                     Editable = false;
                 }
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                     Editable = false;
                 }
                 field("Stocktaking Date"; Rec."Stocktaking Date")
                 {
-                    ToolTip = 'Specifies the Stocktaking Date.';
                     Editable = false;
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                     Caption = 'Description';
                     Editable = false;
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ToolTip = 'Specifies the Quantity.';
                 }
                 field("Value before Depreciation"; Rec."Value before Depreciation")
                 {
-                    ToolTip = 'Specifies the Value before Depreciation.';
                 }
                 field("Value after Depreciation"; Rec."Value after Depreciation")
                 {
-                    ToolTip = 'Specifies the Value after Depreciation.';
                 }
                 field("Depreciation Amount"; Rec."Depreciation Amount")
                 {
-                    ToolTip = 'Specifies the Depreciation Amount.';
                 }
             }
             part(Control7; "BET FN Stock Depr Div Prd")

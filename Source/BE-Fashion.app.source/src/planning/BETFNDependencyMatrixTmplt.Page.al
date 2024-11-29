@@ -23,11 +23,9 @@ page 5138660 "BET FN Dependency Matrix Tmplt"
                 Caption = 'General';
                 field("Code"; Rec.Code)
                 {
-                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
             }
             group(Eingaben)
@@ -35,42 +33,34 @@ page 5138660 "BET FN Dependency Matrix Tmplt"
                 Caption = 'Input';
                 field(Quantity; Rec.Quantity)
                 {
-                    ToolTip = 'Specifies the Quantity.';
                     Caption = 'Price Changing';
                     ValuesAllowed = Values, Prices;
                 }
                 field("Sales Value"; Rec."Sales Value")
                 {
-                    ToolTip = 'Specifies the Sales Value.';
                     ValuesAllowed = Quantity, "Sales Price";
                 }
                 field("Cost Value"; Rec."Cost Value")
                 {
-                    ToolTip = 'Specifies the Cost Value.';
                     ValuesAllowed = Quantity, "Unit Price";
                 }
                 field("Sales Price"; Rec."Sales Price")
                 {
-                    ToolTip = 'Specifies the Sales Price.';
                     ValuesAllowed = "Sales Value", Quantity;
                 }
                 field("Unit Price"; Rec."Unit Price")
                 {
-                    ToolTip = 'Specifies the Unit Price.';
                 }
                 field(Margin; Rec.Margin)
                 {
-                    ToolTip = 'Specifies the Margin.';
                     ValuesAllowed = "Sales Value", "Cost Value";
                 }
                 field("Sales Value (Margin)"; Rec."Sales Value (Margin)")
                 {
-                    ToolTip = 'Specifies the Sales Value (Margin).';
                     ValuesAllowed = "Cost Value", Margin;
                 }
                 field("Cost Value (Margin)"; Rec."Cost Value (Margin)")
                 {
-                    ToolTip = 'Specifies the Cost Value (Margin).';
                 }
             }
             group("Preisänderungen")
@@ -78,16 +68,13 @@ page 5138660 "BET FN Dependency Matrix Tmplt"
                 Caption = 'Price Changes';
                 field("CiP Sales Value incl. CiP"; Rec."CiP Sales Value incl. CiP")
                 {
-                    ToolTip = 'Specifies the CiP Sales Value incl. CiP.';
                     ValuesAllowed = "Sales Value", "Change in Prices";
                 }
                 field("CiP Sales Value"; Rec."CiP Sales Value")
                 {
-                    ToolTip = 'Specifies the CiP Sales Value.';
                 }
                 field("CiP Change in Prices"; Rec."CiP Change in Prices")
                 {
-                    ToolTip = 'Specifies the CiP Change in Prices.';
                     ValuesAllowed = "Sales Value", "Sales Value incl. CiP";
                 }
             }

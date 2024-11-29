@@ -23,31 +23,24 @@ page 5079249 "BET FN Gratification Dtl Lns"
                 ShowCaption = false;
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the Document No.';
                 }
                 field("Contact No."; Rec."Contact No.")
                 {
-                    ToolTip = 'Specifies the Contact No.';
                 }
                 field("Item Ledger Entry No."; Rec."Item Ledger Entry No.")
                 {
-                    ToolTip = 'Specifies the Item Ledger Entry No.';
                 }
                 field("Sales (LCY)"; Rec."Sales (LCY)")
                 {
-                    ToolTip = 'Specifies the Sales (LCY).';
                 }
                 field("Item Ledger Entry Posting Date"; Rec."Item Ledger Entry Posting Date")
                 {
-                    ToolTip = 'Specifies the Item Ledger Entry Posting Date.';
                 }
                 field("Gratification %"; Rec."Gratification %")
                 {
-                    ToolTip = 'Specifies the Gratification %.';
                 }
                 field("Gratification Amount (LCY)"; Rec."Gratification Amount (LCY)")
                 {
-                    ToolTip = 'Specifies the Gratification Amount (LCY).';
                 }
             }
         }

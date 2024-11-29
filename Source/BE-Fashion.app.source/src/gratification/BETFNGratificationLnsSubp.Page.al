@@ -22,34 +22,27 @@ page 5079248 "BET FN Gratification Lns Subp"
                 ShowCaption = false;
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the Document No.';
                     Visible = false;
                 }
                 field("Contact No."; Rec."Contact No.")
                 {
-                    ToolTip = 'Specifies the Contact No.';
                 }
                 field(Name; Rec.Name)
                 {
-                    ToolTip = 'Specifies the Name.';
                 }
                 field(City; Rec.City)
                 {
-                    ToolTip = 'Specifies the City.';
                     Visible = false;
                 }
                 field("No. of Detail Lines"; Rec."No. of Detail Lines")
                 {
-                    ToolTip = 'Specifies the number of Detail Lines.';
                     BlankZero = true;
                 }
                 field("Sales (LCY)"; Rec."Sales (LCY)")
                 {
-                    ToolTip = 'Specifies the Sales (LCY).';
                 }
                 field("Gratification %"; Rec."Gratification %")
                 {
-                    ToolTip = 'Specifies the Gratification %.';
                     BlankZero = true;
 
                     trigger OnValidate()
@@ -59,7 +52,6 @@ page 5079248 "BET FN Gratification Lns Subp"
                 }
                 field("Gratification Amount (LCY)"; Rec."Gratification Amount (LCY)")
                 {
-                    ToolTip = 'Specifies the Gratification Amount (LCY).';
                     BlankZero = true;
 
                     trigger OnValidate()
@@ -69,20 +61,16 @@ page 5079248 "BET FN Gratification Lns Subp"
                 }
                 field("Calculated Gratification %"; Rec."Calculated Gratification %")
                 {
-                    ToolTip = 'Specifies the Calculated Gratification %.';
                 }
                 field("Calculated Grat. Amount (LCY)"; Rec."Calculated Grat. Amount (LCY)")
                 {
-                    ToolTip = 'Specifies the Calculated Grat. Amount (LCY).';
                 }
                 field("Given Gratification (Expected)"; Rec."Given Gratification (Expected)")
                 {
-                    ToolTip = 'Specifies the Given Gratification (Expected).';
                     Editable = false;
                 }
                 field("Given Gratification (Actual)"; Rec."Given Gratification (Actual)")
                 {
-                    ToolTip = 'Specifies the Given Gratification (Actual).';
                     Editable = false;
                 }
             }

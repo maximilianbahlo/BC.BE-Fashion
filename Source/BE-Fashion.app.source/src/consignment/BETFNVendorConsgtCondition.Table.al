@@ -21,7 +21,7 @@ table 5079318 "BET FN Vendor Consgt Condition"
         field(3; "Starting Date"; Date)
         {
             Caption = 'Starting Date';
-
+            ToolTip = 'Specifies the value of the Starting Date field.';
             trigger OnValidate()
             var
                 InvalidEndingDateErr: Label 'Starting Date must be before (or equal) Ending Date.';
@@ -35,7 +35,7 @@ table 5079318 "BET FN Vendor Consgt Condition"
         field(4; "Ending Date"; Date)
         {
             Caption = 'Ending Date';
-
+            ToolTip = 'Specifies the value of the Ending Date field.';
             trigger OnValidate()
             var
                 InvalidEndingDateErr: Label 'Ending Date must be after (or equal) Starting Date.';
@@ -52,7 +52,7 @@ table 5079318 "BET FN Vendor Consgt Condition"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             MaxValue = 100;
-
+            ToolTip = 'Specifies the value of the Margin % field.';
             trigger OnValidate()
             begin
                 CheckStatus();
@@ -64,7 +64,7 @@ table 5079318 "BET FN Vendor Consgt Condition"
         field(6; "Margin incl. VAT"; Boolean)
         {
             Caption = 'Margin including VAT';
-
+            ToolTip = 'Specifies the value of the Margin including VAT field.';
             trigger OnValidate()
             begin
                 CheckStatus();
@@ -73,7 +73,7 @@ table 5079318 "BET FN Vendor Consgt Condition"
         field(7; "Exclude Discounts"; Boolean)
         {
             Caption = 'Exclude Discounts';
-
+            ToolTip = 'Specifies the value of the Exclude Discounts field.';
             trigger OnValidate()
             begin
                 CheckStatus();
@@ -82,7 +82,7 @@ table 5079318 "BET FN Vendor Consgt Condition"
         field(8; "Process End Cust. Returns as"; Enum "BET FN Procs End Cust Rets as")
         {
             Caption = 'Process End Customer Returns as';
-
+            ToolTip = 'Specifies the value of the Process End Customer Returns as field.';
             trigger OnValidate()
             begin
                 CheckStatus();
@@ -92,7 +92,7 @@ table 5079318 "BET FN Vendor Consgt Condition"
         {
             Caption = 'Calc Method Fixed Price';
             DataClassification = CustomerContent;
-
+            ToolTip = 'Specifies the value of the Calc Method Fixed Price field.';
             trigger OnValidate()
             begin
                 CheckStatus();

@@ -25,20 +25,16 @@ page 5232578 "BET FN Model Assigned Colours"
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ToolTip = 'Specifies the Colour Code.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
-                    ToolTip = 'Specifies the Statistic Colour Code.';
                 }
                 field("Nos. Seasons"; Rec."Nos. Seasons")
                 {
@@ -47,7 +43,6 @@ page 5232578 "BET FN Model Assigned Colours"
                 }
                 field("Last Season"; Rec."Last Season")
                 {
-                    ToolTip = 'Specifies the Last Season.';
                     Visible = false;
                 }
                 field(NOS; Rec.NOS)
@@ -64,19 +59,15 @@ page 5232578 "BET FN Model Assigned Colours"
                 }
                 field("RGB Value"; Rec."RGB Value")
                 {
-                    ToolTip = 'Specifies the RGB-Value.';
                 }
                 field("RGB Value (Red)"; Rec."RGB Value (Red)")
                 {
-                    ToolTip = 'Specifies the RGB-Value (Red).';
                 }
                 field("RGB Value (Green)"; Rec."RGB Value (Green)")
                 {
-                    ToolTip = 'Specifies the RGB-Value (Green).';
                 }
                 field("RGB Value (Blue)"; Rec."RGB Value (Blue)")
                 {
-                    ToolTip = 'Specifies the RGB-Value (Blue).';
                 }
             }
         }

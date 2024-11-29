@@ -17,7 +17,7 @@ table 5407832 "BET FN Component Providing Hdr"
         {
             Caption = 'No.';
             Description = 'PK';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             var
                 NoSeries: Codeunit "No. Series";
@@ -31,12 +31,13 @@ table 5407832 "BET FN Component Providing Hdr"
         field(2; Description; Text[250])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(10; "Vendor No."; Code[20])
         {
             Caption = 'Vendor No.';
             TableRelation = Vendor;
-
+            ToolTip = 'Specifies the Vendor No.';
             trigger OnValidate()
             var
                 Vendor_LT: Record Vendor;
@@ -59,11 +60,12 @@ table 5407832 "BET FN Component Providing Hdr"
 
             Caption = 'Vendor Component Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Vendor Component Location Code.';
         }
         field(21; "Shipment Date"; Date)
         {
             Caption = 'Shipment Date';
-
+            ToolTip = 'Specifies the Shipment Date.';
             trigger OnValidate()
             begin
                 TestField("Providing Registered", false);
@@ -75,6 +77,7 @@ table 5407832 "BET FN Component Providing Hdr"
         field(22; "Initial Shipment Date"; Date)
         {
             Caption = 'Initial Shipment Date';
+            ToolTip = 'Specifies the Initial Shipment Date.';
         }
         field(50; "Vendor Name"; Text[100])
         {
@@ -83,6 +86,7 @@ table 5407832 "BET FN Component Providing Hdr"
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Vendor Name.';
         }
         field(100; "No. Series"; Code[20])
         {
@@ -93,7 +97,7 @@ table 5407832 "BET FN Component Providing Hdr"
         field(200; "Providing Registered"; Boolean)
         {
             Caption = 'Providing Registered';
-
+            ToolTip = 'Specifies if the providing is registered.';
             trigger OnValidate()
             var
                 ComponentProvidingLine_LT: Record "BET FN Component Providing Ln";

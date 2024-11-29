@@ -541,6 +541,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the OTB Sales Quantity.';
         }
         field(202; "OTB Cost Of Sales"; Decimal)
         {
@@ -572,6 +573,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the OTB Cost Of Sales.';
         }
         field(203; "OTB Gross Sales Amount"; Decimal)
         {
@@ -603,6 +605,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the OTB Gross Sales Amount.';
         }
         field(204; "OTB Qty. Purchase"; Decimal)
         {
@@ -635,6 +638,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the OTB Qty. Purchase.';
         }
         field(205; "OTB Cost Am. Purchase"; Decimal)
         {
@@ -666,6 +670,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the OTB Cost Am. Purchase.';
         }
         field(206; "OTB Sales Am. Purchase"; Decimal)
         {
@@ -697,6 +702,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the OTB Sales Am. Purchase.';
         }
         field(207; "OTB Qty. Closing Inv."; Decimal)
         {
@@ -729,6 +735,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the OTB Qty. Closing Inv.';
         }
         field(208; "OTB Cost Closing Inv."; Decimal)
         {
@@ -760,6 +767,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the OTB Cost Closing Inv.';
         }
         field(209; "OTB Sales Closing Inv."; Decimal)
         {
@@ -791,6 +799,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the OTB Sales Closing Inv.';
         }
         field(210; "OTB Gross Sales Pr. Reduction"; Decimal)
         {
@@ -822,6 +831,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the OTB Gross Sales Pr. Reduction.';
         }
         field(211; "OTB Qty. Init. Inv."; Decimal)
         {
@@ -974,6 +984,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'Planungsposten';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the OTB Sal. Am. Discount.';
         }
         field(401; "FSE Sale Quantity"; Decimal)
         {
@@ -1010,6 +1021,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the FSE Sale Quantity.';
         }
         field(402; "FSE Sale Value (Cost)"; Decimal)
         {
@@ -1046,6 +1058,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the FSE Sale Value (Cost).';
         }
         field(403; "FSE Sale Value"; Decimal)
         {
@@ -1082,6 +1095,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the FSE Sale Value.';
         }
         field(404; "FSE Purchase Quantity"; Decimal)
         {
@@ -1119,6 +1133,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the FSE Purchase Quantity.';
         }
         field(405; "FSE Purchase Value (Cost)"; Decimal)
         {
@@ -1155,6 +1170,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the FSE Purchase Value (Cost).';
         }
         field(406; "FSE Purchase Value"; Decimal)
         {
@@ -1191,6 +1207,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the FSE Purchase Value.';
         }
         field(407; "FSE Inventory Quantity"; Decimal)
         {
@@ -1227,6 +1244,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the FSE Inventory Quantity.';
         }
         field(408; "FSE Inventory Value (Cost)"; Decimal)
         {
@@ -1263,6 +1281,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the FSE Inventory Value (Cost).';
         }
         field(409; "FSE Inventory Value"; Decimal)
         {
@@ -1299,6 +1318,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the FSE Inventory Value.';
         }
         field(410; "FSE G.S.P. Reduction"; Decimal)
         {
@@ -1335,6 +1355,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the FSE G.S.P. Reduction.';
         }
         field(411; "FSE Gross Discount"; Decimal)
         {
@@ -1370,6 +1391,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the FSE Gross Discount.';
         }
         field(412; "FSE Change in GS-Prices"; Decimal)
         {
@@ -1403,6 +1425,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'FSE';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the FSE Change in GS-Prices.';
         }
         field(413; "FSE Sale Value Net"; Decimal)
         {
@@ -1674,6 +1697,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'PSE';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the PSE Outstanding Qty.';
         }
         field(911; "PSE Outst. Gross Sal. Amt."; Decimal)
         {
@@ -1705,6 +1729,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'PSE';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the PSE Outst. Gross Sal. Amt.';
         }
         field(912; "PSE Outstanding Amount"; Decimal)
         {
@@ -1736,6 +1761,7 @@ table 5138652 "BET FN Planning Statistic"
             Description = 'PSE';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the PSE Outstanding Amount.';
         }
         field(2010; "Plan VK Umsatz"; Decimal)
         {

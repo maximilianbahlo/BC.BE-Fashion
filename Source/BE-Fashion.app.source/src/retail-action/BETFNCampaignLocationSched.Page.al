@@ -82,32 +82,25 @@ page 5407859 "BET FN Campaign Location Sched"
                 ShowCaption = false;
                 field("Campaign No."; Rec."Campaign No.")
                 {
-                    ToolTip = 'Specifies the Campaign No.';
                     Visible = false;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Location Name"; Rec."Location Name")
                 {
-                    ToolTip = 'Specifies the Location Name.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
                 field("Starting Date"; Rec."Starting Date")
                 {
-                    ToolTip = 'Specifies the Starting Date.';
                 }
                 field("Ending Date"; Rec."Ending Date")
                 {
-                    ToolTip = 'Specifies the Ending Date.';
                 }
                 field(Canceled; Rec.Canceled)
                 {
-                    ToolTip = 'Specifies if document is canceled.';
                 }
             }
         }

@@ -22,15 +22,18 @@ table 5138681 "BET FN Material"
             Caption = 'Code';
             Description = 'BEDAV USC 30.04.2013 Property NotBlank YES';
             NotBlank = true;
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
             Description = 'BEDAV USC 22.07.15 Text30 => Text50';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; Function; Text[80])
         {
             Caption = 'Function';
+            ToolTip = 'Specifies the Function.';
         }
         field(4; "Date of Change"; Date)
         {
@@ -40,11 +43,13 @@ table 5138681 "BET FN Material"
         {
             Caption = 'Class of Material';
             TableRelation = "BET FN Material Classification";
+            ToolTip = 'Specifies the Class of Material.';
         }
         field(12; "Ingredient Content"; Code[10])
         {
             Caption = 'Ingredient Content';
             TableRelation = "BET FN Ingredient Content";
+            ToolTip = 'Specifies the Ingredient Content.';
         }
         field(13; "Nos. Description Lines"; Integer)
         {
@@ -54,6 +59,7 @@ table 5138681 "BET FN Material"
             Caption = 'Nos. Description Lines';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the No of Description Lines.';
         }
         field(20; Picture; Blob)
         {

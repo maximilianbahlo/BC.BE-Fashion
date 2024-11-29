@@ -17,52 +17,41 @@ page 5594119 "BET FN Restacking To-Locations"
                 field(DocumentNo; Rec."Document No.")
                 {
                     Visible = false;
-                    ToolTip = 'Specifies the Document No..';
                 }
                 field(ToLocationCode; Rec."To-Location Code")
                 {
-                    ToolTip = 'Specifies the To-Location Code.';
                 }
                 field(Name; Rec.Name)
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Name.';
                 }
                 field(Address; Rec.Address)
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Address.';
                 }
                 field(City; Rec.City)
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the City.';
                 }
                 field(AttachedToCompany; Rec."Attached to Company")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Attached to Company.';
                 }
                 field(CustomerPriceGroup; Rec."Customer Price Group")
                 {
                     Editable = false;
-                    ToolTip = 'Specifies the Customer Price Group.';
                 }
                 field(MinInboundQty; Rec."Min. inbound Qty.")
                 {
-                    ToolTip = 'Specifies the Min. inbound Qty..';
                 }
                 field(MaxInboundQty; Rec."Max. inbound Qty.")
                 {
-                    ToolTip = 'Specifies the Max. inbound Qty..';
                 }
                 field(MaxQtyPerColour; Rec."Max. Qty. per Colour")
                 {
-                    ToolTip = 'Specifies the Max. Qty. per Colour.';
                 }
                 field(InboundQty; Rec."Inbound Qty.")
                 {
-                    ToolTip = 'Specifies the Inbound Qty..';
                 }
             }
         }

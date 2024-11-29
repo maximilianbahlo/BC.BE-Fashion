@@ -20,7 +20,7 @@ table 5594112 "BET FN Restacking Item Colour"
             Caption = 'Item No.';
             NotBlank = true;
             TableRelation = Item;
-
+            ToolTip = 'Specifies the Item No..';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -40,11 +40,12 @@ table 5594112 "BET FN Restacking Item Colour"
             Caption = 'Colour Code';
             NotBlank = true;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Colour Code.';
         }
         field(10; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
-
+            ToolTip = 'Specifies the Item No. 2.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;
@@ -78,6 +79,7 @@ table 5594112 "BET FN Restacking Item Colour"
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Description.';
         }
         field(12; "Colour Description"; Text[100])
         {
@@ -86,6 +88,7 @@ table 5594112 "BET FN Restacking Item Colour"
             Caption = 'Colour Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(13; "Vendor No."; Code[20])
         {
@@ -100,6 +103,7 @@ table 5594112 "BET FN Restacking Item Colour"
             Caption = 'Season';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Season.';
         }
         field(15; "Keep in Stock Qty. existing"; Boolean)
         {
@@ -108,6 +112,7 @@ table 5594112 "BET FN Restacking Item Colour"
             Caption = 'Keep in Stock Qty. existing';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Keep in Stock Qty. existing.';
         }
         field(16; "Keep in Stock Qty."; Decimal)
         {
@@ -118,6 +123,7 @@ table 5594112 "BET FN Restacking Item Colour"
             DecimalPlaces = 0 : 2;
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Keep in Stock Qty..';
         }
     }
 

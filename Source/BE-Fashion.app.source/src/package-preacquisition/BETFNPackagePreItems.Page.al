@@ -14,16 +14,13 @@ page 5581066 "BET FN Package Pre. Items"
             {
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the number of the item to pack.';
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
-                    ToolTip = 'Specifies the number 2 of the item to pack.';
                 }
                 field(Quantity; Rec.Quantity)
                 {
                     Caption = 'Outstanding Quantity';
-                    ToolTip = 'Specifies the outstanding quantity of the item.';
                 }
             }
         }

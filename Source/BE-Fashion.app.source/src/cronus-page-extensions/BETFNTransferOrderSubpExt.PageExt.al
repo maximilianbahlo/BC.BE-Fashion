@@ -11,7 +11,6 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
             field("BET FN Item No 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Item No. 2.';
                 Visible = false;
             }
         }
@@ -21,28 +20,23 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
             field("BET FN Identification Nos Type"; Rec."BET FN Identification Nos Type")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Ident Numbers Type.';
                 Visible = false;
             }
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Size.';
             }
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the EAN Code.';
             }
         }
 
@@ -71,19 +65,16 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
             field("BET FN New Gross Sales Pr LCY"; Rec."BET FN New Gross Sales Pr LCY")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the New Gross Sales Price (LCY).';
                 Editable = false;
             }
             field("BET FN Transit Gs Sales Pr LCY"; Rec."BET FN Transit Gs Sales Pr LCY")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Transfer Gross Sales Price (LCY).';
                 Editable = false;
             }
             field("BET FN Cancel Reason Code"; Rec."BET FN Cancel Reason Code")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the value of the Cancel Reason Code field.';
             }
         }
 
@@ -92,7 +83,6 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
             field("BET FN Is Innercompany Posting"; Rec."BET FN Is Innercompany Posting")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies if the transfer order will be posted using the "innercompany"-process.';
                 Editable = false;
                 Visible = false;
                 Caption = 'Is Innercompany Posting';

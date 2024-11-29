@@ -19,6 +19,7 @@ table 5079339 "BET FN Commission Setup"
         {
             Caption = 'Commission Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the Commission No. Series.';
         }
         field(3; "Sales Order Type (variable)"; Code[20])
         {
@@ -34,6 +35,7 @@ table 5079339 "BET FN Commission Setup"
         {
             Caption = 'Comm. Account Document Nos.';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the Account Document No. Series.';
         }
     }
 

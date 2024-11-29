@@ -22,7 +22,6 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
             field(Media; Rec.Media)
             {
                 ShowCaption = false;
-                ToolTip = 'Specifies the media preview.';
             }
             field(NoOfPicturesText; PictureCountTxt)
             {

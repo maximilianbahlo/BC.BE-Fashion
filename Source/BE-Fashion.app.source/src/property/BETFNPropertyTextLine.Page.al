@@ -22,17 +22,14 @@ page 5138710 "BET FN Property Text Line"
                 ShowCaption = false;
                 field("Text Code"; Rec."Text Code")
                 {
-                    ToolTip = 'Specifies the Text Code.';
                     Visible = false;
                 }
                 field("Line No."; Rec."Line No.")
                 {
-                    ToolTip = 'Specifies the Line No.';
                     Visible = false;
                 }
                 field(Text; Rec.Text)
                 {
-                    ToolTip = 'Specifies the Text.';
                     Visible = false;
                     ObsoleteState = Pending;
                     ObsoleteTag = '22.4';
@@ -40,7 +37,6 @@ page 5138710 "BET FN Property Text Line"
                 }
                 field(Text2; Rec.Text2)
                 {
-                    ToolTip = 'Specifies the Text.';
                 }
             }
         }

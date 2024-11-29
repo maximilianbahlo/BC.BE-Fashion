@@ -19,15 +19,18 @@ table 5079281 "BET FN Main Waregroup"
             Caption = 'Code';
             Description = 'BEDAV USC 30.04.2013 Property NotBlank YES';
             NotBlank = true;
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(3; Division; Code[10])
         {
             Caption = 'Divison Code';
             TableRelation = "BET FN Division";
+            ToolTip = 'Specifies the Division.';
         }
         field(4; "Division Description"; Text[30])
         {
@@ -36,12 +39,14 @@ table 5079281 "BET FN Main Waregroup"
             Caption = 'Division Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Division Description.';
         }
         field(5079312; "Def. No. Series"; Code[20])
         {
             Caption = 'Def. No. Series';
             Description = 'PDM, beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
+            ToolTip = 'Specifies the Default No. Series.';
         }
     }
 

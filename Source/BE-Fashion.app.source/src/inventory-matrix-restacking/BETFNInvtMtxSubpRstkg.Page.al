@@ -26,27 +26,22 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
             {
                 field("Line Type"; Rec."Line Type")
                 {
-                    ToolTip = 'Specifies the Line Type.';
                     StyleExpr = MasterDataStyle_G;
                 }
                 field(Text; Rec.Text)
                 {
-                    ToolTip = 'Specifies the Text.';
                     StyleExpr = MasterDataStyle_G;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                     StyleExpr = MasterDataStyle_G;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the Location Code.';
                     StyleExpr = MasterDataStyle_G;
                 }
                 field("Total Quantity"; Rec."Total Quantity")
                 {
-                    ToolTip = 'Specifies the Total Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     StyleExpr = TotalTextStyle_G;
@@ -58,7 +53,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 1"; Rec."Field 1")
                 {
-                    ToolTip = 'Specifies the Field 1.';
                     CaptionClass = SizeCaption_G[1];
                     Editable = false;
                     StyleExpr = FieldTextStyle_G;
@@ -85,7 +79,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 2"; Rec."Field 2")
                 {
-                    ToolTip = 'Specifies the Field 2.';
                     CaptionClass = SizeCaption_G[2];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field2Visible_G;
@@ -111,7 +104,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 3"; Rec."Field 3")
                 {
-                    ToolTip = 'Specifies the Field 3.';
                     CaptionClass = SizeCaption_G[3];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field3Visible_G;
@@ -137,7 +129,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 4"; Rec."Field 4")
                 {
-                    ToolTip = 'Specifies the Field 4.';
                     CaptionClass = SizeCaption_G[4];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field4Visible_G;
@@ -163,7 +154,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 5"; Rec."Field 5")
                 {
-                    ToolTip = 'Specifies the Field 5.';
                     CaptionClass = SizeCaption_G[5];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field5Visible_G;
@@ -189,7 +179,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 6"; Rec."Field 6")
                 {
-                    ToolTip = 'Specifies the Field 6.';
                     CaptionClass = SizeCaption_G[6];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field6Visible_G;
@@ -215,7 +204,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 7"; Rec."Field 7")
                 {
-                    ToolTip = 'Specifies the Field 7.';
                     CaptionClass = SizeCaption_G[7];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field7Visible_G;
@@ -241,7 +229,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 8"; Rec."Field 8")
                 {
-                    ToolTip = 'Specifies the Field 8.';
                     CaptionClass = SizeCaption_G[8];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field8Visible_G;
@@ -267,7 +254,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 9"; Rec."Field 9")
                 {
-                    ToolTip = 'Specifies the Field 9.';
                     CaptionClass = SizeCaption_G[9];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field9Visible_G;
@@ -293,7 +279,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 10"; Rec."Field 10")
                 {
-                    ToolTip = 'Specifies the Field 10.';
                     CaptionClass = SizeCaption_G[10];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field10Visible_G;
@@ -319,7 +304,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 11"; Rec."Field 11")
                 {
-                    ToolTip = 'Specifies the Field 11.';
                     CaptionClass = SizeCaption_G[11];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field11Visible_G;
@@ -345,7 +329,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 12"; Rec."Field 12")
                 {
-                    ToolTip = 'Specifies the Field 12.';
                     CaptionClass = SizeCaption_G[12];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field12Visible_G;
@@ -371,7 +354,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 13"; Rec."Field 13")
                 {
-                    ToolTip = 'Specifies the Field 13.';
                     CaptionClass = SizeCaption_G[13];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field13Visible_G;
@@ -397,7 +379,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 14"; Rec."Field 14")
                 {
-                    ToolTip = 'Specifies the Field 14.';
                     CaptionClass = SizeCaption_G[14];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field14Visible_G;
@@ -423,7 +404,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 15"; Rec."Field 15")
                 {
-                    ToolTip = 'Specifies the Field 15.';
                     CaptionClass = SizeCaption_G[15];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field15Visible_G;
@@ -449,7 +429,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 16"; Rec."Field 16")
                 {
-                    ToolTip = 'Specifies the Field 16.';
                     CaptionClass = SizeCaption_G[16];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field16Visible_G;
@@ -475,7 +454,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 17"; Rec."Field 17")
                 {
-                    ToolTip = 'Specifies the Field 17.';
                     CaptionClass = SizeCaption_G[17];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field17Visible_G;
@@ -501,7 +479,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 18"; Rec."Field 18")
                 {
-                    ToolTip = 'Specifies the Field 18.';
                     CaptionClass = SizeCaption_G[18];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field18Visible_G;
@@ -527,7 +504,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 19"; Rec."Field 19")
                 {
-                    ToolTip = 'Specifies the Field 19.';
                     CaptionClass = SizeCaption_G[19];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field19Visible_G;
@@ -553,7 +529,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 20"; Rec."Field 20")
                 {
-                    ToolTip = 'Specifies the Field 20.';
                     CaptionClass = SizeCaption_G[20];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field20Visible_G;
@@ -579,7 +554,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 21"; Rec."Field 21")
                 {
-                    ToolTip = 'Specifies the Field 21.';
                     CaptionClass = SizeCaption_G[21];
                     Editable = false;
                     StyleExpr = FieldTextStyle_G;
@@ -606,7 +580,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 22"; Rec."Field 22")
                 {
-                    ToolTip = 'Specifies the Field 22.';
                     CaptionClass = SizeCaption_G[22];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field22Visible_G;
@@ -632,7 +605,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 23"; Rec."Field 23")
                 {
-                    ToolTip = 'Specifies the Field 23.';
                     CaptionClass = SizeCaption_G[23];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field23Visible_G;
@@ -658,7 +630,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 24"; Rec."Field 24")
                 {
-                    ToolTip = 'Specifies the Field 24.';
                     CaptionClass = SizeCaption_G[24];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field24Visible_G;
@@ -684,7 +655,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 25"; Rec."Field 25")
                 {
-                    ToolTip = 'Specifies the Field 25.';
                     CaptionClass = SizeCaption_G[25];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field25Visible_G;
@@ -710,7 +680,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 26"; Rec."Field 26")
                 {
-                    ToolTip = 'Specifies the Field 26.';
                     CaptionClass = SizeCaption_G[26];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field26Visible_G;
@@ -736,7 +705,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 27"; Rec."Field 27")
                 {
-                    ToolTip = 'Specifies the Field 27.';
                     CaptionClass = SizeCaption_G[27];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field27Visible_G;
@@ -762,7 +730,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 28"; Rec."Field 28")
                 {
-                    ToolTip = 'Specifies the Field 28.';
                     CaptionClass = SizeCaption_G[28];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field28Visible_G;
@@ -788,7 +755,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 29"; Rec."Field 29")
                 {
-                    ToolTip = 'Specifies the Field 29.';
                     CaptionClass = SizeCaption_G[29];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field29Visible_G;
@@ -814,7 +780,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 30"; Rec."Field 30")
                 {
-                    ToolTip = 'Specifies the Field 30.';
                     CaptionClass = SizeCaption_G[30];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field30Visible_G;
@@ -840,7 +805,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 31"; Rec."Field 31")
                 {
-                    ToolTip = 'Specifies the Field 31.';
                     CaptionClass = SizeCaption_G[31];
                     Editable = false;
                     StyleExpr = FieldTextStyle_G;
@@ -867,7 +831,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 32"; Rec."Field 32")
                 {
-                    ToolTip = 'Specifies the Field 32.';
                     CaptionClass = SizeCaption_G[32];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field32Visible_G;
@@ -893,7 +856,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 33"; Rec."Field 33")
                 {
-                    ToolTip = 'Specifies the Field 33.';
                     CaptionClass = SizeCaption_G[33];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field33Visible_G;
@@ -919,7 +881,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 34"; Rec."Field 34")
                 {
-                    ToolTip = 'Specifies the Field 34.';
                     CaptionClass = SizeCaption_G[34];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field34Visible_G;
@@ -945,7 +906,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 35"; Rec."Field 35")
                 {
-                    ToolTip = 'Specifies the Field 35.';
                     CaptionClass = SizeCaption_G[35];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field35Visible_G;
@@ -971,7 +931,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 36"; Rec."Field 36")
                 {
-                    ToolTip = 'Specifies the Field 36.';
                     CaptionClass = SizeCaption_G[36];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field36Visible_G;
@@ -997,7 +956,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 37"; Rec."Field 37")
                 {
-                    ToolTip = 'Specifies the Field 37.';
                     CaptionClass = SizeCaption_G[37];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field37Visible_G;
@@ -1023,7 +981,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 38"; Rec."Field 38")
                 {
-                    ToolTip = 'Specifies the Field 38.';
                     CaptionClass = SizeCaption_G[38];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field38Visible_G;
@@ -1049,7 +1006,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 39"; Rec."Field 39")
                 {
-                    ToolTip = 'Specifies the Field 39.';
                     CaptionClass = SizeCaption_G[39];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field39Visible_G;
@@ -1075,7 +1031,6 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 }
                 field("Field 40"; Rec."Field 40")
                 {
-                    ToolTip = 'Specifies the Field 40.';
                     CaptionClass = SizeCaption_G[40];
                     StyleExpr = FieldTextStyle_G;
                     Visible = Field40Visible_G;

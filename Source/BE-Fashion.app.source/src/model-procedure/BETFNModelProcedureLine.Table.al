@@ -14,6 +14,7 @@ table 5138678 "BET FN Model Procedure Line"
         field(1; "Item No."; Code[20])
         {
             Caption = 'Item No.';
+            ToolTip = 'Specifies the Item No.';
         }
         field(2; "Process Chain No."; Code[20])
         {
@@ -25,7 +26,7 @@ table 5138678 "BET FN Model Procedure Line"
         {
             Caption = 'Confirmed Date';
             Description = 'Fashion PK';
-
+            ToolTip = 'Specifies the Confirmed Date.';
             trigger OnValidate()
             var
                 ModProcLine_LT: Record "BET FN Model Procedure Line";
@@ -77,6 +78,7 @@ table 5138678 "BET FN Model Procedure Line"
         {
             Caption = 'Affects Ending Date';
             Description = 'Fashion PK';
+            ToolTip = 'Specifies the affected ending date.';
         }
         field(8; "Table ID"; Integer)
         {
@@ -97,12 +99,14 @@ table 5138678 "BET FN Model Procedure Line"
         field(10; "Preparation Date"; Date)
         {
             Caption = 'Preparation Date';
+            ToolTip = 'Specifies the Preparation Date.';
         }
         field(11; Responsibility; Code[20])
         {
             Caption = 'Responsibility';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
+            ToolTip = 'Specifies the Responsibility.';
         }
         field(12; "Field ID"; Integer)
         {
@@ -129,7 +133,7 @@ table 5138678 "BET FN Model Procedure Line"
         {
             Caption = 'Task Code';
             TableRelation = "BET FN Model Procedure Tasks";
-
+            ToolTip = 'Specifies the Task Code.';
             trigger OnValidate()
             var
                 ModelProcTask_LT: Record "BET FN Model Procedure Tasks";
@@ -165,6 +169,7 @@ table 5138678 "BET FN Model Procedure Line"
         field(20; Description; Text[80])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(21; "Active Version"; Boolean)
         {
@@ -174,6 +179,7 @@ table 5138678 "BET FN Model Procedure Line"
         field(22; "Description 2"; Text[80])
         {
             Caption = 'Description 2';
+            ToolTip = 'Specifies the Description 2.';
         }
         field(23; "Calculation Condition"; Option)
         {
@@ -181,17 +187,19 @@ table 5138678 "BET FN Model Procedure Line"
             Description = 'Fashion PK';
             OptionCaption = '<<>,>,<>';
             OptionMembers = "0","1","2";
+            ToolTip = 'Specifies the Calculation Condition.';
         }
         field(35; Status; Option)
         {
             Caption = 'Status';
             OptionCaption = 'Open,Finished,Canceled';
             OptionMembers = Open,Finished,Canceled;
+            ToolTip = 'Specifies the Status.';
         }
         field(39; "Start Date"; Date)
         {
             Caption = 'Start Date';
-
+            ToolTip = 'Specifies the Start Date.';
             trigger OnValidate()
             var
                 ModProcLine_LT: Record "BET FN Model Procedure Line";
@@ -221,15 +229,17 @@ table 5138678 "BET FN Model Procedure Line"
         field(40; "Due Date"; Date)
         {
             Caption = 'Due Date';
+            ToolTip = 'Specifies the Due Date.';
         }
         field(42; Duration; DateFormula)
         {
             Caption = 'Duration';
+            ToolTip = 'Specifies the Duration.';
         }
         field(43; Dependency; Code[10])
         {
             Caption = 'Dependency';
-
+            ToolTip = 'Specifies the Dependency.';
             trigger OnLookup()
             var
                 ModProcLine_LT: Record "BET FN Model Procedure Line";
@@ -246,18 +256,20 @@ table 5138678 "BET FN Model Procedure Line"
         {
             Caption = 'Document Type';
             InitValue = "Order";
+            ToolTip = 'Specifies the Document Type.';
         }
         field(45; "Document No."; Code[20])
         {
             Caption = 'Document No.';
             Editable = false;
             TableRelation = if ("Kind of receiver" = const(Vendor)) "Purchase Header"."No." where("Document Type" = field("Document Type"));
+            ToolTip = 'Specifies the Document No.';
         }
         field(47; "Sample Type"; Code[10])
         {
             Caption = 'Type of Order';
             TableRelation = "BET FN Sample Type";
-
+            ToolTip = 'Specifies the Sample Type.';
             trigger OnValidate()
             var
                 Item_LT: Record Item;
@@ -277,6 +289,7 @@ table 5138678 "BET FN Model Procedure Line"
             Caption = 'Kind of receiver';
             OptionCaption = ' ,Vendor,Customer';
             OptionMembers = " ",Vendor,Customer;
+            ToolTip = 'Specifies the Kind of receiver.';
         }
         field(50; Receiver; Code[20])
         {
@@ -284,7 +297,7 @@ table 5138678 "BET FN Model Procedure Line"
             TableRelation = if ("Kind of receiver" = const(Vendor)) Vendor
             else
             if ("Kind of receiver" = const(Customer)) Customer;
-
+            ToolTip = 'Specifies the Receiver.';
             trigger OnValidate()
             var
                 Cust_LT: Record Customer;
@@ -309,6 +322,7 @@ table 5138678 "BET FN Model Procedure Line"
         {
             Caption = 'Receiver Name';
             Editable = false;
+            ToolTip = 'Specifies the Receiver Name.';
         }
         field(55; "Manual Start Date"; Boolean)
         {
@@ -322,7 +336,7 @@ table 5138678 "BET FN Model Procedure Line"
         {
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Variant Code.';
             trigger OnValidate()
             var
                 VarTab: Record "Item Variant";
@@ -344,7 +358,7 @@ table 5138678 "BET FN Model Procedure Line"
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             begin
                 FashionGetVariant(Rec);
@@ -354,7 +368,7 @@ table 5138678 "BET FN Model Procedure Line"
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             begin
                 FashionGetVariant(Rec);
@@ -364,7 +378,7 @@ table 5138678 "BET FN Model Procedure Line"
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             begin
                 FashionGetVariant(Rec);
@@ -373,6 +387,7 @@ table 5138678 "BET FN Model Procedure Line"
         field(109; Quantity; Decimal)
         {
             Caption = 'Quantity';
+            ToolTip = 'Specifies the Quantity.';
         }
     }
 

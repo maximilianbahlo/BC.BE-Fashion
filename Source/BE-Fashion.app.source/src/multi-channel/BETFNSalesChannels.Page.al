@@ -18,39 +18,30 @@ page 5232573 "BET FN Sales Channels"
             {
                 field("Code"; Rec."Code")
                 {
-                    ToolTip = 'Specifies the value of the Code field.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the value of the Description field.';
                 }
                 field("Use Receiving Address"; Rec."Use Receiving Address")
                 {
-                    ToolTip = 'Specifies whether to use the Receiving Address.';
                 }
                 field("Create Whse. Shpmt. on Release"; Rec."Create Whse. Shpmt. on Release")
                 {
-                    ToolTip = 'Specifies that a Warehouse Shipment is created automatically on Release. Locations used in combination with this Sales Channel need to have the "Require Shipment" flag.';
                 }
                 field("Require Availability Check"; Rec."Require Availability Check")
                 {
-                    ToolTip = 'Specifies that orders created via this Sales Channel require an availability check before they can be released.';
                 }
                 field("In-house Collection"; Rec."In-house Collection")
                 {
-                    ToolTip = 'Specifies that the wares will be collected in-house, so they do not need to leave the store.';
                 }
                 field("Default Order Type"; Rec."Default Order Type")
                 {
-                    ToolTip = 'Specifies the Order Type (variable) to use when creating Sales Orders via this Sales Channel.';
                 }
                 field("Default Shipping Agent Code"; Rec."Default Shipping Agent Code")
                 {
-                    ToolTip = 'Specifies the Shipping Agent Code to use when creating Sales Orders via this Sales Channel.';
                 }
                 field("Send Mails from BC"; Rec."Send Mails from BC")
                 {
-                    ToolTip = 'Specifies whether to send emails directly from Business Central.';
                 }
             }
         }

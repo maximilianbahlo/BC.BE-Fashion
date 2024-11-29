@@ -21,21 +21,25 @@ table 5079353 "BET FN Stocktaking Depr Invt"
         {
             Caption = 'No.';
             TableRelation = "BET FN Stocktaking Depr";
+            ToolTip = 'Specifies the No.';
         }
         field(2; "Stocktaking Date"; Date)
         {
             Caption = 'Stocktaking Date';
+            ToolTip = 'Specifies the Stocktaking Date.';
         }
         field(3; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
+            ToolTip = 'Specifies the Item Category Code.';
         }
         field(4; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
+            ToolTip = 'Specifies the Item No.';
         }
         field(6; Colour; Code[35])
         {
@@ -46,7 +50,7 @@ table 5079353 "BET FN Stocktaking Depr Invt"
         field(7; Quantity; Decimal)
         {
             Caption = 'Quantity';
-
+            ToolTip = 'Specifies the Quantity.';
             trigger OnValidate()
             begin
                 CalculateValue();
@@ -55,11 +59,12 @@ table 5079353 "BET FN Stocktaking Depr Invt"
         field(8; "Valuation Price"; Decimal)
         {
             Caption = 'Valuation Price';
+            ToolTip = 'Specifies the Valuation Price.';
         }
         field(9; "Season Age Group"; Code[10])
         {
             Caption = 'Season Age Group';
-
+            ToolTip = 'Specifies the Season Age Group.';
             trigger OnLookup()
             var
                 Season_LT: Record "BET FN Season";
@@ -84,13 +89,14 @@ table 5079353 "BET FN Stocktaking Depr Invt"
             Caption = 'Comparison Stocktaking';
             Editable = false;
             TableRelation = "BET FN Stocktaking Depr";
+            ToolTip = 'Specifies the Comparison Stocktaking.';
         }
         field(20; "Item Category Depreciation %"; Decimal)
         {
             Caption = 'Item Category Depreciation %';
             DecimalPlaces = 1 : 1;
             Editable = false;
-
+            ToolTip = 'Specifies the Item Category Depreciation %.';
             trigger OnValidate()
             begin
                 CalculateValue();
@@ -100,7 +106,7 @@ table 5079353 "BET FN Stocktaking Depr Invt"
         {
             Caption = 'Fashion Risk %';
             DecimalPlaces = 1 : 1;
-
+            ToolTip = 'Specifies the Fashion Risk %.';
             trigger OnValidate()
             begin
                 CalculateValue();
@@ -109,19 +115,23 @@ table 5079353 "BET FN Stocktaking Depr Invt"
         field(22; "Value before Depreciation"; Decimal)
         {
             Caption = 'Value before Depreciation';
+            ToolTip = 'Specifies the Value before Depreciation.';
         }
         field(23; "Value after Depreciation"; Decimal)
         {
             Caption = 'Value after Depreciation';
+            ToolTip = 'Specifies the Value after Depreciation.';
         }
         field(24; "Valuation Price after Depr."; Decimal)
         {
             Caption = 'Valuation Price after Depr.';
+            ToolTip = 'Specifies the Valuation Price after Depr.';
         }
         field(25; "Average Unit Cost"; Decimal)
         {
             Caption = 'Average Unit Cost';
             Editable = false;
+            ToolTip = 'Specifies the Average Unit Cost.';
         }
         field(26; Description; Text[100])
         {
@@ -129,15 +139,18 @@ table 5079353 "BET FN Stocktaking Depr Invt"
             Caption = 'Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Description.';
         }
         field(27; "Depreciation Amount"; Decimal)
         {
             Caption = 'Depreciation Amount';
+            ToolTip = 'Specifies the Depreciation Amount.';
         }
         field(28; Manual; Boolean)
         {
             Caption = 'Manuel';
             Editable = false;
+            ToolTip = 'Specifies the Manual.';
         }
         field(29; Division; Code[10])
         {
@@ -152,6 +165,7 @@ table 5079353 "BET FN Stocktaking Depr Invt"
         field(31; "Fashion Risk Group"; Code[10])
         {
             Caption = 'Fashion Risk Group';
+            ToolTip = 'Specifies the Fashion Risk Group.';
         }
         field(40; "Vendor Name"; Text[100])
         {
@@ -174,6 +188,7 @@ table 5079353 "BET FN Stocktaking Depr Invt"
             Caption = 'Item Category Text';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Item Category Text.';
         }
         field(44; "Comparison Quantity"; Decimal)
         {

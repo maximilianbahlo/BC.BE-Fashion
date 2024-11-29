@@ -16,10 +16,12 @@ table 5079372 "BET FN Feature Key"
         field(2; Enabled; Enum "BET FN Feature Key Status")
         {
             Caption = 'Enabled';
+            ToolTip = 'Specifies whether the feature is enabled or not.';
         }
         field(3; Description; Text[2048])
         {
             Caption = 'Description';
+            ToolTip = 'The name of the new capability or change in design.';
         }
         field(4; "Learn More Link"; Text[2048])
         {

@@ -17,16 +17,18 @@ table 5079218 "BET FN Statistic Colour"
         field(1; "Code"; Code[10])
         {
             Caption = 'Code';
+            ToolTip = 'Specifies the Code.';
         }
         field(2; Description; Text[30])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(5138670; "RGB Value"; Integer)
         {
             Caption = 'RGB Value';
             Description = 'PDM';
-
+            ToolTip = 'Specifies the RGB-Value.';
             trigger OnValidate()
             begin
                 ValidateColour("RGB Value");
@@ -38,7 +40,7 @@ table 5079218 "BET FN Statistic Colour"
         {
             Caption = 'RGB Value (Red)';
             Description = 'PDM';
-
+            ToolTip = 'Specifies the RGB-Value (Red).';
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
@@ -49,7 +51,7 @@ table 5079218 "BET FN Statistic Colour"
         {
             Caption = 'RGB Value (Green)';
             Description = 'PDM';
-
+            ToolTip = 'Specifies the RGB-Value (Green).';
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
@@ -60,7 +62,7 @@ table 5079218 "BET FN Statistic Colour"
         {
             Caption = 'RGB Value (Blue)';
             Description = 'PDM';
-
+            ToolTip = 'Specifies the RGB-Value (Blue).';
             trigger OnValidate()
             begin
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
@@ -71,6 +73,7 @@ table 5079218 "BET FN Statistic Colour"
         {
             Caption = 'Picture';
             Subtype = Bitmap;
+            ToolTip = 'Specifies the Picture.';
         }
     }
 

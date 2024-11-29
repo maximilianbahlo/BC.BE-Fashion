@@ -17,11 +17,12 @@ table 5079373 "BET FN Replenishment Locations"
         {
             Caption = 'Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Location Code.';
         }
         field(2; "Starting Date"; Date)
         {
             Caption = 'Starting Date';
-
+            ToolTip = 'Specifies the Starting Date.';
             trigger OnValidate()
             var
                 ReplenishmentMgt_LC: Codeunit "BET FN Replenishment Mgt";
@@ -32,7 +33,7 @@ table 5079373 "BET FN Replenishment Locations"
         field(3; "Ending Date"; Date)
         {
             Caption = 'Ending Date';
-
+            ToolTip = 'Specifies the Ending Date.';
             trigger OnValidate()
             var
                 ReplenishmentMgt_LC: Codeunit "BET FN Replenishment Mgt";
@@ -47,6 +48,7 @@ table 5079373 "BET FN Replenishment Locations"
             Caption = 'Location Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Location Name.';
         }
     }
 

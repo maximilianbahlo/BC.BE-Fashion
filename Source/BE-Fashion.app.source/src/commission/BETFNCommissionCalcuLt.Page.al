@@ -20,11 +20,9 @@ page 5079327 "BET FN Commission Calcu Lt"
             {
                 field("No."; Rec."No.")
                 {
-                    ToolTip = 'Specifies the No.';
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ToolTip = 'Specifies the Creation Date.';
                     Editable = false;
                     Visible = false;
                     Enabled = false;
@@ -44,19 +42,15 @@ page 5079327 "BET FN Commission Calcu Lt"
                 }
                 field("Agent No."; Rec."Agent No.")
                 {
-                    ToolTip = 'Specifies the Agent No.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                 }
                 field("Applies to Document Type"; Rec."Applies to Document Type")
                 {
-                    ToolTip = 'Specifies the Applies to Document Type.';
                 }
                 field("Agent Name"; Rec."Agent Name")
                 {
-                    ToolTip = 'Specifies the Agent Name.';
                 }
                 field("Currency Code (Agent)"; Rec."Currency Code (Agent)")
                 {
@@ -64,12 +58,10 @@ page 5079327 "BET FN Commission Calcu Lt"
                 }
                 field("Calculation Period"; Rec."Calculation Period")
                 {
-                    ToolTip = 'Specifies the Calculation Period.';
                     Editable = false;
                 }
                 field("Calculated Automatically"; Rec."Calculated Automatically")
                 {
-                    ToolTip = 'Specifies if the document was calculated automatically.';
                     Editable = false;
                 }
             }

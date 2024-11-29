@@ -22,27 +22,22 @@ page 5407614 "BET FN OLAP Setup Card"
                     ShowCaption = false;
                     field(Description; Rec.Description)
                     {
-                        ToolTip = 'Specifies the Description.';
                         Caption = 'Description';
                     }
                     field("OLEDB User"; Rec."OLEDB User")
                     {
-                        ToolTip = 'Specifies the OLEDB User.';
                         Caption = 'OLEDB User';
                     }
                     field("OLEDB PW"; Rec."OLEDB PW")
                     {
-                        ToolTip = 'Specifies the OLEDB PW.';
                         Caption = 'OLEDB PW';
                     }
                     field("Connection Timeout"; Rec."Connection Timeout")
                     {
-                        ToolTip = 'Specifies the Connection Timeout.';
                         Caption = 'Connection Timeout';
                     }
                     field("Command Timeout"; Rec."Command Timeout")
                     {
-                        ToolTip = 'Specifies the Command Timeout.';
                         Caption = 'Command Timeout';
                     }
                 }

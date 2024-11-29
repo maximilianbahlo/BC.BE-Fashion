@@ -24,7 +24,7 @@ table 5138689 "BET FN Admeasurement Scale"
         {
             Caption = 'Item No.';
             TableRelation = Item;
-
+            ToolTip = 'Specifies the Item No.';
             trigger OnValidate()
             begin
                 if ItemGlobal.Get("Item No.") then
@@ -35,17 +35,19 @@ table 5138689 "BET FN Admeasurement Scale"
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+            ToolTip = 'Specifies the Size Run.';
         }
         field(3; Description; Text[100])
         {
             Caption = 'Description';
             Description = 'beterna FD 21.06.17 Length 30->50';
+            ToolTip = 'Specifies the Description.';
         }
         field(4; "Template Name"; Code[10])
         {
             Caption = 'Template Name';
             TableRelation = "BET FN Admeasurement Template"."Template Name" where("Gradin Size Run" = field("Size Run"));
-
+            ToolTip = 'Specifies the Template Name.';
             trigger OnValidate()
             begin
                 TransferTemplate(Rec);
@@ -59,6 +61,7 @@ table 5138689 "BET FN Admeasurement Scale"
             Description = 'beterna FD 21.06.17 Length 30->50';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Template Description.';
         }
         field(6; "Gradin Size Run"; Code[10])
         {
@@ -68,6 +71,7 @@ table 5138689 "BET FN Admeasurement Scale"
             Editable = false;
             FieldClass = FlowField;
             TableRelation = "BET FN Size Runs Total";
+            ToolTip = 'Specifies the Gradin Size Run.';
         }
         field(7; "Gradin Reference Size"; Code[10])
         {
@@ -77,6 +81,7 @@ table 5138689 "BET FN Admeasurement Scale"
             Editable = false;
             FieldClass = FlowField;
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Gradin Size Run"));
+            ToolTip = 'Specifies the Gradin Reference Size.';
         }
         field(8; Status; Option)
         {
@@ -84,12 +89,13 @@ table 5138689 "BET FN Admeasurement Scale"
             Editable = false;
             OptionCaption = 'Open,Released';
             OptionMembers = Open,Released;
+            ToolTip = 'Specifies the Status.';
         }
         field(9; "No."; Code[20])
         {
             Caption = 'No.';
             Description = 'beterna FD 21.06.17';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
                 // beterna FD 21.06.17...
@@ -110,6 +116,7 @@ table 5138689 "BET FN Admeasurement Scale"
         {
             Caption = 'Active Version';
             Description = 'beterna FD 21.06.17';
+            ToolTip = 'Specifies the Active Version.';
         }
         field(12; "Version No."; Integer)
         {
@@ -117,6 +124,7 @@ table 5138689 "BET FN Admeasurement Scale"
             Description = 'beterna FD 21.06.17';
             Editable = false;
             MinValue = 1;
+            ToolTip = 'Specifies the Version No.';
         }
         field(13; "Last Date/Time Modified"; DateTime)
         {
@@ -125,6 +133,7 @@ table 5138689 "BET FN Admeasurement Scale"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the timestamp of the last modification.';
         }
         field(14; "Last Modified by User"; Code[50])
         {
@@ -133,6 +142,7 @@ table 5138689 "BET FN Admeasurement Scale"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the Last Modified User.';
         }
         field(15; "Creation Date/Time"; DateTime)
         {
@@ -141,6 +151,7 @@ table 5138689 "BET FN Admeasurement Scale"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the creation date and the creation time.';
         }
         field(16; "Created by User"; Code[50])
         {
@@ -149,6 +160,7 @@ table 5138689 "BET FN Admeasurement Scale"
             ObsoleteState = Pending;
             ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
             ObsoleteTag = '23.1';
+            ToolTip = 'Specifies the creating user.';
         }
         field(17; Picture; Blob)
         {

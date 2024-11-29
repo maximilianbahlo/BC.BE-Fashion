@@ -72,11 +72,13 @@ tableextension 5407871 "BET FN Phys Invt Rec Hdr Ext" extends "Phys. Invt. Recor
         {
             DataClassification = CustomerContent;
             Caption = 'Inventory Zone';
+            ToolTip = 'Specifies the Inventory Zone.';
         }
         field(5079208; "BET FN Source Type"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Source Type';
+            ToolTip = 'Specifies the Source Type.';
         }
         field(5079209; "BET FN Source Subtype"; Integer)
         {
@@ -87,6 +89,7 @@ tableextension 5407871 "BET FN Phys Invt Rec Hdr Ext" extends "Phys. Invt. Recor
         {
             DataClassification = CustomerContent;
             Caption = 'Source No.';
+            ToolTip = 'Specifies the Source No.';
         }
         field(5079211; "BET FN Source Line No"; Integer)
         {
@@ -105,16 +108,19 @@ tableextension 5407871 "BET FN Phys Invt Rec Hdr Ext" extends "Phys. Invt. Recor
         {
             DataClassification = CustomerContent;
             Caption = 'Is CancelRecording';
+            ToolTip = 'Specifies if the Recording is used for Canceling.';
         }
         field(5407891; "BET FN Canceled By Rcdg No"; Integer)
         {
             DataClassification = CustomerContent;
             Caption = 'Cancelled by Recording No.';
+            ToolTip = 'Specifies the Recording No. that has cancelled the document.';
         }
         field(5407892; "BET FN User Recorded"; Code[50])
         {
             DataClassification = CustomerContent;
             Caption = 'Recorded By';
+            ToolTip = 'Specifies the User.';
         }
         field(5407893; "BET FN Total Quantity MDE"; Integer)
         {
@@ -124,11 +130,13 @@ tableextension 5407871 "BET FN Phys Invt Rec Hdr Ext" extends "Phys. Invt. Recor
             Caption = 'No. of Lines';
             FieldClass = FlowField;
             Editable = false;
+            ToolTip = 'Specifies the total quantity.';
         }
         field(5407894; "BET FN MDE Recording Completed"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'MDE Recording completed';
+            ToolTip = 'Specifies if the MDE Recording is completed.';
         }
         #endregion FN BEM
     }

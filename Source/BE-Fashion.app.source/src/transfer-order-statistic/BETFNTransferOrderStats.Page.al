@@ -23,153 +23,119 @@ page 5407540 "BET FN Transfer Order Stats"
             {
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the Document No.';
                 }
                 field("Transfer-from Code"; Rec."Transfer-from Code")
                 {
-                    ToolTip = 'Specifies the Transfer-from Code.';
                 }
                 field("Transfer-from Name"; Rec."Transfer-from Name")
                 {
-                    ToolTip = 'Specifies the Transfer-from Name.';
                     Visible = false;
                 }
                 field("Transfer-from Name 2"; Rec."Transfer-from Name 2")
                 {
-                    ToolTip = 'Specifies the Transfer-from Name 2.';
                     Visible = false;
                 }
                 field("Transfer-from Address"; Rec."Transfer-from Address")
                 {
-                    ToolTip = 'Specifies the Transfer-from Address.';
                     Visible = false;
                 }
                 field("Transfer-from Address 2"; Rec."Transfer-from Address 2")
                 {
-                    ToolTip = 'Specifies the Transfer-from Address 2.';
                     Visible = false;
                 }
                 field("Transfer-from Post Code"; Rec."Transfer-from Post Code")
                 {
-                    ToolTip = 'Specifies the Transfer-from Post Code.';
                     Visible = false;
                 }
                 field("Transfer-from City"; Rec."Transfer-from City")
                 {
-                    ToolTip = 'Specifies the Transfer-from City.';
                 }
                 field("Trsf.-from Country/Region Code"; Rec."Trsf.-from Country/Region Code")
                 {
-                    ToolTip = 'Specifies the Transfer-from Country/Region Code.';
                 }
                 field("Transfer-to Code"; Rec."Transfer-to Code")
                 {
-                    ToolTip = 'Specifies the Transfer-to Code.';
                 }
                 field("Transfer-to Name"; Rec."Transfer-to Name")
                 {
-                    ToolTip = 'Specifies the Transfer-to Name.';
                     Visible = false;
                 }
                 field("Transfer-to Name 2"; Rec."Transfer-to Name 2")
                 {
-                    ToolTip = 'Specifies the Transfer-to Name 2.';
                     Visible = false;
                 }
                 field("Transfer-to Address"; Rec."Transfer-to Address")
                 {
-                    ToolTip = 'Specifies the Transfer-to Address.';
                     Visible = false;
                 }
                 field("Transfer-to Address 2"; Rec."Transfer-to Address 2")
                 {
-                    ToolTip = 'Specifies the Transfer-to Address 2.';
                     Visible = false;
                 }
                 field("Transfer-to Post Code"; Rec."Transfer-to Post Code")
                 {
-                    ToolTip = 'Specifies the Transfer-to Post Code.';
                     Visible = false;
                 }
                 field("Transfer-to City"; Rec."Transfer-to City")
                 {
-                    ToolTip = 'Specifies the Transfer-to City.';
                 }
                 field("Trsf.-to Country/Region Code"; Rec."Trsf.-to Country/Region Code")
                 {
-                    ToolTip = 'Specifies the Transfer-to Country/Region Code.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ToolTip = 'Specifies the Status.';
                     Visible = false;
                 }
                 field("Order Season"; Rec."Order Season")
                 {
-                    ToolTip = 'Specifies the Order Season.';
                     Visible = false;
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
-                    ToolTip = 'Specifies the Item No. 2.';
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ToolTip = 'Specifies the Item Description.';
                 }
                 field("Item Description 2"; Rec."Item Description 2")
                 {
-                    ToolTip = 'Specifies the Item Description 2.';
                     Visible = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Shipment Date"; Rec."Shipment Date")
                 {
-                    ToolTip = 'Specifies the Shipment Date.';
                 }
                 field("Receipt Date"; Rec."Receipt Date")
                 {
-                    ToolTip = 'Specifies the Receipt Date.';
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ToolTip = 'Specifies the Quantity.';
                 }
                 field("Outstanding Quantity"; Rec."Outstanding Quantity")
                 {
-                    ToolTip = 'Specifies the Outstanding Quantity.';
                 }
                 field("Quantity Shipped Col"; Rec."Quantity Shipped")
                 {
-                    ToolTip = 'Specifies the Shipped Quantity.';
                 }
                 field("Quantity Received"; Rec."Quantity Received")
                 {
-                    ToolTip = 'Specifies the received quantity.';
                 }
                 field("Quantity in Whs. Shipment"; Rec."Quantity in Whs. Shipment")
                 {
-                    ToolTip = 'Specifies the Quantity in Warehouse Shipment.';
                 }
                 field("Quantity in Whs. Receipt"; Rec."Quantity in Whs. Receipt")
                 {
-                    ToolTip = 'Specifies the Quantity in Warehouse Receipts.';
                 }
             }
             group(Total)

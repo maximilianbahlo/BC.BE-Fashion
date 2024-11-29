@@ -97,7 +97,6 @@ page 5407685 "BET FN Scan Check Brick"
                 Visible = NeedFurtherInput;
                 field("Vendor Shipment No."; ScanCheckHeader_GT."Vendor Shipment No.")
                 {
-                    ToolTip = 'Specifies the Vendor Shipment No.';
                     Caption = 'Vendor Shipment No.';
                     Visible = VendorShipmentNoVis_G;
 
@@ -108,7 +107,6 @@ page 5407685 "BET FN Scan Check Brick"
                 }
                 field("Vendor Cr. Memo No."; ScanCheckHeader_GT."Vendor Cr. Memo No.")
                 {
-                    ToolTip = 'Specifies the Vendor Cr. Memo No.';
                     Caption = 'Vendor Cr. Memo No.';
                     Visible = VendorCrMemoNoVisible;
 
@@ -146,7 +144,6 @@ page 5407685 "BET FN Scan Check Brick"
                         }
                         field(ScanCheckProcessType; ScanCheckHeader_GT."Scan Check Process Type")
                         {
-                            ToolTip = 'Specifies in what scan check process type the current scan check is.';
                             Caption = 'Scan Check Process Type';
                         }
                         field(InfoField1; InfoField_G[1])
@@ -193,19 +190,16 @@ page 5407685 "BET FN Scan Check Brick"
                         }
                         field(ApprovalNeeded; ScanCheckHeader_GT."Approval needed")
                         {
-                            ToolTip = 'Specifies the value of the Approval needed field.';
                             Caption = 'Approval needed';
                             Editable = false;
                         }
                         field(DocumentApproved; ScanCheckHeader_GT."Document is approved")
                         {
-                            ToolTip = 'Specifies the value of the Document is approved field.';
                             Caption = 'Document is approved';
                             Editable = false;
                         }
                         field(DocumentPosted; ScanCheckHeader_GT."Document Posted")
                         {
-                            ToolTip = 'Specifies the value of the Document Posted field.';
                             Caption = 'Document Posted';
                             Editable = false;
                         }
@@ -217,32 +211,27 @@ page 5407685 "BET FN Scan Check Brick"
                     ShowCaption = false;
                     field(CreationDate; ScanCheckHeader_GT."Creation Date")
                     {
-                        ToolTip = 'Specifies the value of the Creation Date field.';
                         Caption = 'Creation Date';
                     }
                     field(NoOfDifferenceLines; ScanCheckHeader_GT."No. of Difference Lines")
                     {
-                        ToolTip = 'Specifies the value of the No. of Difference Lines field.';
                         BlankZero = true;
                         Caption = 'No. of lines with differences';
                     }
                     field(QuantityRecorded; ScanCheckHeader_GT."Qty. Recorded")
                     {
-                        ToolTip = 'Specifies the value of the Qty. Recorded field.';
                         BlankZero = true;
                         Caption = 'Qty. Recorded';
                         Importance = Promoted;
                     }
                     field(QuantityExpected; ScanCheckHeader_GT."Qty. Expected")
                     {
-                        ToolTip = 'Specifies the value of the Qty. Expected field.';
                         BlankZero = true;
                         Caption = 'Qty. Expected';
                         Importance = Promoted;
                     }
                     field(QuantityDifference; ScanCheckHeader_GT."Qty. Difference")
                     {
-                        ToolTip = 'Specifies the value of the Qty. Difference field.';
                         BlankZero = true;
                         Caption = 'Qty. Difference';
                     }
@@ -260,26 +249,22 @@ page 5407685 "BET FN Scan Check Brick"
                 }
                 field("Document Posted"; ScanCheckHeader_GT."Document Posted")
                 {
-                    ToolTip = 'Specifies the value of the Document Posted field.';
                     Caption = 'Document Posted';
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Approval Needed"; ScanCheckHeader_GT."Approval needed")
                 {
-                    ToolTip = 'Specifies the value of the Approval needed field.';
                     Caption = 'Approval needed';
                     Editable = false;
                 }
                 field("Approval Reason"; ScanCheckHeader_GT."Approval Reason")
                 {
-                    ToolTip = 'Specifies the value of the Approval Reason field.';
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Document Approved"; ScanCheckHeader_GT."Document is approved")
                 {
-                    ToolTip = 'Specifies the value of the Document is approved field.';
                     Caption = 'Document is approved';
                     Editable = false;
                 }
@@ -294,31 +279,26 @@ page 5407685 "BET FN Scan Check Brick"
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ToolTip = 'Specifies the value of the Item Description field.';
                     StyleExpr = StyleItemDescField_G;
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ToolTip = 'Specifies the value of the Variant Code field.';
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the value of the Colour field.';
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the value of the Size Run field.';
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
                 }
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the value of the Size field.';
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
                 }
@@ -345,21 +325,18 @@ page 5407685 "BET FN Scan Check Brick"
                 }
                 field("Has Difference"; Rec."Has Difference")
                 {
-                    ToolTip = 'Specifies the value of the Has Difference field.';
                     Editable = false;
                     StyleExpr = StyleQtyField_G;
                     Visible = ShowExp_G;
                 }
                 field("Serial No."; Rec."Serial No.")
                 {
-                    ToolTip = 'Specifies the value of the Serial No. field.';
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
                 field("Lot No."; Rec."Lot No.")
                 {
-                    ToolTip = 'Specifies the value of the Lot No. field.';
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
@@ -372,7 +349,6 @@ page 5407685 "BET FN Scan Check Brick"
                 }
                 field(Comment; Rec.Comment)
                 {
-                    ToolTip = 'Specifies the value of the Comment field.';
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
@@ -381,33 +357,28 @@ page 5407685 "BET FN Scan Check Brick"
                     ObsoleteTag = '24.3';
                     ObsoleteState = Pending;
                     ObsoleteReason = 'Option -> Enum; New Field "Scan Line Type"';
-                    ToolTip = 'Specifies the value of the Line Type field.';
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
                 }
                 field("Scan Line Type"; Rec."Scan Line Type")
                 {
-                    ToolTip = 'Specifies the value of the Line Type field.';
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the value of the Location Code field.';
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
                 field("New Location Code"; Rec."New Location Code")
                 {
-                    ToolTip = 'Specifies the value of the New Location Code field.';
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
                 field(Picture; Rec.Picture)
                 {
-                    ToolTip = 'Specifies the value of the Picture field.';
                     Editable = false;
                 }
                 field("Variant Text"; Rec."Variant Text")

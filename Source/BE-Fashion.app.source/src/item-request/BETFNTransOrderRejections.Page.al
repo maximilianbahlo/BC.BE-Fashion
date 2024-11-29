@@ -20,7 +20,6 @@ page 5232659 "BET FN Trans Order Rejections"
             {
                 field("Entry No."; Rec."Entry No.")
                 {
-                    ToolTip = 'Specifies the value of the Entry No. field.';
                     Editable = false;
                     Visible = false;
                 }
@@ -31,69 +30,56 @@ page 5232659 "BET FN Trans Order Rejections"
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the value of the Item No. field.';
                     Editable = false;
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
-                    ToolTip = 'Specifies the value of the Item No. 2 field.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ToolTip = 'Specifies the value of the Colour Code field.';
                     Editable = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the value of the Size Run field.';
                     Editable = false;
                 }
                 field(Size; Rec.Size)
                 {
-                    ToolTip = 'Specifies the value of the Size field.';
                     Editable = false;
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ToolTip = 'Specifies the value of the Variant Code field.';
                     Editable = false;
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ToolTip = 'Specifies the value of the Quantity field.';
                     Editable = false;
                     DecimalPlaces = 5 : 0;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ToolTip = 'Specifies the value of the Location Code field.';
                     Editable = false;
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the value of the Document No. field.';
                     Editable = false;
                 }
                 field("Source Document Type"; Rec."Source Document Type")
                 {
-                    ToolTip = 'Specifies the value of the Herkunftsbelegart field.';
                     Editable = false;
                 }
                 field("Source No"; Rec."Source No.")
                 {
-                    ToolTip = 'Specifies the value of the Source No. field.';
                     Editable = false;
                 }
                 field("Cancel Reason Code"; Rec."Cancel Reason Code")
                 {
-                    ToolTip = 'Specifies the value of the Cancel Reason Code field.';
                     Editable = false;
                 }
                 field(Exlude; Rec.Exlude)
                 {
-                    ToolTip = 'Indicates whether a rejection should not be taken into account in the algorithm that finds the next transfer-from location.';
                 }
             }
         }

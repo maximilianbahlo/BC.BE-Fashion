@@ -24,7 +24,6 @@ page 5138693 "BET FN Admeasurement Scale Txt"
                 ShowCaption = false;
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies the Description.';
                 }
             }
         }

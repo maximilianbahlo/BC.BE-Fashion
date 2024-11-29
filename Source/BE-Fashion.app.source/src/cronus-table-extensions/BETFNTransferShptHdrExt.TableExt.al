@@ -66,6 +66,7 @@ tableextension 5232577 "BET FN Transfer Shpt Hdr Ext" extends "Transfer Shipment
             DataClassification = CustomerContent;
             Caption = 'Source Type';
             Editable = false;
+            ToolTip = 'Specifies the Source Type.';
         }
         field(5407542; "BET FN Source Subtype"; Integer)
         {
@@ -78,6 +79,7 @@ tableextension 5232577 "BET FN Transfer Shpt Hdr Ext" extends "Transfer Shipment
             DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
+            ToolTip = 'Specifies the Source No.';
         }
         field(5079201; "BET FN Scan into Qty. to Ship"; Boolean)
         {

@@ -18,12 +18,14 @@ table 5407727 "BET FN Agencies Assigned"
             Caption = 'Vendor No.';
             NotBlank = true;
             TableRelation = Vendor;
+            ToolTip = 'Specifies the Vendor No.';
         }
         field(2; "Agency No."; Code[20])
         {
             Caption = 'Agency No.';
             NotBlank = true;
             TableRelation = Vendor where("BET FN Vendor Type" = const(Agency));
+            ToolTip = 'Specifies the Agency No.';
         }
         field(3; "Agency Name"; Text[100])
         {
@@ -32,10 +34,12 @@ table 5407727 "BET FN Agencies Assigned"
             Caption = 'Agency Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Agency Name.';
         }
         field(4; Default; Boolean)
         {
             Caption = 'Default';
+            ToolTip = 'Specifies the default agency.';
         }
         field(5; "Vendor Name"; Text[100])
         {
@@ -44,6 +48,7 @@ table 5407727 "BET FN Agencies Assigned"
             Caption = 'Vendor Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Vendor Name.';
         }
     }
 

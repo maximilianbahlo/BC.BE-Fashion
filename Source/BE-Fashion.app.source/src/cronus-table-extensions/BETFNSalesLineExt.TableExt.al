@@ -106,7 +106,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             else
             if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN Size Runs Total";
-
+            ToolTip = 'Specifies the Size Run.';
             trigger OnValidate()
             var
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
@@ -124,7 +124,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
-
+            ToolTip = 'Specifies the Size.';
             trigger OnValidate()
             var
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
@@ -152,7 +152,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             else
             if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN Colour";
-
+            ToolTip = 'Specifies the Colour.';
             trigger OnValidate()
             var
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
@@ -170,7 +170,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             Caption = 'Lot Code';
             TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = field("No."));
-
+            ToolTip = 'Specifies the Lot Code.';
             trigger OnValidate()
             var
                 SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
@@ -198,7 +198,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             Caption = 'Lot Quantity';
             DecimalPlaces = 0 : 0;
-
+            ToolTip = 'Specifies the Lot Quantity.';
             trigger OnValidate()
             var
                 SalesLineCopy_LT: Record "Sales Line";
@@ -215,6 +215,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             Caption = 'Lot Quantity (Base)';
             DecimalPlaces = 0 : 3;
             Editable = false;
+            ToolTip = 'Specifies the Lot Quantity (Base).';
         }
         field(5079220; "BET FN EAN Code"; Code[20])
         {
@@ -226,7 +227,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
-
+            ToolTip = 'Specifies the EAN Code.';
             trigger OnValidate()
             var
                 EAN_LT: Record "BET FN EAN";
@@ -307,6 +308,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 2;
             Caption = 'Gross Sales Price (LCY)';
+            ToolTip = 'Specifies the Gross Sales Price (LCY).';
         }
         field(5079351; "BET FN FDim1"; Code[20])
         {
@@ -384,7 +386,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             Caption = 'Agent No.';
             TableRelation = "BET FN Agent";
-
+            ToolTip = 'Specifies the Agent No.';
             trigger OnValidate()
             var
                 CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -432,7 +434,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             Caption = 'Commission Code';
             TableRelation = "BET FN Commission";
-
+            ToolTip = 'Specifies the Commission Code.';
             trigger OnValidate()
             var
                 CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
@@ -452,6 +454,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             Caption = 'No. of Commission Lines';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the number of Commission Lines.';
         }
         field(5079376; "BET FN Order Date"; Date)
         {
@@ -462,7 +465,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Canceled';
-
+            ToolTip = 'Specifies if the record is canceled.';
             trigger OnValidate()
             // var
             // WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
@@ -503,13 +506,14 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             Caption = 'Cancel Date';
             Editable = false;
+            ToolTip = 'Specifies the Cancel Date.';
         }
         field(5079379; "BET FN Canceled Quantity"; Decimal)
         {
             DataClassification = CustomerContent;
             Caption = 'Canceled Quantity';
             DecimalPlaces = 0 : 5;
-
+            ToolTip = 'Specifies the canceled quantity.';
             trigger OnValidate()
             var
                 SalesLineSave_LT: Record "Sales Line";
@@ -612,6 +616,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             Caption = 'Cancel Reason Code';
             TableRelation = "BET FN Cancel Reason";
+            ToolTip = 'Specifies the value of the Cancel Reason Code field.';
         }
         field(5079389; "BET FN Canceled Amount LCY"; Decimal)
         {
@@ -619,6 +624,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             AutoFormatType = 1;
             Caption = 'Canceled Amount (LCY)';
             Editable = false;
+            ToolTip = 'Specifies the value of the Canceled Amount (LCY) field.';
         }
         field(5079390; "BET FN Substitute Order No"; Code[20])
         {
@@ -727,6 +733,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Editable = false;
+            ToolTip = 'Specifies the Colour Description.';
         }
         field(5079402; "BET FN Comment"; Boolean)
         {
@@ -765,6 +772,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Suggested Retail Price';
+            ToolTip = 'Specifies the Suggested Retail Price.';
         }
         field(5079408; "BET FN Invoice Disc Amt LCY"; Decimal)
         {
@@ -790,7 +798,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             DataClassification = CustomerContent;
             Caption = 'No. 2';
-
+            ToolTip = 'Specifies the No. 2.';
             trigger OnLookup()
             var
                 Item_LT: Record Item;
@@ -870,6 +878,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             Caption = 'Return Reason Description';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Return Reason Description.';
         }
         field(5079418; "BET FN Posted Whse Shpt No2"; Code[20])
         {
@@ -1003,6 +1012,7 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             Caption = 'Registered Quantity';
             DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies how many units were registered for return.';
         }
         #endregion [return-registration]
         #region FN KBS

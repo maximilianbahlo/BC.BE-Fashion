@@ -16,7 +16,6 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
             field("BET FN Vendor Type"; Rec."BET FN Vendor Type")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Vendor Type.';
             }
         }
 
@@ -34,7 +33,6 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Payment Terms Description.';
             }
         }
 
@@ -48,7 +46,6 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
             field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Payment Method Description.';
             }
         }
 
@@ -57,7 +54,6 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
             field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Shipment Method Description.';
             }
         }
 
@@ -71,7 +67,6 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
             field("BET FN Shipping Agent Name"; Rec."BET FN Shipping Agent Name")
             {
                 ApplicationArea = All;
-                ToolTip = 'Specifies the Shipping Agent Name.';
             }
         }
     }

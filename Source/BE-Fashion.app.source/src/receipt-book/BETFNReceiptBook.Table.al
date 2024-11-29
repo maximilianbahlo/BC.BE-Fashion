@@ -22,11 +22,12 @@ table 5079390 "BET FN Receipt Book"
         field(1; "Receipt Date"; Date)
         {
             Caption = 'Receipt Date';
+            ToolTip = 'Specifies the Receipt Date.';
         }
         field(2; "No."; Code[20])
         {
             Caption = 'No.';
-
+            ToolTip = 'Specifies the No.';
             trigger OnValidate()
             begin
                 if "No." <> xRec."No." then begin
@@ -43,7 +44,7 @@ table 5079390 "BET FN Receipt Book"
             TableRelation = if ("Vendor/Customer" = const(Vendor)) Vendor
             else
             if ("Vendor/Customer" = const(Customer)) Customer;
-
+            ToolTip = 'Specifies the Vendor/Customer No.';
             trigger OnValidate()
             begin
                 CalcFields(Name);
@@ -56,6 +57,7 @@ table 5079390 "BET FN Receipt Book"
             Caption = 'Name';
             Editable = false;
             FieldClass = FlowField;
+            ToolTip = 'Specifies the Name.';
         }
         field(6; "No. Series"; Code[20])
         {
@@ -68,20 +70,24 @@ table 5079390 "BET FN Receipt Book"
         {
             Caption = 'Qty. Units Of Measure';
             DecimalPlaces = 0 : 3;
+            ToolTip = 'Specifies the Quantity Units Of Measure.';
         }
         field(10; "Units Of Measure"; Code[10])
         {
             Caption = 'Units Of Measure';
             TableRelation = "Unit of Measure";
+            ToolTip = 'Specifies the Units Of Measure.';
         }
         field(11; "Receipt Qty."; Decimal)
         {
             Caption = 'Receipt Qty.';
             DecimalPlaces = 0 : 3;
+            ToolTip = 'Specifies the Receipt Qty.';
         }
         field(12; Description; Code[20])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the Description.';
         }
         field(13; "Hang/Lie Goods"; Option)
         {
@@ -89,13 +95,14 @@ table 5079390 "BET FN Receipt Book"
             InitValue = Lie;
             OptionCaption = 'Hang,Lie';
             OptionMembers = Hang,Lie;
+            ToolTip = 'Specifies the Hang/Lie Goods.';
         }
         field(15; Status; Option)
         {
             Caption = 'Status';
             OptionCaption = 'Open,In Process,Finished';
             OptionMembers = Open,"In Process",Finished;
-
+            ToolTip = 'Specifies the Status.';
             trigger OnValidate()
             begin
                 if Status = Status::Finished then
@@ -106,33 +113,40 @@ table 5079390 "BET FN Receipt Book"
         {
             Caption = 'Location Code';
             TableRelation = Location;
+            ToolTip = 'Specifies the Location Code.';
         }
         field(28; "Purchaser Code"; Code[20])
         {
             Caption = 'Purchaser Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
+            ToolTip = 'Specifies the Purchaser Code.';
         }
         field(29; Comment; Text[80])
         {
             Caption = 'Comment';
+            ToolTip = 'Specifies the Comment.';
         }
         field(30; "Package Nos."; Text[80])
         {
             Caption = 'Package Nos.';
+            ToolTip = 'Specifies the Package number-series.';
         }
         field(31; "End Date"; Date)
         {
             Caption = 'End Date';
+            ToolTip = 'Specifies the End Date.';
         }
         field(32; "Shipping Agent Code"; Code[20])
         {
             Caption = 'Shipping Agent Code';
             TableRelation = "Shipping Agent";
+            ToolTip = 'Specifies the Shipping Agent Code.';
         }
         field(33; Costs; Decimal)
         {
             Caption = 'Costs';
+            ToolTip = 'Specifies the Costs.';
         }
         field(34; "Vendor/Customer"; Option)
         {
@@ -140,22 +154,25 @@ table 5079390 "BET FN Receipt Book"
             Description = 'USC 13.04.11 Field Name, OptionString';
             OptionCaption = 'Vendor,Customer';
             OptionMembers = Vendor,Customer;
+            ToolTip = 'Specifies the Vendor/Customer.';
         }
         field(35; Time; Time)
         {
             Caption = 'Time';
             Editable = false;
+            ToolTip = 'Specifies the Time.';
         }
         field(36; "User ID"; Code[50])
         {
             Caption = 'User ID';
             Editable = false;
+            ToolTip = 'Specifies the User ID.';
         }
         field(37; "Source Document"; Enum "BET FN Rcpt Bk. Src. Doc. Type")
         {
             Caption = 'Source Document';
             Description = 'FD 17.12.15 SM';
-
+            ToolTip = 'Specifies the Source Document.';
         }
         field(38; "Source Document No."; Code[20])
         {
@@ -171,7 +188,7 @@ table 5079390 "BET FN Receipt Book"
             if ("Source Document" = const("Sales Return Order"),
                                                                                                                   "Vendor/Customer" = const(Customer)) "Sales Header"."No." where("Document Type" = const("Return Order"),
                                                                                                                                                                                  "Sell-to Customer No." = field("Vendor/Customer No."));
-
+            ToolTip = 'Specifies the Source Document No.';
             trigger OnValidate()
             var
                 AdviceHeader_LT: Record "BET FN Advice Header";

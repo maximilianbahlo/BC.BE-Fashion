@@ -26,7 +26,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 ShowCaption = false;
                 field("Document No."; Rec."Document No.")
                 {
-                    ToolTip = 'Specifies the Document No.';
                     Editable = false;
                     Visible = false;
                 }
@@ -38,45 +37,37 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ToolTip = 'Specifies the Item No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the Size Run.';
                     Visible = false;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the Colour.';
                     Visible = false;
                 }
                 field("Line Type"; Rec."Line Type")
                 {
-                    ToolTip = 'Specifies the Line Type.';
                     Editable = false;
                     Visible = false;
                 }
                 field(Date; Rec.Date)
                 {
-                    ToolTip = 'Specifies the Date.';
                     Editable = false;
                 }
                 field("<Line Type_>"; Rec."Line Type")
                 {
-                    ToolTip = 'Specifies the Line Type.';
                     Editable = false;
                 }
                 field("Line No."; Rec."Line No.")
                 {
-                    ToolTip = 'Specifies the Line No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Total Quantity"; Rec."Total Quantity")
                 {
-                    ToolTip = 'Specifies the Total Quantity.';
                     BlankZero = true;
                     Editable = false;
                     Style = Strong;
@@ -84,7 +75,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 1"; Rec."Field 1")
                 {
-                    ToolTip = 'Specifies the Field 1.';
                     CaptionClass = GetCaptionClassValue(1);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -96,7 +86,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 2"; Rec."Field 2")
                 {
-                    ToolTip = 'Specifies the Field 2.';
                     CaptionClass = GetCaptionClassValue(2);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -108,7 +97,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 3"; Rec."Field 3")
                 {
-                    ToolTip = 'Specifies the Field 3.';
                     CaptionClass = GetCaptionClassValue(3);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -120,7 +108,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 4"; Rec."Field 4")
                 {
-                    ToolTip = 'Specifies the Field 4.';
                     CaptionClass = GetCaptionClassValue(4);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -132,7 +119,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 5"; Rec."Field 5")
                 {
-                    ToolTip = 'Specifies the Field 5.';
                     CaptionClass = GetCaptionClassValue(5);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -144,7 +130,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 6"; Rec."Field 6")
                 {
-                    ToolTip = 'Specifies the Field 6.';
                     CaptionClass = GetCaptionClassValue(6);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -156,7 +141,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 7"; Rec."Field 7")
                 {
-                    ToolTip = 'Specifies the Field 7.';
                     CaptionClass = GetCaptionClassValue(7);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -168,7 +152,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 8"; Rec."Field 8")
                 {
-                    ToolTip = 'Specifies the Field 8.';
                     CaptionClass = GetCaptionClassValue(8);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -180,7 +163,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 9"; Rec."Field 9")
                 {
-                    ToolTip = 'Specifies the Field 9.';
                     CaptionClass = GetCaptionClassValue(9);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -192,7 +174,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 10"; Rec."Field 10")
                 {
-                    ToolTip = 'Specifies the Field 10.';
                     CaptionClass = GetCaptionClassValue(10);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -204,7 +185,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 11"; Rec."Field 11")
                 {
-                    ToolTip = 'Specifies the Field 11.';
                     CaptionClass = GetCaptionClassValue(11);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -216,7 +196,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 12"; Rec."Field 12")
                 {
-                    ToolTip = 'Specifies the Field 12.';
                     CaptionClass = GetCaptionClassValue(12);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -228,7 +207,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 13"; Rec."Field 13")
                 {
-                    ToolTip = 'Specifies the Field 13.';
                     CaptionClass = GetCaptionClassValue(13);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -240,7 +218,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 14"; Rec."Field 14")
                 {
-                    ToolTip = 'Specifies the Field 14.';
                     CaptionClass = GetCaptionClassValue(14);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -252,7 +229,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 15"; Rec."Field 15")
                 {
-                    ToolTip = 'Specifies the Field 15.';
                     CaptionClass = GetCaptionClassValue(15);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -264,7 +240,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 16"; Rec."Field 16")
                 {
-                    ToolTip = 'Specifies the Field 16.';
                     CaptionClass = GetCaptionClassValue(16);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -276,7 +251,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 17"; Rec."Field 17")
                 {
-                    ToolTip = 'Specifies the Field 17.';
                     CaptionClass = GetCaptionClassValue(17);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -288,7 +262,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 18"; Rec."Field 18")
                 {
-                    ToolTip = 'Specifies the Field 18.';
                     CaptionClass = GetCaptionClassValue(18);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -300,7 +273,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 19"; Rec."Field 19")
                 {
-                    ToolTip = 'Specifies the Field 19.';
                     CaptionClass = GetCaptionClassValue(19);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -312,7 +284,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 20"; Rec."Field 20")
                 {
-                    ToolTip = 'Specifies the Field 20.';
                     CaptionClass = GetCaptionClassValue(20);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -324,7 +295,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 21"; Rec."Field 21")
                 {
-                    ToolTip = 'Specifies the Field 21.';
                     CaptionClass = GetCaptionClassValue(21);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -336,7 +306,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 22"; Rec."Field 22")
                 {
-                    ToolTip = 'Specifies the Field 22.';
                     CaptionClass = GetCaptionClassValue(22);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -348,7 +317,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 23"; Rec."Field 23")
                 {
-                    ToolTip = 'Specifies the Field 23.';
                     CaptionClass = GetCaptionClassValue(23);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -360,7 +328,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 24"; Rec."Field 24")
                 {
-                    ToolTip = 'Specifies the Field 24.';
                     CaptionClass = GetCaptionClassValue(24);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -372,7 +339,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 25"; Rec."Field 25")
                 {
-                    ToolTip = 'Specifies the Field 25.';
                     CaptionClass = GetCaptionClassValue(25);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -384,7 +350,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 26"; Rec."Field 26")
                 {
-                    ToolTip = 'Specifies the Field 26.';
                     CaptionClass = GetCaptionClassValue(26);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -396,7 +361,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 27"; Rec."Field 27")
                 {
-                    ToolTip = 'Specifies the Field 27.';
                     CaptionClass = GetCaptionClassValue(27);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -408,7 +372,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 28"; Rec."Field 28")
                 {
-                    ToolTip = 'Specifies the Field 28.';
                     CaptionClass = GetCaptionClassValue(28);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -420,7 +383,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 29"; Rec."Field 29")
                 {
-                    ToolTip = 'Specifies the Field 29.';
                     CaptionClass = GetCaptionClassValue(29);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -432,7 +394,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 30"; Rec."Field 30")
                 {
-                    ToolTip = 'Specifies the Field 30.';
                     CaptionClass = GetCaptionClassValue(30);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -444,7 +405,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 31"; Rec."Field 31")
                 {
-                    ToolTip = 'Specifies the Field 31.';
                     CaptionClass = GetCaptionClassValue(31);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -456,7 +416,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 32"; Rec."Field 32")
                 {
-                    ToolTip = 'Specifies the Field 32.';
                     CaptionClass = GetCaptionClassValue(32);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -468,7 +427,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 33"; Rec."Field 33")
                 {
-                    ToolTip = 'Specifies the Field 33.';
                     CaptionClass = GetCaptionClassValue(33);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -480,7 +438,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 34"; Rec."Field 34")
                 {
-                    ToolTip = 'Specifies the Field 34.';
                     CaptionClass = GetCaptionClassValue(34);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -492,7 +449,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 35"; Rec."Field 35")
                 {
-                    ToolTip = 'Specifies the Field 35.';
                     CaptionClass = GetCaptionClassValue(35);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -504,7 +460,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 36"; Rec."Field 36")
                 {
-                    ToolTip = 'Specifies the Field 36.';
                     CaptionClass = GetCaptionClassValue(36);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -516,7 +471,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 37"; Rec."Field 37")
                 {
-                    ToolTip = 'Specifies the Field 37.';
                     CaptionClass = GetCaptionClassValue(37);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -528,7 +482,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 38"; Rec."Field 38")
                 {
-                    ToolTip = 'Specifies the Field 38.';
                     CaptionClass = GetCaptionClassValue(38);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -540,7 +493,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 39"; Rec."Field 39")
                 {
-                    ToolTip = 'Specifies the Field 39.';
                     CaptionClass = GetCaptionClassValue(39);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;
@@ -552,7 +504,6 @@ page 5079281 "BET FN Warehouse Rcpt Mtx Subp"
                 }
                 field("Field 40"; Rec."Field 40")
                 {
-                    ToolTip = 'Specifies the Field 40.';
                     CaptionClass = GetCaptionClassValue(40);
                     Editable = Editable_G;
                     StyleExpr = SizeFieldsStyle_G;

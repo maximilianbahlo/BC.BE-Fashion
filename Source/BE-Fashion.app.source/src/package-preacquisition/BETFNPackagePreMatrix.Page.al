@@ -16,24 +16,20 @@ page 5581068 "BET FN Package Pre. Matrix"
             {
                 field(Description; Rec.Description)
                 {
-                    ToolTip = 'Specifies which type of information the line shows.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = true;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ToolTip = 'Specifies the colour of the matrix line.';
                     Editable = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ToolTip = 'Specifies the size run of the matrix line.';
                     Editable = false;
                 }
                 field("No. of Packages"; Rec."No. of Packages")
                 {
-                    ToolTip = 'Specifies how many of these packages are assigned to this preacquisition.';
                     Editable = GeneralFielsEditable;
                     trigger OnValidate()
                     begin
@@ -43,13 +39,11 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Total Quantity"; Rec."Total Quantity")
                 {
-                    ToolTip = 'Specifies which total quantity these packages have.';
                     Editable = false;
                     StyleExpr = MatrixFieldStyle;
                 }
                 field(Lenght; Rec.Lenght)
                 {
-                    ToolTip = 'Specifies which default length the packages should have in cm.';
                     Editable = GeneralFielsEditable;
                     trigger OnValidate()
                     begin
@@ -58,7 +52,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field(Width; Rec.Width)
                 {
-                    ToolTip = 'Specifies which default width the packages should have in cm.';
                     Editable = GeneralFielsEditable;
                     trigger OnValidate()
                     begin
@@ -67,7 +60,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field(Height; Rec.Height)
                 {
-                    ToolTip = 'Specifies which default height the packages should have in cm.';
                     Editable = GeneralFielsEditable;
                     trigger OnValidate()
                     begin
@@ -76,7 +68,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Net Weight"; Rec."Net Weight")
                 {
-                    ToolTip = 'Specifies which net weight the packages should have in kg.';
                     Editable = GeneralFielsEditable;
                     trigger OnValidate()
                     begin
@@ -85,7 +76,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Gross Weight"; Rec."Gross Weight")
                 {
-                    ToolTip = 'Specifies which gross weight the packages should have in kg.';
                     Editable = GeneralFielsEditable;
                     trigger OnValidate()
                     begin
@@ -94,7 +84,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Field 1"; Rec."Field 1")
                 {
-                    ToolTip = 'Specifies the value of the Field 1 field.';
                     Visible = Field1Visible;
                     Editable = MatrixFieldsEditable;
                     StyleExpr = MatrixFieldStyle;
@@ -108,7 +97,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Field 2"; Rec."Field 2")
                 {
-                    ToolTip = 'Specifies the value of the Field 2 field.';
                     Visible = Field2Visible;
                     Editable = MatrixFieldsEditable;
                     StyleExpr = MatrixFieldStyle;
@@ -122,7 +110,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Field 3"; Rec."Field 3")
                 {
-                    ToolTip = 'Specifies the value of the Field 3 field.';
                     Visible = Field3Visible;
                     Editable = MatrixFieldsEditable;
                     StyleExpr = MatrixFieldStyle;
@@ -136,7 +123,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Field 4"; Rec."Field 4")
                 {
-                    ToolTip = 'Specifies the value of the Field 4 field.';
                     Visible = Field4Visible;
                     Editable = MatrixFieldsEditable;
                     StyleExpr = MatrixFieldStyle;
@@ -150,7 +136,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Field 5"; Rec."Field 5")
                 {
-                    ToolTip = 'Specifies the value of the Field 5 field.';
                     Visible = Field5Visible;
                     Editable = MatrixFieldsEditable;
                     StyleExpr = MatrixFieldStyle;
@@ -164,7 +149,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Field 6"; Rec."Field 6")
                 {
-                    ToolTip = 'Specifies the value of the Field 6 field.';
                     Visible = Field6Visible;
                     Editable = MatrixFieldsEditable;
                     StyleExpr = MatrixFieldStyle;
@@ -178,7 +162,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Field 7"; Rec."Field 7")
                 {
-                    ToolTip = 'Specifies the value of the Field 7 field.';
                     Visible = Field7Visible;
                     Editable = MatrixFieldsEditable;
                     StyleExpr = MatrixFieldStyle;
@@ -192,7 +175,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Field 8"; Rec."Field 8")
                 {
-                    ToolTip = 'Specifies the value of the Field 8 field.';
                     Visible = Field8Visible;
                     Editable = MatrixFieldsEditable;
                     StyleExpr = MatrixFieldStyle;
@@ -206,7 +188,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Field 9"; Rec."Field 9")
                 {
-                    ToolTip = 'Specifies the value of the Field 9 field.';
                     Visible = Field9Visible;
                     Editable = MatrixFieldsEditable;
                     StyleExpr = MatrixFieldStyle;
@@ -220,7 +201,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Field 10"; Rec."Field 10")
                 {
-                    ToolTip = 'Specifies the value of the Field 10 field.';
                     Visible = Field10Visible;
                     Editable = MatrixFieldsEditable;
                     StyleExpr = MatrixFieldStyle;
@@ -234,7 +214,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Field 11"; Rec."Field 11")
                 {
-                    ToolTip = 'Specifies the value of the Field 11 field.';
                     Visible = Field11Visible;
                     Editable = MatrixFieldsEditable;
                     StyleExpr = MatrixFieldStyle;
@@ -248,7 +227,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Field 12"; Rec."Field 12")
                 {
-                    ToolTip = 'Specifies the value of the Field 12 field.';
                     Visible = Field12Visible;
                     Editable = MatrixFieldsEditable;
                     StyleExpr = MatrixFieldStyle;
@@ -262,7 +240,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Field 13"; Rec."Field 13")
                 {
-                    ToolTip = 'Specifies the value of the Field 13 field.';
                     Visible = Field13Visible;
                     Editable = MatrixFieldsEditable;
                     StyleExpr = MatrixFieldStyle;
@@ -276,7 +253,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Field 14"; Rec."Field 14")
                 {
-                    ToolTip = 'Specifies the value of the Field 14 field.';
                     Visible = Field14Visible;
                     Editable = MatrixFieldsEditable;
                     StyleExpr = MatrixFieldStyle;
@@ -290,7 +266,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Field 15"; Rec."Field 15")
                 {
-                    ToolTip = 'Specifies the value of the Field 15 field.';
                     Visible = Field15Visible;
                     Editable = MatrixFieldsEditable;
                     StyleExpr = MatrixFieldStyle;
@@ -304,7 +279,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Field 16"; Rec."Field 16")
                 {
-                    ToolTip = 'Specifies the value of the Field 16 field.';
                     Visible = Field16Visible;
                     Editable = MatrixFieldsEditable;
                     StyleExpr = MatrixFieldStyle;
@@ -318,7 +292,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Field 17"; Rec."Field 17")
                 {
-                    ToolTip = 'Specifies the value of the Field 17 field.';
                     Visible = Field17Visible;
                     Editable = MatrixFieldsEditable;
                     StyleExpr = MatrixFieldStyle;
@@ -332,7 +305,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Field 18"; Rec."Field 18")
                 {
-                    ToolTip = 'Specifies the value of the Field 18 field.';
                     Visible = Field18Visible;
                     Editable = MatrixFieldsEditable;
                     StyleExpr = MatrixFieldStyle;
@@ -346,7 +318,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Field 19"; Rec."Field 19")
                 {
-                    ToolTip = 'Specifies the value of the Field 19 field.';
                     Visible = Field19Visible;
                     Editable = MatrixFieldsEditable;
                     StyleExpr = MatrixFieldStyle;
@@ -360,7 +331,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Field 20"; Rec."Field 20")
                 {
-                    ToolTip = 'Specifies the value of the Field 20 field.';
                     Visible = Field20Visible;
                     Editable = MatrixFieldsEditable;
                     StyleExpr = MatrixFieldStyle;

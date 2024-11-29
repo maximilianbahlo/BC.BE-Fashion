@@ -98,7 +98,6 @@ page 5407577 "BET FN Sched Feature Data Upd"
                     {
                         ApplicationArea = Basic, Suite;
                         Caption = 'Run In Background Session';
-                        ToolTip = 'Specifies whether the task should be run in the current or in the background session.';
                     }
                 }
                 group(setup)
