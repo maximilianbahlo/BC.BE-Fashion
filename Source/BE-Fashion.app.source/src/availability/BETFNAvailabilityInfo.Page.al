@@ -636,7 +636,7 @@ page 5079314 "BET FN Availability Info"
 
         if not CalledFromExtern_P then begin
             DisplaySizes();
-            CurrPage.Update(false);  // beterna THK 07.07.17 FALSE - kein SaveRecord ausführen
+            CurrPage.Update(false);  // beterna THK 07.07.17 false - kein SaveRecord ausführen
         end;
     end;
 

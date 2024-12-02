@@ -408,7 +408,7 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
                 // .. beterna SKe 11.02.2020
                 CalcQtyOnHand.SetTableView(Item_LT);
                 CalcQtyOnHand.InitializeRequest(ItemJournalBatch_LT."BET FN Posting Date", ItemJournalBatch_LT."BET FN Document No", true, false); // beterna FD 16.07.2021
-                CalcQtyOnHand.UseRequestPage(false); // beterna FD 16.07.2021 TRUE
+                CalcQtyOnHand.UseRequestPage(false); // beterna FD 16.07.2021 true
                 CalcQtyOnHand.RunModal();
                 Clear(CalcQtyOnHand);
             // ...beterna FD 16.07.2021

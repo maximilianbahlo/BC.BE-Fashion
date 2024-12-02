@@ -138,7 +138,7 @@ codeunit 5594062 "BET FN Pick Per Day Chart Mgt."
     local procedure GetChartSetupForCurrentUser()
     begin
         if not UserChartPeriodSetup_GT.Get(UserId) then begin
-            UserChartPeriodSetup_GT.init();
+            UserChartPeriodSetup_GT.Init();
             UserChartPeriodSetup_GT."User ID" := CopyStr(UserId, 1, MaxStrLen(UserChartPeriodSetup_GT."User ID"));
             UserChartPeriodSetup_GT."Start Date" := WorkDate() - 13;
             UserChartPeriodSetup_GT."Period Length" := UserChartPeriodSetup_GT."Period Length"::Day;

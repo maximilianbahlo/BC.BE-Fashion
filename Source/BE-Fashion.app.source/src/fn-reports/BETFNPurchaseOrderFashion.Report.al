@@ -10,7 +10,7 @@ report 5079320 "BET FN Purchase Order Fashion"
     // FN SF 17.04.15 Artikelnr2. schaltbar
     // FN CLI 22.09.15 Druck Lieferantenfarbe
     // BEDAV HW 12.09.16 Picture auskommentiert
-    // beterna USC 12.07.17 #954 if .. then begin .. END ergänzt, sonst kommt es aufgrund fehlender Daten zu Abbruch
+    // beterna USC 12.07.17 #954 if .. then begin .. end ergänzt, sonst kommt es aufgrund fehlender Daten zu Abbruch
     // FN CLI 13.11.17 Druck Lieferantenartikelnr. wenn Kennzeichen "Kred.-Farben verwenden" gesetzt ist
     // beterna USC 29.12.2017 #1069 CommentLine3 hatte auf Sales Comment Line referenziert anstatt Purch. Comment Line
     // beterna LS  22.06.2018 : Code-Kapselung, Footer, Layoutanpassungen
@@ -585,7 +585,7 @@ report 5079320 "BET FN Purchase Order Fashion"
 
                         // FN CLI 22.09.15 ...
                         if Vendor_GT."BET FN Use Vendor Colours" then
-                            // beterna USC 12.07.17 #954 if .. then BEGIn .. END
+                            // beterna USC 12.07.17 #954 if .. then BEGIn .. end
                             //FN CLI 13.11.17 ...
                             //statt:
                             //if VendorColoursAssigned_LT.Get(ReportItemNo_G,"Purchase Line".Colour,"Purchase Header"."Buy-from Vendor No.","Purchase Line"."Vendor Colour Code") then begin

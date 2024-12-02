@@ -126,7 +126,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         CustomerBlockedForOrderTakingErr: Label 'Customer %1 is blocked for order taking.', Comment = '%1';
         IsEmptyOrWrongErr: Label '%1 in %2 %3 is empty or wrong', Comment = '%1 %2 %3';
         ErrorText_L: Text;
-        IsHandled: boolean;
+        IsHandled: Boolean;
     begin
         OnBeforeCheckCustomerForOrderImport(Customer_PT, IsBilltoCustomer_P, SourceType_P, SourceNo_P, SourceLineNo_P, HasAtLeastOneError_L, IsHandled);
         if IsHandled then
@@ -293,8 +293,8 @@ codeunit 5079459 "BET FN EDI Mgt"
         Vendor_LT: Record Vendor;
         ValueMustBeErr: Label 'The Vendor %1 - %2 is %3 = %4. The value must be %3 = %5 or %3 = %6.', Comment = '%1 %2 %3 %4 %5 %6';
         VendorNoDoesNotExistErr: Label 'Vendor No. %1 does not exist.', Comment = '%1';
-        Return: boolean;
-        IsHandled: boolean;
+        Return: Boolean;
+        IsHandled: Boolean;
     begin
         OnBeforeCheckVendorBlockedChecked(VendorNo_P, ErrorText_P, Return, IsHandled);
         if IsHandled then
@@ -1054,7 +1054,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         CouldNotFindGlnErr: Label 'Could not find GLN for internal participant no. %1, type %2 %3.', Comment = '%1 %2 %3';
         CouldNotFindUniqueGlnErr: Label 'Could not find unique GLN for internal participant no. %1, type %2 %3.', Comment = '%1 %2 %3';
         ReturnValue: Text[13];
-        IsHandled: boolean;
+        IsHandled: Boolean;
     begin
         OnBeforeGetGLN(ParticipantType_P, InternalParticipantNo_P, Ship_BillToCode_P, Parameter_P, ErrorText_P, ReturnValue, IsHandled);
         OnBeforeGetGLN2(ParticipantType_P, InternalParticipantNo_P, Ship_BillToCode_P, Parameter_P, ErrorText_P, SkipError_G, ReturnValue, IsHandled);
@@ -2277,7 +2277,7 @@ codeunit 5079459 "BET FN EDI Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetVATID(ParticipantType: Integer; InternalParticipantNo: Code[20]; ReturnOwnVATID: Boolean; VAR Result: Text[20]; VAR IsHandled: Boolean)
+    local procedure OnBeforeGetVATID(ParticipantType: Integer; InternalParticipantNo: Code[20]; ReturnOwnVATID: Boolean; var Result: Text[20]; var IsHandled: Boolean)
     begin
     end;
 

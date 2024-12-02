@@ -41,9 +41,9 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         if QuantityRequired_L <= 0 then
             exit(0);
 
-        clear(IsHandled);
+        Clear(IsHandled);
         OnBeforeCalcAvailability(SalesLine_PT, WhseShpmtLine_LT, QuantityRequired_L, IsHandled, ResultQuantity);
-        IF IsHandled then
+        if IsHandled then
             exit(ResultQuantity);
 
         //Lagerbestand
@@ -73,7 +73,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             Location_LT.TestField("BET FN Allocation Zone Group");
             ZoneFilter_L := ZoneGroup_LT.GetZoneFilter(Location_LT."BET FN Allocation Zone Group", '');
             OnBeforeGetZoneInventory(SalesLine_PT, ZoneFilter_L, InventoryQuantity_L, IsHandled);
-            IF Not IsHandled then
+            if not IsHandled then
                 InventoryQuantity_L := InventoryQtyWhsEntry(SalesLine_PT."No.",
                                                             ZoneFilter_L,
                                                             SalesLine_PT."Location Code",
@@ -103,10 +103,10 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         OnAfterFilterPickingProposalLine(SalesLine_PT, PickingProposalLine_LT);
         PickingProposalLine_LT.CalcSums(Quantity);
 
-        clear(IsHandled);
-        clear(ResultQuantity);
+        Clear(IsHandled);
+        Clear(ResultQuantity);
         OnBeforeCalcGetQuantity(SalesLine_PT, WhseShpmtLine_LT, PickingProposalLine_LT, InventoryQuantity_L, QuantityRequired_L, IsHandled, ResultQuantity);
-        IF IsHandled then
+        if IsHandled then
             exit(ResultQuantity);
 
         //machbare Menge
@@ -902,7 +902,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             if PickingProposalPresFilter_PT.GetFilter("Shipment Date") = '' then
                 Error(FilterIsEmptyErr, PickingProposalPresFilter_PT.FieldCaption("Shipment Date"));
         OnBeforeStartWithQuerry(PickingProposalHeader_PT, PickingProposalPresFilter_PT, TempPickingPropQtyBuffer_LTT, NextLineNo_L, IsHandled);
-        IF Not IsHandled then begin
+        if not IsHandled then begin
             PickProposalItemPreselect_LT.Reset();
             PickProposalItemPreselect_LT.SetRange("Picking Proposal No.", PickingProposalHeader_PT."No.");
             if not PickProposalItemPreselect_LT.FindSet(false) then begin
@@ -961,7 +961,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     PickingProposal_LQ.SetFilter(Filter_Ship_to_Country_Region, PickingProposalPresFilter_PT.GetFilter("Ship-to Country/Region Code"));
                     PickingProposal_LQ.SetFilter(Filter_Order_Season, PickingProposalPresFilter_PT.GetFilter("Order Season"));
                     PickingProposal_LQ.SetFilter(Filter_Order_Type_variable, PickingProposalPresFilter_PT.GetFilter("Order Type (variable)"));
-                    PickingProposal_LQ.SetFilter(Filter_Status, '%1|%2', enum::"Sales Document Status"::Released, enum::"Sales Document Status"::"Pending Prepayment");
+                    PickingProposal_LQ.SetFilter(Filter_Status, '%1|%2', Enum::"Sales Document Status"::Released, Enum::"Sales Document Status"::"Pending Prepayment");
                     PickingProposal_LQ.SetFilter(Filter_Shipment_Method_Code, PickingProposalPresFilter_PT.GetFilter("Shipment Method Code"));
                     PickingProposal_LQ.SetFilter(Filter_Shipping_Agent_Code, PickingProposalPresFilter_PT.GetFilter("Shipping Agent Code"));
                     PickingProposal_LQ.SetFilter(Filter_Currency_Code, PickingProposalPresFilter_PT.GetFilter("Currency Code"));
@@ -1119,7 +1119,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             PickingPropQtyBuffer_PTT."Item No." := SalesLine_PT."No.";
             PickingPropQtyBuffer_PTT."Variant Code" := SalesLine_PT."Variant Code";
             SetNewFunctionMaxQuantity(NewFunctionMaxQuantity);
-            IF Not NewFunctionMaxQuantity then
+            if not NewFunctionMaxQuantity then
                 PickingPropQtyBuffer_PTT.Quantity :=
                                           GetMaxQuantityToAllocate(SalesLine_PT."Location Code", SalesLine_PT."No.", SalesLine_PT."Variant Code")
             else
@@ -2257,7 +2257,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             Location_LT.TestField("BET FN Allocation Zone Group");
             ZoneFilter_L := ZoneGroup_LT.GetZoneFilter(Location_LT."BET FN Allocation Zone Group", '');
             OnBeforeGetZoneInventory(SalesLine, ZoneFilter_L, InventoryQuantity_L, IsHandled);
-            IF Not IsHandled then
+            if not IsHandled then
                 InventoryQuantity_L := InventoryQtyWhsEntry(SalesLine."No.",
                                                             ZoneFilter_L,
                                                             SalesLine."Location Code",

@@ -49,9 +49,9 @@ table 5079215 "BET FN Colour"
             Caption = 'Dummy';
             Description = 'Fashion EKM';
         }
-        field(6; "Statistic Colour Description"; text[50])
+        field(6; "Statistic Colour Description"; Text[50])
         {
-            AccessByPermission = TableData "BET FN Statistic Colour" = R;
+            AccessByPermission = tabledata "BET FN Statistic Colour" = R;
             CalcFormula = lookup("BET FN Statistic Colour".Description where(Code = field("Statistic Colour Code")));
             Caption = 'Statistic Colour Description';
             Editable = false;

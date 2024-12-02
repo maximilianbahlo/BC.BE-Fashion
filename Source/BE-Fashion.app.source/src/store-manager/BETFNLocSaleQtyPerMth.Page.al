@@ -122,7 +122,7 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
             FromDate[i_L] := BusinessChartBuffer.CalcFromDate(ToDate[i_L]);
             if i_L > 1 then
                 ToDate[i_L - 1] := FromDate[i_L] - 1;
-            // END ELSE
+            // end ELSE
             //   FromDate[i_L] := 0D
         end;
         exit(true);

@@ -667,7 +667,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
 
     /// <summary>
     /// Posts a warehouse receipt with the cronus posting codeunit, the feature for doing this must be activated. Commits are always suppressed and an instance of the
-    /// manual subscriber codeunit "BET FN C5763WhsePostShipManEH" is bound.
+    /// manual subscriber Codeunit "BET FN C5763WhsePostShipManEH" is bound.
     /// </summary>
     /// <param name="WarehouseShipmentLine">the warehouse shipment lines to post</param>
     /// <param name="CreateInvoice">create invoices after posting the shipments (Fashion functionality)</param>
@@ -702,7 +702,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     end;
 
     /// <summary>
-    /// Posts a direct transfer with the Fashion codeunit "BET FN TransfOrd Without Trans" if this is set in Fashion setup.
+    /// Posts a direct transfer with the Fashion Codeunit "BET FN TransfOrd Without Trans" if this is set in Fashion setup.
     /// </summary>
     /// <param name="WarehouseShipmentHeader">the warehouse shipent to post</param>
     /// <param name="TransHeader">the transfer order to post</param>

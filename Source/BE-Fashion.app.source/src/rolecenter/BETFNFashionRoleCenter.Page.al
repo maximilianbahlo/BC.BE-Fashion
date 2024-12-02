@@ -33,7 +33,7 @@ page 5232620 "BET FN Fashion Role Center"
 
     layout
     {
-        area(rolecenter)
+        area(RoleCenter)
         {
             group(Control1900724808)
             {
@@ -277,7 +277,7 @@ page 5232620 "BET FN Fashion Role Center"
                 }
             }
         }
-        area(embedding)
+        area(Embedding)
         {
             action("Sales Quotes")
             {
@@ -355,7 +355,7 @@ page 5232620 "BET FN Fashion Role Center"
                 RunObject = page "Item List";
             }
         }
-        area(sections)
+        area(Sections)
         {
             group("Master Data Items")
             {

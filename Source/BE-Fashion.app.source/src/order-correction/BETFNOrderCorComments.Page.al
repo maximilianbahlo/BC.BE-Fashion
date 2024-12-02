@@ -18,7 +18,7 @@ page 5407602 "BET FN Order Cor Comments"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {

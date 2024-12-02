@@ -527,7 +527,7 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
     /// ChangeInboundWhseHandlingTime.
     /// </summary>
     /// <param name="PurchaseHeader">VAR Record "Purchase header".</param>
-    procedure ChangeInboundWhseHandlingTime(var PurchaseHeader: Record "Purchase header")
+    procedure ChangeInboundWhseHandlingTime(var PurchaseHeader: Record "Purchase Header")
     var
         Location: Record Location;
         TargetLocation: Record Location;

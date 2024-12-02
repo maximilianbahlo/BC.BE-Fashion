@@ -740,7 +740,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                     end;
 
                     WarehouseActivityLine.SetRange("Bin Code", TempBETFNMDEProcess."Bin Code");
-                    WarehouseActivityLine.Setfilter("Action Type", '%1|%2', WarehouseActivityLine."Action Type"::Take, WarehouseActivityLine."Action Type"::" ");
+                    WarehouseActivityLine.SetFilter("Action Type", '%1|%2', WarehouseActivityLine."Action Type"::Take, WarehouseActivityLine."Action Type"::" ");
                 end;
             WarehouseActionType::Place:
                 begin
@@ -811,7 +811,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
                                 BETFNPackageHeader.Modify();
                             end;
                         else begin
-                            clear(IsHandled);
+                            Clear(IsHandled);
                             OnBeforeTestWarehouseShipmentNo(WarehouseActivityHeader, TempBETFNMDEProcess, BETFNPackageHeader, WarehouseActivityLine, IsHandled);
                             if not IsHandled then
                                 BETFNPackageHeader.TestField("Shipment No.", WarehouseActivityLine."Whse. Document No.");
@@ -1006,7 +1006,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         if WarehouseActivityHeader.Type <> WarehouseActivityHeader.Type::Pick then
             exit(false);
 
-        IF not Location.get(WarehouseActivityHeader."Location Code") then
+        if not Location.Get(WarehouseActivityHeader."Location Code") then
             Clear(Location);
         // Bei EInzel Kommissionierung / und Ein Artikel die EANs je Stellplatz
         Clear(TempWarehouseActivityLine);
@@ -1018,7 +1018,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         WarehouseActivityLine.SetRange("Activity Type", WarehouseActivityHeader.Type);
         WarehouseActivityLine.SetRange("No.", WarehouseActivityHeader."No.");
         WarehouseActivityLine.SetFilter("Action Type", '%1|%2', WarehouseActivityLine."Action Type"::Take, WarehouseActivityLine."Action Type"::" ");
-        IF Location."Bin Mandatory" then
+        if Location."Bin Mandatory" then
             WarehouseActivityLine.SetFilter("Bin Code", '<>%1', '');
         if WarehouseActivityLine.FindFirst() then begin
 

@@ -2264,7 +2264,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         exit(NEWPurchaseHeader_LT."No.");    // BEDAV MTH 01.07.15
     end;
 
-    local procedure LinesWithQuantitiesExist(var PurchaseHeader: record "Purchase Header"): Boolean
+    local procedure LinesWithQuantitiesExist(var PurchaseHeader: Record "Purchase Header"): Boolean
     var
         PurchaseLine: Record "Purchase Line";
     begin

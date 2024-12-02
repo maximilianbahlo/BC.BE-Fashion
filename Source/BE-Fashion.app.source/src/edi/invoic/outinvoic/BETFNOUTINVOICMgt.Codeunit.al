@@ -445,7 +445,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
         end;
 
-        OnAfterCheckEDIInfoOnSlsInvHeader(EDIExportHandler_PT, SalesInvoiceHeader_PT, EdiMgt_PC);
+        OnAfterCheckEDIInfoOnSlsInvHeader(EDIExportHandler_PT, SalesInvoiceHeader_PT, EDIMgt_PC);
     end;
 
     local procedure CheckEDIInfoOnSlsInvHeaderExtension(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; EDIMgt_PC: Codeunit "BET FN EDI Mgt")
@@ -756,7 +756,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
         //GLN Rechnungsempfänger
         SkipCheckInvoiceRecipient := false;
-        OnBeforeCheckInvoiceRecipientCrMemo(EdiPartner_LT, SalesCrMemoHeader_PT, SkipCheckInvoiceRecipient);
+        OnBeforeCheckInvoiceRecipientCrMemo(EDIPartner_LT, SalesCrMemoHeader_PT, SkipCheckInvoiceRecipient);
         if not SkipCheckInvoiceRecipient then begin
             EDIMgt_PC.GetGLN(1, SalesCrMemoHeader_PT."Bill-to Customer No.", '', Parameter_L, ErrorText_L);
             if ErrorText_L <> '' then begin
@@ -2177,7 +2177,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCreateOUTINVOICLineFromSlsInvoiceLineOnBeforeModifyLine(BETFNOUTINVOICHeader: Record "BET FN OUT INVOIC Header"; var BETFNOUTINVOICLine: Record "BET fN OUT INVOIC Line"; SalesInvoiceHeader: Record "Sales Invoice Header"; SalesInvoiceLine: Record "Sales Invoice Line")
+    local procedure OnAfterCreateOUTINVOICLineFromSlsInvoiceLineOnBeforeModifyLine(BETFNOUTINVOICHeader: Record "BET FN OUT INVOIC Header"; var BETFNOUTINVOICLine: Record "BET FN OUT INVOIC Line"; SalesInvoiceHeader: Record "Sales Invoice Header"; SalesInvoiceLine: Record "Sales Invoice Line")
     begin
     end;
 

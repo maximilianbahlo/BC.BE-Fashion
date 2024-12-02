@@ -414,7 +414,7 @@ table 5138688 "BET FN Process Chain Header"
             end;
 
             if (Format(RecRef_LRR.Field(ModelProcLine_PT."Field ID")) <> '') and
-               (Format(RecRef_LRR.Field(ModelProcLine_PT."Field ID")) <> 'FALSE')
+               (Format(RecRef_LRR.Field(ModelProcLine_PT."Field ID")) <> 'false')
             then begin
                 ModelProcLine_PT.Status := ModelProcLine_PT.Status::Canceled;
                 ModelProcLine_PT.Modify();

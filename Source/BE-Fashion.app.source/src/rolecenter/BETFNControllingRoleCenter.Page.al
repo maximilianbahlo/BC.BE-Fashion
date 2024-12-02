@@ -10,7 +10,7 @@ page 5232605 "BET FN Controlling Role Center"
 
     layout
     {
-        area(rolecenter)
+        area(RoleCenter)
         {
             group(Control1900724808)
             {
@@ -177,7 +177,7 @@ page 5232605 "BET FN Controlling Role Center"
                 RunObject = report "EC Sales List";
             }
         }
-        area(embedding)
+        area(Embedding)
         {
             action(Stores)
             {
@@ -186,7 +186,7 @@ page 5232605 "BET FN Controlling Role Center"
                 RunObject = page "Location List";
             }
         }
-        area(sections)
+        area(Sections)
         {
             group("User Management")
             {

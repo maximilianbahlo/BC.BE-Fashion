@@ -48,12 +48,6 @@ pageextension 5079259 "BET FN Price List Lines Ext" extends "Price List Lines"
 
         addlast(Control1)
         {
-            // field("BET FN Price List Code"; Rec."BET FN Price List Code")
-            // {
-            //     ApplicationArea = All;
-            //     Tooltip = 'Specifies the Price List Code.';
-            //     Editable = false;
-            // }
             field("BET FN Source Type"; Rec."BET FN Source Type")
             {
                 ApplicationArea = All;

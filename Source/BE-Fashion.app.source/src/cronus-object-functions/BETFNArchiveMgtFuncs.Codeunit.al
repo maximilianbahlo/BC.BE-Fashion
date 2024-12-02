@@ -1,6 +1,6 @@
 /// <summary>
 /// [cronus-object-functions]
-/// Codeunit contains functions that are related to codeunit "ArchiveManagement".
+/// Codeunit contains functions that are related to Codeunit "ArchiveManagement".
 /// Modules: 
 /// </summary>
 codeunit 5138683 "BET FN Archive Mgt Funcs"

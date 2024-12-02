@@ -289,56 +289,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                     CurrPage.SubForm.Page.ActivateFirstLine();//BEDAV TK 05.04.2016 Ticket 658
                 end;
             }
-            // action("Copy &Keep in Stock Qties.")
-            // {
-            //     ApplicationArea = All;
-            //     Caption = 'Copy Keep in Stock Qties.';
-            //     ToolTip = 'Copy Keep in Stock Qties.';
-            //     Image = Copy;
-            //     Promoted = true;
-            //     PromotedCategory = Process;
-            //     PromotedIsBig = true;
 
-            //     trigger OnAction()
-            //     var
-            //         TempInventoryMatrix_LTT: Record "BET FN Inventory Matrix" temporary;
-            //         TempInventoryMatrixRec_LTT: Record "BET FN Inventory Matrix" temporary;
-            //         CopyKeepInStockQty_LR: Report "BET FN Copy Keep In Stock Qty";
-            //         CreateInventoryMatrix_LC: Codeunit "BET FN Create Inventory Matrix";
-            //     begin
-            //         Clear(CreateInventoryMatrix_LC);
-            //         CurrPage.SubForm.Page.GetTmpRec(TempInventoryMatrix_LTT);
-            //         CreateInventoryMatrix_LC.WriteKeepInStockQty(TempInventoryMatrix_LTT, false);
-            //         Commit();
-
-            //         Clear(CreateInventoryMatrix_LC);
-            //         CurrPage.SubForm.Page.GetTmpRec(TempInventoryMatrix_LTT);
-            //         CurrPage.SubForm.Page.GetTmpRecSingle(TempInventoryMatrixRec_LTT);
-
-            //         CopyKeepInStockQty_LR.SetMatrix(TempInventoryMatrixRec_LTT, TempInventoryMatrix_LTT);
-            //         CopyKeepInStockQty_LR.RunModal();
-            //     end;
-            // }
-            // action("Save keep in stock quantity")
-            // {
-            //     ApplicationArea = All;
-            //     Caption = 'Save keep in stock quantity';
-            //     Tooltip = 'Save keep in stock quantity';
-            //     Image = Save;
-            //     Promoted = true;
-            //     PromotedCategory = Process;
-            //     PromotedIsBig = true;
-
-            //     trigger OnAction()
-            //     var
-            //         TempInventoryMatrix_LTT: Record "BET FN Inventory Matrix" temporary;
-            //         CreateInventoryMatrix_LC: Codeunit "BET FN Create Inventory Matrix";
-            //     begin
-            //         Clear(CreateInventoryMatrix_LC);
-            //         CurrPage.SubForm.Page.GetTmpRec(TempInventoryMatrix_LTT);
-            //         CreateInventoryMatrix_LC.WriteKeepInStockQty(TempInventoryMatrix_LTT, true);
-            //     end;
-            // }
             action("&Print")
             {
                 Caption = 'Print';

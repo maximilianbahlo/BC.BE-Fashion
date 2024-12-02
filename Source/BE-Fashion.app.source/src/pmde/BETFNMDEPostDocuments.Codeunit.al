@@ -679,7 +679,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
         case BETFNMDEScannedValue of
             BETFNMDEScannedValue::Bin:
                 begin
-                    if Not Bin.Get(BETFNMDEProcess."Location Code", BETFNMDEProcess."Scan Input") then begin
+                    if not Bin.Get(BETFNMDEProcess."Location Code", BETFNMDEProcess."Scan Input") then begin
                         //Regalnr.
                         Clear(Item);
                         Item.SetCurrentKey("Shelf No.");

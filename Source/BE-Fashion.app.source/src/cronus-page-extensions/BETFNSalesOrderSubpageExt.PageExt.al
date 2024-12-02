@@ -627,12 +627,12 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure BETFNOnCancelSelectedLineAfterSalesLine2Modify(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; IsCancel: boolean)
+    local procedure BETFNOnCancelSelectedLineAfterSalesLine2Modify(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; IsCancel: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure BETFNOnCancelSelectedLineAfterSalesLine2Get(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; IsCancel: boolean)
+    local procedure BETFNOnCancelSelectedLineAfterSalesLine2Get(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; IsCancel: Boolean)
     begin
     end;
 

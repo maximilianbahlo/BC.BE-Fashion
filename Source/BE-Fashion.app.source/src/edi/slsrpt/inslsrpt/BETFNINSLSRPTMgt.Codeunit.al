@@ -1575,7 +1575,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTStatisticEntry_PT."Bill-to Customer No." := INSLSRPTLine_PT."Bill-to Customer No.";
 
 
-        if Customer_LT.GET(INSLSRPTStatisticEntry_PT."Sell-to Customer No.") then begin
+        if Customer_LT.Get(INSLSRPTStatisticEntry_PT."Sell-to Customer No.") then begin
             if Customer_LT."BET FN Transfer Customer" then
                 INSLSRPTStatisticEntry_PT."Location Code" := Customer_LT."BET FN Transfer Cust Loc Code";
             if Customer_LT."BET FN Shadow Loc Customer" then
@@ -1748,7 +1748,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateSalesOrderHeader(var BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header"; var BETFNINSLSRPTLine: Record "BET FN IN SLSRPT Line"; Invoice_P: Boolean; var TempSalesHeader: record "Sales Header" temporary; var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    local procedure OnBeforeCreateSalesOrderHeader(var BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header"; var BETFNINSLSRPTLine: Record "BET FN IN SLSRPT Line"; Invoice_P: Boolean; var TempSalesHeader: Record "Sales Header" temporary; var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     begin
     end;
 

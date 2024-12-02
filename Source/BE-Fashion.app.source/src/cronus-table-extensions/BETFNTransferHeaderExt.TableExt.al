@@ -18,7 +18,7 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
     // 
     // BE.Terna FN FL 20.03.17 Feld 5232650 gelöscht und zugehörige Fkt. / Programmierungen auf FN Standard Feld 5407541f verschoben
     // beterna DAN 28.09.17 #1011 Anpassung Identnummern in GetLastScanInformation_FN
-    // BEterna TK #1143 28.05.18 BEGIN END ergänzt
+    // BEterna TK #1143 28.05.18 BEGIN end ergänzt
     // beterna CLI 12.11.2018 #1238 Filter auf Typ Lagerbestand in Fkt. GetCompletlyInventory_FN ergänzt
     // beterna CLI 24.07.2019 Neues Feld 5407544 Post as Sales.
     // beterna CLI 02.08.19 Code-Isolierung: Funktionsaufrufe angepasst

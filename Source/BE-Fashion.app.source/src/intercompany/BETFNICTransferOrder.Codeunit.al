@@ -36,7 +36,7 @@ codeunit 5079254 "BET FN IC Transfer Order"
 
         TransferShipmentHeader.TestField("No.");
         TransferShipmentHeader.TestField("Transfer-from Code");
-        TransferShipmentHeader.Testfield("Transfer-to Code");
+        TransferShipmentHeader.TestField("Transfer-to Code");
         TransferShipmentHeader.TestField("BET FN Transfer-from Company");
         TransferShipmentHeader.TestField("BET FN Transfer-to Company");
 
@@ -319,7 +319,7 @@ codeunit 5079254 "BET FN IC Transfer Order"
 
     /// <summary>
     /// Want to disable the base app function VerifyNoInboundWhseHandlingOnLocation() for direct transfer. 
-    /// with direct transfer there is never a warehouse receipt, because of the BE-Fashion codeunit "BET FN TransfOrd Without Trans", even if the storage location is configured for this.
+    /// with direct transfer there is never a warehouse receipt, because of the BE-Fashion Codeunit "BET FN TransfOrd Without Trans", even if the storage location is configured for this.
     /// </summary>
     /// <param name="TransferHeader"></param>
     /// <returns></returns>

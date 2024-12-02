@@ -24,8 +24,8 @@ codeunit 5079401 "BET FN Sales Line Functions"
     //                          "ChangeWhseShipmentDateOnSalesLines_FN", "ChangeReturnReason_FN", "GetWeights_FN" aus TAB37 ausgelagert.
     // SKe 30.08.2021 - #14759 Disable cronus availability notification.
 
-    Permissions = TableData "Sales Shipment Line" = rm,
-                  TableData "Return Receipt Line" = rm;
+    Permissions = tabledata "Sales Shipment Line" = rm,
+                  tabledata "Return Receipt Line" = rm;
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
@@ -1215,7 +1215,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
         SalesHeader: Record "Sales Header";
         DimensionManagement: Codeunit DimensionManagement;
     begin
-        SalesHeader.get(SalesLine."Document Type", SalesLine."Document No.");
+        SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.");
         DimensionManagement.AddDimSource(DefaultDimSource, Database::"BET FN Sales Channel", SalesHeader."BET FN Sales Channel Code", FieldNo = SalesHeader.FieldNo("BET FN Sales Channel Code"));
     end;
 

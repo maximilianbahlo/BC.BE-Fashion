@@ -414,16 +414,16 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
     begin
         Handled := false;
         SalesInvoiceHeader.Reset();
-        SalesInvoiceHeader.SETCURRENTKEY("Prepayment Order No.", "Prepayment Invoice");
-        SalesInvoiceHeader.SETRANGE("Prepayment Invoice", TRUE);
-        SalesInvoiceHeader.SETRANGE("Prepayment Order No.", SalesHeader."No.");
-        SalesInvoiceHeader.SETAUTOCALCFIELDS("Remaining Amount");
-        IF SalesInvoiceHeader.FINDSET(FALSE) THEN
-            REPEAT
-                IF SalesInvoiceHeader."Remaining Amount" > 0 THEN
-                    ERROR(OneActiveHeaderErr, SalesInvoiceHeader."No.");
-            UNTIL SalesInvoiceHeader.Next() = 0;
-    END;
+        SalesInvoiceHeader.SetCurrentKey("Prepayment Order No.", "Prepayment Invoice");
+        SalesInvoiceHeader.SetRange("Prepayment Invoice", true);
+        SalesInvoiceHeader.SetRange("Prepayment Order No.", SalesHeader."No.");
+        SalesInvoiceHeader.SetAutoCalcFields("Remaining Amount");
+        if SalesInvoiceHeader.FindSet(false) then
+            repeat
+                if SalesInvoiceHeader."Remaining Amount" > 0 then
+                    Error(OneActiveHeaderErr, SalesInvoiceHeader."No.");
+            until SalesInvoiceHeader.Next() = 0;
+    end;
 
     local procedure CheckStatus(var SalesHeader: Record "Sales Header"; var Handled: Boolean)
     var
@@ -431,8 +431,8 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
     begin
         Handled := false;
         //Freigabe muss immer durch MA erfolgen
-        IF SalesHeader.Status = SalesHeader.Status::Open THEN
-            ERROR(StatusIsOpenErr);
+        if SalesHeader.Status = SalesHeader.Status::Open then
+            Error(StatusIsOpenErr);
     end;
 
     local procedure CheckPrepaymentWithInvoiceDisc(var SalesHeader: Record "Sales Header"; var Handled: Boolean)
@@ -440,9 +440,9 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         InvoiceDiscAndPreErr: Label 'Prepayment cannot be posted. Invoice discount is not allowed for prepayment percent < 100%.';
     begin
         Handled := false;
-        SalesHeader.CALCFIELDS("Invoice Discount Amount");
-        IF (SalesHeader."Invoice Discount Amount" > 0) AND (SalesHeader."Prepayment %" < 100) THEN
-            ERROR(InvoiceDiscAndPreErr);
+        SalesHeader.CalcFields("Invoice Discount Amount");
+        if (SalesHeader."Invoice Discount Amount" > 0) and (SalesHeader."Prepayment %" < 100) then
+            Error(InvoiceDiscAndPreErr);
     end;
 
     [IntegrationEvent(false, false)]

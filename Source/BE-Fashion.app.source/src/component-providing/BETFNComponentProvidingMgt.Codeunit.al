@@ -43,7 +43,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         DetailLineNo_L: Integer;
         LineNo_L: Integer;
         CreateMaterialResourcingTxt: Label 'Create Material Resourcing';
-        IsHandled: boolean;
+        IsHandled: Boolean;
     begin
 
         if SkipDefaultProcessing_G then begin
@@ -53,7 +53,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         end else begin
 
             OnBeforeCheckCompProvHeader(ComponentProvidingHeader_PT, IsHandled);
-            IF not IsHandled then begin
+            if not IsHandled then begin
                 ComponentProvidingHeader_PT.TestField("No.");
                 ComponentProvidingHeader_PT.TestField("Vendor No.");
                 ComponentProvidingHeader_PT.TestField("Providing Registered", false);

@@ -27,7 +27,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
         IsHandled := false;
         OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
-        IF not IsHandled then begin
+        if not IsHandled then begin
             // beterna DAN 27.09.17..
             SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
             if SourceTable_L = 0 then
@@ -168,7 +168,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
         IsHandled := false;
         OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
-        IF not IsHandled then begin
+        if not IsHandled then begin
             // beterna DAN 27.09.17..
             SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
             if SourceTable_L = 0 then
@@ -284,7 +284,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
         IsHandled := false;
         OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
-        IF not IsHandled then begin
+        if not IsHandled then begin
             // beterna DAN 27.09.17..
             SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
             if SourceTable_L = 0 then
@@ -488,7 +488,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
     begin
         IsHandled := false;
         OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
-        IF not IsHandled then begin
+        if not IsHandled then begin
             // BEDAV USC 16.03.15
             // beterna DAN 27.09.17..
             SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
@@ -612,7 +612,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
         IsHandled := false;
         OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
-        IF not IsHandled then begin
+        if not IsHandled then begin
             // beterna DAN 27.09.17..
             SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
             if SourceTable_L = 0 then

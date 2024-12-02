@@ -20,7 +20,7 @@ codeunit 5079431 "BET FN Functions"
     /// CallPurchPostWithSupressedCommit.
     /// </summary>
     /// <param name="PurchaseHeader_PT">VAR Record "Purchase Header".</param>
-    [Obsolete('moved to codeunit "BET FN Purchase Posting Funcs"', '22.0')]
+    [Obsolete('moved to Codeunit "BET FN Purchase Posting Funcs"', '22.0')]
     procedure CallPurchPostWithSupressedCommit(var PurchaseHeader_PT: Record "Purchase Header")
     var
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";

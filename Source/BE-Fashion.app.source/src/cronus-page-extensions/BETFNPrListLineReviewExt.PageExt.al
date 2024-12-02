@@ -34,13 +34,6 @@ pageextension 5079260 "BET FN Pr List Line Review Ext" extends "Price List Line 
                 ApplicationArea = All;
                 Editable = false;
             }
-            // BET FN Sales Price list - ggf entfernen
-            //     field("BET FN Price List Code"; Rec."BET FN Price List Code")
-            //     {
-            //         ApplicationArea = All;
-            //         Tooltip = 'Specifies the Price List Code.';
-            //         Editable = false;
-            //     }
         }
 
         modify("Unit of Measure Code")

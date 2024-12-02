@@ -652,7 +652,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     /// <param name="xItemJournalLine">VAR Record "Item Journal Line".</param>
     procedure CalcGrossSalesPricesForUnitOfMeasureCode(var ItemJournalLine: Record "Item Journal Line"; var xItemJournalLine: Record "Item Journal Line");
     begin
-        if xItemJournalLine."Unit Of Measure Code" <> ItemJournalLine."Unit Of Measure Code" then
+        if xItemJournalLine."Unit of Measure Code" <> ItemJournalLine."Unit of Measure Code" then
             CalcGrossSalesPrices_FN(ItemJournalLine);
     end;
 

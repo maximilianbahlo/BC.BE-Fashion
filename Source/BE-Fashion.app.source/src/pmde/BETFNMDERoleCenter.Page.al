@@ -10,7 +10,7 @@ page 5407672 "BET FN MDE Role Center"
 
     layout
     {
-        area(rolecenter)
+        area(RoleCenter)
         {
             group(Control5079204)
             {

@@ -1016,7 +1016,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         WarehouseEmployee.SetRange(Default, true);
         WarehouseEmployee.FindFirst();
         Location.Get(WarehouseEmployee."Location Code");
-        clear(IsHandled);
+        Clear(IsHandled);
         OnBeforeMandatoryTestField(Location, UserSetup, IsHandled);
         if not IsHandled then
             Location.TestField("Bin Mandatory", true);

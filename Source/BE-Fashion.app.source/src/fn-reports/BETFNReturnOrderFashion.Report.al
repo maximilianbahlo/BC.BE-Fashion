@@ -1480,7 +1480,7 @@ report 5079321 "BET FN Return Order Fashion"
                   TempVATAmountLine.GetTotalVATDiscount("Purchase Header"."Currency Code", "Purchase Header"."Prices Including VAT");
                 TotalAmountInclVAT := TempVATAmountLine.GetTotalAmountInclVAT();
                 // ... aus OnAfterGetRecord vom Copyloop
-                TotalSubTotal := TempVATAmountLine.GetTotalLineAmount(false, ''); // 2. Parameter (Currency Code) egal, wenn 1. = FALSE
+                TotalSubTotal := TempVATAmountLine.GetTotalLineAmount(false, ''); // 2. Parameter (Currency Code) egal, wenn 1. = false
                 TotalInvoiceDiscountAmount := TempVATAmountLine.GetTotalInvDiscAmount();
                 TotalAmount := TempVATAmountLine.GetTotalVATBase();
 

@@ -113,7 +113,7 @@ codeunit 5232615 "BET FN R5753GetSourceDocsEH"
     var
         BETFNGetSourceDocsMgt: Codeunit "BET FN Get Source Docs Mgt";
     begin
-        BETFNGetSourceDocsMgt.FillFNFieldsForPurchlineOnShipmentHeader(WarehouseShipmentHeader, PurchaseLine, WhseHeaderCreated, OneHeaderCreated);
+        BETFNGetSourceDocsMgt.FillFNFieldsForPurchLineOnShipmentHeader(WarehouseShipmentHeader, PurchaseLine, WhseHeaderCreated, OneHeaderCreated);
     end;
 
     [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", OnPurchaseLineOnAfterCreateShptHeader, '', false, false)]
@@ -121,7 +121,7 @@ codeunit 5232615 "BET FN R5753GetSourceDocsEH"
     var
         BETFNGetSourceDocsMgt: Codeunit "BET FN Get Source Docs Mgt";
     begin
-        BETFNGetSourceDocsMgt.FillFNFieldsForPurchlineOnShipmentHeader(WhseShptHeader, PurchaseLine, WhseHeaderCreated, true);
+        BETFNGetSourceDocsMgt.FillFNFieldsForPurchLineOnShipmentHeader(WhseShptHeader, PurchaseLine, WhseHeaderCreated, true);
     end;
 
     [EventSubscriber(ObjectType::Report, Report::"Get Source Documents", OnTransferLineOnAfterGetRecordOnBeforeCreateShptHeader, '', false, false)]

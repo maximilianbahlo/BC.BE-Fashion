@@ -7,7 +7,7 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
 
 
     /// <summary>
-    /// Run codeunit "Purch.-Post" without commits
+    /// Run Codeunit "Purch.-Post" without commits
     /// </summary>
     /// <param name="PurchaseHeader">record to be posted.</param>
     procedure CallPurchPostWithSupressedCommit(var PurchaseHeader: Record "Purchase Header")
@@ -698,8 +698,8 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         Location_LT: Record Location;
         PurchaseLine_LT: Record "Purchase Line";
         ItemsWithoutShipmentNotAllowedErr: Label 'Document with items without a shipment is not allowed (Document %1, line %2) for location %3.', Comment = '%1 %2 %3';
-        IsHandled: boolean;
-        SkipError: boolean;
+        IsHandled: Boolean;
+        SkipError: Boolean;
     begin
         // beterna CLI 17.10.2018...
         // Fashin BEDAV FL 23.02.16...

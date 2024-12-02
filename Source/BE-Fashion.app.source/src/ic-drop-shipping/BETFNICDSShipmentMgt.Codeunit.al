@@ -26,7 +26,7 @@ codeunit 5079374 "BET FN ICDS Shipment Mgt."
                 BETFNPickgPrpslPreselDtl."Sell-to Customer No." := SalesHeader."BET FN Final Customer No.";
                 Customer.Reset();
                 Customer.ChangeCompany(SalesLine."BET FN ICDS Company Name");
-                Customer.get(SalesHeader."BET FN Final Customer No.");
+                Customer.Get(SalesHeader."BET FN Final Customer No.");
                 BETFNPickgPrpslPreselDtl."Sell-to Name" := CopyStr(Customer.Name, 1, MaxStrLen(BETFNPickgPrpslPreselDtl."Sell-to Name"));
                 //DecBuffer := Round(SalesLine2."BET FN Amount LCY" / SalesLine.Quantity);      // #29888 führt zu Betragsdifferenz bei untersch. Währungen
                 OnAfterSetFinalCustomerForICDSSalesOrder(SalesHeader, SalesLine2, SalesLine, DecBuffer, BETFNPickgPrpslPreselDtl);

@@ -285,7 +285,7 @@ codeunit 5079322 "BET FN Warehouse Post Rcpt Ex"
                 if PostedWhsRecLine_LT."Source Type" = Database::"BET FN Advice Line" then begin
                     AdviceLine_LT.LockTable();
                     if AdviceLine_LT.Get(PostedWhsRecLine_LT."Source No.", PostedWhsRecLine_LT."Source Line No.") then begin
-                        AdviceLine_LT.validate("Qty. Received Part QM", AdviceLine_LT."Qty. Received Part QM" +
+                        AdviceLine_LT.Validate("Qty. Received Part QM", AdviceLine_LT."Qty. Received Part QM" +
                                                                         PostedWhsRecLine_LT."BET FN Quantity To Rc Part QM");
                         AdviceLine_LT."Qty.to Receive Part QM" := 0;
                         AdviceLine_LT."Qty.to Receive Part QM (Base)" := 0;

@@ -12,7 +12,7 @@ page 5407628 "BET FN Document Foo Set Prev"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field(BETROPictureMS; Rec."Picture MS")
             {

@@ -482,7 +482,7 @@ page 5407625 "BET FN Advanced Invt Info"
             CallCreation()
         else begin
 #pragma warning disable AA0139
-            OnBeforeSetLocationFilter(LocationFilterGlobal, Ishandled);
+            OnBeforeSetLocationFilter(LocationFilterGlobal, IsHandled);
 #pragma warning restore AA0139
             if not IsHandled then
                 if LocationFilterGlobal = '' then

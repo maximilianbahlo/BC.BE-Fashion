@@ -183,7 +183,7 @@ page 5232717 "BET FN Picking Proposal"
 
                         Clear(PickingProposalPreselection_LR);
                         OnBeforeStartPickingProposalPreselection(Rec, IsHandled);
-                        IF Not IsHandled then begin
+                        if not IsHandled then begin
                             // beterna MTH 28.09.18...
                             if Rec."Pick. Prop. Template Code" <> '' then begin
                                 PickingProposalBatchSetup_LT.Get(Rec."Pick. Prop. Template Code");

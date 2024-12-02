@@ -1,7 +1,7 @@
 codeunit 5079293 "BET FN Stor Serv Auth SAS URL" implements "Storage Service Authorization"
 {
     ObsoleteState = Pending;
-    ObsoleteReason = '#25412 Pending removal - Codeunit will be replaced with codeunit "Storage Service Authorization"';
+    ObsoleteReason = '#25412 Pending removal - Codeunit will be replaced with Codeunit "Storage Service Authorization"';
     ObsoleteTag = '23.1';
 
     var

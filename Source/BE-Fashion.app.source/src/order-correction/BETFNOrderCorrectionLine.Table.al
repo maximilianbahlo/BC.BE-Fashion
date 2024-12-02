@@ -259,7 +259,7 @@ table 5079262 "BET FN Order Correction Line"
             begin
 
                 BETFNOnBeforeLookUpNo2(Rec, CurrFieldNo, IsHandled);
-                IF IsHandled then
+                if IsHandled then
                     exit;
 
                 Item_LT.Reset();
@@ -274,7 +274,7 @@ table 5079262 "BET FN Order Correction Line"
                 IsHandled: Boolean;
             begin
                 BETFNOnBeforeValidateNo2(Rec, CurrFieldNo, IsHandled);
-                IF IsHandled then
+                if IsHandled then
                     exit;
 
                 if "Item No. 2" <> '' then begin
@@ -302,7 +302,7 @@ table 5079262 "BET FN Order Correction Line"
             begin
 
                 BETFNOnBeforeLookUpSubstituteNo2(Rec, CurrFieldNo, IsHandled);
-                IF IsHandled then
+                if IsHandled then
                     exit;
 
                 Item_LT.Reset();
@@ -317,7 +317,7 @@ table 5079262 "BET FN Order Correction Line"
                 NoIsNotUniqueErr: Label 'No. 2 is not unique.';
             begin
                 BETFNOnBeforeValidateSubstituteNo2(Rec, CurrFieldNo, IsHandled);
-                IF IsHandled then
+                if IsHandled then
                     exit;
                 if "Substitute Item No. 2" <> '' then begin
                     Item_LT.Reset();

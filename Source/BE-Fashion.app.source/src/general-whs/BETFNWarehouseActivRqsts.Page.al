@@ -186,36 +186,6 @@ page 5079300 "BET FN Warehouse Activ Rqsts"
             {
                 Caption = 'Line';
                 Image = Line;
-                // action(Card)
-                // {
-                //    ApplicationArea = All;
-                //     Caption = 'Card';
-                // Tooltip = 'Card';
-                //     Image = EditLines;
-                //     Promoted = true;
-                //     PromotedCategory = Process;
-                //     PromotedIsBig = true;
-                //     ShortCutKey = 'Shift+F7';
-
-                //     trigger OnAction()
-                //     begin
-                //         //ShowActivityDoc;
-                //     end;
-                // }
-                // action("Show &Whse. Document")
-                // {
-                // ApplicationArea = All;
-                //     Caption = 'Show Whse. Document';
-                //     ToolTip = 'Show Whse. Document';
-                //     Image = ViewOrder;
-                //     Promoted = true;
-                //     PromotedCategory = Process;
-
-                //     trigger OnAction()
-                //     begin
-                //         //ShowWhseDoc;
-                //     end;
-                // }
             }
         }
     }

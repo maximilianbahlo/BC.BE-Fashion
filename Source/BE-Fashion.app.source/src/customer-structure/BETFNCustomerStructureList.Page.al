@@ -367,29 +367,7 @@ page 5407529 "BET FN Customer Structure List"
                     end;
                 end;
             }
-            // action("Copy Customer")
-            // {
-            //    ApplicationArea = All;
-            //     Caption = 'Copy Customer';
-            // Tooltip = 'Copy Customer';
-            //     Ellipsis = true;
-            //     Enabled = false;
-            //     Image = ChangeCustomer;
-            //     Promoted = true;
-            //     PromotedCategory = Process;
 
-            //     trigger OnAction()
-            //     var
-            //         Customer_LT: Record Customer;
-            //     begin
-            //         //TODo
-            //         /*
-            //         Customer_LT.Get("Customer No.");
-            //         CopyCustomer_LR.SetSourceCustomer(Customer_LT);
-            //         CopyCustomer_LR.RunModal();
-            //         */
-            //     end;
-            // }
             action("Insert new Customer in Structure")
             {
                 Caption = 'Insert new Customer in Structure';

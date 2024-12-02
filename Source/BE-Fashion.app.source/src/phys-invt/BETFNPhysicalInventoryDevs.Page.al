@@ -327,12 +327,6 @@ page 5407534 "BET FN Physical Inventory Devs"
                     SetSortOrder();
                 end;
             }
-            // action("Set Difference Filter")
-            // {
-            //    ApplicationArea = All;
-            //     Caption = 'Set Difference Filter';
-            //     Tooltip = 'Set Difference Filter';
-            // }
         }
         area(Navigation)
         {

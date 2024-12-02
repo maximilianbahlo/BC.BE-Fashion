@@ -117,13 +117,11 @@ page 5232545 "BET FN Item Availability Mtx"
                             if SizeRunFilter_G = '' then
                                 SizeRunFilter_G := SizeRunsAssigned_LT."Size Run"
                             else
-                                SizeRunFilter_G := CopyStr(SizeRunFilter_G + '|' + SizeRunsAssigned_LT."Size Run", 1, MAxstrlen(SizeRunFilter_G));
+                                SizeRunFilter_G := CopyStr(SizeRunFilter_G + '|' + SizeRunsAssigned_LT."Size Run", 1, MaxStrLen(SizeRunFilter_G));
 
-                            //FN ROP 13.06.18...
                             Text := SizeRunFilter_G;
                             SizeRunFilterGOnAfterValidate();
                             exit(true);
-                            // ...FN ROP 13.06.18
 
                         end else
                             exit(false);
@@ -659,7 +657,7 @@ page 5232545 "BET FN Item Availability Mtx"
             if ColourFilter_G <> '' then
                 Rec.SetFilter("Colour Filter", ColourFilter_G);
             if LocationFilter_G <> '' then
-                LocationCode_G := Copystr(LocationFilter_G, 1, MAxstrlen(LocationCode_G));
+                LocationCode_G := CopyStr(LocationFilter_G, 1, MaxStrLen(LocationCode_G));
             if SizeRunFilter_G <> '' then
                 Rec.SetFilter("Size Run", SizeRunFilter_G);
             CallCalculation();

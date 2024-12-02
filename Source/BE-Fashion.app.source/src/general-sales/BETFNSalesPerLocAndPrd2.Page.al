@@ -591,7 +591,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
         ValueEntry_LT.SetCurrentKey("Location Code", "Item Ledger Entry Type", "Posting Date", "Item No.", "BET FN Item Category Code");
         ValueEntry_LT.ChangeCompany(Location_LT."BET FN Attached To Company");
         ValueEntry_LT.SetRange("Location Code", Rec.Code);
-        Case Type_G of
+        case Type_G of
             Type_G::Sales:
                 ValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::Sale);
             Type_G::Purchase:
@@ -699,7 +699,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
         StockValueEntry_LT.ChangeCompany(Location_LT."BET FN Attached To Company");
         StockValueEntry_LT.SetFilter("Posting Date", ValueEntry_LT.GetFilter("Posting Date"));
 
-        Case Type_G of
+        case Type_G of
             Type_G::Sales:
                 StockValueEntry_LT.SetRange("Item Ledger Entry Type", ValueEntry_LT."Item Ledger Entry Type"::Sale);
             Type_G::Purchase:

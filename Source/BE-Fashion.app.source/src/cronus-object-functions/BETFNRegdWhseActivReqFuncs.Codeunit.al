@@ -83,7 +83,7 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         InsertNewHeader_L: Boolean;
     begin
-        if BETFNBEWarehouseSetup.get() then
+        if BETFNBEWarehouseSetup.Get() then
             if BETFNBEWarehouseSetup."Skip SumWhseRegDocument" then
                 exit;
         //für einen Komm Beleg nur einen registrierten Beleg generieren!
@@ -112,7 +112,7 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         LineNo_L: Integer;
     begin
-        if BETFNBEWarehouseSetup.get() then
+        if BETFNBEWarehouseSetup.Get() then
             if BETFNBEWarehouseSetup."Skip SumWhseRegDocument" then
                 exit;
         LineNo_L := 10000;
@@ -130,7 +130,7 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         LineNo_L: Integer;
     begin
-        if BETFNBEWarehouseSetup.get() then
+        if BETFNBEWarehouseSetup.Get() then
             if BETFNBEWarehouseSetup."Skip SumWhseRegDocument" then
                 exit;
         LineNo_L := 10000;
@@ -146,7 +146,7 @@ codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
-        if BETFNBEWarehouseSetup.get() then
+        if BETFNBEWarehouseSetup.Get() then
             if BETFNBEWarehouseSetup."Skip SumWhseRegDocument" then
                 exit;
         // beterna SFI 16.04.20

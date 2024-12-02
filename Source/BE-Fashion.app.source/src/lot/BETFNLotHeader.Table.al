@@ -238,7 +238,7 @@ table 5079211 "BET FN Lot Header"
     begin
         if "Lot Code" = '' then begin
             BETFNLotHeader.SetRange("Item No.", "Item No.");
-            if BETFNLotHeader.Findlast() then
+            if BETFNLotHeader.FindLast() then
                 LotCode := BETFNLotHeader."Lot Code"
             else
                 LotCode := '000';
@@ -437,7 +437,7 @@ table 5079211 "BET FN Lot Header"
         BETFNCreateVrntsAndMore: Codeunit "BET FN Create Vrnts And More";
         NoSeries: Codeunit "No. Series";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        EANLodeLengthErr: label 'EAN Code length has to be equal than 12 characters without checksum';
+        EANLodeLengthErr: Label 'EAN Code length has to be equal than 12 characters without checksum';
     begin
         Item.Get(LotHead_PT."Item No.");
         BETFNFashionSetup.Get();
@@ -453,7 +453,7 @@ table 5079211 "BET FN Lot Header"
             BETFNEAN.Init();
             BETFNEAN.Code := NoSeries.GetNextNo(BETFNFashionSetup."EAN Codes", WorkDate(), true);
             if StrLen(BETFNEAN.Code) > 12 then
-                error(EANLodeLengthErr);
+                Error(EANLodeLengthErr);
             BETFNEAN.Code := BETFNCreateVrntsAndMore.CreateNewEAN(CopyStr(BETFNEAN.Code, 1, 12));
             BETFNEAN."Size Run" := LotHead_PT."Size Run";
             BETFNEAN."EAN Type" := BETFNEAN."EAN Type"::Lot;

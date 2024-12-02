@@ -303,8 +303,8 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
 
                     trigger OnPreDataItem()
                     begin
-                        AdvancedTextMgtHdr_SalesHeader.setrange("Source Table", Database::"Sales Header");
-                        AdvancedTextMgtHdr_SalesHeader.SetRange("Source Field 1", format("Sales Header"."Document Type".AsInteger()));
+                        AdvancedTextMgtHdr_SalesHeader.SetRange("Source Table", Database::"Sales Header");
+                        AdvancedTextMgtHdr_SalesHeader.SetRange("Source Field 1", Format("Sales Header"."Document Type".AsInteger()));
                         AdvancedTextMgtHdr_SalesHeader.SetRange("Source Field 2", "Sales Header"."No.");
                     end;
 
@@ -793,10 +793,10 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
 
                         trigger OnPreDataItem()
                         begin
-                            AdvancedTextMgtHdr_SalesLine.setrange("Source Table", Database::"Sales Line");
-                            AdvancedTextMgtHdr_SalesLine.SetRange("Source Field 1", format("Sales Line"."Document Type".AsInteger()));
+                            AdvancedTextMgtHdr_SalesLine.SetRange("Source Table", Database::"Sales Line");
+                            AdvancedTextMgtHdr_SalesLine.SetRange("Source Field 1", Format("Sales Line"."Document Type".AsInteger()));
                             AdvancedTextMgtHdr_SalesLine.SetRange("Source Field 2", "Sales Line"."Document No.");
-                            AdvancedTextMgtHdr_SalesLine.SetRange("Source Field 3", format("Sales Line"."Line No."));
+                            AdvancedTextMgtHdr_SalesLine.SetRange("Source Field 3", Format("Sales Line"."Line No."));
                         end;
 
                         trigger OnAfterGetRecord()
@@ -1665,10 +1665,10 @@ report 5079213 "BET FN Sales Order Cnfrmn FN 2"
 
                         trigger OnPreDataItem()
                         begin
-                            AdvancedTextMgtHdr_SalesLineMatrix.setrange("Source Table", Database::"Sales Line");
-                            AdvancedTextMgtHdr_SalesLineMatrix.SetRange("Source Field 1", format(TempSalesLine."Document Type".AsInteger()));
+                            AdvancedTextMgtHdr_SalesLineMatrix.SetRange("Source Table", Database::"Sales Line");
+                            AdvancedTextMgtHdr_SalesLineMatrix.SetRange("Source Field 1", Format(TempSalesLine."Document Type".AsInteger()));
                             AdvancedTextMgtHdr_SalesLineMatrix.SetRange("Source Field 2", TempSalesLine."Document No.");
-                            AdvancedTextMgtHdr_SalesLineMatrix.SetRange("Source Field 3", format(TempSalesLine."Line No."));
+                            AdvancedTextMgtHdr_SalesLineMatrix.SetRange("Source Field 3", Format(TempSalesLine."Line No."));
                         end;
 
                         trigger OnAfterGetRecord()

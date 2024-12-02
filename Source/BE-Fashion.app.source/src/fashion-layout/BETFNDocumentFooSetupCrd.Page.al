@@ -138,7 +138,7 @@ page 5407827 "BET FN Document Foo Setup Crd"
             group("PictureResult")
             {
                 Caption = 'Picture Preview';
-                Visible = (Rec.type = Rec.type::Picture);
+                Visible = (Rec.Type = Rec.Type::Picture);
                 part("Preview"; "BET FN Document Foo Set Prev")
                 {
                     Editable = false;

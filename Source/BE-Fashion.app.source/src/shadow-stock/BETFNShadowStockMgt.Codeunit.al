@@ -224,7 +224,7 @@ codeunit 5079384 "BET FN Shadow Stock Mgt."
         Location.Get(ReturnReceiptHeader."BET FN Shadow Location Code");
         if not Location."BET FN Shadow Location" then
             Error(ValueNotTrueErr, Location.FieldCaption("BET FN Shadow Location"), Location.RecordId());
-        //Location_LT.TestField("No Check Unit Cost necessary",TRUE);   //Damit EP  = 0 validiert werden kann!
+        //Location_LT.TestField("No Check Unit Cost necessary",true);   //Damit EP  = 0 validiert werden kann!
 
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         if BETFNFashionSetup."Neg.Adj.Shadow Inv.PostingGrp" = '' then

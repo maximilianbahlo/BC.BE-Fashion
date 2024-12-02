@@ -14,7 +14,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
 
     layout
     {
-        area(rolecenter)
+        area(RoleCenter)
         {
             part(Control5079214; "BET FN Sales Area Mgt Activs")
             {
@@ -183,7 +183,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                 Caption = 'Admin';
             }
         }
-        area(embedding)
+        area(Embedding)
         {
             action("Control Lines WWS")
             {
@@ -276,7 +276,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                 ToolTip = 'Item Journals';
             }
         }
-        area(sections)
+        area(Sections)
         {
             group("Retail Management")
             {

@@ -10,7 +10,7 @@ page 5232606 "BET FN Bus Mgr Role Ctr FN"
 
     layout
     {
-        area(rolecenter)
+        area(RoleCenter)
         {
             group(Control1900724808)
             {
@@ -184,7 +184,7 @@ page 5232606 "BET FN Bus Mgr Role Ctr FN"
                 RunObject = report "EC Sales List";
             }
         }
-        area(embedding)
+        area(Embedding)
         {
             action(Stores)
             {
@@ -193,7 +193,7 @@ page 5232606 "BET FN Bus Mgr Role Ctr FN"
                 RunObject = page "Location List";
             }
         }
-        area(sections)
+        area(Sections)
         {
             group("User Management")
             {

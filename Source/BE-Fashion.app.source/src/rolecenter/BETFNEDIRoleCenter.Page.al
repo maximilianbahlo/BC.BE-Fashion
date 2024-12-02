@@ -18,7 +18,7 @@ page 5232615 "BET FN EDI Role Center"
 
     layout
     {
-        area(rolecenter)
+        area(RoleCenter)
         {
             group(Control5079203)
             {
@@ -72,7 +72,7 @@ page 5232615 "BET FN EDI Role Center"
                 RunObject = page "BET FN EDI File Browser";
             }
         }
-        area(embedding)
+        area(Embedding)
         {
             action("Control Lines EDI")
             {
@@ -129,7 +129,7 @@ page 5232615 "BET FN EDI Role Center"
                 RunObject = page "BET FN EDI Export Handler List";
             }
         }
-        area(sections)
+        area(Sections)
         {
             group(Purchase)
             {

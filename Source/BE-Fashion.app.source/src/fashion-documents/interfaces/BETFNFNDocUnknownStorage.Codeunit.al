@@ -8,7 +8,7 @@ codeunit 5079274 "BET FN FN Doc Unknown Storage" implements "BET FN Fashion Doc 
 #pragma warning restore AL0432
 {
     ObsoleteState = Pending;
-    ObsoleteReason = 'replaced by codeunit "BET FN FN Doc Unknown Stor. Ex"';
+    ObsoleteReason = 'replaced by Codeunit "BET FN FN Doc Unknown Stor. Ex"';
     ObsoleteTag = '23.0';
 
     var

@@ -94,7 +94,7 @@ page 5079440 "BET FN EDI Setup"
                 field("EDI external address"; Rec."EDI external address")
                 {
                 }
-                field("Overwrite Purchase Prices"; rec."Overwrite Purchase Prices")
+                field("Overwrite Purchase Prices"; Rec."Overwrite Purchase Prices")
                 {
                 }
             }

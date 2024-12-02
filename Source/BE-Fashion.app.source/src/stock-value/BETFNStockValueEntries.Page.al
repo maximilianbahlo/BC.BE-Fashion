@@ -196,7 +196,7 @@ page 5232589 "BET FN Stock Value Entries"
                 end;
             Rec.GetFilter("Location Code") <> '':
                 begin
-                    SourceTableName_L := copystr(ObjTransl_LT.TranslateObject(ObjTransl_LT."Object Type"::Table, 14), 1, 100);
+                    SourceTableName_L := CopyStr(ObjTransl_LT.TranslateObject(ObjTransl_LT."Object Type"::Table, 14), 1, 100);
                     SourceFilter_L := Rec.GetFilter("Location Code");
                     if MaxStrLen(Location_LT.Code) >= StrLen(SourceFilter_L) then
                         if Location_LT.Get(SourceFilter_L) then

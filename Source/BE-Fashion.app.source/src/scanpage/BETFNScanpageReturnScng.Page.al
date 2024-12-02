@@ -1051,38 +1051,38 @@ page 5407510 "BET FN Scanpage Return Scng"
         SalesLine: Record "Sales Line";
         PurchaseLine: Record "Purchase Line";
         TransferLine: Record "Transfer Line";
-        BETFNIdentificationNoMgt: codeunit "BET FN Identification No Mgt";
-        VarRec_L: variant;
+        BETFNIdentificationNoMgt: Codeunit "BET FN Identification No Mgt";
+        VarRec_L: Variant;
     begin
         BETFNPackageLine.Reset();
-        BETFNPackageLine.setrange("shipment no.", WarehouseShipmentHeader_GT."No.");
+        BETFNPackageLine.SetRange("Shipment No.", WarehouseShipmentHeader_GT."No.");
         BETFNPackageLine.SetRange("Item No.", IdentificationCard."Item No.");
         BETFNPackageLine.SetRange("Variant Code", IdentificationCard."Variant Code");
         case IdentificationCard."Ident Numbers Type" of
             IdentificationCard."Ident Numbers Type"::"Single Ident":
-                BETFNPackageLine.SetRange("serial No.", IdentificationCard."No.");
+                BETFNPackageLine.SetRange("Serial No.", IdentificationCard."No.");
             IdentificationCard."Ident Numbers Type"::"Group Ident":
                 BETFNPackageLine.SetRange("Lot No.", IdentificationCard."No.");
         end;
         if not BETFNPackageLine.FindFirst() then
             exit;
 
-        WarehouseShipmentLine.get(BETFNPackageLine."Shipment No.", BETFNPackageLine."Shipment Line No.");
+        WarehouseShipmentLine.Get(BETFNPackageLine."Shipment No.", BETFNPackageLine."Shipment Line No.");
 
         case WarehouseShipmentLine."Source Document" of
             WarehouseShipmentLine."Source Document"::"Sales Order":
                 begin
-                    SalesLine.get(WarehouseShipmentLine."Source Subtype", WarehouseShipmentLine."Source No.", WarehouseShipmentLine."Source Line No.");
+                    SalesLine.Get(WarehouseShipmentLine."Source Subtype", WarehouseShipmentLine."Source No.", WarehouseShipmentLine."Source Line No.");
                     VarRec_L := SalesLine;
                 end;
             WarehouseShipmentLine."Source Document"::"Outbound Transfer":
                 begin
-                    TransferLine.get(WarehouseShipmentLine."Source No.", WarehouseShipmentLine."Source Line No.");
+                    TransferLine.Get(WarehouseShipmentLine."Source No.", WarehouseShipmentLine."Source Line No.");
                     VarRec_L := TransferLine;
                 end;
             WarehouseShipmentLine."Source Document"::"Purchase Return Order":
                 begin
-                    SalesLine.get(WarehouseShipmentLine."Source Subtype", WarehouseShipmentLine."Source No.", WarehouseShipmentLine."Source Line No.");
+                    SalesLine.Get(WarehouseShipmentLine."Source Subtype", WarehouseShipmentLine."Source No.", WarehouseShipmentLine."Source Line No.");
                     VarRec_L := PurchaseLine;
                 end;
         end;
@@ -1284,7 +1284,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                             ClearValues(2);
                             exit;
                         end;
-                        ItemVariant.get(ItemReference."Item No.", ItemReference."Variant Code");
+                        ItemVariant.Get(ItemReference."Item No.", ItemReference."Variant Code");
                         if not GetColour(ItemVariant."BET FN Colour") then begin
                             ClearValues(2);
                             exit;

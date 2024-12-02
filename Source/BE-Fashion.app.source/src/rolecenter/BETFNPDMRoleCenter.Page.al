@@ -16,7 +16,7 @@ page 5232618 "BET FN PDM Role Center"
 
     layout
     {
-        area(rolecenter)
+        area(RoleCenter)
         {
             part(Control5079210; "BET FN PDM Activities")
             {
@@ -153,7 +153,7 @@ page 5232618 "BET FN PDM Role Center"
                 }
             }
         }
-        area(embedding)
+        area(Embedding)
         {
             action("Models List")
             {
@@ -236,7 +236,7 @@ page 5232618 "BET FN PDM Role Center"
                 ToolTip = 'QC Documents';
             }
         }
-        area(sections)
+        area(Sections)
         {
             group("Master Data Items")
             {

@@ -162,7 +162,7 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
                             if (not WarehouseReceiptHeader_LT."BET FN Allowance Overship") and (CurrFieldNo_P = WarehouseReceiptLine_PT.FieldNo(WarehouseReceiptLine_PT."Qty. to Receive")) then
                                 if ConfirmManagement.GetResponse(StrSubstNo(IncreaseOrderQuantityQst, WarehouseReceiptLine_PT."Qty. Outstanding", WarehouseReceiptLine_PT."Qty. to Receive"), false) then begin
                                     // beterna CLI 09.08.19...
-                                    // OverShipAllowed_G :=TRUE;
+                                    // OverShipAllowed_G :=true;
                                     WarehouseReceiptHeader_LT."BET FN Allowance Overship" := true;
                                     WarehouseReceiptHeader_LT.Modify();
                                 end else
@@ -177,7 +177,7 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
                                     exit;
                                 if ConfirmManagement.GetResponse(StrSubstNo(IncreaseOrderQuantityQst, WarehouseReceiptLine_PT."Qty. Outstanding", WarehouseReceiptLine_PT."Qty. to Receive"), false) then
                                     // beterna CLI 09.08.19...
-                                    // OverShipAllowed_G :=TRUE;
+                                    // OverShipAllowed_G :=true;
                                     WarehouseReceiptHeader_LT."BET FN Allowance Overship" := true;
 
                                 WarehouseReceiptHeader_LT.Modify();

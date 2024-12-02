@@ -411,13 +411,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 
         addlast("O&rder")
         {
-            // action("Single Pmt. Bank Account")
-            // {
-            //    ApplicationArea = All;
-            //     Caption = 'Single Pmt. Bank Account';
-            // Tooltip = 'Single Pmt. Bank Account';
-            //     Image = BankAccount;
-            // }
             action("BET FN &External Procedures")
             {
                 ApplicationArea = All;
@@ -487,13 +480,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     ApprovalEntries.Run();
                 end;
             }
-            // action(Action5157804)
-            // {
-            //    ApplicationArea = All;
-            //     Caption = 'Single Pmt. Bank Account';
-            // Tooltip = 'Single Pmt. Bank Account';
-            //     Image = BankAccount;
-            // }
             action("BET FN Identification Nos")
             {
                 ApplicationArea = All;

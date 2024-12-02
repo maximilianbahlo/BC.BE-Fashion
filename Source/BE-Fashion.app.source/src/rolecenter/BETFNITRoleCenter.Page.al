@@ -27,7 +27,7 @@ page 5407550 "BET FN IT Role Center"
 
     layout
     {
-        area(rolecenter)
+        area(RoleCenter)
         {
             group(Control5079208)
             {
@@ -139,10 +139,10 @@ page 5407550 "BET FN IT Role Center"
         area(Reporting)
         {
         }
-        area(embedding)
+        area(Embedding)
         {
         }
-        area(sections)
+        area(Sections)
         {
             group("NAS Job Queues")
             {

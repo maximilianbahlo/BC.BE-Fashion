@@ -14,7 +14,7 @@ page 5232602 "BET FN Purchaser Role Center"
 
     layout
     {
-        area(rolecenter)
+        area(RoleCenter)
         {
             part(Control1906428508; "BET FN Purchaser Activities")
             {
@@ -201,7 +201,7 @@ page 5232602 "BET FN Purchaser Role Center"
         area(Reporting)
         {
         }
-        area(embedding)
+        area(Embedding)
         {
             action("Control Lines WWS")
             {
@@ -330,7 +330,7 @@ page 5232602 "BET FN Purchaser Role Center"
                 ToolTip = 'Ingredients';
             }
         }
-        area(sections)
+        area(Sections)
         {
             group("Posted Documents")
             {

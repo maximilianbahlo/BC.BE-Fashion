@@ -467,11 +467,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="CurrFieldNo_P">Integer.</param>
     procedure OnAfterValidatePromisedDeliveryDate_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
     var
-        Ishandled: Boolean;
+        IsHandled: Boolean;
     begin
-        Ishandled := false;
-        OnBeforeValidateShipmentDate(SalesHeader_PT, xSalesHeader_PT, CurrFieldNo_P, Ishandled);
-        if Ishandled then
+        IsHandled := false;
+        OnBeforeValidateShipmentDate(SalesHeader_PT, xSalesHeader_PT, CurrFieldNo_P, IsHandled);
+        if IsHandled then
             exit;
         // beterna KWE 20.08.2019
         // validate "Shipmend Date" with "Promised Delivery Date"

@@ -1135,21 +1135,7 @@ page 5138669 "BET FN Planning View OTB"
                         ChangeLayout();
                     end;
                 }
-                // action(Print)
-                // {
-                //    ApplicationArea = All;
-                //     Caption = 'Print Planning Data';
-                // Tooltip = 'Print Planning Data';
-                //     Enabled = false;
-                //     Image = PrintDocument;
 
-                //     trigger OnAction()
-                //     begin
-                //         //Umsatzplanung_LR.SetDocNo("Planning Document No.");
-                //         //Umsatzplanung_LR.RunModal();
-                //         //Clear(Umsatzplanung_LR);
-                //     end;
-                // }
                 action(CalcReferenceValues)
                 {
                     Caption = 'Calculate Reference Values';

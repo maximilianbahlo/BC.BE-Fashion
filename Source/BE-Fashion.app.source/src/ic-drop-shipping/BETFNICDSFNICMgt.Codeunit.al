@@ -402,7 +402,7 @@ codeunit 5079380 "BET FN ICDS FN IC Mgt."
         BETFNICDropShippingMgt.CheckWarehouseSetupForLocation(Location);
 
         OnBeforePostICDropPurchase(ICInboxTransaction, SalesShipmentHeader, PurchaseHeader, Location, ICPartner, IsHandled);
-        IF IsHandled then
+        if IsHandled then
             exit(true);
 
         SalesShipmentLine.Reset();

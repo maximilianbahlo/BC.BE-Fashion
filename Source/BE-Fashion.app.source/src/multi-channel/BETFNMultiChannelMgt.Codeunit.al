@@ -74,7 +74,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
                 if BETFNSShptLnstoReverse.RunModal() = Action::LookupOK then
                     BETFNSShptLnstoReverse.SetSelectionFilter(TempSalesShipmentLine)
                 else
-                    exit(false);    //instead of error('')
+                    exit(false);    //instead of Error('')
             end;
 
             CopyDocumentMgt.SetProperties(false, false, false, false, true, true, false);
@@ -471,7 +471,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
     /// Checks the availability quantity for a Sales Header. If something is not in stock, and there is no active Item Request, an Item Request is triggered.
     /// </summary>
     /// <param name="SalesHeader">VAR Record "Sales Header".</param>
-    /// <param name="IsHandled">VAR Boolean, is set to TRUE if something is not in stock.</param>
+    /// <param name="IsHandled">VAR Boolean, is set to true if something is not in stock.</param>
     procedure CheckAvailabilityWithItemRequest(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     var
         BETFNItemRequestHeader: Record "BET FN Item Request Header";

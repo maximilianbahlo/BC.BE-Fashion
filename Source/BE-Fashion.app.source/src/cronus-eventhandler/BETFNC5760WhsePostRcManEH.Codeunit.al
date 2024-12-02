@@ -352,7 +352,7 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
                 if PostedWhsRecLine."Source Type" = Database::"BET FN Advice Line" then begin
                     AdviceLine.LockTable();
                     if AdviceLine.Get(PostedWhsRecLine."Source No.", PostedWhsRecLine."Source Line No.") then begin
-                        AdviceLine.validate("Qty. Received Part QM", AdviceLine."Qty. Received Part QM" +
+                        AdviceLine.Validate("Qty. Received Part QM", AdviceLine."Qty. Received Part QM" +
                                                                      PostedWhsRecLine."BET FN Quantity To Rc Part QM");
                         AdviceLine."Qty.to Receive Part QM" := 0;
                         AdviceLine."Qty.to Receive Part QM (Base)" := 0;

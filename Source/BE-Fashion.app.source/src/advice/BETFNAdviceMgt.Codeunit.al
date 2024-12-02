@@ -607,7 +607,7 @@ codeunit 5079203 "BET FN Advice Mgt"
 
                 //Abgang der Fehlmengen buchen
                 if MissingQty > 0 then begin
-                    BETFNAdviceLine.validate("Missing Qty. in Adv.Finished", MissingQty);
+                    BETFNAdviceLine.Validate("Missing Qty. in Adv.Finished", MissingQty);
                     BETFNAdviceLine.Modify();
 
                     BETFNAdviceLine.TestField("Gen. Bus. Posting Group");
@@ -897,7 +897,7 @@ codeunit 5079203 "BET FN Advice Mgt"
                 if BETFNAdviceLine.FindSet(true) then
                     repeat
                         BETFNAdviceLine.Canceled := true;
-                        BETFNAdviceLine.validate("Canceled Qty.", BETFNAdviceLine.Quantity);
+                        BETFNAdviceLine.Validate("Canceled Qty.", BETFNAdviceLine.Quantity);
                         BETFNAdviceLine.Quantity := 0;
                         BETFNAdviceLine."Outstanding Quantity" := 0;
                         BETFNAdviceLine."Quantity (Base)" := 0;
@@ -970,7 +970,7 @@ codeunit 5079203 "BET FN Advice Mgt"
                 // Immer die Liefermenge schreiben, damit auch bei Buchen + Abschließen die Liefermengen im geb. Beleg vorhanden sind
                 BETFNPostedAdviceLine."Quantity Received" := BETFNAdviceLine."Quantity Received Total";
                 BETFNPostedAdviceLine."Quantity (Base)" := BETFNAdviceLine."Qty. Received (Base)";
-                IF Finish then begin
+                if Finish then begin
                     MissingQty := BETFNAdviceLine.Quantity - BETFNAdviceLine."Quantity Received Total";
                     MissingQtyBase := BETFNAdviceLine."Quantity (Base)" - BETFNAdviceLine."Qty. Received (Base)";
                     //Abgang der Fehlmengen
@@ -1056,12 +1056,12 @@ codeunit 5079203 "BET FN Advice Mgt"
         end;
 
         OnBeforeCreatedPostedDocumentBeforePost(CreatedPostedDocumentBeforePost);
-        IF CreatedPostedDocumentBeforePost then
+        if CreatedPostedDocumentBeforePost then
             CreatePostedDocument(BETFNAdviceHeader, true);
 
         PostNegAdj(BETFNAdviceHeader, SkipCheckQtyToReceive);
 
-        IF Not CreatedPostedDocumentBeforePost then
+        if not CreatedPostedDocumentBeforePost then
             CreatePostedDocument(BETFNAdviceHeader, true);
 
         BETFNAdviceLine.Reset();

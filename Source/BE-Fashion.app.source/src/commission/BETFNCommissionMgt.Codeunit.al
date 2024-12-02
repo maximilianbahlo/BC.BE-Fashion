@@ -407,7 +407,7 @@ codeunit 5079326 "BET FN Commission Mgt"
             Error(CancelledByUserErr);
 
         FilterPage_LP.AddRecord(OnlyPaidDocumentsTxt, Agent_LT);
-        FilterPage_LP.AddField(OnlyPaidDocumentsTxt, Agent_LT."Only Paid Documents", 'FALSE');
+        FilterPage_LP.AddField(OnlyPaidDocumentsTxt, Agent_LT."Only Paid Documents", 'false');
 
         FilterPage_LP.AddRecord(CalculationPeriodTxt, ReplenishmentLocations_LT);
         FilterPage_LP.AddField(CalculationPeriodTxt, ReplenishmentLocations_LT."Starting Date");

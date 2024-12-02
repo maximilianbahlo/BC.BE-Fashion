@@ -121,11 +121,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     /// <param name="ICPartner">VAR Record "IC Partner".</param>
     procedure GetICPartner(ICPartnerCode: Code[20]; var ICPartner: Record "IC Partner")
     var
-        IsHandled: boolean;
+        IsHandled: Boolean;
     begin
         ICPartner.Get(ICPartnerCode);
-        clear(isHandled);
-        OnBeforeTestInboxFieldsAfterGetICPartner(ICPartner, isHandled);
+        Clear(IsHandled);
+        OnBeforeTestInboxFieldsAfterGetICPartner(ICPartner, IsHandled);
         if IsHandled then
             exit;
         ICPartner.TestField("Inbox Type", ICPartner."Inbox Type"::Database);
@@ -340,7 +340,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     var
         ICOutboxTransaction: Record "IC Outbox Transaction";
         ICOutboxExportFunctions: Codeunit "BET FN IC Outbx Expt Funcs";
-        IsHandled: boolean;
+        IsHandled: Boolean;
     begin
         if (PurchHeader."Document Type" <> PurchHeader."Document Type"::Order) or
            (PurchHeader."Buy-from IC Partner Code" = '')
@@ -357,7 +357,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         if IsDelete then
             ICOutboxTransaction."BET FN Delete Sales Order No" := PurchHeader."BET FN Intercompany Dest No";
 
-        clear(IsHandled);
+        Clear(IsHandled);
         OnSendICPurchOrderBeforeModifyICOutboxTransaction(PurchHeader, IsDelete, ICOutboxTransaction, IsHandled);
         if IsHandled then
             exit;
@@ -379,16 +379,16 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     var
         ICPartner: Record "IC Partner";
         YouCannotSendICDocumentErr: Label 'You cannot send IC document because %1 %2 has %3 %4.', Comment = '%1 %2 %3 %4';
-        IsHandled: boolean;
+        IsHandled: Boolean;
     begin
         // beterna SKe 02.07.2019
         // Ersetzt die Verwendung von COD427 ICInboxOutboxMgt SendPurchDoc(), da FN-Funktionalität "IsDelete" dort nicht beachtet werden kann.
         PurchHeader.TestField("Send IC Document");
         ICPartner.Get(PurchHeader."Buy-from IC Partner Code");
 
-        clear(IsHandled);
-        OnSendPurchDocBeforeCheckICPartner(PurchHeader, Post, isHandled);
-        If IsHandled then
+        Clear(IsHandled);
+        OnSendPurchDocBeforeCheckICPartner(PurchHeader, Post, IsHandled);
+        if IsHandled then
             exit;
 
         if ICPartner."Inbox Type" = ICPartner."Inbox Type"::"No IC Transfer" then
@@ -3542,12 +3542,12 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnSendPurchDocBeforeCheckICPartner(var PurchaseHeader: Record "Purchase Header"; Post: boolean; var IsHandled: Boolean)
+    local procedure OnSendPurchDocBeforeCheckICPartner(var PurchaseHeader: Record "Purchase Header"; Post: Boolean; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnSendICPurchOrderBeforeModifyICOutboxTransaction(PurchaseHeader: Record "Purchase Header"; IsDelete: boolean; var ICOutboxTransaction: Record "IC Outbox Transaction"; var IsHandled: Boolean)
+    local procedure OnSendICPurchOrderBeforeModifyICOutboxTransaction(PurchaseHeader: Record "Purchase Header"; IsDelete: Boolean; var ICOutboxTransaction: Record "IC Outbox Transaction"; var IsHandled: Boolean)
     begin
     end;
 

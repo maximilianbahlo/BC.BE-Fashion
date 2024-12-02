@@ -12,7 +12,7 @@ page 5232603 "BET FN Logistician Role Center"
 
     layout
     {
-        area(rolecenter)
+        area(RoleCenter)
         {
             part(Control1901552008; "BET FN Logistician Activities")
             {
@@ -227,7 +227,7 @@ page 5232603 "BET FN Logistician Role Center"
         area(Reporting)
         {
         }
-        area(embedding)
+        area(Embedding)
         {
             action("Purchase Orders")
             {
@@ -336,7 +336,7 @@ page 5232603 "BET FN Logistician Role Center"
                 ToolTip = 'Create purchase return orders to mirror sales return documents that vendors send to you for incorrect or damaged items that you have paid for and then returned to the vendor. Purchase return orders enable you to ship back items from multiple purchase documents with one purchase return and support warehouse documents for the item handling. Purchase return orders can be created automatically from PDF or image files from your vendors by using the Incoming Documents feature. Note: If you have not yet paid for an erroneous purchase, you can simply cancel the posted purchase invoice to automatically revert the financial transaction.';
             }
         }
-        area(sections)
+        area(Sections)
         {
             group("Phys. Inventory")
             {

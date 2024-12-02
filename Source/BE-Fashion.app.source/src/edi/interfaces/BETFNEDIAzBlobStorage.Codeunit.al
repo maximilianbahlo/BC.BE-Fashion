@@ -743,7 +743,7 @@ codeunit 5079239 "BET FN EDI Az Blob Storage" implements "BET FN EDI Storage"
     /// </summary>
     /// <param name="URL">The URL to connect a ABS via SAS</param>
     /// <returns>An account SAS authorization.</returns>
-    [Obsolete('Procedure will be replaced with CreateAccountSAS from codeunit "Storage Service Authorization"')]
+    [Obsolete('Procedure will be replaced with CreateAccountSAS from Codeunit "Storage Service Authorization"')]
     procedure CreateAccountSAS(URL: Text): Interface "Storage Service Authorization"
     var
     // StorageServiceAuth: Codeunit "BET FN Stor Serv Auth SAS URL";

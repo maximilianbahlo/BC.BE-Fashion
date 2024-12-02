@@ -393,9 +393,9 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         end;
 
         //Check Last Delivery Date
-        If INORDERSHeader_PT."Last Delivery Date" <> '' then begin
+        if INORDERSHeader_PT."Last Delivery Date" <> '' then begin
             DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INORDERSHeader_PT."Last Delivery Date");
-            If StrLen(INORDERSHeader_PT."Last Delivery Date") = 8 then
+            if StrLen(INORDERSHeader_PT."Last Delivery Date") = 8 then
                 INORDERSHeader_PT."Last Delivery Date (internal)" := DateBuffer_L
             else begin
                 INORDERSHeader_PT."Has Error" := true;

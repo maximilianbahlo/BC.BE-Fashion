@@ -15,7 +15,7 @@ page 5232601 "BET FN Sales Agent Role Center"
 
     layout
     {
-        area(rolecenter)
+        area(RoleCenter)
         {
             part(Control1906034408; "BET FN Sales Agent Activities")
             {
@@ -225,7 +225,7 @@ page 5232601 "BET FN Sales Agent Role Center"
         area(Reporting)
         {
         }
-        area(embedding)
+        area(Embedding)
         {
             action("Control Lines WWS")
             {
@@ -347,7 +347,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                 ToolTip = 'Packages';
             }
         }
-        area(sections)
+        area(Sections)
         {
             group("Posted Documents")
             {

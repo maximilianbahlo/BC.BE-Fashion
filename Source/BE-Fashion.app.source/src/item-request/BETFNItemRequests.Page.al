@@ -79,7 +79,7 @@ page 5232593 "BET FN Item Requests"
                 Caption = 'Archiv entries';
                 ToolTip = 'view all archiv entries for the current document.';
                 Image = ShowList;
-                RunObject = Page "BET FN Item Request Archives";
+                RunObject = page "BET FN Item Request Archives";
             }
             action(ArchiveDocument)
             {

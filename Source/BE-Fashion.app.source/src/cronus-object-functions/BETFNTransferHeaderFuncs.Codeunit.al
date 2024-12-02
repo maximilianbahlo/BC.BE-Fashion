@@ -13,7 +13,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
     /// CheckDirectTransferWithFN.
     /// </summary>
     /// <param name="TransferHeader_PT">Record "Transfer Header".</param>
-    [Obsolete('moved to codeunit "BET FN Trans Ord Post Shpt Fct"', '22.0')]
+    [Obsolete('moved to Codeunit "BET FN Trans Ord Post Shpt Fct"', '22.0')]
     procedure CheckDirectTransferWithFN(TransferHeader_PT: Record "Transfer Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -21,7 +21,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
     begin
         // beterna SKe 25.07.2019
         // Direct transfer must not be booked via COD 5704/5705 if it is to be booked via FN functionality
-        // Instead, codeunit "TransferOrder-Without Transfer" must be used
+        // Instead, Codeunit "TransferOrder-Without Transfer" must be used
         if not TransferHeader_PT."Direct Transfer" then
             exit;
 
@@ -469,7 +469,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
                         ShouldDelete := false;
                         exit;
                     end;
-                end else //BEterna TK #1143 28.05.18 END ergänzt
+                end else //BEterna TK #1143 28.05.18 end ergänzt
                     if (TransferLine.Quantity <> TransferLine."Quantity Shipped") or
                        (TransferLine.Quantity <> TransferLine."Quantity Received") or
                        (TransferLine."Quantity (Base)" <> TransferLine."Qty. Shipped (Base)") or

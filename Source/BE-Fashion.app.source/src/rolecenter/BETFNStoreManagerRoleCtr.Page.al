@@ -14,7 +14,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
 
     layout
     {
-        area(rolecenter)
+        area(RoleCenter)
         {
             part("BET FN Store Manager Activs"; "BET FN Store Manager Activs")
             {
@@ -162,7 +162,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
                 }
             }
         }
-        area(embedding)
+        area(Embedding)
         {
             action("Control Lines WWS")
             {
@@ -265,7 +265,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
                 ToolTip = 'Salespeople';
             }
         }
-        area(sections)
+        area(Sections)
         {
             group("Master Datas")
             {

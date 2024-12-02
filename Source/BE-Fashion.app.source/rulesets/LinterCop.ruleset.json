@@ -254,8 +254,8 @@
         },
         {
             "id": "LC0051",
-            "action": "Warning",
-            "justification": "Do not assign a text to a target with smaller size."
+            "action": "None",
+            "justification": "[modified] Do not assign a text to a target with smaller size."
         },
         {
             "id": "LC0052",
@@ -329,7 +329,7 @@
         },
         {
             "id": "LC0066",
-            "action": "Wartning",
+            "action": "Warning",
             "justification": "[modified] Duplicate ToolTip between page and table field."
         },
         {

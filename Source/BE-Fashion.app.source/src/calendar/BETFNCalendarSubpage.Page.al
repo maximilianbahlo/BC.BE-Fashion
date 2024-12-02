@@ -193,7 +193,7 @@ page 5079448 "BET FN Calendar Subpage"
     procedure SetCalendarPersonFilter(CalendarPersonFilter2: Text; withUpdate: Boolean)
     begin
         CalendarPersonFilter := CalendarPersonFilter2;
-        If withUpdate then
+        if withUpdate then
             CurrPage.Update();
     end;
 

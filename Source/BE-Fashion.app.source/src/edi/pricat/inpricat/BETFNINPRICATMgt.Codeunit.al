@@ -806,7 +806,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     begin
         if BETFNINPRICATLine."Tariff No." = '' then
             exit;
-        if not Tariffnumber.Get(BETFNINPRICATLine."Tariff No.") then begin
+        if not TariffNumber.Get(BETFNINPRICATLine."Tariff No.") then begin
             BETFNINPRICATLine."Has Error" := true;
             BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.", BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(this.TextInFieldIsNotValidErr, BETFNINPRICATLine.FieldCaption("Tariff No.")), BETFNINPRICATLine.FieldCaption("Tariff No."));
         end;
@@ -2170,7 +2170,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
     begin
         BETFNINPRICATLine."Has Error" := true;
-        BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPricatLine."Document No.", BETFNINPRICATLine."Line No.", BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(this.TextInFieldIsNotValidErr, BETFNINPRICATLine.FieldCaption("Origin Country Code")), BETFNINPRICATLine.FieldCaption("Origin Country Code"));
+        BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.", BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(this.TextInFieldIsNotValidErr, BETFNINPRICATLine.FieldCaption("Origin Country Code")), BETFNINPRICATLine.FieldCaption("Origin Country Code"));
     end;
 
     procedure UpdateItemInformation(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line")
@@ -2512,13 +2512,13 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 #pragma warning disable AL0432
     [IntegrationEvent(false, false)]
     [Obsolete('#32422 upgraded code field to Code[35]. Table was obsoleted, because of that, that event will be replaced by OnBeforeThrowSizeConversionErrorEx. ', '25.0')]
-    local procedure OnBeforeThrowSizeConversionError(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; EDISizeConversion_LT: Record "BET FN EDI Size Conversion"; EDIItemCatConversion_LT: Record "BET FN EDI Item Category Conv"; var SkipSizeConversionError: boolean);
+    local procedure OnBeforeThrowSizeConversionError(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"; EDISizeConversion_LT: Record "BET FN EDI Size Conversion"; EDIItemCatConversion_LT: Record "BET FN EDI Item Category Conv"; var SkipSizeConversionError: Boolean);
     begin
     end;
 #pragma warning restore AL0432
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeThrowSizeConversionErrorEx(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; BETFNEDISizeConversion: Record "BET FN EDI Size Conversion"; BETFNEDIItemCategoryCon: Record "BET FN EDI Item Category Con"; var SkipSizeConversionError: boolean);
+    local procedure OnBeforeThrowSizeConversionErrorEx(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; BETFNEDISizeConversion: Record "BET FN EDI Size Conversion"; BETFNEDIItemCategoryCon: Record "BET FN EDI Item Category Con"; var SkipSizeConversionError: Boolean);
     begin
     end;
 }

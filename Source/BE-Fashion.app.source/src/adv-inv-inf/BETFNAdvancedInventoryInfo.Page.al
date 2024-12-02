@@ -484,7 +484,7 @@ page 5232691 "BET FN Advanced Inventory Info"
         if FilterSetGlobal then
             CallCreation()
         else begin
-            OnBeforeSetLocationFilter2(LocationFilterGlobal, Ishandled);
+            OnBeforeSetLocationFilter2(LocationFilterGlobal, IsHandled);
             if not IsHandled then
                 if LocationFilterGlobal = '' then
                     BETFNAdvancedInvtInfoMgtGlobal.SetLocationFilter(LocationFilterGlobal);

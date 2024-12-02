@@ -548,7 +548,7 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCheckDirectedPutawayPick(Location: Record Location; WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; Var NotCheckPutawayPick: Boolean)
+    local procedure OnBeforeCheckDirectedPutawayPick(Location: Record Location; WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; var NotCheckPutawayPick: Boolean)
     begin
     end;
 

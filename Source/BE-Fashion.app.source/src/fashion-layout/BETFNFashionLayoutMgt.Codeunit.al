@@ -92,9 +92,9 @@ codeunit 5407727 "BET FN Fashion Layout Mgt"
         exit(ItemNo_P);
     end;
 
-    procedure GetDocumentFooterSetup(ReportID_P: Integer; Language_P: Code[10]; Country_P: Code[10]; var BETFNDocumentFooterSetup: record "BET FN Document Footer Setup"): Boolean
+    procedure GetDocumentFooterSetup(ReportID_P: Integer; Language_P: Code[10]; Country_P: Code[10]; var BETFNDocumentFooterSetup: Record "BET FN Document Footer Setup"): Boolean
     begin
-        clear(BETFNDocumentFooterSetup);
+        Clear(BETFNDocumentFooterSetup);
         BETFNDocumentFooterSetup.Reset();
         if Change2CompanyName <> '' then
             BETFNDocumentFooterSetup.ChangeCompany(Change2CompanyName);
@@ -139,13 +139,13 @@ codeunit 5407727 "BET FN Fashion Layout Mgt"
                 exit;
     end;
 
-    procedure GetMediaFromDocumentFooterSetup(BETFNDocumentFooterSetup: Record "BET FN Document Footer Setup"; var TempTenantMedia: record "Tenant Media" temporary): Boolean
+    procedure GetMediaFromDocumentFooterSetup(BETFNDocumentFooterSetup: Record "BET FN Document Footer Setup"; var TempTenantMedia: Record "Tenant Media" temporary): Boolean
     var
-        TenantMedia: record "Tenant Media";
+        TenantMedia: Record "Tenant Media";
     begin
         if BETFNDocumentFooterSetup.Type = BETFNDocumentFooterSetup.Type::Matrix then
             exit(false);
-        if Not BETFNDocumentFooterSetup."Picture Exists" then
+        if not BETFNDocumentFooterSetup."Picture Exists" then
             exit(false);
 
         TempTenantMedia.Reset();
@@ -331,7 +331,7 @@ codeunit 5407727 "BET FN Fashion Layout Mgt"
     procedure DeleteMedia(var BETFNDocumentFooterSetup: Record "BET FN Document Footer Setup")
     begin
         if not IsNullGuid(BETFNDocumentFooterSetup."Picture MS".MediaId()) then begin
-            clear(BETFNDocumentFooterSetup."Picture MS");
+            Clear(BETFNDocumentFooterSetup."Picture MS");
             BETFNDocumentFooterSetup."Picture Updated" := CurrentDateTime;
             BETFNDocumentFooterSetup."Picture Exists" := false;
             BETFNDocumentFooterSetup.Modify();

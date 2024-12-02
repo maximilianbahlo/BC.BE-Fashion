@@ -293,7 +293,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
                 Line := SalesLine;
                 CurrLineWithPrice.SetLine(Enum::"Price Type"::Sale, Line);
                 OnBeforeSetWholeDiscountExit(TempPriceListLine, CurrLineWithPrice, SalesHeader, SalesLine, IsHandled);
-                IF Not IsHandled then
+                if not IsHandled then
                     exit(true);
             end;
         end;

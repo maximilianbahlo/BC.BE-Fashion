@@ -15,8 +15,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
     var
         PackageHeader_LT: Record "BET FN Package Header";
     begin
-        //WhsShipHeader_PT.TestField(Status,WhsShipHeader_PT.Status::Released);
-
         PackageHeader_LT.LockTable();
         PackageHeader_LT.Init();
         if PackageNo_P <> '' then
@@ -26,10 +24,8 @@ codeunit 5407507 "BET FN General Scan Mgt"
         PackageHeader_LT.Validate("Shipment No.", WhsShipHeader_PT."No.");
         if ShippingUnit_G <> '' then
             PackageHeader_LT.Validate("Shipping Unit", ShippingUnit_G);
-        // beterna SFI 16.04.20...
         if WarehouseActivityNo_G <> '' then
             PackageHeader_LT."Warehouse Activity No." := WarehouseActivityNo_G;
-        // ... beterna SFI 16.04.20
         FillAddionalFieldsPackageHeader(PackageHeader_LT, WhsShipHeader_PT."No.");
         PackageHeader_LT.Insert(true);
 
@@ -99,13 +95,11 @@ codeunit 5407507 "BET FN General Scan Mgt"
         EAN_LT.TestField("Variant Code");
         EAN_LT.TestField("Size Run");
         EAN_LT.TestField(Size);
-        EAN_LT.TestField("Colour Code");  // BEDAV USC 04.11.15
+        EAN_LT.TestField("Colour Code");
 
         WhsShipHeader_LT.Reset();
         if not WhsShipHeader_LT.Get(PackageHeader_PT."Shipment No.") then
             Error(WhsShipmentDoesNotExistErr, PackageHeader_PT."Shipment No.");
-
-        //WhsShipHeader_LT.TestField(Status,WhsShipHeader_LT.Status::Released);
 
         DecimalBuffer_L := Quantity_P;
 
@@ -215,7 +209,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
             Error(QuantityLessThanOneErr);
 
         ItemReference.TestField("Item No.");
-        ItemReference.TestField("Variant Code");// BEDAV USC 04.11.15
+        ItemReference.TestField("Variant Code");
 
         WhsShipHeader_LT.Reset();
         if not WhsShipHeader_LT.Get(PackageHeader_PT."Shipment No.") then
@@ -279,13 +273,12 @@ codeunit 5407507 "BET FN General Scan Mgt"
         EAN_LT.TestField("Variant Code");
         EAN_LT.TestField("Size Run");
         EAN_LT.TestField(Size);
-        EAN_LT.TestField("Colour Code");  // BEDAV USC 04.11.15
+        EAN_LT.TestField("Colour Code");
 
         WhsShipHeader_LT.Reset();
         if not WhsShipHeader_LT.Get(PackageHeader_PT."Shipment No.") then
             Error(WHSShipmentDoesNotExistErr, PackageHeader_PT."Shipment No.");
 
-        //WhsShipHeader_LT.TestField(Status,WhsShipHeader_LT.Status::Released);
 
         DecimalBuffer_L := Quantity_P;
 
@@ -295,7 +288,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
         PackageLine_LT.SetRange("Variant Code", EAN_LT."Variant Code");
         PackageLine_LT.SetRange("Size Run", EAN_LT."Size Run");
         PackageLine_LT.SetRange(Size, EAN_LT.Size);
-        PackageLine_LT.SetRange(Colour, EAN_LT."Colour Code");  // BEDAV USC 04.11.15
+        PackageLine_LT.SetRange(Colour, EAN_LT."Colour Code");
         PackageLine_LT.LockTable();
         if PackageLine_LT.FindSet(true) then begin
             repeat
@@ -534,7 +527,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
         NextLineNo_L: Integer;
     begin
         WhsShipHeader_LT.Get(PackageHeader_PT."Shipment No.");
-        Item.get(ItemReference."Item No.");
+        Item.Get(ItemReference."Item No.");
         PackageLine_LT.Reset();
         PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
         PackageLine_LT.LockTable();
@@ -549,7 +542,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
         PackageLine_LT."Shipment No." := WhsShipLine_PT."No.";
         PackageLine_LT."Shipment Line No." := WhsShipLine_PT."Line No.";
         //PackageLine_LT."EAN-Code" := EAN_PT.Code;
-        PackageLine_LT."Identification Nos Type" := item."BET FN Identification Nos Type";
+        PackageLine_LT."Identification Nos Type" := Item."BET FN Identification Nos Type";
         PackageLine_LT."Reference No." := ItemReference."Reference No.";
         PackageLine_LT."Item No." := WhsShipLine_PT."Item No.";
         PackageLine_LT."Item No. 2" := WhsShipLine_PT."BET FN Item No 2";
@@ -575,19 +568,8 @@ codeunit 5407507 "BET FN General Scan Mgt"
         SalesHeader_LT: Record "Sales Header";
     begin
         SalesHeader_LT.Get(WhsShipHeader_PT."BET FN Source Subtype", WhsShipHeader_PT."BET FN Source No");
-        //if SalesHeader_LT."IC Sales Source No." = '' then begin
         CustNo_P := SalesHeader_LT."Sell-to Customer No.";
         InCompany_P := CopyStr(CompanyName(), 1, 30);
-        /*
-        end else begin
-          SalesHeader_LT.TestField("IC Source Company");
-          Clear(SalesHeaderIC_LT);
-          SalesHeaderIC_LT.ChangeCompany(SalesHeader_LT."IC Source Company");
-          SalesHeaderIC_LT.Get(SalesHeader_LT."IC Source Subtype",SalesHeader_LT."IC Sales Source No.");
-          CustNo_P := SalesHeaderIC_LT."Sell-to Customer No.";
-          InCompany_P := SalesHeader_LT."IC Source Company";
-        end;
-         */
 
     end;
 
@@ -683,8 +665,8 @@ codeunit 5407507 "BET FN General Scan Mgt"
 
             repeat
                 WarehouseShipmentLine_LT.TestField("BET FN EAN Code");
-                Item.get(WarehouseShipmentLine_LT."Item No.");
-                case item."BET FN Identification Nos Type" of
+                Item.Get(WarehouseShipmentLine_LT."Item No.");
+                case Item."BET FN Identification Nos Type" of
                     Item."BET FN Identification Nos Type"::EAN:
                         begin
                             EAN_LT.Get(WarehouseShipmentLine_LT."BET FN EAN Code");
@@ -703,9 +685,9 @@ codeunit 5407507 "BET FN General Scan Mgt"
                                 else
                                     ReservationEntry_LT.Next();
                                 if Item."BET FN Identification Nos Type" = Item."BET FN Identification Nos Type"::"Single Ident" then
-                                    IdentificationCard.get(ReservationEntry_LT."Serial No.")
+                                    IdentificationCard.Get(ReservationEntry_LT."Serial No.")
                                 else
-                                    IdentificationCard.get(ReservationEntry_LT."Lot No.");
+                                    IdentificationCard.Get(ReservationEntry_LT."Lot No.");
                                 CreatePackageLine(PackageHeader_LT, WarehouseShipmentLine_LT, IdentificationCard, 1);
                             end;
                         end;
@@ -751,7 +733,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
 
     procedure SetPickingDocument(WarehouseActivityNo_P: Code[20])
     begin
-        // beterna SFI 16.04.20 @PMDE
         WarehouseActivityNo_G := WarehouseActivityNo_P;
     end;
 

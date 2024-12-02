@@ -13,7 +13,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
         InsertReservationEntry(Variant_PV, IdentCard_PT, Quantity_P, true);
     end;
 
-    procedure InsertReservationEntry(Variant_PV: Variant; IdentCard_PT: Record "BET FN Identification Card"; Quantity_P: Decimal; ShowErrorIfEntryExists_P: boolean)
+    procedure InsertReservationEntry(Variant_PV: Variant; IdentCard_PT: Record "BET FN Identification Card"; Quantity_P: Decimal; ShowErrorIfEntryExists_P: Boolean)
     var
         ItemJournalLine_LT: Record "Item Journal Line";
         PurchaseLine_LT: Record "Purchase Line";
@@ -73,7 +73,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
         end;
     end;
 
-    local procedure CreateEntryFromPurchase(PurchaseLine_PT: Record "Purchase Line"; IdentCard_PT: Record "BET FN Identification Card"; Quantity_P: Decimal; ShowErrorIfEntryExists_P: boolean): boolean
+    local procedure CreateEntryFromPurchase(PurchaseLine_PT: Record "Purchase Line"; IdentCard_PT: Record "BET FN Identification Card"; Quantity_P: Decimal; ShowErrorIfEntryExists_P: Boolean): Boolean
     var
         ReservationEntry_LT: Record "Reservation Entry";
         ReservQuantity_L: Decimal;
@@ -194,7 +194,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
         exit(true)
     end;
 
-    local procedure CreateEntryFromSale(SalesLine_PT: Record "Sales Line"; IdentCard_PT: Record "BET FN Identification Card"; Quantity_P: Decimal; ShowErrorIfEntryExists_P: boolean): boolean
+    local procedure CreateEntryFromSale(SalesLine_PT: Record "Sales Line"; IdentCard_PT: Record "BET FN Identification Card"; Quantity_P: Decimal; ShowErrorIfEntryExists_P: Boolean): Boolean
     var
         ReservationEntry_LT: Record "Reservation Entry";
         ReservQuantity_L: Decimal;
@@ -315,7 +315,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
         exit(true)
     end;
 
-    local procedure CreateEntryFromTransfer(TransferLine_PT: Record "Transfer Line"; IdentCard_PT: Record "BET FN Identification Card"; Quantity_P: Decimal; InOutbound_P: Option Inbound,Outbound; ShowErrorIfEntryExists_P: boolean): boolean
+    local procedure CreateEntryFromTransfer(TransferLine_PT: Record "Transfer Line"; IdentCard_PT: Record "BET FN Identification Card"; Quantity_P: Decimal; InOutbound_P: Option Inbound,Outbound; ShowErrorIfEntryExists_P: Boolean): Boolean
     var
         ReservationEntry_LT: Record "Reservation Entry";
         ReservQuantity_L: Decimal;
@@ -440,7 +440,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
         exit(true)
     end;
 
-    local procedure CreateEntryFromItemJrl(ItemJournalLine_PT: Record "Item Journal Line"; IdentCard_PT: Record "BET FN Identification Card"; Quantity_P: Decimal): boolean
+    local procedure CreateEntryFromItemJrl(ItemJournalLine_PT: Record "Item Journal Line"; IdentCard_PT: Record "BET FN Identification Card"; Quantity_P: Decimal): Boolean
     var
         ReservationEntry_LT: Record "Reservation Entry";
         CreateReservEntry_LC: Codeunit "Create Reserv. Entry";

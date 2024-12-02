@@ -4,7 +4,6 @@
 /// </summary>
 pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
 {
-    // beterna SKe 27.02.2020 AttachmentPreviewPart mit ItemPicturePart ersetzt. Client crashed sonst in BC15.
     layout
     {
         modify("No.")
@@ -277,15 +276,6 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             }
             #endregion [shadow-stock]
         }
-
-        // addlast("Foreign Trade")
-        // {
-        //     field("BET FN Language Code"; Rec."Language Code")
-        //     {
-        //         ApplicationArea = All;
-        //         Tooltip = 'Specifies the Language Code.';
-        //     }
-        // }
 
         addlast(content)
         {

@@ -5683,7 +5683,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     else
                         CreateNewLine_L := true;
                 end else
-                    CreateNewLine_L := true;  //beterna LS 25.06.2018 true statt FALSE
+                    CreateNewLine_L := true;  //beterna LS 25.06.2018 true statt false
 
                 if CreateNewLine_L then begin
                     // neue Zeile anlegen
@@ -5747,13 +5747,13 @@ codeunit 5079202 "BET FN Matrix Mgt"
         RecRef_LTR: RecordRef;
         CreateNewLine_L: Boolean;
         MoreLines_L: Boolean;
-        IsHandled: boolean;
+        IsHandled: Boolean;
         CountryCode_L: Code[10];
         QuantityBuffer_L: Decimal;
         NextEntryNo_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
-        clear(IsHandled);
+        Clear(IsHandled);
         OnBeforeFillPrintContainerFromT112(SalesInvoiceHeader_PT, PrintMatrixContainer_PT, PrintMatrixContainerEntry_PT, TariffnoBuffer_PT, PrintAllSizes_P, CompressSizes_P, PrintReferenceSize_P, IsHandled);
         if IsHandled then
             exit;
@@ -5863,7 +5863,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                                               );
 
                 // Menge eintragen
-                clear(IsHandled);
+                Clear(IsHandled);
                 OnFillPrintContainerFromT112BeforeFillQtyBuffer(SalesInvoiceHeader_PT, SalesInvoiceLine_LT, QuantityBuffer_L, IsHandled);
                 if not IsHandled then
                     QuantityBuffer_L := SalesInvoiceLine_LT.Quantity;
@@ -6234,7 +6234,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
                     CreatePrintContainerLine_FN(PrintMatrixContainer_PT
                                                 , NextEntryNo_L
                                                 , PrintMatrixContainerBuffer_LT
-                                                , false // FN TB 22.05.14 erstmal mit FALSE belegen -> Verhalten wie früher
+                                                , false // FN TB 22.05.14 erstmal mit false belegen -> Verhalten wie früher
                                                 , false // FN ROP 14.06.18
                                                 , QuantityType_L::Quantity //FN ROP 14.06.18
                                                 , false
@@ -8658,12 +8658,12 @@ codeunit 5079202 "BET FN Matrix Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeFillPrintContainerFromT112(SalesInvoiceHeader: Record "Sales Invoice Header"; var BETFNPrintMatrixContainer: Record "BET FN Print Matrix Container"; var BETFNPrintMatrixCntrEnt: Record "BET FN Print Matrix Cntr Ent"; var BETFNPrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintAllSizes: Boolean; var CompressSizes: Boolean; var PrintReferenceSize: Boolean; var IsHandled: boolean)
+    local procedure OnBeforeFillPrintContainerFromT112(SalesInvoiceHeader: Record "Sales Invoice Header"; var BETFNPrintMatrixContainer: Record "BET FN Print Matrix Container"; var BETFNPrintMatrixCntrEnt: Record "BET FN Print Matrix Cntr Ent"; var BETFNPrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintAllSizes: Boolean; var CompressSizes: Boolean; var PrintReferenceSize: Boolean; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnFillPrintContainerFromT112BeforeFillQtyBuffer(SalesInvoiceHeader: Record "Sales Invoice Header"; var SalesInvoiceLine: record "Sales Invoice Line"; var QuantityBuffer: decimal; var IsHandled: boolean)
+    local procedure OnFillPrintContainerFromT112BeforeFillQtyBuffer(SalesInvoiceHeader: Record "Sales Invoice Header"; var SalesInvoiceLine: Record "Sales Invoice Line"; var QuantityBuffer: Decimal; var IsHandled: Boolean)
     begin
     end;
 

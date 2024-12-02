@@ -1171,7 +1171,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                     end;
                     PurchaseLine_PT.Validate(PurchaseLine_PT."VAT Prod. Posting Group");
 
-                    CalcSalesPriceforDefCalculation(PurchaseLine_PT);
+                    CalcSalesPriceForDefCalculation(PurchaseLine_PT);
 
                 end else
                     if CurrFieldNo_P = PurchaseLine_PT.FieldNo(PurchaseLine_PT."Item Category Code") then
@@ -1534,12 +1534,12 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         ItemCat_LT: Record "Item Category";
 
     begin
-        if (PurchaseLine_PT."Unit cost (LCY)" > 0) and
+        if (PurchaseLine_PT."Unit Cost (LCY)" > 0) and
         (PurchaseLine_PT."No." = '') and
         (PurchaseLine_PT.Type = PurchaseLine_PT.Type::Item) and
         (PurchaseLine_PT."Item Category Code" <> '') and
-        (ItemCat_LT.get(PurchaseLine_PT."Item Category Code")) then
-            PurchaseLine_PT.validate("BET FN Gross Sales Price LCY", Round(PurchaseLine_PT."Unit cost (LCY)" * ((1 + ItemCat_LT."BET FN Def Calculation Pctg" / 100))));
+        (ItemCat_LT.Get(PurchaseLine_PT."Item Category Code")) then
+            PurchaseLine_PT.Validate("BET FN Gross Sales Price LCY", Round(PurchaseLine_PT."Unit Cost (LCY)" * ((1 + ItemCat_LT."BET FN Def Calculation Pctg" / 100))));
 
     end;
 

@@ -8,7 +8,7 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
 {
 #pragma warning restore AL0432
     ObsoleteState = Pending;
-    ObsoleteReason = 'replaced by codeunit "BET FN FN Doc Az Blob Stor. Ex"';
+    ObsoleteReason = 'replaced by Codeunit "BET FN FN Doc Az Blob Stor. Ex"';
     ObsoleteTag = '23.0';
 
     var

@@ -311,7 +311,7 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
     /// </summary>
     /// <param name="URL">The URL to connect a ABS via SAS</param>
     /// <returns>An account SAS authorization.</returns>
-    [Obsolete('Procedure will be replaced with CreateAccountSAS from codeunit "Storage Service Authorization"')]
+    [Obsolete('Procedure will be replaced with CreateAccountSAS from Codeunit "Storage Service Authorization"')]
     procedure CreateAccountSAS(URL: Text): Interface "Storage Service Authorization"
     var
     // BETFNStorServAuthSASURL: Codeunit "BET FN Stor Serv Auth SAS URL";

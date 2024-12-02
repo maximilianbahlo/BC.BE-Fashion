@@ -10,10 +10,10 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
         NextLineNo_L: Integer;
         CancellationNotPossibleErr: Label 'Cancellation not possible.';
-        IsHandled: boolean;
+        IsHandled: Boolean;
     begin
-        OnBeforeInsertEANFromBarcodeToLogisticCorrDocumentline(Barcode_P, IsCancel_P, LogisticCorrectionHeader_PT, EAN_LT, isHandled);
-        if not isHandled then
+        OnBeforeInsertEANFromBarcodeToLogisticCorrDocumentline(Barcode_P, IsCancel_P, LogisticCorrectionHeader_PT, EAN_LT, IsHandled);
+        if not IsHandled then
             EAN_LT.Get(Barcode_P);
 
         LogisticCorrectionHeader_PT.TestField("Location Code");
@@ -79,10 +79,10 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         EAN_LT: Record "BET FN EAN";
         LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
-        IsHandled: boolean;
+        IsHandled: Boolean;
     begin
         OnGetLastScanInfo(LogisticCorrectionHeader_PT, EAN_P, LastScanItemNo_P, LastScanItemDescription_P, LastScanSize_P, LastScanColour_P, LastScanColourText_P, LastEAN_P, QtyScannedLastSKU_P, QtyTotalScanned_P, EAN_LT, IsHandled);
-        if not isHandled then
+        if not IsHandled then
             EAN_LT.Get(EAN_P);
 
         LastScanItemNo_P := EAN_LT."Item No.";
