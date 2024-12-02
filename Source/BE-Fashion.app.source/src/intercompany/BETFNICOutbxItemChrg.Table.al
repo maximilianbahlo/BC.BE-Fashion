@@ -123,7 +123,6 @@ table 5079302 "BET FN IC Outbx Item Chrg"
         key(Key1; Type, "Document Type", "Document No.", "Document Line No.", "Line No.")
         {
             Clustered = true;
-            SumIndexFields = "Qty. to Assign", "Qty. Assigned", "Amount to Assign";
         }
     }
 

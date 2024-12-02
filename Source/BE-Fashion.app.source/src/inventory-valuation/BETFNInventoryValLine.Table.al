@@ -358,15 +358,12 @@ table 5594081 "BET FN Inventory Val. Line"
         key(Key1; "Document No.", "Line No.")
         {
             Clustered = true;
-            SumIndexFields = "Cost Amount Tot. (Act)", "Cost Amount Tot. (Exp)", Inventory, "Depreciation Amount", "Revaluation Amount", "Retail Amount";
         }
         key(Key2; "Item No.", Colour, "Sequence Size")
         {
-            MaintainSiftIndex = false;
         }
         key(Key3; "To Reduce")
         {
-            MaintainSiftIndex = false;
         }
     }
 

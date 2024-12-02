@@ -60,7 +60,6 @@ table 5079340 "BET FN Fashion Analy View Ent"
         key(Key1; "Analysis View Code", "Item Entry Type", "Dimension 1 Value Code", "Dimension 2 Value Code", "Dimension 3 Value Code", "Dimension 4 Value Code", "Posting Date", "Entry No.")
         {
             Clustered = true;
-            SumIndexFields = Amount;
         }
     }
 

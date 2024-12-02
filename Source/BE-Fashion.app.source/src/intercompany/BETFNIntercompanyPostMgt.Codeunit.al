@@ -1167,7 +1167,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
                 PurchGetReceipt.CreateInvLines(PurchRcptLine);
                 // PurchGetReceipt.GetSinglePurchLine_FN(PurchaseLine);
                 PurchaseLine.Reset();
-                PurchaseLine.SetCurrentKey("Receipt No.", "Receipt Line No.", "Document Type");
+                PurchaseLine.SetCurrentKey("Receipt No.", "Receipt Line No.", "Document No.", "Document Type", "Line No.");
                 PurchaseLine.SetRange("Receipt No.", PurchRcptLine."Document No.");
                 PurchaseLine.SetRange("Receipt Line No.", PurchRcptLine."Line No.");
                 PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");

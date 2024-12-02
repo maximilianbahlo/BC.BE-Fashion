@@ -88,7 +88,6 @@ table 5079389 "BET FN Sales Area"
         key(Key1; "Area Code", "Location Code", "Start Date", Type, "Code")
         {
             Clustered = true;
-            SumIndexFields = "Area";
         }
         key(Key2; "Location Code", "Area Code", "Start Date", Type, "Code")
         {

@@ -352,11 +352,10 @@ table 5079212 "BET FN Lot Line"
         key(Key1; "Item No.", "Lot Code", "Line No.")
         {
             Clustered = true;
-            SumIndexFields = "Packing Units", "Qty. per Lot Colour", "Amount per Lot Colour";
         }
         key(Key2; "Item No.", "Line Type", "Lot Code", Colour, "Size Run")
         {
-            SumIndexFields = "Packing Units", "Qty. per Lot Colour", "Amount per Lot Colour", "Total Quantity (Colour,Base)", "Sales Amount (Colour,Base)";
+            IncludedFields = "Packing Units", "Qty. per Lot Colour", "Amount per Lot Colour", "Total Quantity (Colour,Base)", "Sales Amount (Colour,Base)";
         }
     }
 

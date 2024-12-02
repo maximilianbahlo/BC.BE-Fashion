@@ -511,23 +511,19 @@ table 5079407 "BET FN Advice Line"
         }
         key(Key2; "Item No.", Colour, "Size Run", "Expected Receipt Date", "Location Code", Size)
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Quantity Received Total", "Outstanding Quantity", "Outstanding Quantity (Base)";
+            IncludedFields = "Quantity Received Total", "Outstanding Quantity", "Outstanding Quantity (Base)";
         }
         key(Key3; "Item No.", "Variant Code", "Location Code", "Expected Receipt Date", "Ignore in Availability")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Outstanding Quantity", "Outstanding Quantity (Base)";
+            IncludedFields = "Outstanding Quantity", "Outstanding Quantity (Base)";
         }
         key(Key4; "Document No.", "Source No.", "Item No.", Colour, "Size Run")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = Quantity;
+            IncludedFields = Quantity;
         }
         key(Key5; "Source No.", "Source Line No.")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Quantity Received Total";
+            IncludedFields = "Quantity Received Total";
         }
     }
 

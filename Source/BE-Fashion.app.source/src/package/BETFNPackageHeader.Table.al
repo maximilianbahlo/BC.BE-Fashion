@@ -485,7 +485,7 @@ table 5079415 "BET FN Package Header"
         }
         key(Key2; "Shipment No.")
         {
-            SumIndexFields = Weight;
+            IncludedFields = Weight;
         }
     }
 

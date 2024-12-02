@@ -88,11 +88,11 @@ table 5407690 "BET FN Receipt Difference"
         }
         key(Key2; "Order No.", "Item No.", "Variant Code", "Entry Type", "Purch. Credit Memo No.")
         {
-            SumIndexFields = "Correction Quantity";
+            IncludedFields = "Correction Quantity";
         }
         key(Key3; "Order No.", "Buy-From Vendor No.", "Pay-To Vendor No.", "Item No.", "Variant Code", "Entry Type", "Posting Date")
         {
-            SumIndexFields = "Correction Quantity";
+            IncludedFields = "Correction Quantity";
         }
     }
 

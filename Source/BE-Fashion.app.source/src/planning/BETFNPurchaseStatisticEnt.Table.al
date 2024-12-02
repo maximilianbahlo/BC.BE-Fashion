@@ -182,25 +182,20 @@ table 5138633 "BET FN Purchase Statistic Ent"
         }
         key(Key2; "Expected Receipt Date")
         {
-            MaintainSiftIndex = false;
         }
         key(Key3; Season, "Location Code", Division, "Main Waregroup", "Item Category Code", Brand, "Expected Receipt Date")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Outstanding Quantity", "Outst. Gross Sales Amt. (LCY)", "Net Outstanding Amount (LCY)";
+            IncludedFields = "Outstanding Quantity", "Outst. Gross Sales Amt. (LCY)", "Net Outstanding Amount (LCY)";
         }
         key(Key4; Division, "Main Waregroup", "Item Category Code", "Location Code", Brand, "Expected Receipt Date")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Outstanding Quantity", "Outst. Gross Sales Amt. (LCY)", "Net Outstanding Amount (LCY)";
+            IncludedFields = "Outstanding Quantity", "Outst. Gross Sales Amt. (LCY)", "Net Outstanding Amount (LCY)";
         }
         key(Key5; "Main Waregroup", "Location Code", Brand, "Expected Receipt Date")
         {
-            MaintainSiftIndex = false;
         }
         key(Key6; "Item Category Code", "Location Code", Brand, "Expected Receipt Date")
         {
-            MaintainSiftIndex = false;
         }
     }
 

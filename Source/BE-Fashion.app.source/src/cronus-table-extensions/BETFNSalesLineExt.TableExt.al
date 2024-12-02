@@ -1055,7 +1055,10 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             Enabled = false;
             SumIndexFields = "Outstanding Amount", "Shipped Not Invoiced", "Outstanding Amount (LCY)", "Shipped Not Invoiced (LCY)", "Return Rcd. Not Invd. (LCY)", "Prepmt. Amount Inv. (LCY)", "Prepmt. VAT Amount Inv. (LCY)";
-        }
+            ObsoleteState = Pending;
+            ObsoleteReason = '#32766 Pending removal - key will be removed in the future. Use key "BETFNKey5" instead.';
+            ObsoleteTag = '25.1';
+       }
         key(BETFNKey5; "Bill-to Customer No.", "Currency Code", "Document No.", "Document Type", "Line No.")
         {
             IncludedFields = "Outstanding Amount", "Shipped Not Invoiced", "Outstanding Amount (LCY)", "Shipped Not Invoiced (LCY)", "Return Rcd. Not Invd. (LCY)", "Prepmt. Amount Inv. (LCY)", "Prepmt. VAT Amount Inv. (LCY)";
@@ -1071,6 +1074,9 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         {
             Enabled = false;
             SumIndexFields = "Outstanding Amount (LCY)";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#32766 Pending removal - key will be removed in the future. Use key "BETFNKey12" instead.';
+            ObsoleteTag = '25.1';
         }
         key(BETFNKey12; "Sell-to Customer No.", "Shipment No.", "Document No.", "Document Type", "Line No.")
         {

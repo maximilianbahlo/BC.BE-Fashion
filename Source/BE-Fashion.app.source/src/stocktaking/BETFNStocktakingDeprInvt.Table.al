@@ -221,15 +221,14 @@ table 5079353 "BET FN Stocktaking Depr Invt"
         key(Key1; "No.", "Stocktaking Date", "Item No.", "Season Age Group")
         {
             Clustered = true;
-            SumIndexFields = Quantity, "Value before Depreciation", "Value after Depreciation", "Depreciation Amount", "Valuation Price after Depr.";
         }
         key(Key2; "No.", "Stocktaking Date", "Item Category Code", "Item No.", Colour, "Season Age Group")
         {
-            SumIndexFields = Quantity, "Value before Depreciation", "Value after Depreciation", "Depreciation Amount", "Valuation Price after Depr.";
+            IncludedFields = Quantity, "Value before Depreciation", "Value after Depreciation", "Depreciation Amount", "Valuation Price after Depr.";
         }
         key(Key3; "Stocktaking Date", "Season Age Group", Division, "Item Category Code", "Item No.", Colour)
         {
-            SumIndexFields = Quantity, "Value before Depreciation", "Value after Depreciation", "Depreciation Amount", "Valuation Price after Depr.";
+            IncludedFields = Quantity, "Value before Depreciation", "Value after Depreciation", "Depreciation Amount", "Valuation Price after Depr.";
         }
     }
 

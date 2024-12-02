@@ -474,7 +474,7 @@ table 5079476 "BET FN IN INVOIC Line"
         }
         key(Key2; "Has Amount Difference", "Has Quantity Difference")
         {
-            SumIndexFields = "Amount Difference", "Quantity Difference";
+            IncludedFields = "Amount Difference", "Quantity Difference";
         }
     }
 

@@ -196,8 +196,7 @@ table 5232589 "BET FN Stock Value Entry"
         }
         key(Key2; "Item Ledger Entry No.", Adjustment, "Posting Date")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Valued Quantity", "Sales Stock Value", "Reduction (Expected)", "Reduction (Actual)";
+            IncludedFields = "Valued Quantity", "Sales Stock Value", "Reduction (Expected)", "Reduction (Actual)";
         }
         key(Key3; "Item No.", "Location Code", "Variant Code")
         {
@@ -205,7 +204,6 @@ table 5232589 "BET FN Stock Value Entry"
         }
         key(Key4; "Document No.")
         {
-            MaintainSiftIndex = false;
         }
 
     }

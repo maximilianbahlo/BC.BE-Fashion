@@ -255,27 +255,21 @@ table 5079259 "BET FN Posted Price Mgt Dtl Ln"
         key(Key1; "Document No.", "Line No.", "Entry No.")
         {
             Clustered = true;
-            SumIndexFields = "Expected Quantity", "Exp. Inventory Sales Value", "Exp. New Inventory Sales Value", "Exp. Reduction Amount", "Inventory Sales Value", Quantity, "New Inventory Sales Value", "Reduction Amount";
         }
         key(Key2; "Serial No.")
         {
-            MaintainSiftIndex = false;
         }
         key(Key3; "Document No.", "Item No.", "Variant Code")
         {
-            MaintainSiftIndex = false;
         }
         key(Key4; "Ident Numbers Type", "Item No.", "Variant Code", "Serial No.", "Lot No.", "Posting Date")
         {
-            MaintainSiftIndex = false;
         }
         key(Key5; "Lot No.")
         {
-            MaintainSiftIndex = false;
         }
         key(Key6; "Item No.", "Variant Code")
         {
-            MaintainSiftIndex = false;
         }
     }
 

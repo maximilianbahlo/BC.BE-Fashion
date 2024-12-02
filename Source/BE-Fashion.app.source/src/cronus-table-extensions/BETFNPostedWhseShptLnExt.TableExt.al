@@ -165,8 +165,7 @@ tableextension 5079298 "BET FN Posted Whse Shpt Ln Ext" extends "Posted Whse. Sh
     {
         key("BET FN Key4"; "Source Type", "Source Subtype", "Source No.", "Source Line No.")
         {
-            MaintainSqlIndex = false;
-            SumIndexFields = Quantity; // "BET FN Amount", "BET FN Amount LCY"; gehen nicht Schlüsselfelder müsste geklont werden
+            IncludedFields = Quantity; // "BET FN Amount", "BET FN Amount LCY"; gehen nicht Schlüsselfelder müsste geklont werden
         }
         key("BET FN Key5"; "Item No.")
         {

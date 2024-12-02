@@ -407,7 +407,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
     {
         key("BET FN Key7"; "Item No.", "Variant Code", "Transfer-to Code", "Derived From Line No.", "Shipment Date")
         {
-            SumIndexFields = "Outstanding Quantity";
+            IncludedFields = "Outstanding Quantity";
         }
         key("BET FN Key8"; "Document No.", "Item No.", "Variant Code")
         {

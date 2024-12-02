@@ -229,8 +229,6 @@ table 5079397 "BET FN Replenishment Line"
         key(Key1; "Document No.", "Line No.")
         {
             Clustered = true;
-            MaintainSiftIndex = false;
-            SumIndexFields = Quantity, "Quantity not possible to repl.";
         }
         key(Key2; "Item No.", Colour, "Size Run", "Size Sequence", Size, "Ranking Location", "Location Code")
         {

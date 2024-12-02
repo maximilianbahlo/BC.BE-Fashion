@@ -134,15 +134,12 @@ table 5079248 "BET FN Gratification Line"
         key(Key1; "Document No.", "Contact No.")
         {
             Clustered = true;
-            SumIndexFields = "Gratification Amount (LCY)";
         }
         key(Key2; "Contact No.", "Creation Date")
         {
-            MaintainSiftIndex = false;
         }
         key(Key3; "Document No.", "Gratification Amount (LCY)")
         {
-            MaintainSiftIndex = false;
         }
     }
 

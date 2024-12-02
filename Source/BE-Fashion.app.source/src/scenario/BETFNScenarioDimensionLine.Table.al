@@ -85,11 +85,10 @@ table 5138658 "BET FN Scenario Dimension Line"
         key(Key1; "Scenario Code", "Dimension Code", "Code")
         {
             Clustered = true;
-            SumIndexFields = Percentage;
         }
         key(Key2; Active)
         {
-            SumIndexFields = Percentage, Weight;
+            IncludedFields = Percentage, Weight;
         }
         key(Key3; "Sorting No.")
         {

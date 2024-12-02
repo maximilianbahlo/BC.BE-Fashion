@@ -271,11 +271,27 @@ table 5079324 "BET FN Commission Entry"
         }
         key(Key4; "Document Type", "Document No.", "Document Line No.")
         {
+            Enabled = false;
             SumIndexFields = Amount, "Amount (LCY)", "Amount Including VAT", "Amount Including VAT (LCY)", "Discount Amount", "Discount Amount (LCY)";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#32766 Pending removal - key will be removed in the future. Use key "Key6" instead.';
+            ObsoleteTag = '25.1';
         }
         key(Key5; "Agent No.", "Commission captured", "Document Type", "Document No.", "Document Line No.")
         {
+            Enabled = false;
             SumIndexFields = Amount, "Amount (LCY)", "Amount Including VAT", "Amount Including VAT (LCY)", "Discount Amount", "Discount Amount (LCY)";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#32766 Pending removal - key will be removed in the future. Use key "Key7" instead.';
+            ObsoleteTag = '25.1';
+        }
+        key(Key6; "Document No.", "Document Type", "Document Line No.")
+        {
+            IncludedFields = Amount, "Amount (LCY)", "Amount Including VAT", "Amount Including VAT (LCY)", "Discount Amount", "Discount Amount (LCY)";
+        }
+        key(Key7; "Agent No.", "Commission captured", "Document No.", "Document Type", "Document Line No.")
+        {
+            IncludedFields = Amount, "Amount (LCY)", "Amount Including VAT", "Amount Including VAT (LCY)", "Discount Amount", "Discount Amount (LCY)";
         }
     }
 

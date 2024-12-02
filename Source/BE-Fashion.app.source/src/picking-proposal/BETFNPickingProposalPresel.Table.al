@@ -331,8 +331,7 @@ table 5232718 "BET FN Picking Proposal Presel"
         }
         key(Key3; "Document No.", "Line Type", "Sell-to Customer No.", "Fixed Shipment Date", "Ship-to Code")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Allocable Amount (LCY)", "Allocable Quantity", "Not Allocable Amount (LCY)", "Not Allocable Quantity";
+            IncludedFields = "Allocable Amount (LCY)", "Allocable Quantity", "Not Allocable Amount (LCY)", "Not Allocable Quantity";
         }
         key(Key4; "Document No.", Priority, "Order Date")
         {

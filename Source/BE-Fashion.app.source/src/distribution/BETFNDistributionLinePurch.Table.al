@@ -968,7 +968,7 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         key(Key2; "Attached to")
         {
-            SumIndexFields = Ranking;
+            IncludedFields = Ranking;
         }
         key(Key3; "Allocation Type", "Distribution No.", "Line Type", Ranking, "Line No.", "Attached to")
         {

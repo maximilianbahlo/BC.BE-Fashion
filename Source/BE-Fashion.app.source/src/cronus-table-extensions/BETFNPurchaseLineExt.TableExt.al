@@ -1330,7 +1330,11 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         }
         key("BET FN Key3"; "No.", "Variant Code", "Drop Shipment", "Location Code", "Expected Receipt Date", Type, "Document Type", "Document No.", "Line No.")
         {
+            Enabled = false;
             SumIndexFields = "Outstanding Qty. (Base)";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#32766 Pending removal - key will be removed in the future. Use key "BET FN Key36" instead.';
+            ObsoleteTag = '25.1';
         }
         key("BET FN Key4"; "BET FN Lot Code")
         {
@@ -1340,7 +1344,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             Enabled = false;
             MaintainSiftIndex = false;
             MaintainSqlIndex = true;
-            SumIndexFields = "Outstanding Amount", "Amt. Rcd. Not Invoiced", "Outstanding Amount (LCY)", "Amt. Rcd. Not Invoiced (LCY)";
+            IncludedFields = "Outstanding Amount", "Amt. Rcd. Not Invoiced", "Outstanding Amount (LCY)", "Amt. Rcd. Not Invoiced (LCY)";
         }
 
         key("BET FN Key7"; "Blanket Order No.", "Blanket Order Line No.", "Document Type")
@@ -1355,8 +1359,12 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         }
         key("BET FN Key13"; "Job No.", "Job Task No.", "Document Type", "Document No.", "Line No.")
         {
+            Enabled = false;
             MaintainSiftIndex = false;
             SumIndexFields = "Outstanding Amt. Ex. VAT (LCY)", "A. Rcd. Not Inv. Ex. VAT (LCY)";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#32766 Pending removal - key will be removed in the future. Use key "BET FN Key37" instead.';
+            ObsoleteTag = '25.1';
         }
 
         //ToDo es sollten alle Abfragen von Farbe, Größengang, Größe auf Variante umgestellt werden
@@ -1366,22 +1374,23 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
         key("BET FN Key22"; "Buy-from Vendor No.", "Vendor Item No.", "Location Code", "Document Type", Type, "Document No.", "Line No.")
         {
-            MaintainSiftIndex = false;
         }
 
         key("BET FN Key25"; "Receipt No.", "Receipt Line No.", "Document Type", "Document No.", "Line No.")
         {
+            Enabled = false;
             MaintainSiftIndex = false;
             SumIndexFields = "Outstanding Qty. (Base)";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#32766 Pending removal - key will be removed in the future. Use key "BET FN Key38" instead.';
+            ObsoleteTag = '25.1';
         }
 
         key("BET FN Key27"; "Document Type", Type, "Expected Receipt Date", "Document No.", "Line No.")
         {
-            MaintainSiftIndex = false;
         }
         key("BET FN Key28"; "BET FN EAN Code")
         {
-            MaintainSiftIndex = true;
         }
 
         key("BET FN Key30"; "No.", "Variant Code", "Document Type", Type, "Location Code", "Expected Receipt Date")
@@ -1397,7 +1406,22 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         key("BET FN Key34"; "Receipt No.", "Receipt Line No.")
         {
         }
-        key("BET FN Key35"; "BET FN Source Entry No", "BET FN Source Type") { }
+        key("BET FN Key35"; "BET FN Source Entry No", "BET FN Source Type")
+        {
+        }
+        key("BET FN Key36"; "No.", "Variant Code", "Drop Shipment", "Location Code", "Expected Receipt Date", Type, "Document No.", "Document Type", "Line No.")
+        {
+            IncludedFields = "Outstanding Qty. (Base)";
+        }
+        key("BET FN Key37"; "Job No.", "Job Task No.", "Document No.", "Document Type", "Line No.")
+        {
+            IncludedFields = "Outstanding Amt. Ex. VAT (LCY)", "A. Rcd. Not Inv. Ex. VAT (LCY)";
+        }
+        key("BET FN Key38"; "Receipt No.", "Receipt Line No.", "Document No.", "Document Type", "Line No.")
+        {
+            IncludedFields = "Outstanding Qty. (Base)";
+        }
+
     }
 
     var

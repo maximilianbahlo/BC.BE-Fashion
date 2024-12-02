@@ -2196,7 +2196,7 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
                     //ungeb. Rechnung je WE
                     PurchaseLine_LT.Reset();
-                    PurchaseLine_LT.SetCurrentKey("Receipt No.", "Receipt Line No.", "Document Type");
+                    PurchaseLine_LT.SetCurrentKey("Receipt No.", "Receipt Line No.", "Document No.", "Document Type", "Line No.");
                     PurchaseLine_LT.SetRange("Receipt No.", PostedWhseRcptLine_LT."Posted Source No.");
                     PurchaseLine_LT.SetRange("Document Type", PurchaseLine_LT."Document Type"::Invoice);
 

@@ -314,50 +314,40 @@ table 5138632 "BET FN Fashion Statistic Entry"
         }
         key(Key2; "Posting Date", "Location Code", Season, "Item Category Code", "Vendor No.", Brand, "Item No.", "Size Run", Size)
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "S Quantity", "S Cost Amount", "S Realized Gross Sales Amount", "I Quantity", "I Cost Amount", "P Quantity", "P Cost Amount";
+            IncludedFields = "S Quantity", "S Cost Amount", "S Realized Gross Sales Amount", "I Quantity", "I Cost Amount", "P Quantity", "P Cost Amount";
         }
         key(Key3; "Location Code", Season, "Item Category Code", "Posting Date")
         {
-            MaintainSiftIndex = false;
         }
         key(Key4; "Posting Date")
         {
-            MaintainSiftIndex = false;
         }
         key(Key5; Season, "Location Code", "Main Waregroup", "Item Category Code", "Posting Date")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "S Quantity", "S Cost Amount", "S Realized Gross Sales Amount", "S Discount Amount Gross", "I Quantity", "I Cost Amount", "P Quantity", "P Cost Amount", "P Inventory Value Sales", "I Inventory Value Sales", "S Inventory Value Sales", "D Inventory Value Sales";
+            IncludedFields = "S Quantity", "S Cost Amount", "S Realized Gross Sales Amount", "S Discount Amount Gross", "I Quantity", "I Cost Amount", "P Quantity", "P Cost Amount", "P Inventory Value Sales", "I Inventory Value Sales", "S Inventory Value Sales", "D Inventory Value Sales";
         }
         key(Key6; "Location Code", "Main Waregroup", Brand, "Posting Date")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "S Quantity", "S Cost Amount", "S Realized Gross Sales Amount", "S Discount Amount Gross", "I Quantity", "I Cost Amount", "P Quantity", "P Cost Amount", "P Inventory Value Sales", "I Inventory Value Sales", "S Inventory Value Sales", "D Inventory Value Sales";
+            IncludedFields = "S Quantity", "S Cost Amount", "S Realized Gross Sales Amount", "S Discount Amount Gross", "I Quantity", "I Cost Amount", "P Quantity", "P Cost Amount", "P Inventory Value Sales", "I Inventory Value Sales", "S Inventory Value Sales", "D Inventory Value Sales";
         }
         key(Key7; Division, "Main Waregroup", "Item Category Code", "Location Code", Brand, Season, "Posting Date")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "A Quantity", "A Cost Amount", "A Inventory Value Sales", "S Change in GS-Prices";
+            IncludedFields = "A Quantity", "A Cost Amount", "A Inventory Value Sales", "S Change in GS-Prices";
         }
         key(Key8; "Location Code", "Item Category Code", "Vendor No.", Brand, "Posting Date")
         {
-            MaintainSiftIndex = false;
         }
         key(Key9; "Item No.", "Item Category Code", "Posting Date")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "S Quantity", "S Cost Amount", "S Realized Gross Sales Amount", "S Discount Amount Gross", "I Quantity", "I Cost Amount", "P Quantity", "P Cost Amount", "P Inventory Value Sales", "I Inventory Value Sales", "S Inventory Value Sales", "D Inventory Value Sales", "S Change in GS-Prices";
+            IncludedFields = "S Quantity", "S Cost Amount", "S Realized Gross Sales Amount", "S Discount Amount Gross", "I Quantity", "I Cost Amount", "P Quantity", "P Cost Amount", "P Inventory Value Sales", "I Inventory Value Sales", "S Inventory Value Sales", "D Inventory Value Sales", "S Change in GS-Prices";
         }
         key(Key10; "Location Code", "Country Code", "Location Group", "Posting Date")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "S Quantity", "S Cost Amount", "S Realized Gross Sales Amount", "S Discount Amount Gross", "I Quantity", "I Cost Amount", "P Quantity", "P Cost Amount", "P Inventory Value Sales", "I Inventory Value Sales", "S Inventory Value Sales", "D Inventory Value Sales", "S Change in GS-Prices";
+            IncludedFields = "S Quantity", "S Cost Amount", "S Realized Gross Sales Amount", "S Discount Amount Gross", "I Quantity", "I Cost Amount", "P Quantity", "P Cost Amount", "P Inventory Value Sales", "I Inventory Value Sales", "S Inventory Value Sales", "D Inventory Value Sales", "S Change in GS-Prices";
         }
         key(Key11; "Item Category Code", "Price Range", "Main Waregroup", "Posting Date")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "S Quantity", "S Cost Amount", "S Realized Gross Sales Amount", "S Discount Amount Gross", "I Quantity", "I Cost Amount", "P Quantity", "P Cost Amount", "P Inventory Value Sales", "I Inventory Value Sales", "S Inventory Value Sales", "D Inventory Value Sales", "S Change in GS-Prices";
+            IncludedFields = "S Quantity", "S Cost Amount", "S Realized Gross Sales Amount", "S Discount Amount Gross", "I Quantity", "I Cost Amount", "P Quantity", "P Cost Amount", "P Inventory Value Sales", "I Inventory Value Sales", "S Inventory Value Sales", "D Inventory Value Sales", "S Change in GS-Prices";
         }
     }
 

@@ -219,8 +219,7 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         }
         key(Key3; "Document No.", "From Location Code")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Inventory Quantity";
+            IncludedFields = "Inventory Quantity";
         }
     }
 

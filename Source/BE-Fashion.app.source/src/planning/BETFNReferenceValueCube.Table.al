@@ -251,26 +251,21 @@ table 5138651 "BET FN Reference Value Cube"
         }
         key(Key2; "Planning Document No.", Date, "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Ref. Sales Amount", "Ref. Sal. Am. Discount", "Ref. Sales Init. Inv.", "Ref. Gross Sales Pr. Reduction", "Ref. Sales Am. Purchase", "Ref. Qty. Sale";
+            IncludedFields = "Ref. Sales Amount", "Ref. Sal. Am. Discount", "Ref. Sales Init. Inv.", "Ref. Gross Sales Pr. Reduction", "Ref. Sales Am. Purchase", "Ref. Qty. Sale";
         }
         key(Key3; "Planning Document No.", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date)
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Ref. Cost of Sales", "Ref. Cost Init. Inv.", "Ref. Cost Val. Purchase", "Purch. Order Outst. Qty.", "Purch. Order Outst. Amt.", "Purch. Order Outst. Amt. Net.";
+            IncludedFields = "Ref. Cost of Sales", "Ref. Cost Init. Inv.", "Ref. Cost Val. Purchase", "Purch. Order Outst. Qty.", "Purch. Order Outst. Amt.", "Purch. Order Outst. Amt. Net.";
         }
         key(Key4; "Planning Document No.", "Index 2", "Index 1", "Index 3", "Index 4", "Index 5", "Index 6", Date)
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Ref. Qty. Init. Inv.", "Ref. Qty. Purchase", "Ref. Sales Closing Inv.", "Ref. Qty. Closing Inv.", "Ref. Cost Closing Inv.";
+            IncludedFields = "Ref. Qty. Init. Inv.", "Ref. Qty. Purchase", "Ref. Sales Closing Inv.", "Ref. Qty. Closing Inv.", "Ref. Cost Closing Inv.";
         }
         key(Key5; "Planning Document No.", Date, "Index 2", "Index 1", "Index 3", "Index 4", "Index 5", "Index 6")
         {
-            MaintainSiftIndex = false;
         }
         key(Key6; "Planning Document No.")
         {
-            MaintainSiftIndex = false;
         }
     }
 

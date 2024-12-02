@@ -327,7 +327,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                 exit;
 
             CommissionEntry_LT.Reset();
-            CommissionEntry_LT.SetCurrentKey("Document Type", "Document No.", "Document Line No.");
+            CommissionEntry_LT.SetCurrentKey("Document No.", "Document Type", "Document Line No.");
             CommissionEntry_LT.SetRange("Document Type", CommissionEntry_LT."Document Type"::"Sales Invoice");
             CommissionEntry_LT.SetRange("Document No.", SalesInvoiceHeader_PT."No.");
             if not CommissionEntry_LT.IsEmpty() then begin
@@ -345,7 +345,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                 exit;
 
             CommissionEntry_LT.Reset();
-            CommissionEntry_LT.SetCurrentKey("Document Type", "Document No.", "Document Line No.");
+            CommissionEntry_LT.SetCurrentKey("Document No.", "Document Type", "Document Line No.");
             CommissionEntry_LT.SetRange("Document Type", CommissionEntry_LT."Document Type"::"Sales Invoice");
             CommissionEntry_LT.SetRange("Document No.", SalesInvoiceHeader_PT."No.");
             if not CommissionEntry_LT.IsEmpty() then

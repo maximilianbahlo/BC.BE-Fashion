@@ -119,41 +119,33 @@ table 5407605 "BET FN In Season Item Trkg"
         key(Key1; "Item No.", "Colour Code", Year, "Calendar Week", "Location Code", "Company Name")
         {
             Clustered = true;
-            MaintainSiftIndex = false;
-            SumIndexFields = "Sales Quantity", "Inventory Modification", "Purchase Quantity", "Pos. Adjmt. Quantity", "Neg. Adjmt. Quantity", "Transfer Receipt Qty.";
         }
         key(Key2; "Item No.", "Colour Code", Year, "Calendar Week", "To Date", "Is Branch")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Sales Quantity", "Sales Quantity (IC)", "Inventory Modification", "Purchase Quantity", "Pos. Adjmt. Quantity", "Neg. Adjmt. Quantity", "Transfer Receipt Qty.";
+            IncludedFields = "Sales Quantity", "Sales Quantity (IC)", "Inventory Modification", "Purchase Quantity", "Pos. Adjmt. Quantity", "Neg. Adjmt. Quantity", "Transfer Receipt Qty.";
         }
         key(Key3; "Item No.", "Colour Code", "Location Code", "To Date")
         {
-            MaintainSiftIndex = false;
             SqlIndex = "Location Code", "Item No.", "Colour Code", "To Date";
-            SumIndexFields = "Sales Quantity", "Inventory Modification", "Purchase Quantity", "Pos. Adjmt. Quantity", "Neg. Adjmt. Quantity", "Transfer Receipt Qty.";
+            IncludedFields = "Sales Quantity", "Inventory Modification", "Purchase Quantity", "Pos. Adjmt. Quantity", "Neg. Adjmt. Quantity", "Transfer Receipt Qty.";
         }
         key(Key4; "Item Category Code", "Item No.", "Colour Code", Year, "Calendar Week", "To Date", "Is Branch")
         {
-            MaintainSiftIndex = false;
             SqlIndex = "Item No.", "Item Category Code", "Colour Code", Year, "Calendar Week", "To Date", "Is Branch";
-            SumIndexFields = "Sales Quantity", "Inventory Modification", "Purchase Quantity", "Pos. Adjmt. Quantity", "Neg. Adjmt. Quantity", "Transfer Receipt Qty.";
+            IncludedFields = "Sales Quantity", "Inventory Modification", "Purchase Quantity", "Pos. Adjmt. Quantity", "Neg. Adjmt. Quantity", "Transfer Receipt Qty.";
         }
         key(Key5; "Item Category Code", "Item No.", Year, "Calendar Week", "To Date", "Is Branch")
         {
-            MaintainSiftIndex = false;
             SqlIndex = "Item No.", "Item Category Code", Year, "Calendar Week", "To Date", "Is Branch";
-            SumIndexFields = "Sales Quantity", "Inventory Modification", "Purchase Quantity", "Pos. Adjmt. Quantity", "Neg. Adjmt. Quantity", "Transfer Receipt Qty.";
+            IncludedFields = "Sales Quantity", "Inventory Modification", "Purchase Quantity", "Pos. Adjmt. Quantity", "Neg. Adjmt. Quantity", "Transfer Receipt Qty.";
         }
         key(Key6; "Item Category Code", Year, "Calendar Week", "To Date", "Is Branch")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Sales Quantity", "Inventory Modification", "Purchase Quantity", "Pos. Adjmt. Quantity", "Neg. Adjmt. Quantity", "Transfer Receipt Qty.";
+            IncludedFields = "Sales Quantity", "Inventory Modification", "Purchase Quantity", "Pos. Adjmt. Quantity", "Neg. Adjmt. Quantity", "Transfer Receipt Qty.";
         }
         key(Key7; "Item No.", "Colour Code", "To Date")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Sales Quantity", "Inventory Modification", "Purchase Quantity", "Pos. Adjmt. Quantity", "Neg. Adjmt. Quantity", "Transfer Receipt Qty.";
+            IncludedFields = "Sales Quantity", "Inventory Modification", "Purchase Quantity", "Pos. Adjmt. Quantity", "Neg. Adjmt. Quantity", "Transfer Receipt Qty.";
         }
     }
 

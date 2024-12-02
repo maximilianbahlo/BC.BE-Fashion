@@ -172,18 +172,14 @@ table 5232717 "BET FN Picking Prpsl Ln Arch"
         key(Key1; "Document No.", "Line No.")
         {
             Clustered = true;
-            MaintainSiftIndex = false;
-            SumIndexFields = Quantity, "Source Quantity", "Outst. Qty. in Whse. Shipment", "Qty. not allocated";
         }
         key(Key2; "Item No.", "Variant Code", "Location Code", Finished)
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = Quantity;
+            IncludedFields = Quantity;
         }
         key(Key3; "Source No.", "Source Line No.", "Source Type", "Source Subtype")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = Quantity;
+            IncludedFields = Quantity;
         }
         key(Key4; "Document No.", "To Process", "Item No.")
         {

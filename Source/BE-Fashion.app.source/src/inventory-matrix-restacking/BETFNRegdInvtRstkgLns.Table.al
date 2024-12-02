@@ -243,11 +243,11 @@ table 5407804 "BET FN Regd Invt Rstkg Lns"
         }
         key(Key3; "Item No.", "Variant Code", "From Location")
         {
-            SumIndexFields = Quantity;
+            IncludedFields = Quantity;
         }
         key(Key4; "Item No.", "Variant Code", "To Location")
         {
-            SumIndexFields = Quantity;
+            IncludedFields = Quantity;
         }
         key(Key5; "Registration No.", "From Location", "To Location", "Item Category Code", "Vendor Item No.", "Vendor Item Form", Colour, "Size Run", Size)
         {
@@ -257,7 +257,7 @@ table 5407804 "BET FN Regd Invt Rstkg Lns"
         }
         key(Key7; Open, Positive, "Item No.", "Variant Code", "To Location", "Registration Date", "Registration No.")
         {
-            SumIndexFields = Quantity;
+            IncludedFields = Quantity;
         }
         key(Key8; "To Location", "From Location", "Item No.", "Variant Code", "Registration Date", "Registration No.")
         {

@@ -262,21 +262,17 @@ table 5079420 "BET FN Posted Advice Line"
         key(Key1; "Document No.", "Line No.")
         {
             Clustered = true;
-            MaintainSiftIndex = false;
-            SumIndexFields = "Quantity Received";
         }
         key(Key2; "Item No.", Colour, "Size Run", "Expected Receipt Date")
         {
         }
         key(Key3; "Item No.", "Variant Code", "Location Code", "Expected Receipt Date")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Quantity Received";
+            IncludedFields = "Quantity Received";
         }
         key(Key4; "Source No.", "Source Line No.")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Quantity Received";
+            IncludedFields = "Quantity Received";
         }
     }
 

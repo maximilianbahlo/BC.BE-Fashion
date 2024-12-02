@@ -729,11 +729,11 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         key(Key4; "Distribution No.", "Line Type", "Item No.", Colour, "Size Run", "Branch No.")
         {
-            SumIndexFields = Ranking;
+            IncludedFields = Ranking;
         }
         key(Key5; "Allocation Type", "Distribution No.", "Line Type", "Attached to")
         {
-            SumIndexFields = Ranking;
+            IncludedFields = Ranking;
         }
     }
 

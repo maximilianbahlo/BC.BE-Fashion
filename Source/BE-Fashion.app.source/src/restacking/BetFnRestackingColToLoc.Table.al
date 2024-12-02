@@ -288,7 +288,7 @@ table 5594119 "BET FN Restacking Col. To-Loc."
         }
         key(Key4; "To-Location Code")
         {
-            SumIndexFields = Inventory;
+            IncludedFields = Inventory;
         }
     }
 

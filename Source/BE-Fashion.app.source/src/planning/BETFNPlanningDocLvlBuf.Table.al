@@ -73,8 +73,6 @@ table 5138645 "BET FN Planning Doc Lvl Buf"
         key(Key1; "Planning Document No.", "Planning Document Level", "Index Code")
         {
             Clustered = true;
-            MaintainSiftIndex = false;
-            SumIndexFields = Weight;
         }
 #pragma warning restore AL0432
     }

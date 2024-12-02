@@ -194,21 +194,18 @@ table 5079416 "BET FN Package Line"
         key(Key1; "Document No.", "Line No.")
         {
             Clustered = true;
-            MaintainSiftIndex = false;
         }
         key(Key2; "Source Type", "Source Subtype", "Source No.", "Source Line No.")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = Quantity;
+            IncludedFields = Quantity;
         }
         key(Key3; "Shipment No.", "Shipment Line No.")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = Quantity;
+            IncludedFields = Quantity;
         }
         key(Key4; "Location Code", "Create at Date")
         {
-            SumIndexFields = Quantity;
+            IncludedFields = Quantity;
         }
     }
 

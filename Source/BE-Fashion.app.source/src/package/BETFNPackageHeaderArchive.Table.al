@@ -422,11 +422,11 @@ table 5079423 "BET FN Package Header Archive"
         }
         key(Key2; "Shipment No.")
         {
-            SumIndexFields = Weight;
+            IncludedFields = Weight;
         }
         key(Key3; "Posted Ship. No.")
         {
-            SumIndexFields = Weight;
+            IncludedFields = Weight;
         }
     }
 

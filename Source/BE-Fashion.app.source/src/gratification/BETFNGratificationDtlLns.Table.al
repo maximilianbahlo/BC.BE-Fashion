@@ -86,16 +86,13 @@ table 5079249 "BET FN Gratification Dtl Lns"
         }
         key(Key2; Status, "Item Ledger Entry No.", "Document No.")
         {
-            MaintainSiftIndex = false;
         }
         key(Key3; "Document No.", "Contact No.")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Sales (LCY)";
+            IncludedFields = "Sales (LCY)";
         }
         key(Key4; "Document No.", "Value Entry No.")
         {
-            MaintainSiftIndex = false;
         }
     }
 

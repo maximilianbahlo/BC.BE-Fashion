@@ -90,12 +90,10 @@ table 5079286 "BET FN Stock Shlf Prot Ent"
         key(Key1; "Document No.", "Line No.")
         {
             Clustered = true;
-            MaintainSiftIndex = false;
         }
         key(Key2; "Document No.", "Shelf/Bin No.", "Unknown Barcode")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = Quantity;
+            IncludedFields = Quantity;
         }
     }
 

@@ -1322,11 +1322,9 @@ table 5138649 "BET FN Planning View"
         key(Key1; "View Entry No.")
         {
             Clustered = true;
-            MaintainSiftIndex = false;
         }
         key(Key2; "Planning Document No.")
         {
-            MaintainSiftIndex = false;
         }
         key(Key3; "Planning Document No.", "Line Type")
         {
@@ -1336,21 +1334,17 @@ table 5138649 "BET FN Planning View"
         }
         key(Key5; "Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date)
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Plan Sales Amount", "Plan Sal. Am. incl. Discount", "Plan Sales Amount Net", "Plan Gross Profit", "Plan Sales Discount", "Plan Sales Init. Inv.", "Plan Sales Closing Inv.", "Plan Gross Sales Pr. Reduction", "Plan Sales Am. Purchase", "Plan Qty. Sale", "Plan Qty. Init. Inv.", "Plan Qty. Closing Inv.", "Plan Qty. Purchase", "Plan Cost of Sales", "Plan Cost Init. Inv.", "Plan Cost Closing Inv.", "Plan Cost Am. Purchase";
+            IncludedFields = "Plan Sales Amount", "Plan Sal. Am. incl. Discount", "Plan Sales Amount Net", "Plan Gross Profit", "Plan Sales Discount", "Plan Sales Init. Inv.", "Plan Sales Closing Inv.", "Plan Gross Sales Pr. Reduction", "Plan Sales Am. Purchase", "Plan Qty. Sale", "Plan Qty. Init. Inv.", "Plan Qty. Closing Inv.", "Plan Qty. Purchase", "Plan Cost of Sales", "Plan Cost Init. Inv.", "Plan Cost Closing Inv.", "Plan Cost Am. Purchase";
         }
         key(Key6; "Planning Document Level", "Planning Document No.", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date)
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Ref. Sales Amount", "Ref. Sal. Am. incl. Discount", "Ref. Sales Amount Net", "Ref. Gross Profit", "Ref. Sales Discount", "Ref. Sales Init. Inv.", "Ref. Sales Closing Inv.", "Ref. Gross Sales Pr. Reduction", "Ref. Sales Am. Purchase", "Ref. Qty. Sale", "Ref. Qty. Init. Inv.", "Ref. Qty. Closing Inv.", "Ref. Qty. Purchase", "Ref. Cost of Sales", "Ref. Cost Init. Inv.", "Ref. Cost Closing Inv.", "Ref. Cost Am. Purchase";
+            IncludedFields = "Ref. Sales Amount", "Ref. Sal. Am. incl. Discount", "Ref. Sales Amount Net", "Ref. Gross Profit", "Ref. Sales Discount", "Ref. Sales Init. Inv.", "Ref. Sales Closing Inv.", "Ref. Gross Sales Pr. Reduction", "Ref. Sales Am. Purchase", "Ref. Qty. Sale", "Ref. Qty. Init. Inv.", "Ref. Qty. Closing Inv.", "Ref. Qty. Purchase", "Ref. Cost of Sales", "Ref. Cost Init. Inv.", "Ref. Cost Closing Inv.", "Ref. Cost Am. Purchase";
         }
         key(Key7; "Planning Document No.", "Planning Document Level", "Timestamp Planning Values", Changed)
         {
-            MaintainSiftIndex = false;
         }
         key(Key8; "Planning Document No.", "Planning Document Level", "To Update (Plan)", Date, "Timestamp Planning Values")
         {
-            MaintainSiftIndex = false;
         }
     }
 

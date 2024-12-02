@@ -169,18 +169,18 @@ table 5407803 "BET FN Inventory Rstkg Lns"
         }
         key(Key2; "Item No.", "Variant Code", "From Location")
         {
-            SumIndexFields = Quantity;
+            IncludedFields = Quantity;
         }
         key(Key3; "Item No.", "Variant Code", "To Location")
         {
-            SumIndexFields = Quantity;
+            IncludedFields = Quantity;
         }
         key(Key4; "From Location", "To Location", "Item Category Code", "Vendor Item No.", "Vendor Item Form", Colour, "Size Run", Size)
         {
         }
         key(Key5; "User ID", "Item No.")
         {
-            SumIndexFields = Quantity;
+            IncludedFields = Quantity;
         }
         key(Key6; "User ID", "From Location")
         {

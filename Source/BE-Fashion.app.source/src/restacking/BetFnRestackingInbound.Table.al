@@ -309,11 +309,11 @@ table 5594117 "BET FN Restacking Inbound"
         }
         key(Key2; "From-Location Code", "Item No.", Colour)
         {
-            SumIndexFields = Quantity;
+            IncludedFields = Quantity;
         }
         key(Key3; "To-Location Code", "Item No.", Colour)
         {
-            SumIndexFields = Quantity;
+            IncludedFields = Quantity;
         }
         key(Key4; "Split Line No.")
         {

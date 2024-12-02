@@ -260,24 +260,19 @@ table 5079253 "BET FN Price Mgt Detail Line"
         key(Key1; "Document No.", "Line No.", "Entry No.")
         {
             Clustered = true;
-            SumIndexFields = "Expected Quantity", "Exp. Inventory Sales Value", "Exp. New Inventory Sales Value", "Exp. Reduction Amount", "Inventory Sales Value", Quantity, "New Inventory Sales Value", "Reduction Amount";
         }
         key(Key2; "Document No.", "Item No.", "Variant Code")
         {
-            MaintainSiftIndex = false;
         }
         key(Key3; "Item No.", "Variant Code", "Serial No.", "Lot No.")
         {
-            MaintainSiftIndex = false;
         }
         key(Key4; "Document No.", "Item No.", "Colour Code")
         {
-            MaintainSiftIndex = false;
         }
         key(Key5; "Document No.", "Item Category Code")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Expected Quantity", "Exp. Inventory Sales Value", "Exp. Reduction Amount", "Exp. New Inventory Sales Value", "Inventory Sales Value", Quantity, "New Inventory Sales Value", "Reduction Amount";
+            IncludedFields = "Expected Quantity", "Exp. Inventory Sales Value", "Exp. Reduction Amount", "Exp. New Inventory Sales Value", "Inventory Sales Value", Quantity, "New Inventory Sales Value", "Reduction Amount";
         }
     }
 

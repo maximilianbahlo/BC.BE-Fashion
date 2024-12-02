@@ -358,8 +358,6 @@ table 5079411 "BET FN Sales Order Statistic"
         key(Key1; "Entry No.")
         {
             Clustered = true;
-            MaintainSiftIndex = false;
-            SumIndexFields = Quantity, "Quantity Canceled", "Quantity Shipped", "Quantity Invoiced", "Quantity in Whs. Shipment", "Quantity Outst. Order", "Amount (LCY)", "Amount (LCY) Canceled", "Amount (LCY) Shipped", "Amount (LCY) Invoiced", "Amount (LCY)  in Whs. Shipm.", "Amount (LCY) Outst. Order";
         }
         key(Key2; "Document No.", "Sell-to Customer No.")
         {
@@ -384,7 +382,7 @@ table 5079411 "BET FN Sales Order Statistic"
         }
         key(Key9; "Agent No.", Brand, "Order Season", "Sell-to Customer No.", "Order Type (variable)")
         {
-            SumIndexFields = "Amount (LCY) Outst. Order";
+            IncludedFields = "Amount (LCY) Outst. Order";
         }
     }
 

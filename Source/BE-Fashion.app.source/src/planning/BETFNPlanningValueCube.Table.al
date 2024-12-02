@@ -344,62 +344,52 @@ table 5138650 "BET FN Planning Value Cube"
         key(Key1; "Entry No.")
         {
             Clustered = true;
-            MaintainSiftIndex = false;
         }
         key(Key2; "Planning Document No.", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date, "Time-Stamp")
         {
-            MaintainSiftIndex = false;
         }
         key(Key3; "Planning Document No.", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date)
         {
             SqlIndex = "Planning Document No.", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date;
-            SumIndexFields = "Plan Sales Amount", "Plan Sal. Am. Discount", "Plan Sales Init. Inv.", "Plan Gross Sales Pr. Reduction", "Plan Sales Am. Purchase", "Plan Qty. Sale";
+            IncludedFields = "Plan Sales Amount", "Plan Sal. Am. Discount", "Plan Sales Init. Inv.", "Plan Gross Sales Pr. Reduction", "Plan Sales Am. Purchase", "Plan Qty. Sale";
         }
         key(Key4; "Planning Document No.", "Index 2", "Index 1", "Index 3", "Index 4", "Index 5", "Index 6", Date)
         {
             SqlIndex = "Planning Document No.", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date;
-            SumIndexFields = "Plan Qty. Init. Inv.", "Plan Qty. Purchase", "Plan Cost of Sales", "Plan Cost Init. Inv.", "Plan Cost Am. Purchase", "Proj. Sales Closing Inv.", "Proj. Cost Closing Inv.", "Proj. Qty. Closing Inv.", "Proj. Sales Amount";
+            IncludedFields = "Plan Qty. Init. Inv.", "Plan Qty. Purchase", "Plan Cost of Sales", "Plan Cost Init. Inv.", "Plan Cost Am. Purchase", "Proj. Sales Closing Inv.", "Proj. Cost Closing Inv.", "Proj. Qty. Closing Inv.", "Proj. Sales Amount";
         }
         key(Key5; "Planning Document No.", "Time-Stamp")
         {
-            MaintainSiftIndex = false;
         }
         key(Key6; "Planning Document No.", Date, "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6")
         {
-            SumIndexFields = "Plan Target Cost Am. Purch.", "Plan Target Cost of Sales", "Plan Target Cost Closing Inv.", "Free Purchase Limit", "Plan Cost Closing Inv.", "Plan Target Sal. Am. Purch.";
+            IncludedFields = "Plan Target Cost Am. Purch.", "Plan Target Cost of Sales", "Plan Target Cost Closing Inv.", "Free Purchase Limit", "Plan Cost Closing Inv.", "Plan Target Sal. Am. Purch.";
         }
         key(Key7; "Planning Document No.", "Index 1", Date, "Index 2", "Index 3", "Index 4", "Index 5", "Index 6")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Plan Target Sales Amount", "Plan Target Sales Am. Net", "Plan Target Discount", "Plan Target Discount Net", "Plan Target G.S.P. Reduction", "Plan Target Qty. Purchase", "Plan Target Qty. Sale", "Plan Target Cost Init. Inv.";
+            IncludedFields = "Plan Target Sales Amount", "Plan Target Sales Am. Net", "Plan Target Discount", "Plan Target Discount Net", "Plan Target G.S.P. Reduction", "Plan Target Qty. Purchase", "Plan Target Qty. Sale", "Plan Target Cost Init. Inv.";
         }
         key(Key8; "Planning Document No.", "Index 2", Date, "Index 1", "Index 3", "Index 4", "Index 5", "Index 6")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Plan Target Sales Init. Inv.", "Plan Target Qty. Init. Inv.", "Plan Sales Closing Inv.", "Plan Qty. Closing Inv.";
+            IncludedFields = "Plan Target Sales Init. Inv.", "Plan Target Qty. Init. Inv.", "Plan Sales Closing Inv.", "Plan Qty. Closing Inv.";
         }
         key(Key9; "Planning Document No.", "Fixed", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date)
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Plan Sales Amount", "Plan Sales Init. Inv.", "Plan Sales Am. Purchase", "Plan Qty. Sale", "Plan Qty. Init. Inv.", "Plan Qty. Purchase";
+            IncludedFields = "Plan Sales Amount", "Plan Sales Init. Inv.", "Plan Sales Am. Purchase", "Plan Qty. Sale", "Plan Qty. Init. Inv.", "Plan Qty. Purchase";
         }
         key(Key10; "Planning Document No.", "Index 1", "Fixed", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date)
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Plan Sal. Am. Discount", "Plan Gross Sales Pr. Reduction", "Plan Cost Am. Purchase", "Plan Cost Init. Inv.", "Plan Cost of Sales";
+            IncludedFields = "Plan Sal. Am. Discount", "Plan Gross Sales Pr. Reduction", "Plan Cost Am. Purchase", "Plan Cost Init. Inv.", "Plan Cost of Sales";
         }
         key(Key11; "Planning Document No.", "Fixed", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date, "Time-Stamp")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Plan Purch. Limit 1", "Plan Purch. Limit 2", "Plan Purch. Limit 3", "Plan Purch. Limit 4", "Plan Purch. Limit 5";
+            IncludedFields = "Plan Purch. Limit 1", "Plan Purch. Limit 2", "Plan Purch. Limit 3", "Plan Purch. Limit 4", "Plan Purch. Limit 5";
         }
         key(Key12; "Planning Document No.", "Line Type", Date)
         {
-            MaintainSiftIndex = false;
         }
         key(Key13; "Planning Document No.")
         {
-            MaintainSiftIndex = false;
         }
     }
 

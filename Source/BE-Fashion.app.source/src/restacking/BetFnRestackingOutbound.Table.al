@@ -367,11 +367,10 @@ table 5594114 "BET FN Restacking Outbound"
         }
         key(Key4; "From-Location Code")
         {
-            SumIndexFields = "Qty. to distribute", "Outbound Qty. (calc.)", Inventory;
+            IncludedFields = "Qty. to distribute", "Outbound Qty. (calc.)", Inventory;
         }
         key(Key5; "Document No.", "Sales Rate Colour From-Loc.")
         {
-            MaintainSiftIndex = false;
         }
         key(Key6; "Document No.", "From-Location Code", "Item No.", Colour, "Variant Code")
         {

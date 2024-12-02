@@ -41,8 +41,6 @@ table 5407523 "BET FN Item Variant Stats Buf"
         key(Key1; "Item No.", "Variant Code", "Location Code")
         {
             Clustered = true;
-            MaintainSiftIndex = false;
-            SumIndexFields = "Temp. Quantity";
         }
     }
 

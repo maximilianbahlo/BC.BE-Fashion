@@ -265,8 +265,6 @@ table 5138670 "BET FN Calcu BOM"
         key(Key1; "No.", "Line No.")
         {
             Clustered = true;
-            MaintainSiftIndex = false;
-            SumIndexFields = "Amount (LCY) 1", "Amount (LCY) 2", "Amount (LCY) 3", "Amount (LCY) 4", "Amount (LCY) 5";
         }
     }
 

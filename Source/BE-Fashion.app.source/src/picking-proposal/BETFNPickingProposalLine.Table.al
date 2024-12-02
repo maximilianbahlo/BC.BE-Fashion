@@ -347,18 +347,14 @@ table 5232715 "BET FN Picking Proposal Line"
         key(Key1; "Document No.", "Line No.")
         {
             Clustered = true;
-            MaintainSiftIndex = false;
-            SumIndexFields = Quantity, "Source Quantity", "Outst. Qty. in Whse. Shipment", "Qty. not allocated";
         }
         key(Key2; "Item No.", "Variant Code", "Location Code", Finished, "To Delete")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = Quantity;
+            IncludedFields = Quantity;
         }
         key(Key3; "Source No.", "Source Line No.", "Source Type", "Source Subtype")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = Quantity;
+            IncludedFields = Quantity;
         }
         key(Key4; "Document No.", "To Process", "Item No.")
         {
@@ -371,8 +367,15 @@ table 5232715 "BET FN Picking Proposal Line"
         }
         key(Key7; "Document No.", "Amount (LCY)", "Source Document", "Source No.", "Sell-to Customer No.", "To Delete")
         {
-            MaintainSiftIndex = false;
+            Enabled = false;
             SumIndexFields = Quantity, "Amount (LCY)", "Qty. not allocated", "Amount (LCY) not allocated";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#32766 Pending removal - key will be removed in the future. Use key "Key8" instead.';
+            ObsoleteTag = '25.1';
+        }
+        key(Key8; "Document No.", "Source Document", "Source No.", "Sell-to Customer No.", "To Delete")
+        {
+            IncludedFields = Quantity, "Amount (LCY)", "Qty. not allocated", "Amount (LCY) not allocated";
         }
     }
 

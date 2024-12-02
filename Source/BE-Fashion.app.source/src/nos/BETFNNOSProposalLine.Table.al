@@ -877,7 +877,7 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         key(Key5; "Document No.", "Line Type")
         {
-            SumIndexFields = "Total Quantity", "Unit Cost Amount", "Whole Sales Amount", "Gross Sales Amount";
+            IncludedFields = "Total Quantity", "Unit Cost Amount", "Whole Sales Amount", "Gross Sales Amount";
         }
     }
 

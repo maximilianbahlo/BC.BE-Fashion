@@ -697,11 +697,10 @@ table 5079331 "BET FN Sales Line Matrix"
         key(Key1; "Document Class", "Document Type", "Document No.", "Item Category Code", "Item No.", "Assigned Order Line No.", "Entry No.")
         {
             Clustered = true;
-            SumIndexFields = Number, Total, Amount;
         }
         key(Key2; "Document Class", "Document Type", "Document No.", "Item No.", "Line Type", Colour)
         {
-            SumIndexFields = Number, Total, Amount;
+            IncludedFields = Number, Total, Amount;
         }
         key(Key3; "Entry No.")
         {

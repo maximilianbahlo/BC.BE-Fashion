@@ -458,11 +458,10 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         key(Key1; "Activity Type", "No.", "Line No.")
         {
             Clustered = true;
-            MaintainSiftIndex = false;
         }
         key(Key2; "No.", "Item No.", "Variant Code", "Location Code", "Bin Code")
         {
-            SumIndexFields = "Qty. Outstanding";
+            IncludedFields = "Qty. Outstanding";
         }
     }
 

@@ -101,17 +101,14 @@ table 5079244 "BET FN Gratification Entry"
         }
         key(Key2; "Item Ledger Entry No.")
         {
-            MaintainSiftIndex = false;
         }
         key(Key3; "Contact No.", "Item Ledger Entry Posting Date")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Gratification Amount (Exp.)", "Gratification Amount (Actual)";
+            IncludedFields = "Gratification Amount (Exp.)", "Gratification Amount (Actual)";
         }
         key(Key4; "Document No.", "Contact No.")
         {
-            MaintainSiftIndex = false;
-            SumIndexFields = "Gratification Amount (Exp.)";
+            IncludedFields = "Gratification Amount (Exp.)";
         }
     }
 

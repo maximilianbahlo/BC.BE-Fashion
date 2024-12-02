@@ -914,11 +914,10 @@ table 5079330 "BET FN Purchase Line Matrix"
         key(Key1; "Document Class", "Document Type", "Document No.", "Item Category Code", "Item No.", "Assigned Order Line No.", "Entry No.")
         {
             Clustered = true;
-            SumIndexFields = Number, "Total Qty.", Amount;
         }
         key(Key2; "Document Class", "Document Type", "Document No.", "Item No.", "Line Type", Colour)
         {
-            SumIndexFields = Number, "Total Qty.", Amount;
+            IncludedFields = Number, "Total Qty.", Amount;
         }
         key(Key3; "Entry No.")
         {

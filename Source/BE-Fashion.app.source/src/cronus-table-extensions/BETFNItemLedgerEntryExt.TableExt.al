@@ -255,8 +255,7 @@ tableextension 5407863 "BET FN Item Ledger Entry Ext" extends "Item Ledger Entry
 
         key("BET FN Key22"; "Source Type", "Source No.", "Entry Type", "Item No.", "Variant Code", "Posting Date", Positive)
         {
-            MaintainSqlIndex = false;
-            SumIndexFields = Quantity;
+            IncludedFields = Quantity;
         }
         key("BET FN Key23"; "Item No.", "Variant Code")
         {

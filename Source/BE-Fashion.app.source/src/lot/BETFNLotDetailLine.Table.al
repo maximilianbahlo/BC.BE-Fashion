@@ -103,15 +103,12 @@ table 5079210 "BET FN Lot Detail Line"
         key(Key1; "Item No.", "Lot Code", "Variant Code")
         {
             Clustered = true;
-            SumIndexFields = Quantity;
         }
         key(Key2; "Item No.", Colour, "Size Run", "Size Sequence", Size)
         {
-            MaintainSiftIndex = false;
         }
         key(Key3; "Item No.", "Lot Variant Code")
         {
-            MaintainSiftIndex = false;
         }
     }
 

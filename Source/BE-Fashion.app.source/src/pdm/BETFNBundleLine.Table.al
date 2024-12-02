@@ -693,11 +693,10 @@ table 5138700 "BET FN Bundle Line"
         key(Key1; "Bundle No.", "Item No.", "Line No.")
         {
             Clustered = true;
-            SumIndexFields = "Packing Units", "Qty. per Lot Colour", "Amount per Lot Colour";
         }
         key(Key2; "Bundle No.", "Item No.", "Line Type", Colour)
         {
-            SumIndexFields = "Packing Units", "Qty. per Lot Colour", "Amount per Lot Colour", "Total Quantity (Colour,Base)", "Sales Amount (Colour,Base)";
+            IncludedFields = "Packing Units", "Qty. per Lot Colour", "Amount per Lot Colour", "Total Quantity (Colour,Base)", "Sales Amount (Colour,Base)";
         }
     }
 

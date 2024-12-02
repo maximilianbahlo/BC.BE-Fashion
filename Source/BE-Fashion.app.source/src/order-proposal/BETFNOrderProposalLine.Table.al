@@ -289,7 +289,6 @@ table 5232711 "BET FN Order Proposal Line"
         key(Key1; "Order Proposal No.", "Line No.")
         {
             Clustered = true;
-            SumIndexFields = "Replenishment Qty.";
         }
         key(Key2; "Item No.", Colour, "Size Run", "Size Sequence", "Location Code")
         {

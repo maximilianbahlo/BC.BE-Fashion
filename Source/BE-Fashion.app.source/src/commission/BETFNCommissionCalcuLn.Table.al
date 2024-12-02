@@ -599,7 +599,7 @@ table 5079328 "BET FN Commission Calcu Ln"
         }
         key(Key3; "Document No.", Indentation)
         {
-            SumIndexFields = "Commission (Agent)";
+            IncludedFields = "Commission (Agent)";
         }
     }
 

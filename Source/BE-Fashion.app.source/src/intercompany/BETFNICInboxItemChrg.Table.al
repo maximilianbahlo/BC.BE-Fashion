@@ -123,11 +123,9 @@ table 5079303 "BET FN IC Inbox Item Chrg"
         key(Key1; Type, "Document Type", "Document No.", "Document Line No.", "Line No.")
         {
             Clustered = true;
-            SumIndexFields = "Qty. to Assign", "Qty. Assigned", "Amount to Assign";
         }
         key(Key2; "IC Transaction No.", Type, Handled)
         {
-            MaintainSiftIndex = false;
         }
     }
 

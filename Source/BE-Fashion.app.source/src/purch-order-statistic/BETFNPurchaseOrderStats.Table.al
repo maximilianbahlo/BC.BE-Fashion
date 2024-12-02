@@ -288,8 +288,6 @@ table 5079410 "BET FN Purchase Order Stats"
         key(Key1; "Entry No.")
         {
             Clustered = true;
-            MaintainSiftIndex = false;
-            SumIndexFields = Quantity, "Quantity Canceled", "Quantity Shipped", "Quantity Invoiced", "Quantity in Whs. Receipt", "Quantity Outst. Order", "Amount (LCY)", "Amount (LCY) Canceled", "Amount (LCY) Shipped", "Amount (LCY) Invoiced", "Amount (LCY) in Whs. Receipt", "Amount (LCY) Outst. Order", "Quantity received";
         }
         key(Key2; "Document No.", "Buy-from Vendor No.")
         {
