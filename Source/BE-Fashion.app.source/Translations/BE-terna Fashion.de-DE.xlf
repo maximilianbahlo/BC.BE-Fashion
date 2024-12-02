@@ -275517,6 +275517,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Pstd Phys Invt Ord Ext - Action BET FN Physical Inventory Recording Fashion - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3714441665 - Action 1220474804 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 823350980">
+          <source>Calculate Inventory Deviances</source>
+          <target state="translated">Berechnet die Inventurdifferenzen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Pstd Phys Invt Ord Ext - Action BET FN CalcInventoryDeviances - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3714441665 - Action 1220474804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 823350980">
+          <source>Calculate Inventory Deviances</source>
+          <target state="translated">Berechne Inventurdifferenzen</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Pstd Phys Invt Ord Ext - Action BET FN CalcInventoryDeviances - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1736177278 - Action 3435919400 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 4223244805">
           <source>Print Posted Phys. Invt. Recording.</source>
           <target state="translated">Geb. Inventurerfassung drucken.</target>

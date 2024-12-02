@@ -43,12 +43,6 @@ query 5407544 "BET FN Phys Post Invt Dev Loop"
             column(Size; "BET FN Size")
             {
             }
-            column(DivisionCode; "BET FN Division")
-            {
-            }
-            column(MainWaregroupCode; "BET FN Main Waregroup")
-            {
-            }
             column(Description; Description)
             {
             }
@@ -72,28 +66,34 @@ query 5407544 "BET FN Phys Post Invt Dev Loop"
                 column(LocationName; Name)
                 {
                 }
-                dataitem(Division; "BET FN Division")
+                dataitem(Item_Category; "Item Category")
                 {
-                    DataItemLink = Code = Phys_Inventory_Order_Line."BET FN Division";
-                    column(DivisionDescription; Description)
+                    DataItemLink = Code = Phys_Inventory_Order_Line."BET FN Item Category Code";
+                    column(ItemCatDescription; Description)
                     {
                     }
-                    dataitem(Main_Waregroup; "BET FN Main Waregroup")
+                    column(DivisionCode; "BET FN Division")
                     {
-                        DataItemLink = Code = Phys_Inventory_Order_Line."BET FN Main Waregroup";
-                        column(MainWGDescription; Description)
+                    }
+                    column(MainWaregroupCode; "BET FN Main Waregroup")
+                    {
+                    }
+                    dataitem(Colours_Assigned; "BET FN Colours Assigned")
+                    {
+                        DataItemLink = "Item No." = Phys_Inventory_Order_Line."Item No.", "Colour Code" = Phys_Inventory_Order_Line."BET FN Colour";
+                        column(ColourDescription; "Colour Description")
                         {
                         }
-                        dataitem(Item_Category; "Item Category")
+                        dataitem(Division; "BET FN Division")
                         {
-                            DataItemLink = Code = Phys_Inventory_Order_Line."BET FN Item Category Code";
-                            column(ItemCatDescription; Description)
+                            DataItemLink = Code = Item_Category."BET FN Division";
+                            column(DivisionDescription; Description)
                             {
                             }
-                            dataitem(Colours_Assigned; "BET FN Colours Assigned")
+                            dataitem(Main_Waregroup; "BET FN Main Waregroup")
                             {
-                                DataItemLink = "Item No." = Phys_Inventory_Order_Line."Item No.", "Colour Code" = Phys_Inventory_Order_Line."BET FN Colour";
-                                column(ColourDescription; "Colour Description")
+                                DataItemLink = Code = Item_Category."BET FN Main Waregroup";
+                                column(MainWGDescription; Description)
                                 {
                                 }
                             }
@@ -104,4 +104,3 @@ query 5407544 "BET FN Phys Post Invt Dev Loop"
         }
     }
 }
-

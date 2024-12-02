@@ -29,6 +29,29 @@ pageextension 5407733 "BET FN Pstd Phys Invt Ord Ext" extends "Posted Phys. Invt
                 end;
             }
         }
+        addafter(Statistics)
+        {
+            action("BET FN CalcInventoryDeviances")
+            {
+                ApplicationArea = All;
+                Caption = 'Calculate Inventory Deviances';
+                ToolTip = 'Calculate Inventory Deviances';
+                Image = Calculate;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedOnly = true;
+
+                trigger OnAction()
+                var
+                    PhysInvtOrderHdr_LT: Record "Phys. Invt. Order Header";
+                    TempPhysInventoryDeviances_LP: Page "BET FN Physical Inventory Devs";
+                begin
+                    Clear(TempPhysInventoryDeviances_LP);
+                    TempPhysInventoryDeviances_LP.SetSourceTypeAndDocFast(PhysInvtOrderHdr_LT, Rec, 2);
+                    TempPhysInventoryDeviances_LP.Run();
+                end;
+            }
+        }
     }
 
     trigger OnOpenPage()
