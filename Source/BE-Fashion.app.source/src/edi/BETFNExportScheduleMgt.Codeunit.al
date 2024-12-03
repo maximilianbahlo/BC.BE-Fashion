@@ -76,6 +76,7 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
             TempEDIExportHeader_LTT.SetRange("Location Code", CalcSLSRPTExportEntryList_LQ.LocationCode);
             TempEDIExportHeader_LTT.SetRange("Posting Date From", CalcSLSRPTExportEntryList_LQ.PostingDate);
             TempEDIExportHeader_LTT.SetRange("Posting Date To", CalcSLSRPTExportEntryList_LQ.PostingDate);
+            OnProcessOutSlsrptBeforeTempExpHdrFindFirst(ExportSchedule_PT, TempEDIExportHeader_LTT, CalcSLSRPTExportEntryList_LQ);
             if not TempEDIExportHeader_LTT.FindFirst() then begin
                 EDIExportHeader_LT.Init();
                 EDIExportHeader_LT."No." := '';
@@ -95,6 +96,8 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
                 TempEDIExportHeader_LTT.Insert();
 
             end;
+
+            OnProcessOutSlsrptOnAfterTempExpHdrFindFirst(ExportSchedule_PT, TempEDIExportHeader_LTT, CalcSLSRPTExportEntryList_LQ);
 
         end;
 
@@ -472,6 +475,16 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertEDIExportLineForSlsRpt(BETFNEDIExportEntry: Record "BET FN EDI Export Entry"; var BETFNEDIExportLine: Record "BET FN EDI Export Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnProcessOutSlsrptBeforeTempExpHdrFindFirst(BETFNExportSchedule: Record "BET FN Export Schedule"; var TempEDIExportHeader: Record "BET FN EDI Export Header" temporary; BETFNCalcSLSRPTExpEntLt: Query "BET FN Calc SLSRPT Expt Ent Lt")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnProcessOutSlsrptOnAfterTempExpHdrFindFirst(ExportSchedule: Record "BET FN Export Schedule"; var TempEDIExportHeader: Record "BET FN EDI Export Header" temporary; BETFNCalcSLSRPTExptEntLt: Query "BET FN Calc SLSRPT Expt Ent Lt")
     begin
     end;
 }
