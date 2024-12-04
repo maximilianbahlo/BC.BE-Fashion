@@ -254,6 +254,7 @@ codeunit 5079298 "BET FN Item Request Process"
         TempLocationBuffer: Record Location temporary;
         Counter: Integer;
         TransferOrderCreatedMsg: Label '%1 Transfer orders created.', Comment = '%1: No. of transfer orders';
+        IsHandled: Boolean;
     begin
         BETFNItemRequestLine.Reset();
         BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
@@ -270,15 +271,19 @@ codeunit 5079298 "BET FN Item Request Process"
         TempLocationBuffer.Reset();
         if TempLocationBuffer.FindSet() then
             repeat
-                BETFNItemRequestLine.Reset();
-                BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
-                BETFNItemRequestLine.SetRange("Transfer-from Code", TempLocationBuffer.Code);
-                BETFNItemRequestLine.SetRange(Canceled, false);
-                BETFNItemRequestLine.CalcFields("Quantity In Transfer Orders");
-                BETFNItemRequestLine.SetFilter("Quantity In Transfer Orders", '<>%1', BETFNItemRequestLine.Quantity);
-                BETFNItemRequestLine.SetFilter("Outstanding Quantity", '>0');
-                CreateTransferOrder(BETFNItemRequestHeader, BETFNItemRequestLine, false);
-                Counter := Counter + 1;
+                IsHandled := false;
+                OnBeforeCreateTransferOder(TempLocationBuffer, BETFNItemRequestHeader, Counter, IsHandled);
+                if not IsHandled then begin
+                    BETFNItemRequestLine.Reset();
+                    BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
+                    BETFNItemRequestLine.SetRange("Transfer-from Code", TempLocationBuffer.Code);
+                    BETFNItemRequestLine.SetRange(Canceled, false);
+                    BETFNItemRequestLine.CalcFields("Quantity In Transfer Orders");
+                    BETFNItemRequestLine.SetFilter("Quantity In Transfer Orders", '<>%1', BETFNItemRequestLine.Quantity);
+                    BETFNItemRequestLine.SetFilter("Outstanding Quantity", '>0');
+                    CreateTransferOrder(BETFNItemRequestHeader, BETFNItemRequestLine, false);
+                    Counter := Counter + 1;
+                end;
             until TempLocationBuffer.Next() = 0;
 
         ShowNotification(StrSubstNo(TransferOrderCreatedMsg, Counter));
@@ -327,6 +332,11 @@ codeunit 5079298 "BET FN Item Request Process"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeUpdateItemRequestOnTransferReceipt(var TransferLine: Record "Transfer Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateTransferOder(var Location: Record Location; var BETFNItemRequestHeader: Record "BET FN Item Request Header"; var Counter: Integer; var IsHandled: Boolean)
     begin
     end;
 }
