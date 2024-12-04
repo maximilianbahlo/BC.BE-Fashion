@@ -15,7 +15,9 @@ page 5407691 "BET FN MDE Whse Pick per Bin"
     {
         area(Content)
         {
+#pragma warning disable AW0008
             repeater(Group)
+#pragma warning restore AW0008
             {
                 field("Item No."; Rec."Item No.")
                 {

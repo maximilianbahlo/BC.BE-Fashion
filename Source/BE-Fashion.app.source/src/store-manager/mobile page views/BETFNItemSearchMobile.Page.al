@@ -331,7 +331,9 @@ page 5407555 "BET FN Item Search Mobile"
                 }
 
             }
+#pragma warning disable AW0008
             repeater(Control5079223)
+#pragma warning restore AW0008
             {
                 Editable = false;
                 ShowCaption = false;

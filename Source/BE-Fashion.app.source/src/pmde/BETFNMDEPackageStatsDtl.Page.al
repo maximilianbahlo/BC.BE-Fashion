@@ -16,7 +16,9 @@ page 5407695 "BET FN MDE Package Stats Dtl"
     {
         area(Content)
         {
+#pragma warning disable AW0008
             repeater(Control1117300001)
+#pragma warning restore AW0008
             {
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
