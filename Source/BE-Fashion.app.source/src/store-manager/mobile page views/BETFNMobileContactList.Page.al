@@ -89,7 +89,9 @@ page 5407563 "BET FN Mobile Contact List"
                     Visible = false;
                     ToolTip = 'Specifies the contact''s fax number.';
                 }
+#pragma warning disable AL0432
                 field("Home Page"; Rec."Home Page")
+#pragma warning restore AL0432
                 {
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the contact''s web site.';

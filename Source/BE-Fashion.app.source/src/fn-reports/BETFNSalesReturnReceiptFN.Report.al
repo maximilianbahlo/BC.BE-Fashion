@@ -82,7 +82,9 @@ report 5079231 "BET FN Sales Return Receipt FN"
                     column(CompanyInfoVATRegNo; CompanyInfo."VAT Registration No.")
                     {
                     }
+#pragma warning disable AL0432
                     column(CompanyInfoHomePage; CompanyInfo."Home Page")
+#pragma warning restore AL0432
                     {
                     }
                     column(CompanyInfoEmail; CompanyInfo."E-Mail")

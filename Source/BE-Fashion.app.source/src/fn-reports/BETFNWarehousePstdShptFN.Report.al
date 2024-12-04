@@ -138,7 +138,9 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
                 column(HomePage_CompanyInformationCaption; HomepageLbl)
                 {
                 }
+#pragma warning disable AL0432
                 column(HomePage_CompanyInformation; CompanyInformation_GT."Home Page")
+#pragma warning restore AL0432
                 {
                 }
                 column(EMail_CompanyInformationCaption; EmailLbl)

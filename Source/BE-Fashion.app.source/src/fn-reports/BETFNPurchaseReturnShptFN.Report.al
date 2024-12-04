@@ -57,7 +57,9 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                     column(CompanyInfoPhoneNo; CompanyInfo."Phone No.")
                     {
                     }
+#pragma warning disable AL0432
                     column(CompanyInfoHomePage; CompanyInfo."Home Page")
+#pragma warning restore AL0432
                     {
                     }
                     column(CompanyInfoEMail; CompanyInfo."E-Mail")

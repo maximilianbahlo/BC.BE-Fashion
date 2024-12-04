@@ -154,7 +154,9 @@ page 5407562 "BET FN Mobile Contact Card"
                         Visible = false;
                         ToolTip = 'Specifies the contact''s fax number.';
                     }
+#pragma warning disable AL0432
                     field("Home Page"; Rec."Home Page")
+#pragma warning restore AL0432
                     {
                         ApplicationArea = Basic, Suite;
                         Visible = false;
