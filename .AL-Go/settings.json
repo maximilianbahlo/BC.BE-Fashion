@@ -8,11 +8,15 @@
   ],
   "bcpTestFolders": [],
   "enableAppSourceCop": true,
-  "enableCodeCop": false,
-  "enableUICop": false,
+  "enableCodeCop": true,
+  "enableUICop": true,
   "appSourceCopMandatoryAffixes": [
     "BET FN",
     "BETFN"
+  ],
+  "vsixFile": "latest",
+  "customCodeCops": [
+    "https://github.com/StefanMaron/BusinessCentral.LinterCop/releases/latest/download/BusinessCentral.LinterCop.dll"
   ],
   "repoVersion": "25.1",
   "artifact": "bcartifacts/sandbox/25.1/de/latest"
