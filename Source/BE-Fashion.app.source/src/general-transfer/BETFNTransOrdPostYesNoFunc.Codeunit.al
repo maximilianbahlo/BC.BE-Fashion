@@ -19,8 +19,11 @@ codeunit 5138678 "BET FN TransOrd PostYesNo Func"
         ShipReceiveWithoutTransitLbl: Label '&Ship,&Receive,&Without Transit';
         Selection_L: Option " ",Shipment,Receipt;
     begin
+        OnBeforeTransferOrderPostYesNo(IsHandled_P, TransHeader_PT);
+        if IsHandled_P then
+            exit;
 
-        IsHandled_P := true;    // must be done here, otherwise the exit after the cancel would cause a second question in the base app
+IsHandled_P := true;    // must be done here, otherwise the exit after the cancel would cause a second question in the base app
 
         // [scancheck] Check if scan header exists   
         BETFNScanCheckMgt.ExistsScanDocumentPostAbout(TransHeader_PT."No.", true);
@@ -92,6 +95,11 @@ codeunit 5138678 "BET FN TransOrd PostYesNo Func"
     [Obsolete('#33510 - not in use - will be removed in the future', '24.4')]
     [IntegrationEvent(false, false)]
     local procedure OnAfterPost(var TransHeader: Record "Transfer Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeTransferOrderPostYesNo(var IsHandled: Boolean; var TransferHeader: Record "Transfer Header")
     begin
     end;
 }

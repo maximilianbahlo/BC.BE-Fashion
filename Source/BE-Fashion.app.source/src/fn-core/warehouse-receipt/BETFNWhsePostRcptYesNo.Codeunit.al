@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
 {
-
-
     var
         IsAutomaticPosting_G: Boolean;
 
@@ -22,11 +20,16 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
         WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt Ex";
         ConfirmManagement: Codeunit "Confirm Management";
         CreateInvoice_L: Boolean;
+        Receive_L, IsHandled : Boolean;
         Selection_L: Integer;
         LostVendorInvNoQst: Label 'Vendor Invoice No. will be lost if you post the Warehouse Receipt without creating an invoice. Do you want to continue anyway?';
         PostReceiptQst: Label 'Do you want to post the receipt?';
         ReceiveReceiveAndCreateInvoiceLbl: Label '&Receive,Receive &and Create Invoice';
     begin
+        OnBeforeWhsePostReceiptYesNo(IsHandled, WhseReceiptLine_PT, HideDialog_P, IsPosted_P);
+        if IsHandled then
+            exit;
+
         IsPosted_P := true;
 
         if WhseReceiptLine_PT.Find() then
@@ -83,5 +86,11 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
     local procedure OnWhsePostRcptYesNoBeforeCallWhsePostReceipt(WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex")
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeWhsePostReceiptYesNo(var IsHandled: Boolean; var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var HideDialog: Boolean; var IsPosted: Boolean)
+    begin
+    end;
 }
+
 
