@@ -12,6 +12,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         LibraryPriceCalculation: Codeunit "BET FN Lib. Price Calc.";
         LibraryRandom: Codeunit "BET FN Lib. Random";
         LibraryUtility: Codeunit "BET FN Lib. Utility";
+        PictureNameLbl: Label '%1_%2_%3.txt', Locked = true;
 
 
     /// <summary>
@@ -364,9 +365,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         TempBlob.CreateOutStream(PictureOutStream);
         Base64Convert.FromBase64(PicText, PictureOutStream);
         TempBlob.CreateInStream(PictureInStream);
-#pragma warning disable AA0217
-        PictureName := StrSubstNo('%1_%2_%3.txt', Item."No.", Item.Description, Index);
-#pragma warning restore AA0217
+        PictureName := StrSubstNo(PictureNameLbl, Item."No.", Item.Description, Index);
         Item.Picture.ImportStream(PictureInStream, PictureName);
         Item.Modify();
     end;
@@ -589,9 +588,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
         TempBlob.CreateOutStream(PictureOutStream);
         Base64Convert.FromBase64(PicText, PictureOutStream);
         TempBlob.CreateInStream(PictureInStream);
-#pragma warning disable AA0217
-        PictureName := StrSubstNo('%1_%2_%3.txt', BETFNBrand.Code, BETFNBrand.Description, Index);
-#pragma warning restore AA0217
+        PictureName := StrSubstNo(PictureNameLbl, BETFNBrand.Code, BETFNBrand.Description, Index);
         BETFNBrand.Picture2.ImportStream(PictureInStream, PictureName);
         BETFNBrand.Modify();
     end;

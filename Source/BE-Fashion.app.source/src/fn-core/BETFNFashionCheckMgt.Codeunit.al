@@ -527,6 +527,7 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
     /// FindDependenciesPerName.
     /// </summary>
     /// <param name="FieldRefToFindWith_P">FieldRef.</param>
+    [Obsolete('Not used', '25.1')]
     procedure FindDependenciesPerName(FieldRefToFindWith_P: FieldRef)
     var
         TempObject_LT: Record AllObjWithCaption temporary;
@@ -546,8 +547,10 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         if FieldSearch_LT.FindSet() then
             repeat
                 RecRefSearch_L.Open(FieldSearch_LT.TableNo);
+#pragma warning disable AA0217
                 ViewText_L := CopyStr(StrSubstNo('SORTING(%1) WHERE(%2=%3)', RecRefSearch_L.CurrentKey(), FieldRefToFindWith_P.Caption(),
                   FieldRefToFindWith_P.Value()), 1, MaxStrLen(ViewText_L));
+#pragma warning restore AA0217
                 if RecRefSearch_L.FindFirst() then begin
                     TempObject_LT.Init();
                     TempObject_LT."Object Type" := TempObject_LT."Object Type"::Table;

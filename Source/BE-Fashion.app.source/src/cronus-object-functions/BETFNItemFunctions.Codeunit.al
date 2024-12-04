@@ -892,6 +892,7 @@ codeunit 5079410 "BET FN Item Functions"
     begin
     end;
 
+    [Obsolete('Not used anymore', '25.1')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckValidateFDim_FN(ItemNo_P: Code[20]; var IsHandled: Boolean)
     begin

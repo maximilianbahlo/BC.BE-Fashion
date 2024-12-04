@@ -73,7 +73,6 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
             ReqLine_PT."BET FN Size Run" := EANCard_LT."Size Run";
             ReqLine_PT."BET FN Size" := EANCard_LT.Size;
             ReqLine_PT.Validate(ReqLine_PT."BET FN Size");
-            ReqLine_PT."Unit Cost" := EANCard_LT."Unit Cost (LCY)";
             ReqLine_PT."BET FN Identification Nos Type" := ReqLine_PT."BET FN Identification Nos Type"::EAN;
         end;
     end;

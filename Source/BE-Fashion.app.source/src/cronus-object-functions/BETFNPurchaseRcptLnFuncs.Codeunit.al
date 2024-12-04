@@ -48,6 +48,7 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
                 if not PurchaseLine_LT.IsEmpty() then
                     exit(true);
             end else begin
+                LastDocNo_L := '';
                 PostedWhseRcptLine_LT.SetRange("Posted Source No.");
                 PostedWhseRcptLine_LT.Find('-');
                 repeat

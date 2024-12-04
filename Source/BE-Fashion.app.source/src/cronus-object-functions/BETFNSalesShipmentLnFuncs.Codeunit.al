@@ -35,6 +35,7 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
                 if not SalesLine_LT.IsEmpty() then
                     exit(true);
             end else begin
+                LastDocNo_L := '';
                 PostedWhseShpmtLine_LT.SetRange("Posted Source No.");
                 PostedWhseShpmtLine_LT.Find('-');
                 repeat

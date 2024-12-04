@@ -36,7 +36,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     /// SetSupressCommitSalesPost.
     /// </summary>
     /// <param name="SalesPost">VAR Codeunit "Sales-Post".</param>   
-    [Obsolete('This is now done automatically by an event subcriber of C80. The procedure will be removed. ','24.5')]
+    [Obsolete('This is now done automatically by an event subcriber of C80. The procedure will be removed. ', '24.5')]
     procedure SetSupressCommitSalesPost(var SalesPost: Codeunit "Sales-Post")
     begin
         SalesPost.SetSuppressCommit(true);
@@ -274,6 +274,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
             TempPrepmtSalesLine.Init();
             TempPrepmtSalesLine."Document Type" := SalesHeader."Document Type";
             TempPrepmtSalesLine."Document No." := SalesHeader."No.";
+            NextLineNo := 10000;
             TempPrepmtSalesLine."Line No." := NextLineNo;
             NextLineNo := NextLineNo + 10000;
             TempPrepmtSalesLine."System-Created Entry" := true;

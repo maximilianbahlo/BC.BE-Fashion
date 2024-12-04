@@ -463,8 +463,10 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         PurchRcptLine_PT."BET FN Currency Code Normal" := PurchRcptHeader."Currency Code";
 
         if not BETFNFeatureKeyMgt.IsCronusOverReceiptHandlingEnabled() then begin
+#pragma warning disable AL0432
             PurchRcptLine_PT."BET FN Quantity Overshipped" := PurchLine_PT."BET FN Quantity To Overship";
             PurchRcptLine_PT."BET FN Quantity To Overship" := 0;
+#pragma warning restore AL0432
         end;
 
         PurchRcptLine_PT."BET FN Vendor Shipment No" := PurchRcptHeader."Vendor Shipment No.";
@@ -594,7 +596,11 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         if (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Order) then begin
             IsHandled := false;
 
+#pragma warning disable AA0248
+#pragma warning disable AL0432
             OnBeforeOvershipQtyCorrection_FN(PurchaseHeader_PT, IsHandled);
+#pragma warning restore AL0432
+#pragma warning restore AA0248
 
             if IsHandled then
                 exit;
