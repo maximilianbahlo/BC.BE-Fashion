@@ -216,16 +216,6 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
         IsHandled := true;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch. Whse. Post Shipment", OnBeforePostSourcePurchDocument, '', false, false)]
-    local procedure OnBeforePostSourcePurchDocument(var PurchPost: Codeunit "Purch.-Post"; var PurchHeader: Record "Purchase Header");
-    var
-        BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
-        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
-    begin
-        if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then
-            exit;
-    end;
-
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Transfer Whse. Post Shipment", OnBeforeTryPostSourceTransferDocument, '', false, false)]
     local procedure OnBeforeTryPostSourceTransferDocument(var TransferPostShipment: Codeunit "TransferOrder-Post Shipment"; var TransHeader: Record "Transfer Header"; var IsHandled: Boolean);
     var
