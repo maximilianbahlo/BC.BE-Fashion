@@ -4,30 +4,6 @@
 /// </summary>
 codeunit 5079459 "BET FN EDI Mgt"
 {
-    // BEDAV USC 17.10.14 - Korrektur in Fkt. ConvertInternalPrice, gibt ansonsten für alle Werte zwischen 0 und -1 einen falschen Wert zurück
-    // BEDAV USC 03.07.15 - Änderung in Fkt. "FinishJournalEntry", damit Windows-Ereignisprotokoll unnötig belastet wird, wenn keine Datei gefunden wird.
-    //
-    // BEDAV CZ 10.02.16 neue Findungsfunktionen für GLN + Interne Teilnehmernummer im Kontext des Source Type
-    //                   zugeordnete Fehlertabellen
-    // BEDAV CZ 15.03.16 Priorität bei File Import
-    // BEDAV BSF 31.03.16 - neue Funktion SetSkipGetStamp
-    // BEDAV BL 06.04.2016 - "IN ORDERS" in "CheckProcess" ergänzt
-    // BEDAV BL 03.05.2016 - GLN Findung angepasst für Lieferadressen GetInternalParticipantNo2
-    // BEDAV BL 06.05.2016 - MoveEDIRecordManualToArchive - IN ORDERS ergänzt
-    // BEDAV BL 09.05.2016 - GetItemCrossRefNo
-    // Fashion CZ 23.05.16 Kennzeichen, ob Datei für akt. Mandanten vorgesehen ist
-    //                     Falls NAS-Job, dann sollen Dateien, welche nicht für aktuellen Mandanten vorgesehen sind weggefiltert werden
-    //
-    // Fashion CZ 24.05.16 Fkt. CheckIfEdiDocExists gelöscht
-    // BEDAV BL 25.05.2016 Fkt. GetLocationCodeFromGLN gelöscht --> Jetzt über GetInternalParticipantNo2
-    // BEDAV BL 27.05.2016 Fkt. GetCustLocationNo,GetCustDeptNo,GetCustWareGrp gelöscht. EDI Special Allocations nicht mehr genutzt
-    //                     EDI Adresse aus GetGLN / GetInternalParticipantNo / GetInternalParticipantNo2 entfernt
-    // BEDAV USC 14.09.16 Fkt. Ansi2Ascii aus CU GeneralMgt aus NAV 2016 Standard übernommen
-    // BEDAV YB 30.11.2016 : UTF-8 Formatierung im Dateibrowser berücksichtigen  (Ticket 752)
-    //
-    //
-    // BEDAV FL 09.02.17 ARchivierung EDI ERROR Codes inkl. Archiv Datum --> Verwendung in der Löschfunktion
-
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         SkipError_G: Boolean;
@@ -57,9 +33,7 @@ codeunit 5079459 "BET FN EDI Mgt"
     [Obsolete('#24183 Pending removal - The procedure is no longer needed.', '22.5')]
     procedure Ansi2Ascii(_String: Text[250]): Text[250]
     begin
-        // BEDAV USC 14.09.16 aus NAV 2016 übernommen
         // Converts from ANSI to ASCII
-
         exit(ConvertStr(_String, 'Ã³ÚÔõÓÕþÛÙÞ´¯ý’µã¶÷ž¹¨ Íœ°úÏÎâßÝ¾·±Ð¬‡Š«Œ‹“”‘–—¤•ËÈÊš›™€',
             'ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®ÁÂÀÊËÈÍÎÏÌÓßÔÒÚÛÙº'));
     end;
@@ -72,7 +46,7 @@ codeunit 5079459 "BET FN EDI Mgt"
     var
         BETFNEDIStorage: Interface "BET FN EDI Storage";
     begin
-        GetHandler(BETFNEDIStorage);
+        this.GetHandler(BETFNEDIStorage);
         BETFNEDIStorage.ArchiveFile(FullFileName);
     end;
 
@@ -97,7 +71,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIPartner_LT: Record "BET FN EDI Partner";
         CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
     begin
-        // BEDAV CZ 10.02.16
         // Rechnet den EK-Preis aus EDI Belegen in die entsprechende Währung um ...
 
         DirectUnitCost_RP := DirectUnitCost_P;
@@ -128,7 +101,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         ErrorText_L: Text;
         IsHandled: Boolean;
     begin
-        OnBeforeCheckCustomerForOrderImport(Customer_PT, IsBilltoCustomer_P, SourceType_P, SourceNo_P, SourceLineNo_P, HasAtLeastOneError_L, IsHandled);
+        this.OnBeforeCheckCustomerForOrderImport(Customer_PT, IsBilltoCustomer_P, SourceType_P, SourceNo_P, SourceLineNo_P, HasAtLeastOneError_L, IsHandled);
         if IsHandled then
             exit(not HasAtLeastOneError_L);
         EDIErrorCodesSetup_LT.Get();
@@ -176,7 +149,7 @@ codeunit 5079459 "BET FN EDI Mgt"
             end;
         end;
 
-        OnAfterCheckCustomerForOrderImport(Customer_PT, IsBilltoCustomer_P, SourceType_P, SourceNo_P, SourceLineNo_P, HasAtLeastOneError_L);
+        this.OnAfterCheckCustomerForOrderImport(Customer_PT, IsBilltoCustomer_P, SourceType_P, SourceNo_P, SourceLineNo_P, HasAtLeastOneError_L);
         exit(not HasAtLeastOneError_L);
     end;
 
@@ -207,7 +180,7 @@ codeunit 5079459 "BET FN EDI Mgt"
 
         if Value_L = '' then begin
             FieldRef_LFR.Validate(true);
-            CreateAssignedErrorCode(SourceType_P, SourceNo_P, SourceLineNo_P, ErrorCode_L, ErrorText_L, FieldCaption_P);
+            this.CreateAssignedErrorCode(SourceType_P, SourceNo_P, SourceLineNo_P, ErrorCode_L, ErrorText_L, FieldCaption_P);
         end;
     end;
 
@@ -215,7 +188,7 @@ codeunit 5079459 "BET FN EDI Mgt"
     var
         BETFNEDIStorage: Interface "BET FN EDI Storage";
     begin
-        GetHandler(BETFNEDIStorage);
+        this.GetHandler(BETFNEDIStorage);
         exit(BETFNEDIStorage.CheckStorageConnection());
     end;
 
@@ -263,13 +236,11 @@ codeunit 5079459 "BET FN EDI Mgt"
                     ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN INVRPT"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN INVRPT");
                     exit(false);
                 end;
-            // BEDAV BL 06.04.2016 ...
             Database::"BET FN IN ORDERS Header":
                 if not EDISetup_LT."Process IN ORDERS" then begin
                     ErrorText_P := StrSubstNo(ValueForXIsYErr, EDISetup_LT.FieldCaption("Process IN ORDERS"), EDISetup_LT.TableCaption(), EDISetup_LT."Process IN ORDERS");
                     exit(false);
                 end;
-            // BEDAV BL 06.04.2016
             else begin
                 ErrorText_P := NoValidInputErr;
                 exit(false);
@@ -296,7 +267,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         Return: Boolean;
         IsHandled: Boolean;
     begin
-        OnBeforeCheckVendorBlockedChecked(VendorNo_P, ErrorText_P, Return, IsHandled);
+        this.OnBeforeCheckVendorBlockedChecked(VendorNo_P, ErrorText_P, Return, IsHandled);
         if IsHandled then
             exit(Return);
         ErrorText_P := '';
@@ -318,7 +289,6 @@ codeunit 5079459 "BET FN EDI Mgt"
     var
         EDIErrorCodesAssigned_LT: Record "BET FN EDI Error Codes Assgd";
     begin
-        // BEDAV CZ 10.02.16
         EDIErrorCodesAssigned_LT.Reset();
         EDIErrorCodesAssigned_LT.SetRange("Source Type", SourceType_P);
         EDIErrorCodesAssigned_LT.SetRange("Source No.", SourceNo_P);
@@ -345,7 +315,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         IntBuffer: Integer;
     begin
 #pragma warning disable AA0139
-        exit(ConvertEDIPrice(EDIPriceString_P, 0));
+        exit(this.ConvertEDIPrice(EDIPriceString_P, 0));
 #pragma warning restore AA0139
     end;
 
@@ -399,7 +369,6 @@ codeunit 5079459 "BET FN EDI Mgt"
 
     procedure ConvertInternalBoolean(InternalBoolean_P: Boolean): Text[1]
     begin
-        //BEDAV BL 11.02.2016
         if InternalBoolean_P then
             exit('J')
         else
@@ -412,8 +381,8 @@ codeunit 5079459 "BET FN EDI Mgt"
     begin
         if InternalDate_P <> 0D then begin
             InternalDateBuffer := Format(Date2DMY(InternalDate_P, 3)) +
-                  PadStringfromLeft(Format(Date2DMY(InternalDate_P, 2)), '0', 2) +
-                  PadStringfromLeft(Format(Date2DMY(InternalDate_P, 1)), '0', 2);
+                  this.PadStringfromLeft(Format(Date2DMY(InternalDate_P, 2)), '0', 2) +
+                  this.PadStringfromLeft(Format(Date2DMY(InternalDate_P, 1)), '0', 2);
             exit(CopyStr(InternalDateBuffer, 1, 8));
         end
         else
@@ -428,16 +397,14 @@ codeunit 5079459 "BET FN EDI Mgt"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeConvertInternalPrice(InternalPrice_P, Result, IsHandled);
+        this.OnBeforeConvertInternalPrice(InternalPrice_P, Result, IsHandled);
         if IsHandled then
             exit;
 
         DecLength_L := StrLen(Format(InternalPrice_P)) - StrLen(Format(Round(InternalPrice_P, 1, '<'))) - 1;
 
-        // BEDAV USC 17.10.14...
         if (InternalPrice_P < 0) and (InternalPrice_P > -1) then
             DecLength_L := DecLength_L - 1;
-        // ...BEDAV USC 17.10.14
 
         case DecLength_L of
             -1:
@@ -539,7 +506,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIErrorCodesAssigned_LT: Record "BET FN EDI Error Codes Assgd";
         NextEntryNo_L: Integer;
     begin
-        // BEDAV CZ 10.02.16
         EDIErrorCodesAssigned_LT.Reset();
         EDIErrorCodesAssigned_LT.SetRange("Source Type", SourceType_P);
         EDIErrorCodesAssigned_LT.SetRange("Source No.", SourceNo_P);
@@ -592,7 +558,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIEventJournal."Event Time" := StartTime;
         EDIEventJournal."Start Time" := StartTime;
 
-        // BEDAV USC 03.07.15 aus Huber
         if FullFileName <> '' then
             EDIEventJournal."File Name" := FullFileName;
 
@@ -616,7 +581,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         IsHandled: Boolean;
         ColIndex_L: Integer;
     begin
-        OnBeforeCreateLine(RecRef_PTR, Line_P, StartFieldNo_P, EndFieldNo_P, ConstSeparator_P, AddBOM_P, ConvertCharacters_P, EventPubReturn, IsHandled);
+        this.OnBeforeCreateLine(RecRef_PTR, Line_P, StartFieldNo_P, EndFieldNo_P, ConstSeparator_P, AddBOM_P, ConvertCharacters_P, EventPubReturn, IsHandled);
         if IsHandled then
             exit(EventPubReturn);
 
@@ -635,10 +600,10 @@ codeunit 5079459 "BET FN EDI Mgt"
             end;
 
         if AddBOM_P then
-            AddBOM(Line_P);
+            this.AddBOM(Line_P);
 
         if ConvertCharacters_P then
-            ConvertOutCharacters2(Line_P);
+            this.ConvertOutCharacters2(Line_P);
 
         exit(true);
     end;
@@ -652,7 +617,7 @@ codeunit 5079459 "BET FN EDI Mgt"
     var
         BETFNEDIStorage: Interface "BET FN EDI Storage";
     begin
-        GetHandler(BETFNEDIStorage);
+        this.GetHandler(BETFNEDIStorage);
         exit(BETFNEDIStorage.DirectoryExists(Path));
     end;
 
@@ -665,7 +630,7 @@ codeunit 5079459 "BET FN EDI Mgt"
     var
         BETFNEDIStorage: Interface "BET FN EDI Storage";
     begin
-        GetHandler(BETFNEDIStorage);
+        this.GetHandler(BETFNEDIStorage);
         BETFNEDIStorage.DownloadExportFile(FullFileName);
     end;
     /// <summary>
@@ -676,7 +641,7 @@ codeunit 5079459 "BET FN EDI Mgt"
     var
         BETFNEDIStorage: Interface "BET FN EDI Storage";
     begin
-        GetHandler(BETFNEDIStorage);
+        this.GetHandler(BETFNEDIStorage);
         BETFNEDIStorage.DownloadExportFile(FullFileName);
     end;
     /// <summary>
@@ -687,7 +652,7 @@ codeunit 5079459 "BET FN EDI Mgt"
     var
         BETFNEDIStorage: Interface "BET FN EDI Storage";
     begin
-        GetHandler(BETFNEDIStorage);
+        this.GetHandler(BETFNEDIStorage);
         BETFNEDIStorage.DownloadImportFile(FullFileName);
     end;
 
@@ -743,7 +708,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
         PurchRcptSearch_LQ: Query "BET FN Purchase Receipt Search";
     begin
-        // BEDAV CZ 10.02.16
         // Finden der EK-Lieferzeilen für Rechnungsabgleich bei IN INVOIC
 
         Clear(PurchRcptSearch_LQ);
@@ -801,7 +765,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
         PurchRetShipSearch_LQ: Query "BET FN Purchase Ret Shpt Srch";
     begin
-        // BEDAV CZ 10.02.16
         // Finden der EK-RückLieferzeilen für Gutschriftsabgleich bei IN INVOIC
 
         Clear(PurchRetShipSearch_LQ);
@@ -856,7 +819,6 @@ codeunit 5079459 "BET FN EDI Mgt"
 
     procedure FinishEventJournalEntry(var EDIEventJournal_PT: Record "BET FN EDI Event Journal"; FileName_P: Text[2048]; Error_P: Boolean; ErrorText_P: Text; DocumentType_P: Enum "BET FN EDI Ev. Jnl. Doc. Type")
     begin
-        // BEDAV USC 03.07.15 aus Huber
         if FileName_P <> '' then
             EDIEventJournal_PT."File Name" := FileName_P;
 
@@ -898,7 +860,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIPartner_LT: Record "BET FN EDI Partner";
         CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
     begin
-        // BEDAV CZ 10.02.16
         // Holt aus einen Währungscode den zugehörigen Währungsfaktor für die Fremdwährung...
         CurrencyFactor_RP := 1;
 
@@ -971,7 +932,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                 exit(EDIEventJournal_LT."Document Type"::"IN INVOIC".AsInteger());
             else begin
                 IsHandled := false;
-                OnGetEdiMessageTypeElseCase(MessageType_P, EDISetup_LT, EDIEventJournal_LT."Document Type", IsHandled);
+                this.OnGetEdiMessageTypeElseCase(MessageType_P, EDISetup_LT, EDIEventJournal_LT."Document Type", IsHandled);
 
                 if IsHandled then
                     exit(EDIEventJournal_LT."Document Type".AsInteger());
@@ -1010,7 +971,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                 exit("BET FN EDI Ev. Jnl. Doc. Type"::"IN INVOIC");
             else begin
                 IsHandled := false;
-                OnGetEdiMessageTypeElseCase(MessageType, BETFNEDISetup, BETFNEDIEventJournal."Document Type", IsHandled);
+                this.OnGetEdiMessageTypeElseCase(MessageType, BETFNEDISetup, BETFNEDIEventJournal."Document Type", IsHandled);
 
                 if IsHandled then
                     exit(BETFNEDIEventJournal."Document Type");
@@ -1044,7 +1005,7 @@ codeunit 5079459 "BET FN EDI Mgt"
     var
         BETFNEDIStorage: Interface "BET FN EDI Storage";
     begin
-        GetHandler(BETFNEDIStorage);
+        this.GetHandler(BETFNEDIStorage);
         exit(BETFNEDIStorage.GetFileName(FullFileName));
     end;
 
@@ -1056,11 +1017,10 @@ codeunit 5079459 "BET FN EDI Mgt"
         ReturnValue: Text[13];
         IsHandled: Boolean;
     begin
-        OnBeforeGetGLN(ParticipantType_P, InternalParticipantNo_P, Ship_BillToCode_P, Parameter_P, ErrorText_P, ReturnValue, IsHandled);
-        OnBeforeGetGLN2(ParticipantType_P, InternalParticipantNo_P, Ship_BillToCode_P, Parameter_P, ErrorText_P, SkipError_G, ReturnValue, IsHandled);
+        this.OnBeforeGetGLN(ParticipantType_P, InternalParticipantNo_P, Ship_BillToCode_P, Parameter_P, ErrorText_P, ReturnValue, IsHandled);
+        this.OnBeforeGetGLN2(ParticipantType_P, InternalParticipantNo_P, Ship_BillToCode_P, Parameter_P, ErrorText_P, this.SkipError_G, ReturnValue, IsHandled);
         if IsHandled then
             exit(ReturnValue);
-        // BEDAV CZ 10.02.16
         ErrorText_P := '';
 
         if (InternalParticipantNo_P = '') and
@@ -1086,7 +1046,7 @@ codeunit 5079459 "BET FN EDI Mgt"
 
         // für eine GLN darf mit den zugehörigen Filtern (u.A. Einkaufsbereich) nicht mehrere Teilnehmer gefunden werden!!!
         if GLNParticipants_LT.Find('-') and (GLNParticipants_LT.Next() <> 0) then begin
-            if SkipError_G then
+            if this.SkipError_G then
                 ErrorText_P := StrSubstNo(CouldNotFindUniqueGlnErr, InternalParticipantNo_P, ParticipantType_P, Ship_BillToCode_P)
             else
                 Error(CouldNotFindUniqueGlnErr, InternalParticipantNo_P, ParticipantType_P, Ship_BillToCode_P);
@@ -1119,7 +1079,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         NoInternalParticipantForGlnErr: Label 'For GLN %1 there is no internal Participant No. for %2.', Comment = '%1 %2';
     begin
         //Findung der internen Nummer im Kontext des Source Type
-        // BEDAV CZ 10.02.16
         ErrorText_P := '';
 
         Parameter_L := Parameter_P;
@@ -1166,7 +1125,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         CouldNotFindInternalParticipantNoErr: Label 'Could not find internal Participant No for GLN %1 and Type %2.', Comment = '%1 %2';
         NoInternalParticipantNoForGlnErr: Label 'For GLN %1 there is no internal Participant No. for %2.', Comment = '%1 %2';
     begin
-        //BEDAV BL 03.05.2016
         //Finden der Ship-to Address
         //Für das Finden der Ship-to Adress muss die SourceNo vorgeben sein
 
@@ -1239,7 +1197,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         RecRef_LTR.GetTable(Variant_PV);
 
         IsHandled := false;
-        OnBeforeGetLastFieldNo(RecRef_LTR, LastFieldNo, IsHandled);
+        this.OnBeforeGetLastFieldNo(RecRef_LTR, LastFieldNo, IsHandled);
         if IsHandled then
             exit(LastFieldNo);
 
@@ -1329,7 +1287,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIPartner_LT: Record "BET FN EDI Partner";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
     begin
-        // BEDAV CZ 10.02.16
         //Funktion zur Bestimmung der Empfänger ID für ausgehende Nachrichten...
         GLN_RP := '';
         ErrorText_P := '';
@@ -1357,7 +1314,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDIPartner_LT: Record "BET FN EDI Partner";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
     begin
-        // BEDAV CZ 10.02.16
         //Funktion zur Bestimmung der Sender ID für ausgehende Nachrichten...
         GLN_RP := '';
 
@@ -1409,7 +1365,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforeGetVATID(ParticipantType_P, InternalParticipantNo_P, ReturnOwnVATID_P, Result, IsHandled);
+        this.OnBeforeGetVATID(ParticipantType_P, InternalParticipantNo_P, ReturnOwnVATID_P, Result, IsHandled);
         if IsHandled then
             exit;
 
@@ -1455,8 +1411,8 @@ codeunit 5079459 "BET FN EDI Mgt"
         FieldRef2_LFR: FieldRef;
         DoYouWantToArchiveQst: Label 'Do you want to archive the document?';
         MoveToArchiveTxt: Label 'Move to Archive: ';
+        IntegerBuffer: Integer;
     begin
-        // BEDAV CZ 10.02.16
         //Manuelles Archivieren von EDI Belegen...
         if not ConfirmManagement.GetResponse(DoYouWantToArchiveQst, false) then
             exit;
@@ -1470,7 +1426,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                         begin
 
                             FieldRef1_LFR := RecRefToMove_PTR.Field(INORDRSPHeader_LT.FieldNo("No."));
-                            INORDRSPHeader_LT.Get(FieldRef1_LFR.Value());
+                            INORDRSPHeader_LT.Get(Format(FieldRef1_LFR.Value()));
                             INORDRSPHeader_LT.LockTable();
                             INORDRSPHeader_LT.TestField("Document created", false);
 
@@ -1488,8 +1444,8 @@ codeunit 5079459 "BET FN EDI Mgt"
                         begin
                             FieldRef1_LFR := RecRefToMove_PTR.Field(INORDRSPLine_LT.FieldNo("Document No."));
                             FieldRef2_LFR := RecRefToMove_PTR.Field(INORDRSPLine_LT.FieldNo("Line No."));
-
-                            INORDRSPLine_LT.Get(FieldRef1_LFR.Value(), FieldRef2_LFR.Value());
+                            Evaluate(IntegerBuffer, Format(FieldRef2_LFR.Value()));
+                            INORDRSPLine_LT.Get(Format(FieldRef1_LFR.Value()), IntegerBuffer);
                             INORDRSPHeader_LT.Get(INORDRSPLine_LT."Document No.");
                             INORDRSPHeader_LT.TestField("Document created", false);
 
@@ -1501,7 +1457,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                         begin
 
                             FieldRef1_LFR := RecRefToMove_PTR.Field(INDESADVHeader_LT.FieldNo("No."));
-                            INDESADVHeader_LT.Get(FieldRef1_LFR.Value());
+                            INDESADVHeader_LT.Get(Format(FieldRef1_LFR.Value()));
                             INDESADVHeader_LT.LockTable();
                             INDESADVHeader_LT.TestField("Document created", false);
 
@@ -1519,8 +1475,8 @@ codeunit 5079459 "BET FN EDI Mgt"
                         begin
                             FieldRef1_LFR := RecRefToMove_PTR.Field(INDESADVLine_LT.FieldNo("Document No."));
                             FieldRef2_LFR := RecRefToMove_PTR.Field(INDESADVLine_LT.FieldNo("Line No."));
-
-                            INDESADVLine_LT.Get(FieldRef1_LFR.Value(), FieldRef2_LFR.Value());
+                            Evaluate(IntegerBuffer, Format(FieldRef2_LFR.Value()));
+                            INDESADVLine_LT.Get(Format(FieldRef1_LFR.Value()), IntegerBuffer);
                             INDESADVHeader_LT.Get(INDESADVLine_LT."Document No.");
                             INDESADVHeader_LT.TestField("Document created", false);
 
@@ -1532,7 +1488,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                         begin
 
                             FieldRef1_LFR := RecRefToMove_PTR.Field(INPRICATHeader_LT.FieldNo("No."));
-                            INPRICATHeader_LT.Get(FieldRef1_LFR.Value());
+                            INPRICATHeader_LT.Get(Format(FieldRef1_LFR.Value()));
                             INPRICATHeader_LT.LockTable();
 
                             INPRICATLine_LT.Reset();
@@ -1547,7 +1503,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                         begin
 
                             FieldRef1_LFR := RecRefToMove_PTR.Field(INSLSRPTHeader_LT.FieldNo("No."));
-                            INSLSRPTHeader_LT.Get(FieldRef1_LFR.Value());
+                            INSLSRPTHeader_LT.Get(Format(FieldRef1_LFR.Value()));
                             INSLSRPTHeader_LT.LockTable();
                             INSLSRPTHeader_LT.TestField("Document created", false);
 
@@ -1565,8 +1521,8 @@ codeunit 5079459 "BET FN EDI Mgt"
                         begin
                             FieldRef1_LFR := RecRefToMove_PTR.Field(INSLSRPTLine_LT.FieldNo("Document No."));
                             FieldRef2_LFR := RecRefToMove_PTR.Field(INSLSRPTLine_LT.FieldNo("Line No."));
-
-                            INSLSRPTLine_LT.Get(FieldRef1_LFR.Value(), FieldRef2_LFR.Value());
+                            Evaluate(IntegerBuffer, Format(FieldRef2_LFR.Value()));
+                            INSLSRPTLine_LT.Get(Format(FieldRef1_LFR.Value()), IntegerBuffer);
                             INSLSRPTHeader_LT.Get(INSLSRPTLine_LT."Document No.");
                             INSLSRPTHeader_LT.TestField("Document created", false);
 
@@ -1579,8 +1535,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                         begin
 
                             FieldRef1_LFR := RecRefToMove_PTR.Field(ININVRPTHeader_LT.FieldNo("No."));
-                            ININVRPTHeader_LT.Get(FieldRef1_LFR.Value());
-                            //ININVRPTHeader_LT.SetRecFilter();
+                            ININVRPTHeader_LT.Get(Format(FieldRef1_LFR.Value()));
                             ININVRPTHeader_LT.LockTable();
                             ININVRPTHeader_LT.TestField("Document created", false);
 
@@ -1598,8 +1553,8 @@ codeunit 5079459 "BET FN EDI Mgt"
                         begin
                             FieldRef1_LFR := RecRefToMove_PTR.Field(ININVRPTLine_LT.FieldNo("Document No."));
                             FieldRef2_LFR := RecRefToMove_PTR.Field(ININVRPTLine_LT.FieldNo("Line No."));
-
-                            ININVRPTLine_LT.Get(FieldRef1_LFR.Value(), FieldRef2_LFR.Value());
+                            Evaluate(IntegerBuffer, Format(FieldRef2_LFR.Value()));
+                            ININVRPTLine_LT.Get(Format(FieldRef1_LFR.Value()), IntegerBuffer);
                             ININVRPTHeader_LT.Get(ININVRPTLine_LT."Document No.");
                             ININVRPTHeader_LT.TestField("Document created", false);
 
@@ -1610,7 +1565,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     ININVOICHeader_LT.TableName():
                         begin
                             FieldRef1_LFR := RecRefToMove_PTR.Field(ININVOICHeader_LT.FieldNo("No."));
-                            ININVOICHeader_LT.Get(FieldRef1_LFR.Value());
+                            ININVOICHeader_LT.Get(Format(FieldRef1_LFR.Value()));
                             ININVOICHeader_LT.SetRecFilter();
                             ININVOICHeader_LT.LockTable();
                             ININVOICHeader_LT.TestField("Document created", false);
@@ -1628,8 +1583,8 @@ codeunit 5079459 "BET FN EDI Mgt"
                         begin
                             FieldRef1_LFR := RecRefToMove_PTR.Field(ININVOICLine_LT.FieldNo("Document No."));
                             FieldRef2_LFR := RecRefToMove_PTR.Field(ININVOICLine_LT.FieldNo("Line No."));
-
-                            ININVOICLine_LT.Get(FieldRef1_LFR.Value(), FieldRef2_LFR.Value());
+                            Evaluate(IntegerBuffer, Format(FieldRef2_LFR.Value()));
+                            ININVOICLine_LT.Get(Format(FieldRef1_LFR.Value()), IntegerBuffer);
                             ININVOICHeader_LT.Get(ININVOICLine_LT."Document No.");
                             ININVOICHeader_LT.TestField("Document created", false);
 
@@ -1637,11 +1592,10 @@ codeunit 5079459 "BET FN EDI Mgt"
                             ININVOICLine_LT.Modify();
                             ININVOICLine_LT.Delete(true);
                         end;
-                    //BEDAV BL 06.05.2016 ...
                     INORDERSHeader_LT.TableName():
                         begin
                             FieldRef1_LFR := RecRefToMove_PTR.Field(INORDERSHeader_LT.FieldNo("No."));
-                            INORDERSHeader_LT.Get(FieldRef1_LFR.Value());
+                            INORDERSHeader_LT.Get(Format(FieldRef1_LFR.Value()));
                             INORDERSHeader_LT.LockTable();
                             INORDERSHeader_LT.TestField("Document created", false);
 
@@ -1654,10 +1608,8 @@ codeunit 5079459 "BET FN EDI Mgt"
                             INORDERSHeader_LT.Modify();
                             INORDERSHeader_LT.Delete(true);
                         end;
-                    // ... BEDAV BL 06.05.2016
-
                     else
-                        OnMoveEDIRecordManualToArchiveElseCase(RecRefToMove_PTR);
+                        this.OnMoveEDIRecordManualToArchiveElseCase(RecRefToMove_PTR);
                 end;
                 DialogMgt_LC.UpdateDialog(0);
             until RecRefToMove_PTR.Next() = 0;
@@ -1702,12 +1654,13 @@ codeunit 5079459 "BET FN EDI Mgt"
         FieldRef3_LFR: FieldRef;
         FieldRef4_LFR: FieldRef;
         IntegerBuffer_L: Integer;
+        IntegerBuffer2: Integer;
     begin
         case RecRefToMove_PTR.Name() of
             INORDRSPHeader_LT.TableName():
                 begin
                     FieldRef1_LFR := RecRefToMove_PTR.Field(INORDRSPHeader_LT.FieldNo("No."));
-                    INORDRSPHeader_LT.Get(FieldRef1_LFR.Value());
+                    INORDRSPHeader_LT.Get(Format(FieldRef1_LFR.Value()));
 
                     INORDRSPHeaderArchive_LT.Reset();
                     INORDRSPHeaderArchive_LT.SetRange("No.", INORDRSPHeader_LT."No.");
@@ -1718,7 +1671,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INORDRSPHeaderArchive_LT.TransferFields(INORDRSPHeader_LT);
                     INORDRSPHeaderArchive_LT."Time Archived" := Time();
                     INORDRSPHeaderArchive_LT."Date Archived" := WorkDate();
-                    INORDRSPHeaderArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
+                    INORDRSPHeaderArchive_LT."Archived By" := this.BETFNHelpersGeneral.ReturnUserId();
                     INORDRSPHeaderArchive_LT."Version No." := IntegerBuffer_L + 1;
                     INORDRSPHeaderArchive_LT.Insert();
                 end;
@@ -1726,7 +1679,8 @@ codeunit 5079459 "BET FN EDI Mgt"
                 begin
                     FieldRef1_LFR := RecRefToMove_PTR.Field(INORDRSPLine_LT.FieldNo("Document No."));
                     FieldRef2_LFR := RecRefToMove_PTR.Field(INORDRSPLine_LT.FieldNo("Line No."));
-                    INORDRSPLine_LT.Get(FieldRef1_LFR.Value(), FieldRef2_LFR.Value());
+                    Evaluate(IntegerBuffer2, Format(FieldRef2_LFR.Value()));
+                    INORDRSPLine_LT.Get(Format(FieldRef1_LFR.Value()), IntegerBuffer2);
 
                     INORDRSPLineArchive_LT.Reset();
                     INORDRSPLineArchive_LT.SetRange("Document No.", INORDRSPLine_LT."Document No.");
@@ -1738,14 +1692,14 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INORDRSPLineArchive_LT.TransferFields(INORDRSPLine_LT);
                     INORDRSPLineArchive_LT."Time Archived" := Time();
                     INORDRSPLineArchive_LT."Date Archived" := WorkDate();
-                    INORDRSPLineArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
+                    INORDRSPLineArchive_LT."Archived By" := this.BETFNHelpersGeneral.ReturnUserId();
                     INORDRSPLineArchive_LT."Version No." := IntegerBuffer_L + 1;
                     INORDRSPLineArchive_LT.Insert();
                 end;
             INDESADVHeader_LT.TableName():
                 begin
                     FieldRef1_LFR := RecRefToMove_PTR.Field(INDESADVHeader_LT.FieldNo("No."));
-                    INDESADVHeader_LT.Get(FieldRef1_LFR.Value());
+                    INDESADVHeader_LT.Get(Format(FieldRef1_LFR.Value()));
 
                     INDESADVHeaderArchive_LT.Reset();
                     INDESADVHeaderArchive_LT.SetRange("No.", INDESADVHeader_LT."No.");
@@ -1756,7 +1710,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INDESADVHeaderArchive_LT.TransferFields(INDESADVHeader_LT);
                     INDESADVHeaderArchive_LT."Time Archived" := Time();
                     INDESADVHeaderArchive_LT."Date Archived" := WorkDate();
-                    INDESADVHeaderArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
+                    INDESADVHeaderArchive_LT."Archived By" := this.BETFNHelpersGeneral.ReturnUserId();
                     INDESADVHeaderArchive_LT."Version No." := IntegerBuffer_L + 1;
                     INDESADVHeaderArchive_LT.Insert();
                 end;
@@ -1764,7 +1718,8 @@ codeunit 5079459 "BET FN EDI Mgt"
                 begin
                     FieldRef1_LFR := RecRefToMove_PTR.Field(INDESADVLine_LT.FieldNo("Document No."));
                     FieldRef2_LFR := RecRefToMove_PTR.Field(INDESADVLine_LT.FieldNo("Line No."));
-                    INDESADVLine_LT.Get(FieldRef1_LFR.Value(), FieldRef2_LFR.Value());
+                    Evaluate(IntegerBuffer2, Format(FieldRef2_LFR.Value()));
+                    INDESADVLine_LT.Get(Format(FieldRef1_LFR.Value()), IntegerBuffer2);
 
                     INDESADVLineArchive_LT.Reset();
                     INDESADVLineArchive_LT.SetRange("Document No.", INDESADVLine_LT."Document No.");
@@ -1776,7 +1731,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INDESADVLineArchive_LT.TransferFields(INDESADVLine_LT);
                     INDESADVLineArchive_LT."Time Archived" := Time();
                     INDESADVLineArchive_LT."Date Archived" := WorkDate();
-                    INDESADVLineArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
+                    INDESADVLineArchive_LT."Archived By" := this.BETFNHelpersGeneral.ReturnUserId();
                     INDESADVLineArchive_LT."Version No." := IntegerBuffer_L + 1;
                     INDESADVLineArchive_LT.Insert();
                 end;
@@ -1784,7 +1739,8 @@ codeunit 5079459 "BET FN EDI Mgt"
                 begin
                     FieldRef1_LFR := RecRefToMove_PTR.Field(INPRICATLine_LT.FieldNo("Document No."));
                     FieldRef2_LFR := RecRefToMove_PTR.Field(INPRICATLine_LT.FieldNo("Line No."));
-                    INPRICATLine_LT.Get(FieldRef1_LFR.Value(), FieldRef2_LFR.Value());
+                    Evaluate(IntegerBuffer2, Format(FieldRef2_LFR.Value()));
+                    INPRICATLine_LT.Get(Format(FieldRef1_LFR.Value()), IntegerBuffer2);
 
                     INPRICATLineArchive_LT.Reset();
                     INPRICATLineArchive_LT.SetRange("Document No.", INPRICATLine_LT."Document No.");
@@ -1796,14 +1752,14 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INPRICATLineArchive_LT.TransferFields(INPRICATLine_LT);
                     INPRICATLineArchive_LT."Time Archived" := Time();
                     INPRICATLineArchive_LT."Date Archived" := WorkDate();
-                    INPRICATLineArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
+                    INPRICATLineArchive_LT."Archived By" := this.BETFNHelpersGeneral.ReturnUserId();
                     INPRICATLineArchive_LT."Version No." := IntegerBuffer_L + 1;
                     INPRICATLineArchive_LT.Insert();
                 end;
             ININVOICHeader_LT.TableName():
                 begin
                     FieldRef1_LFR := RecRefToMove_PTR.Field(ININVOICHeader_LT.FieldNo("No."));
-                    ININVOICHeader_LT.Get(FieldRef1_LFR.Value());
+                    ININVOICHeader_LT.Get(Format(FieldRef1_LFR.Value()));
 
                     ININVOICHeaderArchive_LT.Reset();
                     ININVOICHeaderArchive_LT.SetRange("No.", ININVOICHeader_LT."No.");
@@ -1814,14 +1770,14 @@ codeunit 5079459 "BET FN EDI Mgt"
                     ININVOICHeaderArchive_LT.TransferFields(ININVOICHeader_LT);
                     ININVOICHeaderArchive_LT."Time Archived" := Time();
                     ININVOICHeaderArchive_LT."Date Archived" := WorkDate();
-                    ININVOICHeaderArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
+                    ININVOICHeaderArchive_LT."Archived By" := this.BETFNHelpersGeneral.ReturnUserId();
                     ININVOICHeaderArchive_LT."Version No." := IntegerBuffer_L + 1;
                     ININVOICHeaderArchive_LT.Insert();
                 end;
             ININVOICHeaderExtension_LT.TableName():
                 begin
                     FieldRef1_LFR := RecRefToMove_PTR.Field(ININVOICHeaderExtension_LT.FieldNo("No."));
-                    ININVOICHeaderExtension_LT.Get(FieldRef1_LFR.Value());
+                    ININVOICHeaderExtension_LT.Get(Format(FieldRef1_LFR.Value()));
 
                     ININVOICHeaderExtArchive_LT.Reset();
                     ININVOICHeaderExtArchive_LT.SetRange("No.", ININVOICHeaderExtension_LT."No.");
@@ -1832,7 +1788,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     ININVOICHeaderExtArchive_LT.TransferFields(ININVOICHeaderExtension_LT);
                     ININVOICHeaderExtArchive_LT."Time Archived" := Time();
                     ININVOICHeaderExtArchive_LT."Date Archived" := WorkDate();
-                    ININVOICHeaderExtArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
+                    ININVOICHeaderExtArchive_LT."Archived By" := this.BETFNHelpersGeneral.ReturnUserId();
                     ININVOICHeaderExtArchive_LT."Version No." := IntegerBuffer_L + 1;
                     ININVOICHeaderExtArchive_LT.Insert();
                 end;
@@ -1840,7 +1796,8 @@ codeunit 5079459 "BET FN EDI Mgt"
                 begin
                     FieldRef1_LFR := RecRefToMove_PTR.Field(ININVOICLine_LT.FieldNo("Document No."));
                     FieldRef2_LFR := RecRefToMove_PTR.Field(ININVOICLine_LT.FieldNo("Line No."));
-                    ININVOICLine_LT.Get(FieldRef1_LFR.Value(), FieldRef2_LFR.Value());
+                    Evaluate(IntegerBuffer2, Format(FieldRef2_LFR.Value()));
+                    ININVOICLine_LT.Get(Format(FieldRef1_LFR.Value()), IntegerBuffer2);
 
                     ININVOICLineArchive_LT.Reset();
                     ININVOICLineArchive_LT.SetRange("Document No.", ININVOICLine_LT."Document No.");
@@ -1852,14 +1809,14 @@ codeunit 5079459 "BET FN EDI Mgt"
                     ININVOICLineArchive_LT.TransferFields(ININVOICLine_LT);
                     ININVOICLineArchive_LT."Time Archived" := Time();
                     ININVOICLineArchive_LT."Date Archived" := WorkDate();
-                    ININVOICLineArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
+                    ININVOICLineArchive_LT."Archived By" := this.BETFNHelpersGeneral.ReturnUserId();
                     ININVOICLineArchive_LT."Version No." := IntegerBuffer_L + 1;
                     ININVOICLineArchive_LT.Insert();
                 end;
             INORDERSHeader_LT.TableName():
                 begin
                     FieldRef1_LFR := RecRefToMove_PTR.Field(INORDERSHeader_LT.FieldNo("No."));
-                    INORDERSHeader_LT.Get(FieldRef1_LFR.Value());
+                    INORDERSHeader_LT.Get(Format(FieldRef1_LFR.Value()));
 
                     INORDERSHeaderArchive_LT.Reset();
                     INORDERSHeaderArchive_LT.SetRange("No.", INORDERSHeader_LT."No.");
@@ -1870,7 +1827,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INORDERSHeaderArchive_LT.TransferFields(INORDERSHeader_LT);
                     INORDERSHeaderArchive_LT."Time Archived" := Time();
                     INORDERSHeaderArchive_LT."Date Archived" := WorkDate();
-                    INORDERSHeaderArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
+                    INORDERSHeaderArchive_LT."Archived By" := this.BETFNHelpersGeneral.ReturnUserId();
                     INORDERSHeaderArchive_LT."Version No." := IntegerBuffer_L + 1;
                     INORDERSHeaderArchive_LT.Insert();
                 end;
@@ -1878,7 +1835,8 @@ codeunit 5079459 "BET FN EDI Mgt"
                 begin
                     FieldRef1_LFR := RecRefToMove_PTR.Field(INORDERSLine_LT.FieldNo("Document No."));
                     FieldRef2_LFR := RecRefToMove_PTR.Field(INORDERSLine_LT.FieldNo("Line No."));
-                    INORDERSLine_LT.Get(FieldRef1_LFR.Value(), FieldRef2_LFR.Value());
+                    Evaluate(IntegerBuffer2, Format(FieldRef2_LFR.Value()));
+                    INORDERSLine_LT.Get(Format(FieldRef1_LFR.Value()), IntegerBuffer2);
 
                     INORDERSLineArchive2_LT.Reset();
                     INORDERSLineArchive2_LT.SetRange("Document No.", INORDERSLine_LT."Document No.");
@@ -1890,14 +1848,14 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INORDERSLineArchive2_LT.TransferFields(INORDERSLine_LT);
                     INORDERSLineArchive2_LT."Time Archived" := Time();
                     INORDERSLineArchive2_LT."Date Archived" := WorkDate();
-                    INORDERSLineArchive2_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
+                    INORDERSLineArchive2_LT."Archived By" := this.BETFNHelpersGeneral.ReturnUserId();
                     INORDERSLineArchive2_LT."Version No." := IntegerBuffer_L + 1;
                     INORDERSLineArchive2_LT.Insert();
                 end;
             INSLSRPTHeader_LT.TableName():
                 begin
                     FieldRef1_LFR := RecRefToMove_PTR.Field(INSLSRPTHeader_LT.FieldNo("No."));
-                    INSLSRPTHeader_LT.Get(FieldRef1_LFR.Value());
+                    INSLSRPTHeader_LT.Get(Format(FieldRef1_LFR.Value()));
 
                     INSLSRPTHeaderArchive_LT.Reset();
                     INSLSRPTHeaderArchive_LT.SetRange("No.", INSLSRPTHeader_LT."No.");
@@ -1908,7 +1866,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INSLSRPTHeaderArchive_LT.TransferFields(INSLSRPTHeader_LT);
                     INSLSRPTHeaderArchive_LT."Time Archived" := Time();
                     INSLSRPTHeaderArchive_LT."Date Archived" := WorkDate();
-                    INSLSRPTHeaderArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
+                    INSLSRPTHeaderArchive_LT."Archived By" := this.BETFNHelpersGeneral.ReturnUserId();
                     INSLSRPTHeaderArchive_LT."Version No." := IntegerBuffer_L + 1;
                     INSLSRPTHeaderArchive_LT.Insert();
                 end;
@@ -1916,7 +1874,8 @@ codeunit 5079459 "BET FN EDI Mgt"
                 begin
                     FieldRef1_LFR := RecRefToMove_PTR.Field(INSLSRPTLine_LT.FieldNo("Document No."));
                     FieldRef2_LFR := RecRefToMove_PTR.Field(INSLSRPTLine_LT.FieldNo("Line No."));
-                    INSLSRPTLine_LT.Get(FieldRef1_LFR.Value(), FieldRef2_LFR.Value());
+                    Evaluate(IntegerBuffer2, Format(FieldRef2_LFR.Value()));
+                    INSLSRPTLine_LT.Get(Format(FieldRef1_LFR.Value()), IntegerBuffer2);
 
                     INSLSRPTLineArchive_LT.Reset();
                     INSLSRPTLineArchive_LT.SetRange("Document No.", INSLSRPTLine_LT."Document No.");
@@ -1928,14 +1887,14 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INSLSRPTLineArchive_LT.TransferFields(INSLSRPTLine_LT);
                     INSLSRPTLineArchive_LT."Time Archived" := Time();
                     INSLSRPTLineArchive_LT."Date Archived" := WorkDate();
-                    INSLSRPTLineArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
+                    INSLSRPTLineArchive_LT."Archived By" := this.BETFNHelpersGeneral.ReturnUserId();
                     INSLSRPTLineArchive_LT."Version No." := IntegerBuffer_L + 1;
                     INSLSRPTLineArchive_LT.Insert();
                 end;
             ININVRPTHeader_LT.TableName():
                 begin
                     FieldRef1_LFR := RecRefToMove_PTR.Field(ININVRPTHeader_LT.FieldNo("No."));
-                    ININVRPTHeader_LT.Get(FieldRef1_LFR.Value());
+                    ININVRPTHeader_LT.Get(Format(FieldRef1_LFR.Value()));
 
                     ININVRPTHeaderArchive_LT.Reset();
                     ININVRPTHeaderArchive_LT.SetRange("No.", ININVRPTHeader_LT."No.");
@@ -1946,7 +1905,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     ININVRPTHeaderArchive_LT.TransferFields(ININVRPTHeader_LT);
                     ININVRPTHeaderArchive_LT."Time Archived" := Time();
                     ININVRPTHeaderArchive_LT."Date Archived" := WorkDate();
-                    ININVRPTHeaderArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
+                    ININVRPTHeaderArchive_LT."Archived By" := this.BETFNHelpersGeneral.ReturnUserId();
                     ININVRPTHeaderArchive_LT."Version No." := IntegerBuffer_L + 1;
                     ININVRPTHeaderArchive_LT.Insert();
                 end;
@@ -1954,7 +1913,8 @@ codeunit 5079459 "BET FN EDI Mgt"
                 begin
                     FieldRef1_LFR := RecRefToMove_PTR.Field(ININVRPTLine_LT.FieldNo("Document No."));
                     FieldRef2_LFR := RecRefToMove_PTR.Field(ININVRPTLine_LT.FieldNo("Line No."));
-                    ININVRPTLine_LT.Get(FieldRef1_LFR.Value(), FieldRef2_LFR.Value());
+                    Evaluate(IntegerBuffer2, Format(FieldRef2_LFR.Value()));
+                    ININVRPTLine_LT.Get(Format(FieldRef1_LFR.Value()), IntegerBuffer2);
 
                     ININVRPTLineArchive_LT.Reset();
                     ININVRPTLineArchive_LT.SetRange("Document No.", ININVRPTLine_LT."Document No.");
@@ -1966,20 +1926,20 @@ codeunit 5079459 "BET FN EDI Mgt"
                     ININVRPTLineArchive_LT.TransferFields(ININVRPTLine_LT);
                     ININVRPTLineArchive_LT."Time Archived" := Time();
                     ININVRPTLineArchive_LT."Date Archived" := WorkDate();
-                    ININVRPTLineArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
+                    ININVRPTLineArchive_LT."Archived By" := this.BETFNHelpersGeneral.ReturnUserId();
                     ININVRPTLineArchive_LT."Version No." := IntegerBuffer_L + 1;
                     ININVRPTLineArchive_LT.Insert();
                 end;
 
-
-            //BEDAV FL 09.02.17...
             EDIErrorCodesAssigned_LT.TableName():
                 begin
                     FieldRef1_LFR := RecRefToMove_PTR.Field(EDIErrorCodesAssigned_LT.FieldNo("Source Type"));
                     FieldRef2_LFR := RecRefToMove_PTR.Field(EDIErrorCodesAssigned_LT.FieldNo("Source No."));
                     FieldRef3_LFR := RecRefToMove_PTR.Field(EDIErrorCodesAssigned_LT.FieldNo("Source Line No."));
                     FieldRef4_LFR := RecRefToMove_PTR.Field(EDIErrorCodesAssigned_LT.FieldNo("Entry No."));
+#pragma warning disable AL0719
                     EDIErrorCodesAssigned_LT.Get(FieldRef1_LFR.Value(), FieldRef2_LFR.Value(), FieldRef3_LFR.Value(), FieldRef4_LFR.Value());
+#pragma warning restore AL0719
 
                     EDIErrorCodesAssArchive_LT.Reset();
                     EDIErrorCodesAssArchive_LT.SetRange("Source Type", EDIErrorCodesAssigned_LT."Source Type");
@@ -1993,15 +1953,13 @@ codeunit 5079459 "BET FN EDI Mgt"
                     EDIErrorCodesAssArchive_LT.TransferFields(EDIErrorCodesAssigned_LT);
                     EDIErrorCodesAssArchive_LT."Time Archived" := Time();
                     EDIErrorCodesAssArchive_LT."Date Archived" := WorkDate();
-                    EDIErrorCodesAssArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
+                    EDIErrorCodesAssArchive_LT."Archived By" := this.BETFNHelpersGeneral.ReturnUserId();
                     EDIErrorCodesAssArchive_LT."Version No." := IntegerBuffer_L + 1;
 
                     EDIErrorCodesAssArchive_LT.Insert();
                 end;
-            // ...BEDAV FL 09.02.17
-
             else
-                OnMoveEDIRecordToArchiveElseCase(RecRefToMove_PTR);
+                this.OnMoveEDIRecordToArchiveElseCase(RecRefToMove_PTR);
         end;
     end;
 
@@ -2024,9 +1982,7 @@ codeunit 5079459 "BET FN EDI Mgt"
     var
         CharBuffer_L: Char;
     begin
-        // BEDAV CZ 10.02.16
         //BOM am Begin von UTF-8 Files hinzufuegen
-
         if Line_P = '' then
             exit;
 
@@ -2155,14 +2111,14 @@ codeunit 5079459 "BET FN EDI Mgt"
 
     procedure SetSkipError(SetSkipError_P: Boolean)
     begin
-        SkipError_G := SetSkipError_P;
+        this.SkipError_G := SetSkipError_P;
     end;
 
     [Obsolete('#32318 Pending removal - Procedure SetSkipGetStamp(..) is useless - set paremeter newer used', '24.2')]
     procedure SetSkipGetStamp(NewSkipGetStamp_P: Boolean)
     begin
 #pragma warning disable AA0206
-        SkipGetStamp_G := NewSkipGetStamp_P; // ... BEDAV BSF 31.03.16 ...
+        this.SkipGetStamp_G := NewSkipGetStamp_P;
 #pragma warning restore AA0206
     end;
 
@@ -2170,7 +2126,6 @@ codeunit 5079459 "BET FN EDI Mgt"
     var
         EDIProcessBatchMgt_LC: Codeunit "BET FN EDI Process Batch Mgt";
     begin
-        // BEDAV CZ 10.02.16
         //Startet die Verarbeitung von EDI-Nachrichten..
         Commit();
         Clear(EDIProcessBatchMgt_LC);
@@ -2188,7 +2143,6 @@ codeunit 5079459 "BET FN EDI Mgt"
     var
         EDIProcessMgt_LC: Codeunit "BET FN EDI Process Mgt";
     begin
-        // BEDAV CZ 10.02.16
         //Startet die Verarbeitung von EDI-Nachrichten..
         Commit();
         Clear(EDIProcessMgt_LC);
@@ -2212,7 +2166,6 @@ codeunit 5079459 "BET FN EDI Mgt"
         EDISizeConversion_LT: Record "BET FN EDI Size Conversion";
         BETFNFeatureKeyManagement: Codeunit "BET FN Feature Key Mgt";
     begin
-        // BEDAV CZ 10.02.16
         EDIColourConversion_LT.Reset();
         EDIColourConversion_LT.SetRange("Vendor No. internal", VendorNo_P);
         if not EDIColourConversion_LT.IsEmpty() then
