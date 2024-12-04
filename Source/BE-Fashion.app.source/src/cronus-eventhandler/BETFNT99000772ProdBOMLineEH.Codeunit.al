@@ -35,7 +35,7 @@ codeunit 5079219 "BET FN T99000772ProdBOMLineEH"
         ProductionBOMLineFunctions_LC.OnAfterInsert_FN(Rec, RunTrigger);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Production BOM Line", OnBeforeValidateEvent, 'No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Production BOM Line", OnBeforeValidateEvent, "No.", false, false)]
     local procedure OnBeforeValidateNo(var Rec: Record "Production BOM Line")
     var
         ProductionBOMLineFunctions_LC: Codeunit "BET FN Production BOM Ln Funcs";

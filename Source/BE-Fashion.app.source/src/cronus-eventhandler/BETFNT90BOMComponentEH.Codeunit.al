@@ -13,7 +13,7 @@ codeunit 5407637 "BET FN T90BOMComponentEH"
         BOMComponentFunctions_LC.SetBOMComponent_FN(BOMComponent, Item);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"BOM Component", OnAfterValidateEvent, 'Variant Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"BOM Component", OnAfterValidateEvent, "Variant Code", false, false)]
     local procedure OnAfterValidateVariantCode(var Rec: Record "BOM Component"; var xRec: Record "BOM Component"; CurrFieldNo: Integer)
     var
         BOMComponentFunctions_LC: Codeunit "BET FN BOM Component Functions";

@@ -13,7 +13,7 @@ codeunit 5407847 "BET FN T121PurchRcptLineEH"
         ProductionMgt_LC.UpdatePurchLineComponentCost(PurchLine);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purch. Rcpt. Line", OnBeforeValidateEvent, 'Vendor Item No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purch. Rcpt. Line", OnBeforeValidateEvent, "Vendor Item No.", false, false)]
     local procedure OnBeforeValidateVendorItemNo(var Rec: Record "Purch. Rcpt. Line"; var xRec: Record "Purch. Rcpt. Line"; CurrFieldNo: Integer)
     var
         PurchRcptLineFunctions_LC: Codeunit "BET FN Purchase Rcpt Ln Funcs";

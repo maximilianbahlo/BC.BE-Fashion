@@ -26,7 +26,7 @@ codeunit 5407785 "BET FN T7316WarehouseRcptHdrEH"
             INDESADVMgt_LC.ClearAssignedINDESADV(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Header", OnAfterValidateEvent, 'Location Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Header", OnAfterValidateEvent, "Location Code", false, false)]
     local procedure OnAfterValidateLocationCode(var Rec: Record "Warehouse Receipt Header"; var xRec: Record "Warehouse Receipt Header"; CurrFieldNo: Integer)
     var
         AdviceMgt_LC: Codeunit "BET FN Advice Mgt";

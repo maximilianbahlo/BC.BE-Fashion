@@ -23,7 +23,7 @@ codeunit 5232641 "BET FN T7321WarehouseShptLnEH"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Line", OnAfterValidateEvent, 'Qty. to Ship', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Line", OnAfterValidateEvent, "Qty. to Ship", false, false)]
     local procedure OnAfterValidateQtytoShip(var Rec: Record "Warehouse Shipment Line"; var xRec: Record "Warehouse Shipment Line"; CurrFieldNo: Integer)
     var
         BETFNWarehouseShptLnFuncs: Codeunit "BET FN Warehouse Shpt Ln Funcs";
@@ -35,7 +35,7 @@ codeunit 5232641 "BET FN T7321WarehouseShptLnEH"
 
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Line", OnBeforeValidateEvent, 'Qty. to Ship (Base)', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Line", OnBeforeValidateEvent, "Qty. to Ship (Base)", false, false)]
     local procedure OnBeforeValidateQtytoShipBase(var Rec: Record "Warehouse Shipment Line"; var xRec: Record "Warehouse Shipment Line"; CurrFieldNo: Integer)
     var
         WhseShptLineFunctions_LC: Codeunit "BET FN Warehouse Shpt Ln Funcs";
@@ -44,7 +44,7 @@ codeunit 5232641 "BET FN T7321WarehouseShptLnEH"
         WhseShptLineFunctions_LC.CheckQtyPerUnitOfMeasure(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Line", OnBeforeValidateEvent, 'Variant Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Line", OnBeforeValidateEvent, "Variant Code", false, false)]
     local procedure OnBeforeValidateVariantCode(var Rec: Record "Warehouse Shipment Line"; var xRec: Record "Warehouse Shipment Line"; CurrFieldNo: Integer)
     var
         WhseShptLineFunctions_LC: Codeunit "BET FN Warehouse Shpt Ln Funcs";

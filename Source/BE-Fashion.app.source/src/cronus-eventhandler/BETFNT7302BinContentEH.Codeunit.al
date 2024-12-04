@@ -45,7 +45,7 @@ codeunit 5407787 "BET FN T7302BinContentEH"
         BinContentFunctions_LC.ForbidRename(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Bin Content", OnAfterValidateEvent, 'Variant Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Bin Content", OnAfterValidateEvent, "Variant Code", false, false)]
     local procedure OnAfterValidateVariantCode(var Rec: Record "Bin Content"; var xRec: Record "Bin Content"; CurrFieldNo: Integer)
     var
         WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
@@ -54,7 +54,7 @@ codeunit 5407787 "BET FN T7302BinContentEH"
         WHSGoodDataMgt_LC.VerifyFashionAttributesBinContent_FN(Rec, Rec.FieldNo(Rec."Variant Code"));
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Bin Content", OnAfterValidateEvent, 'Zone Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Bin Content", OnAfterValidateEvent, "Zone Code", false, false)]
     local procedure OnAfterValidateZoneCode(var Rec: Record "Bin Content"; xRec: Record "Bin Content"; CurrFieldNo: Integer)
     var
         BinContentFunctions_LC: Codeunit "BET FN Bin Content Functions";

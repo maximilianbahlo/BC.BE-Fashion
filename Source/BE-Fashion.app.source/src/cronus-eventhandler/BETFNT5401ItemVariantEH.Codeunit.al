@@ -59,7 +59,7 @@ codeunit 5407824 "BET FN T5401ItemVariantEH"
             ItemVariantFunctions_LC.RenameIsNotAllowed(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Item Variant", OnAfterValidateEvent, 'Description', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Variant", OnAfterValidateEvent, Description, false, false)]
     local procedure OnAfterValidateEventDescription(var Rec: Record "Item Variant"; var xRec: Record "Item Variant"; CurrFieldNo: Integer)
     var
         BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
@@ -72,7 +72,7 @@ codeunit 5407824 "BET FN T5401ItemVariantEH"
         BETFNCorrectionMgtItem.CreateCorrectionEntryLineForDescription(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Item Variant", OnAfterValidateEvent, 'Description 2', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Variant", OnAfterValidateEvent, "Description 2", false, false)]
     local procedure OnAfterValidateEventDescription2(var Rec: Record "Item Variant"; var xRec: Record "Item Variant"; CurrFieldNo: Integer)
     var
         BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";

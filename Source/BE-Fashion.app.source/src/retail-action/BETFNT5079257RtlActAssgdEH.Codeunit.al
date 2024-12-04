@@ -9,7 +9,7 @@ codeunit 5407849 "BET FN T5079257RtlActAssgdEH"
     var
         RetailActionMgt_GC: Codeunit "BET FN Retail Action Mgt";
 
-    [EventSubscriber(ObjectType::Table, Database::"BET FN Retail Action Assigned", OnAfterValidateEvent, 'Item No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"BET FN Retail Action Assigned", OnAfterValidateEvent, "Item No.", false, false)]
     local procedure OnAfterValidateItemNo(var Rec: Record "BET FN Retail Action Assigned"; var xRec: Record "BET FN Retail Action Assigned"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary() then
@@ -23,7 +23,7 @@ codeunit 5407849 "BET FN T5079257RtlActAssgdEH"
         RetailActionMgt_GC.UpdatePrices(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"BET FN Retail Action Assigned", OnAfterValidateEvent, 'Order No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"BET FN Retail Action Assigned", OnAfterValidateEvent, "Order No.", false, false)]
     local procedure OnAfterValidateOrderNo(var Rec: Record "BET FN Retail Action Assigned"; var xRec: Record "BET FN Retail Action Assigned"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary() then
@@ -34,7 +34,7 @@ codeunit 5407849 "BET FN T5079257RtlActAssgdEH"
         RetailActionMgt_GC.CalcExpectedReceiptDate(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"BET FN Retail Action Assigned", OnAfterValidateEvent, 'Unit Price', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"BET FN Retail Action Assigned", OnAfterValidateEvent, "Unit Price", false, false)]
     local procedure OnAfterValidateUnitPrice(var Rec: Record "BET FN Retail Action Assigned"; var xRec: Record "BET FN Retail Action Assigned"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary() then
@@ -44,7 +44,7 @@ codeunit 5407849 "BET FN T5079257RtlActAssgdEH"
         RetailActionMgt_GC.UpdateReduction(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"BET FN Retail Action Assigned", OnAfterValidateEvent, 'Campaign Unit Price', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"BET FN Retail Action Assigned", OnAfterValidateEvent, "Campaign Unit Price", false, false)]
     local procedure OnAfterValidateCampaignPrice(var Rec: Record "BET FN Retail Action Assigned"; var xRec: Record "BET FN Retail Action Assigned"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary() then
@@ -57,7 +57,7 @@ codeunit 5407849 "BET FN T5079257RtlActAssgdEH"
         RetailActionMgt_GC.UpdateReduction(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"BET FN Retail Action Assigned", OnAfterValidateEvent, 'Reduction', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"BET FN Retail Action Assigned", OnAfterValidateEvent, Reduction, false, false)]
     local procedure OnAfterValidateReduction(var Rec: Record "BET FN Retail Action Assigned"; var xRec: Record "BET FN Retail Action Assigned"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary() then
@@ -67,7 +67,7 @@ codeunit 5407849 "BET FN T5079257RtlActAssgdEH"
         RetailActionMgt_GC.UpdatePrices(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"BET FN Retail Action Assigned", OnAfterValidateEvent, 'Action Reduction %', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"BET FN Retail Action Assigned", OnAfterValidateEvent, "Action Reduction %", false, false)]
     local procedure OnAfterValidateActionReduction(var Rec: Record "BET FN Retail Action Assigned"; var xRec: Record "BET FN Retail Action Assigned"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary() then
@@ -77,7 +77,7 @@ codeunit 5407849 "BET FN T5079257RtlActAssgdEH"
         RetailActionMgt_GC.UpdatePrices(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"BET FN Retail Action Assigned", OnAfterValidateEvent, 'Colour Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"BET FN Retail Action Assigned", OnAfterValidateEvent, "Colour Code", false, false)]
     local procedure OnAfterValidateColourCode(var Rec: Record "BET FN Retail Action Assigned"; var xRec: Record "BET FN Retail Action Assigned"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary() then
@@ -90,7 +90,7 @@ codeunit 5407849 "BET FN T5079257RtlActAssgdEH"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"BET FN Retail Action Assigned", OnAfterValidateEvent, 'Canceled', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"BET FN Retail Action Assigned", OnAfterValidateEvent, Canceled, false, false)]
     local procedure OnAfterValidateCanceled(var Rec: Record "BET FN Retail Action Assigned"; var xRec: Record "BET FN Retail Action Assigned"; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary() then

@@ -22,7 +22,7 @@ codeunit 5407786 "BET FN T7311WarehouseJnlLnEH"
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Warehouse Journal Line", OnBeforeValidateEvent, 'Whse. Document Type', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Journal Line", OnBeforeValidateEvent, "Whse. Document Type", false, false)]
     local procedure OnBeforeValidateWhseDocumentType(var Rec: Record "Warehouse Journal Line"; var xRec: Record "Warehouse Journal Line"; CurrFieldNo: Integer)
     var
         WhseJnlLineFunctions_LC: Codeunit "BET FN Warehouse Jnl Ln Funcs";
@@ -31,7 +31,7 @@ codeunit 5407786 "BET FN T7311WarehouseJnlLnEH"
         WhseJnlLineFunctions_LC.OnBeforeValidateWhseDocumentType_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Warehouse Journal Line", OnAfterValidateEvent, 'Item No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Journal Line", OnAfterValidateEvent, "Item No.", false, false)]
     local procedure OnAfterValidateItemNo(var Rec: Record "Warehouse Journal Line"; var xRec: Record "Warehouse Journal Line"; CurrFieldNo: Integer)
     var
         Item: Record Item;
@@ -44,7 +44,7 @@ codeunit 5407786 "BET FN T7311WarehouseJnlLnEH"
         WhseJnlLineFunctions_LC.FillFNFieldsOnWhseJnlLineFromItem(Rec, xRec, CurrFieldNo, Item);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Warehouse Journal Line", OnAfterValidateEvent, 'Variant Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Journal Line", OnAfterValidateEvent, "Variant Code", false, false)]
     local procedure OnAfterValidateVariantCode(var Rec: Record "Warehouse Journal Line"; var xRec: Record "Warehouse Journal Line"; CurrFieldNo: Integer)
     var
         WhseJnlLineFunctions_LC: Codeunit "BET FN Warehouse Jnl Ln Funcs";

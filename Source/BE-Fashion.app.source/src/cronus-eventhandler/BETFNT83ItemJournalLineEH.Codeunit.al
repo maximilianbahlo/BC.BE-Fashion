@@ -49,7 +49,7 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         ItemJournalLineFunctions_LC.FillFNFieldsInItemJnlLineFromItem(ItemJournalLine, Item);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnBeforeValidateEvent, 'Item No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnBeforeValidateEvent, "Item No.", false, false)]
     local procedure OnBeforeValidateItemNo(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
@@ -58,7 +58,7 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         ItemJournalLineFunctions_LC.InitFields_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, 'Item No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, "Item No.", false, false)]
     local procedure OnAfterValidateItemNo(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
@@ -77,7 +77,7 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         ConsignmentMgt_LC.SetConsignmentValuesOnItemJnlLine(Rec, Rec.FieldNo("Item No."));
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, 'Posting Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, "Posting Date", false, false)]
     local procedure OnAfterValidatePostingDate(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
@@ -90,7 +90,7 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
             ItemJournalLineFunctions_LC.CalcUnitCostConsignment(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, 'Unit Of Measure Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, "Unit Of Measure Code", false, false)]
     local procedure OnAfterValidateUnitOfMeasureCode(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
@@ -99,7 +99,7 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         ItemJournalLineFunctions_LC.CalcGrossSalesPricesForUnitOfMeasureCode(Rec, xRec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, 'Location Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, "Location Code", false, false)]
     local procedure OnAfterValidateLocationCode(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
@@ -108,7 +108,7 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         ItemJournalLineFunctions_LC.CalcGrossSalesPricesForLocationCode(Rec, xRec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, 'New Location Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, "New Location Code", false, false)]
     local procedure OnAfterValidateNewLocationCode(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
@@ -117,7 +117,7 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         ItemJournalLineFunctions_LC.CalcGrossSalesPricesForNewLocationCode(Rec, xRec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, 'Variant Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, "Variant Code", false, false)]
     local procedure OnAfterValidateVariantCode(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
@@ -135,7 +135,7 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         ItemJournalLineFunctions_LC.FillFNFieldsInItemJnlLineFromItemVariant(Rec, xRec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, 'Quantity', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, Quantity, false, false)]
     local procedure OnAfterValidateQuantity(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
@@ -148,7 +148,7 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         SalesBonusMgt_LC.GetSalesBonus_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, 'Bin Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, "Bin Code", false, false)]
     local procedure OnAfterValidateBinCode(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
@@ -157,7 +157,7 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
         ItemJournalLineFunctions_LC.GetZoneCodeForBin(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, 'New Bin Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, "New Bin Code", false, false)]
     local procedure OnAfterValidateNewBinCode(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";

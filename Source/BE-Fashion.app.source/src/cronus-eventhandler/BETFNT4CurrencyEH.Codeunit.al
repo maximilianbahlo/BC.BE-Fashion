@@ -24,7 +24,7 @@ codeunit 5407632 "BET FN T4CurrencyEH"
             CurrencyFunctions_LC.CheckCurrency_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Currency, OnAfterValidateEvent, 'ISO Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Currency, OnAfterValidateEvent, "ISO Code", false, false)]
     local procedure OnAfterValidate_ISOCode(var Rec: Record Currency; var xRec: Record Currency; CurrFieldNo: Integer)
     var
         CurrencyFunctions_LC: Codeunit "BET FN Currency Functions";

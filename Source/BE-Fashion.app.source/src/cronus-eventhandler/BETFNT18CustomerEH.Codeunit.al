@@ -17,7 +17,7 @@ codeunit 5407802 "BET FN T18CustomerEH"
             CustomerBlockReasonMgt_LC.SetDefaultCustomerBlockReasonOnCustomer(Rec, RunTrigger);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Customer, OnAfterValidateEvent, 'BET FN Customer Block Rsn Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Customer, OnAfterValidateEvent, "BET FN Customer Block Rsn Code", false, false)]
     local procedure OnAfterValidateCustomerBlockReason_FN(var Rec: Record Customer; var xRec: Record Customer; CurrFieldNo: Integer)
     var
         CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
@@ -26,7 +26,7 @@ codeunit 5407802 "BET FN T18CustomerEH"
         CustomerBlockReasonMgt_LC.OnAfterValidateCustomerBlockReasonOnCustomer(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Customer, OnAfterValidateEvent, 'BET FN Value Added ServGr. Cod', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Customer, OnAfterValidateEvent, "BET FN Value Added ServGr. Cod", false, false)]
     local procedure OnAfterValidateValueAddedServiceGroup_FN(var Rec: Record Customer; var xRec: Record Customer; CurrFieldNo: Integer)
     var
         BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
@@ -60,7 +60,7 @@ codeunit 5407802 "BET FN T18CustomerEH"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Customer, OnBeforeValidateEvent, 'BET FN Transfer Customer', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Customer, OnBeforeValidateEvent, "BET FN Transfer Customer", false, false)]
     local procedure OnBeforeValidateTransferCustomer_FN(var Rec: Record Customer; var xRec: Record Customer; CurrFieldNo: Integer);
     var
         CustomerFunctions: Codeunit "BET FN Customer Functions";
@@ -69,7 +69,7 @@ codeunit 5407802 "BET FN T18CustomerEH"
         CustomerFunctions.CheckTransferAndShadowCustomer(Rec, xRec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Customer, OnBeforeValidateEvent, 'BET FN Shadow Loc Customer', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Customer, OnBeforeValidateEvent, "BET FN Shadow Loc Customer", false, false)]
     local procedure OnBeforeValidateShadowCustomer_FN(var Rec: Record Customer; var xRec: Record Customer; CurrFieldNo: Integer);
     var
         CustomerFunctions: Codeunit "BET FN Customer Functions";

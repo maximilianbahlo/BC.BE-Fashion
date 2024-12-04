@@ -54,7 +54,7 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, 'Buy-from Vendor No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, "Buy-from Vendor No.", false, false)]
     local procedure OnAfterValidateBuyFromVendor_FN(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     var
         VendorTypeMgt_LC: Codeunit "BET FN Vendor Type Mgt";
@@ -72,7 +72,7 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
         PurchaseHeaderFunctions_LC.InitPurchaseHeader_FN(PurchHeader);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, 'Expected Receipt Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, "Expected Receipt Date", false, false)]
     local procedure OnAfterValidateExpectedReceiptDate(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     var
         PurchaseHeaderFunctions_LC: Codeunit "BET FN Purchase Header Funcs";
@@ -81,7 +81,7 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
         PurchaseHeaderFunctions_LC.OnAfterValidateExpectedReceiptDate_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, 'Lead Time Calculation', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, "Lead Time Calculation", false, false)]
     local procedure OnAfterValidateLeadTimeCalculation(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     var
         PurchaseHeaderFunctions_LC: Codeunit "BET FN Purchase Header Funcs";
@@ -90,7 +90,7 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
         PurchaseHeaderFunctions_LC.OnAfterValidateLeadTimeCalculation_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnBeforeValidateEvent, 'Document Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnBeforeValidateEvent, "Document Date", false, false)]
     local procedure OnBeforeValidateDocumentDate(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     var
         PurchaseHeaderFunctions_LC: Codeunit "BET FN Purchase Header Funcs";
@@ -108,7 +108,7 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
         PurchaseHeaderFunctions_LC.OnUpdatePurchLinesByChangedFieldName_FN(PurchHeader, PurchLine, ChangedFieldName, ChangedFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnBeforeValidateEvent, 'Due Date', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnBeforeValidateEvent, "Due Date", false, false)]
     local procedure OnBeforeValidateDueDate(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     var
         PurchaseHeaderFunctions_LC: Codeunit "BET FN Purchase Header Funcs";
@@ -117,7 +117,7 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
         PurchaseHeaderFunctions_LC.OnBeforeValidateDueDate_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnBeforeValidateEvent, 'Vendor Order No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnBeforeValidateEvent, "Vendor Order No.", false, false)]
     local procedure OnBeforeValidateVendorOrderNo(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     var
         PurchaseHeaderFunctions_LC: Codeunit "BET FN Purchase Header Funcs";
