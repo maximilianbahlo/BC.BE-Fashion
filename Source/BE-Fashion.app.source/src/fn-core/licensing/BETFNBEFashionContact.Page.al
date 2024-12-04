@@ -17,7 +17,7 @@ page 5079304 "BET FN BE-Fashion Contact"
                 Editable = false;
                 Visible = TopBannerVisible;
 
-                field(MediaResourcesStandard; MediaResourcesStandard."Media Reference")
+                field(MediaResourcesStandard; this.MediaResourcesStandard."Media Reference")
                 {
                     ApplicationArea = All;
                     Editable = false;
@@ -29,20 +29,20 @@ page 5079304 "BET FN BE-Fashion Contact"
                 Editable = false;
                 ShowCaption = false;
 
-                field(TestPeriod; TestPeriodLbl)
+                field(TestPeriod; this.TestPeriodLbl)
                 {
                     ApplicationArea = Basic, Suite;
                     Editable = false;
                     ShowCaption = false;
                     Style = Strong;
                 }
-                field(Contact; ContactLbl)
+                field(Contact; this.ContactLbl)
                 {
                     ApplicationArea = Basic, Suite;
                     Editable = false;
                     ShowCaption = false;
                 }
-                field(EmailAdress; EmailAdressLbl)
+                field(EmailAdress; this.EmailAdressLbl)
                 {
                     ApplicationArea = Basic, Suite;
                     Editable = false;
@@ -51,10 +51,10 @@ page 5079304 "BET FN BE-Fashion Contact"
 
                     trigger OnDrillDown()
                     begin
-                        Hyperlink(EmailAdressMailToLbl);
+                        Hyperlink(this.EmailAdressMailToLbl);
                     end;
                 }
-                field(Url; UrlTxt)
+                field(Url; this.UrlTxt)
                 {
                     ApplicationArea = Basic, Suite;
                     Editable = false;
@@ -63,7 +63,7 @@ page 5079304 "BET FN BE-Fashion Contact"
 
                     trigger OnDrillDown()
                     begin
-                        Hyperlink(UrlTxt);
+                        Hyperlink(this.UrlTxt);
                     end;
                 }
             }
@@ -91,7 +91,7 @@ page 5079304 "BET FN BE-Fashion Contact"
 
     trigger OnInit();
     begin
-        LoadTopBanners();
+        this.LoadTopBanners();
     end;
 
     var
@@ -101,20 +101,22 @@ page 5079304 "BET FN BE-Fashion Contact"
         MediaResourcesStandard: Record "Media Resources";
         TopBannerVisible: Boolean;
         ContactLbl: Label 'Contact us by phone or email. We will reply to you within the next 2 working days.';
-        EmailAdressLbl: Label 'be-fashion-info@be-terna.com';
-        EmailAdressMailToLbl: Label 'mailto:be-fashion-info@be-terna.com';
+#pragma warning disable AA0240
+        EmailAdressLbl: Label 'be-fashion-info@be-terna.com', Locked = true;
+        EmailAdressMailToLbl: Label 'mailto:be-fashion-info@be-terna.com', Locked = true;
+#pragma warning restore AA0240
         TestPeriodLbl: Label 'The test period has ended. Do you have questions or need more information?';
         UrlTxt: Label 'https://www.be-terna.com/de/industrien/fashion';
 
     local procedure LoadTopBanners();
     begin
-        if MediaRepositoryStandard.Get('AssistedSetup-NoText-400px.png', Format(CurrentClientType())) and
-           MediaRepositoryDone.Get('AssistedSetupDone-NoText-400px.png', Format(CurrentClientType()))
+        if this.MediaRepositoryStandard.Get('AssistedSetup-NoText-400px.png', Format(CurrentClientType())) and
+           this.MediaRepositoryDone.Get('AssistedSetupDone-NoText-400px.png', Format(CurrentClientType()))
         then
-            if MediaResourcesStandard.Get(MediaRepositoryStandard."Media Resources Ref") and
-               MediaResourcesDone.Get(MediaRepositoryDone."Media Resources Ref")
+            if this.MediaResourcesStandard.Get(this.MediaRepositoryStandard."Media Resources Ref") and
+               this.MediaResourcesDone.Get(this.MediaRepositoryDone."Media Resources Ref")
             then
-                TopBannerVisible := MediaResourcesDone."Media Reference".HasValue();
+                this.TopBannerVisible := this.MediaResourcesDone."Media Reference".HasValue();
     end;
 
 }

@@ -84,6 +84,7 @@ table 5138671 "BET FN Colour Position"
     /// CopyPositionsFormItem.
     /// </summary>
     /// <param name="ItemNo_P">VAR Code[20].</param>
+    [Obsolete('Pending removal. Unused procedure', '25.1')]
     procedure CopyPositionsFormItem(var ItemNo_P: Code[20])
     var
         ColourPosition2_LT: Record "BET FN Colour Position";

@@ -146,7 +146,9 @@ page 5407627 "BET FN Item CategoryTree List2"
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Item Category Group';
                 ObsoleteTag = '24.0';
+#pragma warning disable AW0014
                 Visible = false;
+#pragma warning restore AW0014
                 Enabled = false;
                 action("&Dimensions")
                 {

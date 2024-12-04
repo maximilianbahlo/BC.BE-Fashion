@@ -6,7 +6,7 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
 {
     Caption = 'Set up a BE-terna Fashion company';
     PageType = NavigatePage;
-    ApplicationArea = "Basic, Suite";
+    ApplicationArea = Basic, Suite;
 
     layout
     {
@@ -21,20 +21,20 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
                     Caption = 'Try BE-terna Fashion with your own data';
                     InstructionalText = 'Explore the benefits of BE-terna Fashion with your own company data for 30 days.';
                 }
-                field(Content1Lbl; Content1Lbl)
+                field(Content1Lbl; this.Content1Lbl)
                 {
                     Editable = false;
                     MultiLine = true;
                     ShowCaption = false;
                 }
-                field(Content2Lbl; Content2Lbl)
+                field(Content2Lbl; this.Content2Lbl)
                 {
                     Editable = false;
                     MultiLine = true;
                     ShowCaption = false;
-                    Visible = not IsPreview;
+                    Visible = not this.IsPreview;
                 }
-                field(Content3Lbl; Content3Lbl)
+                field(Content3Lbl; this.Content3Lbl)
                 {
                     Editable = false;
                     MultiLine = true;
@@ -50,13 +50,13 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
                     Caption = 'We''re ready, let''s get started';
                     InstructionalText = 'You can keep using the Cronus demo company for evaluation, also when the trial ends. Just go to My Settings and choose the Cronus company.';
                 }
-                field(Content4Lbl; Content4Lbl)
+                field(Content4Lbl; this.Content4Lbl)
                 {
                     Editable = false;
                     MultiLine = true;
                     ShowCaption = false;
                 }
-                field(LinkControl; LinkLbl)
+                field(LinkControl; this.LinkLbl)
                 {
                     Editable = false;
                     MultiLine = false;
@@ -64,15 +64,15 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
 
                     trigger OnDrillDown()
                     begin
-                        Hyperlink(UrlTxt);
+                        Hyperlink(this.UrlTxt);
                     end;
                 }
-                field(TermsAndConditionsCheckBox; TermsAndConditionsAccepted)
+                field(TermsAndConditionsCheckBox; this.TermsAndConditionsAccepted)
                 {
                     Caption = 'I accept the Terms & Conditions';
                     ToolTip = 'Check this box to accept the Terms & Conditions.';
                 }
-                field(CreateDemoDataCheckBox; CreateDemoDataCheckBoxValue)
+                field(CreateDemoDataCheckBox; this.CreateDemoDataCheckBoxValue)
                 {
                     Caption = 'Create demo data';
                     ToolTip = 'Create demo data.';
@@ -96,7 +96,7 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
 
                 trigger OnAction()
                 begin
-                    NextStep(true);
+                    this.NextStep(true);
                 end;
             }
             action(ActionNext)
@@ -108,7 +108,7 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
 
                 trigger OnAction()
                 begin
-                    NextStep(false);
+                    this.NextStep(false);
                 end;
             }
             action(ActionStartTrial)
@@ -123,7 +123,7 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
 
                 trigger OnAction()
                 begin
-                    StartTrialAction();
+                    this.StartTrialAction();
                 end;
             }
         }
@@ -131,9 +131,9 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
 
     trigger OnOpenPage()
     begin
-        Step := Step::Start;
-        EnableControls();
-        OnIsRunningPreview(IsPreview);
+        this.Step := this.Step::Start;
+        this.EnableControls();
+        this.OnIsRunningPreview(this.IsPreview);
     end;
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
@@ -141,8 +141,8 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
         ConfirmManagement: Codeunit "Confirm Management";
     begin
         if CloseAction = Action::OK then
-            if not TrialWizardCompleted then
-                if not ConfirmManagement.GetResponse(AbortTrialQst, false) then
+            if not this.TrialWizardCompleted then
+                if not ConfirmManagement.GetResponse(this.AbortTrialQst, false) then
                     Error('');
     end;
 
@@ -166,50 +166,50 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
 
     local procedure EnableControls()
     begin
-        ResetControls();
+        this.ResetControls();
 
-        case Step of
-            Step::Start:
-                ShowStartStep();
-            Step::Finish:
-                ShowFinalStep();
+        case this.Step of
+            this.Step::Start:
+                this.ShowStartStep();
+            this.Step::Finish:
+                this.ShowFinalStep();
         end;
     end;
 
     local procedure NextStep(Backwards: Boolean)
     begin
         if Backwards then
-            Step := Step - 1
+            this.Step := this.Step - 1
         else
-            Step := Step + 1;
+            this.Step := this.Step + 1;
 
-        EnableControls();
+        this.EnableControls();
     end;
 
     local procedure ShowStartStep()
     begin
-        FirstStepVisible := true;
-        BackActionEnabled := false;
+        this.FirstStepVisible := true;
+        this.BackActionEnabled := false;
     end;
 
     local procedure ShowFinalStep()
     begin
-        FinalStepVisible := true;
-        NextActionEnabled := false;
+        this.FinalStepVisible := true;
+        this.NextActionEnabled := false;
     end;
 
     local procedure ResetControls()
     begin
-        BackActionEnabled := true;
-        NextActionEnabled := true;
+        this.BackActionEnabled := true;
+        this.NextActionEnabled := true;
 
-        FirstStepVisible := false;
-        FinalStepVisible := false;
+        this.FirstStepVisible := false;
+        this.FinalStepVisible := false;
     end;
 
     local procedure StartTrialAction()
     begin
-        TrialWizardCompleted := true;
+        this.TrialWizardCompleted := true;
         CurrPage.Close();
     end;
 
@@ -219,7 +219,7 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
     /// <returns>Return value of type Boolean.</returns>
     procedure Confirmed(): Boolean
     begin
-        exit(TermsAndConditionsAccepted and TrialWizardCompleted);
+        exit(this.TermsAndConditionsAccepted and this.TrialWizardCompleted);
     end;
 
     /// <summary>
@@ -228,7 +228,7 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
     /// <returns>Return value of type Boolean.</returns>
     procedure CreateDemoData(): Boolean
     begin
-        exit(Confirmed() and CreateDemoDataCheckBoxValue);
+        exit(this.Confirmed() and this.CreateDemoDataCheckBoxValue);
     end;
 
     [IntegrationEvent(false, false)]

@@ -122,7 +122,9 @@ codeunit 5079272 "BET FN Lib. Random"
     begin
         if FromRange >= ToRange then
             exit(FromDate);
+#pragma warning disable AA0217
         exit(CalcDate(StrSubstNo('<+%1D>', RandIntInRange(FromRange, ToRange)), FromDate));
+#pragma warning restore AA0217
     end;
 
     /// <summary>
