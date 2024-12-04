@@ -8,6 +8,9 @@ tableextension 5407861 "BET FN Item Journal Batch Ext" extends "Item Journal Bat
     {
         field(5079200; "BET FN Stockout Warning"; Boolean)
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = '#34747 Feature is not used in projects and therefore not longer maintained.';
+            ObsoleteTag = '25.1';
             DataClassification = CustomerContent;
             Caption = 'Stockout Warning';
             InitValue = true;

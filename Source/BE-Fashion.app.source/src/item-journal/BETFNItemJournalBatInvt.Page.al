@@ -41,6 +41,9 @@ page 5232658 "BET FN Item Journal Bat Invt"
                 }
                 field("Stockout Warning"; Rec."BET FN Stockout Warning")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#34747 Feature is not used in projects and therefore not longer maintained.';
+                    ObsoleteTag = '25.1';
                     ToolTip = 'Specifies the Stockout Warning.';
                 }
                 field("Location Code"; Rec."BET FN Location Code")

@@ -15,9 +15,11 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
     var
         ItemJournalBatch: Record "Item Journal Batch";
     begin
+#pragma warning disable AL0432
         if ItemJournalBatch.Get(ItemJournalLine."Journal Template Name", ItemJournalLine."Journal Batch Name") and
            not ItemJournalBatch."BET FN Stockout Warning" then
             IsHandled := true;
+#pragma warning restore AL0432
     end;
 
     /// <summary>
@@ -33,11 +35,13 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
         SalesLine: Record "Sales Line";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
+#pragma warning disable AL0432
         if ItemJournalBatch.Get(ItemJournalLine."Journal Template Name", ItemJournalLine."Journal Batch Name") and
            not ItemJournalBatch."BET FN Stockout Warning" then begin
             IsHandled := true;
             exit;
         end;
+#pragma warning restore AL0432
 
         if ItemNetChange > 0 then begin
             IsHandled := true;
