@@ -17,7 +17,8 @@ report 5079320 "BET FN Purchase Order Fashion"
     // beterna ROP 29.06.2018 #1139, Ländergrößen
     // beterna CLI 05.11.2018 #1087 PrintSize
 
-    UsageCategory = ReportsAndAnalysis;
+    ApplicationArea = All;
+    UsageCategory = None;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/PurchaseOrderFN.rdlc';
     Caption = 'Purchase Order';

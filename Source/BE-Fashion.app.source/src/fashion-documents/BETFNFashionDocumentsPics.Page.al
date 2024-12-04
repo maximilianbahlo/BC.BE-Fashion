@@ -16,6 +16,7 @@ page 5079201 "BET FN Fashion Documents Pics"
     ShowFilter = false;
     DelayedInsert = true;
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

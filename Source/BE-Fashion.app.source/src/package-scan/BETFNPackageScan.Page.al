@@ -9,6 +9,7 @@ page 5232575 "BET FN Package Scan"
     SourceTable = "BET FN Package Scan Header";
     InsertAllowed = false;
     ApplicationArea = All;
+        UsageCategory = None;
 
     layout
     {

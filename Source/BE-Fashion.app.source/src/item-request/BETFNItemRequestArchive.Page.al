@@ -7,6 +7,7 @@ page 5232654 "BET FN Item Request Archive"
     PageType = Document;
     SourceTable = "BET FN Item Request Head Arch";
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

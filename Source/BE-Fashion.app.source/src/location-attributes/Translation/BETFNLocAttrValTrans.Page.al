@@ -6,6 +6,7 @@ page 5079402 "BET FN Loc Attr Val Trans"
     PageType = List;
     SourceTable = "BET FN Loc Attr Val Trans";
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

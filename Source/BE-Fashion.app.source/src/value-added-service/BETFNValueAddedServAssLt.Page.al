@@ -16,6 +16,7 @@ page 5594074 "BET FN Value Added Serv Ass Lt"
     SourceTable = "BET FN Value Added Serv. Ass.";
     SourceTableView = sorting(Sequence);
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

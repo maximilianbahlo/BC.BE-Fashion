@@ -6,6 +6,7 @@ page 5079405 "BET FN Loc Attr Filter"
     SourceTable = "BET FN Loc Attr Filter Buffer";
     SourceTableTemporary = true;
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

@@ -23,7 +23,8 @@ report 5079403 "BET FN Sales Credit Memo FN"
     // beterna ROP 03.07.2018 #1139, Ländergrößen
     // beterna CLI 05.11.2018 #1087 PrintSize
 
-    UsageCategory = ReportsAndAnalysis;
+    ApplicationArea = All;
+    UsageCategory = None;
     DefaultLayout = RDLC;
     RDLCLayout = 'layout/SalesCreditMemoFN.rdlc';
     Caption = 'Sales - Credit Memo';

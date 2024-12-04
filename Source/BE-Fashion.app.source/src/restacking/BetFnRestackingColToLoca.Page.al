@@ -11,6 +11,7 @@ page 5594120 "BET FN Restacking Col. To-Loca"
     PageType = List;
     SourceTable = "BET FN Restacking Col. To-Loc.";
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

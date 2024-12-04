@@ -15,6 +15,7 @@ page 5594111 "BET FN Restacking"
     PageType = Card;
     SourceTable = "BET FN Restacking Header";
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

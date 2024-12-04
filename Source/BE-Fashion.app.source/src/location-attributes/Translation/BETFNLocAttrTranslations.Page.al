@@ -5,6 +5,7 @@ page 5079399 "BET FN Loc Attr Translations"
     PageType = List;
     SourceTable = "BET FN Loc Attr Translation";
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

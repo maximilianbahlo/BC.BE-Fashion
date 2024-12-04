@@ -5,6 +5,7 @@ page 5581082 "BET FN Whse. Receipt Package"
     SourceTable = "BET FN Whse. Receipt P. Header";
     InsertAllowed = false;
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

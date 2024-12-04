@@ -9,6 +9,7 @@ page 5232669 "BET FN Package Scan Archive"
     SourceTable = "BET FN Package Scan Hdr Arch";
     Editable = false;
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

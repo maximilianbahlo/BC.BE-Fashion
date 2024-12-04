@@ -3,7 +3,8 @@
 /// </summary>
 report 5594111 "BET FN Restacking Scan Req."
 {
-    UsageCategory = ReportsAndAnalysis;
+    ApplicationArea = All;
+    UsageCategory = None;
     Caption = 'Restacking Scan Request';
     DefaultLayout = RDLC;
     PreviewMode = PrintLayout;

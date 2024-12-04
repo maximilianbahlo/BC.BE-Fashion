@@ -7,6 +7,7 @@ page 5581068 "BET FN Package Pre. Matrix"
     DeleteAllowed = false;
     SourceTableTemporary = true;
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

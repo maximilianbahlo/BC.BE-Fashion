@@ -5,6 +5,7 @@ page 5079391 "BET FN Loc Attr Values"
     PageType = List;
     SourceTable = "BET FN Loc Attr Value";
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

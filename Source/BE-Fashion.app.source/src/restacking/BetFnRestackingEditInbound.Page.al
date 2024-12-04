@@ -9,6 +9,7 @@ page 5594124 "BET FN Restacking edit Inbound"
     SourceTable = "BET FN Restacking Inbound";
     SourceTableView = sorting("From-Location Code", "Item No.", Colour, "To-Location Code");
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

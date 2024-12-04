@@ -11,6 +11,7 @@ page 5138722 "BET FN Calculation Template"
     PageType = Card;
     SourceTable = "BET FN Calculation Tmplt Hdr";
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

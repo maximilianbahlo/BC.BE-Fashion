@@ -12,6 +12,7 @@ page 5594121 "BET FN Restacking Qty. Stat."
     SourceTable = "BET FN Restacking Stat. Temp";
     SourceTableTemporary = true;
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

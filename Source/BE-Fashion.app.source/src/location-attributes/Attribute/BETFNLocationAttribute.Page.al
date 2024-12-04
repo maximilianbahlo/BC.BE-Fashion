@@ -4,6 +4,8 @@ page 5079398 "BET FN Location Attribute"
     PageType = Card;
     RefreshOnActivate = true;
     SourceTable = "BET FN Location Attribute";
+    ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

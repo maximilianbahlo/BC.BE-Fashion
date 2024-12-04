@@ -5,15 +5,13 @@
 page 5594073 "BET FN Value Added Serv.GrServ"
 {
     // version FN,VAS
-
-    // beterna FD 02.11.2021  - #16223 Value Added Services
-
     Caption = 'Value Added Serv. Gr. Services';
     DelayedInsert = true;
     PageType = List;
     SourceTable = "BET FN Value Added Serv.GrLine";
     SourceTableView = sorting(Sequence);
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

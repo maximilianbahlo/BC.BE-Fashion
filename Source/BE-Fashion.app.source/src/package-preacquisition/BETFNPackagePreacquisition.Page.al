@@ -4,6 +4,7 @@ page 5581062 "BET FN Package Preacquisition"
     PageType = Card;
     SourceTable = "BET FN Package Preacqu. Header";
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

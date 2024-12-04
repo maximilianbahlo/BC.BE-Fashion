@@ -11,6 +11,7 @@ page 5594081 "BET FN Inventory Val."
     RefreshOnActivate = true;
     SourceTable = "BET FN Inventory Val. Header";
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

@@ -7,7 +7,7 @@ page 5581070 "BET FN Package Pre. P. O. Temp"
     InsertAllowed = false;
     DeleteAllowed = false;
     ApplicationArea = All;
-
+    UsageCategory = None;
     layout
     {
         area(Content)

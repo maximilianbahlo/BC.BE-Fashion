@@ -20,6 +20,7 @@ page 5232544 "BET FN Colour Entry Buffer"
     SourceTable = "BET FN Colour Entry Buffer";
     SourceTableTemporary = true;
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

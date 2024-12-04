@@ -14,6 +14,7 @@ page 5594085 "BET FN Inventory Val. Buffer"
     SourceTable = "BET FN Inventory Val. Buffer";
     SourceTableTemporary = true;
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

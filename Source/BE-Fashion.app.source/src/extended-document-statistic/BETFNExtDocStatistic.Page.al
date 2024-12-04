@@ -14,7 +14,7 @@ page 5594135 "BET FN Ext. Doc. Statistic"
     SourceTable = "BET FN Ext. Doc. Stat. Buffer";
     SourceTableTemporary = true;
     ApplicationArea = All;
-    UsageCategory = ReportsAndAnalysis;
+    UsageCategory = None;
 
     layout
     {

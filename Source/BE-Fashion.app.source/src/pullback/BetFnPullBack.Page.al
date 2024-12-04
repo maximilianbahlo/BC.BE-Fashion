@@ -7,6 +7,7 @@ page 5594100 "BET FN Pull Back"
     PageType = Card;
     SourceTable = "BET FN Pull Back Header";
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

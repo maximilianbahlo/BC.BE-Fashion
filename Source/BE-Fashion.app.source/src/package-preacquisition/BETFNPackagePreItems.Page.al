@@ -5,6 +5,7 @@ page 5581066 "BET FN Package Pre. Items"
     SourceTable = "BET FN Package Preacqu. Line";
     Editable = false;
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {

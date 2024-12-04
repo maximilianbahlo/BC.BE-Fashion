@@ -8,6 +8,7 @@ page 5594106 "BET FN Pull Back Statistic"
     PageType = Card;
     SourceTable = "BET FN Pull Back Header";
     ApplicationArea = All;
+    UsageCategory = None;
 
     layout
     {
