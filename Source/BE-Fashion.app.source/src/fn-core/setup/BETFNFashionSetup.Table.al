@@ -1272,6 +1272,14 @@ table 5079200 "BET FN Fashion Setup"
             TableRelation = "BET FN Cancel Reason".Code;
             ToolTip = 'Specifies the value of the Under-Receipt Cancel Reason Code field.';
         }
+
+        #region [inventory-matrix]
+        field(150; "Use former Matrix Calculation"; Boolean)
+        {
+            Caption = 'Use former Matrix Calculation';
+            ToolTip = 'If set, the former matrix calculation will be used instead of the current calculation.';
+        }
+        #endregion
     }
 
     keys

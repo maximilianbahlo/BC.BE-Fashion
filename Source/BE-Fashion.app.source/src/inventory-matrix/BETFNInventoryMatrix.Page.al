@@ -506,7 +506,9 @@ page 5079316 "BET FN Inventory Matrix"
                             if ShowKeepInStockQty_G then begin
                                 Rec."Start Date Keep in Stock Qty." := Today();
                                 Rec."Ending Date Keep in Stock Qty." := 0D;
-                                Rec.Modify();
+
+                                if not Rec.Modify() then
+                                    Rec.Insert();
                             end;
                             CurrPage.Update(false);
                         end;

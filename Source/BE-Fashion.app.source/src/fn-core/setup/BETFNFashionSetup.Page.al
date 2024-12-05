@@ -128,6 +128,9 @@ page 5079200 "BET FN Fashion Setup"
                 field("Matrix View for non editable"; Rec."Matrix View for non editable")
                 {
                 }
+                field("Use former Matrix Calculation"; Rec."Use former Matrix Calculation")
+                {
+                }
             }
             group(Availability)
             {
