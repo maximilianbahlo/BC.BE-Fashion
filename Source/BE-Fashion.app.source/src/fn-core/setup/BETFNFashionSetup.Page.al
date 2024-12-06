@@ -156,6 +156,10 @@ page 5079200 "BET FN Fashion Setup"
                 }
                 field("Check Warehouse Employee"; Rec."Check Warehouse Employee")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#34646 Pending removal - Field will be removed.';
+                    ObsoleteTag = '25.1';
                 }
                 field("Central Warehouse Retail"; Rec."Central Warehouse Retail")
                 {

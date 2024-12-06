@@ -13,16 +13,7 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
         CustomerBlockReasonMgt_LC.CreateChangeLogEntryForWhseShipHeader(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", OnBeforeErrorIfUserIsNotWhseEmployee, '', false, false)]
-    local procedure OnBeforeErrorIfUserIsNotWhseEmployee(LocationCode: Code[10]; var IsHandled: Boolean)
-    var
-        WMSManagementFunctions_LC: Codeunit "BET FN WMS Mgt Functions";
-    begin
-        // [cronus-object-functions]
-        WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", OnAfterValidateEvent, "Location Code", false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", OnAfterValidateEvent, 'Location Code', false, false)]
     local procedure OnAfterValidateLocationCode_FN(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";

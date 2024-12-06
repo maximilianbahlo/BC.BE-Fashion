@@ -4,13 +4,8 @@
 /// </summary>
 codeunit 5407781 "BET FN T7338BinCrtnWkshLnEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::"Bin Creation Worksheet Line", OnBeforeCheckName, '', false, false)]
-    local procedure OnBeforeCheckName(var WkshName: Code[10]; var LocationCode: Code[10]; var IsHandled: Boolean)
-    var
-        WMSManagementFunctions_LC: Codeunit "BET FN WMS Mgt Functions";
-    begin
-        // [cronus-object-functions]
-        WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
-    end;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#34646 Pending removal - field will be removed.';
+    ObsoleteTag = '25.1';
 }
 

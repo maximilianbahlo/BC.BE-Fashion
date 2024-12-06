@@ -5,6 +5,7 @@ codeunit 92020 "BET FN Transfer Customer"
     TestPermissions = Disabled;
 
     var
+        WarehouseEmployee: Record "Warehouse Employee";
         Assert: Codeunit Assert;
         LibrarySales: Codeunit "Library - Sales";
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
@@ -810,6 +811,7 @@ codeunit 92020 "BET FN Transfer Customer"
 
         // [GIVEN] Create sales order.
         LibraryWarehouse.CreateFullWMSLocation(Location, 2);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, true);
         BETFNLibrarySales.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, Location);
 
         Location.Get(SalesHeader."BET FN Transfer Cust Loc Code");
@@ -879,6 +881,7 @@ codeunit 92020 "BET FN Transfer Customer"
 
         // [GIVEN] Create sales order.
         LibraryWarehouse.CreateFullWMSLocation(Location, 2);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, true);
         BETFNLibrarySales.CreateSalesOrderTransferCustomer_FN(SalesHeader, true, Location);
 
         Location.Get(SalesHeader."BET FN Transfer Cust Loc Code");

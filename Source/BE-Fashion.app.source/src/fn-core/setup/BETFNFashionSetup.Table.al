@@ -811,6 +811,9 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Check Warehouse Employee';
             ToolTip = 'Specifies if Warehouse Employee will be checked.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#34646 Pending removal - Field will be removed.';
+            ObsoleteTag = '25.1';
         }
         field(5407802; "Reg. Inv. Restacking Nos."; Code[20])
         {

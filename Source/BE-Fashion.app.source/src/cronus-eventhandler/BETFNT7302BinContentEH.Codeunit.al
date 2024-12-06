@@ -4,15 +4,6 @@
 /// </summary>
 codeunit 5407787 "BET FN T7302BinContentEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::"Bin Content", OnBeforeGetWhseLocation, '', false, false)]
-    local procedure OnBeforeGetWhseLocation(LocationCode: Code[10]; ZoneCode: Code[10]; var IsHandled: Boolean)
-    var
-        WMSManagementFunctions_LC: Codeunit "BET FN WMS Mgt Functions";
-    begin
-        // [cronus-object-functions]
-        WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Bin Content", OnBeforeInsertEvent, '', false, false)]
     local procedure OnBeforeInsert(var Rec: Record "Bin Content"; RunTrigger: Boolean)
     var

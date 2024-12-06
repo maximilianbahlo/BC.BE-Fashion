@@ -689,6 +689,7 @@ codeunit 92003 "BET FN Sales Documents"
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
         WarehouseSourceFilter: Record "Warehouse Source Filter";
+        WarehouseEmployee: Record "Warehouse Employee";
         BETFNWarehouseJnlLnBuf: Codeunit "BET FN Warehouse Jnl Ln Buf";
         ILECountBeforePosting: Integer;
         SalesLineCount: Integer;
@@ -706,6 +707,8 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] 3 Verkaufsaufträge anlegen
         LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, true); // Simple Location w Shipment; Bin Mandatory
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
+
         // 1st Sales Order
         SalesHeader3.SetHideValidationDialog(true);
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, true, ''); // Use Bins
@@ -3089,6 +3092,7 @@ codeunit 92003 "BET FN Sales Documents"
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         WarehouseSourceFilter: Record "Warehouse Source Filter";
+        WarehouseEmployee: Record "Warehouse Employee";
     begin
         // [FEATURE] [Sales] [FN WHS]
         // [SCENARIO] Post warehouse shipment and check if external doc. no was overwritten on sales orders
@@ -3104,6 +3108,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Location
         LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, true);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
 
         // [GIVEN] Customer
         Customer.Get(BETFNLibrarySales.CreateCustomerNo());
@@ -3169,6 +3174,7 @@ codeunit 92003 "BET FN Sales Documents"
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         WarehouseSourceFilter: Record "Warehouse Source Filter";
+        WarehouseEmployee: Record "Warehouse Employee";
     begin
         // [FEATURE] [Sales] [FN WHS]
         // [SCENARIO] Post warehouse shipment and check if external doc. no was not overwritten on sales orders
@@ -3184,6 +3190,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [GIVEN] Location
         LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, true);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
 
         // [GIVEN] Customer
         Customer.Get(BETFNLibrarySales.CreateCustomerNo());

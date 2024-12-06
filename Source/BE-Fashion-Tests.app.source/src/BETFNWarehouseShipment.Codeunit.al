@@ -5,6 +5,7 @@ codeunit 92060 "BET FN Warehouse Shipment"
     TestPermissions = Disabled;
 
     var
+        WarehouseEmployee: Record "Warehouse Employee";
         Assert: Codeunit Assert;
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
@@ -135,6 +136,7 @@ codeunit 92060 "BET FN Warehouse Shipment"
 
         // [GIVEN] Location
         LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, true);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
 
         // [GIVEN] Customer
         Customer.Get(BETFNLibrarySales.CreateCustomerNo());
@@ -214,6 +216,7 @@ codeunit 92060 "BET FN Warehouse Shipment"
 
         // [GIVEN] Location
         LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, true);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
 
         // [GIVEN] Customer
         Customer.Get(BETFNLibrarySales.CreateCustomerNo());

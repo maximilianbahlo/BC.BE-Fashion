@@ -11,6 +11,7 @@ codeunit 92014 "BET FN Advice"
     end;
 
     var
+        WarehouseEmployee: Record "Warehouse Employee";
         LibraryPurchase: Codeunit "Library - Purchase";
         LibraryWarehouse: Codeunit "Library - Warehouse";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
@@ -29,7 +30,6 @@ codeunit 92014 "BET FN Advice"
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
         Vendor: Record Vendor;
-        WarehouseEmployee: Record "Warehouse Employee";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
     begin
@@ -95,7 +95,6 @@ codeunit 92014 "BET FN Advice"
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
         Vendor: Record Vendor;
-        WarehouseEmployee: Record "Warehouse Employee";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         WarehouseRequest: Record "Warehouse Request";
@@ -118,6 +117,7 @@ codeunit 92014 "BET FN Advice"
 
         // lagermitarbeiter anlegen
         LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location."BET FN Advice Def Target Loc", false);
 
         // EK- Bestellung freigeben
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
@@ -233,7 +233,6 @@ codeunit 92014 "BET FN Advice"
         PostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
         PurchaseHeader: Record "Purchase Header";
         Vendor: Record Vendor;
-        WarehouseEmployee: Record "Warehouse Employee";
         WarehouseEntry: Record "Warehouse Entry";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
@@ -262,6 +261,7 @@ codeunit 92014 "BET FN Advice"
 
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, Vendor."No.");
         LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location."BET FN Advice Def Target Loc", false);
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
 
         // [GIVEN] Wareneingang erstellen
@@ -397,7 +397,6 @@ codeunit 92014 "BET FN Advice"
         PostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
         PurchaseHeader: Record "Purchase Header";
         Vendor: Record Vendor;
-        WarehouseEmployee: Record "Warehouse Employee";
         WarehouseEntry: Record "Warehouse Entry";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
@@ -427,6 +426,7 @@ codeunit 92014 "BET FN Advice"
 
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, Vendor."No.");
         LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location."BET FN Advice Def Target Loc", false);
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
 
         // [GIVEN] Wareneingang erstellen
@@ -557,7 +557,6 @@ codeunit 92014 "BET FN Advice"
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
         Vendor: Record Vendor;
-        WarehouseEmployee: Record "Warehouse Employee";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         BETFNAdvicePage: TestPage "BET FN Advice";
@@ -619,7 +618,6 @@ codeunit 92014 "BET FN Advice"
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
         Vendor: Record Vendor;
-        WarehouseEmployee: Record "Warehouse Employee";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
     begin
@@ -661,7 +659,6 @@ codeunit 92014 "BET FN Advice"
         PurchaseLine: Record "Purchase Line";
         Vendor: Record Vendor;
         Item: Record Item;
-        WarehouseEmployee: Record "Warehouse Employee";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         WarehouseRequest: Record "Warehouse Request";
@@ -695,6 +692,7 @@ codeunit 92014 "BET FN Advice"
 
         // Lagermitarbeiter anlegen
         LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location."BET FN Advice Def Target Loc", false);
 
         // EK- Bestellung freigeben
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);

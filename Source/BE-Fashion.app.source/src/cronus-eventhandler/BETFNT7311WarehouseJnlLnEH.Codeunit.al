@@ -4,25 +4,7 @@
 /// </summary>
 codeunit 5407786 "BET FN T7311WarehouseJnlLnEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::"Warehouse Journal Line", OnBeforeCheckTemplateName, '', false, false)]
-    local procedure OnBeforeCheckTemplateName(var JnlTemplateName: Code[10]; var JnlBatchName: Code[10]; var LocationCode: Code[10]; var IsHandled: Boolean)
-    var
-        WMSManagementFunctions_LC: Codeunit "BET FN WMS Mgt Functions";
-    begin
-        // [cronus-object-functions]
-        WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Warehouse Journal Line", OnBeforeCheckName, '', false, false)]
-    local procedure OnBeforeCheckName(var JnlBatchName: Code[10]; var LocationCode: Code[10]; var IsHandled: Boolean)
-    var
-        WMSManagementFunctions_LC: Codeunit "BET FN WMS Mgt Functions";
-    begin
-        // [cronus-object-functions]
-        WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
-    end;
-
-    [EventSubscriber(ObjectType::Table, Database::"Warehouse Journal Line", OnBeforeValidateEvent, "Whse. Document Type", false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Journal Line", OnBeforeValidateEvent, 'Whse. Document Type', false, false)]
     local procedure OnBeforeValidateWhseDocumentType(var Rec: Record "Warehouse Journal Line"; var xRec: Record "Warehouse Journal Line"; CurrFieldNo: Integer)
     var
         WhseJnlLineFunctions_LC: Codeunit "BET FN Warehouse Jnl Ln Funcs";

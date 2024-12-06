@@ -78,15 +78,8 @@ codeunit 5138719 "BET FN PstdPhysInvtRecHdr Func"
     procedure ErrorIfUserIsNotWhseEmployee_FN()
     var
         WhseEmployee_LT: Record "Warehouse Employee";
-        WMSManagementFunctions_LC: Codeunit "BET FN WMS Mgt Functions";
-        IsHandled_L: Boolean;
         SetupUserAsWHSEmployeeErr: Label 'You must first set up user %1 as a warehouse employee.', Comment = '%1';
     begin
-        // beterna CLI 31.07.19 aus TAB5881 "Pstd. Phys. Invt. Record Hdr"
-        WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled_L);  // beterna CLI 31.07.19
-        if IsHandled_L then
-            exit;
-
         if UserId() <> '' then begin
             WhseEmployee_LT.SetRange("User ID", UserId());
             if WhseEmployee_LT.IsEmpty() then

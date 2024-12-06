@@ -9,6 +9,7 @@ codeunit 92009 "BET FN Intercompany"
     end;
 
     var
+        WarehouseEmployee: Record "Warehouse Employee";
         LibrarySales: Codeunit "Library - Sales";
         LibraryPurchase: Codeunit "Library - Purchase";
         LibraryInventory: Codeunit "Library - Inventory";
@@ -314,6 +315,7 @@ codeunit 92009 "BET FN Intercompany"
         // [GIVEN] Create Sales Order and process IC Inbox Transaction.
         // Update own IC Partner Code in Company Information
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, true);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
         CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Own Code, 2 Partner Code
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
 
@@ -406,6 +408,7 @@ codeunit 92009 "BET FN Intercompany"
         // [GIVEN] Create Sales Order and process IC Inbox Transaction
         // Update own IC Partner Code in Company Information
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, true);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
         CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Own Code, 2 Partner Code
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
 
@@ -818,6 +821,7 @@ codeunit 92009 "BET FN Intercompany"
         // [GIVEN] Einkaufsbestellung anlegen und freigeben, Process IC Inbox
         // Update own IC Partner Code in Company Information
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, true);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
         CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Own Code, 2 Partner Code
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
 
@@ -907,6 +911,7 @@ codeunit 92009 "BET FN Intercompany"
         // [GIVEN] Einkaufsbestellung anlegen und freigeben, Process IC Inbox
         // Update own IC Partner Code in Company Information
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, true);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, Location.Code, false);
         CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Own Code, 2 Partner Code
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
         BETFNLibrarySales.CreateTypeOfSendDocument_FN(BETFNTypeofSendDocument, 0, true, false, false, false);

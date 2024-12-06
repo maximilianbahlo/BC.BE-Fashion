@@ -6,6 +6,7 @@ codeunit 92007 "BET FN IC Transfer"
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        WarehouseEmployee: Record "Warehouse Employee";
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
         LibraryAssert: Codeunit Assert;
         BETFNLibraryIntercompany: Codeunit "BET FN Library - Intercompany";
@@ -538,7 +539,9 @@ codeunit 92007 "BET FN IC Transfer"
     begin
         // Create Locations
         LibraryWarehouse.CreateLocationWMS(FromLocation, false, false, false, false, false);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, FromLocation.Code, false);
         LibraryWarehouse.CreateLocationWMS(ToLocation, false, false, false, true, false);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, ToLocation.Code, false);
         ToLocation.Validate("BET FN Direct Shipment", true);
         ToLocation.Modify();
 

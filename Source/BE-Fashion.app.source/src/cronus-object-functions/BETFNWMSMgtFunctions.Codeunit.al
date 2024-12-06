@@ -23,6 +23,7 @@ codeunit 5079433 "BET FN WMS Mgt Functions"
     /// </summary>
     /// <param name="IsHandled_P">VAR Boolean.</param>
     /// <returns>Return value of type Boolean.</returns>
+    [Obsolete('#34646 Pending removal - Field "Check Warehouse Employee" will be removed ', '25.1')]
     procedure CheckWhseEmployee_FN(var IsHandled_P: Boolean): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -37,6 +38,7 @@ codeunit 5079433 "BET FN WMS Mgt Functions"
     /// LocationIsAllowed_FN.
     /// </summary>
     /// <param name="LocationIsAllowed_P">VAR Boolean.</param>
+    [Obsolete('#34646 Pending removal - Field "Check Warehouse Employee" will be removed ', '25.1')]
     procedure LocationIsAllowed_FN(var LocationIsAllowed_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
