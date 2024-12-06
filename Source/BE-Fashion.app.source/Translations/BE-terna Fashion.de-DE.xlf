@@ -6353,7 +6353,7 @@
         </trans-unit>
         <trans-unit id="Table 1199661923 - Field 2841904035 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Miss. Qty. in Adv. Fin. (Base)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Fehlmenge bei Avisabschluss (Basis)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advice Line - Field Miss. Qty. in Adv. Fin. (Base) - Property Caption</note>
         </trans-unit>
@@ -6485,7 +6485,7 @@
         </trans-unit>
         <trans-unit id="Table 1199661923 - Field 1721325566 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Qty. Received Part QM (Base)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Menge geliefert Anteil QS (Basis)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advice Line - Field Qty. Received Part QM (Base) - Property Caption</note>
         </trans-unit>
@@ -6521,7 +6521,7 @@
         </trans-unit>
         <trans-unit id="Table 1199661923 - Field 3904130143 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Qty.to Receive Part QM (Base)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gezählte Menge Anteil QS (Basis)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Advice Line - Field Qty.to Receive Part QM (Base) - Property Caption</note>
         </trans-unit>
@@ -8615,13 +8615,13 @@
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 1993031880 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Skip Summarize Whse. Registered Document field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob die registrierten Lagerbelege nicht zusammengefasst werden sollen.</target>
           <note from="Developer" annotates="general" priority="2">%</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Skip SumWhseRegDocument - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 2227637354 - Field 1993031880 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Skip Summarize Whse. Registered Document</source>
-          <target state="needs-translation"/>
+          <target state="translated">Reg. Lagerbelege überspringen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN BE Warehouse Setup - Field Skip SumWhseRegDocument - Property Caption</note>
         </trans-unit>
@@ -34673,7 +34673,7 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 132813220 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Allow Over-Receipt without Whse. Rec. field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob eine Überlieferung auch ohne Wareneingangsbeleg gebucht werden darf.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Allow O.-Rec. without Wh. Rec. - Property ToolTip</note>
         </trans-unit>
@@ -35891,7 +35891,7 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 348670044 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Maximum Over-Receipt % field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, um wie viel Prozent maximal überliefert werden darf.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Max. Over-Receipt % - Property ToolTip</note>
         </trans-unit>
@@ -35987,7 +35987,7 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 1170405013 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Over-Receipt Percent Handling field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, welche Eingangsüberschussverwaltung verwendet wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Over-Receipt Percent Handling - Property ToolTip</note>
         </trans-unit>
@@ -36683,7 +36683,7 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 57317036 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the value of the Under-Receipt Cancel Reason Code field.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, welcher Stornogrund beim Abschluss des Wareneingangs mit Unterlieferung verwendet werden soll.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Under-Rec. Cancel Reason Code - Property ToolTip</note>
         </trans-unit>
@@ -36764,6 +36764,18 @@
           <target state="translated">BE-terna Fashion-Buchung verwenden</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Use FN Whse. Posting CODs - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 465488972 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>If set, the former matrix calculation will be used instead of the current calculation.</source>
+          <target state="translated">Wenn gesetzt, wird die alte Matrixberechnung anstelle der aktuellen Berechnung verwendet.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Use former Matrix Calculation - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 465488972 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use former Matrix Calculation</source>
+          <target state="translated">Verwende alte Matrixberechnung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Use former Matrix Calculation - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 2760942746 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if Item Categories are used in the master data.</source>
@@ -69503,13 +69515,13 @@
         </trans-unit>
         <trans-unit id="Table 3033822869 - Field 6348906 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Posted by Date.</source>
-          <target state="translated">Gibt 'Gebucht an Datum' an.</target>
+          <target state="translated">Gibt das Datum der Buchung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Inventory Val. Header - Field Posted by Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3033822869 - Field 6348906 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Posted by Date</source>
-          <target state="translated">Gebucht an Datum</target>
+          <target state="translated">Gebucht am</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Inventory Val. Header - Field Posted by Date - Property Caption</note>
         </trans-unit>
@@ -72752,6 +72764,12 @@
           <target state="translated">Variantencode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Variant Stats Buf - Field Variant Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3355530176 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <target state="translated">Lfd. Nr.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Variant Structure - Field Entry No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 1574039556 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Queue Entry Cockpit</source>
@@ -79673,7 +79691,7 @@
         </trans-unit>
         <trans-unit id="Table 3748066428 - Field 436971805 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>This is the formula that will be used to calculate the date for the Item Request tile. It specifies the number of days in the past that the tile will show data for.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Dies ist die Formel, die verwendet wird, um das Datum für die Artikelanforderungskachel zu berechnen. Sie gibt die Anzahl der Tage in der Vergangenheit an, für die die Kachel Daten anzeigen wird.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Mob Storemanager Setup - Field ItemRequest Compl Date Formula - Property ToolTip</note>
         </trans-unit>
@@ -114767,7 +114785,7 @@
         </trans-unit>
         <trans-unit id="Table 1307600772 - Field 2841904035 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Miss. Qty. in Adv. Fin. (Base)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Fehlmenge bei Avisabschluss (Basis)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Advice Line - Field Miss. Qty. in Adv. Fin. (Base) - Property Caption</note>
         </trans-unit>
@@ -114863,7 +114881,7 @@
         </trans-unit>
         <trans-unit id="Table 1307600772 - Field 1721325566 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Qty. Received Part QM (Base)</source>
-          <target state="needs-translation"/>
+          <target state="translated">Menge geliefert Anteil QS (Basis)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Posted Advice Line - Field Qty. Received Part QM (Base) - Property Caption</note>
         </trans-unit>
@@ -156789,6 +156807,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Create Inventory Matrix - Method CreateEmptyLine - NamedType EmptyLineTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 638003666 - Method 3526964841 - NamedType 2644297848" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Size Run</source>
+          <target state="translated">Größengang</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Create Inventory Matrix - Method CreateSizeLine - NamedType SizeRunTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 638003666 - Method 3526964841 - NamedType 3721263160" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Variant(s)</source>
+          <target state="translated">Variante(n)</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Create Inventory Matrix - Method CreateSizeLine - NamedType VariantsTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 638003666 - Method 3526964841 - NamedType 2226611682" size-unit="char" translate="yes" xml:space="preserve">
           <source>Size Run</source>
           <target state="translated">Größengang</target>
@@ -171230,18 +171260,6 @@
           <target state="translated">Kontaktieren Sie uns telefonisch oder per E-Mail. Wir werden Ihnen innerhalb der nächsten 2 Werktage antworten.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - NamedType ContactLbl</note>
-        </trans-unit>
-        <trans-unit id="Page 463509775 - NamedType 4251469320" size-unit="char" translate="yes" xml:space="preserve">
-          <source>be-fashion-info@be-terna.com</source>
-          <target state="translated">be-fashion-info@be-terna.com</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - NamedType EmailAdressLbl</note>
-        </trans-unit>
-        <trans-unit id="Page 463509775 - NamedType 2818731130" size-unit="char" translate="yes" xml:space="preserve">
-          <source>mailto:be-fashion-info@be-terna.com</source>
-          <target state="translated">mailto:be-fashion-info@be-terna.com</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - NamedType EmailAdressMailToLbl</note>
         </trans-unit>
         <trans-unit id="Page 463509775 - NamedType 292275739" size-unit="char" translate="yes" xml:space="preserve">
           <source>The test period has ended. Do you have questions or need more information?</source>
@@ -191619,6 +191637,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Generic Matrix - Method InsertSelectionInItemRequest - NamedType NothingSelectErr</note>
         </trans-unit>
+        <trans-unit id="Page 171533787 - Method 3976356123 - NamedType 255672630" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select %1</source>
+          <target state="translated">Verwende %1</target>
+          <note from="Developer" annotates="general" priority="2">%1 is the value to select</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Generic Matrix - Method SetSizeCaption - NamedType SelectLbl</note>
+        </trans-unit>
         <trans-unit id="Page 1233779242 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Get Purchase Component Lines</source>
           <target state="translated">Komponten holen</target>
@@ -199832,6 +199856,12 @@
           <target state="translated">Neubewertung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Val. - Control Revaluation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4011110376 - Control 2375671067 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posting Details</source>
+          <target state="translated">Buchungsdetails</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Val. - Control Control5079252 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4011110376 - Control 2571907030 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Entries</source>
