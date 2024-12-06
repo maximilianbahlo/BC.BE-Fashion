@@ -89,6 +89,7 @@ page 5594081 "BET FN Inventory Val."
                 Caption = 'Revaluation';
                 group(Control5079252)
                 {
+                    Caption = 'Posting Details';
                     field(PostingDateRevaluation; Rec."Posting Date Revaluation")
                     {
                     }
@@ -98,18 +99,6 @@ page 5594081 "BET FN Inventory Val."
                     }
                     field(GenBusPostingGroup; Rec."Gen. Bus. Posting Group")
                     {
-                    }
-                    field(JournalTemplateName; Rec."Journal Template Name")
-                    {
-                        Editable = false;
-                    }
-                    field(JournalBatchName; Rec."Journal Batch Name")
-                    {
-                        Editable = false;
-                    }
-                    field(JournalCreated; Rec."Journal Created")
-                    {
-                        Editable = false;
                     }
                     field(RevaluationPosted; Rec."Revaluation Posted")
                     {
@@ -124,6 +113,18 @@ page 5594081 "BET FN Inventory Val."
                     }
                     field(InventoryValueRevalued; Rec."Inventory Value (Revalued)")
                     {
+                    }
+                    field(JournalTemplateName; Rec."Journal Template Name")
+                    {
+                        Editable = false;
+                    }
+                    field(JournalBatchName; Rec."Journal Batch Name")
+                    {
+                        Editable = false;
+                    }
+                    field(JournalCreated; Rec."Journal Created")
+                    {
+                        Editable = false;
                     }
                 }
                 group(Entries)
