@@ -621,7 +621,12 @@ table 5079220 "BET FN EAN"
     /// <param name="BETFNEAN_PT">VAR Record "BET FN EAN".</param>
     /// <returns>Return value of type Boolean.</returns>
     procedure GetEAN_FN(ItemNo: Code[20]; ItemVariantCode: Code[10]; var BETFNEAN_PT: Record "BET FN EAN"): Boolean
+    var
+        IsHandled: Boolean;
     begin
+        OnBeforeGetEAN_FN(ItemNo, ItemVariantCode, BETFNEAN_PT, IsHandled);
+        if IsHandled then
+            exit;
         // BEDAV SF 22.02.16
         if ItemNo = '' then
             exit(false);
@@ -646,6 +651,11 @@ table 5079220 "BET FN EAN"
 
     [IntegrationEvent(false, false)]
     local procedure OnInsertEAN(var BETFNEAN: Record "BET FN EAN"; var xBETFNEAN: Record "BET FN EAN"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetEAN_FN(ItemNo: Code[20]; ItemVariantCode: Code[10]; var BETFNEAN: Record "BET FN EAN"; var IsHandled: Boolean)
     begin
     end;
 }
