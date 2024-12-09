@@ -277,7 +277,7 @@ page 5407777 "BET FN IN SLSRPT Archive"
                 ToolTip = 'IN SLSRPT Statistic Entries';
                 Image = Statistics;
                 RunObject = page "BET FN IN SLSRPT Stat Ent List";
-                RunPageLink = "IN SLSRPT Document No." = field("Document No.");
+                RunPageLink = "IN SLSRPT Document No." = field("No.");
             }
         }
         area(Processing)
