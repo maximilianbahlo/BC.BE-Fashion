@@ -285,9 +285,8 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                     if Rec."BET FN Change Outstanding Qty" then
                         if Rec."Qty. to Receive" + Rec."Qty. Received" < Rec.Quantity then begin
                             if CurrFieldNo <> 0 then
-                                if "Qty. to Receive" + "Qty. Received" = 0 then
-                                    if not ConfirmManagement.GetResponse(SetOutstandingQtyToZeroQst, false) then
-                                        Error('');
+                                if not ConfirmManagement.GetResponse(SetOutstandingQtyToZeroQst, false) then
+                                    Error('');
 
                             BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
                             BETFNFashionSetup.TestField("Under-Rec. Cancel Reason Code");
