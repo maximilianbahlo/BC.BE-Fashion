@@ -19,146 +19,60 @@ report 5079415 "BET FN Package Content Label"
         dataitem("Package Header"; "BET FN Package Header")
         {
             RequestFilterFields = "No.";
-            column(No_PackageHeader; "No.")
-            {
-            }
+            column(No_PackageHeader; "No.") { }
             dataitem(SendHeaderFields; "Integer")
             {
                 DataItemTableView = sorting(Number) where(Number = const(1));
-                column(Package_ContentCaption; Package_ContentCaptionLbl)
-                {
-                }
-                column(PageCaption; PageTxt)
-                {
-                }
-                column(Recipient_Caption; Recipient_CaptionLbl)
-                {
-                }
-                column(DestinationNo_WhsShipHeader; WhsShipHeader_GT."BET FN Destination No")
-                {
-                }
-                column(ShipToAddr1; ShipToAddr[1])
-                {
-                }
-                column(ShipToAddr2; ShipToAddr[2])
-                {
-                }
-                column(ShipToAddr3; ShipToAddr[3])
-                {
-                }
-                column(ShipToAddr4; ShipToAddr[4])
-                {
-                }
-                column(ShipToAddr5; ShipToAddr[5])
-                {
-                }
-                column(ShipToAddr6; ShipToAddr[6])
-                {
-                }
-                column(ShipToAddr7; ShipToAddr[7])
-                {
-                }
-                column(ShipToAddr8; ShipToAddr[8])
-                {
-                }
-                column(Sender_Caption; Sender_CaptionLbl)
-                {
-                }
-                column(CompanyAddr1; CompanyAddr_G[1])
-                {
-                }
-                column(CompanyAddr2; CompanyAddr_G[2])
-                {
-                }
-                column(CompanyAddr3; CompanyAddr_G[3])
-                {
-                }
-                column(CompanyAddr4; CompanyAddr_G[4])
-                {
-                }
-                column(CompanyAddr5; CompanyAddr_G[5])
-                {
-                }
-                column(CompanyAddr6; CompanyAddr_G[6])
-                {
-                }
-                column(CompanyAddr7; CompanyAddr_G[7])
-                {
-                }
-                column(CompanyAddr8; CompanyAddr_G[8])
-                {
-                }
-                column(LogoPositiononDocuments_SalesSetup; Format(SalesSetup_GT."Logo Position on Documents", 0, 2))
-                {
-                }
-                column(BoxCaption; BoxCaptionLbl)
-                {
-                }
-                column(WeightCaption; WeightCaptionLbl)
-                {
-                }
-                column(Package_Header_Weight; "Package Header".Weight)
-                {
-                }
-                column(kgCaption; kgCaptionLbl)
-                {
-                }
-                column(DocNoAsBarcodeNew_G; DocNoBarcodeBase64)
-                {
-                }
-                column(ShipNo_PackageLine; TempPackageLine_GTT."Shipment No.")
-                {
-                }
+                column(Package_ContentCaption; Package_ContentCaptionLbl) { }
+                column(PageCaption; PageTxt) { }
+                column(Recipient_Caption; Recipient_CaptionLbl) { }
+                column(DestinationNo_WhsShipHeader; WhsShipHeader_GT."BET FN Destination No") { }
+                column(ShipToAddr1; ShipToAddr[1]) { }
+                column(ShipToAddr2; ShipToAddr[2]) { }
+                column(ShipToAddr3; ShipToAddr[3]) { }
+                column(ShipToAddr4; ShipToAddr[4]) { }
+                column(ShipToAddr5; ShipToAddr[5]) { }
+                column(ShipToAddr6; ShipToAddr[6]) { }
+                column(ShipToAddr7; ShipToAddr[7]) { }
+                column(ShipToAddr8; ShipToAddr[8]) { }
+                column(Sender_Caption; Sender_CaptionLbl) { }
+                column(CompanyAddr1; CompanyAddr_G[1]) { }
+                column(CompanyAddr2; CompanyAddr_G[2]) { }
+                column(CompanyAddr3; CompanyAddr_G[3]) { }
+                column(CompanyAddr4; CompanyAddr_G[4]) { }
+                column(CompanyAddr5; CompanyAddr_G[5]) { }
+                column(CompanyAddr6; CompanyAddr_G[6]) { }
+                column(CompanyAddr7; CompanyAddr_G[7]) { }
+                column(CompanyAddr8; CompanyAddr_G[8]) { }
+                column(LogoPositiononDocuments_SalesSetup; Format(SalesSetup_GT."Logo Position on Documents", 0, 2)) { }
+                column(BoxCaption; BoxCaptionLbl) { }
+                column(WeightCaption; WeightCaptionLbl) { }
+                column(Package_Header_Weight; "Package Header".Weight) { }
+                column(kgCaption; kgCaptionLbl) { }
+                column(DocNoAsBarcodeNew_G; DocNoBarcodeBase64) { }
+                column(ShipNo_PackageLine; TempPackageLine_GTT."Shipment No.") { }
             }
             dataitem("Package Line"; "Integer")
             {
                 DataItemTableView = sorting(Number);
-                column(Number_PackageLine; Number)
-                {
-                }
-                column(ItemNo_PackageLine_Caption; article_numberCaptionLbl)
-                {
-                }
-                column(ItemNo_PackageLine; TempPackageLine_GTT."Item No.")
-                {
-                }
-                column(Description_Item_Caption; DescriptionCaptionLbl)
-                {
-                }
-                column(Description_Item; Item_GT.Description)
-                {
-                }
-                column(SizeRun_PackageLine_Caption; SRLbl)
-                {
-                }
-                column(SizeRun_PackageLine; TempPackageLine_GTT."Size Run")
-                {
-                }
-                column(Size_PackageLine_Caption; SizeCaptionLbl)
-                {
-                }
-                column(Size_PackageLine; TempPackageLine_GTT.Size)
-                {
-                }
-                column(Colour_PackageLine_Caption; ColourCaptionLbl)
-                {
-                }
-                column(Colour_PackageLine; TempPackageLine_GTT.Colour)
-                {
-                }
-                column(ColourDescription_PackageLine; TempPackageLine_GTT."Colour Description")
-                {
-                }
-                column(Quantity_PackageLine_Caption; Quant_CaptionLbl)
-                {
-                }
+                column(Number_PackageLine; Number) { }
+                column(ItemNo_PackageLine_Caption; article_numberCaptionLbl) { }
+                column(ItemNo_PackageLine; TempPackageLine_GTT."Item No.") { }
+                column(Description_Item_Caption; DescriptionCaptionLbl) { }
+                column(Description_Item; Item_GT.Description) { }
+                column(SizeRun_PackageLine_Caption; SRLbl) { }
+                column(SizeRun_PackageLine; TempPackageLine_GTT."Size Run") { }
+                column(Size_PackageLine_Caption; SizeCaptionLbl) { }
+                column(Size_PackageLine; TempPackageLine_GTT.Size) { }
+                column(Colour_PackageLine_Caption; ColourCaptionLbl) { }
+                column(Colour_PackageLine; TempPackageLine_GTT.Colour) { }
+                column(ColourDescription_PackageLine; TempPackageLine_GTT."Colour Description") { }
+                column(Quantity_PackageLine_Caption; Quant_CaptionLbl) { }
                 column(Quantity_PackageLine; TempPackageLine_GTT.Quantity)
                 {
                     DecimalPlaces = 0 : 5;
                 }
-                column(Total_Caption; Total_CaptionLbl)
-                {
-                }
+                column(Total_Caption; Total_CaptionLbl) { }
                 column(TotalQty; TotalQty_G)
                 {
                     DecimalPlaces = 0 : 5;
@@ -216,7 +130,10 @@ report 5079415 "BET FN Package Content Label"
 
                 TempPackageLine_GTT.Reset();
                 TempPackageLine_GTT.DeleteAll();
-                FillTempPackageLines(TempPackageLine_GTT, CopyStr("No.", 1, 10));
+                if StrLen("No.") > 10 then
+                    FillTempPackageLines20(TempPackageLine_GTT, "No.")
+                else
+                    FillTempPackageLines(TempPackageLine_GTT, "No.");
 
                 // // beterna OW 01.07.20 ...
                 // TempBarcodeTenantMedia_GTT.Reset();
@@ -251,13 +168,9 @@ report 5079415 "BET FN Package Content Label"
     {
         SaveValues = true;
 
-        layout
-        {
-        }
+        layout { }
 
-        actions
-        {
-        }
+        actions { }
     }
 
     labels
@@ -297,7 +210,31 @@ report 5079415 "BET FN Package Content Label"
         CompanyAddr_G: array[8] of Text[50];
         ShipToAddr: array[8] of Text[50];
 
-    procedure FillTempPackageLines(var PackageLine_PT: Record "BET FN Package Line"; PackageHeaderNo_P: Code[20])
+    procedure FillTempPackageLines(var PackageLine_PT: Record "BET FN Package Line"; PackageHeaderNo_P: Code[10])
+    var
+        PackageLine_LT: Record "BET FN Package Line";
+    begin
+        PackageLine_LT.SetRange(PackageLine_LT."Document No.", PackageHeaderNo_P);
+        if PackageLine_LT.FindSet() then
+            repeat
+                PackageLine_PT.Reset();
+                PackageLine_PT.SetRange("Document No.", PackageLine_LT."Document No.");
+                PackageLine_PT.SetRange("Item No.", PackageLine_LT."Item No.");
+                PackageLine_PT.SetRange(Colour, PackageLine_LT.Colour);
+                PackageLine_PT.SetRange("Size Run", PackageLine_LT."Size Run");
+                PackageLine_PT.SetRange(Size, PackageLine_LT.Size);
+                if PackageLine_PT.FindFirst() then begin
+                    PackageLine_PT.Quantity += PackageLine_LT.Quantity;
+                    PackageLine_PT.Modify();
+                end else begin
+                    PackageLine_PT.Init();
+                    PackageLine_PT.TransferFields(PackageLine_LT);
+                    PackageLine_PT.Insert();
+                end;
+            until PackageLine_LT.Next() = 0;
+    end;
+
+    procedure FillTempPackageLines20(var PackageLine_PT: Record "BET FN Package Line"; PackageHeaderNo_P: Code[20])
     var
         PackageLine_LT: Record "BET FN Package Line";
     begin

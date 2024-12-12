@@ -1439,7 +1439,7 @@ Fields!No_PackageHeader.Value</Value>
                             </Textbox>
                             <Image Name="Barcode">
                               <Source>Database</Source>
-                              <Value>=Convert.FromBase64String(Fields!BarcodeBlob.Value)</Value>
+                              <Value>=Convert.FromBase64String(Fields!DocNoAsBarcodeNew_G.Value)</Value>
                               <MIMEType>image/jpeg</MIMEType>
                               <Sizing>Clip</Sizing>
                               <Top>4.4908cm</Top>
