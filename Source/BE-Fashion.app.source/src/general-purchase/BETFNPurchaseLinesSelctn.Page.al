@@ -144,7 +144,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 {
                     ToolTip = 'Specifies the Colour Filter.';
                     Caption = 'Colour Filter';
-                    TableRelation = "BET FN Vendor Colour"."Vendor Colour Code";
+                    TableRelation = "BET FN Colour".Code;
 
                     trigger OnValidate()
                     begin
@@ -270,6 +270,12 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 {
                 }
                 field(Colour; Rec."BET FN Colour")
+                {
+                }
+                field(VendorColour; Rec."BET FN Vendor Colour Code")
+                {
+                }
+                field(VendorColourDescription; Rec."BET FN Vendor Colour Desc")
                 {
                 }
                 field("Colour Description"; Rec."BET FN Colour Description")
