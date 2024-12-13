@@ -4,93 +4,107 @@
 /// </summary>
 codeunit 5407654 "BET FN Posting Logistic Cor"
 {
-    procedure PostCorrectionDoc(var LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr")
+    procedure PostCorrectionDoc(var LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr")
     var
-        LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
+        LogisticCorrectionLine: Record "BET FN Logistic Correction Ln";
         PostedLogCorrectionHeader_LT: Record "BET FN Posted Logistic Cor Hdr";
-        ItemJournalLine_LT: Record "Item Journal Line";
-        UserSetup_LT: Record "User Setup";
-        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ItemJournalLine: Record "Item Journal Line";
+        UserSetup: Record "User Setup";
+        DialogMgt: Codeunit "BET FN Dialog Mgt";
         ConfirmManagement: Codeunit "Confirm Management";
-        ItemJnlPostBatch: Codeunit "Item Jnl.-Post Batch";
+        PageManagement: Codeunit "Page Management";
+        ItemJnlPostLine: Codeunit "Item Jnl.-Post Line";
         PostingNo_L: Code[20];
         PostingNoSeries_L: Code[20];
-        CancelledByUserErr: Label 'Cancelled by user.';
+        ErrorInfo: ErrorInfo;
+        MissingSetupLbl: Label 'Missing Setup';
+        GoToFieldLbl: Label 'Go to Setup';
         NoPermissionToPostErr: Label 'User %1 has no permission to post correction documents.', Comment = '%1';
         NothingToPostErr: Label 'There is nothing to post.';
         PostingDateDifferentToWorkDateQst: Label 'Attention: Posting Date %1 is different to WorkDate() %2.\Continue?', Comment = '%1 %2';
         PostInventoryCorrectionDocumentQst: Label 'Would you like to post the inventory correction document %1?', Comment = '%1';
         PostLbl: Label 'Post:';
     begin
-        if not ConfirmManagement.GetResponse(StrSubstNo(PostInventoryCorrectionDocumentQst, LogisticCorrectionHeader_PT."No."), false) then
-            Error(CancelledByUserErr);
+        if not ConfirmManagement.GetResponse(StrSubstNo(PostInventoryCorrectionDocumentQst, LogisticCorrectionHeader."No."), false) then
+            Error('');
 
-        Clear(DialogMgt_LC);
-        CallAdjustment(LogisticCorrectionHeader_PT);
+        Clear(DialogMgt);
+        CallAdjustment(LogisticCorrectionHeader);
 
-        UserSetup_LT.Get(UserId());
-        if not UserSetup_LT."BET FN Allowance Post Log Cor" then
-            Error(NoPermissionToPostErr, UserSetup_LT."User ID");
+        if not UserSetup.Get(UserId()) or not UserSetup."BET FN Allowance Post Log Cor" then begin
+            ErrorInfo.Title := MissingSetupLbl;
+            ErrorInfo.Message := StrSubstNo(NoPermissionToPostErr, UserId());
+            ErrorInfo.DetailedMessage := ErrorInfo.Callstack();
+            ErrorInfo.DataClassification := ErrorInfo.DataClassification::CustomerContent;
+            ErrorInfo.PageNo(PageManagement.GetPageID(UserSetup));
+            ErrorInfo.FieldNo(UserSetup.FieldNo("BET FN Allowance Post Log Cor"));
+            ErrorInfo.RecordId(UserSetup.RecordId());
+            ErrorInfo.AddNavigationAction(GoToFieldLbl);
+            Error(ErrorInfo);
+        end;
 
-        LogisticCorrectionHeader_PT.TestField("Posting Date");
-        LogisticCorrectionHeader_PT.TestField("Gen. Bus. Posting Group");
-        if LogisticCorrectionHeader_PT."Posting Date" <> WorkDate() then
-            if not ConfirmManagement.GetResponse(StrSubstNo(PostingDateDifferentToWorkDateQst, LogisticCorrectionHeader_PT."Posting Date", WorkDate()), false) then
-                Error(CancelledByUserErr);
+        LogisticCorrectionHeader.TestField("Posting Date");
+        LogisticCorrectionHeader.TestField("Gen. Bus. Posting Group");
+        if LogisticCorrectionHeader."Posting Date" <> WorkDate() then
+            if not ConfirmManagement.GetResponse(StrSubstNo(PostingDateDifferentToWorkDateQst, LogisticCorrectionHeader."Posting Date", WorkDate()), false) then
+                Error('');
 
-        LogisticCorrectionLine_LT.Reset();
-        LogisticCorrectionLine_LT.SetRange("Document No.", LogisticCorrectionHeader_PT."No.");
+        LogisticCorrectionLine.Reset();
+        LogisticCorrectionLine.SetRange("Document No.", LogisticCorrectionHeader."No.");
 
-        LogisticCorrectionLine_LT.SetRange("Variant Code", '');
-        if LogisticCorrectionLine_LT.FindFirst() then
-            LogisticCorrectionLine_LT.TestField("Variant Code");
-        LogisticCorrectionLine_LT.SetRange("Variant Code");
+        LogisticCorrectionLine.SetRange("Variant Code", '');
+        if LogisticCorrectionLine.FindFirst() then
+            LogisticCorrectionLine.TestField("Variant Code");
+        LogisticCorrectionLine.SetRange("Variant Code");
 
-        //beterna MTH 15.08.18...
-        LogisticCorrectionLine_LT.SetRange("Gen. Bus. Posting Group", '');
-        if LogisticCorrectionLine_LT.FindFirst() then
-            LogisticCorrectionLine_LT.TestField("Gen. Bus. Posting Group");
-        LogisticCorrectionLine_LT.SetRange("Gen. Bus. Posting Group");
+        LogisticCorrectionLine.SetRange("Gen. Bus. Posting Group", '');
+        if LogisticCorrectionLine.FindFirst() then
+            LogisticCorrectionLine.TestField("Gen. Bus. Posting Group");
+        LogisticCorrectionLine.SetRange("Gen. Bus. Posting Group");
 
-        LogisticCorrectionLine_LT.SetRange("Reason Code", '');
-        if LogisticCorrectionLine_LT.FindFirst() then
-            LogisticCorrectionLine_LT.TestField("Reason Code");
-        LogisticCorrectionLine_LT.SetRange("Reason Code");
-        //...beterna MTH 15.08.18
+        LogisticCorrectionLine.SetRange("Reason Code", '');
+        if LogisticCorrectionLine.FindFirst() then
+            LogisticCorrectionLine.TestField("Reason Code");
+        LogisticCorrectionLine.SetRange("Reason Code");
 
-        LogisticCorrectionLine_LT.SetFilter(Quantity, '>%1', 0);
-        if LogisticCorrectionLine_LT.IsEmpty() then
+        LogisticCorrectionLine.SetFilter(Quantity, '>%1', 0);
+        if LogisticCorrectionLine.IsEmpty() then
             Error(NothingToPostErr);
 
-        DialogMgt_LC.OpenDialog(LogisticCorrectionLine_LT.Count(), PostLbl);
+        DialogMgt.OpenDialog(LogisticCorrectionLine.Count(), PostLbl);
 
-        if LogisticCorrectionLine_LT.FindSet(true) then begin
-            GetPostingNo(LogisticCorrectionHeader_PT, PostingNo_L, PostingNoSeries_L);
-            CreatePostedDocument(LogisticCorrectionHeader_PT, PostedLogCorrectionHeader_LT, PostingNo_L, PostingNoSeries_L); //Geb. Beleg
+        if LogisticCorrectionLine.FindSet(true) then begin
+            GetPostingNo(LogisticCorrectionHeader, PostingNo_L, PostingNoSeries_L);
+            CreatePostedDocument(LogisticCorrectionHeader, PostedLogCorrectionHeader_LT, PostingNo_L, PostingNoSeries_L);
+
             repeat
-                case LogisticCorrectionLine_LT."Entry Type" of
-                    LogisticCorrectionLine_LT."Entry Type"::"Positive Adjmt.",
-                    LogisticCorrectionLine_LT."Entry Type"::"Negative Adjmt.":
+                case LogisticCorrectionLine."Entry Type" of
+                    LogisticCorrectionLine."Entry Type"::"Positive Adjmt.",
+                    LogisticCorrectionLine."Entry Type"::"Negative Adjmt.":
                         begin
-                            LogisticCorrectionLine_LT.TestField("Reason Code");
-                            CreateItemJnlLine(LogisticCorrectionHeader_PT,
-                                               LogisticCorrectionLine_LT,
-                                               ItemJournalLine_LT,
-                                               LogisticCorrectionHeader_PT.Description,
-                                               PostingNo_L,
-                                               PostingNoSeries_L);
+                            LogisticCorrectionLine.TestField("Reason Code");
+                            CreateItemJnlLine(
+                                LogisticCorrectionHeader,
+                                LogisticCorrectionLine,
+                                ItemJournalLine,
+                                LogisticCorrectionHeader.Description,
+                                PostingNo_L,
+                                PostingNoSeries_L
+                            );
                         end;
                     else
-                        LogisticCorrectionHeader_PT.FieldError("Entry Type");
+                        LogisticCorrectionHeader.FieldError("Entry Type");
                 end;
-                Clear(ItemJnlPostBatch);
-                ItemJnlPostBatch.SetSuppressCommit(true);
-                ItemJnlPostBatch.Run(ItemJournalLine_LT);
-                CreatePostedLines(PostedLogCorrectionHeader_LT, LogisticCorrectionLine_LT); //Geb. Zeilen
-                DialogMgt_LC.UpdateDialog(0);
-            until LogisticCorrectionLine_LT.Next() = 0;
-            DeleteUnpostedDocument(LogisticCorrectionHeader_PT);
-            DialogMgt_LC.CloseDialog();
+
+                Clear(ItemJnlPostLine);
+                ItemJnlPostLine.Run(ItemJournalLine);
+
+                CreatePostedLines(PostedLogCorrectionHeader_LT, LogisticCorrectionLine);
+
+                DialogMgt.UpdateDialog(0);
+            until LogisticCorrectionLine.Next() = 0;
+            DeleteUnpostedDocument(LogisticCorrectionHeader);
+            DialogMgt.CloseDialog();
         end;
     end;
 
@@ -116,7 +130,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         end;
     end;
 
-    local procedure CreateItemJnlLine(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; LogisticCorrectionLine_PT: Record "BET FN Logistic Correction Ln"; var ItemJnlIne_PT: Record "Item Journal Line"; Description_P: Text[50]; PostingNo_P: Code[20]; PostingNoSeries_P: Code[20])
+    local procedure CreateItemJnlLine(BETFNLogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr"; BETFNLogisticCorrectionLine: Record "BET FN Logistic Correction Ln"; var ItemJournalLine: Record "Item Journal Line"; Description: Text[50]; PostingNo: Code[20]; PostingNoSeries: Code[20])
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         BETFNShadowStockMgt: Codeunit "BET FN Shadow Stock Mgt.";
@@ -125,14 +139,15 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         InvPostingGroupCode: Code[20];
         ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = FieldCaption, %2 = RecordId';
     begin
-        ItemJnlIne_PT.Init();
-        case LogisticCorrectionLine_PT."Entry Type" of
-            LogisticCorrectionLine_PT."Entry Type"::"Positive Adjmt.":
-                ItemJnlIne_PT.Validate("Entry Type", ItemJnlIne_PT."Entry Type"::"Positive Adjmt.");
-            LogisticCorrectionLine_PT."Entry Type"::"Negative Adjmt.":
-                ItemJnlIne_PT.Validate("Entry Type", ItemJnlIne_PT."Entry Type"::"Negative Adjmt.");
+        ItemJournalLine.Init();
+        ItemJournalLine."Line No." := ItemJournalLine."Line No." + 1;
+        case BETFNLogisticCorrectionLine."Entry Type" of
+            BETFNLogisticCorrectionLine."Entry Type"::"Positive Adjmt.":
+                ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::"Positive Adjmt.");
+            BETFNLogisticCorrectionLine."Entry Type"::"Negative Adjmt.":
+                ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::"Negative Adjmt.");
             else
-                LogisticCorrectionLine_PT.FieldError("Entry Type");
+                BETFNLogisticCorrectionLine.FieldError("Entry Type");
         end;
 
         BETFNBEWarehouseSetup.Get();
@@ -141,50 +156,44 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         if BETFNBEWarehouseSetup."Item Jnl. Template Name" = '' then
             BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BETFNBEWarehouseSetup.FieldNo("Item Jnl. Template Name"));
 
-        ItemJnlIne_PT."Journal Template Name" := BETFNBEWarehouseSetup."Item Jnl. Template Name";
-        ItemJnlIne_PT."Journal Batch Name" := BETFNBEWarehouseSetup."Item Jnl. Batch Name";
+        ItemJournalLine.Validate("Posting Date", BETFNLogisticCorrectionLine."Posting Date");
+        ItemJournalLine."Document Date" := BETFNLogisticCorrectionHeader."Document Date";
+        ItemJournalLine.Validate("Document No.", PostingNo);
+        ItemJournalLine."Posting No. Series" := PostingNoSeries;
+        ItemJournalLine.Validate("Item No.", BETFNLogisticCorrectionLine."Item No.");
+        ItemJournalLine.Validate("Location Code", BETFNLogisticCorrectionLine."Location Code");
+        ItemJournalLine.Validate("Variant Code", BETFNLogisticCorrectionLine."Variant Code");
+        ItemJournalLine.Validate("Unit of Measure Code", BETFNLogisticCorrectionLine."Unit of Measure Code");
 
+        ItemJournalLine.Validate(Quantity, BETFNLogisticCorrectionLine.Quantity);
+        ItemJournalLine."Gen. Bus. Posting Group" := BETFNLogisticCorrectionLine."Gen. Bus. Posting Group";
+        ItemJournalLine."Reason Code" := BETFNLogisticCorrectionLine."Reason Code";
+        ItemJournalLine."Document Line No." := BETFNLogisticCorrectionLine."Line No.";
+        ItemJournalLine.Description := Description;
+        if BETFNLogisticCorrectionLine."Unit Cost (LCY)" > 0 then
+            ItemJournalLine.Validate("Unit Cost", BETFNLogisticCorrectionLine."Unit Cost (LCY)");
 
-        ItemJnlIne_PT.Validate("Posting Date", LogisticCorrectionLine_PT."Posting Date");
-        ItemJnlIne_PT."Document Date" := LogisticCorrectionHeader_PT."Document Date";
-        ItemJnlIne_PT.Validate("Document No.", PostingNo_P);
-        ItemJnlIne_PT."Posting No. Series" := PostingNoSeries_P;
-        ItemJnlIne_PT.Validate("Item No.", LogisticCorrectionLine_PT."Item No.");
-        ItemJnlIne_PT.Validate("Location Code", LogisticCorrectionLine_PT."Location Code");
-        ItemJnlIne_PT.Validate("Variant Code", LogisticCorrectionLine_PT."Variant Code");
-        ItemJnlIne_PT.Validate("Unit of Measure Code", LogisticCorrectionLine_PT."Unit of Measure Code");
+        ItemJournalLine."Shortcut Dimension 1 Code" := BETFNLogisticCorrectionLine."Shortcut Dimension 1 Code";
+        ItemJournalLine."Shortcut Dimension 2 Code" := BETFNLogisticCorrectionLine."Shortcut Dimension 2 Code";
+        ItemJournalLine."Dimension Set ID" := BETFNLogisticCorrectionLine."Dimension Set ID";
 
-        ItemJnlIne_PT.Validate(Quantity, LogisticCorrectionLine_PT.Quantity);
-        ItemJnlIne_PT."Gen. Bus. Posting Group" := LogisticCorrectionLine_PT."Gen. Bus. Posting Group";
-        ItemJnlIne_PT."Reason Code" := LogisticCorrectionLine_PT."Reason Code";
-        ItemJnlIne_PT."Document Line No." := LogisticCorrectionLine_PT."Line No.";
-        ItemJnlIne_PT.Description := Description_P;
-        if LogisticCorrectionLine_PT."Unit Cost (LCY)" > 0 then
-            ItemJnlIne_PT.Validate("Unit Cost", LogisticCorrectionLine_PT."Unit Cost (LCY)");
-
-        ItemJnlIne_PT."Shortcut Dimension 1 Code" := LogisticCorrectionLine_PT."Shortcut Dimension 1 Code";
-        ItemJnlIne_PT."Shortcut Dimension 2 Code" := LogisticCorrectionLine_PT."Shortcut Dimension 2 Code";
-        ItemJnlIne_PT."Dimension Set ID" := LogisticCorrectionLine_PT."Dimension Set ID";
-
-        if LogisticCorrectionLine_PT."Bin Code" <> '' then
-            ItemJnlIne_PT.Validate("Bin Code", LogisticCorrectionLine_PT."Bin Code");
+        if BETFNLogisticCorrectionLine."Bin Code" <> '' then
+            ItemJournalLine.Validate("Bin Code", BETFNLogisticCorrectionLine."Bin Code");
 
         #region [shadow-stock]
-        if BETFNShadowStockMgt.IsShadowLocation(LogisticCorrectionLine_PT."Location Code") then begin
-            InvPostingGroupCode := BETFNLogisticCorrectionMgt.GetShadowInvBusPostingGrp(LogisticCorrectionLine_PT."Entry Type", true);
-            if ItemJnlIne_PT."Inventory Posting Group" <> InvPostingGroupCode then
-                ItemJnlIne_PT."Inventory Posting Group" := InvPostingGroupCode;
+        if BETFNShadowStockMgt.IsShadowLocation(BETFNLogisticCorrectionLine."Location Code") then begin
+            InvPostingGroupCode := BETFNLogisticCorrectionMgt.GetShadowInvBusPostingGrp(BETFNLogisticCorrectionLine."Entry Type", true);
+            if ItemJournalLine."Inventory Posting Group" <> InvPostingGroupCode then
+                ItemJournalLine."Inventory Posting Group" := InvPostingGroupCode;
         end;
         #endregion [shadow-stock]
 
-        if ItemJnlIne_PT."Location Code" = '' then
-            Error(ValueMustNotBeEmptyErr, ItemJnlIne_PT.FieldCaption("Location Code"), ItemJnlIne_PT.RecordId());
-        if ItemJnlIne_PT."Gen. Bus. Posting Group" = '' then
-            Error(ValueMustNotBeEmptyErr, ItemJnlIne_PT.FieldCaption("Gen. Bus. Posting Group"), ItemJnlIne_PT.RecordId());
-        if ItemJnlIne_PT."Reason Code" = '' then
-            Error(ValueMustNotBeEmptyErr, ItemJnlIne_PT.FieldCaption("Reason Code"), ItemJnlIne_PT.RecordId());
-
-        ItemJnlIne_PT.Insert(true);
+        if ItemJournalLine."Location Code" = '' then
+            Error(ValueMustNotBeEmptyErr, ItemJournalLine.FieldCaption("Location Code"), ItemJournalLine.RecordId());
+        if ItemJournalLine."Gen. Bus. Posting Group" = '' then
+            Error(ValueMustNotBeEmptyErr, ItemJournalLine.FieldCaption("Gen. Bus. Posting Group"), ItemJournalLine.RecordId());
+        if ItemJournalLine."Reason Code" = '' then
+            Error(ValueMustNotBeEmptyErr, ItemJournalLine.FieldCaption("Reason Code"), ItemJournalLine.RecordId());
     end;
 
     local procedure CallAdjustment(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr")
@@ -225,19 +234,19 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         PostedLogCorrectionHeader_PT.Insert(true);
     end;
 
-    local procedure CreatePostedLines(PostedLogCorrectionHeader_PT: Record "BET FN Posted Logistic Cor Hdr"; LogisticCorrectionLine_PT: Record "BET FN Logistic Correction Ln")
+    local procedure CreatePostedLines(PostedLogCorrectionHeader_PT: Record "BET FN Posted Logistic Cor Hdr"; BETFNLogisticCorrectionLine: Record "BET FN Logistic Correction Ln")
     var
         PostedLogCorrectionLine_LT: Record "BET FN Posted Logistic Cor Ln";
     begin
         PostedLogCorrectionLine_LT.LockTable();
 
         PostedLogCorrectionLine_LT.Init();
-        PostedLogCorrectionLine_LT.TransferFields(LogisticCorrectionLine_PT);
+        PostedLogCorrectionLine_LT.TransferFields(BETFNLogisticCorrectionLine);
         PostedLogCorrectionLine_LT."Document No." := PostedLogCorrectionHeader_PT."No.";
-        PostedLogCorrectionLine_LT."Line No." := LogisticCorrectionLine_PT."Line No.";
+        PostedLogCorrectionLine_LT."Line No." := BETFNLogisticCorrectionLine."Line No.";
 
-        PostedLogCorrectionLine_LT."Source Document No." := LogisticCorrectionLine_PT."Document No.";
-        PostedLogCorrectionLine_LT."Source Document Line No." := LogisticCorrectionLine_PT."Line No.";
+        PostedLogCorrectionLine_LT."Source Document No." := BETFNLogisticCorrectionLine."Document No.";
+        PostedLogCorrectionLine_LT."Source Document Line No." := BETFNLogisticCorrectionLine."Line No.";
         PostedLogCorrectionLine_LT.Insert();
     end;
 

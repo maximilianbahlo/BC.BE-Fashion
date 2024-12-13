@@ -229,15 +229,21 @@ table 5232650 "BET FN BE Warehouse Setup"
         }
         field(34; "Item Jnl. Template Name"; Code[10])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'AB#25696 Pending - not needed, no calls';
+            ObsoleteTag = '25.1';
+
             Caption = 'Item Jnl. Template Name';
-            Description = 'beterna THK 06.05.20 PMDE';
             TableRelation = "Item Journal Template";
             ToolTip = 'Specifies the Item Journal Template Name.';
         }
         field(35; "Item Jnl. Batch Name"; Code[10])
         {
+            ObsoleteState = Pending;
+            ObsoleteReason = 'AB#25696 Pending - not needed, no calls';
+            ObsoleteTag = '25.1';
+
             Caption = 'Item Jnl. Batch Name';
-            Description = 'beterna THK 06.05.20 PMDE';
             TableRelation = "Item Journal Batch".Name where("Journal Template Name" = field("Item Jnl. Template Name"));
             ToolTip = 'Specifies the Item Journal Batch Name.';
         }
