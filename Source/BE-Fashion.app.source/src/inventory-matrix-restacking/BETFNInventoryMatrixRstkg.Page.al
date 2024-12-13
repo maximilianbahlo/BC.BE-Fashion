@@ -4,10 +4,6 @@
 /// </summary>
 page 5407804 "BET FN Inventory Matrix Rstkg"
 {
-    // //TODO
-    // //Timer aus alter Version - prüfen ob Funktionalität notwendig
-    // //Prüfen subpage temporär
-
     Caption = 'Inventory Matrix Restacking';
     PageType = Document;
     SourceTable = Item;

@@ -417,7 +417,6 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
                 TempCommentLine.Insert();
             until BETFNAdvancedTextMgtLn.Next() = 0;
 
-        // TODO beterna KWE 11.07.19 - Derzeit eingeschränkter Funktionsumfang bis AL-Konvertierung
         BETFNBigTextDialog.AddBigTextLines(TempCommentLine);
         if BETFNBigTextDialog.RunModal() = Action::OK then begin
             BETFNBigTextDialog.GetBigTextLines(TempCommentLine);

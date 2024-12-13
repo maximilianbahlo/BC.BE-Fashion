@@ -4,8 +4,6 @@
 /// </summary>
 page 5407701 "BET FN MDE Multi Ord WhseActiv"
 {
-    // TODO
-
     Caption = 'MDE Multi Order Whse. Activity';
     DeleteAllowed = false;
     InsertAllowed = false;

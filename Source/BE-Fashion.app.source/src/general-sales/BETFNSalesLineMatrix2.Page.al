@@ -779,18 +779,8 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
                     trigger OnAction()
                     begin
-                        //BEDAV SF 18.03.16...
                         if DisbandMatrix(false) then begin
                             MatrixDisbandedFromActionMenu := true;
-                            //...BEDAV SF 18.03.16
-                            //STATT:
-                            /*
-                            MatrixMgt_LC.DisbandMatrixIntoSalesLine(MatrixBufferTemp_GTT,SalesLine_GT);
-                            
-                            MatrixBufferTemp_GTT.Reset();
-                            MatrixBufferTemp_GTT.DeleteAll();
-                            CurrPage.Editable(false);
-                            */
                             CurrPage.Close();
                         end;
                     end;
@@ -807,7 +797,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
                 var
                     AvailabilityEditing_LP: Page "BET FN Availability Editing";
                 begin
-                    //TODO: Andere Page anpassen
                     if Rec."Line Type" = Rec."Line Type"::Quantity then begin
                         AvailabilityEditing_LP.SetFormParameters(SalesLine_GT, Rec, TempMatrixBufferForProcesses_GTT);
                         AvailabilityEditing_LP.SetSuspendAvailCheck(SuspendAvailCheck_G);
@@ -840,15 +829,12 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
     trigger OnAfterGetCurrRecord()
     begin
-        //TODO: Optimierung prüfen, nur bei Wechsel des Größengangs notwendig (andere Entry No. Size)
         TempMatrixBufferForProcesses_GTT.Get(Rec."Entry No. Size");
         MatrixMgt_GC.UpdateSizeCaptions(SizeCaptions_G, TempMatrixBufferForProcesses_GTT);
 
         if Rec.GetPosition() <> MatrixBuffer_GT.GetPosition() then begin
             if ((Rec."Item No." <> MatrixBuffer_GT."Item No.") or (Rec.Colour <> MatrixBuffer_GT.Colour) or
-                // beterna THK 07.07.17...
                 (Rec."Location Code" <> MatrixBuffer_GT."Location Code") or
-                // ...beterna THK 07.07.17
                 (Rec."Size Run" <> MatrixBuffer_GT."Size Run")) and not IsWithoutAvailability() then
                 CallAvailabilityInfo('', Rec, SalesLine_GT, false);
             MatrixBuffer_GT := Rec;
@@ -866,10 +852,8 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
     trigger OnClosePage()
     begin
-        //BEDAV SF 18.03.16...
         if not MatrixDisbandedFromActionMenu then
             if DisbandMatrix(true) then;
-        //...BEDAV SF 18.03.16
     end;
 
     trigger OnInit()
@@ -894,7 +878,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
         FieldVisible19_G := true;
         FieldVisible20_G := true;
 
-        //FN ROP 11.06.18...
         FieldVisible21_G := true;
         FieldVisible22_G := true;
         FieldVisible23_G := true;
@@ -915,7 +898,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
         FieldVisible38_G := true;
         FieldVisible39_G := true;
         FieldVisible40_G := true;
-        // ...FN ROP 11.06.18
 
         QuantityTotalVisible_G := true;
         AvailabilityBtnVisible := true;
@@ -941,7 +923,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
         FieldEditable19_G := true;
         FieldEditable20_G := true;
 
-        //FN ROP 11.06.18...
         FieldEditable21_G := true;
         FieldEditable22_G := true;
         FieldEditable23_G := true;
@@ -962,23 +943,18 @@ page 5079313 "BET FN Sales Line Matrix 2"
         FieldEditable38_G := true;
         FieldEditable39_G := true;
         FieldEditable40_G := true;
-        // ...FN ROP 11.06.18
 
         ItemDescriptionVisible := true;
         ItemNoVisible := true;
         SubFormVisible := true;
 
-        MatrixDisbandedFromActionMenu := false; //BEDAV SF 18.03.16
+        MatrixDisbandedFromActionMenu := false;
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        //TODO: Prüfen wie das funktioniert: PurchMatrixLine beo SLS-Matrix
         if CurrPage.Editable() then
-            // beterna DAN 05.05.2017 ActiveFieldNo_G nicht verwendbar
-            //MatrixMgt_GC.SetUpNewPurchMatrixLine(Rec,xRec,MatrixBufferTemp_GTT,ActiveFieldNo_G);
             MatrixMgt_GC.SetUpNewPurchMatrixLine(Rec, xRec, TempMatrixBufferForProcesses_GTT, 0);
-        // ..beterna DAN 05.05.2017
     end;
 
     trigger OnOpenPage()
@@ -1565,7 +1541,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
         NotEnoughAvailabilityForErr: Label 'Not enough availability for %1=''%2'', %3=''%4'', %5=''%6'', %7=''%8 at %9.', Comment = '%1 %2 %3 %4 %5 %6 %7 %8 %9';
         OpenDeliveryDistributionQst: Label 'Not enough availability. Open delivery distribution?';
     begin
-        //TODO Page Verfügbarkeit anpassen und Funktionen kontrollieren
         if IsAvailCheck_G and IsCalledFromSalesLine_G then
             Error(NotEnoughAvailabilityForErr, SalesLine_PT.FieldCaption("No."), SalesLine_PT."No.", SalesLine_PT.FieldCaption("BET FN Colour"), SalesLine_PT."BET FN Colour",
               SalesLine_PT.FieldCaption("BET FN Size Run"), SalesLine_PT."BET FN Size Run", SalesLine_PT.FieldCaption("BET FN Size"), SalesLine_PT."BET FN Size",
@@ -1616,7 +1591,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
     var
         LineEditable_L: Boolean;
     begin
-        //TODO: Prüfen, ob Optimierbar (max. Anzahl der Größen ist bekannt + Varianten ggf. bei Aufbau gleich mit speichern
         FieldEditable1_G := false;
         FieldEditable2_G := false;
         FieldEditable3_G := false;
@@ -1638,7 +1612,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
         FieldEditable19_G := false;
         FieldEditable20_G := false;
 
-        //FN ROP 11.06.18...
         FieldEditable21_G := false;
         FieldEditable22_G := false;
         FieldEditable23_G := false;
@@ -1659,7 +1632,6 @@ page 5079313 "BET FN Sales Line Matrix 2"
         FieldEditable38_G := false;
         FieldEditable39_G := false;
         FieldEditable40_G := false;
-        // ...FN ROP 11.06.18
 
         LineEditable_L := CheckIfLineTypeEditable(Rec);
         if LineEditable_L then begin

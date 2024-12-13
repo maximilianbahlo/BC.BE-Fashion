@@ -62,7 +62,6 @@ page 5407525 "BET FN Document Search Fashion"
                             ItemSearch_LP: Page "BET FN Item Search";
                         begin
                             Clear(ItemSearch_LP);
-                            //TODO ItemSearch_LP.SetCalledFromExternal();
                             ItemSearch_LP.RunModal();
                             TempDocumentSearch_GTT."Item No. Filter" := ItemSearch_LP.GetSelectedItemNo();
                             SetFlowFilters(Rec.FieldNo("Item No. Filter"), TempDocumentSearch_GTT."Item No. Filter");

@@ -605,8 +605,8 @@ page 5232668 "BET FN Mobile Storemngr Activs"
         ReplenishmentFilter: Text;
     begin
 #pragma warning disable AA0206
-        IsTabletClient := BETFNMobileStoremanagerMgt.CheckTabletClient(); //TODO not used yet!
-#pragma warning restore AA0206        
+        IsTabletClient := BETFNMobileStoremanagerMgt.CheckTabletClient();
+#pragma warning restore AA0206
         LocationFilter := BETFNMobileStoremanagerMgt.GetStore(false);
         ReplenishmentFilter := Format(Database::"BET FN Replenishment Header");
 
@@ -653,11 +653,6 @@ page 5232668 "BET FN Mobile Storemngr Activs"
 #pragma warning disable AL0432
         UsePriceNotifEntry := BETFNFashionSetup."Use Price Notif. Entry";
 #pragma warning restore AL0432
-
-        // CentralLocationFilter := BETFNFashionSetup."Central Warehouse Retail";
-        // Rec.SetFilter("Central Location Filter", CentralLocationFilter); 
-        // Rec.SetFilter("Other Location Filter", '<>' + CentralLocationFilter);
-        // Rec.SetFilter("Replenishment Filter", ReplenishmentFilter); 
     end;
 
     local procedure CreateNotification(NotificationMsg: Text)

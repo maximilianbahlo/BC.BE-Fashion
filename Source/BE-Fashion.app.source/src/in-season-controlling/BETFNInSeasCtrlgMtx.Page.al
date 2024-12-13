@@ -165,14 +165,12 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                     var
                         Season_LP: Page "BET FN Season";
                     begin
-                        // beterna FD 04.09.18
                         Season_LP.LookupMode(true);
                         if Season_LP.RunModal() = Action::LookupOK then begin
                             InSeasonControllingMatrix_GT."Season Filter" := CopyStr(Season_LP.GetSelectionFilter_FN(), 1, MaxStrLen(InSeasonControllingMatrix_GT."Season Filter"));
                             GOnAfterValidate(VarType_G::Season);
                         end;
                         Season_GT.FilterGroup(2);
-                        //TODO Season_GT.SetRange("Season Mode",Season_GT."Season Mode"::"0");
                         Season_GT.FilterGroup(0);
                         if Page.RunModal(0, Season_GT) = Action::LookupOK then begin
                             if (StrPos(InSeasonControllingMatrix_GT."Season Filter", '..') <> 0) or

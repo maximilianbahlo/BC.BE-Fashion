@@ -588,7 +588,6 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         TempWarehouseShipmentHeader_LTT.DeleteAll();
 
         WarehouseShipmentHeader_LT.Reset();
-        //TODO SchlüsseL?
         WarehouseShipmentHeader_LT.SetRange("Location Code", LocationCode_P);
         WarehouseShipmentHeader_LT.SetRange(Status, WarehouseShipmentHeader_LT.Status::Released);
         case PickingCarriageHeader_PT.Type of

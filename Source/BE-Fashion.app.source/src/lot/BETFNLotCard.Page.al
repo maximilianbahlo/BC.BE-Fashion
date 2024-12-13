@@ -139,7 +139,6 @@ page 5079211 "BET FN Lot Card"
 
                     trigger OnAction()
                     begin
-                        // TODO - Implement action "Create Target Quantity"
                         LotHead_GT.SetRange("Item No.", Rec."Item No.");
                         LotHead_GT.SetRange("Lot Code", Rec."Lot Code");
                     end;

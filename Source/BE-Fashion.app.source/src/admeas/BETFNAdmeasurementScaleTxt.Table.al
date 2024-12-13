@@ -91,7 +91,6 @@ table 5138691 "BET FN Admeasurement Scale Txt"
                 TempCommentLine.Insert();
             until BETFNAdmeasurementScaleTxt.Next() = 0;
 
-        // TODO beterna KWE 11.07.19 - Derzeit eingeschränkter Funktionsumfang bis AL-Konvertierung
         BETFNBigtextDialog.AddBigTextLines(TempCommentLine);
         if BETFNBigtextDialog.RunModal() = Action::OK then begin
             BETFNBigtextDialog.GetBigTextLines(TempCommentLine);

@@ -222,7 +222,6 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
         TempMDEProcess_GTT: Record "BET FN MDE Process" temporary;
         Cancel_G: Boolean;
         BinLbl: Label 'Bin';
-        CanceldbyUserErr: Label 'Canceld by User.';
         ConfirmBeforeCloseQst: Label 'The Invetory was not registered. Do you really want to close, because the Scan results will be lost.';
         ScanState_G: Option Bin,Item,Location;
 
@@ -429,7 +428,7 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
     begin
         if TempMDEProcess_GTT.Count() > 0 then
             if not ConfirmManagement.GetResponse(ConfirmBeforeCloseQst, false) then
-                Error(CanceldbyUserErr);
+                Error('');
     end;
 }
 

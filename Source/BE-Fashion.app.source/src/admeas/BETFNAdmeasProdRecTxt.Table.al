@@ -5,8 +5,6 @@
 table 5407731 "BET FN Admeas Prod Rec Txt"
 {
     DataClassification = CustomerContent;
-    // beterna KWE 11.07.19 - Texteditor ersetzt (verringerter Funktionsumfang bis AL-Konvertierung)
-
 
     fields
     {
@@ -70,7 +68,6 @@ table 5407731 "BET FN Admeas Prod Rec Txt"
                 TempCommentLine.Insert();
             until BETFNAdmeasProdRecTxt.Next() = 0;
 
-        // TODO beterna KWE 11.07.19 - Derzeit eingeschränkter Funktionsumfang bis AL-Konvertierung
         BETFNBigTextDialog.AddBigTextLines(TempCommentLine);
         if BETFNBigTextDialog.RunModal() = Action::OK then begin
             BETFNBigTextDialog.GetBigTextLines(TempCommentLine);

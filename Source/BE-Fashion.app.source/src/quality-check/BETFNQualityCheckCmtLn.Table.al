@@ -91,7 +91,6 @@ table 5407598 "BET FN Quality Check Cmt Ln"
                 TempCommentLine_LTT.Insert();
             until QualityCheckCommentLine_PT.Next() = 0;
 
-        // TODO beterna KWE 11.07.19 - Derzeit eingeschränkter Funktionsumfang bis AL-Konvertierung
         BigtextDialog_LP.AddBigTextLines(TempCommentLine_LTT);
         if BigtextDialog_LP.RunModal() = Action::OK then begin
             BigtextDialog_LP.GetBigTextLines(TempCommentLine_LTT);
@@ -107,9 +106,7 @@ table 5407598 "BET FN Quality Check Cmt Ln"
                     QualityCheckCommentLine_LT.Comment := TempCommentLine_LTT.Comment;
                     QualityCheckCommentLine_LT.Date := WorkDate();
                     QualityCheckCommentLine_LT.Insert(true);
-
                 until TempCommentLine_LTT.Next() = 0;
         end;
     end;
 }
-

@@ -19,12 +19,10 @@ codeunit 5079434 "BET FN General Jnl Ln Funcs"
     /// <summary>
     /// SetCommit_FN.
     /// </summary>
+    [Obsolete('#35256. Pending removal - Security Improvement: Global Commit not allowed!', '25.1')]
     procedure SetCommit_FN()
     begin
-        // beterna KWE 19.07.2019
-        // Commit nach Buchung setzen
-        // Ursprünglich aus COD232 "Gen. Jnl.-Post+Print" Code()
-        Commit();  // Fashion BEDAV TK 16.10.2016 Ticket 559
+        Commit();
     end;
 
     /// <summary>

@@ -138,9 +138,6 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
         CalcPrice(Rec);
         CalcInventoryForStore(Rec);
 
-        if CalcAvailability_G then
-            CalcAvail();
-
         Clear(ColourText_G);
         if IsFirstColourVariant() then begin
             ExprEmphasize_G := true;
@@ -163,7 +160,6 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
         TempItemVariantStatsBuf: Record "BET FN Item Variant Stats Buf" temporary;
         BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
         AvailCtrlVisible_G: Boolean;
-        CalcAvailability_G: Boolean;
         ExprEmphasize_G: Boolean;
         Availability_G: Decimal;
         InventoryOnStore: Decimal;
@@ -213,7 +209,7 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
         CurrPage.Update(false);
     end;
 
-    [Obsolete('# Pending removal - procedure will be removed in future updates', '22.2')] //TODO ticket no.
+    [Obsolete('# Pending removal - procedure will be removed in future updates', '22.2')]
 
     /// <summary>
     /// SetCalcInventory.
@@ -227,13 +223,9 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
         CurrPage.Update(false);
     end;
 
-    /// <summary>
-    /// SetCalcAvail.
-    /// </summary>
-    /// <param name="CalcAvail_P">Boolean.</param>
+    [Obsolete('#35256. Pending removal - no calls, not needed', '25.1')]
     procedure SetCalcAvail(CalcAvail_P: Boolean)
     begin
-        CalcAvailability_G := CalcAvail_P;
         AvailCtrlVisible_G := CalcAvail_P;
     end;
 
@@ -262,16 +254,6 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
         BETFNMobileStoremanagerMgt: Codeunit "BET FN Mobile Storemanager Mgt";
     begin
         InventoryOnStore := BETFNMobileStoremanagerMgt.GetInventoryForLocation(ItemVariant."Item No.", BETFNMobileStoremanagerMgt.GetStore(false), ItemVariant.Code, '', '', '');
-    end;
-
-    local procedure CalcAvail() // TODO ausprogrammieren 
-    var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-    // SearchMgt_LC: Codeunit "Search Mgt.";
-    begin
-        Clear(Availability_G);
-        FashionSetup_LT.Get();
-        // Availability_G := SearchMgt_LC.CalcImmediateAvailability(ItemSearch_LT,ItemVariant_PT."Item No.",ItemVariant_PT.Code);
     end;
 
     local procedure IsFirstColourVariant(): Boolean

@@ -9,13 +9,10 @@ codeunit 5079408 "BET FN Resource Jnl Ln Funcs"
     /// <summary>
     /// SetCommit_FN.
     /// </summary>
+    [Obsolete('#35256. Pending removal - Security Improvement: Global Commit not allowed!', '25.1')]
     procedure SetCommit_FN()
     begin
-        // beterna KWE 19.07.2019
-        // Commit nach Buchung setzen
-        // Ursprünglich aus COD272 "Res. Jnl.-Post+Print" Code()
-        // Ursprünglich aus COD274 "Res. Jnl.-B.Post+Print" Code()
-        Commit(); //BEDAV TK 16.10.2016 Ticket 559
+        Commit();
     end;
 
     /// <summary>

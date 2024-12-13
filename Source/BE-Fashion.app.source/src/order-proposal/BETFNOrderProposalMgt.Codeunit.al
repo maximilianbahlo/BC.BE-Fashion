@@ -415,26 +415,16 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
                 OrderProposalLine_PTT."Vendor No." := SalesLineOrdProp_LQ.Vendor_No;
                 OrderProposalLine_PTT."Vendor Name" := SalesLineOrdProp_LQ.VendorName;
                 OrderProposalLine_PTT."Item Category Code" := SalesLineOrdProp_LQ.Item_Category_Code;
-                // beterna MTH 10.09.18...
                 OrderProposalLine_PTT."Purch. Unit of Measure" := Item_LT."Purch. Unit of Measure";
                 OrderProposalLine_PTT."Qty. per Unit of Measure" := UnitofMeasureManagement_LC.GetQtyPerUnitOfMeasure(Item_LT, OrderProposalLine_PTT."Purch. Unit of Measure");
-                // ...beterna MTH 10.09.18
                 OrderProposalLine_PTT."Outs. Qty. Sales Order (Base)" := SalesLineOrdProp_LQ.SumOutstandingQuantitySales;
-                // beterna MTH 17.08.18...
                 Item_LT.Get(OrderProposalLine_PTT."Item No.");
                 OrderProposalLine_PTT."Component Line" := false;
-                // ...beterna MTH 17.08.18
                 Clear(InventoryPerLocation_LQ);
-                // beterna CLI 20.05.2020 #1238...
-                // statt:
-                // InventoryPerLocation_LQ.SetRange(ItemNo_Filter,OrderProposalLine_PTT."Item No.");
-                // InventoryPerLocation_LQ.SetRange(Variant_Filter,OrderProposalLine_PTT."Variant Code");
-                // InventoryPerLocation_LQ.SetRange(Location_Filter,OrderProposalLine_PTT."Location Code");
                 InventoryPerLocation_LQ.SetRange(ItemNo, OrderProposalLine_PTT."Item No.");
                 InventoryPerLocation_LQ.SetRange(VariantCode, OrderProposalLine_PTT."Variant Code");
                 InventoryPerLocation_LQ.SetRange(LocationCode, OrderProposalLine_PTT."Location Code");
                 InventoryPerLocation_LQ.SetRange(Type, Item_LT.Type::Inventory);
-                // ...beterna CLI 20.05.2020
                 InventoryPerLocation_LQ.Open();
                 if InventoryPerLocation_LQ.Read() then
                     OrderProposalLine_PTT."Inventory Quantity" := InventoryPerLocation_LQ.InventoryQty_Sum;
@@ -451,11 +441,8 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
             if ProvidingSetup_LT."Prod. Component Location Code" = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN Providing Setup", ProvidingSetup_LT.FieldNo("Prod. Component Location Code"));
 
-            // beterna BF SFI 28.04.23 basis are the purch. comp. line, not all item or Variants --> Performance
             Clear(BETFNPurchCompOrdPrps);
             BETFNPurchCompOrdPrps.SetFilter(Component_Location_Code, ProvidingSetup_LT."Prod. Component Location Code");
-            //if OrderProposalHeader_PT."Location Filter" <> '' then
-            //    BETFNPurchCompOrdPrps.SetFilter(Component_Location_Code, OrderProposalHeader_PT."Location Filter");
             if OrderProposalHeader_PT."Item Category Filter" <> '' then
                 BETFNPurchCompOrdPrps.SetFilter(ItemCategoryFilter, OrderProposalHeader_PT."Item Category Filter");
             if OrderProposalHeader_PT."Item No. Filter" <> '' then
@@ -465,9 +452,7 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
             if OrderProposalHeader_PT."Vendor Filter" <> '' then
                 BETFNPurchCompOrdPrps.SetFilter(Component_Buy_from_Vendor_No_, OrderProposalHeader_PT."Vendor Filter");
 
-            //TODO ??? BETFNPurchCompOrdPrps.SetRange(Document_Type, BETFNPurchCompOrdPrps.Document_Type::Order);
             BETFNPurchCompOrdPrps.SetRange(Providing_Date, 0D, OrderProposalHeader_PT."Purch.-Comp. until Provi.-Date");
-            //BETFNPurchCompOrdPrps.SetRange(In_Providing_Document, false);
             BETFNPurchCompOrdPrps.Open();
             while BETFNPurchCompOrdPrps.Read() do
                 if BETFNPurchCompOrdPrps.Outstanding_Quantity__Base_ > 0 then begin

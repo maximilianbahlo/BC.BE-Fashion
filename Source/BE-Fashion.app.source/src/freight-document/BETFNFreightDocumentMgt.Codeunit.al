@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5407716 "BET FN Freight Document Mgt"
 {
-    // //TODO auf geb. Belegen eventuell Schlüssel anlegen?
-
     procedure GetSourceDocuments(FreightDocumentHeader_PT: Record "BET FN Freight Document Header")
     var
         FreightDocumentLine_LT: Record "BET FN Freight Document Line";
@@ -327,7 +325,6 @@ codeunit 5407716 "BET FN Freight Document Mgt"
             Error(ShipmentDateNotEqualToDateFilterErr, PostedWhseShipmentHeader_PT."Shipment Date", FreightDocumentHeader_PT."Shipment Date Filter");
 
         PostedWhseShipmentHeader_PT.CalcFields("BET FN Total Quantity");
-        //TODO Gewicht
         if not ExitsSourceDocumentInFreightDocument(Database::"Posted Whse. Shipment Header", 0, PostedWhseShipmentHeader_PT."No.") and
            not ExitsSourceDocumentInFreightDocumentArchive(Database::"Posted Whse. Shipment Header", 0, PostedWhseShipmentHeader_PT."No.")
         then begin

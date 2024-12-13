@@ -832,8 +832,6 @@ codeunit 5138641 "BET FN Scenario Mgt"
         //### für die einzufügende FSE/PSE-Zeile wird der DS-Preis ermittelt (aus WG oder HWG oder Abteilung)
         //### kann kein DS-Preis ermittelt werden, dann wird einer zufällig ermittelt
 
-        //  TODO: evtl. die ermittelten DS-Preise noch mit Schwankungsfaktor versehen?
-
         //### zuerst WG:
         if ItemCatCode_P <> '' then begin
             ScenarioDimension_LT.Reset();

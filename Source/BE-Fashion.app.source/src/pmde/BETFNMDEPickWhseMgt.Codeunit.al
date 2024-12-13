@@ -4,7 +4,6 @@
 /// </summary>
 codeunit 5407670 "BET FN MDE Pick Whse Mgt"
 {
-    // TODO
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         BETFNMDEGeneralMgtGlobal: Codeunit "BET FN MDE General Mgt";

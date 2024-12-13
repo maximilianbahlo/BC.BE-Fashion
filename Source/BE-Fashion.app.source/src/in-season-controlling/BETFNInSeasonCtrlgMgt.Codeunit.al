@@ -726,22 +726,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         end;
     end;
 
-    local procedure GetRestackingDates()
-    // var
-    //     ToDo_L: Text;
-    begin
-        /*TODO für Umschichtungen
-        LastRestackDate_LT.Reset();
-        LastRestackDate_LT.SetCurrentKey("Item No.","Colour Code","Last Restacking Date");
-        LastRestackDate_LT.SetRange("Item No.",ItemNo_P);
-        if ColourCode_P <> '' then
-          LastRestackDate_LT.SetRange("Colour Code",ColourCode_P);
-        if LastRestackDate_LT.FindLast() then begin
-          LastRestackAt_P := LastRestackDate_LT."Last Restacking Date";
-        end;
-        */
 
-    end;
 
     /// <summary>
     ///  Erster vorhandener VK-Preis.
@@ -1185,16 +1170,10 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
     /// <param name="ItemNo_P">Code[20].</param>
     /// <param name="ColourCode_P">Code[35].</param>
     /// <returns>Return value of type Boolean.</returns>
+    [Obsolete('#35256. Pending removal - not needed, no calls', '25.1')]
     procedure CheckIfRestackExist(ItemNo_P: Code[20]; ColourCode_P: Code[35]): Boolean
     begin
-        //TODO
-        // ItemRestackSelLine_LT.Reset();
-        // ItemRestackSelLine_LT.SetRange("Item No.",ItemNo_P);
-        // ItemRestackSelLine_LT.SetFilter("Colour Code",'%1',ColourCode_P);
-        // ItemRestackSelLine_LT.SetRange(Processed,false);
-        // if not ItemRestackSelLine_LT.IsEmpty() then
-        //  exit(true);
-        // exit(false);
+
     end;
 
     /// <summary>
@@ -1569,7 +1548,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
         ControllingMatrix_PT.Ordered := GetOpenOrders(Item_LT, ColoursAssigned_LT."Colour Code", ControllingMatrix_PT."From Date", ControllingMatrix_PT."To Date");
         ControllingMatrix_PT.Restacked := GetRestacking();
-        GetRestackingDates();
         UpdateMeasureActive(ControllingMatrix_PT, ColoursAssigned_LT."Colour Code");
 
         if CalledFromPriceManagement_G then begin
@@ -2596,18 +2574,6 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
     var
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
     begin
-        //TODO
-        // RestackSelLine_LT.Reset();
-        // RestackSelLine_LT.SetCurrentKey("Item No.",Processed);
-        // RestackSelLine_LT.SetRange("Item No.",ControllingMatrix_PT."Item No.");
-        // RestackSelLine_LT.SetRange(Processed,false);
-        // if ColourCode_P <> '' then
-        //  RestackSelLine_LT.SetRange("Colour Code",ColourCode_P);
-        //
-        // if not RestackSelLine_LT.IsEmpty() then begin
-        //  ControllingMatrix_PT."In Inventory Restacking" := true;
-        // end;
-
         PriceManagementLine_LT.Reset();
         PriceManagementLine_LT.SetCurrentKey("Item No.", "Colour Code");
         PriceManagementLine_LT.SetRange("Item No.", ControllingMatrix_PT."Item No.");

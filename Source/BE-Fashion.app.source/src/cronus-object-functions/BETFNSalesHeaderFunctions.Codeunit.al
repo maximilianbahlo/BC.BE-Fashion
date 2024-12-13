@@ -176,11 +176,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         ItemNo_L: Code[20];
         SourceTable_L: Integer;
     begin
-        // beterna KWE 26.07.2019
-        // Übernommen aus TAB36
-        // Aufruf in VK Belegen, wo gescannt werden kann
-        // BEDAV USC 26.10.15 LastScanColour_P Code10 => Code35
-        // beterna DAN 28.09.17..
         SourceTable_L := BarcodeScanMgt_LC.CheckBarcode(EAN_P, ItemNo_L, VariantCode_L);
         if SourceTable_L = 0 then
             exit;
@@ -192,7 +187,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
                     LastScanItemNo_P := EAN_LT."Item No.";
                     LastScanItemDescription_P := CopyStr(EAN_LT.Description, 1, MaxStrLen(LastScanItemDescription_P));
                     LastScanSize_P := EAN_LT.Size;
-                    LastScanColour_P := EAN_LT."Colour Code";  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
+                    LastScanColour_P := EAN_LT."Colour Code";
                     LastEAN_P := EAN_LT.Code;
                 end;
             Database::"BET FN Identification Card":
@@ -201,20 +196,17 @@ codeunit 5079400 "BET FN Sales Header Functions"
                     LastScanItemNo_P := IdentCard_LT."Item No.";
                     LastScanItemDescription_P := CopyStr(IdentCard_LT.Description, 1, MaxStrLen(LastScanItemDescription_P));
                     LastScanSize_P := IdentCard_LT.Size;
-                    LastScanColour_P := IdentCard_LT.Colour;  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
+                    LastScanColour_P := IdentCard_LT.Colour;
                     LastEAN_P := IdentCard_LT."No.";
                 end;
         end;
 
-        //ColoursAssigned_LT.Get(EAN_LT."Item No.",EAN_LT."Colour Code");  // BEDAV USC 26.10.15 anstatt "Vendor Colour"
         ColoursAssigned_LT.Get(LastScanItemNo_P, LastScanColour_P);
-        // ..beterna DAN 28.09.17
         LastScanColourText_P := ColoursAssigned_LT."Colour Description";
 
         SalesLine_LT.Reset();
         SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        //SalesLine_LT.SetRange("EAN-Code",EAN_LT.Code);
         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
         SalesLine_LT.SetRange("No.", ItemNo_L);
         SalesLine_LT.SetRange("Variant Code", VariantCode_L);
@@ -302,9 +294,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         PostMarkedQst: Label 'Would you like to post the %1 marked %2?', Comment = '%1 %2';
         WrongDocumentTypeForPostingErr: Label 'No posting with document type %1', Comment = '%1';
     begin
-        // beterna KWE 26.07.2019
-        // Übernommen aus TAB36
-        // BEDAV SF 17.04.15
         SalesHeader_PT.FindSet(true);
         if SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::Quote,
                                               SalesHeader_PT."Document Type"::"Blanket Order",
@@ -328,11 +317,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
             Clear(SalesPostPrint_LC);
             Clear(BETFNSalesPostingFunctions);
             BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader_PT);
-            Commit();   // TODO make FN great again
+            Commit();
 
             if Print_P then
                 SalesPostPrint_LC.GetReport(SalesHeader_PT);
-            Commit();   // TODO make FN great again
+            Commit();
         until SalesHeader_PT.Next() = 0;
     end;
 

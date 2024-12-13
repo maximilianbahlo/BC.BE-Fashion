@@ -173,7 +173,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                             GOnAfterValidate(VarType_G::Season);
                         end;
                         Season_GT.FilterGroup(2);
-                        //TODO Season_GT.SetRange("Season Mode",Season_GT."Season Mode"::"0");
                         Season_GT.FilterGroup(0);
                         if Page.RunModal(0, Season_GT) = Action::LookupOK then begin
                             if (StrPos(InSeasonControllingMatrix_GT."Season Filter", '..') <> 0) or

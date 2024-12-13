@@ -286,7 +286,6 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
         ItemJnlLine.Validate("Variant Code", "Variant Code");
         ItemJnlLine.Validate("Location Code", "Location Code");
 
-        //TODO Validate("Unit Amount",ItemJnlLine."Unit Amount");
         Validate("Unit Cost (LCY)", ItemJnlLine."Unit Cost");
     end;
 }

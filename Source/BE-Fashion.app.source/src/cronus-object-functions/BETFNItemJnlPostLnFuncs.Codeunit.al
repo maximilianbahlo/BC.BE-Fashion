@@ -575,76 +575,28 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
     /// <param name="ItemJournalLine_PT">Record "Item Journal Line".</param>
     procedure FillFNFieldsInInsertTransferEntry(var NewItemLedgerEntry_PT: Record "Item Ledger Entry"; OldItemLedgerEntry_PT: Record "Item Ledger Entry"; ItemJournalLine_PT: Record "Item Journal Line")
     begin
-        // beterna SKe 03.05.2019
-        //TODO: Auskommentierte Zeilen sind doppelte Zuweisungen (Bereits in FillFNFieldsOnInitItemLedgEntry() enthalten)
-        //  NewItemLedgerEntry_PT.Colour := Colour;
-        //  NewItemLedgerEntry_PT."Size Run" := "Size Run";
-        //  NewItemLedgerEntry_PT.Size := Size;
-        //  NewItemLedgerEntry_PT.Season := Season;
-        //  NewItemLedgerEntry_PT."Order Season" := "Order Season";
-        //  NewItemLedgerEntry_PT.Brand := Brand;
-        //  NewItemLedgerEntry_PT.Division := Division;
-        //  NewItemLedgerEntry_PT."Main Waregroup" := "Main Waregroup";
-        //  NewItemLedgerEntry_PT."Agent No." := "Agent No.";
-        //  NewItemLedgerEntry_PT."Season Type" :=  "Season Type";
-        // BEDAV USC 16.10.15
         NewItemLedgerEntry_PT."BET FN Campaign Code" := OldItemLedgerEntry_PT."BET FN Campaign Code";
-        //  NewItemLedgerEntry_PT."EAN-Code" := "EAN-Code";
-        //  TestField("Inventory Posting Group");
-        //  NewItemLedgerEntry_PT."Inventory Posting Group" := "Inventory Posting Group";
-        //  NewItemLedgerEntry_PT."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
-        //  NewItemLedgerEntry_PT."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
+
         if NewItemLedgerEntry_PT."BET FN Gross Sales Price LCY" = 0 then
             NewItemLedgerEntry_PT."BET FN Gross Sales Price LCY" := OldItemLedgerEntry_PT."BET FN Gross Sales Price LCY";
-        //  NewItemLedgerEntry_PT."Label Price (LCY)" := "Label Price (LCY)";
-        //  NewItemLedgerEntry_PT."Ident Numbers Type" := "Ident Numbers Type";
-        //  NewItemLedgerEntry_PT."Order Type (fix)" := "Order Type (fix)";
-        //  NewItemLedgerEntry_PT."Order Type (variable)" := "Order Type (variable)";
-        //  NewItemLedgerEntry_PT."Purchase Type" := "Purchase Type";
-        //  NewItemLedgerEntry_PT."Item Category Code" :=  "Item Category Code";
-        //  NewItemLedgerEntry_PT."Product Group Code" := "Product Group Code";
-        //  NewItemLedgerEntry_PT."Salespers./Purch. Code" := "Salespers./Purch. Code";
         NewItemLedgerEntry_PT."BET FN Source Supplier Code" := OldItemLedgerEntry_PT."BET FN Source Supplier Code";
         NewItemLedgerEntry_PT."BET FN Source Document No" := OldItemLedgerEntry_PT."BET FN Source Document No";
         NewItemLedgerEntry_PT."BET FN Source Purchaser Code" := OldItemLedgerEntry_PT."BET FN Source Purchaser Code";
         NewItemLedgerEntry_PT."BET FN Source Purchase Date" := OldItemLedgerEntry_PT."BET FN Source Purchase Date";
         NewItemLedgerEntry_PT."BET FN Sales Zone" := OldItemLedgerEntry_PT."BET FN Sales Zone";
-        //  NewItemLedgerEntry_PT.FDim1 := FDim1;
-        //  NewItemLedgerEntry_PT.FDim2 := FDim2;
-        //  NewItemLedgerEntry_PT.FDim3 := FDim3;
-        //  NewItemLedgerEntry_PT.FDim4 := FDim4;
-        //  NewItemLedgerEntry_PT.FDim5 := FDim5;
-        //  NewItemLedgerEntry_PT.FDim6 := FDim6;
-        //  NewItemLedgerEntry_PT.FDim7 := FDim7;
-        //  NewItemLedgerEntry_PT.FDim8 := FDim8;
-        //  NewItemLedgerEntry_PT.FDim9 := FDim9;
-        //  NewItemLedgerEntry_PT.FDim10 := FDim10;
-        //  NewItemLedgerEntry_PT."Retail Consigment Type" := "Retail Consigment Type";  // [consignment] BEDAV CZ 12.02.16
-        //  // [consignment] BEDAV CZ 26.05.16 ...
-        //  if NewItemLedgerEntry_PT."Retail Consigment Type" IN [NewItemLedgerEntry_PT."Retail Consigment Type"::"Consignment (Inventory)",NewItemLedgerEntry_PT."Retail Consigment Type"::"Consignment (No Inventory)"] then begin
-        //    NewItemLedgerEntry_PT."VAT Bus. Posting Gr. (Price)" := "VAT Bus. Posting Gr. (Price)";
-        //    NewItemLedgerEntry_PT."VAT Prod. Posting Group" := "VAT Prod. Posting Group";
-        //  end;
-        //  // ... [consignment] BEDAV CZ 26.05.16
-        //TODO: kann ggf. wegfallen, da in OnAfterInitItemLedgEntry_FN bereits behandelt
+
         if (ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Transfer) then
             NewItemLedgerEntry_PT."BET FN Equation Location Code" := ItemJournalLine_PT."Location Code";
-        //  NewItemLedgerEntry_PT."Is IC Sale" := "Is IC Sale";
+
         NewItemLedgerEntry_PT."BET FN Gross Sales Price LCY" := ItemJournalLine_PT."BET FN New Gross Sales Pr LCY";
         NewItemLedgerEntry_PT."BET FN Valuation Price" := ItemJournalLine_PT."BET FN New Valuation Price";
-
     end;
 
-    /// <summary>
-    /// SetCommit_FN.
-    /// </summary>
+
+    [Obsolete('#35256. Pending removal - Security Improvement: Global Commit not allowed!', '25.1')]
     procedure SetCommit_FN()
     begin
-        // beterna KWE 19.07.2019
-        // Commit nach Buchung setzen
-        // Ursprünglich aus COD242 "Item Jnl.-Post+Print" Code()
-        // Ursprünglich aus COD244 "Item Jnl.-B.Post+Print" Code()
-        Commit(); //BEDAV TK 16.10.2016 Ticket 559
+        Commit();
     end;
 
     /// <summary>

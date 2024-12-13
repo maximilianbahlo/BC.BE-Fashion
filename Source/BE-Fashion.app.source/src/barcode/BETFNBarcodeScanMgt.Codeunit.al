@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5079472 "BET FN Barcode Scan Mgt"
 {
-
-
     var
         OpenMatrix_G: Boolean;
 
@@ -28,24 +26,17 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         IsHandled := false;
         OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
         if not IsHandled then begin
-            // beterna DAN 27.09.17..
             SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
             if SourceTable_L = 0 then
                 Error(NoMasterDataFoundErr, Barcode_P);
-
-            //EAN_LT.Get(Barcode_P);
-            // ..beterna DAN 27.09.17
         end;
 
         SalesLine_LT.Reset();
         SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        // beterna DAN 27.09.17..
         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
         SalesLine_LT.SetRange("No.", ItemNo_L);
         SalesLine_LT.SetRange("Variant Code", VariantCode_L);
-        //SalesLine_LT.SetRange("EAN-Code",EAN_LT.Code);
-        // ..beterna DAN 27.09.17
         SalesLine_LT.SetRange("Return Reason Code", ReturnReason_P);
 
         case SalesHeader_PT."Document Type" of
@@ -67,12 +58,10 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
                 if not OpenMatrix_G then
                     SalesLine_LT.Validate(Quantity, SalesLine_LT.Quantity + 1);
             end else begin
-                // beterna DAN 27.09.17..
                 if (SourceTable_L = Database::"BET FN Identification Card") then begin
                     IdentCard_LT.Get(Barcode_P);
                     IdentNoMgt_LC.ReduceReservationEntry(SalesLine_LT, IdentCard_LT);
                 end;
-                // ..beterna DAN 27.09.17
                 if SalesLine_LT.Quantity > 0 then
                     SalesLine_LT.Validate(Quantity, SalesLine_LT.Quantity - 1)
                 else
@@ -108,13 +97,10 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             SalesLine_LT."Line No." := NextLineNo_L;
 
             SalesLine_LT.Validate(Type, SalesLine_LT.Type::Item);
-            // beterna DAN 27.09.17..
             SalesLine_LT.Validate("No.", ItemNo_L);
             SalesLine_LT.Validate("Variant Code", VariantCode_L);
             if SourceTable_L = Database::"BET FN EAN" then
                 SalesLine_LT."BET FN EAN Code" := Barcode_P;
-            //SalesLine_LT.Validate("EAN-Code",EAN_LT.Code);
-            // ..beterna DAN 27.09.17
             if not OpenMatrix_G then
                 SalesLine_LT.Validate(Quantity, 1);
 
@@ -596,7 +582,6 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
     var
         IdentCard_LT: Record "BET FN Identification Card";
         PhysInvtRecordingLine_LT: Record "Phys. Invt. Record Line";
-        UserSetup_LT: Record "User Setup";
         VariantCode_L: Code[10];
         ItemNo_L: Code[20];
         NextLineNo_L: Integer;
@@ -605,15 +590,11 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
         IsHandled: Boolean;
     begin
-        //beterna DAN 07.11.17 Funktion für Identnummern und besseres Handling Storno überarbeitet
-
-        //BEDAV SF 29.03.15
         PhysInvtRecordingHeader_PT.TestField(Status, PhysInvtRecordingHeader_PT.Status::Open);
 
         IsHandled := false;
         OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
         if not IsHandled then begin
-            // beterna DAN 27.09.17..
             SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
             if SourceTable_L = 0 then
                 Error(NoMasterDataFoundErr, Barcode_P);
@@ -621,12 +602,6 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
         if SourceTable_L = Database::"BET FN Identification Card" then
             IdentCard_LT.Get(Barcode_P);
-        //EAN_LT.Get(Barcode_P);
-        // ..beterna DAN 27.09.17
-
-        if Factor_P <> 1 then
-            UserSetup_LT.Get(UserId());
-        //TODOUserSetup_LT.TestField("Inv. Change Scan Qty. allowed",true);
 
         //Prüfung das nicht mehr stoniert als gescannt wird!
         PhysInvtRecordingLine_LT.Reset();

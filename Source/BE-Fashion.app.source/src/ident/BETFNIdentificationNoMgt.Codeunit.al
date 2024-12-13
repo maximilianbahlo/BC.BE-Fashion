@@ -779,7 +779,6 @@ codeunit 5079473 "BET FN Identification No Mgt"
                 if BETFNFashionSetup."Check Identcard existing" then
                     CheckExistingIdentCard(ReservationEntry_PT, IdentCard_LT);
                 if IdentCard_LT."Main Ident No." <> ReservationEntry_PT."Lot No." then begin
-                    //TODO Check Posted
                     IdentCard_LT."Main Ident No." := CopyStr(ReservationEntry_PT."Lot No.", 1, 20);
                     IdentCard_LT.Modify(true);
                     exit;
@@ -790,7 +789,6 @@ codeunit 5079473 "BET FN Identification No Mgt"
             MainIdentNo_L := ReservationEntry_PT."Lot No.";
         end else begin
             if IdentCard_LT.Get(ReservationEntry_PT."Lot No.") then begin
-                //TODO if (ReservationEntry_PT."Item No." <> IdentCard_LT."Item No.") OR (ReservationEntry_PT."Variant Code" <> IdentCard_LT."Variant Code") then
                 if BETFNFashionSetup."Check Identcard existing" then
                     CheckExistingIdentCard(ReservationEntry_PT, IdentCard_LT);
                 exit;

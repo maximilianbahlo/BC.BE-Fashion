@@ -243,7 +243,6 @@ page 5407716 "BET FN MDE Warehouse Cor"
         Cancel_G: Boolean;
         NegAdjustment_G: Boolean;
         BinLbl: Label 'Bin';
-        CanceldbyUserErr: Label 'Canceld by User.';
         CancelScanLbl: Label 'Cancel';
         ConfirmBeforeCloseQst: Label 'The negative Adjustment was not registered.\Do you really want to close, because the Scan results will be  lost.';
         ItemLbl: Label 'Item';
@@ -533,7 +532,7 @@ page 5407716 "BET FN MDE Warehouse Cor"
     begin
         if TempMDEProcess_GTT.Count > 0 then
             if not ConfirmManagement.GetResponse(ConfirmBeforeCloseQst, false) then
-                Error(CanceldbyUserErr);
+                Error('');
     end;
 }
 

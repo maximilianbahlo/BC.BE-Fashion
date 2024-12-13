@@ -86,7 +86,6 @@ page 5138679 "BET FN Colour Position"
                         ColourPosText2_LT: Record "BET FN Colour Position Text";
                         ColourPosText_LT: Record "BET FN Colour Position Text";
                         Item_LT: Record Item;
-                        CanceldByUserErr: Label 'Canceled by user.';
                         CopyNotAllowedErr: Label 'You can not copy colour positions from item to itsself.';
                     begin
                         Item_LT.Reset();
@@ -115,7 +114,7 @@ page 5138679 "BET FN Colour Position"
                                         until ColourPosText_LT.Next() = 0;
                                 until ColourPos_LT.Next() = 0;
                         end else
-                            Error(CanceldByUserErr);
+                            Error('');
                     end;
                 }
             }

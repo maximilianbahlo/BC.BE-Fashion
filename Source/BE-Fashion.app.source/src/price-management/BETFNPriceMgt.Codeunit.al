@@ -1555,9 +1555,9 @@ codeunit 5079252 "BET FN Price Mgt"
             PriceManagement_LT."Source Subtype" := SourceSubType_P;
             PriceManagement_LT."Source No." := SourceNo_P;
 
-#pragma warning disable AL0432 // TODO: - Delete when event is obsoleted.
+#pragma warning disable AL0432
             OnBeforePriceManagementInsert(PriceManagement_LT);
-#pragma warning restore AL0432 // TODO: - Delete when event is obsoleted.
+#pragma warning restore AL0432
             OnBeforeInsertPriceManagementHeader(PriceManagement_LT);
             PriceManagement_LT.Insert(true);
 

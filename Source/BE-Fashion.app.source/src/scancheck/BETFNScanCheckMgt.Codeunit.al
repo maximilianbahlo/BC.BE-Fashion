@@ -1846,11 +1846,10 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                         QtyToAssign := 0;
                     end;
 
-                if QtyToAssign <> 0 then begin  //Neue Zeile oder Zeile nicht gefunden - Einfügen über Scanfunktion
+                if QtyToAssign <> 0 then begin
                     Barcode := GetBarcodeFromScanCheckLine(BETFNScanCheckLine);
                     if Barcode = '' then
                         Error(BarcodeNotFoundErr, BETFNScanCheckLine."Line No.");
-                    //TODO ??BarcodeScanMgt_LC.InsertEANFromBarcodeToINVRecording(Barcode_L,PhysInvtRecordingHeader_LT,false,'',QtyToAssign_L);
                     QtyToAssign := 0;
                 end;
 
@@ -1861,7 +1860,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 DialogMgt.UpdateDialog(0);
 
             until BETFNScanCheckLine.Next() = 0;
-            //TODO ??PhysInvtRecFinish_LC.Run(PhysInvtRecordingHeader_LT);
         end;
 
         DialogMgt.CloseDialog();
@@ -2082,7 +2080,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         end;
     end;
     #endregion Posting
-
 
     #region Create new source document lines 
 

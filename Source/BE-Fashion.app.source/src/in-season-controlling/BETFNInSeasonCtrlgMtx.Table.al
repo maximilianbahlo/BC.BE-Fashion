@@ -55,7 +55,6 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
                 Description := Item_GT.Description;
                 Brand := Item_GT."BET FN Brand";
                 NOS := Item_GT."BET FN NOS";
-                //TODO "Ignore Item" := not Item_GT."In-Season Show Item Tracking";
                 "Season Type" := Item_GT."BET FN Season Type";
                 "Season Code" := Item_GT."BET FN Season";
                 Validate("Vendor No.", Item_GT."Vendor No.");
@@ -246,7 +245,6 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
                 if "Item No." <> '' then begin
                     Item_LT.Reset();
                     Item_LT.Get("Item No.");
-                    //TODO Item_LT.Validate("In-Season Show Item Tracking",not "Ignore Item");
                     Item_LT.Modify();
                 end;
             end;
