@@ -130,10 +130,7 @@ report 5079415 "BET FN Package Content Label"
 
                 TempPackageLine_GTT.Reset();
                 TempPackageLine_GTT.DeleteAll();
-                if StrLen("No.") > 10 then
-                    FillTempPackageLines20(TempPackageLine_GTT, "No.")
-                else
-                    FillTempPackageLines(TempPackageLine_GTT, "No.");
+                FillTempPackageLines(TempPackageLine_GTT, CopyStr("No.", 1, 10));
 
                 // // beterna OW 01.07.20 ...
                 // TempBarcodeTenantMedia_GTT.Reset();
@@ -210,31 +207,7 @@ report 5079415 "BET FN Package Content Label"
         CompanyAddr_G: array[8] of Text[50];
         ShipToAddr: array[8] of Text[50];
 
-    procedure FillTempPackageLines(var PackageLine_PT: Record "BET FN Package Line"; PackageHeaderNo_P: Code[10])
-    var
-        PackageLine_LT: Record "BET FN Package Line";
-    begin
-        PackageLine_LT.SetRange(PackageLine_LT."Document No.", PackageHeaderNo_P);
-        if PackageLine_LT.FindSet() then
-            repeat
-                PackageLine_PT.Reset();
-                PackageLine_PT.SetRange("Document No.", PackageLine_LT."Document No.");
-                PackageLine_PT.SetRange("Item No.", PackageLine_LT."Item No.");
-                PackageLine_PT.SetRange(Colour, PackageLine_LT.Colour);
-                PackageLine_PT.SetRange("Size Run", PackageLine_LT."Size Run");
-                PackageLine_PT.SetRange(Size, PackageLine_LT.Size);
-                if PackageLine_PT.FindFirst() then begin
-                    PackageLine_PT.Quantity += PackageLine_LT.Quantity;
-                    PackageLine_PT.Modify();
-                end else begin
-                    PackageLine_PT.Init();
-                    PackageLine_PT.TransferFields(PackageLine_LT);
-                    PackageLine_PT.Insert();
-                end;
-            until PackageLine_LT.Next() = 0;
-    end;
-
-    procedure FillTempPackageLines20(var PackageLine_PT: Record "BET FN Package Line"; PackageHeaderNo_P: Code[20])
+    procedure FillTempPackageLines(var PackageLine_PT: Record "BET FN Package Line"; PackageHeaderNo_P: Code[20])
     var
         PackageLine_LT: Record "BET FN Package Line";
     begin
@@ -258,4 +231,3 @@ report 5079415 "BET FN Package Content Label"
             until PackageLine_LT.Next() = 0;
     end;
 }
-
