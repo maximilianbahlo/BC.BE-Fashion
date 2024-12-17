@@ -16,10 +16,11 @@ table 5138712 "BET FN Ingredient Content"
             Caption = 'Code';
             ToolTip = 'Specifies the Code.';
         }
-        field(2; Description; Text[50])
+        field(2; Description; Text[250])
         {
             Caption = 'Description';
             ToolTip = 'Specifies the Description.';
+            OptimizeForTextSearch = true;
         }
     }
 
@@ -34,5 +35,15 @@ table 5138712 "BET FN Ingredient Content"
     fieldgroups
     {
     }
+
+    trigger OnDelete()
+    var
+        BETFNIngredientContentLine: Record "BET FN Ingredient Content Line";
+    begin
+        BETFNIngredientContentLine.Reset();
+        BETFNIngredientContentLine.SetRange("Ingredient Content", Rec."Code");
+        if not BETFNIngredientContentLine.IsEmpty() then
+            BETFNIngredientContentLine.DeleteAll();
+    end;
 }
 

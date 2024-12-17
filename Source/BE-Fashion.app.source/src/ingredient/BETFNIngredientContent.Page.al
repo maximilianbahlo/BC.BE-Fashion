@@ -9,6 +9,7 @@ page 5138716 "BET FN Ingredient Content"
     PageType = List;
     SourceTable = "BET FN Ingredient Content";
     UsageCategory = Lists;
+    CardPageId = "BET FN Ingredient Content Card";
 
     layout
     {
@@ -23,8 +24,17 @@ page 5138716 "BET FN Ingredient Content"
                 field(Description; Rec.Description)
                 {
                 }
+                field("Information Text"; BETFNIngredientMgt.CheckIngredientContentExist(Rec))
+                {
+                    ToolTip = 'Specifies the Information Text.';
+                    Caption = 'Information';
+                    Editable = false;
+                    Visible = InformationVisible;
+                }
             }
+
         }
+
         area(FactBoxes)
         {
             systempart(Control1900383207; Links)
@@ -42,9 +52,19 @@ page 5138716 "BET FN Ingredient Content"
     {
     }
 
+    var
+        BETFNIngredientMgt: Codeunit "BET FN Ingredient Mgt";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        InformationVisible: Boolean;
+
     trigger OnOpenPage()
     begin
-        CurrPage.Editable(not CurrPage.LookupMode());
+        if BETFNFeatureKeyMgt.IsIngredientContentFibreEnabled() then begin
+            CurrPage.Editable(false);
+            InformationVisible := true;
+        end else
+            CurrPage.Editable(not CurrPage.LookupMode());
+
     end;
 }
 

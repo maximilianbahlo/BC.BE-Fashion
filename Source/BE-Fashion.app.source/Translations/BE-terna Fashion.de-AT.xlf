@@ -36765,6 +36765,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Use FN Whse. Posting CODs - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 465488972 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>If set, the former matrix calculation will be used instead of the current calculation.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Use former Matrix Calculation - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 465488972 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Use former Matrix Calculation</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Use former Matrix Calculation - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3778302012 - Field 2760942746 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if Item Categories are used in the master data.</source>
           <target state="needs-translation"/>
@@ -37569,6 +37581,36 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Feature Key - Field Learn More Link - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2565914707 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fibre</source>
+          <target state="translated">Faserstoff</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fibre - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2565914707 - Field 3004954119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Code.</source>
+          <target state="translated">Gibt den Code an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fibre - Field Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2565914707 - Field 3004954119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Code</source>
+          <target state="translated">Code</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fibre - Field Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2565914707 - Field 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Description.</source>
+          <target state="translated">Gibt die Beschreibung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fibre - Field Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2565914707 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <target state="translated">Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fibre - Field Description - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3244436423 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Financial Year</source>
           <target state="translated">Geschäftsjahr</target>
@@ -37577,7 +37619,7 @@
         </trans-unit>
         <trans-unit id="Table 3244436423 - Field 3004954119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Financial Year - Field Code - Property ToolTip</note>
         </trans-unit>
@@ -37589,7 +37631,7 @@
         </trans-unit>
         <trans-unit id="Table 3244436423 - Field 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Description.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Beschreibung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Financial Year - Field Description - Property ToolTip</note>
         </trans-unit>
@@ -66287,7 +66329,7 @@
         </trans-unit>
         <trans-unit id="Table 520634321 - Field 3004954119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Code.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Code an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Ingredient Content - Field Code - Property ToolTip</note>
         </trans-unit>
@@ -66299,7 +66341,7 @@
         </trans-unit>
         <trans-unit id="Table 520634321 - Field 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Description.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt die Beschreibung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Ingredient Content - Field Description - Property ToolTip</note>
         </trans-unit>
@@ -66308,6 +66350,60 @@
           <target state="translated">Beschreibung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Ingredient Content - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 630121643 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fibre</source>
+          <target state="translated">Faserstoff</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Ingredient Content Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 630121643 - Field 2142107838 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Fibre.</source>
+          <target state="translated">Gibt den Faserstoff an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Ingredient Content Line - Field Fibre - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 630121643 - Field 2142107838 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fibre</source>
+          <target state="translated">Faserstoff</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Ingredient Content Line - Field Fibre - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 630121643 - Field 934605409 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Percentage.</source>
+          <target state="translated">Gibt den Prozentsatz an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Ingredient Content Line - Field Fibre % - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 630121643 - Field 934605409 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fibre %</source>
+          <target state="translated">Faserstoff %</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Ingredient Content Line - Field Fibre % - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 630121643 - Field 732519080 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Fibre Description.</source>
+          <target state="translated">Gibt die Faserstoffbeschreibung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Ingredient Content Line - Field Fibre Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 630121643 - Field 732519080 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fibre Description</source>
+          <target state="translated">Faserstoffbeschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Ingredient Content Line - Field Fibre Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 630121643 - Field 3654858240 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Ingredient Content Code.</source>
+          <target state="translated">Gibt den Komponentenzusammensetzungscode an</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Ingredient Content Line - Field Ingredient Content - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 630121643 - Field 3654858240 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ingredient Content Code</source>
+          <target state="translated">Komponentenzusammensetzungscode</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Ingredient Content Line - Field Ingredient Content - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 223924109 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>IC Cue</source>
@@ -77471,7 +77567,7 @@
         </trans-unit>
         <trans-unit id="Table 3232603316 - Field 3654858240 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Ingredient Content.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt den Komponentenzusammensetzungscode an</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Material - Field Ingredient Content - Property ToolTip</note>
         </trans-unit>
@@ -77480,6 +77576,18 @@
           <target state="translated">Komponenten Zusammensetzung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Material - Field Ingredient Content - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3232603316 - Field 2338745206 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Ingredient Content Description.</source>
+          <target state="translated">Gibt die Komponentenzusammensetzungsbeschreibung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Material - Field Ingredient Content Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3232603316 - Field 2338745206 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ingredient Content Description</source>
+          <target state="translated">Komponentenzusammensetzungsbeschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Material - Field Ingredient Content Description - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3232603316 - Field 157435857 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the No of Description Lines.</source>
@@ -160707,6 +160815,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN SLSRPT Mgt - Method ProcessSLSRPTwithSalesOrder - NamedType PostShipmentTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 290105500 - Method 3146795099 - NamedType 398738557" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fibre Assignement already exists in ingredient content %1.</source>
+          <target state="translated">Faserzuordnung existiert bereits in Komponentenzusammensetzung %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1: BETFNIngredientContentLocal.Code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Ingredient Mgt - Method CheckIngredientContentExist - NamedType InformationTextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 290105500 - Method 3334768730 - NamedType 1450845289" size-unit="char" translate="yes" xml:space="preserve">
+          <source>In Ingredient Content %1 Fibre assigned with percentage = 0.</source>
+          <target state="translated">In Komponentenzusammensetzung %1 sind Faserstoffe mit Prozentsatz = 0 zugeordnet.</target>
+          <note from="Developer" annotates="general" priority="2">%1: BETFNIngredientContent.Code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Ingredient Mgt - Method CheckPercentageOfAssignedFibres - NamedType FibreAssignedWithPercentageZeroErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 290105500 - Method 3334768730 - NamedType 3353206722" size-unit="char" translate="yes" xml:space="preserve">
+          <source>In Ingredient Content %1 Sum of Fibre percentage is not equal to 100.</source>
+          <target state="translated">Die Summe der Prozentsätze der Faserstoffe für Komponentenzusammensetzung %1 ist nicht 100%.</target>
+          <note from="Developer" annotates="general" priority="2">%1: BETFNIngredientContent.Code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Ingredient Mgt - Method CheckPercentageOfAssignedFibres - NamedType FibreAssignedWithSumPercentageErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2933856760 - Method 3262639103 - NamedType 3122521585" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 is not allowed in the innercompany process for Customer %2.</source>
           <target state="translated">%1 ist im Innercompanyprozess für Debitor %2 nicht zulässig.</target>
@@ -171230,18 +171356,6 @@
           <target state="translated">Kontaktieren Sie uns telefonisch oder per E-Mail. Wir werden Ihnen innerhalb der nächsten 2 Werktage antworten.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - NamedType ContactLbl</note>
-        </trans-unit>
-        <trans-unit id="Page 463509775 - NamedType 4251469320" size-unit="char" translate="yes" xml:space="preserve">
-          <source>be-fashion-info@be-terna.com</source>
-          <target state="translated">be-fashion-info@be-terna.com</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - NamedType EmailAdressLbl</note>
-        </trans-unit>
-        <trans-unit id="Page 463509775 - NamedType 2818731130" size-unit="char" translate="yes" xml:space="preserve">
-          <source>mailto:be-fashion-info@be-terna.com</source>
-          <target state="translated">mailto:be-fashion-info@be-terna.com</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN BE-Fashion Contact - NamedType EmailAdressMailToLbl</note>
         </trans-unit>
         <trans-unit id="Page 463509775 - NamedType 292275739" size-unit="char" translate="yes" xml:space="preserve">
           <source>The test period has ended. Do you have questions or need more information?</source>
@@ -191091,6 +191205,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Feature Management - Action Category_Category4 - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 2565914707 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fibre</source>
+          <target state="translated">Faserstoff</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fibre - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1704970740 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Fields List</source>
           <target state="translated">Feldübersicht</target>
@@ -191618,6 +191738,12 @@
           <target state="translated">Kein Artikel ausgewählt, was in die Artikelanforderung eingefügt werden könnte. Bitte zuerst ein Artikel auswählen. </target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Generic Matrix - Method InsertSelectionInItemRequest - NamedType NothingSelectErr</note>
+        </trans-unit>
+        <trans-unit id="Page 171533787 - Method 3976356123 - NamedType 255672630" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select %1</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 is the value to select</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Generic Matrix - Method SetSizeCaption - NamedType SelectLbl</note>
         </trans-unit>
         <trans-unit id="Page 1233779242 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Get Purchase Component Lines</source>
@@ -197877,6 +198003,48 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Content - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 520634321 - Control 3037585491 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Information Text.</source>
+          <target state="translated">Gibt den Informationstext an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Content - Control Information Text - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 520634321 - Control 3037585491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Information</source>
+          <target state="translated">Information</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Content - Control Information Text - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3330335069 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ingredient Content Card</source>
+          <target state="translated">Komponenten Zusammensetzung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Content Card - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3330335069 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <target state="translated">Allgemein</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Content Card - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3330335069 - Control 3037585491 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Information Text.</source>
+          <target state="translated">Gibt den Informationstext an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Content Card - Control Information Text - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3330335069 - Control 3037585491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Information</source>
+          <target state="translated">Information</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Content Card - Control Information Text - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3494430909 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fibres</source>
+          <target state="translated">Faserstoffe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Content Sub - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3089639528 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ingredient List</source>
           <target state="translated">Zutatenübersicht</target>
@@ -199832,6 +200000,12 @@
           <target state="translated">Neubewertung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Val. - Control Revaluation - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4011110376 - Control 2375671067 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posting Details</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Inventory Val. - Control Control5079252 - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 4011110376 - Control 2571907030 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Entries</source>
@@ -204076,8 +204250,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search - Control &lt;CalcAvailability_G&gt; - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3284511844 - Control 1090263378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Calc Availability</source>
-          <target state="translated">Berechne Verfügbarkeit</target>
+          <source>Calc. Availability</source>
+          <target state="needs-adaptation">Berechne Verfügbarkeit</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search - Control &lt;CalcAvailability_G&gt; - Property Caption</note>
         </trans-unit>
@@ -204484,8 +204659,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search Mobile - Control &lt;CalcAvailability_G&gt; - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 534604340 - Control 1090263378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Calc Availability</source>
-          <target state="translated">Verfügbarkeit berechnen</target>
+          <source>Calc. Availability</source>
+          <target state="needs-adaptation">Verfügbarkeit berechnen</target>
+          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search Mobile - Control &lt;CalcAvailability_G&gt; - Property Caption</note>
         </trans-unit>

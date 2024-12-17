@@ -35,6 +35,9 @@ page 5138712 "BET FN Material List"
                 field("Ingredient Content"; Rec."Ingredient Content")
                 {
                 }
+                field("Ingredient Content Description"; Rec."Ingredient Content Description")
+                {
+                }
             }
         }
         area(FactBoxes)

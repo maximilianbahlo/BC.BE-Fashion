@@ -66,6 +66,14 @@ table 5138681 "BET FN Material"
             Caption = 'Picture';
             Subtype = Bitmap;
         }
+        field(21; "Ingredient Content Description"; Text[250])
+        {
+            Caption = 'Ingredient Content Description';
+            ToolTip = 'Specifies the Ingredient Content Description.';
+            Fieldclass = FlowField;
+            CalcFormula = lookup("BET FN Ingredient Content".Description where("Code" = field("Ingredient Content")));
+            Editable = false;
+        }
     }
 
     keys

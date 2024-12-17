@@ -281,6 +281,8 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN In Season Item Trkg" = RIMD,
                 tabledata "BET FN In Season Loc Cont Mtx" = RIMD,
                 tabledata "BET FN Ingredient Content" = RIMD,
+                tabledata "BET FN Ingredient Content Line" = RIMD,
+                tabledata "BET FN Fibre" = RIMD,
                 tabledata "BET FN IC Inbox Item Chrg" = RIMD,
                 tabledata "BET FN IC Outbx Item Chrg" = RIMD,
                 tabledata "BET FN Inventory Matrix" = RIMD,

@@ -7,6 +7,7 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         CronusWhseShipmentPostingLbl: Label 'Be-Fashion-20742-CronusWhseShipPosting-20240108', Locked = true;
         CronusOverReceiptHandlingLbl: Label 'Be-Fashion-32384-CronusOverReceipt-20240726', Locked = true;
         CronusEDIFieldLengthLbl: Label 'Be-Fashion-32422-EDIFieldLength-20241108', Locked = true;
+        IngredientContentFibreLbl: Label 'Be-Fashion-34007-IngredientContentFibre-20241210', Locked = true;
 
     procedure IsCronusWhseShipmentPostingEnabled() FeatureEnabled: Boolean;
     begin
@@ -24,6 +25,12 @@ codeunit 5079386 "BET FN Feature Key Mgt"
     begin
         FeatureEnabled := BETFNFeatureMgtFacade.IsEnabled(GetCronusEDIFieldLengthFeatureKey());
         OnIsCronusEDIFieldLengthEnabled(FeatureEnabled); // publisher is used to enable feature in test codeunits
+    end;
+
+    procedure IsIngredientContentFibreEnabled() FeatureEnabled: Boolean;
+    begin
+        FeatureEnabled := BETFNFeatureMgtFacade.IsEnabled(GetIngredientContentFibreFeatureKey());
+        OnIsIngredientContentFibreEnabled(FeatureEnabled); // publisher is used to enable feature in test codeunits
     end;
 
     internal procedure CreateCronusWhseShipmentPostingFeatureKey()
@@ -85,6 +92,26 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         BETFNFeatureKey.Insert();
     end;
 
+    internal procedure CreateIngredientContentFibreFeatureKey()
+    var
+        BETFNFeatureKey: Record "BET FN Feature Key";
+        FeatureKeyLbl: Text[50];
+    begin
+        FeatureKeyLbl := GetIngredientContentFibreFeatureKey();
+
+        if BETFNFeatureKey.Get(FeatureKeyLbl) then
+            exit;
+
+        BETFNFeatureKey.Init();
+        BETFNFeatureKey.ID := FeatureKeyLbl;
+        BETFNFeatureKey.Enabled := Enum::"BET FN Feature Key Status"::Disabled;
+        BETFNFeatureKey.Description := 'Use Fibre Assignement in Ingrediet Content.';
+        BETFNFeatureKey."Learn More Link" := 'https://dev.azure.com/BE-terna-Development/BC.BE-Fashion/_workitems/edit/34007/';
+        BETFNFeatureKey."Is One Way" := false;
+        BETFNFeatureKey."Data Update Required" := false;
+        BETFNFeatureKey.Insert();
+    end;
+
     internal procedure GetCronusWhseShipmentPostingFeatureKey(): Text[50]
     begin
         exit(CronusWhseShipmentPostingLbl);
@@ -100,6 +127,11 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         exit(CronusEDIFieldLengthLbl);
     end;
 
+    internal procedure GetIngredientContentFibreFeatureKey(): Text[50]
+    begin
+        exit(IngredientContentFibreLbl);
+    end;
+
     internal procedure HandleOnAfterFeatureDisableConfirmed(BETFNFeatureKey: Record "BET FN Feature Key")
     begin
         case BETFNFeatureKey.ID of
@@ -108,6 +140,9 @@ codeunit 5079386 "BET FN Feature Key Mgt"
 
             CronusOverReceiptHandlingLbl:
                 DisableCronusOverReceiptHandling();
+
+            IngredientContentFibreLbl:
+                DisableIngredientContentFibre();
         end;
     end;
 
@@ -147,6 +182,15 @@ codeunit 5079386 "BET FN Feature Key Mgt"
     begin
         BETFNFeatureDataUpdateSts.Reset();
         BETFNFeatureDataUpdateSts.SetRange("Feature Key", GetCronusOverReceiptHandlingFeatureKey());
+        BETFNFeatureDataUpdateSts.DeleteAll();
+    end;
+
+    local procedure DisableIngredientContentFibre()
+    var
+        BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts";
+    begin
+        BETFNFeatureDataUpdateSts.Reset();
+        BETFNFeatureDataUpdateSts.SetRange("Feature Key", GetIngredientContentFibreFeatureKey());
         BETFNFeatureDataUpdateSts.DeleteAll();
     end;
 
@@ -197,4 +241,10 @@ codeunit 5079386 "BET FN Feature Key Mgt"
     local procedure OnIsCronusEDIFieldLengthEnabled(var Result: Boolean)
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnIsIngredientContentFibreEnabled(var Result: Boolean)
+    begin
+    end;
+
 }

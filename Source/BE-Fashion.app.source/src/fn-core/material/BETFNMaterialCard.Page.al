@@ -30,10 +30,17 @@ page 5079342 "BET FN Material Card"
                 field("Class of Material"; Rec."Class of Material")
                 {
                 }
-                field("Function"; Rec."Function")
+                field(Function; Rec."Function")
                 {
                 }
                 field("Ingredient Content"; Rec."Ingredient Content")
+                {
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update(true);
+                    end;
+                }
+                field("Ingredient Content Description"; Rec."Ingredient Content Description")
                 {
                 }
             }
