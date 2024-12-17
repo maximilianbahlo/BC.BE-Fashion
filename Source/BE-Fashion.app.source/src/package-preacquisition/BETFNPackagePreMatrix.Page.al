@@ -554,8 +554,7 @@ page 5581068 "BET FN Package Pre. Matrix"
     begin
         if TempBETFNSizeRunsTotal.Get(BETFNPackagePreacquMatrix."Size Run") then
             if Sizes[TempBETFNSizeRunsTotal."Size Run Group Sequence", FieldIndex] <> '' then
-                exit(Sizes[TempBETFNSizeRunsTotal."Size Run Group Sequence", FieldIndex])
-            else
-                exit('');
+                exit('3,' + Sizes[TempBETFNSizeRunsTotal."Size Run Group Sequence", FieldIndex]);
+        exit('');
     end;
 }

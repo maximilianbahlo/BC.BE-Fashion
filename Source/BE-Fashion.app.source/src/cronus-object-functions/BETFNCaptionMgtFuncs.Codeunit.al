@@ -4,7 +4,24 @@
 /// </summary>
 codeunit 5079429 "BET FN Caption Mgt Funcs"
 {
+    procedure GetCaptionFromCaptionArea(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
+    begin
+        case CaptionArea of
+            '10':
+                Caption := GetSizeAndTranslate(CaptionExpr);
+            '11':
+                Caption := SizeTranslate_FN(CaptionExpr);
+            '12':
+                Caption := DimTranslate(CaptionExpr);
+            '13':
+                Caption := GetPlanningIndexAndTran(CaptionExpr);
+            '5079200':
+                Caption := DimCaptionClassTranslate(Language, CaptionExpr);
+        end;
 
+        if CaptionArea in ['10', '11', '12', '13', '5079200'] then
+            Resolved := true;
+    end;
 
     /// <summary>
     /// Get shortcut/ global dimension as caption
@@ -14,6 +31,7 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
     /// <param name="Language"></param>
     /// <param name="Caption"></param>
     /// <param name="Resolved"></param>
+    [Obsolete('#35167 Pending removal - Grouped in Fct. GetCaptionFromCaptionArea()', '25.1')]
     procedure CallDimCaptionClassTranslate(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
     begin
         if CaptionArea = '5079200' then begin
@@ -30,6 +48,7 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
     /// <param name="Language"></param>
     /// <param name="Caption"></param>
     /// <param name="Resolved"></param>
+    [Obsolete('#35167 Pending removal - Grouped in Fct. GetCaptionFromCaptionArea()', '25.1')]
     procedure CallDimTranslate(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
     begin
         if CaptionArea = '12' then begin
@@ -46,6 +65,7 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
     /// <param name="Language"></param>
     /// <param name="Caption"></param>
     /// <param name="Resolved"></param>
+    [Obsolete('#35167 Pending removal - Grouped in Fct. GetCaptionFromCaptionArea()', '25.1')]
     procedure CallGetPlanningIndexAndTran(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
     begin
         // beterna CLI 16.05.19
@@ -63,6 +83,7 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
     /// <param name="Language"></param>
     /// <param name="Caption"></param>
     /// <param name="Resolved"></param>
+    [Obsolete('#35167 Pending removal - Grouped in Fct. GetCaptionFromCaptionArea()', '25.1')]
     procedure CallGetSizeAndTranslate(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
     begin
         if CaptionArea = '10' then begin
@@ -79,6 +100,7 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
     /// <param name="Language"></param>
     /// <param name="Caption"></param>
     /// <param name="Resolved"></param>
+    [Obsolete('#35167 Pending removal - Grouped in Fct. GetCaptionFromCaptionArea()', '25.1')]
     procedure CallSizeTranslate(CaptionArea: Text; CaptionExpr: Text; Language: Integer; var Caption: Text; var Resolved: Boolean)
     begin
         if CaptionArea = '11' then begin
