@@ -145,8 +145,8 @@ table 5079327 "BET FN Commission Calcu Hdr"
         {
             BlankZero = true;
             Caption = 'Applies to Document Type';
-            OptionCaption = ' ,Purchase Invoice,Sales Credit Memo';
-            OptionMembers = " ","Purchase Invoice","Sales Credit Memo";
+            OptionCaption = ' ,Purchase Invoice,Sales Credit Memo,Purchase Credit Memo,Sales Invoice';
+            OptionMembers = " ","Purchase Invoice","Sales Credit Memo","Purchase Credit Memo","Sales Invoice";
             ToolTip = 'Specifies the Applies to Document Type.';
         }
         field(9; "Applies to Document No."; Code[20])

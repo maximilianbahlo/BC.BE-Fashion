@@ -477,8 +477,8 @@ table 5079328 "BET FN Commission Calcu Ln"
         {
             BlankZero = true;
             Caption = 'Applies to Document Type';
-            OptionCaption = ' ,Purchase Invoice,Sales Credit Memo';
-            OptionMembers = " ","Purchase Invoice","Sales Credit Memo";
+            OptionCaption = ' ,Purchase Invoice,Sales Credit Memo,Purchase Credit Memo,Sales Invoice';
+            OptionMembers = " ","Purchase Invoice","Sales Credit Memo","Purchase Credit Memo","Sales Invoice";
             ToolTip = 'Specifies the Applies to Document Type.';
         }
         field(107; "Applies to Document No."; Code[20])

@@ -545,7 +545,8 @@ codeunit 5079326 "BET FN Commission Mgt"
 
         CommissionHeader_LT.Reset();
         CommissionHeader_LT.SetCurrentKey("Applies to Document No.", "Applies to Document Type");    // beterna MTH 08.03.18
-        CommissionHeader_LT.SetRange("Applies to Document Type", CommissionHeader_LT."Applies to Document Type"::"Purchase Invoice");
+        CommissionHeader_LT.Setfilter("Applies to Document Type", '%1|%2', CommissionHeader_LT."Applies to Document Type"::"Purchase Invoice", CommissionHeader_LT."Applies to Document Type"::"Purchase Credit Memo");
+        //CommissionHeader_LT.SetRange("Applies to Document Type", CommissionHeader_LT."Applies to Document Type"::"Purchase Invoice");
         CommissionHeader_LT.SetRange("Applies to Document No.", PurchHeader_PT."No.");
         CommissionHeader_LT.FindFirst();
         CommissionHeader_LT.Status := CommissionHeader_LT.Status::posted;
@@ -1579,9 +1580,11 @@ codeunit 5079326 "BET FN Commission Mgt"
         ReleaseSalesDoc_LC: Codeunit "Release Sales Document";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         SalesCreditMemo_LP: Page "Sales Credit Memo";
+        SalesInvoice: Page "Sales Invoice";
         NextNo_L: Integer;
         CommissionFromTxt: Label 'Commission from ';
         CreateSalesCrMemoLinesTxt: Label 'Create Sales Credit Memo Lines ...';
+        CreateSalesInvoice: Boolean;
     begin
         CheckCommissionHeader(CommCalculationHeader_PT);
 
@@ -1596,6 +1599,10 @@ codeunit 5079326 "BET FN Commission Mgt"
         CommissionLine_LT.SetCurrentKey("Document No.", Indentation);
         CommissionLine_LT.SetRange("Document No.", CommCalculationHeader_PT."No.");
         CommissionLine_LT.SetRange(Indentation, 0);
+        CommissionLine_LT.CalcSums("Commission (Agent)");
+        if CommissionLine_LT."Commission (Agent)" <= 0 then
+            CreateSalesInvoice := true;
+
         CommissionLine_LT.FindSet(true);
 
         Clear(DialogManagement_LC);
@@ -1608,7 +1615,10 @@ codeunit 5079326 "BET FN Commission Mgt"
         else
             SalesHeader_LT."No. Series" := CommissionSetup_LT."Account Document Nos.";
         SalesHeader_LT."No." := NoSeries.GetNextNo(SalesHeader_LT."No. Series", WorkDate());
-        SalesHeader_LT.Validate("Document Type", SalesHeader_LT."Document Type"::"Credit Memo");
+        if CreateSalesInvoice then
+            SalesHeader_LT.Validate("Document Type", SalesHeader_LT."Document Type"::Invoice)
+        else
+            SalesHeader_LT.Validate("Document Type", SalesHeader_LT."Document Type"::"Credit Memo");
         SalesHeader_LT.Insert(true);
 
         SalesHeader_LT."Posting No. Series" := CommissionSetup_LT."Account Document Nos.";
@@ -1632,11 +1642,17 @@ codeunit 5079326 "BET FN Commission Mgt"
             SalesLine_LT.Validate(Type, SalesLine_LT.Type::"G/L Account");
             SalesLine_LT.Validate("No.", Agent_LT."G/L Account Commission");
             SalesLine_LT.Validate(Quantity, 1);
-            SalesLine_LT.Validate("Unit Price", CommissionLine_LT."Commission (Agent)");
+            if CreateSalesInvoice then
+                SalesLine_LT.Validate("Unit Price", CommissionLine_LT."Commission (Agent)" * -1)
+            else
+                SalesLine_LT.Validate("Unit Price", CommissionLine_LT."Commission (Agent)");
             SalesLine_LT.Description := Format(CommissionFromTxt + ' - ' + CommissionLine_LT."Bill-to Customer No." + ' - ' + CommissionLine_LT."Source Document No.");
             SalesLine_LT.Modify();
 
-            CommissionLine_LT."Applies to Document Type" := CommissionLine_LT."Applies to Document Type"::"Sales Credit Memo";
+            if CreateSalesInvoice then
+                CommissionLine_LT."Applies to Document Type" := CommissionLine_LT."Applies to Document Type"::"Sales Invoice"
+            else
+                CommissionLine_LT."Applies to Document Type" := CommissionLine_LT."Applies to Document Type"::"Sales Credit Memo";
             CommissionLine_LT."Applies to Document No." := SalesHeader_LT."No.";
             CommissionLine_LT."Applies to Document Line No." := NextNo_L;
             CommissionLine_LT.Modify();
@@ -1647,7 +1663,10 @@ codeunit 5079326 "BET FN Commission Mgt"
 
         until CommissionLine_LT.Next() = 0;
 
-        CommCalculationHeader_PT."Applies to Document Type" := CommCalculationHeader_PT."Applies to Document Type"::"Sales Credit Memo";
+        if CreateSalesInvoice then
+            CommCalculationHeader_PT."Applies to Document Type" := CommCalculationHeader_PT."Applies to Document Type"::"Sales Invoice"
+        else
+            CommCalculationHeader_PT."Applies to Document Type" := CommCalculationHeader_PT."Applies to Document Type"::"Sales Credit Memo";
         CommCalculationHeader_PT."Applies to Document No." := SalesHeader_LT."No.";
         CommCalculationHeader_PT.Status := CommCalculationHeader_PT.Status::"in Invoice/Credit Memo";
         CommCalculationHeader_PT.Modify();
@@ -1657,9 +1676,15 @@ codeunit 5079326 "BET FN Commission Mgt"
 
         DialogManagement_LC.CloseDialog();
 
-        Clear(SalesCreditMemo_LP);
-        SalesCreditMemo_LP.SetRecord(SalesHeader_LT);
-        SalesCreditMemo_LP.Run();
+        if CreateSalesInvoice then begin
+            clear(SalesInvoice);
+            SalesInvoice.SetRecord(SalesHeader_LT);
+            SalesInvoice.Run();
+        end else begin
+            Clear(SalesCreditMemo_LP);
+            SalesCreditMemo_LP.SetRecord(SalesHeader_LT);
+            SalesCreditMemo_LP.Run();
+        end;
     end;
 
     /// <summary>
@@ -1678,10 +1703,12 @@ codeunit 5079326 "BET FN Commission Mgt"
         ReleasePurchDoc_LC: Codeunit "Release Purchase Document";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         FashionPurchaseInvoice_LP: Page "Purchase Invoice";
+        PurchaseCreditMemo: Page "Purchase Credit Memo";
         IsHandled: Boolean;
         NextNo_L: Integer;
         CommissionFromTxt: Label 'Commission from ';
         CreatePurchaseLinesTxt: Label 'Create Purchase Lines ...';
+        CreateCreditMemo: Boolean;
     begin
         CheckCommissionHeader(CommCalculationHeader_PT);
 
@@ -1696,6 +1723,10 @@ codeunit 5079326 "BET FN Commission Mgt"
         CommissionLine_LT.SetCurrentKey("Document No.", Indentation);
         CommissionLine_LT.SetRange("Document No.", CommCalculationHeader_PT."No.");
         CommissionLine_LT.SetRange(Indentation, 0);
+        CommissionLine_LT.CalcSums("Commission (Agent)");
+        if CommissionLine_LT."Commission (Agent)" <= 0 then
+            CreateCreditMemo := true;
+
         CommissionLine_LT.FindSet(true);
 
         Clear(DialogManagement_LC);
@@ -1708,7 +1739,10 @@ codeunit 5079326 "BET FN Commission Mgt"
         else
             PurchaseHeader_LT."No. Series" := CommissionSetup_LT."Account Document Nos.";
         PurchaseHeader_LT."No." := NoSeries.GetNextNo(PurchaseHeader_LT."No. Series", WorkDate());
-        PurchaseHeader_LT.Validate("Document Type", PurchaseHeader_LT."Document Type"::Invoice);
+        if CreateCreditMemo then
+            PurchaseHeader_LT.Validate("Document Type", PurchaseHeader_LT."Document Type"::"Credit Memo")
+        else
+            PurchaseHeader_LT.Validate("Document Type", PurchaseHeader_LT."Document Type"::Invoice);
         PurchaseHeader_LT.Insert(true);
 
         PurchaseHeader_LT."Posting No. Series" := CommissionSetup_LT."Account Document Nos.";
@@ -1732,11 +1766,17 @@ codeunit 5079326 "BET FN Commission Mgt"
             PurchaseLine_LT.Validate(Type, PurchaseLine_LT.Type::"G/L Account");
             PurchaseLine_LT.Validate("No.", Agent_LT."G/L Account Commission");
             PurchaseLine_LT.Validate(Quantity, 1);
-            PurchaseLine_LT.Validate("Direct Unit Cost", CommissionLine_LT."Commission (Agent)");
+            if CreateCreditMemo then
+                PurchaseLine_LT.Validate("Direct Unit Cost", CommissionLine_LT."Commission (Agent)" * -1)
+            else
+                PurchaseLine_LT.Validate("Direct Unit Cost", CommissionLine_LT."Commission (Agent)");
             PurchaseLine_LT.Description := Format(CommissionFromTxt + ' - ' + CommissionLine_LT."Bill-to Customer No." + ' - ' + CommissionLine_LT."Source Document No.");
             PurchaseLine_LT.Modify();
 
-            CommissionLine_LT."Applies to Document Type" := CommissionLine_LT."Applies to Document Type"::"Purchase Invoice";
+            if CreateCreditMemo then
+                CommissionLine_LT."Applies to Document Type" := CommissionLine_LT."Applies to Document Type"::"Purchase Credit Memo"
+            else
+                CommissionLine_LT."Applies to Document Type" := CommissionLine_LT."Applies to Document Type"::"Purchase Invoice";
             CommissionLine_LT."Applies to Document No." := PurchaseHeader_LT."No.";
             CommissionLine_LT."Applies to Document Line No." := NextNo_L;
             CommissionLine_LT.Modify();
@@ -1747,7 +1787,10 @@ codeunit 5079326 "BET FN Commission Mgt"
 
         until CommissionLine_LT.Next() = 0;
 
-        CommCalculationHeader_PT."Applies to Document Type" := CommCalculationHeader_PT."Applies to Document Type"::"Purchase Invoice";
+        if CreateCreditMemo then
+            CommCalculationHeader_PT."Applies to Document Type" := CommCalculationHeader_PT."Applies to Document Type"::"Purchase Credit Memo"
+        else
+            CommCalculationHeader_PT."Applies to Document Type" := CommCalculationHeader_PT."Applies to Document Type"::"Purchase Invoice";
         CommCalculationHeader_PT."Applies to Document No." := PurchaseHeader_LT."No.";
         CommCalculationHeader_PT.Status := CommCalculationHeader_PT.Status::"in Invoice/Credit Memo";
         CommCalculationHeader_PT.Modify();
@@ -1761,9 +1804,15 @@ codeunit 5079326 "BET FN Commission Mgt"
 
         DialogManagement_LC.CloseDialog();
 
-        Clear(FashionPurchaseInvoice_LP);
-        FashionPurchaseInvoice_LP.SetRecord(PurchaseHeader_LT);
-        FashionPurchaseInvoice_LP.Run();
+        if CreateCreditMemo then begin
+            clear(PurchaseCreditMemo);
+            PurchaseCreditMemo.SetRecord(PurchaseHeader_LT);
+            PurchaseCreditMemo.Run();
+        end else begin
+            Clear(FashionPurchaseInvoice_LP);
+            FashionPurchaseInvoice_LP.SetRecord(PurchaseHeader_LT);
+            FashionPurchaseInvoice_LP.Run();
+        end;
     end;
 
     /// <summary>
@@ -1778,7 +1827,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         AccountDocumentCreatedErr: Label 'Account Document (%1 %2) created, yet.', Comment = '%1 %2';
         CreatePurchaseInvoiceQst: Label 'Would you like to create a purchase invoice from commission document?';
         CreateSalesCreditMemoQst: Label 'Would you like to create a sale credit memo from commission document?';
-        InvoiceAmountZeroErr: Label 'Amount for invoice has to be more than zero.';
+        // InvoiceAmountZeroErr: Label 'Amount for invoice has to be more than zero.';
         NoCommissionLinesCapturedErr: Label 'There are no commission lines captured.';
     begin
         Agent_LT.Get(CommissionHeader_PT."Agent No.");
@@ -1816,10 +1865,10 @@ codeunit 5079326 "BET FN Commission Mgt"
         CommissionLine_LT.SetRange("Document No.", CommissionHeader_PT."No.");
         CommissionLine_LT.SetRange(Indentation, 0);
 
-        // Summe muss positiv sein
-        CommissionLine_LT.CalcSums("Commission (Agent)");
-        if CommissionLine_LT."Commission (Agent)" <= 0 then
-            Error(InvoiceAmountZeroErr);
+        // // Summe muss positiv sein
+        // CommissionLine_LT.CalcSums("Commission (Agent)");
+        // if CommissionLine_LT."Commission (Agent)" <= 0 then
+        //     Error(InvoiceAmountZeroErr);
 
         if CommissionLine_LT.IsEmpty() then
             Error(NoCommissionLinesCapturedErr);
