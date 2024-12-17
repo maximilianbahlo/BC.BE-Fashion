@@ -1476,6 +1476,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
         PurchaseLine_LT.Validate("Qty. to Receive", PurchaseLine_LT."Outstanding Quantity");
 
+        OnBeforePurchaseLineInsert_CreatePurchLine(PurchaseLine_LT, PurchaseHeader_PT, EDIExportEntry_PT);
+
         PurchaseLine_LT.Insert();
 
         NextLineNo_P := NextLineNo_P + 10000;
@@ -1541,6 +1543,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
         ItemLedgerEntry.Get(EDIExportEntry_PT."Item Ledger Entry No.");
         if ItemLedgerEntry."Remaining Quantity" = ItemLedgerEntry.Quantity then
             PurchaseLine_LT.Validate("Appl.-to Item Entry", ItemLedgerEntry."Entry No.");
+
+        OnBeforePurchaseLineInsert_CreatePurchLine(PurchaseLine_LT, PurchaseHeader_PT, EDIExportEntry_PT);
 
         PurchaseLine_LT.Insert();
     end;
@@ -2079,6 +2083,11 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckEntriesForItemExists(var Item: Record Item; var ShowError: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePurchaseLineInsert_CreatePurchLine(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header"; BETFNEDIExportEntry: Record "BET FN EDI Export Entry")
     begin
     end;
 }
