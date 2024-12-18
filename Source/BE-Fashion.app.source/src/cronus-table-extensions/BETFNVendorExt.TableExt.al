@@ -185,6 +185,7 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             OptionCaption = 'Vendor,Agency,Factory';
             OptionMembers = Vendor,Agency,Factory;
             ToolTip = 'Specifies the Vendor Type.';
+            BlankZero = true;
             trigger OnValidate()
             var
                 BETFNVendorTypeMgt: Codeunit "BET FN Vendor Type Mgt";
@@ -200,6 +201,7 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             Editable = false;
             FieldClass = FlowField;
             ToolTip = 'Specifies the number of Factories Assigned.';
+            BlankZero = true;
         }
         field(5407706; "BET FN No Of Agencies Assigned"; Integer)
         {

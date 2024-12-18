@@ -27,6 +27,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 {
                     ApplicationArea = All;
                     Importance = Promoted;
+
                 }
                 field("BET FN No Of Agencies Assigned"; Rec."BET FN No Of Agencies Assigned")
                 {
@@ -35,6 +36,21 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 field("BET FN No Of Factories Assgd"; Rec."BET FN No Of Factories Assgd")
                 {
                     ApplicationArea = All;
+                }
+                field("BET FN No. of Vendors"; NoOfVendorsForAgencyOrFactory)
+                {
+                    Caption = 'No. of Vendors';
+                    ApplicationArea = All;
+                    ToolTip = 'No. of Vendors for Agency or Factory is assigned.';
+                    Editable = false;
+                    BlankZero = true;
+                    trigger OnDrillDown()
+                    var
+                        FashionPurchaseMgt: Codeunit "BET FN Fashion Purchase Mgt";
+                    begin
+                        FashionPurchaseMgt.ShowOrCountVendorForAgencyOrFactory(0, Rec);
+                    end;
+
                 }
                 field("BET FN Supplier Of Goods"; Rec."BET FN Supplier Of Goods")
                 {
@@ -142,12 +158,31 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                     FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
                 end;
             }
+
+            action("BET FN Vendors")
+            {
+                ApplicationArea = All;
+                Caption = 'Vendors';
+                ToolTip = 'Vendors Agency or Factory is assigned to';
+                Image = Vendor;
+                Visible = AgencyOrFactoryVendor;
+                Trigger OnAction()
+                var
+                    FashionPurchaseMgt: Codeunit "BET FN Fashion Purchase Mgt";
+
+                begin
+                    Clear(FashionPurchaseMgt);
+                    FashionPurchaseMgt.ShowOrCountVendorForAgencyOrFactory(0, Rec);
+
+                end;
+            }
             action("BET FN Agencies")
             {
                 ApplicationArea = All;
                 Caption = 'Agencies';
                 ToolTip = 'Agencies';
                 Image = CalculateRemainingUsage;
+                Visible = NonAgencyOrFactoryVendor;
                 RunObject = page "BET FN Agencies Assigned";
                 RunPageLink = "Vendor No." = field("No.");
             }
@@ -157,6 +192,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 Caption = 'Factories';
                 ToolTip = 'Factories';
                 Image = Production;
+                Visible = NonAgencyOrFactoryVendor;
                 RunObject = page "BET FN Factories Assigned";
                 RunPageLink = "Vendor No." = field("No.");
             }
@@ -397,15 +433,17 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
 
     trigger OnAfterGetCurrRecord()
     var
-        Vendor: Record Vendor;
+        BETFNFashionPurchaseMgt: Codeunit "BET FN Fashion Purchase Mgt";
     begin
-        Vendor.Get(Rec."No.");
-        if (Vendor."BET FN Retail Consignment Type" = Vendor."BET FN Retail Consignment Type"::" ") then
-            ConsignmentVendor := false
-        else
-            ConsignmentVendor := true;
+        ConsignmentVendor := Rec."BET FN Retail Consignment Type" <> Rec."BET FN Retail Consignment Type"::" ";
+        AgencyOrFactoryVendor := Rec."BET FN Vendor Type" in [Rec."BET FN Vendor Type"::Agency, Rec."BET FN Vendor Type"::Factory];
+        NonAgencyOrFactoryVendor := Rec."BET FN Vendor Type" in [Rec."BET FN Vendor Type"::Vendor];
+        NoOfVendorsForAgencyOrFactory := BETFNFashionPurchaseMgt.ShowOrCountVendorForAgencyOrFactory(1, Rec);
     end;
 
     var
         ConsignmentVendor: Boolean;
+        AgencyOrFactoryVendor: Boolean;
+        NonAgencyOrFactoryVendor: Boolean;
+        NoOfVendorsForAgencyOrFactory: Integer;
 }
