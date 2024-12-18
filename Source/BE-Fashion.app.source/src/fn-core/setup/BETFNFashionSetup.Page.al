@@ -4,33 +4,6 @@
 /// </summary>
 page 5079200 "BET FN Fashion Setup"
 {
-    // BEDAV USC 25.10.12 Control "Non Def. Doc. Dim from System" entfernt
-    // BEDAV USC 07.06.13 Felder "Use G/L Analysis View" und "Use Item Analysis View" eingebaut
-    // [commission] Provisionsnummernserie
-    // BEDAV BSF 11.03.2014 - OV neues Control "Order Proposal Nos."
-    // 
-    // FN WHS "Purch. Location Group" entfernt, da auf die Lagerorte verschoben
-    // BEDAV THK 23.04.14 - "Posted Gratifications" eingeblendet
-    // BEDAV FL 12.05.14 - Field "Company Start ID No. Series" --> Ausschließliche Verwendung in der Tabele 86000 (Automatische Anlage der Nr. Serien je Mandant)
-    // BEDAV FL 26.09.14 Feld 99 "Non Gross Sales Price necess." --> wenn dieser Haken gesetzt ist, dann ist kein zwingender Lagerwert VK in Zugangsposten notwendig
-    // BEDAV CLI 06.08.15 Feld 5079219 "Symb. Invalid Variants Matrix" hinzugefügt
-    // BEDAV USC 14.10.15 Feld "Use Vendor Colours" entfernt
-    // BEDAV USC 06.11.15 Feld "Purchase only allowed variants" entfernt
-    // BEDAV FD 17.12.15 Felder 102..104 für Sanktionsverwaltung
-    // BEDAV FD 18.12.15 Feld 105 eingeblendet "Default Reduction Level"
-    // BEDAV ASH 160314 : Felder für Lagerkorrekturbeleg
-    // BEDAV SF 15.03.16 Delete OLD Datas
-    // BEDAV USC 05.04.16 nicht mehr benötigte Felder entfernt
-    // Fashion CLI 07.04.16 neues Feld Prüfung Lagermitarbeiter
-    // beterna DAN 27.10.17 Felder Nummernserie Umschichtung, Retourenlager
-    // beterna DAN 09.11.17 Felder 800, 801 für Handling Kreditorenfarbe
-    // beterna LS 05.06.2018 : Aktion Footer Setup
-    // beterna CLI 02.11.18 #1117: Field 51 "Create Item from Description" added
-    // beterna SKe 27.05.2019 - Felder strukturiert Einkauf/Verkauf/...
-    // beterna CLI 09.07.2019 #1307 Initialisierung im OnOpenPage-Trigger ergänzt
-    // beterna KWE 06.12.2019 - Fields "Allow Whse. Ship. Del. Before", "Allow Whse. Rcpt. Del. Before" added
-    // beterna KWE 09.12.2019 - Fields "Allow Trans. Ship. Del. Before", "Allow Trans. Rcpt. Del. Before", "Allow Assembly Del. Before", "Allow Phys. Invt. Mod. Before", "Allow Phys. Invt. Del. Before" added
-
     ApplicationArea = All;
     Caption = 'BE-terna Fashion Setup';
     DataCaptionFields = "Key";
@@ -218,7 +191,6 @@ page 5079200 "BET FN Fashion Setup"
                     }
                     field("Max. Over-Receipt %"; Rec."Max. Over-Receipt %")
                     {
-                        //Visible = Rec."Over-Receipt Percent Handling" = Rec."Over-Receipt Percent Handling"::Limited;
                         Enabled = Rec."Over-Receipt Percent Handling" = Rec."Over-Receipt Percent Handling"::Limited;
                     }
                     field("Allow O.-Rec. without Wh. Rec."; Rec."Allow O.-Rec. without Wh. Rec.")
@@ -321,7 +293,7 @@ page 5079200 "BET FN Fashion Setup"
                 }
                 field("Use Calendar for Purchase"; Rec."Use Calendar for Purchase")
                 {
-                    Visible = false; // currently deprec. in purchase line
+                    Visible = false;
                 }
                 field("Img Attachment Type (Purchase)"; Rec."Img Attachment Type (Purchase)")
                 {
@@ -728,6 +700,15 @@ page 5079200 "BET FN Fashion Setup"
                     {
                     }
                 }
+                #region [Adjustment Adjustment for Transfer Shipment]
+                group("Automatic Adjustment Transfer Shipment")
+                {
+                    Caption = 'Automatic Adjustment Transfer Shipment';
+                    field("BET FN Aut. Adj. Reason Code"; rec."BET FN Aut. Adj. Reason Code")
+                    {
+                    }
+                }
+                #endregion [Adjustment Adjustment for Transfer Shipment]
             }
             group("Delete Old Data")
             {

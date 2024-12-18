@@ -45,11 +45,15 @@ codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnBeforeTransferOrderPostShipment, '', false, false)]
     local procedure OnBeforeTransferOrderPostShipment_FN(var TransferHeader: Record "Transfer Header"; var CommitIsSuppressed: Boolean)
     var
-        InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
+        BETFNInnercompanyPostMgt: Codeunit "BET FN Innercompany Post Mgt";
         BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
+        BETFNConsgtAdjmtMgt: Codeunit "BET FN Consgt Adjmt Mgt";
     begin
+        // [Adjustment for Transfer Shipment] Check negative inventory for transfer shipment
+        BETFNConsgtAdjmtMgt.CheckNegativeInventoryForTransferShipment(TransferHeader);
+
         // [innercompany] Innercompany Umlagerung mit Rechnung/Gutschrift statt Umlagerungs-Artikelposten
-        InnercompanyPostingMgt_LC.CheckAndPostAsSalesShipment(TransferHeader);
+        BETFNInnercompanyPostMgt.CheckAndPostAsSalesShipment(TransferHeader);
 
         // [cronus-object-functions] Direct transfer must not be booked via COD 5704/5705 if it is to be booked via FN functionality
         BETFNTransOrdPostShptFct.CheckDirectTransferWithFN(TransferHeader);
@@ -72,5 +76,15 @@ codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
         // [item-request] Update "Quantity Shipped" on item request line
         BETFNItemRequestProcess.UpdateItemRequestOnTransferShipment(TransferLine);
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnBeforeGenNextNo, '', false, false)]
+    local procedure OnBeforeGenNextNo(var TransferShipmentHeader: Record "Transfer Shipment Header"; TransferHeader: Record "Transfer Header")
+    var
+        BETFNConsgtAdjmtMgt: Codeunit "BET FN Consgt Adjmt Mgt";
+    begin
+        // [Adjustment for Transfer Shipment] Set Transfer Shipment Header No.
+        BETFNConsgtAdjmtMgt.SetTransferShipmentHeaderNoFromTransferHeaderShipmentNo(TransferShipmentHeader, TransferHeader);
+    end;
+
 }
 

@@ -1014,6 +1014,14 @@ table 5079200 "BET FN Fashion Setup"
             end;
         }
         #endregion [price-management]
+        #region [Adjustment for Transfer Shipment]
+        field(5407866; "BET FN Aut. Adj. Reason Code"; Code[10])
+        {
+            Caption = 'Automatic Adjustment Reason Code';
+            TableRelation = "Reason Code";
+            ToolTip = 'Specifies the Reason Code for automatic adjustment effects by Transfer Shipment.';
+        }
+        #endregion [Adjustment for Transfer Shipment]
         #region [inventory-valuation]
         field(5594080; "Inventory Valuation Nos."; Code[20])
         {
@@ -1283,6 +1291,7 @@ table 5079200 "BET FN Fashion Setup"
             ToolTip = 'If set, the former matrix calculation will be used instead of the current calculation.';
         }
         #endregion
+
     }
 
     keys

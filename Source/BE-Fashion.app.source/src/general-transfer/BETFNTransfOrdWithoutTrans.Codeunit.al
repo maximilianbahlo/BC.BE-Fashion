@@ -81,6 +81,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         UpdateItemAnalysisView_LC: Codeunit "Update Item Analysis View";
         BETFNWhsePostingMgt: Codeunit "BET FN Whse Posting Mgt";
         BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
+        BETFNConsgtAdjmtMgt: Codeunit "BET FN Consgt Adjmt Mgt";
         IsHandled: Boolean;
         LineCount_L: Integer;
         NextLineNo_L: Integer;
@@ -99,14 +100,16 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         TransHeader_GT := Rec_PT;
         TransHeader_GT.SetHideValidationDialog(HideValidationDialog_G);
 
-        TransHeader_GT.TestField(TransHeader_GT."Transfer-from Code");
-        TransHeader_GT.TestField(TransHeader_GT."Transfer-to Code");
-        TransHeader_GT.TestField(TransHeader_GT."In-Transit Code", '');
-        TransHeader_GT.TestField(TransHeader_GT.Status, TransHeader_GT.Status::Released);
+        TransHeader_GT.TestField("Transfer-from Code");
+        TransHeader_GT.TestField("Transfer-to Code");
+        TransHeader_GT.TestField("In-Transit Code", '');
+        TransHeader_GT.TestField(Status, TransHeader_GT.Status::Released);
 
         BETFNWhsePostingMgt.TransOrderPostWithoutTransPreparePosting(TransHeader_GT);
 
-        TransHeader_GT.TestField(TransHeader_GT."Posting Date");
+        TransHeader_GT.TestField("Posting Date");
+
+        BETFNConsgtAdjmtMgt.CheckNegativeInventoryForTransferShipment(TransHeader_GT);
 
         WhseReference_G := TransHeader_GT."Posting from Whse. Ref.";
         TransHeader_GT."Posting from Whse. Ref." := 0;
@@ -718,8 +721,8 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         TransferShipmentHeader.CopyFromTransferHeader(TransferHeader);
         TransferShipmentHeader."No. Series" := InvtSetup_GT."Posted Transfer Shpt. Nos.";
 
-        if (TransferHeader."BET FN Shipping No" <> '') then
-            TransferShipmentHeader."No." := TransferHeader."BET FN Shipping No"
+        if (TransferHeader."BET FN Shipment No." <> '') then
+            TransferShipmentHeader."No." := TransferHeader."BET FN Shipment No."
         else
             TransferShipmentHeader."No." :=
             NoSeries.GetNextNo(

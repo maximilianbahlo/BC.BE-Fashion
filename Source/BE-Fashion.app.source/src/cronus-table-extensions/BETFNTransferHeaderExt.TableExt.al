@@ -77,6 +77,10 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
         {
             DataClassification = CustomerContent;
             Caption = 'Shipping No.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#35273 Pending removal - field will be removed in the future. Use the Shipment No. field instead.';
+            ObsoleteTag = '25.1';
+
         }
         field(5232658; "BET FN Receiving No"; Code[20])
         {
@@ -224,6 +228,12 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
             Editable = false;
             TableRelation = Company.Name;
             ToolTip = 'Specifies the Transfer-to Company name. Depends on the attached to company field for the transfer-to location';
+        }
+        field(5079204; "BET FN Shipment No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Shipment No.';
+            ToolTip = 'Specifies the Shipment No.';
         }
     }
 
