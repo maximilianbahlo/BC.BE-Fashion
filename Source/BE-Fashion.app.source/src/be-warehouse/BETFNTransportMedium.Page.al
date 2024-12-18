@@ -9,6 +9,10 @@ page 5079299 "BET FN Transport Medium"
     Caption = 'Transport Medium';
     PageType = List;
     SourceTable = "BET FN Transport Medium";
+    ObsoleteReason = '#35376 - Transport Medium not used anymore';
+    ObsoleteTag = '25.1';
+    ObsoleteState = Pending;
+
 
     layout
     {

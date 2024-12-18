@@ -5,9 +5,10 @@
 table 5407672 "BET FN Transport Medium"
 {
     Caption = 'Transport Medium';
-    DrillDownPageId = "BET FN MDE Numpad";
-    LookupPageId = "BET FN MDE Numpad";
     DataClassification = CustomerContent;
+    ObsoleteReason = '#35376 - Transport Medium not used anymore';
+    ObsoleteTag = '25.1';
+    ObsoleteState = Pending;
 
     fields
     {
