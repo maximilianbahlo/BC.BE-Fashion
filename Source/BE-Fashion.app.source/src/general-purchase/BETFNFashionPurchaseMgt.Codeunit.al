@@ -4,57 +4,57 @@
 /// </summary>
 codeunit 5407684 "BET FN Fashion Purchase Mgt"
 {   
-   internal procedure ShowOrCountVendorForAgencyOrFactory(ActionType1: Option Show1,Count1; Vendor: record Vendor) NoOfVendors: Integer;
+   internal procedure ShowOrCountVendorForAgencyOrFactory(ActionType1: Option Show1,Count1; Vendor: Record Vendor) NoOfVendors: Integer;
     var
-        AgenciesAssigned: record "BET FN Agencies Assigned";
-        FactoriesAssigned: record "BET FN Factories Assigned";
+        BETFNAgenciesAssigned: Record "BET FN Agencies Assigned";
+        BETFNFactoriesAssigned: Record "BET FN Factories Assigned";
         TempVendor: Record Vendor temporary;
-        Vendor2: record Vendor;
+        Vendor2: Record Vendor;
 
 
     begin
         if Vendor."No." = '' then
             exit;
-        case vendor."BET FN Vendor Type" of
-            vendor."BET FN Vendor Type"::Agency:
+        case Vendor."BET FN Vendor Type" of
+            Vendor."BET FN Vendor Type"::Agency:
                 begin
-                    AgenciesAssigned.Reset();
-                    AgenciesAssigned.SetCurrentKey("Agency No.");
-                    AgenciesAssigned.SetRange("Agency No.", vendor."No.");
-                    if AgenciesAssigned.FindSet then
+                    BETFNAgenciesAssigned.Reset();
+                    BETFNAgenciesAssigned.SetCurrentKey("Agency No.");
+                    BETFNAgenciesAssigned.SetRange("Agency No.", Vendor."No.");
+                    if BETFNAgenciesAssigned.FindSet() then
                         repeat
-                            if Vendor2.get(AgenciesAssigned."Vendor No.") then begin
+                            if Vendor2.Get(BETFNAgenciesAssigned."Vendor No.") then begin
                                 TempVendor := Vendor2;
-                                TempVendor.Insert();
+                                TempVendor.Insert(false);
                             end;
-                        until AgenciesAssigned.next = 0;
+                        until BETFNAgenciesAssigned.Next() = 0;
                     case ActionType1 of
-                        actiontype1::Show1:
-                            page.run(page::"BET FN Vendor of Agency Fact.", TempVendor);
+                        ActionType1::Show1:
+                            Page.Run(Page::"BET FN Vendor of Agency Fact.", TempVendor);
                         ActionType1::Count1:
-                            exit(TempVendor.count);
+                            exit(TempVendor.Count);
                     end;
                 end;
 
         
-            vendor."BET FN Vendor Type"::Factory:
+            Vendor."BET FN Vendor Type"::Factory:
                 begin
-                    FactoriesAssigned.Reset();
-                    FactoriesAssigned.SetCurrentKey("Factory No.");
-                    FactoriesAssigned.SetRange("Factory No.", Vendor."No.");
-                    if FactoriesAssigned.FindSet then
+                    BETFNFactoriesAssigned.Reset();
+                    BETFNFactoriesAssigned.SetCurrentKey("Factory No.");
+                    BETFNFactoriesAssigned.SetRange("Factory No.", Vendor."No.");
+                    if BETFNFactoriesAssigned.FindSet(false) then
                         repeat
-                            if Vendor2.get(FactoriesAssigned."Vendor No.") then begin
+                            if Vendor2.Get(BETFNFactoriesAssigned."Vendor No.") then begin
                                 TempVendor := Vendor2;
-                                TempVendor.Insert();
+                                TempVendor.Insert(false);
                             end;
 
-                        until FactoriesAssigned.next = 0;
+                        until BETFNFactoriesAssigned.Next() = 0;
                     case ActionType1 of
-                        actiontype1::Show1:
-                            page.run(page::"BET FN Vendor of Agency Fact.", TempVendor);
+                        ActionType1::Show1:
+                            Page.Run(Page::"BET FN Vendor of Agency Fact.", TempVendor);
                         ActionType1::Count1:
-                            exit(TempVendor.count);
+                            exit(TempVendor.Count);
                     end;
                 end
             else

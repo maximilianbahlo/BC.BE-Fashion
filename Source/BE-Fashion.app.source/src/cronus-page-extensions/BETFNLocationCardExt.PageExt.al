@@ -162,19 +162,19 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                     ApplicationArea = All;
                 }
                 #region [Adjustment for Transfer Shipment]
-                field("BET FN Aut. Adj. Neg. Inv. Tr."; rec."BET FN Aut. Adj. Neg. Inv. Tr.")
+                field("BET FN Aut. Adj. Neg. Inv. Tr."; Rec."BET FN Aut. Adj. Neg. Inv. Tr.")
                 {
                     ApplicationArea = All;
                 }
-                field("BET FN Adjustment Location"; rec."BET FN Adjustment Location")
+                field("BET FN Adjustment Location"; Rec."BET FN Adjustment Location")
                 {
                     ApplicationArea = All;
                 }
-                field("BET FN Adj. Location Code"; rec."BET FN Adj. Location Code")
+                field("BET FN Adj. Location Code"; Rec."BET FN Adj. Location Code")
                 {
                     ApplicationArea = All;
                 }
-                field("BET FN Gen. Bus. PG Aut. Adj."; rec."BET FN Gen. Bus. PG Aut. Adj.")
+                field("BET FN Gen. Bus. PG Aut. Adj."; Rec."BET FN Gen. Bus. PG Aut. Adj.")
                 {
                     ApplicationArea = All;
                 }

@@ -83,7 +83,7 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                 ToolTip = 'Vendors Agency or Factory is assigned to';
                 Image = Vendor;
                 Visible = AgencyOrFactoryVendor;
-                Trigger OnAction()
+                trigger OnAction()
                 var
                     BETFNFashionPurchaseMgt: Codeunit "BET FN Fashion Purchase Mgt";
 
@@ -225,9 +225,9 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
     trigger OnAfterGetCurrRecord()
 
     begin
-        ConsignmentVendor := rec."BET FN Retail Consignment Type" <> rec."BET FN Retail Consignment Type"::" ";
-        AgencyOrFactoryVendor := Rec."BET FN Vendor Type" in [rec."BET FN Vendor Type"::Agency, rec."BET FN Vendor Type"::Factory];
-        NonAgencyOrFactoryVendor := Rec."BET FN Vendor Type" in [rec."BET FN Vendor Type"::Vendor];
+        ConsignmentVendor := Rec."BET FN Retail Consignment Type" <> Rec."BET FN Retail Consignment Type"::" ";
+        AgencyOrFactoryVendor := Rec."BET FN Vendor Type" in [Rec."BET FN Vendor Type"::Agency, Rec."BET FN Vendor Type"::Factory];
+        NonAgencyOrFactoryVendor := Rec."BET FN Vendor Type" in [Rec."BET FN Vendor Type"::Vendor];
 
     end;
 

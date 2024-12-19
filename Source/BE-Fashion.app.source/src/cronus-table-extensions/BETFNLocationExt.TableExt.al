@@ -718,9 +718,9 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             ToolTip = 'Specifies the Adjustment Location Code.';
             trigger OnValidate()
             begin
-                if (rec."BET FN Adj. Location Code" <> xrec."BET FN Adj. Location Code") and (Rec."BET FN Adj. Location Code" <> '') then begin
-                    rec.TestField("Use As In-Transit", false);
-                    rec.TestField("BET FN Adjustment Location", false);
+                if (Rec."BET FN Adj. Location Code" <> xRec."BET FN Adj. Location Code") and (Rec."BET FN Adj. Location Code" <> '') then begin
+                    Rec.TestField("Use As In-Transit", false);
+                    Rec.TestField("BET FN Adjustment Location", false);
                 end;
             end;
         }

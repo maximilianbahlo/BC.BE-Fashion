@@ -708,7 +708,7 @@ page 5079200 "BET FN Fashion Setup"
                 group("Automatic Adjustment Transfer Shipment")
                 {
                     Caption = 'Automatic Adjustment Transfer Shipment';
-                    field("BET FN Aut. Adj. Reason Code"; rec."BET FN Aut. Adj. Reason Code")
+                    field("BET FN Aut. Adj. Reason Code"; Rec."BET FN Aut. Adj. Reason Code")
                     {
                     }
                 }

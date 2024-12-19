@@ -1,7 +1,7 @@
 /// <summary>
 /// Codeunit for Handling Adjustment for Transfer Shipment.
 /// </summary>
-Codeunit 5079358 "BET FN Consgt Adjmt Mgt"
+codeunit 5079358 "BET FN Consgt Adjmt Mgt"
 {
     procedure CheckNegativeInventoryForTransferShipment(var TransferHeader: Record "Transfer Header")
     var
@@ -63,7 +63,7 @@ Codeunit 5079358 "BET FN Consgt Adjmt Mgt"
 
     end;
 
-    local procedure CalculateInventory(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: code[10]; SerialNo: Code[20]; LotNo: Code[20]): Decimal
+    local procedure CalculateInventory(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; SerialNo: Code[20]; LotNo: Code[20]): Decimal
     var
         ItemLedgerEntry: Record "Item Ledger Entry";
     begin
@@ -93,7 +93,7 @@ Codeunit 5079358 "BET FN Consgt Adjmt Mgt"
         exit(true);
     end;
 
-    local procedure CreateAndPostItemJournalLine(EntryType: Enum "Item Ledger Entry Type"; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: code[10]; DocumentNo: code[20]; PostingDate: Date; SerialNo: Code[20]; LotNo: Code[20]; ShortCutDimension1: code[20]; ShortCutDimension2: code[20]; GenBusPostingGroup: Code[20]; ReasonCode: Code[10]; Quantity: Decimal)
+    local procedure CreateAndPostItemJournalLine(EntryType: Enum "Item Ledger Entry Type"; ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; DocumentNo: Code[20]; PostingDate: Date; SerialNo: Code[20]; LotNo: Code[20]; ShortCutDimension1: Code[20]; ShortCutDimension2: Code[20]; GenBusPostingGroup: Code[20]; ReasonCode: Code[10]; Quantity: Decimal)
     var
         ItemJournalLine: Record "Item Journal Line";
         ItemJnlPostLine: Codeunit "Item Jnl.-Post Line";

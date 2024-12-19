@@ -166,7 +166,7 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                 ToolTip = 'Vendors Agency or Factory is assigned to';
                 Image = Vendor;
                 Visible = AgencyOrFactoryVendor;
-                Trigger OnAction()
+                trigger OnAction()
                 var
                     FashionPurchaseMgt: Codeunit "BET FN Fashion Purchase Mgt";
 
