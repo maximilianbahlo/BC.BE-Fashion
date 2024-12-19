@@ -473,7 +473,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
                     ProcessSourceBinScanFreePutAway(TempBETFNMDEProcess, BETFNMDEScannedValue);
                     TempBETFNMDEProcess."Scan State" := 1;
 
-                    OnProcessInputFreeTakeOnAfterProcessScanState0(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
+                    OnProcessInputFreePutAwayOnAfterProcessScanState0(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
                     if IsHandled then
                         exit(not HasError);
 
@@ -489,7 +489,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
                     ProcessEANScanFreePutAway(TempBETFNMDEProcess, BETFNMDEScannedValue);
                     TempBETFNMDEProcess."Scan State" := 2;
 
-                    OnProcessInputFreeTakeOnAfterProcessScanState1(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
+                    OnProcessInputFreePutAwayOnAfterProcessScanState1(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
                     if IsHandled then
                         exit(not HasError);
 
@@ -518,7 +518,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
                             Error(BETFNMDEGeneralMgt.GetMissingTargetBinErr());
                     end;
 
-                    OnProcessInputFreeTakeOnAfterProcessScanState2(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
+                    OnProcessInputFreePutAwayOnAfterProcessScanState2(TempBETFNMDEProcess, BETFNMDEScannedValue, HasError, IsHandled);
                     if IsHandled then
                         exit(not HasError);
                 end;
