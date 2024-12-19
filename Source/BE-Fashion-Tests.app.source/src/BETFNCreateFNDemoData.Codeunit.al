@@ -1690,7 +1690,7 @@ codeunit 92019 "BET FN Create FN Demo Data"
         // beterna SKe 20.12.2019
         // Setup Advice Process
         BETFNFashionSetup.Get();
-        BETFNFashionSetup."Dif. AdviceGenB. Posting Group" := 'NATIONAL';
+        BETFNFashionSetup."Dif. AdviceGenB. Posting Group" := 'INLAND';
         BETFNFashionSetup."Dif. Advice Reason Code" := 'AVISDIFF';
         BETFNFashionSetup.Modify();
     end;
