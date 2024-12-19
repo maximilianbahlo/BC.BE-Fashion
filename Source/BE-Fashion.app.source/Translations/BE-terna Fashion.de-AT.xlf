@@ -34803,6 +34803,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Availability with Trans.Order - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 2887866855 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Reason Code for automatic adjustment effects by Transfer Shipment.</source>
+          <target state="translated">Gibt den Ursachencode für automatischen Ausgleich bei Umlagerungsausgängen an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field BET FN Aut. Adj. Reason Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 2887866855 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Automatic Adjustment Reason Code</source>
+          <target state="translated">Automatischer Ausgleich Ursachencode</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field BET FN Aut. Adj. Reason Code - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3778302012 - Field 2035626929 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies if brands are used in the master data.</source>
           <target state="needs-translation"/>
@@ -72849,6 +72861,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Variant Stats Buf - Field Variant Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3355530176 - Field 883711285 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Entry No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Item Variant Structure - Field Entry No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 1574039556 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Job Queue Entry Cockpit</source>
           <target state="translated">Aufgabenwarteschlangeposten Cockpit</target>
@@ -77576,18 +77594,6 @@
           <target state="translated">Komponenten Zusammensetzung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Material - Field Ingredient Content - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Table 3232603316 - Field 2338745206 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Ingredient Content Description.</source>
-          <target state="translated">Gibt die Komponentenzusammensetzungsbeschreibung an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Material - Field Ingredient Content Description - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Table 3232603316 - Field 2338745206 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Ingredient Content Description</source>
-          <target state="translated">Komponentenzusammensetzungsbeschreibung</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Material - Field Ingredient Content Description - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3232603316 - Field 157435857 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the No of Description Lines.</source>
@@ -156591,6 +156597,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Component Providing Mgt - Method UpdateInventory - NamedType UpdateInventoryTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1195261051 - Method 1593538151 - NamedType 114465430" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Quantity Less Than or Equal to Zero</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Consgt Adjmt Mgt - Method CreateAndPostItemJournalLine - NamedType QuantityLessEqualThanZeroErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2229599406 - Method 2031588544 - NamedType 656246495" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process End Customer Returns as can't be empty.</source>
           <target state="translated">Endkundenretouren verarbeiten, da diese nicht leer sein dürfen.</target>
@@ -156896,6 +156908,18 @@
           <target state="translated">------------------------</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Create Inventory Matrix - Method CreateEmptyLine - NamedType EmptyLineTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 638003666 - Method 3526964841 - NamedType 2644297848" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Size Run</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Create Inventory Matrix - Method CreateSizeLine - NamedType SizeRunTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 638003666 - Method 3526964841 - NamedType 3721263160" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Variant(s)</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Create Inventory Matrix - Method CreateSizeLine - NamedType VariantsTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 638003666 - Method 3526964841 - NamedType 2226611682" size-unit="char" translate="yes" xml:space="preserve">
           <source>Size Run</source>
@@ -164541,11 +164565,17 @@
           <note from="Developer" annotates="general" priority="2">%1 = FieldCaption, %2 = RecordId</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Posting Logistic Cor - Method CreateItemJnlLine - NamedType ValueMustNotBeEmptyErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1109992503 - Method 3525454674 - NamedType 3235645552" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Cancelled by user.</source>
-          <target state="translated">Abgebrochen.</target>
+        <trans-unit id="Codeunit 1109992503 - Method 3525454674 - NamedType 327741515" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Missing Setup</source>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Posting Logistic Cor - Method PostCorrectionDoc - NamedType CancelledByUserErr</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Posting Logistic Cor - Method PostCorrectionDoc - NamedType MissingSetupLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1109992503 - Method 3525454674 - NamedType 3192610877" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Go to Setup</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Posting Logistic Cor - Method PostCorrectionDoc - NamedType GoToFieldLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1109992503 - Method 3525454674 - NamedType 3609645560" size-unit="char" translate="yes" xml:space="preserve">
           <source>User %1 has no permission to post correction documents.</source>
@@ -177495,12 +177525,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colour Position - Action Copy colour positions from model - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 2354075006 - Action 2466265874 - Method 1377591017 - NamedType 1016140895" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Canceled by user.</source>
-          <target state="translated">Abbruch durch Benutzer.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Colour Position - Action Copy colour positions from model - Method OnAction - NamedType CanceldByUserErr</note>
-        </trans-unit>
         <trans-unit id="Page 2354075006 - Action 2466265874 - Method 1377591017 - NamedType 4221455199" size-unit="char" translate="yes" xml:space="preserve">
           <source>You can not copy colour positions from item to itsself.</source>
           <target state="translated">Sie können nicht die Farbpositionen des Artikels in sich selbst kopieren.</target>
@@ -190341,6 +190365,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Advice / Ship Difference - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3778302012 - Control 2403938299 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Automatic Adjustment Transfer Shipment</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Automatic Adjustment Transfer Shipment - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3778302012 - Control 4142758001 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>BE-Code</source>
           <target state="translated">BE-Code</target>
@@ -198003,18 +198033,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Content - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 520634321 - Control 3037585491 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Information Text.</source>
-          <target state="translated">Gibt den Informationstext an.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Content - Control Information Text - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 520634321 - Control 3037585491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Information</source>
-          <target state="translated">Information</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Ingredient Content - Control Information Text - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 3330335069 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ingredient Content Card</source>
           <target state="translated">Komponenten Zusammensetzung</target>
@@ -204250,9 +204268,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search - Control &lt;CalcAvailability_G&gt; - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3284511844 - Control 1090263378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Calc. Availability</source>
+          <source>Calc Availability</source>
           <target state="needs-adaptation">Berechne Verfügbarkeit</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search - Control &lt;CalcAvailability_G&gt; - Property Caption</note>
         </trans-unit>
@@ -204659,9 +204676,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search Mobile - Control &lt;CalcAvailability_G&gt; - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 534604340 - Control 1090263378 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Calc. Availability</source>
+          <source>Calc Availability</source>
           <target state="needs-adaptation">Verfügbarkeit berechnen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Search Mobile - Control &lt;CalcAvailability_G&gt; - Property Caption</note>
         </trans-unit>
@@ -209615,12 +209631,6 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Bin - NamedType BinLbl</note>
         </trans-unit>
-        <trans-unit id="Page 459468534 - NamedType 2261845183" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Canceld by User.</source>
-          <target state="translated">Abbruch durch Benutzer.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Phys Inventory Bin - NamedType CanceldbyUserErr</note>
-        </trans-unit>
         <trans-unit id="Page 459468534 - NamedType 3895352469" size-unit="char" translate="yes" xml:space="preserve">
           <source>The Invetory was not registered. Do you really want to close, because the Scan results will be lost.</source>
           <target state="translated">Die Inventur wurde nicht registriert. Möchten Sie die Seite wirklich schließen? Die Scanergebnisse gehen verloren.</target>
@@ -211222,12 +211232,6 @@
           <target state="translated">Lagerplatz</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Warehouse Cor - NamedType BinLbl</note>
-        </trans-unit>
-        <trans-unit id="Page 2808787888 - NamedType 2261845183" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Canceld by User.</source>
-          <target state="translated">Abbruch durch Benutzer.</target>
-          <note from="Developer" annotates="general" priority="2"/>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN MDE Warehouse Cor - NamedType CanceldbyUserErr</note>
         </trans-unit>
         <trans-unit id="Page 2808787888 - NamedType 90047205" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cancel</source>
@@ -251135,6 +251139,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Vendor Consgt Condition - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 1382841625 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Vendor of Agency or Factory</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Vendor of Agency Fact. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1251612897 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Vendor Oversizes</source>
           <target state="translated">Kreditor Übergrößen</target>
@@ -284879,6 +284889,30 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Active - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2324853329 - Field 1684898966 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
+          <source>Specifies the Adjustment Location Code.</source>
+          <target state="translated">Gibt den Ausgleichslagerort an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Adj. Location Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2324853329 - Field 1684898966 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
+          <source>Adjustment Location Code</source>
+          <target state="translated">Ausgleichslagerortcode</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Adj. Location Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2324853329 - Field 3471717715 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
+          <source>Specifies wether the Location is an adjustment location.</source>
+          <target state="translated">Gibt an, ob der Lagerort ein Ausgleichslagerort ist</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Adjustment Location - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2324853329 - Field 3471717715 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
+          <source>Adjustment Location</source>
+          <target state="translated">Ausgleichslagerort</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Adjustment Location - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2324853329 - Field 3520975499 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
           <source>Specifies the default Target Location for advices.</source>
           <target state="needs-translation"/>
@@ -285028,6 +285062,18 @@
           <target state="translated">Der Lagerort %1 kann nicht dem Mandanten %2 zugeordnet werden, da dieses Lager bereits im Mandanten %3 Artikelposten besitzt.</target>
           <note from="Developer" annotates="general" priority="2">%1, %2, %3</note>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Attached To Company - Method OnValidate - NamedType LocationCannotBeAssignedToCompanyErr</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2324853329 - Field 4258096139 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
+          <source>Specifies that Automatic Adjustment effects by Transfer Shipment with negative inventory for this location.</source>
+          <target state="translated">Legt fest, dass ein automatischer Ausgleich neg. Lagerbestand bei Umlagerungsausgang für diesen Lagerort erfolgt.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Aut. Adj. Neg. Inv. Tr. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2324853329 - Field 4258096139 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
+          <source>Automatic Adjustment Negative Inventory by Transfer Shipment</source>
+          <target state="translated">Automatischer Ausgleich neg. Lagerbestand bei Umlagerungsausgang</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Aut. Adj. Neg. Inv. Tr. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2324853329 - Field 1563302754 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
           <source>Specifies the Location Group that is used to calculate the assembly input.</source>
@@ -285238,6 +285284,18 @@
           <target state="translated">Direktlieferung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Direct Shipment - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2324853329 - Field 871197365 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
+          <source>Specifies the Gen. Business Posting Group for Automatic Adjustment effects by Transfer Shipment with negative inventory for this location.</source>
+          <target state="translated">Gibt die Geschäftsbuchungsgruppe für Ausgleich neg. Lagerbestand bei Umlagerungsausgang an</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Gen. Bus. PG Aut. Adj. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 2324853329 - Field 871197365 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
+          <source>Gen. Business Posting Group for Adjustment Negative Inventory by Transfer Shipment</source>
+          <target state="translated">Geschäftsbuchungsgruppe für Ausgleich neg. Lagerbestand bei Umlagerungsausgang</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Gen. Bus. PG Aut. Adj. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 2324853329 - Field 2429688064 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
           <source>Specifies the Global Dimension 1 Code.</source>
@@ -302854,6 +302912,18 @@
           <target state="translated">Reihenfolge für Scan-Form</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Transfer Header Ext - Field BET FN Sequence Scan Form - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1287832354 - Field 2169756272 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 151805736">
+          <source>Specifies the Shipment No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Transfer Header Ext - Field BET FN Shipment No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1287832354 - Field 2169756272 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 151805736">
+          <source>Shipment No.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Transfer Header Ext - Field BET FN Shipment No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1287832354 - Field 1667710476 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 151805736">
           <source>Shipping No.</source>
