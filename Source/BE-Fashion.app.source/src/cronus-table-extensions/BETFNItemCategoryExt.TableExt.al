@@ -43,7 +43,6 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
                 if "BET FN Def Ident No Type" = "BET FN Def Ident No Type"::"Single Ident" then begin
                     FashSetup_LT.Get();
                     FashSetup_LT.TestField("Single Ident Allowed");
-                    FashSetup_LT.TestField("Disable Reservation", false);
                 end;
             end;
         }

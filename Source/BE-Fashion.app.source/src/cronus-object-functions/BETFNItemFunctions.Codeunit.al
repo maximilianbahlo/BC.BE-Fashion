@@ -357,7 +357,6 @@ codeunit 5079410 "BET FN Item Functions"
                 begin
                     BETFNFashionSetup.Get();
                     BETFNFashionSetup.TestField("Single Ident Allowed");
-                    BETFNFashionSetup.TestField("Disable Reservation", false);
                     BETFNFashionSetup.TestField("Tracking Code Single Ident");
                     BETFNFashionSetup.TestField("Single Ident Nos.");
                     Item.Validate(Item."Item Tracking Code", BETFNFashionSetup."Tracking Code Single Ident");

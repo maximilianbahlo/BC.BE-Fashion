@@ -473,22 +473,15 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Advices';
             TableRelation = "No. Series";
             ToolTip = 'Specifies the number-series for Advices.';
+
         }
         field(98; "Disable Reservation"; Boolean)
         {
             Caption = 'Disable Reservation';
             ToolTip = 'Specifies if Reservation is disabled.';
-            trigger OnValidate()
-            var
-                ReservationEntry: Record "Reservation Entry";
-                ReservationEntriesExistingErr: Label 'Reservation Entries existing.';
-            begin
-                if "Disable Reservation" then begin
-                    ReservationEntry.Reset();
-                    if not ReservationEntry.IsEmpty() then
-                        Error(ReservationEntriesExistingErr);
-                end;
-            end;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#18447 Pending removal - field will be removed in the future.';
+            ObsoleteTag = '25.1';
         }
         field(99; "Non Gross Sales Price necess."; Boolean)
         {
@@ -1333,12 +1326,10 @@ table 5079200 "BET FN Fashion Setup"
     /// CheckIfReservationIsDisabled.
     /// </summary>
     /// <returns>Return value of type Boolean.</returns>
+
+    [Obsolete('#18447 FashionSetup."Disable Reservation --> removed', '25.1')]
     procedure CheckIfReservationIsDisabled(): Boolean
-    var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        BETFNFashionSetup.Get();
-        exit(BETFNFashionSetup."Disable Reservation");
     end;
 
     /// <summary>

@@ -385,12 +385,9 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     /// <param name="PurchLine_PT">Record "Purchase Line".</param>
     procedure DeleteReservEntryLine_FN(PurchLine_PT: Record "Purchase Line")
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
         ReservLine_LT: Record "Reservation Entry";
     begin
         // beterna CLI 06.08.2019 aus TAB39 Purchase Line
-        if FashionSetup_LT.CheckIfReservationIsDisabled() then
-            exit;
 
         ReservLine_LT.Reset();
         ReservLine_LT.SetCurrentKey("Source Type", "Source Subtype", "Source ID", "Source Batch Name", "Source Prod. Order Line",

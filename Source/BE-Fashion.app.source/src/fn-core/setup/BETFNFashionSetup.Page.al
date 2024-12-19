@@ -365,6 +365,13 @@ page 5079200 "BET FN Fashion Setup"
                 field("Source for Colour Description"; Rec."Source for Colour Description")
                 {
                 }
+                field("Disable Reservation"; Rec."Disable Reservation")
+                {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#18447 Pending removal - field will be removed in the future.';
+                    ObsoleteTag = '25.1';
+                }
                 field("Save Serial-No.-Info-Record"; Rec."Save Serial-No.-Info-Record")
                 {
                 }
@@ -378,9 +385,6 @@ page 5079200 "BET FN Fashion Setup"
                 {
                 }
                 field("Check Identcard existing"; Rec."Check Identcard existing")
-                {
-                }
-                field("Disable Reservation"; Rec."Disable Reservation")
                 {
                 }
                 field("Use Item No. 2 in Reports"; Rec."Use Item No. 2 in Reports")
