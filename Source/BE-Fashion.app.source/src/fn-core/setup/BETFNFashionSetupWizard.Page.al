@@ -18,8 +18,8 @@ page 5079276 "BET FN Fashion Setup Wizard"
             {
                 ShowCaption = false;
                 Editable = false;
-                Visible = TopBannerVisible and not FinishActionEnabled;
-                field(MediaResourcesStandard; MediaResourcesStandard."Media Reference")
+                Visible = this.TopBannerVisible and not this.FinishActionEnabled;
+                field(MediaResourcesStandard; this.MediaResourcesStandard."Media Reference")
                 {
                     Editable = false;
                     ShowCaption = false;
@@ -29,8 +29,8 @@ page 5079276 "BET FN Fashion Setup Wizard"
             {
                 ShowCaption = false;
                 Editable = false;
-                Visible = TopBannerVisible and FinishActionEnabled;
-                field(MediaResourcesDone; MediaResourcesDone."Media Reference")
+                Visible = this.TopBannerVisible and this.FinishActionEnabled;
+                field(MediaResourcesDone; this.MediaResourcesDone."Media Reference")
                 {
                     Editable = false;
                     ShowCaption = false;
@@ -61,72 +61,72 @@ page 5079276 "BET FN Fashion Setup Wizard"
                     {
                         Caption = 'Would you like to use the default settings for the BE-terna Fashion master data model?';
                         InstructionalText = 'This makes article variants and associated master data such as article hierarchy, brands and seasons mandatory.';
-                        field("Master Data Default Settings"; CreateMasterdataDefaultSettings)
+                        field("Master Data Default Settings"; this.CreateMasterDataDefaultSettings)
                         {
                             Caption = 'Use Default Settings';
                             ToolTip = 'Specifies if the default settings will be used.';
 
                             trigger OnValidate()
                             begin
-                                UseItemHierarchy := CreateMasterdataDefaultSettings;
-                                UseFNItemVariant := CreateMasterdataDefaultSettings;
-                                UseBrands := CreateMasterdataDefaultSettings;
-                                UseColourSeasons := CreateMasterdataDefaultSettings;
+                                this.UseItemHierarchy := this.CreateMasterDataDefaultSettings;
+                                this.UseFNItemVariant := this.CreateMasterDataDefaultSettings;
+                                this.UseBrands := this.CreateMasterDataDefaultSettings;
+                                this.UseColourSeasons := this.CreateMasterDataDefaultSettings;
 
-                                BETFNFashionSetupWizardCodeunit.CreateMasterDataDefaultSettings(CreateMasterdataDefaultSettings, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.CreateMasterDataDefaultSettings(this.CreateMasterDataDefaultSettings, Rec);
                             end;
 
                         }
-                        field("Create Item Hierarchy"; UseItemHierarchy)
+                        field("Create Item Hierarchy"; this.UseItemHierarchy)
                         {
                             Caption = 'Create Item Hierarchy';
                             ToolTip = 'Specifies if the fashion item hierarchy will be used. This includes using divisions, main waregroups and item categories.';
 
                             trigger OnValidate()
                             begin
-                                if not UseItemHierarchy then
-                                    CreateMasterdataDefaultSettings := false;
+                                if not this.UseItemHierarchy then
+                                    this.CreateMasterDataDefaultSettings := false;
 
-                                BETFNFashionSetupWizardCodeunit.CreateFNItemHierarchy(UseItemHierarchy, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.CreateFNItemHierarchy(this.UseItemHierarchy, Rec);
                             end;
                         }
-                        field("Use FN Item Variants"; UseFNItemVariant)
+                        field("Use FN Item Variants"; this.UseFNItemVariant)
                         {
                             Caption = 'Use Fashion Item Variants';
                             ToolTip = 'Specifies if the Fashion Item Variant is used. Each item variant represents a unique combination of a size run, size and colour.';
 
                             trigger OnValidate()
                             begin
-                                if not UseFNItemVariant then
-                                    CreateMasterdataDefaultSettings := false;
+                                if not this.UseFNItemVariant then
+                                    this.CreateMasterDataDefaultSettings := false;
 
-                                BETFNFashionSetupWizardCodeunit.SetUseFNItemVariant(UseFNItemVariant, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.SetUseFNItemVariant(this.UseFNItemVariant, Rec);
                             end;
                         }
-                        field("Brands used"; UseBrands)
+                        field("Brands used"; this.UseBrands)
                         {
                             Caption = 'Use Brands';
                             ToolTip = 'Specifies if brands are used in the master data.';
 
                             trigger OnValidate()
                             begin
-                                if not UseBrands then
-                                    CreateMasterdataDefaultSettings := false;
+                                if not this.UseBrands then
+                                    this.CreateMasterDataDefaultSettings := false;
 
-                                BETFNFashionSetupWizardCodeunit.SetUseBrands(UseBrands, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.SetUseBrands(this.UseBrands, Rec);
                             end;
                         }
-                        field("Use Colour Seasons"; UseColourSeasons)
+                        field("Use Colour Seasons"; this.UseColourSeasons)
                         {
                             Caption = 'Use Colour Seasons';
                             ToolTip = 'Specifies if Colour Seasons are used in the master data.';
 
                             trigger OnValidate()
                             begin
-                                if not UseColourSeasons then
-                                    CreateMasterdataDefaultSettings := false;
+                                if not this.UseColourSeasons then
+                                    this.CreateMasterDataDefaultSettings := false;
 
-                                BETFNFashionSetupWizardCodeunit.SetUseColourSeasons(UseColourSeasons, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.SetUseColourSeasons(this.UseColourSeasons, Rec);
                             end;
                         }
                     }
@@ -143,22 +143,22 @@ page 5079276 "BET FN Fashion Setup Wizard"
                     {
                         Caption = 'Would you like to use the default settings for the BE-terna Fashion purchase module?';
                         InstructionalText = 'The default settings are recommended and help make setup a little easier.';
-                        field("Purchase Default Settings"; CreatePurchaseDefaultSettings)
+                        field("Purchase Default Settings"; this.CreatePurchaseDefaultSettings)
                         {
                             Caption = 'Use Default Settings';
                             ToolTip = 'Specifies if the default settings will be used.';
 
                             trigger OnValidate()
                             begin
-                                UseOrderTypePurchase := CreatePurchaseDefaultSettings;
-                                CheckPOExpRecDate := CreatePurchaseDefaultSettings;
-                                CheckPOOrderDate := CreatePurchaseDefaultSettings;
-                                CheckPurchDocRetReason := CreatePurchaseDefaultSettings;
+                                this.UseOrderTypePurchase := this.CreatePurchaseDefaultSettings;
+                                this.CheckPOExpRecDate := this.CreatePurchaseDefaultSettings;
+                                this.CheckPOOrderDate := this.CreatePurchaseDefaultSettings;
+                                this.CheckPurchDocRetReason := this.CreatePurchaseDefaultSettings;
 
-                                BETFNFashionSetupWizardCodeunit.CreatePurchaseDefaultSettings(CreatePurchaseDefaultSettings, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.CreatePurchaseDefaultSettings(this.CreatePurchaseDefaultSettings, Rec);
                             end;
                         }
-                        field("Purchase Create Order Type"; CreateOrderTypePurchaseBooleanSettings)
+                        field("Purchase Create Order Type"; this.CreateOrderTypePurchaseBooleanSettings)
                         {
                             Caption = 'Create Order Types';
                             ToolTip = 'Specifies if the default settings will be used.';
@@ -170,61 +170,61 @@ page 5079276 "BET FN Fashion Setup Wizard"
                             trigger OnValidate()
                             begin
 #pragma warning disable AL0432
-                                BETFNFashionSetupWizardCodeunit.CreateOrderTypePurchase(CreateOrderTypePurchaseBooleanSettings);
+                                this.BETFNFashionSetupWizardCodeunit.CreateOrderTypePurchase(this.CreateOrderTypePurchaseBooleanSettings);
 #pragma warning restore AL0432
                             end;
                         }
-                        field("Use Order Type (Variable) Pur."; UseOrderTypePurchase)
+                        field("Use Order Type (Variable) Pur."; this.UseOrderTypePurchase)
                         {
                             Caption = 'Use Order Type (Variable)';
                             ToolTip = 'Specifies if Order Type (Variable) is used.';
 
                             trigger OnValidate()
                             begin
-                                if not UseOrderTypePurchase then
-                                    CreatePurchaseDefaultSettings := false;
+                                if not this.UseOrderTypePurchase then
+                                    this.CreatePurchaseDefaultSettings := false;
 #pragma warning disable AL0432
-                                BETFNFashionSetupWizardCodeunit.SetUseOrderTypePurchase(UseOrderTypePurchase, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.SetUseOrderTypePurchase(this.UseOrderTypePurchase, Rec);
 #pragma warning restore AL0432
                             end;
                         }
-                        field("Check PO Exp. Rec. Date"; CheckPOExpRecDate)
+                        field("Check PO Exp. Rec. Date"; this.CheckPOExpRecDate)
                         {
                             Caption = 'Check Exp. Receipt Date in Purchase Order';
                             ToolTip = 'Specifies if Expected Receipt Date is mandatory in Purchase Orders.';
 
                             trigger OnValidate()
                             begin
-                                if not CheckPOExpRecDate then
-                                    CreatePurchaseDefaultSettings := false;
+                                if not this.CheckPOExpRecDate then
+                                    this.CreatePurchaseDefaultSettings := false;
 
-                                BETFNFashionSetupWizardCodeunit.SetCheckPOExpRecDate(CheckPOExpRecDate, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.SetCheckPOExpRecDate(this.CheckPOExpRecDate, Rec);
                             end;
                         }
-                        field("Check PO Order Date"; CheckPOOrderDate)
+                        field("Check PO Order Date"; this.CheckPOOrderDate)
                         {
                             Caption = 'Check Order Date in Purchase Order';
                             ToolTip = 'Specifies if Order Date is mandatory in Purchase Orders.';
 
                             trigger OnValidate()
                             begin
-                                if not CheckPOOrderDate then
-                                    CreatePurchaseDefaultSettings := false;
+                                if not this.CheckPOOrderDate then
+                                    this.CreatePurchaseDefaultSettings := false;
 
-                                BETFNFashionSetupWizardCodeunit.SetCheckPOOrderDate(CheckPOOrderDate, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.SetCheckPOOrderDate(this.CheckPOOrderDate, Rec);
                             end;
                         }
-                        field("Check Purch Doc. Ret. Reason"; CheckPurchDocRetReason)
+                        field("Check Purch Doc. Ret. Reason"; this.CheckPurchDocRetReason)
                         {
                             Caption = 'Check Return Reason in Purchase Documents';
                             ToolTip = 'Specifies if Return Reason Code is mandatory in Purchase Documents.';
 
                             trigger OnValidate()
                             begin
-                                if not CheckPurchDocRetReason then
-                                    CreatePurchaseDefaultSettings := false;
+                                if not this.CheckPurchDocRetReason then
+                                    this.CreatePurchaseDefaultSettings := false;
 
-                                BETFNFashionSetupWizardCodeunit.SetCheckPurchDocRetReason(CheckPurchDocRetReason, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.SetCheckPurchDocRetReason(this.CheckPurchDocRetReason, Rec);
                             end;
                         }
                     }
@@ -242,22 +242,22 @@ page 5079276 "BET FN Fashion Setup Wizard"
                     {
                         Caption = 'Would you like to use the default settings for the BE-terna Fashion sales module?';
                         InstructionalText = 'The default settings are recommended and help make setup a little easier.';
-                        field("Sales Default Settings"; CreateSalesDefaultSettings)
+                        field("Sales Default Settings"; this.CreateSalesDefaultSettings)
                         {
                             Caption = 'Use Default Settings';
                             ToolTip = 'Specifies if the default settings will be used.';
                             trigger OnValidate()
                             begin
-                                UseOrderTypeSales := CreateSalesDefaultSettings;
-                                CheckSalesDocRetReason := CreateSalesDefaultSettings;
-                                CheckSalesDocUnitPrice := CreateSalesDefaultSettings;
-                                CheckWhseShipStatus := CreateSalesDefaultSettings;
-                                CheckWhseShipAgent := CreateSalesDefaultSettings;
+                                this.UseOrderTypeSales := this.CreateSalesDefaultSettings;
+                                this.CheckSalesDocRetReason := this.CreateSalesDefaultSettings;
+                                this.CheckSalesDocUnitPrice := this.CreateSalesDefaultSettings;
+                                this.CheckWhseShipStatus := this.CreateSalesDefaultSettings;
+                                this.CheckWhseShipAgent := this.CreateSalesDefaultSettings;
 
-                                BETFNFashionSetupWizardCodeunit.CreateSalesDefaultSettings(CreateSalesDefaultSettings, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.CreateSalesDefaultSettings(this.CreateSalesDefaultSettings, Rec);
                             end;
                         }
-                        field("Sales Create Order Type"; CreateOrderTypeSaleBooleanSettings)
+                        field("Sales Create Order Type"; this.CreateOrderTypeSaleBooleanSettings)
                         {
                             Caption = 'Create Order Types';
                             ToolTip = 'Specifies if the default settings will be used.';
@@ -268,68 +268,68 @@ page 5079276 "BET FN Fashion Setup Wizard"
                             trigger OnValidate()
                             begin
 #pragma warning disable AL0432
-                                BETFNFashionSetupWizardCodeunit.CreateOrderTypeSales(CreateOrderTypeSaleBooleanSettings);
+                                this.BETFNFashionSetupWizardCodeunit.CreateOrderTypeSales(this.CreateOrderTypeSaleBooleanSettings);
 #pragma warning restore AL0432
                             end;
                         }
-                        field("Use Order Type (Variable) Sal."; UseOrderTypeSales)
+                        field("Use Order Type (Variable) Sal."; this.UseOrderTypeSales)
                         {
                             Caption = 'Use Order Type (Variable)';
                             ToolTip = 'Specifies if Order Type (Variable) is mandatory.';
                             trigger OnValidate()
                             begin
-                                if not UseOrderTypeSales then
-                                    CreateSalesDefaultSettings := false;
+                                if not this.UseOrderTypeSales then
+                                    this.CreateSalesDefaultSettings := false;
 
-                                BETFNFashionSetupWizardCodeunit.SetUseOrderTypeSales(UseOrderTypeSales, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.SetUseOrderTypeSales(this.UseOrderTypeSales, Rec);
                             end;
                         }
-                        field("Check Sales Doc. Ret. Reason"; CheckSalesDocRetReason)
+                        field("Check Sales Doc. Ret. Reason"; this.CheckSalesDocRetReason)
                         {
                             Caption = 'Check Return Reason in Sales Documents';
                             ToolTip = 'Specifies if the Return Reason Codes in Sales Documents will be checked.';
                             trigger OnValidate()
                             begin
-                                if not CheckSalesDocRetReason then
-                                    CreateSalesDefaultSettings := false;
+                                if not this.CheckSalesDocRetReason then
+                                    this.CreateSalesDefaultSettings := false;
 
-                                BETFNFashionSetupWizardCodeunit.SetCheckSalesDocRetReason(CheckSalesDocRetReason, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.SetCheckSalesDocRetReason(this.CheckSalesDocRetReason, Rec);
                             end;
                         }
-                        field("Check Sales Doc. Unit Price"; CheckSalesDocUnitPrice)
+                        field("Check Sales Doc. Unit Price"; this.CheckSalesDocUnitPrice)
                         {
                             Caption = 'Check Sales Price in Sales Documents';
                             ToolTip = 'Specifies if Unit Prices in Sales Documents will be checked.';
                             trigger OnValidate()
                             begin
-                                if not CheckSalesDocUnitPrice then
-                                    CreateSalesDefaultSettings := false;
+                                if not this.CheckSalesDocUnitPrice then
+                                    this.CreateSalesDefaultSettings := false;
 
-                                BETFNFashionSetupWizardCodeunit.SetCheckSalesDocUnitPrice(CheckSalesDocUnitPrice, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.SetCheckSalesDocUnitPrice(this.CheckSalesDocUnitPrice, Rec);
                             end;
                         }
-                        field("Check Whse. Ship. Status"; CheckWhseShipStatus)
+                        field("Check Whse. Ship. Status"; this.CheckWhseShipStatus)
                         {
                             Caption = 'Whse. Shipment check Status';
                             ToolTip = 'Specifies if Warehouse Shipments will be automatically released before posting.';
                             trigger OnValidate()
                             begin
-                                if not CheckWhseShipStatus then
-                                    CreateSalesDefaultSettings := false;
+                                if not this.CheckWhseShipStatus then
+                                    this.CreateSalesDefaultSettings := false;
 
-                                BETFNFashionSetupWizardCodeunit.SetCheckWhseShipStatus(CheckWhseShipStatus, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.SetCheckWhseShipStatus(this.CheckWhseShipStatus, Rec);
                             end;
                         }
-                        field("Check Whse. Ship Ship. Agent"; CheckWhseShipAgent)
+                        field("Check Whse. Ship Ship. Agent"; this.CheckWhseShipAgent)
                         {
                             Caption = 'Whse. Shipment check Shipping Agent';
                             ToolTip = 'Specifies if a shipping agent code will be mandatory in a warehouse shipment.';
                             trigger OnValidate()
                             begin
-                                if not CheckWhseShipAgent then
-                                    CreateSalesDefaultSettings := false;
+                                if not this.CheckWhseShipAgent then
+                                    this.CreateSalesDefaultSettings := false;
 
-                                BETFNFashionSetupWizardCodeunit.SetCheckWhseShipAgent(CheckWhseShipAgent, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.SetCheckWhseShipAgent(this.CheckWhseShipAgent, Rec);
                             end;
                         }
                     }
@@ -346,98 +346,98 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         Caption = 'Would you like to use the default settings for the BE-terna Fashion logistics module?';
                         InstructionalText = 'The default settings are recommended and help make setup a little easier.';
 
-                        field(Logistic; CreateLogisticsDefaultSettings)
+                        field(Logistic; this.CreateLogisticsDefaultSettings)
                         {
                             Caption = 'Use Default Settings';
                             ToolTip = 'Specifies if the default settings will be used.';
                             trigger OnValidate()
                             begin
-                                CompleteWhseDocuments := CreateLogisticsDefaultSettings;
-                                SetInitWhseQtyToShip := CreateLogisticsDefaultSettings;
-                                SetNegativInventoryAllowed := CreateLogisticsDefaultSettings;
-                                SetPostDirectTransferWithFN := CreateLogisticsDefaultSettings;
-                                SetReductionRealizedByTransfer := CreateLogisticsDefaultSettings;
-                                SetPostingPolicies := CreateLogisticsDefaultSettings;
+                                this.CompleteWhseDocuments := this.CreateLogisticsDefaultSettings;
+                                this.SetInitWhseQtyToShip := this.CreateLogisticsDefaultSettings;
+                                this.SetNegativInventoryAllowed := this.CreateLogisticsDefaultSettings;
+                                this.SetPostDirectTransferWithFN := this.CreateLogisticsDefaultSettings;
+                                this.SetReductionRealizedByTransfer := this.CreateLogisticsDefaultSettings;
+                                this.SetPostingPolicies := this.CreateLogisticsDefaultSettings;
 
-                                BETFNFashionSetupWizardCodeunit.CreateLogisticsDefaultSettings(CreateLogisticsDefaultSettings, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.CreateLogisticsDefaultSettings(this.CreateLogisticsDefaultSettings, Rec);
                             end;
                         }
-                        field("Complete Whse Documents"; CompleteWhseDocuments)
+                        field("Complete Whse Documents"; this.CompleteWhseDocuments)
                         {
                             Caption = 'Complete Warehouse Documents';
                             ToolTip = 'Specifies if partly delivered Warehouse Receipt and Shipments are deleted and if complete Transfer Orders are used.';
 
                             trigger OnValidate()
                             begin
-                                if not CompleteWhseDocuments then
-                                    CreateLogisticsDefaultSettings := false;
+                                if not this.CompleteWhseDocuments then
+                                    this.CreateLogisticsDefaultSettings := false;
 
-                                BETFNFashionSetupWizardCodeunit.CompleteWhseDocuments(CompleteWhseDocuments, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.CompleteWhseDocuments(this.CompleteWhseDocuments, Rec);
                             end;
                         }
-                        field("Init. Whse. Qty. to Ship"; SetInitWhseQtyToShip)
+                        field("Init. Whse. Qty. to Ship"; this.SetInitWhseQtyToShip)
                         {
                             Caption = 'Init. Qty. to Ship with 0 in Whse. Shipment';
                             ToolTip = 'Specifies if "Qty. to Ship." is initialized in warehouse shipments.';
 
                             trigger OnValidate()
                             begin
-                                if not SetInitWhseQtyToShip then
-                                    CreateLogisticsDefaultSettings := false;
+                                if not this.SetInitWhseQtyToShip then
+                                    this.CreateLogisticsDefaultSettings := false;
 
-                                BETFNFashionSetupWizardCodeunit.SetInitWhseQtyToShip(SetInitWhseQtyToShip, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.SetInitWhseQtyToShip(this.SetInitWhseQtyToShip, Rec);
                             end;
                         }
-                        field("Negativ Inventory Allowed"; SetNegativInventoryAllowed)
+                        field("Negativ Inventory Allowed"; this.SetNegativInventoryAllowed)
                         {
                             Caption = 'Negativ Inventory Allowed';
                             ToolTip = 'Specifies whether negative inventory is allowed for an item with item tracking (e.g. serial no. / lot no.).';
 
                             trigger OnValidate()
                             begin
-                                if not SetNegativInventoryAllowed then
-                                    CreateLogisticsDefaultSettings := false;
+                                if not this.SetNegativInventoryAllowed then
+                                    this.CreateLogisticsDefaultSettings := false;
 
-                                BETFNFashionSetupWizardCodeunit.SetNegativInventoryAllowed(SetNegativInventoryAllowed, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.SetNegativInventoryAllowed(this.SetNegativInventoryAllowed, Rec);
                             end;
                         }
-                        field("Post direct Transfer with FN"; SetPostDirectTransferWithFN)
+                        field("Post direct Transfer with FN"; this.SetPostDirectTransferWithFN)
                         {
                             Caption = 'Post direct Transfer with FN';
                             ToolTip = 'Specifies if direct transfers are posted using BE-terna Fashion posting methods.';
 
                             trigger OnValidate()
                             begin
-                                if not SetPostDirectTransferWithFN then
-                                    CreateLogisticsDefaultSettings := false;
+                                if not this.SetPostDirectTransferWithFN then
+                                    this.CreateLogisticsDefaultSettings := false;
 
-                                BETFNFashionSetupWizardCodeunit.SetPostDirectTransferWithFN(SetPostDirectTransferWithFN, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.SetPostDirectTransferWithFN(this.SetPostDirectTransferWithFN, Rec);
                             end;
                         }
-                        field("Reduction realized by transfer"; SetReductionRealizedByTransfer)
+                        field("Reduction realized by transfer"; this.SetReductionRealizedByTransfer)
                         {
                             Caption = 'Reduction realized by transfer';
                             ToolTip = 'Specifies if reductions are realized by posted transfer orders.';
 
                             trigger OnValidate()
                             begin
-                                if not SetReductionRealizedByTransfer then
-                                    CreateLogisticsDefaultSettings := false;
+                                if not this.SetReductionRealizedByTransfer then
+                                    this.CreateLogisticsDefaultSettings := false;
 
-                                BETFNFashionSetupWizardCodeunit.SetReductionRealizedByTransfer(SetReductionRealizedByTransfer, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.SetReductionRealizedByTransfer(this.SetReductionRealizedByTransfer, Rec);
                             end;
                         }
-                        field("Set Posting Policies"; SetPostingPolicies)
+                        field("Set Posting Policies"; this.SetPostingPolicies)
                         {
                             Caption = 'Set Posting Policies';
                             ToolTip = 'Specifies what should happen if errors occur when warehouse receipts and shipments are posted.';
 
                             trigger OnValidate()
                             begin
-                                if not SetPostingPolicies then
-                                    CreateLogisticsDefaultSettings := false;
+                                if not this.SetPostingPolicies then
+                                    this.CreateLogisticsDefaultSettings := false;
 
-                                BETFNFashionSetupWizardCodeunit.SetPostingPolicies(SetPostingPolicies);
+                                this.BETFNFashionSetupWizardCodeunit.SetPostingPolicies(this.SetPostingPolicies);
                             end;
                         }
                     }
@@ -457,7 +457,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         Caption = 'Would you like to create BE-terna Fashion demo data?';
                         InstructionalText = 'Specific demo data required for the use of BE-terna Fashion is generated.';
 
-                        field(CreateDemoData; CreateDemoData)
+                        field(CreateDemoData; this.CreateDemoData)
                         {
                             Caption = 'Create BE-terna Fashion Demo Data';
                             ToolTip = 'Specifies if BE-terna Fashion Demo Data will be created.';
@@ -476,13 +476,13 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         Caption = 'Would you like to create default number series?';
                         InstructionalText = 'The default settings are recommended and help make setup a little easier.';
 
-                        field(CreateDefaultSNoSeries; CreateDefaultSNoSeries)
+                        field(CreateDefaultSNoSeries; this.CreateDefaultSNoSeries)
                         {
                             Caption = 'Create No. Series';
                             ToolTip = 'Specifies if the default settings will be used.';
                             trigger OnValidate()
                             begin
-                                BETFNFashionSetupWizardCodeunit.CreateDefaultNumberSeries(CreateDefaultSNoSeries, Rec);
+                                this.BETFNFashionSetupWizardCodeunit.CreateDefaultNumberSeries(this.CreateDefaultSNoSeries, Rec);
                             end;
                         }
                     }
@@ -511,7 +511,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
                 InFooterBar = true;
                 trigger OnAction();
                 begin
-                    NextStep(true);
+                    this.NextStep(true);
                 end;
             }
             action(ActionNext)
@@ -522,7 +522,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
                 InFooterBar = true;
                 trigger OnAction();
                 begin
-                    NextStep(false);
+                    this.NextStep(false);
                 end;
             }
             action(ActionFinish)
@@ -535,7 +535,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
                 var
                     GuidedExperience: Codeunit "Guided Experience";
                 begin
-                    StoreBETFNFashionSetup();
+                    this.StoreBETFNFashionSetup();
                     GuidedExperience.CompleteAssistedSetup(ObjectType::Page, Page::"BET FN Fashion Setup Wizard");
                     CurrPage.Close();
                 end;
@@ -561,7 +561,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
         CreateDefaultSNoSeries: Boolean;
         CreateDemoData: Boolean;
         CreateLogisticsDefaultSettings: Boolean;
-        CreateMasterdataDefaultSettings: Boolean;
+        CreateMasterDataDefaultSettings: Boolean;
         CreateOrderTypePurchaseBooleanSettings: Boolean;
         CreateOrderTypeSaleBooleanSettings: Boolean;
         CreatePurchaseDefaultSettings: Boolean;
@@ -592,7 +592,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
 
     trigger OnInit();
     begin
-        LoadTopBanners();
+        this.LoadTopBanners();
     end;
 
     trigger OnOpenPage();
@@ -605,9 +605,9 @@ page 5079276 "BET FN Fashion Setup Wizard"
 
         Rec.Insert();
 
-        Step := Step::Start;
-        EnableControls();
-        SetDefaultValues();
+        this.Step := this.Step::Start;
+        this.EnableControls();
+        this.SetDefaultValues();
     end;
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
@@ -617,30 +617,30 @@ page 5079276 "BET FN Fashion Setup Wizard"
     begin
         if CloseAction = Action::OK then
             if GuidedExperience.AssistedSetupExistsAndIsNotComplete(ObjectType::Page, Page::"BET FN Fashion Setup Wizard") then
-                if not ConfirmManagement.GetResponse(QuitQst, false) then
+                if not ConfirmManagement.GetResponse(this.QuitQst, false) then
                     Error('');
     end;
 
 
     local procedure EnableControls();
     begin
-        ResetControls();
+        this.ResetControls();
 
-        case Step of
-            Step::Start:
-                ShowStart();
-            Step::Step1:
-                ShowStep1();
-            Step::Step2:
-                ShowStep2();
-            Step::Step3:
-                ShowStep3();
-            Step::Step4:
-                ShowStep4();
-            Step::Step5NoSeries:
-                ShowStep5NoSeries();
-            Step::Final:
-                ShowStepFinal();
+        case this.Step of
+            this.Step::Start:
+                this.ShowStart();
+            this.Step::Step1:
+                this.ShowStep1();
+            this.Step::Step2:
+                this.ShowStep2();
+            this.Step::Step3:
+                this.ShowStep3();
+            this.Step::Step4:
+                this.ShowStep4();
+            this.Step::Step5NoSeries:
+                this.ShowStep5NoSeries();
+            this.Step::Final:
+                this.ShowStepFinal();
         end;
     end;
 
@@ -660,85 +660,85 @@ page 5079276 "BET FN Fashion Setup Wizard"
     local procedure NextStep(Backwards: Boolean);
     begin
         if Backwards then
-            Step := Step - 1
+            this.Step := this.Step - 1
         else
-            Step := Step + 1;
+            this.Step := this.Step + 1;
 
-        EnableControls();
+        this.EnableControls();
     end;
 
     local procedure ShowStart();
     begin
-        StartVisible := true;
+        this.StartVisible := true;
 
-        FinishActionEnabled := false;
-        BackActionEnabled := false;
+        this.FinishActionEnabled := false;
+        this.BackActionEnabled := false;
     end;
 
     local procedure ShowStep1();
     begin
-        Step1Visible := true;
+        this.Step1Visible := true;
     end;
 
     local procedure ShowStep2();
     begin
-        Step2Visible := true;
+        this.Step2Visible := true;
     end;
 
     local procedure ShowStep3();
     begin
-        Step3Visible := true;
+        this.Step3Visible := true;
     end;
 
     local procedure ShowStep4();
     begin
-        Step4Visible := true;
+        this.Step4Visible := true;
     end;
 
     local procedure ShowStep5NoSeries();
     begin
-        Step5NoSeriesVisible := true;
+        this.Step5NoSeriesVisible := true;
     end;
 
     local procedure ShowStepFinal();
     begin
-        StepFinalVisible := true;
+        this.StepFinalVisible := true;
 
-        NextActionEnabled := false;
-        FinishActionEnabled := true;
+        this.NextActionEnabled := false;
+        this.FinishActionEnabled := true;
     end;
 
     local procedure ResetControls();
     begin
-        FinishActionEnabled := false;
-        BackActionEnabled := true;
-        NextActionEnabled := true;
+        this.FinishActionEnabled := false;
+        this.BackActionEnabled := true;
+        this.NextActionEnabled := true;
 
-        StartVisible := false;
-        Step1Visible := false;
-        Step2Visible := false;
-        Step3Visible := false;
-        Step4Visible := false;
-        Step5NoSeriesVisible := false;
-        StepFinalVisible := false;
+        this.StartVisible := false;
+        this.Step1Visible := false;
+        this.Step2Visible := false;
+        this.Step3Visible := false;
+        this.Step4Visible := false;
+        this.Step5NoSeriesVisible := false;
+        this.StepFinalVisible := false;
     end;
 
     local procedure LoadTopBanners();
     begin
-        if MediaRepositoryStandard.Get('AssistedSetup-NoText-400px.png', Format(CurrentClientType())) and
-           MediaRepositoryDone.Get('AssistedSetupDone-NoText-400px.png', Format(CurrentClientType()))
+        if this.MediaRepositoryStandard.Get('AssistedSetup-NoText-400px.png', Format(CurrentClientType())) and
+           this.MediaRepositoryDone.Get('AssistedSetupDone-NoText-400px.png', Format(CurrentClientType()))
         then
-            if MediaResourcesStandard.Get(MediaRepositoryStandard."Media Resources Ref") and
-               MediaResourcesDone.Get(MediaRepositoryDone."Media Resources Ref")
+            if this.MediaResourcesStandard.Get(this.MediaRepositoryStandard."Media Resources Ref") and
+               this.MediaResourcesDone.Get(this.MediaRepositoryDone."Media Resources Ref")
             then
-                TopBannerVisible := MediaResourcesDone."Media Reference".HasValue();
+                this.TopBannerVisible := this.MediaResourcesDone."Media Reference".HasValue();
     end;
 
     local procedure SetDefaultValues()
     begin
-        CreateLogisticsDefaultSettings := false;
-        CreateMasterdataDefaultSettings := false;
-        CreatePurchaseDefaultSettings := false;
-        CreateSalesDefaultSettings := false;
+        this.CreateLogisticsDefaultSettings := false;
+        this.CreateMasterDataDefaultSettings := false;
+        this.CreatePurchaseDefaultSettings := false;
+        this.CreateSalesDefaultSettings := false;
     end;
 }

@@ -9,8 +9,6 @@ table 5079484 "BET FN IN DESADV Line Arch"
     //                         OnDelete (#891)
 
     Caption = 'IN DESADV Line Archive';
-    DrillDownPageId = "BET FN IN DESADV Archive List";
-    LookupPageId = "BET FN IN DESADV Archive List";
     DataClassification = CustomerContent;
 
     fields

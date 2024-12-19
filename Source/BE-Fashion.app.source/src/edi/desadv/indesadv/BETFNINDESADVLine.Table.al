@@ -5,8 +5,6 @@
 table 5079482 "BET FN IN DESADV Line"
 {
     Caption = 'IN DESADV Line';
-    DrillDownPageId = "BET FN IN DESADV List";
-    LookupPageId = "BET FN IN DESADV List";
     DataClassification = CustomerContent;
 
     fields

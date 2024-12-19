@@ -13,7 +13,7 @@ table 5079379 "BET FN Ingredient Content Line"
         {
             Caption = 'Ingredient Content Code';
             ToolTip = 'Specifies the Ingredient Content Code.';
-            tablerelation = "BET FN Ingredient Content";
+            TableRelation = "BET FN Ingredient Content";
         }
         field(2; Fibre; Code[10])
         {

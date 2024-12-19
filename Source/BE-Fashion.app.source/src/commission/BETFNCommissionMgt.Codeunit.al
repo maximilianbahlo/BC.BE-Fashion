@@ -545,7 +545,7 @@ codeunit 5079326 "BET FN Commission Mgt"
 
         CommissionHeader_LT.Reset();
         CommissionHeader_LT.SetCurrentKey("Applies to Document No.", "Applies to Document Type");    // beterna MTH 08.03.18
-        CommissionHeader_LT.Setfilter("Applies to Document Type", '%1|%2', CommissionHeader_LT."Applies to Document Type"::"Purchase Invoice", CommissionHeader_LT."Applies to Document Type"::"Purchase Credit Memo");
+        CommissionHeader_LT.SetFilter("Applies to Document Type", '%1|%2', CommissionHeader_LT."Applies to Document Type"::"Purchase Invoice", CommissionHeader_LT."Applies to Document Type"::"Purchase Credit Memo");
         //CommissionHeader_LT.SetRange("Applies to Document Type", CommissionHeader_LT."Applies to Document Type"::"Purchase Invoice");
         CommissionHeader_LT.SetRange("Applies to Document No.", PurchHeader_PT."No.");
         CommissionHeader_LT.FindFirst();
@@ -1677,7 +1677,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         DialogManagement_LC.CloseDialog();
 
         if CreateSalesInvoice then begin
-            clear(SalesInvoice);
+            Clear(SalesInvoice);
             SalesInvoice.SetRecord(SalesHeader_LT);
             SalesInvoice.Run();
         end else begin
@@ -1805,7 +1805,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         DialogManagement_LC.CloseDialog();
 
         if CreateCreditMemo then begin
-            clear(PurchaseCreditMemo);
+            Clear(PurchaseCreditMemo);
             PurchaseCreditMemo.SetRecord(PurchaseHeader_LT);
             PurchaseCreditMemo.Run();
         end else begin

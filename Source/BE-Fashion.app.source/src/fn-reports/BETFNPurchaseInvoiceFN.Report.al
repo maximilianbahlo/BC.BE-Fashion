@@ -1104,7 +1104,9 @@ report 5079405 "BET FN Purchase Invoice FN"
         RespCenter_GT: Record "Responsibility Center";
         SalesPurchPerson_GT: Record "Salesperson/Purchaser";
         ShipmentMethod_GT: Record "Shipment Method";
+#pragma warning disable AL0432
         TempVATAmountLine_GTT: Record "VAT Amount Line" temporary;
+#pragma warning restore AL0432
         FormatAddr_GC: Codeunit "Format Address";
         PurchInvCountPrinted_GC: Codeunit "Purch. Inv.-Printed";
         SegManagement_GC: Codeunit SegManagement;

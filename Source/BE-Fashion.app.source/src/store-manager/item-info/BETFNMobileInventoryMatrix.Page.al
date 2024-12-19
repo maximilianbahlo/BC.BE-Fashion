@@ -102,7 +102,6 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                                 Text := BETFNModelAssignedColours.GetSelectionFilter();
                                 exit(true);
                             end else begin
-                                BETFNColours.SetRecord(BETFNColoursAssigned);
                                 BETFNColours.LookupMode(true);
                                 if not (BETFNColours.RunModal() = Action::LookupOK) then
                                     exit(false);

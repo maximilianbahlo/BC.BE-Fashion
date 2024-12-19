@@ -2,7 +2,7 @@
 /// [ingredient]
 /// Modules: 
 /// </summary>
-Codeunit 5079357 "BET FN Ingredient Mgt"
+codeunit 5079357 "BET FN Ingredient Mgt"
 {
     /// <summary>
     /// Check if assigning of fibres is coreect.

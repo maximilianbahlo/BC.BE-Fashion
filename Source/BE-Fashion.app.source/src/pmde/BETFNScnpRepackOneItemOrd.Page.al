@@ -247,8 +247,6 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         ShowCustShipComments_G: Boolean;
         OpenPackage_G: Code[20];
         OpenShipment_G: Code[20];
-        QtyEanPacked_G: Decimal;
-        QtyEanTotal_G: Decimal;
         QtyTotalPacked_G: Decimal;
         QtyTotalToPack_G: Decimal;
         Multiplier_G: Integer;

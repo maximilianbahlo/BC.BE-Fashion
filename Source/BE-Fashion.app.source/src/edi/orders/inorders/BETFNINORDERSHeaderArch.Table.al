@@ -13,8 +13,8 @@ table 5407722 "BET FN IN ORDERS Header Arch"
     // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
 
     Caption = 'IN ORDERS Header Archive';
-    DrillDownPageId = "BET FN IN ORDERS List";
-    LookupPageId = "BET FN IN ORDERS List";
+    DrillDownPageId = "BET FN IN ORDERS Archive List";
+    LookupPageId = "BET FN IN ORDERS Archive List";
     DataClassification = CustomerContent;
 
     fields

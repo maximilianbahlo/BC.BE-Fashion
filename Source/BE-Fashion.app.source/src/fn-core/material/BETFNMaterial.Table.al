@@ -70,7 +70,7 @@ table 5138681 "BET FN Material"
         {
             Caption = 'Ingredient Content Description';
             ToolTip = 'Specifies the Ingredient Content Description.';
-            Fieldclass = FlowField;
+            FieldClass = FlowField;
             CalcFormula = lookup("BET FN Ingredient Content".Description where("Code" = field("Ingredient Content")));
             Editable = false;
         }
