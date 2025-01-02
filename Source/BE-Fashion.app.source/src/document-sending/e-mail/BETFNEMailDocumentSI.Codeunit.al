@@ -1,0 +1,17 @@
+codeunit 5079480 "BET FN EMail Document SI"
+{
+    SingleInstance = true;
+
+    var
+        BodyMode: Boolean;
+
+    procedure SetBodyMode(Mode: Boolean);
+    begin
+        BodyMode := mode;
+    end;
+
+    procedure GetBodyMode(var Mode: Boolean);
+    begin
+        Mode := BodyMode;
+    end;
+}

@@ -11,7 +11,9 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNEmailDocumentSI: Codeunit "BET FN Email Document SI";
         GotFashionSetup: Boolean;
+        EMailBodyMode: Boolean;
         CancelledByUserErr: Label 'Cancelled by user.';
         FileTypeHtmlTxt: Label 'html', Locked = true;
         TypeIsNotDefinedErr: Label 'Type %1 is not defined.', Comment = '%1: type';
@@ -541,9 +543,11 @@ codeunit 5079207 "BET FN Email Document Mgt"
             ReportSelections.IsSalesDocument(SourceRecord):
                 begin
                     // Save body report as html in blob
+                    BETFNEmailDocumentSI.SetBodyMode(true);
                     TempEmailItem.Body.CreateOutStream(OStream);
                     GetEmailBodyTextForCust(OStream, ReportSelectionUsage, SourceRecord, CustomerNo);
 
+                    BETFNEmailDocumentSI.SetBodyMode(false);
                     // Save attachment report as pdf
                     if ReportSelections.FindEmailAttachmentUsageForCust(ReportSelectionUsage, CustomerNo, TempReportSelections) then begin
                         // Create attachment
@@ -695,4 +699,11 @@ codeunit 5079207 "BET FN Email Document Mgt"
     local procedure OnBeforeSendEmailDocumentEntry(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; var IsHandled: Boolean)
     begin
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Mail Management", 'OnSetIsHandlingGetEmailBodyCustomer', '', false, false)]
+    local procedure HandleOnOnSetIsHandlingGetEmailBodyCustomer(var Result: Boolean)
+    begin
+        BETFNEmailDocumentSI.GetBodyMode(Result);
+    end;
+
 }
