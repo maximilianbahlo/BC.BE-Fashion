@@ -53,6 +53,9 @@ page 5079200 "BET FN Fashion Setup"
                 field("Suppress Commit"; Rec."Suppress Commit")
                 {
                 }
+                field("Show Startup Message"; Rec."Show Startup Message")
+                {
+                }
             }
             group("Phys. Inventory")
             {

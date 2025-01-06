@@ -696,6 +696,11 @@ table 5079200 "BET FN Fashion Setup"
             ObsoleteState = Pending;
             ObsoleteReason = 'v20 #18884 field unused';
         }
+        field(802; "Show Startup Message"; Enum "BET FN Startup Message")
+        {
+            Caption = 'Show Startup Message';
+            ToolTip = 'Specifies whether to show a system message at startup like "This is the TEST database.".';
+        }
         field(5079400; "Reduction realized by transfer"; Boolean)
         {
             Caption = 'Reduction realized by transfer';

@@ -1394,6 +1394,22 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(BETFNFashionSetup."Use Item Category");
     end;
 
+    local procedure CheckIsTestSystem(var IsTestSystem: Boolean)
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        EnvironmentInformation: Codeunit "Environment Information";
+    begin
+        IsTestSystem := false;
+
+        // cloud
+        if EnvironmentInformation.IsSandbox() then
+            IsTestSystem := true;
+
+        // onprem:
+        if BETFNFashionSetup.Get() and BETFNFashionSetup."Test Database" then
+            IsTestSystem := true;
+    end;
+
     /// <summary>
     /// Returns field visibility of division field, depending on Fashion Setup.
     /// </summary>
@@ -1430,6 +1446,58 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         exit(BETFNFashionSetup."Main Waregroups used");
     end;
 
+    internal procedure ShowSystemMessage()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        IsHandled, ShowMessage, IsTestSystem : Boolean;
+        MessageTxt: Text;
+        TestSystemMsg: Label 'Testsystem';
+        LiveSystemMsg: Label 'Livesystem';
+    begin
+        IsHandled := false;
+        OnBeforeShowSystemMessage(IsHandled);
+        if IsHandled then
+            exit;
+
+        ShowMessage := false;
+        MessageTxt := '';
+
+        if not BETFNFashionSetup.Get() then
+            exit;
+
+        if BETFNFashionSetup."Show Startup Message" = BETFNFashionSetup."Show Startup Message"::None then
+            exit;
+
+        // which system?
+        CheckIsTestSystem(IsTestSystem);
+
+        // which text?
+        if IsTestSystem then
+            MessageTxt := TestSystemMsg
+        else
+            MessageTxt := LiveSystemMsg;
+
+        // whether to show message
+        case BETFNFashionSetup."Show Startup Message" of
+            BETFNFashionSetup."Show Startup Message"::None:
+                exit;
+
+            BETFNFashionSetup."Show Startup Message"::test:
+                ShowMessage := IsTestSystem;
+
+            BETFNFashionSetup."Show Startup Message"::live:
+                ShowMessage := (not IsTestSystem);
+
+            BETFNFashionSetup."Show Startup Message"::all:
+                ShowMessage := true;
+        end;
+
+        OnBeforeShowMessage(ShowMessage, MessageTxt);
+
+        if ShowMessage and (MessageTxt <> '') then
+            Message(MessageTxt);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFashionChecks(ItemJournalLine: Record "Item Journal Line"; var IsHandled: Boolean)
     begin
@@ -1457,6 +1525,16 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckEANCode(var IsHandled: Boolean; var Result: Boolean; EANCode_P: Code[20]; ThrowError_P: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeShowSystemMessage(var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeShowMessage(var ShowMessage: Boolean; var MessageTxt: Text)
     begin
     end;
 }
