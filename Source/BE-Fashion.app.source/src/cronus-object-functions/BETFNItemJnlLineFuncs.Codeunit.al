@@ -539,6 +539,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
     var
         ColourAssi_LT: Record "BET FN Colours Assigned";
         ItemVariant_LT: Record "Item Variant";
+        Item: Record Item;
     begin
         // beterna SKe 28.01.2020
         // Fill FN fields
@@ -557,6 +558,12 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
             if ItemJournalLine_PT."Variant Code" <> xItemJournalLine_PT."Variant Code" then
                 ItemJournalLine_PT."BET FN EAN Code" := '';
+            Item.Get(ItemJournalLine_PT."Item No.");
+            ItemJournalLine_PT."BET FN Division" := Item."BET FN Division";
+            ItemJournalLine_PT."BET FN Main Waregroup" := Item."BET FN Main Waregroup";
+            ItemJournalLine_PT."BET FN Brand" := Item."BET FN Brand";
+            ItemJournalLine_PT."BET FN VAT Bus Posting Gr Pr" := Item."VAT Bus. Posting Gr. (Price)";
+            ItemJournalLine_PT."BET FN Identification Nos Type" := Item."BET FN Identification Nos Type";
             GetEAN_FN(ItemJournalLine_PT);
         end;
     end;

@@ -23,7 +23,7 @@ report 5079370 "BET FN Item Information List"
             column(FORMAT_TODAY_0_4_; Format(Today(), 0, 4))
             {
             }
-            column(USERID; UserId())
+            column("USERID"; UserId())
             {
             }
             column(CompName_G; CompName_G)
@@ -32,7 +32,7 @@ report 5079370 "BET FN Item Information List"
             column(STRSUBSTNO__erster_Verkaufszeitraum__1__zweiter_Verkaufszeitraum__2__Period1_G_Period2_G_; StrSubstNo('erster Verkaufszeitraum %1, zweiter Verkaufszeitraum %2', Period1_G, Period2_G))
             {
             }
-            column(GETFILTERS; GetFilters())
+            column("GETFILTERS"; GetFilters())
             {
             }
             column(Item_Info_ListCaption; Item_Info_ListCaptionLbl)
@@ -1193,7 +1193,7 @@ report 5079370 "BET FN Item Information List"
                             if GBestand_G[i_G] <> 0 then
                                 Bestand_GQtyExist_G := true;
                             if WithTransit_G then begin
-                                Item3_GT.SetRange("Location Filter", '#*');
+                                Item3_GT.SetFilter("Location Filter", '#*');
                                 Item3_GT.CalcFields(Inventory);
                                 Gt_G[i_G] := Item2_GT.Inventory;
                                 if Gt_G[i_G] <> 0 then
