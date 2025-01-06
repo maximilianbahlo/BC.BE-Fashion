@@ -56,11 +56,11 @@ page 5138689 "BET FN Model List"
                 {
                     Visible = false;
                 }
-                field("Division Description"; Rec."BET FN Division Description")
+                field(Division; Rec."BET FN Division")
                 {
                     Visible = DivisionVisible;
                 }
-                field(Division; Rec."BET FN Division")
+                field("Division Description"; Rec."BET FN Division Description")
                 {
                     Visible = DivisionVisible;
                 }
@@ -75,9 +75,11 @@ page 5138689 "BET FN Model List"
                 field("Item Category Code"; Rec."Item Category Code")
                 {
                     ToolTip = 'Specifies the Item Category Code.';
+                    Visible = ItemCategoryCodeVisible;
                 }
                 field("Item Category Description"; Rec."BET FN Item Category Desc")
                 {
+                    Visible = ItemCategoryCodeVisible;
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
@@ -154,11 +156,6 @@ page 5138689 "BET FN Model List"
         }
         area(FactBoxes)
         {
-            // part(Control1901181707; "Item Picture Part")
-            // {
-            //    ApplicationArea = All;
-            //     SubPageLink = "No." = FIELD("No.");                
-            // }
             part(Control1905559407; "BET FN Model Assgd Colrs FactB")
             {
                 SubPageLink = "Item No." = field("No.");
@@ -201,13 +198,13 @@ page 5138689 "BET FN Model List"
 
                     trigger OnAction()
                     var
-                        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
-                        RecordRef_LRR: RecordRef;
+                        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                        RecordRef: RecordRef;
                     begin
-                        // [fashion-documents] ...
-                        RecordRef_LRR.GetTable(Rec);
-                        FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
-                        // ...[fashion-documents]
+                        // [fashion-documents] ...	
+                        RecordRef.GetTable(Rec);
+                        BETFNFashionDocumentMgt.EditDocuments(RecordRef);
+                        // ...[fashion-documents]	
                     end;
                 }
                 action(BETFNExtDocs)
@@ -219,13 +216,13 @@ page 5138689 "BET FN Model List"
 
                     trigger OnAction()
                     var
-                        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
-                        RecordRef_LRR: RecordRef;
+                        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                        RecordRef: RecordRef;
                     begin
-                        // [fashion-documents] ...
-                        RecordRef_LRR.GetTable(Rec);
-                        FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
-                        // ...[fashion-documents]
+                        // [fashion-documents] ...	
+                        RecordRef.GetTable(Rec);
+                        BETFNFashionDocumentMgt.EditDocuments(RecordRef);
+                        // ...[fashion-documents]	
                     end;
                 }
                 action(ProcessChainNew)
@@ -237,19 +234,19 @@ page 5138689 "BET FN Model List"
 
                     trigger OnAction()
                     var
-                        ProcessChainHeader_LT: Record "BET FN Process Chain Header";
+                        BETFNProcessChainHeader: Record "BET FN Process Chain Header";
                     begin
-                        ProcessChainHeader_LT.Reset();
-                        ProcessChainHeader_LT.SetCurrentKey("Item No.");
-                        ProcessChainHeader_LT.SetRange("Item No.", Rec."No.");
-                        if not ProcessChainHeader_LT.FindFirst() then begin
-                            ProcessChainHeader_LT.Init();
-                            ProcessChainHeader_LT."No." := '';
-                            ProcessChainHeader_LT."Item No." := Rec."No.";
-                            ProcessChainHeader_LT.Insert(true);
+                        BETFNProcessChainHeader.Reset();
+                        BETFNProcessChainHeader.SetCurrentKey("Item No.");
+                        BETFNProcessChainHeader.SetRange("Item No.", Rec."No.");
+                        if not BETFNProcessChainHeader.FindFirst() then begin
+                            BETFNProcessChainHeader.Init();
+                            BETFNProcessChainHeader."No." := '';
+                            BETFNProcessChainHeader."Item No." := Rec."No.";
+                            BETFNProcessChainHeader.Insert(true);
                         end;
                         Commit();
-                        Page.RunModal(Page::"BET FN Process Chain List", ProcessChainHeader_LT);
+                        Page.RunModal(Page::"BET FN Process Chain List", BETFNProcessChainHeader);
                     end;
                 }
                 action(ProcessChain)
@@ -361,18 +358,18 @@ page 5138689 "BET FN Model List"
 
                         trigger OnAction()
                         var
-                            AdmScale_LT: Record "BET FN Admeasurement Scale";
-                            SizeRunsAssi_LT: Record "BET FN Size Runs Assigned";
+                            BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
+                            BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
                         begin
-                            SizeRunsAssi_LT.Reset();
-                            SizeRunsAssi_LT.SetCurrentKey("Item No.");
-                            SizeRunsAssi_LT.SetRange("Item No.", Rec."No.");
-                            if not SizeRunsAssi_LT.IsEmpty() then;
+                            BETFNSizeRunsAssigned.Reset();
+                            BETFNSizeRunsAssigned.SetCurrentKey("Item No.");
+                            BETFNSizeRunsAssigned.SetRange("Item No.", Rec."No.");
+                            if not BETFNSizeRunsAssigned.IsEmpty() then;
 
-                            AdmScale_LT.Reset();
-                            AdmScale_LT.SetRange("Item No.", Rec."No.");
-                            if AdmScale_LT.IsEmpty() then
-                                AdmScale_LT.CreateAdmeasurement(Rec);
+                            BETFNAdmeasurementScale.Reset();
+                            BETFNAdmeasurementScale.SetRange("Item No.", Rec."No.");
+                            if BETFNAdmeasurementScale.IsEmpty() then
+                                BETFNAdmeasurementScale.CreateAdmeasurement(Rec);
                         end;
                     }
                     action(AdmScaleDesign)
@@ -393,9 +390,9 @@ page 5138689 "BET FN Model List"
 
                         trigger OnAction()
                         var
-                            AdmeasProdDevelopm_LT: Record "BET FN Admeas Prod Dvlpmt";
+                            BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt";
                         begin
-                            AdmeasProdDevelopm_LT.CreateAdmeasurement(Rec);
+                            BETFNAdmeasProdDvlpmt.CreateAdmeasurement(Rec);
                         end;
                     }
                     action(AdmScaleMonitoring)
@@ -417,19 +414,19 @@ page 5138689 "BET FN Model List"
 
                     trigger OnAction()
                     var
-                        CalcHead_LT: Record "BET FN Calculation Header";
+                        BETFNCalculationHeader: Record "BET FN Calculation Header";
                     begin
-                        CalcHead_LT.Reset();
-                        CalcHead_LT.SetCurrentKey("Item No.", Season);
-                        CalcHead_LT.SetRange("Item No.", Rec."No.");
-                        if not CalcHead_LT.IsEmpty() then
+                        BETFNCalculationHeader.Reset();
+                        BETFNCalculationHeader.SetCurrentKey("Item No.", Season);
+                        BETFNCalculationHeader.SetRange("Item No.", Rec."No.");
+                        if not BETFNCalculationHeader.IsEmpty() then
                             exit;
 
-                        CalcHead_LT.Reset();
-                        CalcHead_LT.Init();
-                        CalcHead_LT.Season := Rec."BET FN Season";
-                        CalcHead_LT."Item No." := Rec."No.";
-                        CalcHead_LT.Insert(true);
+                        BETFNCalculationHeader.Reset();
+                        BETFNCalculationHeader.Init();
+                        BETFNCalculationHeader.Season := Rec."BET FN Season";
+                        BETFNCalculationHeader."Item No." := Rec."No.";
+                        BETFNCalculationHeader.Insert(true);
                     end;
                 }
                 action(Calc)
@@ -466,12 +463,11 @@ page 5138689 "BET FN Model List"
 
                     trigger OnAction()
                     var
-                        AdvancedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
-                        RecordRef_LRR: RecordRef;
+                        BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
+                        RecordRef: RecordRef;
                     begin
-                        // Fashion TB
-                        RecordRef_LRR.GetTable(Rec);
-                        AdvancedTextMgt_LC.EditAdvancedText(RecordRef_LRR, true);
+                        RecordRef.GetTable(Rec);
+                        BETFNAdvancedTextMgt.EditAdvancedText(RecordRef, true);
                     end;
                 }
             }
@@ -681,7 +677,7 @@ page 5138689 "BET FN Model List"
                                       "Drop Shipment Filter" = field("Drop Shipment Filter"),
                                       "Variant Filter" = field("Variant Filter");
                     }
-                    action(Variant)
+                    action("Variant")
                     {
                         Caption = 'Variant';
                         ToolTip = 'Variant';
@@ -1208,18 +1204,18 @@ page 5138689 "BET FN Model List"
 
                     trigger OnAction()
                     var
-                        ItemVar_LT: Record "Item Variant";
-                        CreateVariantsView_LP: Page "BET FN Create Variants View";
+                        ItemVariant: Record "Item Variant";
+                        BETFNCreateVariantsView: Page "BET FN Create Variants View";
                     begin
                         if Rec."BET FN Identification Nos Type" = Rec."BET FN Identification Nos Type"::Default then begin
-                            ItemVar_LT.Reset();
-                            ItemVar_LT.SetRange(ItemVar_LT."Item No.", Rec."No.");
-                            ItemVar_LT.FilterGroup(2);
-                            Page.RunModal(Page::"Item Variants", ItemVar_LT);
+                            ItemVariant.Reset();
+                            ItemVariant.SetRange(ItemVariant."Item No.", Rec."No.");
+                            ItemVariant.FilterGroup(2);
+                            Page.RunModal(Page::"Item Variants", ItemVariant);
                         end else begin
-                            Clear(CreateVariantsView_LP);
-                            CreateVariantsView_LP.DefItem(Rec."No.");
-                            CreateVariantsView_LP.RunModal();
+                            Clear(BETFNCreateVariantsView);
+                            BETFNCreateVariantsView.DefItem(Rec."No.");
+                            BETFNCreateVariantsView.RunModal();
                         end;
                     end;
                 }
@@ -1231,13 +1227,13 @@ page 5138689 "BET FN Model List"
 
                     trigger OnAction()
                     var
-                        ItemFunctions_LC: Codeunit "BET FN Item Functions";
+                        BETFNItemFunctions: Codeunit "BET FN Item Functions";
                         ConfirmManagement: Codeunit "Confirm Management";
                         CreateEanCardQst: Label 'Create EAN Codes now?';
                     begin
                         if not ConfirmManagement.GetResponse(CreateEanCardQst, false) then
                             exit;
-                        ItemFunctions_LC.CreateEANCards_FN(Rec);
+                        BETFNItemFunctions.CreateEANCards_FN(Rec);
                     end;
                 }
                 action("Create &Lot's")
@@ -1248,11 +1244,9 @@ page 5138689 "BET FN Model List"
 
                     trigger OnAction()
                     var
-                        LotMgt_LC: Codeunit "BET FN Lot Mgt";
+                        BETFNLotMgt: Codeunit "BET FN Lot Mgt";
                     begin
-                        // BEDAV USC 24.05.16...
-                        LotMgt_LC.CreateLot(Rec);
-                        // ...BEDAV USC 24.05.16
+                        BETFNLotMgt.CreateLot(Rec);
                     end;
                 }
             }
@@ -1367,9 +1361,9 @@ page 5138689 "BET FN Model List"
         AdmScaleMonitoringVisible_G: Boolean;
 #pragma warning disable AA0137
         [Obsolete('Pending removal. Unused var', '25.1')]
-        BOMVisible_G: Boolean;
-        [Obsolete('Pending removal. Unused var', '25.1')]
         BOMNewVisible_G: Boolean;
+        [Obsolete('Pending removal. Unused var', '25.1')]
+        BOMVisible_G: Boolean;
 #pragma warning restore AA0137
         CalcNewVisible_G: Boolean;
         CalcVisible_G: Boolean;
@@ -1385,17 +1379,21 @@ page 5138689 "BET FN Model List"
         ProcessChainVisible_G: Boolean;
         PropertiesNewVisible_G: Boolean;
         PropertiesVisible_G: Boolean;
+#pragma warning disable AA0137
+        [Obsolete('Pending removal. Unused var', '25.1')]
         RoutingNewVisible_G: Boolean;
+        [Obsolete('Pending removal. Unused var', '25.1')]
         RoutingVisible_G: Boolean;
+#pragma warning restore AA0137
         DimCaption_G: array[10] of Text[30];
 
     trigger OnOpenPage()
     var
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
-        // [licensing]
         CheckLicence();
 
+        ItemCategoryCodeVisible := BETFNFashionCheckMgt.GetItemCategoryFieldVisibility(Page::"BET FN Item Category Card FN");
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Model List");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Model List");
     end;
@@ -1406,31 +1404,32 @@ page 5138689 "BET FN Model List"
     /// <returns>Return value of type Code[80].</returns>
     procedure GetSelectionFilter(): Code[80]
     var
-        Item_LT: Record Item;
+        Item: Record Item;
         More: Boolean;
         FirstItem: Code[30];
         LastItem: Code[30];
         SelectionFilter: Code[250];
         ItemCount: Integer;
     begin
-        CurrPage.SetSelectionFilter(Item_LT);
-        ItemCount := Item_LT.Count();
+        SelectionFilter := '';
+        CurrPage.SetSelectionFilter(Item);
+        ItemCount := Item.Count();
         if ItemCount > 0 then begin
-            Item_LT.Find('-');
+            Item.Find('-');
             while ItemCount > 0 do begin
                 ItemCount := ItemCount - 1;
-                Item_LT.MarkedOnly(false);
-                FirstItem := Item_LT."No.";
+                Item.MarkedOnly(false);
+                FirstItem := Item."No.";
                 LastItem := FirstItem;
                 More := (ItemCount > 0);
                 while More do
-                    if Item_LT.Next() = 0 then
+                    if Item.Next() = 0 then
                         More := false
                     else
-                        if not Item_LT.Mark() then
+                        if not Item.Mark() then
                             More := false
                         else begin
-                            LastItem := Item_LT."No.";
+                            LastItem := Item."No.";
                             ItemCount := ItemCount - 1;
                             if ItemCount = 0 then
                                 More := false;
@@ -1442,8 +1441,8 @@ page 5138689 "BET FN Model List"
                 else
                     SelectionFilter := CopyStr(SelectionFilter + FirstItem + '..' + LastItem, 1, MaxStrLen(SelectionFilter));
                 if ItemCount > 0 then begin
-                    Item_LT.MarkedOnly(true);
-                    Item_LT.Next();
+                    Item.MarkedOnly(true);
+                    Item.Next();
                 end;
             end;
         end;
@@ -1464,98 +1463,98 @@ page 5138689 "BET FN Model List"
     /// </summary>
     procedure ShowDim_FN()
     var
-        Dim_LT: Record "BET FN Fashion Dimensions";
-        FashionSetup: Record "BET FN Fashion Setup";
+        BETFNFashionDimensions: Record "BET FN Fashion Dimensions";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        FashionSetup.Reset();
-        FashionSetup.Get();
-        if FashionSetup.FDim1 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim1);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[1] := CopyStr('12,' + Dim_LT.Name + ',1', 1, MaxStrLen(DimCaption_G[1]))
+        BETFNFashionSetup.Reset();
+        BETFNFashionSetup.Get();
+        if BETFNFashionSetup.FDim1 <> '' then begin
+            BETFNFashionDimensions.Get(BETFNFashionSetup.FDim1);
+            if BETFNFashionDimensions.Name <> '' then
+                DimCaption_G[1] := CopyStr('12,' + BETFNFashionDimensions.Name + ',1', 1, MaxStrLen(DimCaption_G[1]))
             else
-                DimCaption_G[1] := '12,' + FashionSetup.FDim1 + ',1'
+                DimCaption_G[1] := '12,' + BETFNFashionSetup.FDim1 + ',1'
         end else
             DimCaption_G[1] := '12,' + 'Dimension 1' + ',1';
 
-        if FashionSetup.FDim2 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim2);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[2] := CopyStr('12,' + Dim_LT.Name + ',1', 1, MaxStrLen(DimCaption_G[2]))
+        if BETFNFashionSetup.FDim2 <> '' then begin
+            BETFNFashionDimensions.Get(BETFNFashionSetup.FDim2);
+            if BETFNFashionDimensions.Name <> '' then
+                DimCaption_G[2] := CopyStr('12,' + BETFNFashionDimensions.Name + ',1', 1, MaxStrLen(DimCaption_G[2]))
             else
-                DimCaption_G[2] := '12,' + FashionSetup.FDim2 + ',1'
+                DimCaption_G[2] := '12,' + BETFNFashionSetup.FDim2 + ',1'
         end else
             DimCaption_G[2] := '12,' + 'Dimension 2' + ',1';
 
-        if FashionSetup.FDim3 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim3);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[3] := CopyStr('12,' + Dim_LT.Name + ',1', 1, MaxStrLen(DimCaption_G[3]))
+        if BETFNFashionSetup.FDim3 <> '' then begin
+            BETFNFashionDimensions.Get(BETFNFashionSetup.FDim3);
+            if BETFNFashionDimensions.Name <> '' then
+                DimCaption_G[3] := CopyStr('12,' + BETFNFashionDimensions.Name + ',1', 1, MaxStrLen(DimCaption_G[3]))
             else
-                DimCaption_G[3] := '12,' + FashionSetup.FDim3 + ',1'
+                DimCaption_G[3] := '12,' + BETFNFashionSetup.FDim3 + ',1'
         end else
             DimCaption_G[3] := '12,' + 'Dimension 3' + ',1';
 
-        if FashionSetup.FDim4 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim4);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[4] := CopyStr('12,' + Dim_LT.Name + ',1', 1, MaxStrLen(DimCaption_G[4]))
+        if BETFNFashionSetup.FDim4 <> '' then begin
+            BETFNFashionDimensions.Get(BETFNFashionSetup.FDim4);
+            if BETFNFashionDimensions.Name <> '' then
+                DimCaption_G[4] := CopyStr('12,' + BETFNFashionDimensions.Name + ',1', 1, MaxStrLen(DimCaption_G[4]))
             else
-                DimCaption_G[4] := '12,' + FashionSetup.FDim4 + ',1'
+                DimCaption_G[4] := '12,' + BETFNFashionSetup.FDim4 + ',1'
         end else
             DimCaption_G[4] := '12,' + 'Dimension 4' + ',1';
 
-        if FashionSetup.FDim5 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim5);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[5] := CopyStr('12,' + Dim_LT.Name + ',1', 1, MaxStrLen(DimCaption_G[5]))
+        if BETFNFashionSetup.FDim5 <> '' then begin
+            BETFNFashionDimensions.Get(BETFNFashionSetup.FDim5);
+            if BETFNFashionDimensions.Name <> '' then
+                DimCaption_G[5] := CopyStr('12,' + BETFNFashionDimensions.Name + ',1', 1, MaxStrLen(DimCaption_G[5]))
             else
-                DimCaption_G[5] := '12,' + FashionSetup.FDim5 + ',1'
+                DimCaption_G[5] := '12,' + BETFNFashionSetup.FDim5 + ',1'
         end else
             DimCaption_G[5] := '12,' + 'Dimension 5' + ',1';
 
-        if FashionSetup.FDim6 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim6);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[6] := CopyStr('12,' + Dim_LT.Name + ',1', 1, MaxStrLen(DimCaption_G[6]))
+        if BETFNFashionSetup.FDim6 <> '' then begin
+            BETFNFashionDimensions.Get(BETFNFashionSetup.FDim6);
+            if BETFNFashionDimensions.Name <> '' then
+                DimCaption_G[6] := CopyStr('12,' + BETFNFashionDimensions.Name + ',1', 1, MaxStrLen(DimCaption_G[6]))
             else
-                DimCaption_G[6] := '12,' + FashionSetup.FDim6 + ',1'
+                DimCaption_G[6] := '12,' + BETFNFashionSetup.FDim6 + ',1'
         end else
             DimCaption_G[6] := '12,' + 'Dimension 6' + ',1';
 
-        if FashionSetup.FDim7 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim7);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[7] := CopyStr('12,' + Dim_LT.Name + ',1', 1, MaxStrLen(DimCaption_G[7]))
+        if BETFNFashionSetup.FDim7 <> '' then begin
+            BETFNFashionDimensions.Get(BETFNFashionSetup.FDim7);
+            if BETFNFashionDimensions.Name <> '' then
+                DimCaption_G[7] := CopyStr('12,' + BETFNFashionDimensions.Name + ',1', 1, MaxStrLen(DimCaption_G[7]))
             else
-                DimCaption_G[7] := '12,' + FashionSetup.FDim7 + ',1'
+                DimCaption_G[7] := '12,' + BETFNFashionSetup.FDim7 + ',1'
         end else
             DimCaption_G[7] := '12,' + 'Dimension 7' + ',1';
 
-        if FashionSetup.FDim8 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim8);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[8] := CopyStr('12,' + Dim_LT.Name + ',1', 1, MaxStrLen(DimCaption_G[8]))
+        if BETFNFashionSetup.FDim8 <> '' then begin
+            BETFNFashionDimensions.Get(BETFNFashionSetup.FDim8);
+            if BETFNFashionDimensions.Name <> '' then
+                DimCaption_G[8] := CopyStr('12,' + BETFNFashionDimensions.Name + ',1', 1, MaxStrLen(DimCaption_G[8]))
             else
-                DimCaption_G[8] := '12,' + FashionSetup.FDim8 + ',1'
+                DimCaption_G[8] := '12,' + BETFNFashionSetup.FDim8 + ',1'
         end else
             DimCaption_G[8] := '12,' + 'Dimension 8' + ',1';
 
-        if FashionSetup.FDim9 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim9);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[9] := CopyStr('12,' + Dim_LT.Name + ',1', 1, MaxStrLen(DimCaption_G[9]))
+        if BETFNFashionSetup.FDim9 <> '' then begin
+            BETFNFashionDimensions.Get(BETFNFashionSetup.FDim9);
+            if BETFNFashionDimensions.Name <> '' then
+                DimCaption_G[9] := CopyStr('12,' + BETFNFashionDimensions.Name + ',1', 1, MaxStrLen(DimCaption_G[9]))
             else
-                DimCaption_G[9] := '12,' + FashionSetup.FDim9 + ',1'
+                DimCaption_G[9] := '12,' + BETFNFashionSetup.FDim9 + ',1'
         end else
             DimCaption_G[9] := '12,' + 'Dimension 9' + ',1';
 
-        if FashionSetup.FDim10 <> '' then begin
-            Dim_LT.Get(FashionSetup.FDim10);
-            if Dim_LT.Name <> '' then
-                DimCaption_G[10] := CopyStr('12,' + Dim_LT.Name + ',1', 1, MaxStrLen(DimCaption_G[10]))
+        if BETFNFashionSetup.FDim10 <> '' then begin
+            BETFNFashionDimensions.Get(BETFNFashionSetup.FDim10);
+            if BETFNFashionDimensions.Name <> '' then
+                DimCaption_G[10] := CopyStr('12,' + BETFNFashionDimensions.Name + ',1', 1, MaxStrLen(DimCaption_G[10]))
             else
-                DimCaption_G[10] := '12,' + FashionSetup.FDim10 + ',1'
+                DimCaption_G[10] := '12,' + BETFNFashionSetup.FDim10 + ',1'
         end else
             DimCaption_G[10] := '12,' + 'Dimension 10' + ',1';
     end;
@@ -1563,31 +1562,31 @@ page 5138689 "BET FN Model List"
     /// <summary>
     /// FashionGetSelectionFilter.
     /// </summary>
-    /// <param name="Item_PT">VAR Record Item.</param>
-    procedure FashionGetSelectionFilter(var Item_PT: Record Item)
+    /// <param name="Item">VAR Record Item.</param>
+    procedure FashionGetSelectionFilter(var Item: Record Item)
     begin
-        CurrPage.SetSelectionFilter(Item_PT);
+        CurrPage.SetSelectionFilter(Item);
     end;
 
     /// <summary>
     /// SetActionsVisible.
     /// </summary>
-    /// <param name="Item_PT">Record Item.</param>
-    procedure SetActionsVisible(Item_PT: Record Item)
+    /// <param name="Item">Record Item.</param>
+    procedure SetActionsVisible(Item: Record Item)
     var
-        AdmeasProdDevelopm_LT: Record "BET FN Admeas Prod Dvlpmt";
-        AdmeasurementScale_LT: Record "BET FN Admeasurement Scale";
-        CalcHead_LT: Record "BET FN Calculation Header";
-        ColourPosition_LT: Record "BET FN Colour Position";
-        ColourPositionMatrix_LT: Record "BET FN Colour Position Matrix";
-        ModelProperty_LT: Record "BET FN Model Property";
-        ProcessChainHeader_LT: Record "BET FN Process Chain Header";
-        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
-        RecRef_LRR: RecordRef;
+        BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt";
+        BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
+        BETFNCalculationHeader: Record "BET FN Calculation Header";
+        BETFNColourPosition: Record "BET FN Colour Position";
+        BETFNColourPositionMatrix: Record "BET FN Colour Position Matrix";
+        BETFNModelProperty: Record "BET FN Model Property";
+        BETFNProcessChainHeader: Record "BET FN Process Chain Header";
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+        RecordRef: RecordRef;
     begin
         // [fashion-documents]...
-        RecRef_LRR.GetTable(Rec);
-        if FashionDocumentMgt_LC.HasDocument(RecRef_LRR) then begin
+        RecordRef.GetTable(Rec);
+        if BETFNFashionDocumentMgt.HasDocument(RecordRef) then begin
             ExtDocsNewVisible_G := false;
             ExtDocsVisible_G := true;
         end else begin
@@ -1596,11 +1595,10 @@ page 5138689 "BET FN Model List"
         end;
         // ..[fashion-documents]
 
-        // Lieferkette
-        ProcessChainHeader_LT.Reset();
-        ProcessChainHeader_LT.SetCurrentKey("Item No.");
-        ProcessChainHeader_LT.SetRange("Item No.", Rec."No.");
-        if ProcessChainHeader_LT.IsEmpty() then begin
+        BETFNProcessChainHeader.Reset();
+        BETFNProcessChainHeader.SetCurrentKey("Item No.");
+        BETFNProcessChainHeader.SetRange("Item No.", Rec."No.");
+        if BETFNProcessChainHeader.IsEmpty() then begin
             ProcessChainNewVisible_G := true;
             ProcessChainVisible_G := false;
         end else begin
@@ -1608,12 +1606,10 @@ page 5138689 "BET FN Model List"
             ProcessChainVisible_G := true;
         end;
 
-
-        // Eigenschaften
-        ModelProperty_LT.Reset();
-        ModelProperty_LT.SetCurrentKey("Item No.", "Line No.");
-        ModelProperty_LT.SetRange("Item No.", Item_PT."No.");
-        if ModelProperty_LT.IsEmpty() then begin
+        BETFNModelProperty.Reset();
+        BETFNModelProperty.SetCurrentKey("Item No.", "Line No.");
+        BETFNModelProperty.SetRange("Item No.", Item."No.");
+        if BETFNModelProperty.IsEmpty() then begin
             PropertiesNewVisible_G := true;
             PropertiesVisible_G := false;
         end else begin
@@ -1621,8 +1617,7 @@ page 5138689 "BET FN Model List"
             PropertiesVisible_G := true;
         end;
 
-        // Material
-        if Item_PT."BET FN Main Material" = '' then begin
+        if Item."BET FN Main Material" = '' then begin
             MaterialNewVisible_G := true;
             MaterialVisible_G := false;
         end else begin
@@ -1630,11 +1625,10 @@ page 5138689 "BET FN Model List"
             MaterialVisible_G := true;
         end;
 
-        // Farbpositionen
-        ColourPosition_LT.Reset();
-        ColourPosition_LT.SetCurrentKey("Item No.", "Colour Position");
-        ColourPosition_LT.SetRange("Item No.", Item_PT."No.");
-        if ColourPosition_LT.IsEmpty() then begin
+        BETFNColourPosition.Reset();
+        BETFNColourPosition.SetCurrentKey("Item No.", "Colour Position");
+        BETFNColourPosition.SetRange("Item No.", Item."No.");
+        if BETFNColourPosition.IsEmpty() then begin
             ColourPosNewVisible_G := true;
             ColourPosVisible_G := false;
         end else begin
@@ -1642,11 +1636,10 @@ page 5138689 "BET FN Model List"
             ColourPosVisible_G := true;
         end;
 
-        // Farbmatrix
-        ColourPositionMatrix_LT.Reset();
-        ColourPositionMatrix_LT.SetCurrentKey("Item No.", Colour, "Line No.");
-        ColourPositionMatrix_LT.SetRange("Item No.", Item_PT."No.");
-        if ColourPositionMatrix_LT.IsEmpty() then begin
+        BETFNColourPositionMatrix.Reset();
+        BETFNColourPositionMatrix.SetCurrentKey("Item No.", Colour, "Line No.");
+        BETFNColourPositionMatrix.SetRange("Item No.", Item."No.");
+        if BETFNColourPositionMatrix.IsEmpty() then begin
             ColourMatrixNewVisible_G := true;
             ColourMatrixVisible_G := false;
         end else begin
@@ -1654,10 +1647,9 @@ page 5138689 "BET FN Model List"
             ColourMatrixVisible_G := true;
         end;
 
-        // Entwurf Maßtabelle
-        AdmeasurementScale_LT.Reset();
-        AdmeasurementScale_LT.SetRange("Item No.", Item_PT."No.");
-        if AdmeasurementScale_LT.IsEmpty() then begin
+        BETFNAdmeasurementScale.Reset();
+        BETFNAdmeasurementScale.SetRange("Item No.", Item."No.");
+        if BETFNAdmeasurementScale.IsEmpty() then begin
             AdmScaleDesignNewVisible_G := true;
             AdmScaleDesignVisible_G := false;
         end else begin
@@ -1665,10 +1657,9 @@ page 5138689 "BET FN Model List"
             AdmScaleDesignVisible_G := true;
         end;
 
-        // Produktüberwachung Maßtabelle
-        AdmeasProdDevelopm_LT.Reset();
-        AdmeasProdDevelopm_LT.SetRange("Item No.", Item_PT."No.");
-        if AdmeasProdDevelopm_LT.IsEmpty() then begin
+        BETFNAdmeasProdDvlpmt.Reset();
+        BETFNAdmeasProdDvlpmt.SetRange("Item No.", Item."No.");
+        if BETFNAdmeasProdDvlpmt.IsEmpty() then begin
             AdmScaleMonitoringNewVisible_G := true;
             AdmScaleMonitoringVisible_G := false;
         end else begin
@@ -1676,10 +1667,9 @@ page 5138689 "BET FN Model List"
             AdmScaleMonitoringVisible_G := true;
         end;
 
-        // Kalkulation
-        CalcHead_LT.Reset();
-        CalcHead_LT.SetRange("Item No.", Item_PT."No.");
-        if CalcHead_LT.IsEmpty() then begin
+        BETFNCalculationHeader.Reset();
+        BETFNCalculationHeader.SetRange("Item No.", Item."No.");
+        if BETFNCalculationHeader.IsEmpty() then begin
             CalcNewVisible_G := true;
             CalcVisible_G := false;
         end else begin
@@ -1695,12 +1685,12 @@ page 5138689 "BET FN Model List"
     var
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
     begin
-        // [licensing]
         BETFNLicenseCheckMgt.CheckLicense();
     end;
 
     var
         DivisionVisible: Boolean;
         MainWaregroupVisible: Boolean;
+        ItemCategoryCodeVisible: Boolean;
 }
 

@@ -4,12 +4,6 @@
 /// </summary>
 page 5407520 "BET FN Item Search"
 {
-    // USC 17.07.2014
-    // USC 15.10.2015 - Anpassungen an neues Farbdatenmodell.
-    // CLI 17.12.2015 - OnLookUp-Trigger angepasst.
-    // KWE 22.07.2019 - Action5079248() Aufruf angepasst.
-    // SKe 30.08.2021 - #15345 refactoring to cronus sales order list.
-
     ApplicationArea = All;
     Caption = 'Item Search';
     DataCaptionExpression = ItemSearchLbl;
@@ -39,11 +33,11 @@ page 5407520 "BET FN Item Search"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            ItemList_LP: Page "Item List";
+                            ItemList: Page "Item List";
                         begin
-                            ItemList_LP.LookupMode(true);
-                            if ItemList_LP.RunModal() = Action::LookupOK then begin
-                                Text := ItemList_LP.GetSelectionFilter();
+                            ItemList.LookupMode(true);
+                            if ItemList.RunModal() = Action::LookupOK then begin
+                                Text := ItemList.GetSelectionFilter();
                                 exit(true);
                             end;
                         end;
@@ -56,14 +50,15 @@ page 5407520 "BET FN Item Search"
                     {
                         Caption = 'Item Category Filter';
                         Importance = Promoted;
+                        Visible = ItemCategoryCodeVisible;
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            ItemCategories_LP: Page "Item Categories";
+                            ItemCategories: Page "Item Categories";
                         begin
-                            ItemCategories_LP.LookupMode(true);
-                            if ItemCategories_LP.RunModal() = Action::LookupOK then begin
-                                Text := ItemCategories_LP.GetSelectionFilter();
+                            ItemCategories.LookupMode(true);
+                            if ItemCategories.RunModal() = Action::LookupOK then begin
+                                Text := ItemCategories.GetSelectionFilter();
                                 exit(true);
                             end;
                         end;
@@ -75,11 +70,11 @@ page 5407520 "BET FN Item Search"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            MainWaregroup_LP: Page "BET FN Main Waregroup";
+                            BETFNMainWaregroup: Page "BET FN Main Waregroup";
                         begin
-                            MainWaregroup_LP.LookupMode(true);
-                            if MainWaregroup_LP.RunModal() = Action::LookupOK then begin
-                                Text := MainWaregroup_LP.GetSelectionFilter();
+                            BETFNMainWaregroup.LookupMode(true);
+                            if BETFNMainWaregroup.RunModal() = Action::LookupOK then begin
+                                Text := BETFNMainWaregroup.GetSelectionFilter();
                                 exit(true);
                             end;
                         end;
@@ -90,11 +85,11 @@ page 5407520 "BET FN Item Search"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            BrandsList_LP: Page "BET FN Brands List";
+                            BETFNBrandsList: Page "BET FN Brands List";
                         begin
-                            BrandsList_LP.LookupMode(true);
-                            if BrandsList_LP.RunModal() = Action::LookupOK then begin
-                                Text := BrandsList_LP.GetSelectionFilter();
+                            BETFNBrandsList.LookupMode(true);
+                            if BETFNBrandsList.RunModal() = Action::LookupOK then begin
+                                Text := BETFNBrandsList.GetSelectionFilter();
                                 exit(true);
                             end;
                         end;
@@ -105,11 +100,11 @@ page 5407520 "BET FN Item Search"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            VendorList_LP: Page "Vendor List";
+                            VendorList: Page "Vendor List";
                         begin
-                            VendorList_LP.LookupMode(true);
-                            if VendorList_LP.RunModal() = Action::LookupOK then begin
-                                Text := VendorList_LP.GetSelectionFilter();
+                            VendorList.LookupMode(true);
+                            if VendorList.RunModal() = Action::LookupOK then begin
+                                Text := VendorList.GetSelectionFilter();
                                 exit(true);
                             end;
                         end;
@@ -135,21 +130,21 @@ page 5407520 "BET FN Item Search"
 
                         trigger OnAssistEdit()
                         var
-                            CustomerSearch_LP: Page "BET FN Customer Search";
+                            BETFNCustomerSearch: Page "BET FN Customer Search";
                         begin
-                            CustomerSearch_LP.LookupMode(true);
-                            if CustomerSearch_LP.RunModal() = Action::LookupOK then
-                                ItemSearch_GT."Customer No. Filter" := CustomerSearch_LP.GetSelectedCustomerNo();
+                            BETFNCustomerSearch.LookupMode(true);
+                            if BETFNCustomerSearch.RunModal() = Action::LookupOK then
+                                ItemSearch_GT."Customer No. Filter" := BETFNCustomerSearch.GetSelectedCustomerNo();
                             CurrPage.Update(false);
                         end;
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            CustomerList_LP: Page "Customer List";
+                            CustomerList: Page "Customer List";
                         begin
-                            CustomerList_LP.LookupMode(true);
-                            if CustomerList_LP.RunModal() = Action::LookupOK then begin
-                                Text := CustomerList_LP.GetSelectionFilter();
+                            CustomerList.LookupMode(true);
+                            if CustomerList.RunModal() = Action::LookupOK then begin
+                                Text := CustomerList.GetSelectionFilter();
                                 exit(true);
                             end;
                         end;
@@ -199,12 +194,11 @@ page 5407520 "BET FN Item Search"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            Colours_LP: Page "BET FN Colours";
+                            BETFNColours: Page "BET FN Colours";
                         begin
-                            // BEDAV USC 15.10.15 lokale Page geändert
-                            Colours_LP.LookupMode(true);
-                            if Colours_LP.RunModal() = Action::LookupOK then begin
-                                Text := Colours_LP.GetSelectionFilter();
+                            BETFNColours.LookupMode(true);
+                            if BETFNColours.RunModal() = Action::LookupOK then begin
+                                Text := BETFNColours.GetSelectionFilter();
                                 exit(true);
                             end;
                         end;
@@ -215,11 +209,11 @@ page 5407520 "BET FN Item Search"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            SizeRunList_LP: Page "BET FN Size Run List";
+                            BETFNSizeRunList: Page "BET FN Size Run List";
                         begin
-                            SizeRunList_LP.LookupMode(true);
-                            if SizeRunList_LP.RunModal() = Action::LookupOK then begin
-                                Text := SizeRunList_LP.GetSelectionFilter();
+                            BETFNSizeRunList.LookupMode(true);
+                            if BETFNSizeRunList.RunModal() = Action::LookupOK then begin
+                                Text := BETFNSizeRunList.GetSelectionFilter();
                                 exit(true);
                             end;
                         end;
@@ -230,11 +224,11 @@ page 5407520 "BET FN Item Search"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            SizeList_LP: Page "BET FN Size List";
+                            BETFNSizeList: Page "BET FN Size List";
                         begin
-                            SizeList_LP.LookupMode(true);
-                            if SizeList_LP.RunModal() = Action::LookupOK then begin
-                                Text := SizeList_LP.GetSelectionFilter();
+                            BETFNSizeList.LookupMode(true);
+                            if BETFNSizeList.RunModal() = Action::LookupOK then begin
+                                Text := BETFNSizeList.GetSelectionFilter();
                                 exit(true);
                             end;
                         end;
@@ -245,11 +239,11 @@ page 5407520 "BET FN Item Search"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            LocationList_LP: Page "Location List";
+                            LocationList: Page "Location List";
                         begin
-                            LocationList_LP.LookupMode(true);
-                            if LocationList_LP.RunModal() = Action::LookupOK then begin
-                                Text := LocationList_LP.GetSelectionFilter();
+                            LocationList.LookupMode(true);
+                            if LocationList.RunModal() = Action::LookupOK then begin
+                                Text := LocationList.GetSelectionFilter();
                                 exit(true);
                             end;
                         end;
@@ -259,27 +253,27 @@ page 5407520 "BET FN Item Search"
                         ToolTip = 'Specifies if only items with inventory will be shown.';
                         Caption = 'Only With Stock';
                     }
-                    field("Calc. Inventory"; CalcInventory_G)
+                    field("Calc. Inventory"; CalcInventoryGlobal)
                     {
                         ToolTip = 'Specifies if the inventory will be calculated.';
                         Caption = 'Calculate Stock';
 
                         trigger OnValidate()
                         begin
-                            CurrPage.Variant_Ctrl.Page.SetCalcInventory(CalcInventory_G);
-                            CurrPage.EAN_Ctrl.Page.SetCalcInv(CalcInventory_G);
+                            CurrPage.Variant_Ctrl.Page.SetCalcInventory(CalcInventoryGlobal);
+                            CurrPage.EAN_Ctrl.Page.SetCalcInv(CalcInventoryGlobal);
                         end;
                     }
-                    field("<CalcAvailability_G>"; CalcAvailability_G)
+                    field("<CalcAvailability_G>"; CalcAvailabilityGlobal)
                     {
                         ToolTip = 'Specifies if the availability will be calculated.';
-                        Caption = 'Calc Availability';
+                        Caption = 'Calc. Availability';
                         Visible = false;
 
                         trigger OnValidate()
                         begin
-                            CurrPage.Variant_Ctrl.Page.SetCalcAvail(CalcAvailability_G);
-                            CurrPage.EAN_Ctrl.Page.SetCalcAvail(CalcAvailability_G);
+                            CurrPage.Variant_Ctrl.Page.SetCalcAvail(CalcAvailabilityGlobal);
+                            CurrPage.EAN_Ctrl.Page.SetCalcAvail(CalcAvailabilityGlobal);
                         end;
                     }
                 }
@@ -314,6 +308,7 @@ page 5407520 "BET FN Item Search"
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
+                    Visible = ItemCategoryCodeVisible;
                 }
                 field("Item Category Description"; Rec."Item Category Description")
                 {
@@ -338,14 +333,14 @@ page 5407520 "BET FN Item Search"
                     Caption = 'Find What';
                     OptionCaption = 'Whole Field,Beginning of Field,Any Part of Field';
                 }
-                field("Respect Tall Small"; RespectTallSmall_G)
+                field("Respect Tall Small"; RespectTallSmall)
                 {
                     ToolTip = 'Specifies if the search is case-sensitive.';
                     Caption = 'Match Case';
 
                     trigger OnValidate()
                     begin
-                        if RespectTallSmall_G then
+                        if RespectTallSmall then
                             ParaTallSmall_G := ''
                         else
                             ParaTallSmall_G := '@';
@@ -396,11 +391,11 @@ page 5407520 "BET FN Item Search"
 
                 trigger OnAction()
                 var
-                    Item_LT: Record Item;
-                    ItemFunctions_LC: Codeunit "BET FN Item Functions";
+                    Item: Record Item;
+                    BETFNItemFunctions: Codeunit "BET FN Item Functions";
                 begin
-                    if Item_LT.Get(Rec."Item No.") then
-                        ItemFunctions_LC.OpenItemDetailsPage(Item_LT);
+                    if Item.Get(Rec."Item No.") then
+                        BETFNItemFunctions.OpenItemDetailsPage(Item);
                 end;
             }
             action("Items b&y colours and sizes")
@@ -411,18 +406,18 @@ page 5407520 "BET FN Item Search"
 
                 trigger OnAction()
                 var
-                    InventoryMatrix_LP: Page "BET FN Inventory Matrix";
+                    BETFNInventoryMatrix: Page "BET FN Inventory Matrix";
                 begin
-                    Clear(InventoryMatrix_LP);
-                    InventoryMatrix_LP.SetItemFilter(Rec."Item No.");
-                    InventoryMatrix_LP.SetSkipSales(true);
-                    InventoryMatrix_LP.SetSkipPurchases(true);
-                    InventoryMatrix_LP.SetOnlyItemWithInv(true);
+                    Clear(BETFNInventoryMatrix);
+                    BETFNInventoryMatrix.SetItemFilter(Rec."Item No.");
+                    BETFNInventoryMatrix.SetSkipSales(true);
+                    BETFNInventoryMatrix.SetSkipPurchases(true);
+                    BETFNInventoryMatrix.SetOnlyItemWithInv(true);
                     if Rec.GetFilter("Colour Filter") <> '' then
-                        InventoryMatrix_LP.SetColourFilter(CopyStr(Rec.GetFilter("Colour Filter"), 1, 250));
+                        BETFNInventoryMatrix.SetColourFilter(CopyStr(Rec.GetFilter("Colour Filter"), 1, 250));
                     if Rec.GetFilter("Size Run Filter") <> '' then
-                        InventoryMatrix_LP.SetSizeRunFilter(CopyStr(Rec.GetFilter("Size Run Filter"), 1, 250));
-                    InventoryMatrix_LP.RunModal();
+                        BETFNInventoryMatrix.SetSizeRunFilter(CopyStr(Rec.GetFilter("Size Run Filter"), 1, 250));
+                    BETFNInventoryMatrix.RunModal();
                 end;
             }
             action(Availabilitymatrix)
@@ -433,15 +428,15 @@ page 5407520 "BET FN Item Search"
 
                 trigger OnAction()
                 var
-                    AvailabilityMatrix_LP: Page "BET FN Item Availability Mtx";
+                    BETFNItemAvailabilityMtx: Page "BET FN Item Availability Mtx";
                 begin
-                    Clear(AvailabilityMatrix_LP);
-                    AvailabilityMatrix_LP.SetItemNoFilter(Rec."Item No.");
+                    Clear(BETFNItemAvailabilityMtx);
+                    BETFNItemAvailabilityMtx.SetItemNoFilter(Rec."Item No.");
                     if Rec.GetFilter("Colour Filter") <> '' then
-                        AvailabilityMatrix_LP.SetColourFilter(CopyStr(Rec.GetFilter("Colour Filter"), 1, 35));
+                        BETFNItemAvailabilityMtx.SetColourFilter(CopyStr(Rec.GetFilter("Colour Filter"), 1, 35));
                     if Rec.GetFilter("Size Run Filter") <> '' then
-                        AvailabilityMatrix_LP.SetSizeRunFilter(CopyStr(Rec.GetFilter("Size Run Filter"), 1, 10));
-                    AvailabilityMatrix_LP.Run();
+                        BETFNItemAvailabilityMtx.SetSizeRunFilter(CopyStr(Rec.GetFilter("Size Run Filter"), 1, 10));
+                    BETFNItemAvailabilityMtx.Run();
                 end;
             }
             action(Customer)
@@ -452,10 +447,10 @@ page 5407520 "BET FN Item Search"
 
                 trigger OnAction()
                 var
-                    RelatedCustomers_LP: Page "BET FN Related Customers";
+                    BETFNRelatedCustomers: Page "BET FN Related Customers";
                 begin
-                    RelatedCustomers_LP.CallTempTableCreation(Rec);
-                    RelatedCustomers_LP.RunModal();
+                    BETFNRelatedCustomers.CallTempTableCreation(Rec);
+                    BETFNRelatedCustomers.RunModal();
                 end;
             }
             action("Sales Orders")
@@ -466,10 +461,10 @@ page 5407520 "BET FN Item Search"
 
                 trigger OnAction()
                 var
-                    RelatedSalesOrders_LP: Page "BET FN Related Sales Orders";
+                    BETFNRelatedSalesOrders: Page "BET FN Related Sales Orders";
                 begin
-                    RelatedSalesOrders_LP.CallTempTableCreationFromItem(Rec);
-                    RelatedSalesOrders_LP.RunModal();
+                    BETFNRelatedSalesOrders.CallTempTableCreationFromItem(Rec);
+                    BETFNRelatedSalesOrders.RunModal();
                 end;
             }
         }
@@ -549,6 +544,7 @@ page 5407520 "BET FN Item Search"
         ParaTallSmall_G := '@';
         SearchOption_G := 2;
 
+        ItemCategoryCodeVisible := BETFNFashionCheckMgt.GetItemCategoryFieldVisibility(Page::"BET FN Item Search");
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Item Search");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Item Search");
     end;
@@ -563,13 +559,12 @@ page 5407520 "BET FN Item Search"
 
     var
         BETFNItemSearchMgt: Codeunit "BET FN Item Search Mgt.";
-        CalcAvailability_G: Boolean;
-        CalcInventory_G: Boolean;
+        CalcAvailabilityGlobal: Boolean;
+        CalcInventoryGlobal: Boolean;
         DivisionVisible: Boolean;
         MainWaregroupVisible: Boolean;
-
-        RespectTallSmall_G: Boolean;
-
+        ItemCategoryCodeVisible: Boolean;
+        RespectTallSmall: Boolean;
         ItemSearchLbl: Label 'Item Search';
 
 
@@ -593,15 +588,15 @@ page 5407520 "BET FN Item Search"
         SetFlowFilters(Rec.FieldNo("Sales Order No. Filter"), ItemSearch_GT."Sales Order No. Filter");
     end;
 
-    local procedure SetFlowFilters(FieldNo_P: Integer; FilterText_P: Text)
+    local procedure SetFlowFilters(FieldNo: Integer; FilterText: Text)
     var
-        RecRef_LRR: RecordRef;
-        FieldRef_LFR: FieldRef;
+        RecordRef: RecordRef;
+        FieldRef: FieldRef;
     begin
-        RecRef_LRR.GetTable(Rec);
-        FieldRef_LFR := RecRef_LRR.Field(FieldNo_P);
-        FieldRef_LFR.SetFilter(FilterText_P);
-        RecRef_LRR.SetTable(Rec);
+        RecordRef.GetTable(Rec);
+        FieldRef := RecordRef.Field(FieldNo);
+        FieldRef.SetFilter(FilterText);
+        RecordRef.SetTable(Rec);
     end;
 
     local procedure ReleaseFilters()
@@ -628,55 +623,55 @@ page 5407520 "BET FN Item Search"
     /// <summary>
     /// SetItemFilter.
     /// </summary>
-    /// <param name="ItemFilter_P">Text[1024].</param>
-    procedure SetItemFilter(ItemFilter_P: Text[1024])
+    /// <param name="ItemFilter">Text[1024].</param>
+    procedure SetItemFilter(ItemFilter: Text[1024])
     begin
-        ItemSearch_GT."Item No. Filter" := CopyStr(ItemFilter_P, 1, MaxStrLen(ItemSearch_GT."Item No. Filter"));
+        ItemSearch_GT."Item No. Filter" := CopyStr(ItemFilter, 1, MaxStrLen(ItemSearch_GT."Item No. Filter"));
     end;
 
     /// <summary>
     /// SetColourFilter.
     /// </summary>
-    /// <param name="ColourFilter_P">Text[1024].</param>
-    procedure SetColourFilter(ColourFilter_P: Text[1024])
+    /// <param name="ColourFilter">Text[1024].</param>
+    procedure SetColourFilter(ColourFilter: Text[1024])
     begin
-        ItemSearch_GT."Colour Filter" := CopyStr(ColourFilter_P, 1, MaxStrLen(ItemSearch_GT."Colour Filter"));
+        ItemSearch_GT."Colour Filter" := CopyStr(ColourFilter, 1, MaxStrLen(ItemSearch_GT."Colour Filter"));
     end;
 
     /// <summary>
     /// SetCustFilter.
     /// </summary>
-    /// <param name="CustFilter_P">Text[1024].</param>
-    procedure SetCustFilter(CustFilter_P: Text[1024])
+    /// <param name="CustFilter">Text[1024].</param>
+    procedure SetCustFilter(CustFilter: Text[1024])
     begin
-        ItemSearch_GT."Customer No. Filter" := CopyStr(CustFilter_P, 1, MaxStrLen(ItemSearch_GT."Customer No. Filter"));
+        ItemSearch_GT."Customer No. Filter" := CopyStr(CustFilter, 1, MaxStrLen(ItemSearch_GT."Customer No. Filter"));
     end;
 
     /// <summary>
     /// SetVendFilter.
     /// </summary>
-    /// <param name="VendFilter_P">Text[1024].</param>
-    procedure SetVendFilter(VendFilter_P: Text[1024])
+    /// <param name="VendFilter">Text[1024].</param>
+    procedure SetVendFilter(VendFilter: Text[1024])
     begin
-        ItemSearch_GT."Vendor No. Filter" := CopyStr(VendFilter_P, 1, MaxStrLen(ItemSearch_GT."Vendor No. Filter"));
+        ItemSearch_GT."Vendor No. Filter" := CopyStr(VendFilter, 1, MaxStrLen(ItemSearch_GT."Vendor No. Filter"));
     end;
 
     /// <summary>
     /// SetThemeFilter.
     /// </summary>
-    /// <param name="ThemeFilter_P">Text[1024].</param>
-    procedure SetThemeFilter(ThemeFilter_P: Text[1024])
+    /// <param name="ThemeFilter">Text[1024].</param>
+    procedure SetThemeFilter(ThemeFilter: Text[1024])
     begin
-        ItemSearch_GT."Main Collection Filter" := CopyStr(ThemeFilter_P, 1, MaxStrLen(ItemSearch_GT."Main Collection Filter"));
+        ItemSearch_GT."Main Collection Filter" := CopyStr(ThemeFilter, 1, MaxStrLen(ItemSearch_GT."Main Collection Filter"));
     end;
 
     /// <summary>
     /// SetOnlyWithInventory.
     /// </summary>
-    /// <param name="OnlyWithInventory_P">Boolean.</param>
-    procedure SetOnlyWithInventory(OnlyWithInventory_P: Boolean)
+    /// <param name="OnlyWithInventory">Boolean.</param>
+    procedure SetOnlyWithInventory(OnlyWithInventory: Boolean)
     begin
-        OnlyWithInventory_G := OnlyWithInventory_P;
+        OnlyWithInventory_G := OnlyWithInventory;
     end;
 
     /// <summary>
@@ -695,7 +690,6 @@ page 5407520 "BET FN Item Search"
     var
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
     begin
-        // [licensing]
         BETFNLicenseCheckMgt.CheckLicense();
     end;
 }

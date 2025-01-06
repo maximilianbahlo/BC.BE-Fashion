@@ -49,10 +49,10 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
 
                     trigger OnAction()
                     var
-                        ItemCategoryTreeList_LP: Page "BET FN Item CategoryTree List2";
+                        BETFNItemCategoryTreeList2: Page "BET FN Item CategoryTree List2";
                     begin
-                        ItemCategoryTreeList_LP.SetExtRecord(Rec);
-                        ItemCategoryTreeList_LP.Run();
+                        BETFNItemCategoryTreeList2.SetExtRecord(Rec);
+                        BETFNItemCategoryTreeList2.Run();
                     end;
                 }
                 action("BET FN &Dimensions")

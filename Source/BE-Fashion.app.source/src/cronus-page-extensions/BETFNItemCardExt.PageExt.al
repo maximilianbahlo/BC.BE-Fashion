@@ -7,6 +7,10 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
     layout
     {
+        modify("Item Category Code")
+        {
+            Visible = ItemCategoryVisible;
+        }
         addafter("No.")
         {
             field("BET FN No. 2"; Rec."No. 2")
@@ -155,7 +159,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 field("BET FN FDim1"; Rec."BET FN FDim1")
                 {
                     ApplicationArea = All;
-                    Editable = FDim1Editable_G;
+                    Editable = FDim1Editable;
                 }
                 field("BET FN FDim1 Description"; Rec."BET FN FDim1 Description")
                 {
@@ -164,7 +168,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 field("BET FN FDim2"; Rec."BET FN FDim2")
                 {
                     ApplicationArea = All;
-                    Editable = FDim2Editable_G;
+                    Editable = FDim2Editable;
                 }
                 field("BET FN FDim2 Description"; Rec."BET FN FDim2 Description")
                 {
@@ -173,7 +177,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 field("BET FN FDim3"; Rec."BET FN FDim3")
                 {
                     ApplicationArea = All;
-                    Editable = FDim3Editable_G;
+                    Editable = FDim3Editable;
                 }
                 field("BET FN FDim3 Description"; Rec."BET FN FDim3 Description")
                 {
@@ -182,7 +186,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 field("BET FN FDim4"; Rec."BET FN FDim4")
                 {
                     ApplicationArea = All;
-                    Editable = FDim4Editable_G;
+                    Editable = FDim4Editable;
                 }
                 field("BET FN FDim4 Description"; Rec."BET FN FDim4 Description")
                 {
@@ -191,7 +195,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 field("BET FN FDim5"; Rec."BET FN FDim5")
                 {
                     ApplicationArea = All;
-                    Editable = FDim5Editable_G;
+                    Editable = FDim5Editable;
                 }
                 field("BET FN FDim5 Description"; Rec."BET FN FDim5 Description")
                 {
@@ -200,7 +204,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 field("BET FN FDim6"; Rec."BET FN FDim6")
                 {
                     ApplicationArea = All;
-                    Editable = FDim6Editable_G;
+                    Editable = FDim6Editable;
                 }
                 field("BET FN FDim6 Description"; Rec."BET FN FDim6 Description")
                 {
@@ -209,7 +213,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 field("BET FN FDim7"; Rec."BET FN FDim7")
                 {
                     ApplicationArea = All;
-                    Editable = FDim7Editable_G;
+                    Editable = FDim7Editable;
                 }
                 field("BET FN FDim7 Description"; Rec."BET FN FDim7 Description")
                 {
@@ -218,7 +222,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 field("BET FN FDim8"; Rec."BET FN FDim8")
                 {
                     ApplicationArea = All;
-                    Editable = FDim8Editable_G;
+                    Editable = FDim8Editable;
                 }
                 field("BET FN FDim8 Description"; Rec."BET FN FDim8 Description")
                 {
@@ -227,7 +231,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 field("BET FN FDim9"; Rec."BET FN FDim9")
                 {
                     ApplicationArea = All;
-                    Editable = FDim9Editable_G;
+                    Editable = FDim9Editable;
                 }
                 field("BET FN FDim9 Description"; Rec."BET FN FDim9 Description")
                 {
@@ -236,7 +240,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 field("BET FN FDim10"; Rec."BET FN FDim10")
                 {
                     ApplicationArea = All;
-                    Editable = FDim10Editable_G;
+                    Editable = FDim10Editable;
                 }
                 field("BET FN FDim10 Description"; Rec."BET FN FDim10 Description")
                 {
@@ -260,10 +264,9 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 }
             }
         }
-        // factboxes
         modify(ItemPicture)
         {
-            Visible = false; // disable Cronus picture factbox
+            Visible = false; 
         }
         addafter(ItemPicture)
         {
@@ -344,18 +347,18 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
                 trigger OnAction()
                 var
-                    ItemVar_LT: Record "Item Variant";
-                    CreateVariantsView_LP: Page "BET FN Create Variants View";
+                    ItemVariant: Record "Item Variant";
+                    BETFNCreateVariantsView: Page "BET FN Create Variants View";
                 begin
                     if Rec."BET FN Identification Nos Type" = Rec."BET FN Identification Nos Type"::Default then begin
-                        ItemVar_LT.Reset();
-                        ItemVar_LT.SetRange(ItemVar_LT."Item No.", Rec."No.");
-                        ItemVar_LT.FilterGroup(2);
-                        Page.RunModal(Page::"Item Variants", ItemVar_LT);
+                        ItemVariant.Reset();
+                        ItemVariant.SetRange(ItemVariant."Item No.", Rec."No.");
+                        ItemVariant.FilterGroup(2);
+                        Page.RunModal(Page::"Item Variants", ItemVariant);
                     end else begin
-                        Clear(CreateVariantsView_LP);
-                        CreateVariantsView_LP.DefItem(Rec."No.");
-                        CreateVariantsView_LP.RunModal();
+                        Clear(BETFNCreateVariantsView);
+                        BETFNCreateVariantsView.DefItem(Rec."No.");
+                        BETFNCreateVariantsView.RunModal();
                     end;
                 end;
             }
@@ -368,13 +371,13 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
                 trigger OnAction()
                 var
-                    ItemFunctions_LC: Codeunit "BET FN Item Functions";
+                    BETFNItemFunctions: Codeunit "BET FN Item Functions";
                     ConfirmManagement: Codeunit "Confirm Management";
                     CreateEANCardQst: Label 'Create EAN Codes now?';
                 begin
                     if not ConfirmManagement.GetResponse(CreateEANCardQst, false) then
                         exit;
-                    ItemFunctions_LC.CreateEANCards_FN(Rec);
+                    BETFNItemFunctions.CreateEANCards_FN(Rec);
                 end;
             }
             action("BET FN Create &Lot's")
@@ -386,9 +389,9 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
                 trigger OnAction()
                 var
-                    LotMgt_LC: Codeunit "BET FN Lot Mgt";
+                    BETFNLotMgt: Codeunit "BET FN Lot Mgt";
                 begin
-                    LotMgt_LC.CreateLot(Rec);
+                    BETFNLotMgt.CreateLot(Rec);
                 end;
             }
             action("BET FN Start Item Correction")
@@ -400,9 +403,9 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
                 trigger OnAction()
                 var
-                    CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
+                    BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
                 begin
-                    CorrectionMgtItem_LC.StartItemCorrection(Rec."No.", true);
+                    BETFNCorrectionMgtItem.StartItemCorrection(Rec."No.", true);
                 end;
             }
             action("BET FN CreatePriceManagement")
@@ -414,10 +417,10 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
                 trigger OnAction()
                 var
-                    PriceManagementMgt_LC: Codeunit "BET FN Price Mgt";
+                    BETFNPriceMgt: Codeunit "BET FN Price Mgt";
                 begin
                     // Create price management for current item
-                    PriceManagementMgt_LC.CreatePriceMgtFromItem(Rec);
+                    BETFNPriceMgt.CreatePriceMgtFromItem(Rec);
                 end;
             }
         }
@@ -432,10 +435,10 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
                 trigger OnAction()
                 var
-                    InventoryMatrixRestacking_LP: Page "BET FN Inventory Matrix Rstkg";
+                    BETFNInventoryMatrixRstkg: Page "BET FN Inventory Matrix Rstkg";
                 begin
-                    InventoryMatrixRestacking_LP.SetRecord(Rec);
-                    InventoryMatrixRestacking_LP.Run();
+                    BETFNInventoryMatrixRstkg.SetRecord(Rec);
+                    BETFNInventoryMatrixRstkg.Run();
                 end;
             }
         }
@@ -503,11 +506,11 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
                 trigger OnAction()
                 var
-                    InventoryMatrix_LP: Page "BET FN Inventory Matrix";
+                    BETFNInventoryMatrix: Page "BET FN Inventory Matrix";
                 begin
-                    Clear(InventoryMatrix_LP);
-                    InventoryMatrix_LP.SetItemFilter(Rec."No.");
-                    InventoryMatrix_LP.RunModal();
+                    Clear(BETFNInventoryMatrix);
+                    BETFNInventoryMatrix.SetItemFilter(Rec."No.");
+                    BETFNInventoryMatrix.RunModal();
                 end;
             }
             action("BET FN Advanced Inventory Information")
@@ -519,11 +522,11 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
                 trigger OnAction()
                 var
-                    AdvancedInventoryInformation_LP: Page "BET FN Advanced Invt Info";
+                    BETFNAdvancedInvtInfo: Page "BET FN Advanced Invt Info";
                 begin
-                    Clear(AdvancedInventoryInformation_LP);
-                    AdvancedInventoryInformation_LP.SetItemFilter(Rec."No.");
-                    AdvancedInventoryInformation_LP.Run();
+                    Clear(BETFNAdvancedInvtInfo);
+                    BETFNAdvancedInvtInfo.SetItemFilter(Rec."No.");
+                    BETFNAdvancedInvtInfo.Run();
                 end;
             }
         }
@@ -538,11 +541,11 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
                 trigger OnAction()
                 var
-                    ItemAvailabilityMatrix_LP: Page "BET FN Item Availability Mtx";
+                    BETFNItemAvailabilityMtx: Page "BET FN Item Availability Mtx";
                 begin
-                    Clear(ItemAvailabilityMatrix_LP);
-                    ItemAvailabilityMatrix_LP.SetItemNoFilter(Rec."No.");
-                    ItemAvailabilityMatrix_LP.RunModal();
+                    Clear(BETFNItemAvailabilityMtx);
+                    BETFNItemAvailabilityMtx.SetItemNoFilter(Rec."No.");
+                    BETFNItemAvailabilityMtx.RunModal();
                 end;
             }
         }
@@ -667,12 +670,11 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
                 trigger OnAction()
                 var
-                    AdvancedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
-                    RecordRef_LRR: RecordRef;
+                    BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
+                    RecordRef: RecordRef;
                 begin
-                    // Fashion TB
-                    RecordRef_LRR.GetTable(Rec);
-                    AdvancedTextMgt_LC.EditAdvancedText(RecordRef_LRR, true);
+                    RecordRef.GetTable(Rec);
+                    BETFNAdvancedTextMgt.EditAdvancedText(RecordRef, true);
                 end;
             }
             action("BET FN EditFashionDocuments")
@@ -684,11 +686,11 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
                 trigger OnAction()
                 var
-                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
-                    RecordRef_LRR: RecordRef;
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                    RecordRef: RecordRef;
                 begin
-                    RecordRef_LRR.GetTable(Rec);
-                    FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
+                    RecordRef.GetTable(Rec);
+                    BETFNFashionDocumentMgt.EditDocuments(RecordRef);
                 end;
             }
             #region [inventory-valuation]
@@ -793,8 +795,6 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 Caption = 'Posted Credit Memos';
                 ToolTip = 'Posted Credit Memos';
                 Image = PostedCreditMemo;
-                //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedCategory = Process;
                 RunObject = page "Posted Sales Credit Memo Lines";
                 RunPageLink = "No." = field("No.");
             }
@@ -819,18 +819,18 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
                 trigger OnAction()
                 var
-                    FashionSetup_LT: Record "BET FN Fashion Setup";
-                    ProdPlan_LT: Record "BET FN Product Planning";
+                    BETFNFashionSetup: Record "BET FN Fashion Setup";
+                    BETFNProductPlanning: Record "BET FN Product Planning";
                     BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
                     NoProductPlanDefinedErr: Label 'No Product Plan defined for Season %1.', Comment = '%1';
                 begin
-                    FashionSetup_LT.Get();
-                    if FashionSetup_LT."Current Purchase Season" = '' then
-                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Current Purchase Season"));
-                    if not ProdPlan_LT.PlanExistsForItem(Rec, ProdPlan_LT) then
-                        Error(NoProductPlanDefinedErr, FashionSetup_LT."Current Purchase Season")
+                    BETFNFashionSetup.Get();
+                    if BETFNFashionSetup."Current Purchase Season" = '' then
+                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("Current Purchase Season"));
+                    if not BETFNProductPlanning.PlanExistsForItem(Rec, BETFNProductPlanning) then
+                        Error(NoProductPlanDefinedErr, BETFNFashionSetup."Current Purchase Season")
                     else
-                        Page.RunModal(0, ProdPlan_LT);
+                        Page.RunModal(0, BETFNProductPlanning);
                 end;
             }
         }
@@ -907,12 +907,11 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
                 trigger OnAction()
                 var
-                    ValueAddedServicesMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
-                    RecRef_LRR: RecordRef;
+                    BETFNValueAddedServMgt: Codeunit "BET FN Value Added Serv. Mgt.";
+                    RecordRef: RecordRef;
                 begin
-                    // [value-added-services]
-                    RecRef_LRR.GetTable(Rec);
-                    ValueAddedServicesMgt_LC.EditValueAddedServices(RecRef_LRR, true, true);
+                    RecordRef.GetTable(Rec);
+                    BETFNValueAddedServMgt.EditValueAddedServices(RecordRef, true, true);
                 end;
             }
         }
@@ -943,56 +942,57 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
             {
             }
         }
+
     }
 
     trigger OnOpenPage()
     var
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
+        ItemCategoryVisible := BETFNFashionCheckMgt.GetItemCategoryFieldVisibility(Page::"Item Card");
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"Item Card");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"Item Card");
     end;
 
     trigger OnAfterGetRecord()
     begin
-        //EnablePlanningControls;
-        //EnableCostingControls;
         BETFNShowDim();
     end;
 
     var
         DivisionVisible: Boolean;
-        FDim1Editable_G: Boolean;
-        FDim2Editable_G: Boolean;
-        FDim3Editable_G: Boolean;
-        FDim4Editable_G: Boolean;
-        FDim5Editable_G: Boolean;
-        FDim6Editable_G: Boolean;
-        FDim7Editable_G: Boolean;
-        FDim8Editable_G: Boolean;
-        FDim9Editable_G: Boolean;
-        FDim10Editable_G: Boolean;
+        FDim1Editable: Boolean;
+        FDim2Editable: Boolean;
+        FDim3Editable: Boolean;
+        FDim4Editable: Boolean;
+        FDim5Editable: Boolean;
+        FDim6Editable: Boolean;
+        FDim7Editable: Boolean;
+        FDim8Editable: Boolean;
+        FDim9Editable: Boolean;
+        FDim10Editable: Boolean;
         MainWaregroupVisible: Boolean;
+        ItemCategoryVisible: Boolean;
 
     /// <summary>
     /// BETFNShowDim.
     /// </summary>
     procedure BETFNShowDim()
     var
-        FashionDefDim_LT: Record "BET FN Fashion Default Dim";
-        DimEdit_L: array[10] of Boolean;
+        BETFNFashionDefaultDim: Record "BET FN Fashion Default Dim";
+        DimEdit: array[10] of Boolean;
     begin
-        FashionDefDim_LT.FashDimNeedInput(Database::"Item Category", Rec."Item Category Code", DimEdit_L);
+        BETFNFashionDefaultDim.FashDimNeedInput(Database::"Item Category", Rec."Item Category Code", DimEdit);
 
-        FDim1Editable_G := DimEdit_L[1];
-        FDim2Editable_G := DimEdit_L[2];
-        FDim3Editable_G := DimEdit_L[3];
-        FDim4Editable_G := DimEdit_L[4];
-        FDim5Editable_G := DimEdit_L[5];
-        FDim6Editable_G := DimEdit_L[6];
-        FDim7Editable_G := DimEdit_L[7];
-        FDim8Editable_G := DimEdit_L[8];
-        FDim9Editable_G := DimEdit_L[9];
-        FDim10Editable_G := DimEdit_L[10];
+        FDim1Editable := DimEdit[1];
+        FDim2Editable := DimEdit[2];
+        FDim3Editable := DimEdit[3];
+        FDim4Editable := DimEdit[4];
+        FDim5Editable := DimEdit[5];
+        FDim6Editable := DimEdit[6];
+        FDim7Editable := DimEdit[7];
+        FDim8Editable := DimEdit[8];
+        FDim9Editable := DimEdit[9];
+        FDim10Editable := DimEdit[10];
     end;
 }

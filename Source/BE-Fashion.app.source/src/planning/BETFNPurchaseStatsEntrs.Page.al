@@ -34,6 +34,7 @@ page 5138636 "BET FN Purchase Stats Entrs"
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
+                    Visible = ItemCategoryCodeVisible;
                 }
                 field("Item No."; Rec."Item No.")
                 {
@@ -110,6 +111,7 @@ page 5138636 "BET FN Purchase Stats Entrs"
     var
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
+        ItemCategoryCodeVisible := BETFNFashionCheckMgt.GetItemCategoryFieldVisibility(Page::"BET FN Purchase Stats Entrs");
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Purchase Stats Entrs");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Purchase Stats Entrs");
     end;
@@ -117,5 +119,6 @@ page 5138636 "BET FN Purchase Stats Entrs"
     var
         DivisionVisible: Boolean;
         MainWaregroupVisible: Boolean;
+        ItemCategoryCodeVisible: Boolean;
 }
 

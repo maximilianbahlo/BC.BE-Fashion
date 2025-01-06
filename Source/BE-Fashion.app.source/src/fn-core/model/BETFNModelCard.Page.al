@@ -83,18 +83,19 @@ page 5138671 "BET FN Model Card"
             group(Waregroups)
             {
                 Caption = 'Waregroups';
-                Visible = DivisionVisible;
                 group(Division)
                 {
                     Caption = 'Division';
                     field(Control5079233; Rec."BET FN Division")
                     {
                         ApplicationArea = All;
+                        Visible = DivisionVisible;
                     }
                     field("Division Description"; Rec."BET FN Division Description")
                     {
                         ApplicationArea = All;
                         Importance = Promoted;
+                        Visible = DivisionVisible;
                     }
                 }
                 group("Main Waregroup")
@@ -109,6 +110,7 @@ page 5138671 "BET FN Model Card"
                     {
                         ApplicationArea = All;
                         Importance = Promoted;
+                        Visible = MainWaregroupVisible;
                     }
                 }
                 group("Item Category")
@@ -118,11 +120,13 @@ page 5138671 "BET FN Model Card"
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the Item Category Code.';
+                        Visible = ItemCategoryVisible;
                     }
                     field("Item Category Description"; Rec."BET FN Item Category Desc")
                     {
                         ApplicationArea = All;
                         Importance = Promoted;
+                        Visible = ItemCategoryVisible;
                     }
                 }
             }
@@ -2004,6 +2008,7 @@ page 5138671 "BET FN Model Card"
         FDim9Editable: Boolean;
         FDim10Editable: Boolean;
         MainWaregroupVisible: Boolean;
+        ItemCategoryVisible: Boolean;
         MaterialNewVisible: Boolean;
         MaterialVisible: Boolean;
         ProcessChainNewVisible: Boolean;
@@ -2022,11 +2027,9 @@ page 5138671 "BET FN Model Card"
     var
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
-        // [licensing]
-        this.
-        // [licensing]
-        CheckLicence();
+        this.CheckLicence();
 
+        this.ItemCategoryVisible := BETFNFashionCheckMgt.GetItemCategoryFieldVisibility(Page::"BET FN Item Category Card FN");
         this.MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Model Card");
         this.DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Model Card");
     end;
@@ -2080,7 +2083,7 @@ page 5138671 "BET FN Model Card"
         BETFNFashionDefaultDim: Record "BET FN Fashion Default Dim";
         DimEdit: array[10] of Boolean;
     begin
-        BETFNFashionDefaultDim.FashDimCaptions(this.DimCaption); //BEDAV FD 31.01.17 über CaptionClass des Tabellenfelds
+        BETFNFashionDefaultDim.FashDimCaptions(this.DimCaption);
         BETFNFashionDefaultDim.FashDimNeedInput(Database::"Item Category", Rec."Item Category Code", DimEdit);
 
         this.FDim1Editable := DimEdit[1];
@@ -2122,7 +2125,6 @@ page 5138671 "BET FN Model Card"
         end;
         // ..[fashion-documents]
 
-        // Lieferkette/Prozesskette
         BETFNProcessChainHeader.Reset();
         BETFNProcessChainHeader.SetCurrentKey("Item No.");
         BETFNProcessChainHeader.SetRange("Item No.", Rec."No.");
@@ -2134,7 +2136,6 @@ page 5138671 "BET FN Model Card"
             this.ProcessChainVisible := true;
         end;
 
-        // Eigenschaften
         BETFNModelProperty.Reset();
         BETFNModelProperty.SetCurrentKey("Item No.", "Line No.");
         BETFNModelProperty.SetRange("Item No.", Item."No.");
@@ -2146,7 +2147,6 @@ page 5138671 "BET FN Model Card"
             this.PropertiesVisible := true;
         end;
 
-        // Material
         if Item."BET FN Main Material" = '' then begin
             this.MaterialNewVisible := true;
             this.MaterialVisible := false;
@@ -2155,7 +2155,6 @@ page 5138671 "BET FN Model Card"
             this.MaterialVisible := true;
         end;
 
-        // Farbpositionen
         BETFNColourPosition.Reset();
         BETFNColourPosition.SetCurrentKey("Item No.", "Colour Position");
         BETFNColourPosition.SetRange("Item No.", Item."No.");
@@ -2167,7 +2166,6 @@ page 5138671 "BET FN Model Card"
             this.ColourPosVisible := true;
         end;
 
-        // Farbmatrix
         BETFNColourPositionMatrix.Reset();
         BETFNColourPositionMatrix.SetCurrentKey("Item No.", Colour, "Line No.");
         BETFNColourPositionMatrix.SetRange("Item No.", Item."No.");
@@ -2179,7 +2177,6 @@ page 5138671 "BET FN Model Card"
             this.ColourMatrixVisible := true;
         end;
 
-        // Entwurf Maßtabelle
         BETFNAdmeasurementScale.Reset();
         BETFNAdmeasurementScale.SetRange("Item No.", Item."No.");
         if BETFNAdmeasurementScale.IsEmpty() then begin
@@ -2190,7 +2187,6 @@ page 5138671 "BET FN Model Card"
             this.AdmScaleDesignVisible := true;
         end;
 
-        // Produktüberwachung Maßtabelle
         BETFNAdmeasProdDvlpmt.Reset();
         BETFNAdmeasProdDvlpmt.SetRange("Item No.", Item."No.");
         if BETFNAdmeasProdDvlpmt.IsEmpty() then begin
@@ -2201,7 +2197,6 @@ page 5138671 "BET FN Model Card"
             this.AdmScaleMonitoringVisible := true;
         end;
 
-        // Kalkulation
         BETFNCalculationHeader.Reset();
         BETFNCalculationHeader.SetRange("Item No.", Item."No.");
         if BETFNCalculationHeader.IsEmpty() then begin
@@ -2243,7 +2238,6 @@ page 5138671 "BET FN Model Card"
     var
         BETFNLicenseCheckMgt: Codeunit "BET FN License Check Mgt";
     begin
-        // [licensing]
         BETFNLicenseCheckMgt.CheckLicense();
     end;
 }

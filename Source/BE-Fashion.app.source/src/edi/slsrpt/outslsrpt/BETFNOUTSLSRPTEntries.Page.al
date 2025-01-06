@@ -104,6 +104,7 @@ page 5407766 "BET FN OUT SLSRPT Entries"
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
+                    Visible = ItemCategoryCodeVisible;
                 }
                 field("EDI Export Document Created"; Rec."EDI Export Document Created")
                 {
@@ -166,19 +167,18 @@ page 5407766 "BET FN OUT SLSRPT Entries"
 
                 trigger OnAction()
                 var
-                    EDIExportEntry_LT: Record "BET FN EDI Export Entry";
-                    ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
+                    BETFNEDIExportEntry: Record "BET FN EDI Export Entry";
+                    BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
                 begin
-                    // Erstellt/Bucht für die Konsignationsware die EK-Reklamationen + EK-Bestellungen
-                    EDIExportEntry_LT.Reset();
-                    CurrPage.SetSelectionFilter(EDIExportEntry_LT);
+                    BETFNEDIExportEntry.Reset();
+                    CurrPage.SetSelectionFilter(BETFNEDIExportEntry);
 
-                    Clear(ConsignmentMgt_LC);
-                    ConsignmentMgt_LC.CreateAndPostShipReceivePurchHeader(EDIExportEntry_LT,
-                                                                        '',                             // EntryNoFilter
-                                                                        '',                             // VendorNoFilter
-                                                                        '',                             // LocationCodeFilter
-                                                                        '');                            // PostingDateFilter
+                    Clear(BETFNConsignmentMgt);
+                    BETFNConsignmentMgt.CreateAndPostShipReceivePurchHeader(BETFNEDIExportEntry,
+                                                                            '',
+                                                                            '',
+                                                                            '',
+                                                                            '')
                 end;
             }
         }
@@ -202,6 +202,7 @@ page 5407766 "BET FN OUT SLSRPT Entries"
         Rec.SetRange("EDI Export Entry Type", Rec."EDI Export Entry Type"::"OUT SLSRPT");
         Rec.FilterGroup(0);
 
+        ItemCategoryCodeVisible := BETFNFashionCheckMgt.GetItemCategoryFieldVisibility(Page::"BET FN OUT SLSRPT Entries");
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN OUT SLSRPT Entries");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN OUT SLSRPT Entries");
     end;
@@ -209,4 +210,5 @@ page 5407766 "BET FN OUT SLSRPT Entries"
     var
         DivisionVisible: Boolean;
         MainWaregroupVisible: Boolean;
+        ItemCategoryCodeVisible: Boolean;
 }

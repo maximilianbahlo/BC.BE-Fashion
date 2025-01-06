@@ -4,25 +4,16 @@
 /// </summary>
 codeunit 5079310 "BET FN Fashion Check Mgt"
 {
-    // BEDAV MTH 25.04.13 - Anp. Fkt. FindLot - auch "0"-Werte erlauben
-    // BEDAV USC 25.06.14 - in Fkt. CkeckDelete Tabellen-Captions für Fehlermeldung korrigiert
-    // BEDAV FN BSF 09.07.2015 - keine Artikelbuchung zugelassen wenn Lagerort nicht zu aktuellem Mandanten gehört
-    // BEDAV THK 29.01.16 - Ticket 600: Löschung von EANs überprüfen
-    // BEDAV THK 11.02.16 - Ticket 582: Erweiterung Stammdatentabellen vor dem Löschen auf Verwendung überprüfen
-    // BEDAV SF 16.02.16 -  Ticket 576: In fkt. FindDocument Ship-to Address hinzugefügt
-    // BEDAV SF 18.03.16 - Prüfung Geschäftsbuchungsgruppe
-    // BEDAV THK 14.04.16 - Ticket 665: Überarbeitung Lot-Datenmodell
-    // BEDAV USC 19.01.17 - Fkt. FindLot an neues Lot-Datenmodell angepasst (#824)
-    // beterna USC 21.06.17 - in Fkt. FindDocument Filter korrigiert auf "Shipping Agent Service Code" (#920)
-    // beterna DAN 17.10.17 #1011 Div. Tests für Einstellungen der Artikelverfolgung ausgeschaltet
-    // beterne DAN 08.11.17 #1015 Test auf zug. Debitor bzw. Kreditor erweitert für Löschen Supplier Condition
-    // beterna CLI 24.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
 
     TableNo = "Item Journal Line";
 
     trigger OnRun()
     var
-        ItemVariant_LT: Record "Item Variant";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        Item: Record "Item";
+        ItemVariant: Record "Item Variant";
+        ItemTrackingCode: Record "Item Tracking Code";
+        ItemCategory: Record "Item Category";
         IsHandled: Boolean;
     begin
         IsHandled := false;
@@ -36,53 +27,45 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
         if Rec.Adjustment or (Rec."Value Entry Type" = Rec."Value Entry Type"::Rounding) then
             exit;
 
-        // Lagerort muss Mandant zugeordnet sein
-        CheckCompanyLocation(Rec); // BEDAV FN BSF 09.07.2015
+        CheckCompanyLocation(Rec);
 
         if Rec.Type = Rec.Type::" " then begin
-            // Warenhierarchie
-            FashSetup_GT.Get();
-            if FashSetup_GT."Division used" then
+            BETFNFashionSetup.Get();
+            if BETFNFashionSetup."Division used" then
                 Rec.TestField("BET FN Division");
-            if FashSetup_GT."Main Waregroups used" then
+            if BETFNFashionSetup."Main Waregroups used" then
                 Rec.TestField("BET FN Main Waregroup");
 
-            if FashSetup_GT."Use Item Category" then begin
+            if BETFNFashionSetup."Use Item Category" then begin
                 Rec.TestField("Item Category Code");
-                ItemCat_GT.Get(Rec."Item Category Code");
+                ItemCategory.Get(Rec."Item Category Code");
             end;
 
-            if FashSetup_GT."Use Item Category" then begin
-                if FashSetup_GT."Division used" then
-                    Rec.TestField("BET FN Division", ItemCat_GT."BET FN Division");
-                if FashSetup_GT."Main Waregroups used" then
-                    Rec.TestField("BET FN Main Waregroup", ItemCat_GT."BET FN Main Waregroup");
+            if BETFNFashionSetup."Use Item Category" then begin
+                if BETFNFashionSetup."Division used" then
+                    Rec.TestField("BET FN Division", ItemCategory."BET FN Division");
+                if BETFNFashionSetup."Main Waregroups used" then
+                    Rec.TestField("BET FN Main Waregroup", ItemCategory."BET FN Main Waregroup");
             end;
 
-            // Marken
-            if FashSetup_GT."Brands used" then
+            if BETFNFashionSetup."Brands used" then
                 Rec.TestField("BET FN Brand");
 
-            // Einkaufsart Normal/Kommissionsware
             if Rec."Entry Type" = Rec."Entry Type"::Purchase then begin
-                Item_GT.Get(Rec."Item No.");
-                Item_GT.TestField("BET FN Purchase Type", Rec."BET FN Purchase Type");
+                Item.Get(Rec."Item No.");
+                Item.TestField("BET FN Purchase Type", Rec."BET FN Purchase Type");
             end;
 
-            // Buchungsgruppen
-            //BEDAV SF 18.03.16...
-            if not FashSetup_GT."PostWithemptGen.Bus.PosGr.allo" then
+            if not BETFNFashionSetup."PostWithemptGen.Bus.PosGr.allo" then
                 Rec.TestField("Gen. Bus. Posting Group");
-            //...BEDAV SF 18.03.16
-            if not FashSetup_GT.PostWithEmptVATBusPosGrAllowed then
+            if not BETFNFashionSetup.PostWithEmptVATBusPosGrAllowed then
                 if not Rec.Adjustment and
                    not (Rec."Value Entry Type" = Rec."Value Entry Type"::Rounding) then
                     Rec.TestField("BET FN VAT Bus Posting Gr Pr");
 
         end;
 
-        // Exit bei Buchung ohne FN Artikelvariante
-        if not FashSetup_GT."Use FN Item Variant" then
+        if not BETFNFashionSetup."Use FN Item Variant" then
             exit;
 
         if Rec."BET FN Identification Nos Type" <> Rec."BET FN Identification Nos Type"::Default then begin
@@ -90,15 +73,15 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
             Rec.TestField("BET FN Colour");
             Rec.TestField("BET FN Size Run");
             Rec.TestField("BET FN Size");
-            ItemVar_GT.Get(Rec."Item No.", Rec."Variant Code");
-            Rec.TestField("BET FN Colour", ItemVar_GT."BET FN Colour");
-            Rec.TestField("BET FN Size Run", ItemVar_GT."BET FN Size Run");
-            Rec.TestField("BET FN Size", ItemVar_GT."BET FN Size");
+            ItemVariant.Get(Rec."Item No.", Rec."Variant Code");
+            Rec.TestField("BET FN Colour", ItemVariant."BET FN Colour");
+            Rec.TestField("BET FN Size Run", ItemVariant."BET FN Size Run");
+            Rec.TestField("BET FN Size", ItemVariant."BET FN Size");
         end else begin
-            ItemVariant_LT.Reset();
-            ItemVariant_LT.SetCurrentKey("Item No.");
-            ItemVariant_LT.SetRange("Item No.", Rec."Item No.");
-            if not ItemVariant_LT.IsEmpty() then
+            ItemVariant.Reset();
+            ItemVariant.SetCurrentKey("Item No.");
+            ItemVariant.SetRange("Item No.", Rec."Item No.");
+            if not ItemVariant.IsEmpty() then
                 Rec.TestField("Variant Code");
         end;
 
@@ -111,312 +94,225 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
                 end;
             Rec."BET FN Identification Nos Type"::"Single Ident":
                 begin
-                    Item_GT.Get(Rec."Item No.");
-                    Item_GT.TestField("Item Tracking Code");
-                    ItemTrackCode_GT.Get(Item_GT."Item Tracking Code");
-                    ItemTrackCode_GT.TestField("SN Specific Tracking");
-                    // beterna DAN 28.09.17..
-                    //      ItemTrackCode_GT.TestField("SN Info. Inbound Must Exist");
-                    //      ItemTrackCode_GT.TestField("SN Info. Outbound Must Exist");
-                    //      ItemTrackCode_GT.TestField("SN Warehouse Tracking");
-                    //      ItemTrackCode_GT.TestField("SN Purchase Inbound Tracking");
-                    //      ItemTrackCode_GT.TestField("SN Purchase Outbound Tracking");
-                    //      ItemTrackCode_GT.TestField("SN Pos. Adjmt. Inb. Tracking");
-                    //      ItemTrackCode_GT.TestField("SN Pos. Adjmt. Outb. Tracking");
-                    //      ItemTrackCode_GT.TestField("SN Neg. Adjmt. Inb. Tracking");
-                    //      ItemTrackCode_GT.TestField("SN Neg. Adjmt. Outb. Tracking");
-                    //      ItemTrackCode_GT.TestField("SN Transfer Tracking");
-                    //      ItemTrackCode_GT.TestField("SN Manuf. Inbound Tracking");
-                    //      ItemTrackCode_GT.TestField("SN Manuf. Outbound Tracking");
-                    //      ItemTrackCode_GT.TestField("Lot Specific Tracking",false);
-                    //      ItemTrackCode_GT.TestField("Lot Info. Inbound Must Exist",false);
-                    //      ItemTrackCode_GT.TestField("Lot Info. Outbound Must Exist",false);
-                    //      ItemTrackCode_GT.TestField("Lot Warehouse Tracking",false);
-                    //      ItemTrackCode_GT.TestField("Lot Purchase Inbound Tracking",false);
-                    //      ItemTrackCode_GT.TestField("Lot Purchase Outbound Tracking",false);
-                    //      ItemTrackCode_GT.TestField("Lot Sales Inbound Tracking",false);
-                    //      ItemTrackCode_GT.TestField("Lot Sales Outbound Tracking",false);
-                    //      ItemTrackCode_GT.TestField("Lot Pos. Adjmt. Inb. Tracking",false);
-                    //      ItemTrackCode_GT.TestField("Lot Pos. Adjmt. Outb. Tracking",false);
-                    //      ItemTrackCode_GT.TestField("Lot Neg. Adjmt. Inb. Tracking",false);
-                    //      ItemTrackCode_GT.TestField("Lot Neg. Adjmt. Outb. Tracking",false);
-                    //      ItemTrackCode_GT.TestField("Lot Transfer Tracking",false);
-                    //      ItemTrackCode_GT.TestField("Lot Manuf. Inbound Tracking",false);
-                    //      ItemTrackCode_GT.TestField("Lot Manuf. Outbound Tracking",false);
-                    // ..beterna DAN 28.09.17
+                    Item.Get(Rec."Item No.");
+                    Item.TestField("Item Tracking Code");
+                    ItemTrackingCode.Get(Item."Item Tracking Code");
+                    ItemTrackingCode.TestField("SN Specific Tracking");
                 end;
             Rec."BET FN Identification Nos Type"::"Group Ident":
                 begin
-                    Item_GT.Get(Rec."Item No.");
-                    Item_GT.TestField("Item Tracking Code");
-                    ItemTrackCode_GT.Get(Item_GT."Item Tracking Code");
-                    // beterna DAN 28.09.17..
-                    ItemTrackCode_GT.TestField("Lot Specific Tracking");
-                    //      ItemTrackCode_GT.TestField("SN Specific Tracking",false);
-                    //      ItemTrackCode_GT.TestField("SN Info. Inbound Must Exist",false);
-                    //      ItemTrackCode_GT.TestField("SN Info. Outbound Must Exist",false);
-                    //      ItemTrackCode_GT.TestField("SN Warehouse Tracking",false);
-                    //      ItemTrackCode_GT.TestField("SN Purchase Inbound Tracking",false);
-                    //      ItemTrackCode_GT.TestField("SN Purchase Outbound Tracking",false);
-                    //      ItemTrackCode_GT.TestField("SN Pos. Adjmt. Inb. Tracking",false);
-                    //      ItemTrackCode_GT.TestField("SN Pos. Adjmt. Outb. Tracking",false);
-                    //      ItemTrackCode_GT.TestField("SN Neg. Adjmt. Inb. Tracking",false);
-                    //      ItemTrackCode_GT.TestField("SN Neg. Adjmt. Outb. Tracking",false);
-                    //      ItemTrackCode_GT.TestField("SN Transfer Tracking",false);
-                    //      ItemTrackCode_GT.TestField("SN Manuf. Inbound Tracking",false);
-                    //      ItemTrackCode_GT.TestField("SN Manuf. Outbound Tracking",false);
-                    //      ItemTrackCode_GT.TestField("Lot Specific Tracking");
-                    //      ItemTrackCode_GT.TestField("Lot Info. Inbound Must Exist");
-                    //      ItemTrackCode_GT.TestField("Lot Info. Outbound Must Exist");
-                    //      ItemTrackCode_GT.TestField("Lot Warehouse Tracking");
-                    //      ItemTrackCode_GT.TestField("Lot Purchase Inbound Tracking");
-                    //      ItemTrackCode_GT.TestField("Lot Purchase Outbound Tracking");
-                    //      ItemTrackCode_GT.TestField("Lot Sales Inbound Tracking");
-                    //      ItemTrackCode_GT.TestField("Lot Sales Outbound Tracking");
-                    //      ItemTrackCode_GT.TestField("Lot Pos. Adjmt. Inb. Tracking");
-                    //      ItemTrackCode_GT.TestField("Lot Pos. Adjmt. Outb. Tracking");
-                    //      ItemTrackCode_GT.TestField("Lot Neg. Adjmt. Inb. Tracking");
-                    //      ItemTrackCode_GT.TestField("Lot Neg. Adjmt. Outb. Tracking");
-                    //      ItemTrackCode_GT.TestField("Lot Transfer Tracking");
-                    //      ItemTrackCode_GT.TestField("Lot Manuf. Inbound Tracking");
-                    //      ItemTrackCode_GT.TestField("Lot Manuf. Outbound Tracking");
-                    // ..beterna DAN 28.09.17
+                    Item.Get(Rec."Item No.");
+                    Item.TestField("Item Tracking Code");
+                    ItemTrackingCode.Get(Item."Item Tracking Code");
+                    ItemTrackingCode.TestField("Lot Specific Tracking");
                 end;
-        // "Ident Numbers Type"::EAN:
-        //     begin
-
-        //     end;            
         end;
 
-        OnAfterFashionChecks(Rec, FashSetup_GT);
+        OnAfterFashionChecks(Rec, BETFNFashionSetup);
     end;
-
-    var
-        FashSetup_GT: Record "BET FN Fashion Setup";
-        Item_GT: Record Item;
-        ItemCat_GT: Record "Item Category";
-        ItemTrackCode_GT: Record "Item Tracking Code";
-        ItemVar_GT: Record "Item Variant";
 
     /// <summary>
     /// CheckDelete.
     /// </summary>
-    /// <param name="RecRefToDelete_PTR">RecordRef.</param>
-    procedure CheckDelete(RecRefToDelete_PTR: RecordRef)
+    /// <param name="RecordRef">RecordRef.</param>
+    procedure CheckDelete(RecordRef: RecordRef)
     var
-        Brand_LT: Record "BET FN Brand";
-        BrandsAssigned_LT: Record "BET FN Brands Assigned";
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        Division_LT: Record "BET FN Division";
-        EAN_LT: Record "BET FN EAN";
-        ItemOversize_LT: Record "BET FN Item Oversizes";
-        LotDetailLine_LT: Record "BET FN Lot Detail Line";
-        LotLine_LT: Record "BET FN Lot Line";
-        MainWaregroup_LT: Record "BET FN Main Waregroup";
-        Season_LT: Record "BET FN Season";
-        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
-        SizesAssigned_LT: Record "BET FN Sizes Assigned";
-        SupplierCondition_LT: Record "BET FN Supplier Condition";
-        CustomerPriceGroup_LT: Record "Customer Price Group";
-        Item_LT: Record Item;
-        ItemCategory_LT: Record "Item Category";
-        ItemReference_LT: Record "Item Reference";
-        ItemSubstitution_LT: Record "Item Substitution";
-        ItemVariant_LT: Record "Item Variant";
-        PaymentMethod_LT: Record "Payment Method";
-        PaymentTerms_LT: Record "Payment Terms";
-        PriceListLine_LT: Record "Price List Line";
-        ShiptoAddress_LT: Record "Ship-to Address";
-        ShipmentMethod_LT: Record "Shipment Method";
-        ShippingAgent_LT: Record "Shipping Agent";
-        ShippingAgentServices_LT: Record "Shipping Agent Services";
-        Vendor_LT: Record Vendor;
+        BETFNBrand: Record "BET FN Brand";
+        BETFNBrandsAssigned: Record "BET FN Brands Assigned";
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNDivision: Record "BET FN Division";
+        BETFNEAN: Record "BET FN EAN";
+        BETFNItemOversizes: Record "BET FN Item Oversizes";
+        BETFNLotDetailLine: Record "BET FN Lot Detail Line";
+        BETFNLotLine: Record "BET FN Lot Line";
+        BETFNMainWaregroup: Record "BET FN Main Waregroup";
+        BETFNSeason: Record "BET FN Season";
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+        BETFNSizesAssigned: Record "BET FN Sizes Assigned";
+        BETFNSupplierCondition: Record "BET FN Supplier Condition";
+        CustomerPriceGroup: Record "Customer Price Group";
+        Item: Record Item;
+        ItemCategory: Record "Item Category";
+        ItemReference: Record "Item Reference";
+        ItemSubstitution: Record "Item Substitution";
+        ItemVariant: Record "Item Variant";
+        PaymentMethod: Record "Payment Method";
+        PaymentTerms: Record "Payment Terms";
+        PriceListLine: Record "Price List Line";
+        ShiptoAddress: Record "Ship-to Address";
+        ShipmentMethod: Record "Shipment Method";
+        ShippingAgent: Record "Shipping Agent";
+        ShippingAgentServices: Record "Shipping Agent Services";
+        Vendor: Record Vendor;
         DependentEntryFoundErr: Label 'You cannot delete %1 [%2]. \At least one dependent entry in table %3 has been found.', Comment = '%1 %2 %3';
-        ErrorMessageTableCaption_L: Text[250];
+        ErrorMessageTableCaption: Text[250];
     begin
         case true of
-            RecRefToDelete_PTR.Name() = ColoursAssigned_LT.TableName():
-                if FindItemVariant(RecRefToDelete_PTR) then
-                    Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemVariant_LT.TableCaption());
-            RecRefToDelete_PTR.Name() = SizeRunsAssigned_LT.TableName():
+            RecordRef.Name() = BETFNColoursAssigned.TableName():
+                if FindItemVariant(RecordRef) then
+                    Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), ItemVariant.TableCaption());
+            RecordRef.Name() = BETFNSizeRunsAssigned.TableName():
                 begin
-                    if FindItemVariant(RecRefToDelete_PTR) then
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemVariant_LT.TableCaption());
-                    if FindItemOversize(RecRefToDelete_PTR) then
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemOversize_LT.TableCaption());
+                    if FindItemVariant(RecordRef) then
+                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), ItemVariant.TableCaption());
+                    if FindItemOversize(RecordRef) then
+                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), BETFNItemOversizes.TableCaption());
                 end;
-            RecRefToDelete_PTR.Name() = SizesAssigned_LT.TableName():
+            RecordRef.Name() = BETFNSizesAssigned.TableName():
                 begin
-                    if FindItemVariant(RecRefToDelete_PTR) then
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemVariant_LT.TableCaption());
-                    if FindItemOversize(RecRefToDelete_PTR) then
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemOversize_LT.TableCaption());
+                    if FindItemVariant(RecordRef) then
+                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), ItemVariant.TableCaption());
+                    if FindItemOversize(RecordRef) then
+                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), BETFNItemOversizes.TableCaption());
                 end;
-            RecRefToDelete_PTR.Name() = ItemVariant_LT.TableName():
+            RecordRef.Name() = ItemVariant.TableName():
                 case true of
-                    FindEAN(RecRefToDelete_PTR):
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), EAN_LT.TableCaption());
-                    FindLot(RecRefToDelete_PTR):
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), LotLine_LT.TableCaption());
-                    FindSalesPrice2(RecRefToDelete_PTR): // V16
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), PriceListLine_LT.TableCaption());
-                    FindItemReference(RecRefToDelete_PTR):
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemReference_LT.TableCaption());
-                    FindItemOversize(RecRefToDelete_PTR):
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemOversize_LT.TableCaption());
-                    FindItemSubstitution(RecRefToDelete_PTR):
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemSubstitution_LT.TableCaption());
-                    FindTransactions(Format(RecRefToDelete_PTR.Field(ItemVariant_LT.FieldNo("Item No."))),
-                    Format(RecRefToDelete_PTR.Field(ItemVariant_LT.FieldNo(Code))), '', '', '', '', ErrorMessageTableCaption_L):
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ErrorMessageTableCaption_L);
+                    FindEAN(RecordRef):
+                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), BETFNEAN.TableCaption());
+                    FindLot(RecordRef):
+                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), BETFNLotLine.TableCaption());
+                    FindSalesPrice2(RecordRef):
+                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), PriceListLine.TableCaption());
+                    FindItemReference(RecordRef):
+                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), ItemReference.TableCaption());
+                    FindItemOversize(RecordRef):
+                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), BETFNItemOversizes.TableCaption());
+                    FindItemSubstitution(RecordRef):
+                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), ItemSubstitution.TableCaption());
+                    FindTransactions(Format(RecordRef.Field(ItemVariant.FieldNo("Item No."))),
+                    Format(RecordRef.Field(ItemVariant.FieldNo(Code))), '', '', '', '', ErrorMessageTableCaption):
+                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), ErrorMessageTableCaption);
                 end;
-            // BEDAV THK 14.04.16...
-            RecRefToDelete_PTR.Name() = LotDetailLine_LT.TableName():
-                if FindTransactions(Format(RecRefToDelete_PTR.Field(LotDetailLine_LT.FieldNo("Item No."))), '',
-                    Format(RecRefToDelete_PTR.Field(LotDetailLine_LT.FieldNo("Lot Code"))), '', '', '',
-                    ErrorMessageTableCaption_L)
+            RecordRef.Name() = BETFNLotDetailLine.TableName():
+                if FindTransactions(Format(RecordRef.Field(BETFNLotDetailLine.FieldNo("Item No."))), '',
+                    Format(RecordRef.Field(BETFNLotDetailLine.FieldNo("Lot Code"))), '', '', '',
+                    ErrorMessageTableCaption)
                 then
-                    Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ErrorMessageTableCaption_L);
-            /*
-            RecRefToDelete_PTR.Name() = LotLine_LT.TableName() : begin
-              if FindTransactions(Format(RecRefToDelete_PTR.Field(LotLine_LT.FieldNo("Item No."))),'',
-                 Format(RecRefToDelete_PTR.Field(LotLine_LT.FieldNo("Lot Code"))),'','','',
-                 ErrorMessageTableCaption_L)
-              then
-                Error(Text001_L,RecRefToDelete_PTR.Caption(),RecRefToDelete_PTR.GetPosition(),ErrorMessageTableCaption_L);
-            end;
-            */
-            // ...BEDAV THK 14.04.16
-            RecRefToDelete_PTR.Name() = Division_LT.TableName():
+                    Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), ErrorMessageTableCaption);
+            RecordRef.Name() = BETFNDivision.TableName():
                 begin
-                    if FindItem(RecRefToDelete_PTR) then
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), Item_LT.TableCaption());
-                    if FindMainWaregroup(RecRefToDelete_PTR) then
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), MainWaregroup_LT.TableCaption());
-                    if FindItemCategory(RecRefToDelete_PTR) then
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemCategory_LT.TableCaption());
+                    if FindItem(RecordRef) then
+                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), Item.TableCaption());
+                    if FindMainWaregroup(RecordRef) then
+                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), BETFNMainWaregroup.TableCaption());
+                    if FindItemCategory(RecordRef) then
+                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), ItemCategory.TableCaption());
                 end;
-            RecRefToDelete_PTR.Name() = MainWaregroup_LT.TableName():
+            RecordRef.Name() = BETFNMainWaregroup.TableName():
                 begin
-                    if FindItem(RecRefToDelete_PTR) then
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), Item_LT.TableCaption());
-                    if FindItemCategory(RecRefToDelete_PTR) then
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ItemCategory_LT.TableCaption());
+                    if FindItem(RecordRef) then
+                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), Item.TableCaption());
+                    if FindItemCategory(RecordRef) then
+                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), ItemCategory.TableCaption());
                 end;
-            RecRefToDelete_PTR.Name() = ItemCategory_LT.TableName():
-                if FindItem(RecRefToDelete_PTR) then
-                    Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), Item_LT.TableCaption());
-            RecRefToDelete_PTR.Name() = Vendor_LT.TableName():
-                if FindItem(RecRefToDelete_PTR) then
-                    Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), Item_LT.TableCaption());
-            RecRefToDelete_PTR.Name() = Brand_LT.TableName():
+            RecordRef.Name() = ItemCategory.TableName():
+                if FindItem(RecordRef) then
+                    Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), Item.TableCaption());
+            RecordRef.Name() = Vendor.TableName():
+                if FindItem(RecordRef) then
+                    Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), Item.TableCaption());
+            RecordRef.Name() = BETFNBrand.TableName():
                 begin
-                    if FindItem(RecRefToDelete_PTR) then
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), Item_LT.TableCaption());
-                    if FindBrandsAssigned(RecRefToDelete_PTR) then
-                        Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), BrandsAssigned_LT.TableCaption());
+                    if FindItem(RecordRef) then
+                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), Item.TableCaption());
+                    if FindBrandsAssigned(RecordRef) then
+                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), BETFNBrandsAssigned.TableCaption());
                 end;
-            RecRefToDelete_PTR.Name() = Season_LT.TableName():
-                if FindItem(RecRefToDelete_PTR) then
-                    Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), Item_LT.TableCaption());
-            // BEDAV THK 29.01.16...
-            RecRefToDelete_PTR.Name() = EAN_LT.TableName():
+            RecordRef.Name() = BETFNSeason.TableName():
+                if FindItem(RecordRef) then
+                    Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), Item.TableCaption());
+            RecordRef.Name() = BETFNEAN.TableName():
                 if FindTransactions('', '', '', '', '',
-                                    Format(RecRefToDelete_PTR.Field(EAN_LT.FieldNo(Code))), ErrorMessageTableCaption_L)
+                                    Format(RecordRef.Field(BETFNEAN.FieldNo(Code))), ErrorMessageTableCaption)
                 then
-                    Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ErrorMessageTableCaption_L);
-            // ...BEDAV THK 29.01.16
-
-            // BEDAV THK 11.02.16...
-            RecRefToDelete_PTR.Name() in [PaymentTerms_LT.TableName(),
-                                        CustomerPriceGroup_LT.TableName(),
-                                        ShipmentMethod_LT.TableName(),
-                                        PaymentMethod_LT.TableName(),
-                                        ShippingAgent_LT.TableName(),
-                                        ShippingAgentServices_LT.TableName(),
-                                        SupplierCondition_LT.TableName(),
-                                        ShiptoAddress_LT.TableName() //BEDAV SF 16.02.16
+                    Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), ErrorMessageTableCaption);
+            RecordRef.Name() in [PaymentTerms.TableName(),
+                                        CustomerPriceGroup.TableName(),
+                                        ShipmentMethod.TableName(),
+                                        PaymentMethod.TableName(),
+                                        ShippingAgent.TableName(),
+                                        ShippingAgentServices.TableName(),
+                                        BETFNSupplierCondition.TableName(),
+                                        ShiptoAddress.TableName()
                                         ]:
 
-                if FindDocument(RecRefToDelete_PTR, ErrorMessageTableCaption_L) then
-                    Error(DependentEntryFoundErr, RecRefToDelete_PTR.Caption(), RecRefToDelete_PTR.GetPosition(), ErrorMessageTableCaption_L);
-        // ...BEDAV THK 11.02.16
+                if FindDocument(RecordRef, ErrorMessageTableCaption) then
+                    Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), ErrorMessageTableCaption);
         end;
     end;
 
     /// <summary>
     /// FindItemVariant.
     /// </summary>
-    /// <param name="RecRefToFindWith_PTR">RecordRef.</param>
+    /// <param name="RecordRef">RecordRef.</param>
     /// <returns>Return value of type Boolean.</returns>
-    procedure FindItemVariant(RecRefToFindWith_PTR: RecordRef): Boolean
+    procedure FindItemVariant(RecordRef: RecordRef): Boolean
     var
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
-        SizesAssigned_LT: Record "BET FN Sizes Assigned";
-        ItemVariant_LT: Record "Item Variant";
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+        BETFNSizesAssigned: Record "BET FN Sizes Assigned";
+        ItemVariant: Record "Item Variant";
     begin
-        ItemVariant_LT.Reset();
-        case RecRefToFindWith_PTR.Name() of
-            ColoursAssigned_LT.TableName():
+        ItemVariant.Reset();
+        case RecordRef.Name() of
+            BETFNColoursAssigned.TableName():
                 begin
-                    ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
-                    ItemVariant_LT.SetRange("Item No.", Format(RecRefToFindWith_PTR.Field(ColoursAssigned_LT.FieldNo("Item No."))));
-                    ItemVariant_LT.SetRange("BET FN Colour", Format(RecRefToFindWith_PTR.Field(ColoursAssigned_LT.FieldNo("Colour Code"))));
+                    ItemVariant.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
+                    ItemVariant.SetRange("Item No.", Format(RecordRef.Field(BETFNColoursAssigned.FieldNo("Item No."))));
+                    ItemVariant.SetRange("BET FN Colour", Format(RecordRef.Field(BETFNColoursAssigned.FieldNo("Colour Code"))));
                 end;
-            SizeRunsAssigned_LT.TableName():
+            BETFNSizeRunsAssigned.TableName():
                 begin
-                    ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
-                    ItemVariant_LT.SetRange("BET FN Size Run", Format(RecRefToFindWith_PTR.Field(SizeRunsAssigned_LT.FieldNo("Size Run"))));
-                    ItemVariant_LT.SetRange("Item No.", Format(RecRefToFindWith_PTR.Field(SizeRunsAssigned_LT.FieldNo("Item No."))));
+                    ItemVariant.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
+                    ItemVariant.SetRange("BET FN Size Run", Format(RecordRef.Field(BETFNSizeRunsAssigned.FieldNo("Size Run"))));
+                    ItemVariant.SetRange("Item No.", Format(RecordRef.Field(BETFNSizeRunsAssigned.FieldNo("Item No."))));
                 end;
-            SizesAssigned_LT.TableName():
+            BETFNSizesAssigned.TableName():
                 begin
-                    ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
-                    ItemVariant_LT.SetRange("BET FN Size Run", Format(RecRefToFindWith_PTR.Field(SizesAssigned_LT.FieldNo("Size Run"))));
-                    ItemVariant_LT.SetRange("BET FN Size", Format(RecRefToFindWith_PTR.Field(SizesAssigned_LT.FieldNo(Size))));
+                    ItemVariant.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
+                    ItemVariant.SetRange("BET FN Size Run", Format(RecordRef.Field(BETFNSizesAssigned.FieldNo("Size Run"))));
+                    ItemVariant.SetRange("BET FN Size", Format(RecordRef.Field(BETFNSizesAssigned.FieldNo(Size))));
                 end;
         end;
-        exit(not ItemVariant_LT.IsEmpty());
+        exit(not ItemVariant.IsEmpty());
     end;
 
     /// <summary>
     /// FindEAN.
     /// </summary>
-    /// <param name="RecRefToFindWith_PTR">RecordRef.</param>
+    /// <param name="RecordRef">RecordRef.</param>
     /// <returns>Return value of type Boolean.</returns>
-    procedure FindEAN(RecRefToFindWith_PTR: RecordRef): Boolean
+    procedure FindEAN(RecordRef: RecordRef): Boolean
     var
-        EAN_LT: Record "BET FN EAN";
-        ItemVariant_LT: Record "Item Variant";
+        BETFNEAN: Record "BET FN EAN";
+        ItemVariant: Record "Item Variant";
     begin
-        EAN_LT.Reset();
-        case RecRefToFindWith_PTR.Name() of
-            ItemVariant_LT.TableName():
+        BETFNEAN.Reset();
+        case RecordRef.Name() of
+            ItemVariant.TableName():
                 begin
-                    EAN_LT.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure Code");
-                    EAN_LT.SetRange("Item No.", Format(RecRefToFindWith_PTR.Field(ItemVariant_LT.FieldNo("Item No."))));
-                    EAN_LT.SetRange("Variant Code", Format(RecRefToFindWith_PTR.Field(ItemVariant_LT.FieldNo(Code))));
+                    BETFNEAN.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure Code");
+                    BETFNEAN.SetRange("Item No.", Format(RecordRef.Field(ItemVariant.FieldNo("Item No."))));
+                    BETFNEAN.SetRange("Variant Code", Format(RecordRef.Field(ItemVariant.FieldNo(Code))));
                 end;
         end;
-        exit(not EAN_LT.IsEmpty());
+        exit(not BETFNEAN.IsEmpty());
     end;
 
     /// <summary>
     /// FindLot.
     /// </summary>
-    /// <param name="RecRefToFindWith_PTR">RecordRef.</param>
+    /// <param name="RecordRef">RecordRef.</param>
     /// <returns>Return value of type Boolean.</returns>
-    procedure FindLot(RecRefToFindWith_PTR: RecordRef): Boolean
+    procedure FindLot(RecordRef: RecordRef): Boolean
     var
-        LotDetailLine_LT: Record "BET FN Lot Detail Line";
-        ItemVariant_LT: Record "Item Variant";
+        BETFNLotDetailLine: Record "BET FN Lot Detail Line";
+        ItemVariant: Record "Item Variant";
     begin
-        // BEDAV USC 19.01.17 Anpassung an neues Lot-Datenmodell (#824)
-        LotDetailLine_LT.Reset();
-        LotDetailLine_LT.SetRange("Item No.", Format(RecRefToFindWith_PTR.Field(ItemVariant_LT.FieldNo("Item No."))));
-        LotDetailLine_LT.SetRange("Variant Code", Format(RecRefToFindWith_PTR.Field(ItemVariant_LT.FieldNo(Code))));
-        exit(not LotDetailLine_LT.IsEmpty());
+        BETFNLotDetailLine.Reset();
+        BETFNLotDetailLine.SetRange("Item No.", Format(RecordRef.Field(ItemVariant.FieldNo("Item No."))));
+        BETFNLotDetailLine.SetRange("Variant Code", Format(RecordRef.Field(ItemVariant.FieldNo(Code))));
+        exit(not BETFNLotDetailLine.IsEmpty());
     end;
 
     local procedure FindSalesPrice2(RecRefToFindWith: RecordRef): Boolean
@@ -439,85 +335,85 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
     /// <summary>
     /// FindItemReference.
     /// </summary>
-    /// <param name="RecRefToFindWith_PTR">RecordRef.</param>
+    /// <param name="RecordRef">RecordRef.</param>
     /// <returns>Return value of type Boolean.</returns>
-    procedure FindItemReference(RecRefToFindWith_PTR: RecordRef): Boolean
+    procedure FindItemReference(RecordRef: RecordRef): Boolean
     var
-        ItemReference_LT: Record "Item Reference";
-        ItemVariant_LT: Record "Item Variant";
+        ItemReference: Record "Item Reference";
+        ItemVariant: Record "Item Variant";
     begin
-        ItemReference_LT.Reset();
-        case RecRefToFindWith_PTR.Name() of
-            ItemVariant_LT.TableName():
+        ItemReference.Reset();
+        case RecordRef.Name() of
+            ItemVariant.TableName():
                 begin
-                    ItemReference_LT.SetRange("Item No.", Format(RecRefToFindWith_PTR.Field(ItemVariant_LT.FieldNo("Item No."))));
-                    ItemReference_LT.SetRange("Variant Code", Format(RecRefToFindWith_PTR.Field(ItemVariant_LT.FieldNo(Code))));
+                    ItemReference.SetRange("Item No.", Format(RecordRef.Field(ItemVariant.FieldNo("Item No."))));
+                    ItemReference.SetRange("Variant Code", Format(RecordRef.Field(ItemVariant.FieldNo(Code))));
                 end;
         end;
-        exit(not ItemReference_LT.IsEmpty());
+        exit(not ItemReference.IsEmpty());
     end;
 
     /// <summary>
     /// FindItemOversize.
     /// </summary>
-    /// <param name="RecRefToFindWith_PTR">RecordRef.</param>
+    /// <param name="RecordRef">RecordRef.</param>
     /// <returns>Return value of type Boolean.</returns>
-    procedure FindItemOversize(RecRefToFindWith_PTR: RecordRef): Boolean
+    procedure FindItemOversize(RecordRef: RecordRef): Boolean
     var
-        ItemOversize_LT: Record "BET FN Item Oversizes";
-        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
-        SizesAssigned_LT: Record "BET FN Sizes Assigned";
-        ItemVariant_LT: Record "Item Variant";
+        BETFNItemOversizes: Record "BET FN Item Oversizes";
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+        BETFNSizesAssigned: Record "BET FN Sizes Assigned";
+        ItemVariant: Record "Item Variant";
     begin
-        ItemOversize_LT.Reset();
-        case RecRefToFindWith_PTR.Name() of
-            ItemVariant_LT.TableName():
+        BETFNItemOversizes.Reset();
+        case RecordRef.Name() of
+            ItemVariant.TableName():
                 begin
-                    ItemOversize_LT.SetRange("Item No.", Format(RecRefToFindWith_PTR.Field(ItemVariant_LT.FieldNo("Item No."))));
-                    ItemOversize_LT.SetRange("Size Run", Format(RecRefToFindWith_PTR.Field(ItemVariant_LT.FieldNo("BET FN Size Run"))));
-                    ItemOversize_LT.SetRange(Size, Format(RecRefToFindWith_PTR.Field(ItemVariant_LT.FieldNo("BET FN Size"))));
+                    BETFNItemOversizes.SetRange("Item No.", Format(RecordRef.Field(ItemVariant.FieldNo("Item No."))));
+                    BETFNItemOversizes.SetRange("Size Run", Format(RecordRef.Field(ItemVariant.FieldNo("BET FN Size Run"))));
+                    BETFNItemOversizes.SetRange(Size, Format(RecordRef.Field(ItemVariant.FieldNo("BET FN Size"))));
                 end;
-            SizeRunsAssigned_LT.TableName():
+            BETFNSizeRunsAssigned.TableName():
                 begin
-                    ItemOversize_LT.SetRange("Item No.", Format(RecRefToFindWith_PTR.Field(SizeRunsAssigned_LT.FieldNo("Item No."))));
-                    ItemOversize_LT.SetRange("Size Run", Format(RecRefToFindWith_PTR.Field(SizeRunsAssigned_LT.FieldNo("Size Run"))));
+                    BETFNItemOversizes.SetRange("Item No.", Format(RecordRef.Field(BETFNSizeRunsAssigned.FieldNo("Item No."))));
+                    BETFNItemOversizes.SetRange("Size Run", Format(RecordRef.Field(BETFNSizeRunsAssigned.FieldNo("Size Run"))));
                 end;
-            SizesAssigned_LT.TableName():
+            BETFNSizesAssigned.TableName():
                 begin
-                    ItemOversize_LT.SetRange("Size Run",
-                                             Format(RecRefToFindWith_PTR.Field(SizesAssigned_LT.FieldNo(SizesAssigned_LT."Size Run"))));
-                    ItemOversize_LT.SetRange(Size, Format(RecRefToFindWith_PTR.Field(SizesAssigned_LT.FieldNo(Size))));
+                    BETFNItemOversizes.SetRange("Size Run",
+                                             Format(RecordRef.Field(BETFNSizesAssigned.FieldNo(BETFNSizesAssigned."Size Run"))));
+                    BETFNItemOversizes.SetRange(Size, Format(RecordRef.Field(BETFNSizesAssigned.FieldNo(Size))));
                 end;
         end;
-        exit(not ItemOversize_LT.IsEmpty());
+        exit(not BETFNItemOversizes.IsEmpty());
     end;
 
     /// <summary>
     /// FindItemSubstitution.
     /// </summary>
-    /// <param name="RecRefToFindWith_PTR">RecordRef.</param>
+    /// <param name="RecordRef">RecordRef.</param>
     /// <returns>Return value of type Boolean.</returns>
-    procedure FindItemSubstitution(RecRefToFindWith_PTR: RecordRef): Boolean
+    procedure FindItemSubstitution(RecordRef: RecordRef): Boolean
     var
-        ItemSubstitution_LT: Record "Item Substitution";
-        ItemVariant_LT: Record "Item Variant";
+        ItemSubstitution: Record "Item Substitution";
+        ItemVariant: Record "Item Variant";
     begin
-        ItemSubstitution_LT.Reset();
-        case RecRefToFindWith_PTR.Name() of
-            ItemVariant_LT.TableName():
+        ItemSubstitution.Reset();
+        case RecordRef.Name() of
+            ItemVariant.TableName():
                 begin
-                    ItemSubstitution_LT.SetRange(Type, ItemSubstitution_LT.Type::Item);
-                    ItemSubstitution_LT.SetRange("No.", Format(RecRefToFindWith_PTR.Field(ItemVariant_LT.FieldNo("Item No."))));
-                    ItemSubstitution_LT.SetRange("Variant Code", Format(RecRefToFindWith_PTR.Field(ItemVariant_LT.FieldNo(Code))));
-                    if ItemSubstitution_LT.FindFirst() then
+                    ItemSubstitution.SetRange(Type, ItemSubstitution.Type::Item);
+                    ItemSubstitution.SetRange("No.", Format(RecordRef.Field(ItemVariant.FieldNo("Item No."))));
+                    ItemSubstitution.SetRange("Variant Code", Format(RecordRef.Field(ItemVariant.FieldNo(Code))));
+                    if ItemSubstitution.FindFirst() then
                         exit(true);
-                    ItemSubstitution_LT.Reset();
-                    ItemSubstitution_LT.SetRange("Substitute Type", ItemSubstitution_LT."Substitute Type"::Item);
-                    ItemSubstitution_LT.SetRange(ItemSubstitution_LT."Substitute No.",
-                      Format(RecRefToFindWith_PTR.Field(ItemVariant_LT.FieldNo("Item No."))));
-                    ItemSubstitution_LT.SetRange(ItemSubstitution_LT."Substitute Variant Code",
-                      Format(RecRefToFindWith_PTR.Field(ItemVariant_LT.FieldNo(Code))));
-                    if not ItemSubstitution_LT.IsEmpty() then
+                    ItemSubstitution.Reset();
+                    ItemSubstitution.SetRange("Substitute Type", ItemSubstitution."Substitute Type"::Item);
+                    ItemSubstitution.SetRange(ItemSubstitution."Substitute No.",
+                      Format(RecordRef.Field(ItemVariant.FieldNo("Item No."))));
+                    ItemSubstitution.SetRange(ItemSubstitution."Substitute Variant Code",
+                      Format(RecordRef.Field(ItemVariant.FieldNo(Code))));
+                    if not ItemSubstitution.IsEmpty() then
                         exit(true);
                 end;
         end;
@@ -526,199 +422,194 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
     /// <summary>
     /// FindDependenciesPerName.
     /// </summary>
-    /// <param name="FieldRefToFindWith_P">FieldRef.</param>
+    /// <param name="FieldRef">FieldRef.</param>
     [Obsolete('Not used', '25.1')]
-    procedure FindDependenciesPerName(FieldRefToFindWith_P: FieldRef)
+    procedure FindDependenciesPerName(FieldRef: FieldRef)
     var
-        TempObject_LT: Record AllObjWithCaption temporary;
-        FieldSearch_LT: Record "Field";
-        FieldToFindWith_LT: Record "Field";
-        RecRefSearch_L: RecordRef;
-        RecRefToFindWith_L: RecordRef;
-        ViewText_L: Text[250];
+        TempAllObjWithCaption: Record AllObjWithCaption temporary;
+        FieldSearch: Record "Field";
+        FieldToFindWith: Record "Field";
+        RecRefSearch: RecordRef;
+        RecRefToFindWith: RecordRef;
+        ViewText: Text[250];
     begin
-        // not use
+        RecRefToFindWith := FieldRef.Record();
+        FieldToFindWith.Get(RecRefToFindWith.Number(), FieldRef.Number());
 
-        RecRefToFindWith_L := FieldRefToFindWith_P.Record();
-        FieldToFindWith_LT.Get(RecRefToFindWith_L.Number(), FieldRefToFindWith_P.Number());
-
-        FieldSearch_LT.Reset();
-        FieldSearch_LT.SetRange(FieldName, FieldToFindWith_LT.FieldName);
-        if FieldSearch_LT.FindSet() then
+        FieldSearch.Reset();
+        FieldSearch.SetRange(FieldName, FieldToFindWith.FieldName);
+        if FieldSearch.FindSet() then
             repeat
-                RecRefSearch_L.Open(FieldSearch_LT.TableNo);
+                RecRefSearch.Open(FieldSearch.TableNo);
 #pragma warning disable AA0217
-                ViewText_L := CopyStr(StrSubstNo('SORTING(%1) WHERE(%2=%3)', RecRefSearch_L.CurrentKey(), FieldRefToFindWith_P.Caption(),
-                  FieldRefToFindWith_P.Value()), 1, MaxStrLen(ViewText_L));
+                ViewText := CopyStr(StrSubstNo('SORTING(%1) WHERE(%2=%3)', RecRefSearch.CurrentKey(), FieldRef.Caption(),
+                  FieldRef.Value()), 1, MaxStrLen(ViewText));
 #pragma warning restore AA0217
-                if RecRefSearch_L.FindFirst() then begin
-                    TempObject_LT.Init();
-                    TempObject_LT."Object Type" := TempObject_LT."Object Type"::Table;
-                    TempObject_LT."Object ID" := RecRefSearch_L.Number();
-                    TempObject_LT.Insert();
+                if RecRefSearch.FindFirst() then begin
+                    TempAllObjWithCaption.Init();
+                    TempAllObjWithCaption."Object Type" := TempAllObjWithCaption."Object Type"::Table;
+                    TempAllObjWithCaption."Object ID" := RecRefSearch.Number();
+                    TempAllObjWithCaption.Insert();
                 end;
-            until FieldSearch_LT.Next() = 0;
+            until FieldSearch.Next() = 0;
     end;
 
     /// <summary>
     /// FindTransactions.
     /// </summary>
-    /// <param name="ItemNo_P">Code[20].</param>
-    /// <param name="VariantCode_P">Code[10].</param>
-    /// <param name="LotCode_P">Code[10].</param>
-    /// <param name="SerialNo_P">Code[20].</param>
-    /// <param name="LotNo_P">Code[20].</param>
-    /// <param name="EANCode_P">Code[20].</param>
-    /// <param name="TableCaption_P">VAR Text[250].</param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="VariantCode">Code[10].</param>
+    /// <param name="LotCode">Code[10].</param>
+    /// <param name="SerialNo">Code[20].</param>
+    /// <param name="LotNo">Code[20].</param>
+    /// <param name="EANCode">Code[20].</param>
+    /// <param name="TableCaption">VAR Text[250].</param>
     /// <returns>Return value of type Boolean.</returns>
-    procedure FindTransactions(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LotCode_P: Code[10]; SerialNo_P: Code[20]; LotNo_P: Code[20]; EANCode_P: Code[20]; var TableCaption_P: Text[250]): Boolean
+    procedure FindTransactions(ItemNo: Code[20]; VariantCode: Code[10]; LotCode: Code[10]; SerialNo: Code[20]; LotNo: Code[20]; EANCode: Code[20]; var TableCaption: Text[250]): Boolean
     var
-        ItemJnlLine_LT: Record "Item Journal Line";
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
-        PhysInvRecLine_LT: Record "Phys. Invt. Record Line";
-        PurchLine_LT: Record "Purchase Line";
-        ReservEntry_LT: Record "Reservation Entry";
-        SalesLine_LT: Record "Sales Line";
-        TransferLine_LT: Record "Transfer Line";
-        CheckReservation_L: Boolean;
+        ItemJournalLine: Record "Item Journal Line";
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        PhysInvtRecordLine: Record "Phys. Invt. Record Line";
+        PurchaseLine: Record "Purchase Line";
+        ReservationEntry: Record "Reservation Entry";
+        SalesLine: Record "Sales Line";
+        TransferLine: Record "Transfer Line";
+        CheckReservation: Boolean;
     begin
-        ItemLedgerEntry_LT.Reset();
-        SalesLine_LT.Reset();
-        PurchLine_LT.Reset();
-        ItemJnlLine_LT.Reset();
-        TransferLine_LT.Reset();
-        PhysInvRecLine_LT.Reset();
-        ReservEntry_LT.Reset();
+        ItemLedgerEntry.Reset();
+        SalesLine.Reset();
+        PurchaseLine.Reset();
+        ItemJournalLine.Reset();
+        TransferLine.Reset();
+        PhysInvtRecordLine.Reset();
+        ReservationEntry.Reset();
         case true of
-            ItemNo_P <> '':
+            ItemNo <> '':
                 begin
-                    ItemLedgerEntry_LT.SetCurrentKey("Item No.");
-                    ItemLedgerEntry_LT.SetRange("Item No.", ItemNo_P);
+                    ItemLedgerEntry.SetCurrentKey("Item No.");
+                    ItemLedgerEntry.SetRange("Item No.", ItemNo);
 
-                    SalesLine_LT.SetCurrentKey(Type, "No.");
-                    SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
-                    SalesLine_LT.SetRange("No.", ItemNo_P);
+                    SalesLine.SetCurrentKey(Type, "No.");
+                    SalesLine.SetRange(Type, SalesLine.Type::Item);
+                    SalesLine.SetRange("No.", ItemNo);
 
-                    PurchLine_LT.SetCurrentKey(Type, "No.");
-                    PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
-                    PurchLine_LT.SetRange("No.", ItemNo_P);
+                    PurchaseLine.SetCurrentKey(Type, "No.");
+                    PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);
+                    PurchaseLine.SetRange("No.", ItemNo);
 
-                    ItemJnlLine_LT.SetCurrentKey("Item No.");
-                    ItemJnlLine_LT.SetRange("Item No.", ItemNo_P);
+                    ItemJournalLine.SetCurrentKey("Item No.");
+                    ItemJournalLine.SetRange("Item No.", ItemNo);
 
-                    TransferLine_LT.SetCurrentKey("Item No.");
-                    TransferLine_LT.SetRange("Item No.", ItemNo_P);
+                    TransferLine.SetCurrentKey("Item No.");
+                    TransferLine.SetRange("Item No.", ItemNo);
 
-                    PhysInvRecLine_LT.SetRange("Item No.", ItemNo_P);
+                    PhysInvtRecordLine.SetRange("Item No.", ItemNo);
 
-                    if VariantCode_P <> '' then begin
-                        ItemLedgerEntry_LT.SetRange("Variant Code", VariantCode_P);
-                        SalesLine_LT.SetRange("Variant Code", VariantCode_P);
-                        PurchLine_LT.SetRange("Variant Code", VariantCode_P);
-                        ItemJnlLine_LT.SetRange("Variant Code", VariantCode_P);
-                        TransferLine_LT.SetRange("Variant Code", VariantCode_P);
-                        PhysInvRecLine_LT.SetRange("Variant Code", VariantCode_P);
+                    if VariantCode <> '' then begin
+                        ItemLedgerEntry.SetRange("Variant Code", VariantCode);
+                        SalesLine.SetRange("Variant Code", VariantCode);
+                        PurchaseLine.SetRange("Variant Code", VariantCode);
+                        ItemJournalLine.SetRange("Variant Code", VariantCode);
+                        TransferLine.SetRange("Variant Code", VariantCode);
+                        PhysInvtRecordLine.SetRange("Variant Code", VariantCode);
                     end else
-                        if LotCode_P <> '' then begin
-                            SalesLine_LT.SetRange("BET FN Lot Code", LotCode_P);
-                            PurchLine_LT.SetRange("BET FN Lot Code", LotCode_P);
+                        if LotCode <> '' then begin
+                            SalesLine.SetRange("BET FN Lot Code", LotCode);
+                            PurchaseLine.SetRange("BET FN Lot Code", LotCode);
                         end;
                 end;
-            (SerialNo_P <> '') and (LotNo_P <> ''):
+            (SerialNo <> '') and (LotNo <> ''):
                 begin
-                    ItemLedgerEntry_LT.SetCurrentKey("Lot No.", "Serial No.");
-                    ItemLedgerEntry_LT.SetRange("Lot No.", LotNo_P);
-                    ItemLedgerEntry_LT.SetRange("Serial No.", SerialNo_P);
+                    ItemLedgerEntry.SetCurrentKey("Lot No.", "Serial No.");
+                    ItemLedgerEntry.SetRange("Lot No.", LotNo);
+                    ItemLedgerEntry.SetRange("Serial No.", SerialNo);
 
-                    ItemJnlLine_LT.SetCurrentKey("Lot No.", "Serial No.");
-                    ItemJnlLine_LT.SetRange("Lot No.", LotNo_P);
-                    ItemJnlLine_LT.SetRange("Serial No.", SerialNo_P);
+                    ItemJournalLine.SetCurrentKey("Lot No.", "Serial No.");
+                    ItemJournalLine.SetRange("Lot No.", LotNo);
+                    ItemJournalLine.SetRange("Serial No.", SerialNo);
 
-                    PhysInvRecLine_LT.SetCurrentKey("Serial No.");
-                    PhysInvRecLine_LT.SetRange("Lot No.", LotNo_P);
-                    PhysInvRecLine_LT.SetRange("Serial No.", SerialNo_P);
+                    PhysInvtRecordLine.SetCurrentKey("Serial No.");
+                    PhysInvtRecordLine.SetRange("Lot No.", LotNo);
+                    PhysInvtRecordLine.SetRange("Serial No.", SerialNo);
 
-                    CheckReservation_L := true;
-                    ReservEntry_LT.SetCurrentKey("Lot No.", "Serial No.");
-                    ReservEntry_LT.SetRange("Lot No.", LotNo_P);
-                    ReservEntry_LT.SetRange("Serial No.", SerialNo_P);
+                    CheckReservation := true;
+                    ReservationEntry.SetCurrentKey("Lot No.", "Serial No.");
+                    ReservationEntry.SetRange("Lot No.", LotNo);
+                    ReservationEntry.SetRange("Serial No.", SerialNo);
                 end;
-            (SerialNo_P = '') and (LotNo_P <> ''):
+            (SerialNo = '') and (LotNo <> ''):
                 begin
-                    ItemLedgerEntry_LT.SetCurrentKey("Lot No.");
-                    ItemLedgerEntry_LT.SetRange("Lot No.", LotNo_P);
+                    ItemLedgerEntry.SetCurrentKey("Lot No.");
+                    ItemLedgerEntry.SetRange("Lot No.", LotNo);
 
-                    ItemJnlLine_LT.SetCurrentKey("Lot No.");
-                    ItemJnlLine_LT.SetRange("Lot No.", LotNo_P);
+                    ItemJournalLine.SetCurrentKey("Lot No.");
+                    ItemJournalLine.SetRange("Lot No.", LotNo);
 
-                    PhysInvRecLine_LT.SetCurrentKey("Lot No.");
-                    PhysInvRecLine_LT.SetRange("Lot No.", LotNo_P);
+                    PhysInvtRecordLine.SetCurrentKey("Lot No.");
+                    PhysInvtRecordLine.SetRange("Lot No.", LotNo);
 
-                    CheckReservation_L := true;
-                    ReservEntry_LT.SetCurrentKey("Lot No.");
-                    ReservEntry_LT.SetRange("Lot No.", LotNo_P);
+                    CheckReservation := true;
+                    ReservationEntry.SetCurrentKey("Lot No.");
+                    ReservationEntry.SetRange("Lot No.", LotNo);
                 end;
-            EANCode_P <> '':
+            EANCode <> '':
                 begin
-                    ItemLedgerEntry_LT.SetRange("BET FN EAN Code", EANCode_P);
-                    SalesLine_LT.SetRange("BET FN EAN Code", EANCode_P);
-                    PurchLine_LT.SetRange("BET FN EAN Code", EANCode_P);
-                    ItemJnlLine_LT.SetRange("BET FN EAN Code", EANCode_P);
-                    // BEDAV THK 29.01.16...
-                    TransferLine_LT.SetRange("BET FN EAN Code", EANCode_P);
-                    PhysInvRecLine_LT.SetRange("BET FN EAN Code", EANCode_P);
-                    // ...BEDAV THK 29.01.16
+                    ItemLedgerEntry.SetRange("BET FN EAN Code", EANCode);
+                    SalesLine.SetRange("BET FN EAN Code", EANCode);
+                    PurchaseLine.SetRange("BET FN EAN Code", EANCode);
+                    ItemJournalLine.SetRange("BET FN EAN Code", EANCode);
+                    TransferLine.SetRange("BET FN EAN Code", EANCode);
+                    PhysInvtRecordLine.SetRange("BET FN EAN Code", EANCode);
                 end;
         end;
 
         case true of
-            LotCode_P <> '':
-                // Check T37 and T39 only
+            LotCode <> '':
                 case true of
-                    SalesLine_LT.FindFirst():
+                    SalesLine.FindFirst():
                         begin
-                            TableCaption_P := CopyStr(SalesLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
+                            TableCaption := CopyStr(SalesLine.TableCaption(), 1, MaxStrLen(TableCaption));
                             exit(true);
                         end;
-                    PurchLine_LT.FindFirst():
+                    PurchaseLine.FindFirst():
                         begin
-                            TableCaption_P := CopyStr(PurchLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
+                            TableCaption := CopyStr(PurchaseLine.TableCaption(), 1, MaxStrLen(TableCaption));
                             exit(true);
                         end;
                 end;
-            ItemLedgerEntry_LT.FindFirst():
+            ItemLedgerEntry.FindFirst():
                 begin
-                    TableCaption_P := CopyStr(ItemLedgerEntry_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
+                    TableCaption := CopyStr(ItemLedgerEntry.TableCaption(), 1, MaxStrLen(TableCaption));
                     exit(true);
                 end;
-            SalesLine_LT.FindFirst():
+            SalesLine.FindFirst():
                 begin
-                    TableCaption_P := CopyStr(SalesLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
+                    TableCaption := CopyStr(SalesLine.TableCaption(), 1, MaxStrLen(TableCaption));
                     exit(true);
                 end;
-            PurchLine_LT.FindFirst():
+            PurchaseLine.FindFirst():
                 begin
-                    TableCaption_P := CopyStr(PurchLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
+                    TableCaption := CopyStr(PurchaseLine.TableCaption(), 1, MaxStrLen(TableCaption));
                     exit(true);
                 end;
-            ItemJnlLine_LT.FindFirst():
+            ItemJournalLine.FindFirst():
                 begin
-                    TableCaption_P := CopyStr(ItemJnlLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
+                    TableCaption := CopyStr(ItemJournalLine.TableCaption(), 1, MaxStrLen(TableCaption));
                     exit(true);
                 end;
-            TransferLine_LT.FindFirst():
+            TransferLine.FindFirst():
                 begin
-                    TableCaption_P := CopyStr(TransferLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
+                    TableCaption := CopyStr(TransferLine.TableCaption(), 1, MaxStrLen(TableCaption));
                     exit(true);
                 end;
-            PhysInvRecLine_LT.FindFirst():
+            PhysInvtRecordLine.FindFirst():
                 begin
-                    TableCaption_P := CopyStr(PhysInvRecLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
+                    TableCaption := CopyStr(PhysInvtRecordLine.TableCaption(), 1, MaxStrLen(TableCaption));
                     exit(true);
                 end;
-            CheckReservation_L and ReservEntry_LT.FindFirst():
+            CheckReservation and ReservationEntry.FindFirst():
                 begin
-                    TableCaption_P := CopyStr(ReservEntry_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
+                    TableCaption := CopyStr(ReservationEntry.TableCaption(), 1, MaxStrLen(TableCaption));
                     exit(true);
                 end;
         end;
@@ -727,46 +618,35 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
     /// <summary>
     /// CheckModify.
     /// </summary>
-    /// <param name="RecRefToModify_PTR">RecordRef.</param>
-    procedure CheckModify(RecRefToModify_PTR: RecordRef)
+    /// <param name="RecordRef">RecordRef.</param>
+    procedure CheckModify(RecordRef: RecordRef)
     var
-        EAN_LT: Record "BET FN EAN";
-        LotDetailLine_LT: Record "BET FN Lot Detail Line";
-        ItemVariant_LT: Record "Item Variant";
+        BETFNEAN: Record "BET FN EAN";
+        BETFNLotDetailLine: Record "BET FN Lot Detail Line";
+        ItemVariant: Record "Item Variant";
         DependentEntryFoundErr: Label 'You cannot modify %1 [%2].\At least one dependent entry in table %3 has been found.', Comment = '%1 %2 %3';
-        ErrorMessageTableCaption_L: Text[250];
+        ErrorMessageTableCaption: Text[250];
     begin
         case true of
-            RecRefToModify_PTR.Name() = ItemVariant_LT.TableName():
+            RecordRef.Name() = ItemVariant.TableName():
                 case true of
-                    FindEAN(RecRefToModify_PTR):
-                        Error(DependentEntryFoundErr, RecRefToModify_PTR.Caption(), RecRefToModify_PTR.GetPosition(), EAN_LT.TableCaption());
-                    FindTransactions(Format(RecRefToModify_PTR.Field(ItemVariant_LT.FieldNo("Item No."))),
-                    Format(RecRefToModify_PTR.Field(ItemVariant_LT.FieldNo(Code))), '', '', '', '', ErrorMessageTableCaption_L):
-                        Error(DependentEntryFoundErr, RecRefToModify_PTR.Caption(), RecRefToModify_PTR.GetPosition(), ErrorMessageTableCaption_L);
+                    FindEAN(RecordRef):
+                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), BETFNEAN.TableCaption());
+                    FindTransactions(Format(RecordRef.Field(ItemVariant.FieldNo("Item No."))),
+                    Format(RecordRef.Field(ItemVariant.FieldNo(Code))), '', '', '', '', ErrorMessageTableCaption):
+                        Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), ErrorMessageTableCaption);
                 end;
-            RecRefToModify_PTR.Name() = EAN_LT.TableName():
-                if FindTransactions('', '', '', '', '', Format(RecRefToModify_PTR.Field(EAN_LT.FieldNo(Code))),
-                    ErrorMessageTableCaption_L)
+            RecordRef.Name() = BETFNEAN.TableName():
+                if FindTransactions('', '', '', '', '', Format(RecordRef.Field(BETFNEAN.FieldNo(Code))),
+                    ErrorMessageTableCaption)
                 then
-                    Error(DependentEntryFoundErr, RecRefToModify_PTR.Caption(), RecRefToModify_PTR.GetPosition(), ErrorMessageTableCaption_L);
-            // BEDAV THK 14.04.16...
-            RecRefToModify_PTR.Name() = LotDetailLine_LT.TableName():
-                if FindTransactions(Format(RecRefToModify_PTR.Field(LotDetailLine_LT.FieldNo("Item No."))), '',
-                    Format(RecRefToModify_PTR.Field(LotDetailLine_LT.FieldNo("Lot Code"))), '', '', '',
-                    ErrorMessageTableCaption_L)
+                    Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), ErrorMessageTableCaption);
+            RecordRef.Name() = BETFNLotDetailLine.TableName():
+                if FindTransactions(Format(RecordRef.Field(BETFNLotDetailLine.FieldNo("Item No."))), '',
+                    Format(RecordRef.Field(BETFNLotDetailLine.FieldNo("Lot Code"))), '', '', '',
+                    ErrorMessageTableCaption)
                 then
-                    Error(DependentEntryFoundErr, RecRefToModify_PTR.Caption(), RecRefToModify_PTR.GetPosition(), ErrorMessageTableCaption_L);
-        /*
-        RecRefToModify_PTR.Name() = LotLine_LT.TableName() : begin
-          if FindTransactions(Format(RecRefToModify_PTR.Field(LotLine_LT.FieldNo("Item No."))),'',
-             Format(RecRefToModify_PTR.Field(LotLine_LT.FieldNo("Lot Code"))),'','','',
-             ErrorMessageTableCaption_L)
-          then
-            Error(Text001_L,RecRefToModify_PTR.CAPTION,RecRefToModify_PTR.GetPosition(),ErrorMessageTableCaption_L);
-        end;
-        */
-        // ...BEDAV THK 14.04.16
+                    Error(DependentEntryFoundErr, RecordRef.Caption(), RecordRef.GetPosition(), ErrorMessageTableCaption);
         end;
 
     end;
@@ -774,29 +654,29 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
     /// <summary>
     /// CheckEANCode.
     /// </summary>
-    /// <param name="EANCode_P">Code[20].</param>
-    /// <param name="ThrowError_P">Boolean.</param>
+    /// <param name="EANCode">Code[20].</param>
+    /// <param name="ThrowError">Boolean.</param>
     /// <returns>Return value of type Boolean.</returns>
-    procedure CheckEANCode(EANCode_P: Code[20]; ThrowError_P: Boolean): Boolean
+    procedure CheckEANCode(EANCode: Code[20]; ThrowError: Boolean): Boolean
     var
         EANCheckDigitErr: Label 'EAN check digit error.';
         EANMustBeThirteenDigitsErr: Label 'The EAN must be 13-digit.';
         IsHandled, Result : Boolean;
     begin
-        OnBeforeCheckEANCode(IsHandled, Result, EANCode_P, ThrowError_P);
+        OnBeforeCheckEANCode(IsHandled, Result, EANCode, ThrowError);
         if IsHandled then
             exit(Result);
 
         case true of
-            StrLen(EANCode_P) <> 13:
+            StrLen(EANCode) <> 13:
                 begin
-                    if ThrowError_P then
+                    if ThrowError then
                         Error(EANMustBeThirteenDigitsErr);
                     exit(false);
                 end;
-            CopyStr(EANCode_P, 13, 1) <> Format(StrCheckSum(CopyStr(EANCode_P, 1, 12), '131313131313')):
+            CopyStr(EANCode, 13, 1) <> Format(StrCheckSum(CopyStr(EANCode, 1, 12), '131313131313')):
                 begin
-                    if ThrowError_P then
+                    if ThrowError then
                         Error(EANCheckDigitErr);
                     exit(false);
                 end;
@@ -808,30 +688,30 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
     /// <summary>
     /// TestItemVariantDelete.
     /// </summary>
-    /// <param name="ItemVariant_PT">Record "Item Variant".</param>
+    /// <param name="ItemVariant">Record "Item Variant".</param>
     /// <returns>Return value of type Boolean.</returns>
-    procedure TestItemVariantDelete(ItemVariant_PT: Record "Item Variant"): Boolean
+    procedure TestItemVariantDelete(ItemVariant: Record "Item Variant"): Boolean
     var
-        RecRefToDelete_LTR: RecordRef;
-        ErrorMessageTableCaption_L: Text[250];
+        RecordRef: RecordRef;
+        ErrorMessageTableCaption: Text[250];
     begin
-        RecRefToDelete_LTR.GetTable(ItemVariant_PT);
+        RecordRef.GetTable(ItemVariant);
 
         case true of
-            FindEAN(RecRefToDelete_LTR):
+            FindEAN(RecordRef):
                 exit(false);
-            FindLot(RecRefToDelete_LTR):
+            FindLot(RecordRef):
                 exit(false);
-            FindSalesPrice2(RecRefToDelete_LTR):
+            FindSalesPrice2(RecordRef):
                 exit(false);
-            FindItemReference(RecRefToDelete_LTR):
+            FindItemReference(RecordRef):
                 exit(false);
-            FindItemOversize(RecRefToDelete_LTR):
+            FindItemOversize(RecordRef):
                 exit(false);
-            FindItemSubstitution(RecRefToDelete_LTR):
+            FindItemSubstitution(RecordRef):
                 exit(false);
-            FindTransactions(Format(RecRefToDelete_LTR.Field(ItemVariant_PT.FieldNo("Item No."))),
-            Format(RecRefToDelete_LTR.Field(ItemVariant_PT.FieldNo(Code))), '', '', '', '', ErrorMessageTableCaption_L):
+            FindTransactions(Format(RecordRef.Field(ItemVariant.FieldNo("Item No."))),
+            Format(RecordRef.Field(ItemVariant.FieldNo(Code))), '', '', '', '', ErrorMessageTableCaption):
                 exit(false);
         end;
 
@@ -841,672 +721,677 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
     /// <summary>
     /// FindItem.
     /// </summary>
-    /// <param name="RecRefToFindWith_PTR">RecordRef.</param>
+    /// <param name="RecordRef">RecordRef.</param>
     /// <returns>Return value of type Boolean.</returns>
-    procedure FindItem(RecRefToFindWith_PTR: RecordRef): Boolean
+    procedure FindItem(RecordRef: RecordRef): Boolean
     var
-        Brand_LT: Record "BET FN Brand";
-        Division_LT: Record "BET FN Division";
-        MainWaregroup_LT: Record "BET FN Main Waregroup";
-        Season_LT: Record "BET FN Season";
-        Item_LT: Record Item;
-        ItemCategory_LT: Record "Item Category";
-        Vendor_LT: Record Vendor;
+        BETFNBrand: Record "BET FN Brand";
+        BETFNDivision: Record "BET FN Division";
+        BETFNMainWaregroup: Record "BET FN Main Waregroup";
+        BETFNSeason: Record "BET FN Season";
+        Item: Record Item;
+        ItemCategory: Record "Item Category";
+        Vendor: Record Vendor;
     begin
-        Item_LT.Reset();
-        case RecRefToFindWith_PTR.Name() of
-            Division_LT.TableName():
-                Item_LT.SetRange("BET FN Division", Format(RecRefToFindWith_PTR.Field(Division_LT.FieldNo(Code))));
-            MainWaregroup_LT.TableName():
-                Item_LT.SetRange("BET FN Main Waregroup", Format(RecRefToFindWith_PTR.Field(MainWaregroup_LT.FieldNo(Code))));
-            ItemCategory_LT.TableName():
+        Item.Reset();
+        case RecordRef.Name() of
+            BETFNDivision.TableName():
+                Item.SetRange("BET FN Division", Format(RecordRef.Field(BETFNDivision.FieldNo(Code))));
+            BETFNMainWaregroup.TableName():
+                Item.SetRange("BET FN Main Waregroup", Format(RecordRef.Field(BETFNMainWaregroup.FieldNo(Code))));
+            ItemCategory.TableName():
                 begin
-                    Item_LT.SetCurrentKey("Item Category Code");
-                    Item_LT.SetRange("Item Category Code", Format(RecRefToFindWith_PTR.Field(ItemCategory_LT.FieldNo(Code))));
+                    Item.SetCurrentKey("Item Category Code");
+                    Item.SetRange("Item Category Code", Format(RecordRef.Field(ItemCategory.FieldNo(Code))));
                 end;
-            Vendor_LT.TableName():
+            Vendor.TableName():
                 begin
-                    Item_LT.SetCurrentKey("Vendor No.");
-                    Item_LT.SetRange("Vendor No.", Format(RecRefToFindWith_PTR.Field(Vendor_LT.FieldNo("No."))));
+                    Item.SetCurrentKey("Vendor No.");
+                    Item.SetRange("Vendor No.", Format(RecordRef.Field(Vendor.FieldNo("No."))));
                 end;
-            Brand_LT.TableName():
-                Item_LT.SetRange("BET FN Brand", Format(RecRefToFindWith_PTR.Field(Brand_LT.FieldNo(Code))));
-            Season_LT.TableName():
-                Item_LT.SetRange("BET FN Season", Format(RecRefToFindWith_PTR.Field(Season_LT.FieldNo(Code))));
+            BETFNBrand.TableName():
+                Item.SetRange("BET FN Brand", Format(RecordRef.Field(BETFNBrand.FieldNo(Code))));
+            BETFNSeason.TableName():
+                Item.SetRange("BET FN Season", Format(RecordRef.Field(BETFNSeason.FieldNo(Code))));
         end;
-        exit(not Item_LT.IsEmpty());
+        exit(not Item.IsEmpty());
     end;
 
     /// <summary>
     /// FindMainWaregroup.
     /// </summary>
-    /// <param name="RecRefToFindWith_PTR">RecordRef.</param>
+    /// <param name="RecordRef">RecordRef.</param>
     /// <returns>Return value of type Boolean.</returns>
-    procedure FindMainWaregroup(RecRefToFindWith_PTR: RecordRef): Boolean
+    procedure FindMainWaregroup(RecordRef: RecordRef): Boolean
     var
-        Division_LT: Record "BET FN Division";
-        MainWaregroup_LT: Record "BET FN Main Waregroup";
+        BETFNDivision: Record "BET FN Division";
+        BETFNMainWaregroup: Record "BET FN Main Waregroup";
     begin
-        MainWaregroup_LT.Reset();
-        case RecRefToFindWith_PTR.Name() of
-            Division_LT.TableName():
-                MainWaregroup_LT.SetRange(Division, Format(RecRefToFindWith_PTR.Field(Division_LT.FieldNo(Code))));
+        BETFNMainWaregroup.Reset();
+        case RecordRef.Name() of
+            BETFNDivision.TableName():
+                BETFNMainWaregroup.SetRange(Division, Format(RecordRef.Field(BETFNDivision.FieldNo(Code))));
         end;
-        exit(not MainWaregroup_LT.IsEmpty());
+        exit(not BETFNMainWaregroup.IsEmpty());
     end;
 
     /// <summary>
     /// FindItemCategory.
     /// </summary>
-    /// <param name="RecRefToFindWith_PTR">RecordRef.</param>
+    /// <param name="RecordRef">RecordRef.</param>
     /// <returns>Return value of type Boolean.</returns>
-    procedure FindItemCategory(RecRefToFindWith_PTR: RecordRef): Boolean
+    procedure FindItemCategory(RecordRef: RecordRef): Boolean
     var
-        Division_LT: Record "BET FN Division";
-        MainWaregroup_LT: Record "BET FN Main Waregroup";
-        ItemCategory_LT: Record "Item Category";
+        BETFNDivision: Record "BET FN Division";
+        BETFNMainWaregroup: Record "BET FN Main Waregroup";
+        ItemCategory: Record "Item Category";
     begin
-        ItemCategory_LT.Reset();
-        case RecRefToFindWith_PTR.Name() of
-            MainWaregroup_LT.TableName():
-                ItemCategory_LT.SetRange("BET FN Main Waregroup", Format(RecRefToFindWith_PTR.Field(MainWaregroup_LT.FieldNo(Code))));
-            Division_LT.TableName():
-                ItemCategory_LT.SetRange("BET FN Division", Format(RecRefToFindWith_PTR.Field(Division_LT.FieldNo(Code))));
+        ItemCategory.Reset();
+        case RecordRef.Name() of
+            BETFNMainWaregroup.TableName():
+                ItemCategory.SetRange("BET FN Main Waregroup", Format(RecordRef.Field(BETFNMainWaregroup.FieldNo(Code))));
+            BETFNDivision.TableName():
+                ItemCategory.SetRange("BET FN Division", Format(RecordRef.Field(BETFNDivision.FieldNo(Code))));
         end;
-        exit(not ItemCategory_LT.IsEmpty());
+        exit(not ItemCategory.IsEmpty());
     end;
 
     /// <summary>
     /// FindBrandsAssigned.
     /// </summary>
-    /// <param name="RecRefToFindWith_PTR">RecordRef.</param>
+    /// <param name="RecordRef">RecordRef.</param>
     /// <returns>Return value of type Boolean.</returns>
-    procedure FindBrandsAssigned(RecRefToFindWith_PTR: RecordRef): Boolean
+    procedure FindBrandsAssigned(RecordRef: RecordRef): Boolean
     var
-        Brand_LT: Record "BET FN Brand";
-        BrandsAssigned_LT: Record "BET FN Brands Assigned";
+        BETFNBrand: Record "BET FN Brand";
+        BETFNBrandsAssigned: Record "BET FN Brands Assigned";
     begin
-        BrandsAssigned_LT.Reset();
-        case RecRefToFindWith_PTR.Name() of
-            Brand_LT.TableName():
+        BETFNBrandsAssigned.Reset();
+        case RecordRef.Name() of
+            BETFNBrand.TableName():
                 begin
-                    BrandsAssigned_LT.SetCurrentKey("Brand Code");
-                    BrandsAssigned_LT.SetRange("Brand Code", Format(RecRefToFindWith_PTR.Field(Brand_LT.FieldNo(Code))));
+                    BETFNBrandsAssigned.SetCurrentKey("Brand Code");
+                    BETFNBrandsAssigned.SetRange("Brand Code", Format(RecordRef.Field(BETFNBrand.FieldNo(Code))));
                 end;
         end;
-        exit(not BrandsAssigned_LT.IsEmpty());
+        exit(not BETFNBrandsAssigned.IsEmpty());
     end;
 
     /// <summary>
     /// CheckCompanyLocation.
     /// </summary>
-    /// <param name="ItemJournalLine_PT">Record "Item Journal Line".</param>
-    procedure CheckCompanyLocation(ItemJournalLine_PT: Record "Item Journal Line")
+    /// <param name="ItemJournalLine">Record "Item Journal Line".</param>
+    procedure CheckCompanyLocation(ItemJournalLine: Record "Item Journal Line")
     var
-        Location_LT: Record Location;
+        Location: Record Location;
         BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
         PostingNotAllowedErr: Label 'Posting is not allowed for location %1 in company %2.', Comment = '%1 %2';
     begin
-        // BEDAV FN BSF 09.07.2015 ...
-        if ItemJournalLine_PT."Location Code" = '' then
+        if ItemJournalLine."Location Code" = '' then
             exit;
-        Location_LT.Get(ItemJournalLine_PT."Location Code");
-        if Location_LT."BET FN Attached To Company" = '' then
+        Location.Get(ItemJournalLine."Location Code");
+        if Location."BET FN Attached To Company" = '' then
             exit;
-        if BETFNICDropShippingMgt.IsFNICDropShipping(Location_LT.Code) then
+        if BETFNICDropShippingMgt.IsFNICDropShipping(Location.Code) then
             exit;
-        if Location_LT."BET FN Attached To Company" <> CompanyName() then
-            Error(PostingNotAllowedErr, ItemJournalLine_PT."Location Code", CompanyName());
-        // ... BEDAV FN BSF 09.07.2015
+        if Location."BET FN Attached To Company" <> CompanyName() then
+            Error(PostingNotAllowedErr, ItemJournalLine."Location Code", CompanyName());
     end;
 
-    local procedure FindDocument(RecRefToFindWith_PTR: RecordRef; var TableCaption_P: Text[250]): Boolean
+    local procedure FindDocument(RecordRef: RecordRef; var TableCaption: Text[250]): Boolean
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        SupplierCondition_LT: Record "BET FN Supplier Condition";
-        CustLedgerEntry_LT: Record "Cust. Ledger Entry";
-        Customer_LT: Record Customer;
-        CustomerPriceGroup_LT: Record "Customer Price Group";
-        PaymentMethod_LT: Record "Payment Method";
-        PaymentTerms_LT: Record "Payment Terms";
-        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
-        PriceListLine_LT: Record "Price List Line";
-        PurchCrMemoHdr_LT: Record "Purch. Cr. Memo Hdr.";
-        PurchInvHeader_LT: Record "Purch. Inv. Header";
-        PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseHeaderArchive_LT: Record "Purchase Header Archive";
-        ReturnReceiptHeader_LT: Record "Return Receipt Header";
-        ReturnReceiptLine_LT: Record "Return Receipt Line";
-        ReturnShipmentHeader_LT: Record "Return Shipment Header";
-        SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
-        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
-        SalesHeader_LT: Record "Sales Header";
-        SalesHeaderArchive_LT: Record "Sales Header Archive";
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
-        SalesInvoiceLine_LT: Record "Sales Invoice Line";
-        SalesLine_LT: Record "Sales Line";
-        SalesLineArchive_LT: Record "Sales Line Archive";
-        SalesShipmentHeader_LT: Record "Sales Shipment Header";
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
-        ShiptoAddress_LT: Record "Ship-to Address";
-        ShipmentMethod_LT: Record "Shipment Method";
-        ShippingAgent_LT: Record "Shipping Agent";
-        ShippingAgentServices_LT: Record "Shipping Agent Services";
-        TransferHeader_LT: Record "Transfer Header";
-        TransferLine_LT: Record "Transfer Line";
-        TransferReceiptHeader_LT: Record "Transfer Receipt Header";
-        TransferReceiptLine_LT: Record "Transfer Receipt Line";
-        TransferShipmentHeader_LT: Record "Transfer Shipment Header";
-        TransferShipmentLine_LT: Record "Transfer Shipment Line";
-        Vendor_LT: Record Vendor;
-        VendorLedgerEntry_LT: Record "Vendor Ledger Entry";
-        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        ShippingAgentCode_L: Code[10];
-        Code_L: Code[20];
-        CustomerNo_L: Code[20];
-        SourceNo_L: Code[20];
-        TypeString_L: Text;
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNSupplierCondition: Record "BET FN Supplier Condition";
+        CustLedgerEntry: Record "Cust. Ledger Entry";
+        Customer: Record Customer;
+        CustomerPriceGroup: Record "Customer Price Group";
+        PaymentMethod: Record "Payment Method";
+        PaymentTerms: Record "Payment Terms";
+        PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
+        PriceListLine: Record "Price List Line";
+        PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr.";
+        PurchInvHeader: Record "Purch. Inv. Header";
+        PurchRcptHeader: Record "Purch. Rcpt. Header";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseHeaderArchive: Record "Purchase Header Archive";
+        ReturnReceiptHeader: Record "Return Receipt Header";
+        ReturnReceiptLine: Record "Return Receipt Line";
+        ReturnShipmentHeader: Record "Return Shipment Header";
+        SalesCrMemoHeader: Record "Sales Cr.Memo Header";
+        SalesCrMemoLine: Record "Sales Cr.Memo Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesHeaderArchive: Record "Sales Header Archive";
+        SalesLineArchive: Record "Sales Line Archive";
+        SalesInvoiceHeader: Record "Sales Invoice Header";
+        SalesInvoiceLine: Record "Sales Invoice Line";
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        ShiptoAddress: Record "Ship-to Address";
+        ShipmentMethod: Record "Shipment Method";
+        ShippingAgent: Record "Shipping Agent";
+        ShippingAgentServices: Record "Shipping Agent Services";
+        TransferHeader: Record "Transfer Header";
+        TransferLine: Record "Transfer Line";
+        TransferReceiptHeader: Record "Transfer Receipt Header";
+        TransferReceiptLine: Record "Transfer Receipt Line";
+        TransferShipmentHeader: Record "Transfer Shipment Header";
+        TransferShipmentLine: Record "Transfer Shipment Line";
+        Vendor: Record Vendor;
+        VendorLedgerEntry: Record "Vendor Ledger Entry";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        ShippingAgentCode: Code[10];
+        Code: Code[20];
+        CustomerNo: Code[20];
+        SourceNo: Code[20];
+        TypeString: Text;
     begin
-        // BEDAV THK 11.02.16
-        Clear(TableCaption_P);
-        Clear(Code_L);
-        case RecRefToFindWith_PTR.Name() of
-            PaymentTerms_LT.TableName():
+        Clear(TableCaption);
+        Clear(Code);
+        case RecordRef.Name() of
+            PaymentTerms.TableName():
                 begin
-                    Code_L := Format(RecRefToFindWith_PTR.Field(PaymentTerms_LT.FieldNo(Code)));
-                    Customer_LT.SetRange("Payment Terms Code", Code_L);
-                    Vendor_LT.SetRange("Payment Terms Code", Code_L);
-                    SalesHeader_LT.SetRange("Payment Terms Code", Code_L);
-                    PurchaseHeader_LT.SetRange("Payment Terms Code", Code_L);
-                    SalesShipmentHeader_LT.SetRange("Payment Terms Code", Code_L);
-                    SalesInvoiceHeader_LT.SetRange("Payment Terms Code", Code_L);
-                    SalesCrMemoHeader_LT.SetRange("Payment Terms Code", Code_L);
-                    PurchRcptHeader_LT.SetRange("Payment Terms Code", Code_L);
-                    PurchInvHeader_LT.SetRange("Payment Terms Code", Code_L);
-                    PurchCrMemoHdr_LT.SetRange("Payment Terms Code", Code_L);
-                    PaymentMethod_LT.SetRange("Direct Debit Pmt. Terms Code", Code_L);
-                    SalesHeaderArchive_LT.SetRange("Payment Terms Code", Code_L);
-                    PurchaseHeaderArchive_LT.SetRange("Payment Terms Code", Code_L);
-                    ReturnReceiptHeader_LT.SetRange("Payment Terms Code", Code_L);
-                    ReturnShipmentHeader_LT.SetRange("Payment Terms Code", Code_L);
-                    WarehouseShipmentHeader_LT.SetRange("BET FN Payment Terms Code", Code_L);
-                    SupplierCondition_LT.SetRange("Payment Terms Code", Code_L);
+                    Code := Format(RecordRef.Field(PaymentTerms.FieldNo(Code)));
+                    Customer.SetRange("Payment Terms Code", Code);
+                    Vendor.SetRange("Payment Terms Code", Code);
+                    SalesHeader.SetRange("Payment Terms Code", Code);
+                    PurchaseHeader.SetRange("Payment Terms Code", Code);
+                    SalesShipmentHeader.SetRange("Payment Terms Code", Code);
+                    SalesInvoiceHeader.SetRange("Payment Terms Code", Code);
+                    SalesCrMemoHeader.SetRange("Payment Terms Code", Code);
+                    PurchRcptHeader.SetRange("Payment Terms Code", Code);
+                    PurchInvHeader.SetRange("Payment Terms Code", Code);
+                    PurchCrMemoHdr.SetRange("Payment Terms Code", Code);
+                    PaymentMethod.SetRange("Direct Debit Pmt. Terms Code", Code);
+                    SalesHeaderArchive.SetRange("Payment Terms Code", Code);
+                    PurchaseHeaderArchive.SetRange("Payment Terms Code", Code);
+                    ReturnReceiptHeader.SetRange("Payment Terms Code", Code);
+                    ReturnShipmentHeader.SetRange("Payment Terms Code", Code);
+                    WarehouseShipmentHeader.SetRange("BET FN Payment Terms Code", Code);
+                    BETFNSupplierCondition.SetRange("Payment Terms Code", Code);
 
                     case true of
-                        (not Customer_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(Customer_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not Vendor_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(Vendor_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PurchaseHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PurchaseHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesInvoiceHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesInvoiceHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesCrMemoHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesCrMemoHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PurchRcptHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PurchRcptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PurchInvHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PurchInvHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PurchCrMemoHdr_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PurchCrMemoHdr_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PaymentMethod_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PaymentMethod_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesHeaderArchive_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PurchaseHeaderArchive_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PurchaseHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not ReturnReceiptHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(ReturnReceiptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not ReturnShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(ReturnShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not WarehouseShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(WarehouseShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SupplierCondition_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SupplierCondition_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
+                        (not Customer.IsEmpty()):
+                            TableCaption := CopyStr(Customer.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not Vendor.IsEmpty()):
+                            TableCaption := CopyStr(Vendor.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesHeader.IsEmpty()):
+                            TableCaption := CopyStr(SalesHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PurchaseHeader.IsEmpty()):
+                            TableCaption := CopyStr(PurchaseHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesShipmentHeader.IsEmpty()):
+                            TableCaption := CopyStr(SalesShipmentHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesInvoiceHeader.IsEmpty()):
+                            TableCaption := CopyStr(SalesInvoiceHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesCrMemoHeader.IsEmpty()):
+                            TableCaption := CopyStr(SalesCrMemoHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PurchRcptHeader.IsEmpty()):
+                            TableCaption := CopyStr(PurchRcptHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PurchInvHeader.IsEmpty()):
+                            TableCaption := CopyStr(PurchInvHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PurchCrMemoHdr.IsEmpty()):
+                            TableCaption := CopyStr(PurchCrMemoHdr.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PaymentMethod.IsEmpty()):
+                            TableCaption := CopyStr(PaymentMethod.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesHeaderArchive.IsEmpty()):
+                            TableCaption := CopyStr(SalesHeaderArchive.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PurchaseHeaderArchive.IsEmpty()):
+                            TableCaption := CopyStr(PurchaseHeaderArchive.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not ReturnReceiptHeader.IsEmpty()):
+                            TableCaption := CopyStr(ReturnReceiptHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not ReturnShipmentHeader.IsEmpty()):
+                            TableCaption := CopyStr(ReturnShipmentHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not WarehouseShipmentHeader.IsEmpty()):
+                            TableCaption := CopyStr(WarehouseShipmentHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not BETFNSupplierCondition.IsEmpty()):
+                            TableCaption := CopyStr(BETFNSupplierCondition.TableCaption(), 1, MaxStrLen(TableCaption));
                     end;
                 end;
-
-            CustomerPriceGroup_LT.TableName():
+            CustomerPriceGroup.TableName():
                 begin
-                    Code_L := Format(RecRefToFindWith_PTR.Field(CustomerPriceGroup_LT.FieldNo(Code)));
-                    Customer_LT.SetRange("Customer Price Group", Code_L);
-                    SalesHeader_LT.SetRange("Customer Price Group", Code_L);
-                    SalesLine_LT.SetRange("Customer Price Group", Code_L);
-                    SalesShipmentHeader_LT.SetRange("Customer Price Group", Code_L);
-                    SalesShipmentLine_LT.SetRange("Customer Price Group", Code_L);
-                    SalesInvoiceHeader_LT.SetRange("Customer Price Group", Code_L);
-                    SalesInvoiceLine_LT.SetRange("Customer Price Group", Code_L);
-                    SalesCrMemoHeader_LT.SetRange("Customer Price Group", Code_L);
-                    SalesCrMemoLine_LT.SetRange("Customer Price Group", Code_L);
-                    SalesHeaderArchive_LT.SetRange("Price Group Code", Code_L);
-                    SalesLineArchive_LT.SetRange("Price Group Code", Code_L);
-                    ReturnReceiptHeader_LT.SetRange("Customer Price Group", Code_L);
-                    ReturnReceiptLine_LT.SetRange("Customer Price Group", Code_L);
-                    FashionSetup_LT.SetRange("Retail Price Group", Code_L);
+                    Code := Format(RecordRef.Field(CustomerPriceGroup.FieldNo(Code)));
+                    Customer.SetRange("Customer Price Group", Code);
+                    SalesHeader.SetRange("Customer Price Group", Code);
+                    SalesLine.SetRange("Customer Price Group", Code);
+                    SalesShipmentHeader.SetRange("Customer Price Group", Code);
+                    SalesShipmentLine.SetRange("Customer Price Group", Code);
+                    SalesInvoiceHeader.SetRange("Customer Price Group", Code);
+                    SalesInvoiceLine.SetRange("Customer Price Group", Code);
+                    SalesCrMemoHeader.SetRange("Customer Price Group", Code);
+                    SalesCrMemoLine.SetRange("Customer Price Group", Code);
+                    SalesHeaderArchive.SetRange("Price Group Code", Code);
+                    SalesLineArchive.SetRange("Price Group Code", Code);
+                    ReturnReceiptHeader.SetRange("Customer Price Group", Code);
+                    ReturnReceiptLine.SetRange("Customer Price Group", Code);
+                    BETFNFashionSetup.SetRange("Retail Price Group", Code);
 
-                    PriceListLine_LT.SetRange("Source Type", PriceListLine_LT."Source Type"::"Customer Price Group");
-                    PriceListLine_LT.SetRange("Source No.", Code_L);
+                    PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::"Customer Price Group");
+                    PriceListLine.SetRange("Source No.", Code);
 
                     case true of
-                        (not Customer_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(Customer_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesLine_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesShipmentLine_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesShipmentLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesInvoiceHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesInvoiceHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesInvoiceLine_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesInvoiceLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesCrMemoHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesCrMemoHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesCrMemoLine_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesCrMemoLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesHeaderArchive_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesLineArchive_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesLineArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not ReturnReceiptHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(ReturnReceiptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not ReturnReceiptLine_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(ReturnReceiptLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not FashionSetup_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(FashionSetup_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PriceListLine_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PriceListLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
+                        (not Customer.IsEmpty()):
+                            TableCaption := CopyStr(Customer.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesHeader.IsEmpty()):
+                            TableCaption := CopyStr(SalesHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesLine.IsEmpty()):
+                            TableCaption := CopyStr(SalesLine.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesShipmentHeader.IsEmpty()):
+                            TableCaption := CopyStr(SalesShipmentHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesShipmentLine.IsEmpty()):
+                            TableCaption := CopyStr(SalesShipmentLine.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesInvoiceHeader.IsEmpty()):
+                            TableCaption := CopyStr(SalesInvoiceHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesInvoiceLine.IsEmpty()):
+                            TableCaption := CopyStr(SalesInvoiceLine.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesCrMemoHeader.IsEmpty()):
+                            TableCaption := CopyStr(SalesCrMemoHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesCrMemoLine.IsEmpty()):
+                            TableCaption := CopyStr(SalesCrMemoLine.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesHeaderArchive.IsEmpty()):
+                            TableCaption := CopyStr(SalesHeaderArchive.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesLineArchive.IsEmpty()):
+                            TableCaption := CopyStr(SalesLineArchive.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not ReturnReceiptHeader.IsEmpty()):
+                            TableCaption := CopyStr(ReturnReceiptHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not ReturnReceiptLine.IsEmpty()):
+                            TableCaption := CopyStr(ReturnReceiptLine.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not BETFNFashionSetup.IsEmpty()):
+                            TableCaption := CopyStr(BETFNFashionSetup.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PriceListLine.IsEmpty()):
+                            TableCaption := CopyStr(PriceListLine.TableCaption(), 1, MaxStrLen(TableCaption));
                     end;
                 end;
-
-            ShipmentMethod_LT.TableName():
+            ShipmentMethod.TableName():
                 begin
-                    Code_L := Format(RecRefToFindWith_PTR.Field(ShipmentMethod_LT.FieldNo(Code)));
-                    Customer_LT.SetRange("Shipment Method Code", Code_L);
-                    Vendor_LT.SetRange("Shipment Method Code", Code_L);
-                    SalesHeader_LT.SetRange("Shipment Method Code", Code_L);
-                    PurchaseHeader_LT.SetRange("Shipment Method Code", Code_L);
-                    SalesShipmentHeader_LT.SetRange("Shipment Method Code", Code_L);
-                    SalesInvoiceHeader_LT.SetRange("Shipment Method Code", Code_L);
-                    SalesCrMemoHeader_LT.SetRange("Shipment Method Code", Code_L);
-                    PurchRcptHeader_LT.SetRange("Shipment Method Code", Code_L);
-                    PurchInvHeader_LT.SetRange("Shipment Method Code", Code_L);
-                    PurchCrMemoHdr_LT.SetRange("Shipment Method Code", Code_L);
-                    ShiptoAddress_LT.SetRange("Shipment Method Code", Code_L);
-                    SalesHeaderArchive_LT.SetRange("Shipment Method Code", Code_L);
-                    PurchaseHeaderArchive_LT.SetRange("Shipment Method Code", Code_L);
-                    TransferHeader_LT.SetRange("Shipment Method Code", Code_L);
-                    TransferReceiptHeader_LT.SetRange("Shipment Method Code", Code_L);
-                    TransferShipmentHeader_LT.SetRange("Shipment Method Code", Code_L);
-                    ReturnShipmentHeader_LT.SetRange("Shipment Method Code", Code_L);
-                    ReturnReceiptHeader_LT.SetRange("Shipment Method Code", Code_L);
-                    WarehouseShipmentHeader_LT.SetRange("Shipment Method Code", Code_L);
-                    SupplierCondition_LT.SetRange("Shipment Method Code", Code_L);
+                    Code := Format(RecordRef.Field(ShipmentMethod.FieldNo(Code)));
+                    Customer.SetRange("Shipment Method Code", Code);
+                    Vendor.SetRange("Shipment Method Code", Code);
+                    SalesHeader.SetRange("Shipment Method Code", Code);
+                    PurchaseHeader.SetRange("Shipment Method Code", Code);
+                    SalesShipmentHeader.SetRange("Shipment Method Code", Code);
+                    SalesInvoiceHeader.SetRange("Shipment Method Code", Code);
+                    SalesCrMemoHeader.SetRange("Shipment Method Code", Code);
+                    PurchRcptHeader.SetRange("Shipment Method Code", Code);
+                    PurchInvHeader.SetRange("Shipment Method Code", Code);
+                    PurchCrMemoHdr.SetRange("Shipment Method Code", Code);
+                    ShiptoAddress.SetRange("Shipment Method Code", Code);
+                    SalesHeaderArchive.SetRange("Shipment Method Code", Code);
+                    PurchaseHeaderArchive.SetRange("Shipment Method Code", Code);
+                    TransferHeader.SetRange("Shipment Method Code", Code);
+                    TransferReceiptHeader.SetRange("Shipment Method Code", Code);
+                    TransferShipmentHeader.SetRange("Shipment Method Code", Code);
+                    ReturnShipmentHeader.SetRange("Shipment Method Code", Code);
+                    ReturnReceiptHeader.SetRange("Shipment Method Code", Code);
+                    WarehouseShipmentHeader.SetRange("Shipment Method Code", Code);
+                    BETFNSupplierCondition.SetRange("Shipment Method Code", Code);
 
                     case true of
-                        (not Customer_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(Customer_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not Vendor_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(Vendor_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PurchaseHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PurchaseHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesInvoiceHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesInvoiceHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesCrMemoHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesCrMemoHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PurchRcptHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PurchRcptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PurchInvHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PurchInvHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PurchCrMemoHdr_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PurchCrMemoHdr_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not ShiptoAddress_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(ShiptoAddress_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesHeaderArchive_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PurchaseHeaderArchive_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PurchaseHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not TransferHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(TransferHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not TransferReceiptHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(TransferReceiptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not TransferShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(TransferShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not ReturnShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(ReturnShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not ReturnReceiptHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(ReturnReceiptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not WarehouseShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(WarehouseShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SupplierCondition_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SupplierCondition_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
+                        (not Customer.IsEmpty()):
+                            TableCaption := CopyStr(Customer.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not Vendor.IsEmpty()):
+                            TableCaption := CopyStr(Vendor.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesHeader.IsEmpty()):
+                            TableCaption := CopyStr(SalesHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PurchaseHeader.IsEmpty()):
+                            TableCaption := CopyStr(PurchaseHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesShipmentHeader.IsEmpty()):
+                            TableCaption := CopyStr(SalesShipmentHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesInvoiceHeader.IsEmpty()):
+                            TableCaption := CopyStr(SalesInvoiceHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesCrMemoHeader.IsEmpty()):
+                            TableCaption := CopyStr(SalesCrMemoHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PurchRcptHeader.IsEmpty()):
+                            TableCaption := CopyStr(PurchRcptHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PurchInvHeader.IsEmpty()):
+                            TableCaption := CopyStr(PurchInvHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PurchCrMemoHdr.IsEmpty()):
+                            TableCaption := CopyStr(PurchCrMemoHdr.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not ShiptoAddress.IsEmpty()):
+                            TableCaption := CopyStr(ShiptoAddress.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesHeaderArchive.IsEmpty()):
+                            TableCaption := CopyStr(SalesHeaderArchive.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PurchaseHeaderArchive.IsEmpty()):
+                            TableCaption := CopyStr(PurchaseHeaderArchive.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not TransferHeader.IsEmpty()):
+                            TableCaption := CopyStr(TransferHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not TransferReceiptHeader.IsEmpty()):
+                            TableCaption := CopyStr(TransferReceiptHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not TransferShipmentHeader.IsEmpty()):
+                            TableCaption := CopyStr(TransferShipmentHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not ReturnShipmentHeader.IsEmpty()):
+                            TableCaption := CopyStr(ReturnShipmentHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not ReturnReceiptHeader.IsEmpty()):
+                            TableCaption := CopyStr(ReturnReceiptHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not WarehouseShipmentHeader.IsEmpty()):
+                            TableCaption := CopyStr(WarehouseShipmentHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not BETFNSupplierCondition.IsEmpty()):
+                            TableCaption := CopyStr(BETFNSupplierCondition.TableCaption(), 1, MaxStrLen(TableCaption));
                     end;
                 end;
-
-            PaymentMethod_LT.TableName():
+            PaymentMethod.TableName():
                 begin
-                    Code_L := Format(RecRefToFindWith_PTR.Field(PaymentMethod_LT.FieldNo(Code)));
-                    Customer_LT.SetRange("Payment Method Code", Code_L);
-                    CustLedgerEntry_LT.SetRange("Payment Method Code", Code_L);
-                    Vendor_LT.SetRange("Payment Method Code", Code_L);
-                    VendorLedgerEntry_LT.SetRange("Payment Method Code", Code_L);
-                    SalesHeader_LT.SetRange("Payment Method Code", Code_L);
-                    PurchaseHeader_LT.SetRange("Payment Method Code", Code_L);
-                    SalesShipmentHeader_LT.SetRange("Payment Method Code", Code_L);
-                    SalesInvoiceHeader_LT.SetRange("Payment Method Code", Code_L);
-                    SalesCrMemoHeader_LT.SetRange("Payment Method Code", Code_L);
-                    PurchRcptHeader_LT.SetRange("Payment Method Code", Code_L);
-                    PurchInvHeader_LT.SetRange("Payment Method Code", Code_L);
-                    PurchCrMemoHdr_LT.SetRange("Payment Method Code", Code_L);
-                    SalesHeaderArchive_LT.SetRange("Payment Method Code", Code_L);
-                    PurchaseHeaderArchive_LT.SetRange("Payment Method Code", Code_L);
-                    ReturnShipmentHeader_LT.SetRange("Payment Method Code", Code_L);
-                    ReturnReceiptHeader_LT.SetRange("Payment Method Code", Code_L);
+                    Code := Format(RecordRef.Field(PaymentMethod.FieldNo(Code)));
+                    Customer.SetRange("Payment Method Code", Code);
+                    CustLedgerEntry.SetRange("Payment Method Code", Code);
+                    Vendor.SetRange("Payment Method Code", Code);
+                    VendorLedgerEntry.SetRange("Payment Method Code", Code);
+                    SalesHeader.SetRange("Payment Method Code", Code);
+                    PurchaseHeader.SetRange("Payment Method Code", Code);
+                    SalesShipmentHeader.SetRange("Payment Method Code", Code);
+                    SalesInvoiceHeader.SetRange("Payment Method Code", Code);
+                    SalesCrMemoHeader.SetRange("Payment Method Code", Code);
+                    PurchRcptHeader.SetRange("Payment Method Code", Code);
+                    PurchInvHeader.SetRange("Payment Method Code", Code);
+                    PurchCrMemoHdr.SetRange("Payment Method Code", Code);
+                    SalesHeaderArchive.SetRange("Payment Method Code", Code);
+                    PurchaseHeaderArchive.SetRange("Payment Method Code", Code);
+                    ReturnShipmentHeader.SetRange("Payment Method Code", Code);
+                    ReturnReceiptHeader.SetRange("Payment Method Code", Code);
 
                     case true of
-                        (not Customer_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(Customer_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not CustLedgerEntry_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(CustLedgerEntry_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not Vendor_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(Vendor_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not VendorLedgerEntry_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(VendorLedgerEntry_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PurchaseHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PurchaseHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesInvoiceHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesInvoiceHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesCrMemoHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesCrMemoHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PurchRcptHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PurchRcptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PurchInvHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PurchInvHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PurchCrMemoHdr_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PurchCrMemoHdr_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesHeaderArchive_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PurchaseHeaderArchive_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PurchaseHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not ReturnShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(ReturnShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not ReturnReceiptHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(ReturnReceiptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
+                        (not Customer.IsEmpty()):
+                            TableCaption := CopyStr(Customer.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not CustLedgerEntry.IsEmpty()):
+                            TableCaption := CopyStr(CustLedgerEntry.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not Vendor.IsEmpty()):
+                            TableCaption := CopyStr(Vendor.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not VendorLedgerEntry.IsEmpty()):
+                            TableCaption := CopyStr(VendorLedgerEntry.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesHeader.IsEmpty()):
+                            TableCaption := CopyStr(SalesHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PurchaseHeader.IsEmpty()):
+                            TableCaption := CopyStr(PurchaseHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesShipmentHeader.IsEmpty()):
+                            TableCaption := CopyStr(SalesShipmentHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesInvoiceHeader.IsEmpty()):
+                            TableCaption := CopyStr(SalesInvoiceHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesCrMemoHeader.IsEmpty()):
+                            TableCaption := CopyStr(SalesCrMemoHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PurchRcptHeader.IsEmpty()):
+                            TableCaption := CopyStr(PurchRcptHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PurchInvHeader.IsEmpty()):
+                            TableCaption := CopyStr(PurchInvHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PurchCrMemoHdr.IsEmpty()):
+                            TableCaption := CopyStr(PurchCrMemoHdr.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesHeaderArchive.IsEmpty()):
+                            TableCaption := CopyStr(SalesHeaderArchive.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PurchaseHeaderArchive.IsEmpty()):
+                            TableCaption := CopyStr(PurchaseHeaderArchive.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not ReturnShipmentHeader.IsEmpty()):
+                            TableCaption := CopyStr(ReturnShipmentHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not ReturnReceiptHeader.IsEmpty()):
+                            TableCaption := CopyStr(ReturnReceiptHeader.TableCaption(), 1, MaxStrLen(TableCaption));
                     end;
                 end;
-
-            ShippingAgent_LT.TableName():
+            ShippingAgent.TableName():
                 begin
-                    Code_L := Format(RecRefToFindWith_PTR.Field(ShippingAgent_LT.FieldNo(Code)));
-                    Customer_LT.SetRange("Shipping Agent Code", Code_L);
-                    Vendor_LT.SetRange("Shipping Agent Code", Code_L);
-                    SalesHeader_LT.SetRange("Shipping Agent Code", Code_L);
-                    SalesLine_LT.SetRange("Shipping Agent Code", Code_L);
-                    PurchaseHeader_LT.SetRange("BET FN Shipping Agent Code", Code_L);
-                    SalesShipmentHeader_LT.SetRange("Shipping Agent Code", Code_L);
-                    SalesInvoiceHeader_LT.SetRange("Shipping Agent Code", Code_L);
-                    PurchRcptHeader_LT.SetRange("BET FN Shipping Agent Code", Code_L);
-                    ShiptoAddress_LT.SetRange("Shipping Agent Code", Code_L);
-                    SalesHeaderArchive_LT.SetRange("Shipping Agent Code", Code_L);
-                    SalesLineArchive_LT.SetRange("Shipping Agent Code", Code_L);
-                    PurchaseHeaderArchive_LT.SetRange("BET FN Shipping Agent Code", Code_L);
-                    TransferHeader_LT.SetRange("Shipping Agent Code", Code_L);
-                    TransferLine_LT.SetRange("Shipping Agent Code", Code_L);
-                    TransferReceiptHeader_LT.SetRange("Shipping Agent Code", Code_L);
-                    TransferReceiptLine_LT.SetRange("Shipping Agent Code", Code_L);
-                    TransferShipmentHeader_LT.SetRange("Shipping Agent Code", Code_L);
-                    TransferShipmentLine_LT.SetRange("Shipping Agent Code", Code_L);
-                    ShippingAgentServices_LT.SetRange("Shipping Agent Code", Code_L);
-                    WarehouseReceiptHeader_LT.SetRange("BET FN Shipping Agent Code", Code_L);
-                    WarehouseShipmentHeader_LT.SetRange("Shipping Agent Code", Code_L);
-                    PostedWhseShipmentHeader_LT.SetRange("Shipping Agent Code", Code_L);
+                    Code := Format(RecordRef.Field(ShippingAgent.FieldNo(Code)));
+                    Customer.SetRange("Shipping Agent Code", Code);
+                    Vendor.SetRange("Shipping Agent Code", Code);
+                    SalesHeader.SetRange("Shipping Agent Code", Code);
+                    SalesLine.SetRange("Shipping Agent Code", Code);
+                    PurchaseHeader.SetRange("BET FN Shipping Agent Code", Code);
+                    SalesShipmentHeader.SetRange("Shipping Agent Code", Code);
+                    SalesInvoiceHeader.SetRange("Shipping Agent Code", Code);
+                    PurchRcptHeader.SetRange("BET FN Shipping Agent Code", Code);
+                    ShiptoAddress.SetRange("Shipping Agent Code", Code);
+                    SalesHeaderArchive.SetRange("Shipping Agent Code", Code);
+                    SalesLineArchive.SetRange("Shipping Agent Code", Code);
+                    PurchaseHeaderArchive.SetRange("BET FN Shipping Agent Code", Code);
+                    TransferHeader.SetRange("Shipping Agent Code", Code);
+                    TransferLine.SetRange("Shipping Agent Code", Code);
+                    TransferReceiptHeader.SetRange("Shipping Agent Code", Code);
+                    TransferReceiptLine.SetRange("Shipping Agent Code", Code);
+                    TransferShipmentHeader.SetRange("Shipping Agent Code", Code);
+                    TransferShipmentLine.SetRange("Shipping Agent Code", Code);
+                    ShippingAgentServices.SetRange("Shipping Agent Code", Code);
+                    WarehouseReceiptHeader.SetRange("BET FN Shipping Agent Code", Code);
+                    WarehouseShipmentHeader.SetRange("Shipping Agent Code", Code);
+                    PostedWhseShipmentHeader.SetRange("Shipping Agent Code", Code);
 
                     case true of
-                        (not Customer_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(Customer_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not Vendor_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(Vendor_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesLine_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PurchaseHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PurchaseHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesInvoiceHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesInvoiceHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PurchRcptHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PurchRcptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not ShiptoAddress_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(ShiptoAddress_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesHeaderArchive_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesLineArchive_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesLineArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PurchaseHeaderArchive_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PurchaseHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not TransferHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(TransferHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not TransferLine_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(TransferLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not TransferReceiptHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(TransferReceiptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not TransferReceiptLine_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(TransferReceiptLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not TransferShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(TransferShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not TransferShipmentLine_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(TransferShipmentLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not ShippingAgentServices_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(ShippingAgentServices_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not WarehouseReceiptHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(WarehouseReceiptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not WarehouseShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(WarehouseShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PostedWhseShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PostedWhseShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
+                        (not Customer.IsEmpty()):
+                            TableCaption := CopyStr(Customer.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not Vendor.IsEmpty()):
+                            TableCaption := CopyStr(Vendor.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesHeader.IsEmpty()):
+                            TableCaption := CopyStr(SalesHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesLine.IsEmpty()):
+                            TableCaption := CopyStr(SalesLine.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PurchaseHeader.IsEmpty()):
+                            TableCaption := CopyStr(PurchaseHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesShipmentHeader.IsEmpty()):
+                            TableCaption := CopyStr(SalesShipmentHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesInvoiceHeader.IsEmpty()):
+                            TableCaption := CopyStr(SalesInvoiceHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PurchRcptHeader.IsEmpty()):
+                            TableCaption := CopyStr(PurchRcptHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not ShiptoAddress.IsEmpty()):
+                            TableCaption := CopyStr(ShiptoAddress.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesHeaderArchive.IsEmpty()):
+                            TableCaption := CopyStr(SalesHeaderArchive.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesLineArchive.IsEmpty()):
+                            TableCaption := CopyStr(SalesLineArchive.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PurchaseHeaderArchive.IsEmpty()):
+                            TableCaption := CopyStr(PurchaseHeaderArchive.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not TransferHeader.IsEmpty()):
+                            TableCaption := CopyStr(TransferHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not TransferLine.IsEmpty()):
+                            TableCaption := CopyStr(TransferLine.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not TransferReceiptHeader.IsEmpty()):
+                            TableCaption := CopyStr(TransferReceiptHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not TransferReceiptLine.IsEmpty()):
+                            TableCaption := CopyStr(TransferReceiptLine.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not TransferShipmentHeader.IsEmpty()):
+                            TableCaption := CopyStr(TransferShipmentHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not TransferShipmentLine.IsEmpty()):
+                            TableCaption := CopyStr(TransferShipmentLine.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not ShippingAgentServices.IsEmpty()):
+                            TableCaption := CopyStr(ShippingAgentServices.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not WarehouseReceiptHeader.IsEmpty()):
+                            TableCaption := CopyStr(WarehouseReceiptHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not WarehouseShipmentHeader.IsEmpty()):
+                            TableCaption := CopyStr(WarehouseShipmentHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PostedWhseShipmentHeader.IsEmpty()):
+                            TableCaption := CopyStr(PostedWhseShipmentHeader.TableCaption(), 1, MaxStrLen(TableCaption));
                     end;
                 end;
-
-            ShippingAgentServices_LT.TableName():
+            ShippingAgentServices.TableName():
                 begin
-                    ShippingAgentCode_L := Format(RecRefToFindWith_PTR.Field(ShippingAgentServices_LT.FieldNo("Shipping Agent Code")));
-                    Code_L := Format(RecRefToFindWith_PTR.Field(ShippingAgentServices_LT.FieldNo(Code)));
-                    Customer_LT.SetRange("Shipping Agent Code", ShippingAgentCode_L);
-                    Customer_LT.SetRange("Shipping Agent Service Code", Code_L);
-                    SalesHeader_LT.SetRange("Shipping Agent Code", ShippingAgentCode_L);
-                    SalesHeader_LT.SetRange("Shipping Agent Service Code", Code_L);
-                    SalesLine_LT.SetRange("Shipping Agent Code", ShippingAgentCode_L);
-                    SalesLine_LT.SetRange("Shipping Agent Service Code", Code_L);
-                    PurchaseHeader_LT.SetRange("BET FN Shipping Agent Code", ShippingAgentCode_L);
-                    PurchaseHeader_LT.SetRange("BET FN Shipping Agt Serv Code", Code_L);
-                    SalesShipmentHeader_LT.SetRange("Shipping Agent Code", ShippingAgentCode_L);
-                    SalesShipmentHeader_LT.SetRange("Shipping Agent Service Code", Code_L);
-                    PurchRcptHeader_LT.SetRange("BET FN Shipping Agent Code", ShippingAgentCode_L);
-                    PurchRcptHeader_LT.SetRange("BET FN Shipping Agt Serv Code", Code_L);
-                    ShiptoAddress_LT.SetRange("Shipping Agent Code", ShippingAgentCode_L);
-                    ShiptoAddress_LT.SetRange("Shipping Agent Service Code", Code_L);
-                    SalesHeaderArchive_LT.SetRange("Shipping Agent Code", ShippingAgentCode_L);
-                    SalesHeaderArchive_LT.SetRange("Shipping Agent Service Code", Code_L);  // beterna USC 21.06.17 korrigiert auf "Shipping Agent Service Code" (#920)
-                    SalesLineArchive_LT.SetRange("Shipping Agent Code", ShippingAgentCode_L);
-                    SalesLineArchive_LT.SetRange("Shipping Agent Service Code", Code_L);
-                    PurchaseHeaderArchive_LT.SetRange("BET FN Shipping Agent Code", ShippingAgentCode_L);
-                    PurchaseHeaderArchive_LT.SetRange("BET FN Shipping Agt Serv Code", Code_L);
-                    TransferHeader_LT.SetRange("Shipping Agent Code", ShippingAgentCode_L);
-                    TransferHeader_LT.SetRange("Shipping Agent Service Code", Code_L);
-                    TransferLine_LT.SetRange("Shipping Agent Code", ShippingAgentCode_L);
-                    TransferLine_LT.SetRange("Shipping Agent Service Code", Code_L);
-                    TransferReceiptHeader_LT.SetRange("Shipping Agent Code", ShippingAgentCode_L);
-                    TransferReceiptHeader_LT.SetRange("Shipping Agent Service Code", Code_L);
-                    TransferReceiptLine_LT.SetRange("Shipping Agent Code", ShippingAgentCode_L);
-                    TransferReceiptLine_LT.SetRange("Shipping Agent Service Code", Code_L);
-                    TransferShipmentHeader_LT.SetRange("Shipping Agent Code", ShippingAgentCode_L);
-                    TransferShipmentHeader_LT.SetRange("Shipping Agent Service Code", Code_L);
-                    TransferShipmentLine_LT.SetRange("Shipping Agent Code", ShippingAgentCode_L);
-                    TransferShipmentLine_LT.SetRange("Shipping Agent Service Code", Code_L);
-                    WarehouseShipmentHeader_LT.SetRange("Shipping Agent Code", ShippingAgentCode_L);
-                    WarehouseShipmentHeader_LT.SetRange("Shipping Agent Service Code", Code_L);
-                    PostedWhseShipmentHeader_LT.SetRange("Shipping Agent Code", ShippingAgentCode_L);
-                    PostedWhseShipmentHeader_LT.SetRange("Shipping Agent Service Code", Code_L);
+                    ShippingAgentCode := Format(RecordRef.Field(ShippingAgentServices.FieldNo("Shipping Agent Code")));
+                    Code := Format(RecordRef.Field(ShippingAgentServices.FieldNo(Code)));
+                    Customer.SetRange("Shipping Agent Code", ShippingAgentCode);
+                    Customer.SetRange("Shipping Agent Service Code", Code);
+                    SalesHeader.SetRange("Shipping Agent Code", ShippingAgentCode);
+                    SalesHeader.SetRange("Shipping Agent Service Code", Code);
+                    SalesLine.SetRange("Shipping Agent Code", ShippingAgentCode);
+                    SalesLine.SetRange("Shipping Agent Service Code", Code);
+                    PurchaseHeader.SetRange("BET FN Shipping Agent Code", ShippingAgentCode);
+                    PurchaseHeader.SetRange("BET FN Shipping Agt Serv Code", Code);
+                    SalesShipmentHeader.SetRange("Shipping Agent Code", ShippingAgentCode);
+                    SalesShipmentHeader.SetRange("Shipping Agent Service Code", Code);
+                    PurchRcptHeader.SetRange("BET FN Shipping Agent Code", ShippingAgentCode);
+                    PurchRcptHeader.SetRange("BET FN Shipping Agt Serv Code", Code);
+                    ShiptoAddress.SetRange("Shipping Agent Code", ShippingAgentCode);
+                    ShiptoAddress.SetRange("Shipping Agent Service Code", Code);
+                    SalesHeaderArchive.SetRange("Shipping Agent Code", ShippingAgentCode);
+                    SalesHeaderArchive.SetRange("Shipping Agent Service Code", Code);
+                    SalesLineArchive.SetRange("Shipping Agent Code", ShippingAgentCode);
+                    SalesLineArchive.SetRange("Shipping Agent Service Code", Code);
+                    PurchaseHeaderArchive.SetRange("BET FN Shipping Agent Code", ShippingAgentCode);
+                    PurchaseHeaderArchive.SetRange("BET FN Shipping Agt Serv Code", Code);
+                    TransferHeader.SetRange("Shipping Agent Code", ShippingAgentCode);
+                    TransferHeader.SetRange("Shipping Agent Service Code", Code);
+                    TransferLine.SetRange("Shipping Agent Code", ShippingAgentCode);
+                    TransferLine.SetRange("Shipping Agent Service Code", Code);
+                    TransferReceiptHeader.SetRange("Shipping Agent Code", ShippingAgentCode);
+                    TransferReceiptHeader.SetRange("Shipping Agent Service Code", Code);
+                    TransferReceiptLine.SetRange("Shipping Agent Code", ShippingAgentCode);
+                    TransferReceiptLine.SetRange("Shipping Agent Service Code", Code);
+                    TransferShipmentHeader.SetRange("Shipping Agent Code", ShippingAgentCode);
+                    TransferShipmentHeader.SetRange("Shipping Agent Service Code", Code);
+                    TransferShipmentLine.SetRange("Shipping Agent Code", ShippingAgentCode);
+                    TransferShipmentLine.SetRange("Shipping Agent Service Code", Code);
+                    WarehouseShipmentHeader.SetRange("Shipping Agent Code", ShippingAgentCode);
+                    WarehouseShipmentHeader.SetRange("Shipping Agent Service Code", Code);
+                    PostedWhseShipmentHeader.SetRange("Shipping Agent Code", ShippingAgentCode);
+                    PostedWhseShipmentHeader.SetRange("Shipping Agent Service Code", Code);
 
                     case true of
-                        (not Customer_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(Customer_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        //(not Vendor_LT.IsEmpty()): TableCaption_P := Vendor_LT.TableCaption();
-                        (not SalesHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesLine_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PurchaseHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PurchaseHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PurchRcptHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PurchRcptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not ShiptoAddress_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(ShiptoAddress_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesHeaderArchive_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not SalesLineArchive_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesLineArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PurchaseHeaderArchive_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PurchaseHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not TransferHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(TransferHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not TransferLine_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(TransferLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not TransferReceiptHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(TransferReceiptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not TransferReceiptLine_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(TransferReceiptLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not TransferShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(TransferShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not TransferShipmentLine_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(TransferShipmentLine_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not WarehouseShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(WarehouseShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not PostedWhseShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(PostedWhseShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
+                        (not Customer.IsEmpty()):
+                            TableCaption := CopyStr(Customer.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesHeader.IsEmpty()):
+                            TableCaption := CopyStr(SalesHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesLine.IsEmpty()):
+                            TableCaption := CopyStr(SalesLine.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PurchaseHeader.IsEmpty()):
+                            TableCaption := CopyStr(PurchaseHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesShipmentHeader.IsEmpty()):
+                            TableCaption := CopyStr(SalesShipmentHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PurchRcptHeader.IsEmpty()):
+                            TableCaption := CopyStr(PurchRcptHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not ShiptoAddress.IsEmpty()):
+                            TableCaption := CopyStr(ShiptoAddress.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesHeaderArchive.IsEmpty()):
+                            TableCaption := CopyStr(SalesHeaderArchive.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not SalesLineArchive.IsEmpty()):
+                            TableCaption := CopyStr(SalesLineArchive.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PurchaseHeaderArchive.IsEmpty()):
+                            TableCaption := CopyStr(PurchaseHeaderArchive.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not TransferHeader.IsEmpty()):
+                            TableCaption := CopyStr(TransferHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not TransferLine.IsEmpty()):
+                            TableCaption := CopyStr(TransferLine.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not TransferReceiptHeader.IsEmpty()):
+                            TableCaption := CopyStr(TransferReceiptHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not TransferReceiptLine.IsEmpty()):
+                            TableCaption := CopyStr(TransferReceiptLine.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not TransferShipmentHeader.IsEmpty()):
+                            TableCaption := CopyStr(TransferShipmentHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not TransferShipmentLine.IsEmpty()):
+                            TableCaption := CopyStr(TransferShipmentLine.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not WarehouseShipmentHeader.IsEmpty()):
+                            TableCaption := CopyStr(WarehouseShipmentHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not PostedWhseShipmentHeader.IsEmpty()):
+                            TableCaption := CopyStr(PostedWhseShipmentHeader.TableCaption(), 1, MaxStrLen(TableCaption));
                     end;
                 end;
-
-            SupplierCondition_LT.TableName():
+            BETFNSupplierCondition.TableName():
                 begin
-                    TypeString_L := Format(RecRefToFindWith_PTR.Field(SupplierCondition_LT.FieldNo(Type)), 1, '<Number>');
-                    SourceNo_L := Format(RecRefToFindWith_PTR.Field(SupplierCondition_LT.FieldNo("Source No.")));   //beterne DAN 08.11.17
-                    Code_L := Format(RecRefToFindWith_PTR.Field(SupplierCondition_LT.FieldNo(Code)));
+                    TypeString := Format(RecordRef.Field(BETFNSupplierCondition.FieldNo(Type)), 1, '<Number>');
+                    SourceNo := Format(RecordRef.Field(BETFNSupplierCondition.FieldNo("Source No.")));
+                    Code := Format(RecordRef.Field(BETFNSupplierCondition.FieldNo(Code)));
 
-                    case TypeString_L of
+                    case TypeString of
                         '0':
                             begin //Vendor
-                                Vendor_LT.SetRange("No.", SourceNo_L);  //beterne DAN 08.11.17
-                                Vendor_LT.SetRange("BET FN Def Condition", Code_L);
-                                PurchaseHeader_LT.SetRange("Buy-from Vendor No.", SourceNo_L);  //beterne DAN 08.11.17
-                                PurchaseHeader_LT.SetRange("BET FN Supplier Condition", Code_L);
-                                PurchRcptHeader_LT.SetRange("Buy-from Vendor No.", SourceNo_L);  //beterne DAN 08.11.17
-                                PurchRcptHeader_LT.SetRange("BET FN Supplier Condition", Code_L);
-                                PurchInvHeader_LT.SetRange("Buy-from Vendor No.", SourceNo_L);  //beterne DAN 08.11.17
-                                PurchInvHeader_LT.SetRange("BET FN Supplier Condition", Code_L);
-                                PurchCrMemoHdr_LT.SetRange("Buy-from Vendor No.", SourceNo_L);  //beterne DAN 08.11.17
-                                PurchCrMemoHdr_LT.SetRange("BET FN Supplier Condition", Code_L);
-                                PurchaseHeaderArchive_LT.SetRange("Buy-from Vendor No.", SourceNo_L);  //beterne DAN 08.11.17
-                                PurchaseHeaderArchive_LT.SetRange("BET FN Supplier Condition", Code_L);
-                                ReturnShipmentHeader_LT.SetRange("Buy-from Vendor No.", SourceNo_L);  //beterne DAN 08.11.17
-                                ReturnShipmentHeader_LT.SetRange("BET FN Supplier Condition", Code_L);
+                                Vendor.SetRange("No.", SourceNo);
+                                Vendor.SetRange("BET FN Def Condition", Code);
+                                PurchaseHeader.SetRange("Buy-from Vendor No.", SourceNo);
+                                PurchaseHeader.SetRange("BET FN Supplier Condition", Code);
+                                PurchRcptHeader.SetRange("Buy-from Vendor No.", SourceNo);
+                                PurchRcptHeader.SetRange("BET FN Supplier Condition", Code);
+                                PurchInvHeader.SetRange("Buy-from Vendor No.", SourceNo);
+                                PurchInvHeader.SetRange("BET FN Supplier Condition", Code);
+                                PurchCrMemoHdr.SetRange("Buy-from Vendor No.", SourceNo);
+                                PurchCrMemoHdr.SetRange("BET FN Supplier Condition", Code);
+                                PurchaseHeaderArchive.SetRange("Buy-from Vendor No.", SourceNo);
+                                PurchaseHeaderArchive.SetRange("BET FN Supplier Condition", Code);
+                                ReturnShipmentHeader.SetRange("Buy-from Vendor No.", SourceNo);
+                                ReturnShipmentHeader.SetRange("BET FN Supplier Condition", Code);
                                 case true of
-                                    (not Vendor_LT.IsEmpty()):
-                                        TableCaption_P := CopyStr(Vendor_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                                    (not PurchaseHeader_LT.IsEmpty()):
-                                        TableCaption_P := CopyStr(PurchaseHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                                    (not PurchRcptHeader_LT.IsEmpty()):
-                                        TableCaption_P := CopyStr(PurchRcptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                                    (not PurchInvHeader_LT.IsEmpty()):
-                                        TableCaption_P := CopyStr(PurchInvHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                                    (not PurchCrMemoHdr_LT.IsEmpty()):
-                                        TableCaption_P := CopyStr(PurchCrMemoHdr_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                                    (not PurchaseHeaderArchive_LT.IsEmpty()):
-                                        TableCaption_P := CopyStr(PurchaseHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                                    (not ReturnShipmentHeader_LT.IsEmpty()):
-                                        TableCaption_P := CopyStr(ReturnShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
+                                    (not Vendor.IsEmpty()):
+                                        TableCaption := CopyStr(Vendor.TableCaption(), 1, MaxStrLen(TableCaption));
+                                    (not PurchaseHeader.IsEmpty()):
+                                        TableCaption := CopyStr(PurchaseHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                                    (not PurchRcptHeader.IsEmpty()):
+                                        TableCaption := CopyStr(PurchRcptHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                                    (not PurchInvHeader.IsEmpty()):
+                                        TableCaption := CopyStr(PurchInvHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                                    (not PurchCrMemoHdr.IsEmpty()):
+                                        TableCaption := CopyStr(PurchCrMemoHdr.TableCaption(), 1, MaxStrLen(TableCaption));
+                                    (not PurchaseHeaderArchive.IsEmpty()):
+                                        TableCaption := CopyStr(PurchaseHeaderArchive.TableCaption(), 1, MaxStrLen(TableCaption));
+                                    (not ReturnShipmentHeader.IsEmpty()):
+                                        TableCaption := CopyStr(ReturnShipmentHeader.TableCaption(), 1, MaxStrLen(TableCaption));
                                 end;
                             end;
                         '1':
                             begin //Customer
-                                Customer_LT.SetRange("No.", SourceNo_L);  //beterne DAN 08.11.17
-                                Customer_LT.SetRange("BET FN Def Condition", Code_L);
-                                SalesHeader_LT.SetRange("Sell-to Customer No.", SourceNo_L);  //beterne DAN 08.11.17
-                                SalesHeader_LT.SetRange("BET FN Supplier Condition", Code_L);
-                                SalesShipmentHeader_LT.SetRange("Sell-to Customer No.", SourceNo_L);  //beterne DAN 08.11.17
-                                SalesShipmentHeader_LT.SetRange("BET FN Supplier Condition", Code_L);
-                                SalesInvoiceHeader_LT.SetRange("Sell-to Customer No.", SourceNo_L);  //beterne DAN 08.11.17
-                                SalesInvoiceHeader_LT.SetRange("BET FN Supplier Condition", Code_L);
-                                SalesCrMemoHeader_LT.SetRange("Sell-to Customer No.", SourceNo_L);  //beterne DAN 08.11.17
-                                SalesCrMemoHeader_LT.SetRange("BET FN Supplier Condition", Code_L);
-                                SalesHeaderArchive_LT.SetRange("Sell-to Customer No.", SourceNo_L);  //beterne DAN 08.11.17
-                                SalesHeaderArchive_LT.SetRange("BET FN Supplier Condition", Code_L);
-                                ReturnReceiptHeader_LT.SetRange("Sell-to Customer No.", SourceNo_L);  //beterne DAN 08.11.17
-                                ReturnReceiptHeader_LT.SetRange("BET FN Supplier Condition", Code_L);
+                                Customer.SetRange("No.", SourceNo);
+                                Customer.SetRange("BET FN Def Condition", Code);
+                                SalesHeader.SetRange("Sell-to Customer No.", SourceNo);
+                                SalesHeader.SetRange("BET FN Supplier Condition", Code);
+                                SalesShipmentHeader.SetRange("Sell-to Customer No.", SourceNo);
+                                SalesShipmentHeader.SetRange("BET FN Supplier Condition", Code);
+                                SalesInvoiceHeader.SetRange("Sell-to Customer No.", SourceNo);
+                                SalesInvoiceHeader.SetRange("BET FN Supplier Condition", Code);
+                                SalesCrMemoHeader.SetRange("Sell-to Customer No.", SourceNo);
+                                SalesCrMemoHeader.SetRange("BET FN Supplier Condition", Code);
+                                SalesHeaderArchive.SetRange("Sell-to Customer No.", SourceNo);
+                                SalesHeaderArchive.SetRange("BET FN Supplier Condition", Code);
+                                ReturnReceiptHeader.SetRange("Sell-to Customer No.", SourceNo);
+                                ReturnReceiptHeader.SetRange("BET FN Supplier Condition", Code);
                                 case true of
-                                    (not Customer_LT.IsEmpty()):
-                                        TableCaption_P := CopyStr(Customer_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                                    (not SalesHeader_LT.IsEmpty()):
-                                        TableCaption_P := CopyStr(SalesHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                                    (not SalesShipmentHeader_LT.IsEmpty()):
-                                        TableCaption_P := CopyStr(SalesShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                                    (not SalesInvoiceHeader_LT.IsEmpty()):
-                                        TableCaption_P := CopyStr(SalesInvoiceHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                                    (not SalesCrMemoHeader_LT.IsEmpty()):
-                                        TableCaption_P := CopyStr(SalesCrMemoHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                                    (not SalesHeaderArchive_LT.IsEmpty()):
-                                        TableCaption_P := CopyStr(SalesHeaderArchive_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                                    (not ReturnReceiptHeader_LT.IsEmpty()):
-                                        TableCaption_P := CopyStr(ReturnReceiptHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
+                                    (not Customer.IsEmpty()):
+                                        TableCaption := CopyStr(Customer.TableCaption(), 1, MaxStrLen(TableCaption));
+                                    (not SalesHeader.IsEmpty()):
+                                        TableCaption := CopyStr(SalesHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                                    (not SalesShipmentHeader.IsEmpty()):
+                                        TableCaption := CopyStr(SalesShipmentHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                                    (not SalesInvoiceHeader.IsEmpty()):
+                                        TableCaption := CopyStr(SalesInvoiceHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                                    (not SalesCrMemoHeader.IsEmpty()):
+                                        TableCaption := CopyStr(SalesCrMemoHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                                    (not SalesHeaderArchive.IsEmpty()):
+                                        TableCaption := CopyStr(SalesHeaderArchive.TableCaption(), 1, MaxStrLen(TableCaption));
+                                    (not ReturnReceiptHeader.IsEmpty()):
+                                        TableCaption := CopyStr(ReturnReceiptHeader.TableCaption(), 1, MaxStrLen(TableCaption));
                                 end;
                             end;
                     end;
                 end;
-
-            //BEDAV SF 16.02.16...
-            ShiptoAddress_LT.TableName():
+            ShiptoAddress.TableName():
                 begin
-                    CustomerNo_L := Format(RecRefToFindWith_PTR.Field(ShiptoAddress_LT.FieldNo("Customer No.")));
-                    Code_L := Format(RecRefToFindWith_PTR.Field(ShiptoAddress_LT.FieldNo(Code)));
+                    CustomerNo := Format(RecordRef.Field(ShiptoAddress.FieldNo("Customer No.")));
+                    Code := Format(RecordRef.Field(ShiptoAddress.FieldNo(Code)));
 
-                    SalesHeader_LT.SetRange("Sell-to Customer No.", CustomerNo_L);
-                    SalesHeader_LT.SetRange("Ship-to Code", Code_L);
+                    SalesHeader.SetRange("Sell-to Customer No.", CustomerNo);
+                    SalesHeader.SetRange("Ship-to Code", Code);
 
-                    WarehouseShipmentHeader_LT.SetRange("BET FN Destination Type", WarehouseShipmentHeader_LT."BET FN Destination Type"::Customer);
-                    WarehouseShipmentHeader_LT.SetRange("BET FN Destination No", CustomerNo_L);
-                    WarehouseShipmentHeader_LT.SetRange("BET FN Ship To Code", Code_L);
+                    WarehouseShipmentHeader.SetRange("BET FN Destination Type", WarehouseShipmentHeader."BET FN Destination Type"::Customer);
+                    WarehouseShipmentHeader.SetRange("BET FN Destination No", CustomerNo);
+                    WarehouseShipmentHeader.SetRange("BET FN Ship To Code", Code);
 
                     case true of
-                        (not SalesHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(SalesHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
-                        (not WarehouseShipmentHeader_LT.IsEmpty()):
-                            TableCaption_P := CopyStr(WarehouseShipmentHeader_LT.TableCaption(), 1, MaxStrLen(TableCaption_P));
+                        (not SalesHeader.IsEmpty()):
+                            TableCaption := CopyStr(SalesHeader.TableCaption(), 1, MaxStrLen(TableCaption));
+                        (not WarehouseShipmentHeader.IsEmpty()):
+                            TableCaption := CopyStr(WarehouseShipmentHeader.TableCaption(), 1, MaxStrLen(TableCaption));
                     end;
                 end;
-        //...BEDAV SF 16.02.16
         end;
 
-        exit(TableCaption_P <> '');
+        exit(TableCaption <> '');
+    end;
+
+    /// <summary>
+    /// Returns field visibility of item category field, depending on Fashion Setup.
+    /// </summary>
+    /// <param name="PageID">Page ID of the page, which calls this function</param>
+    /// <returns>true, if "Item Category used" is set in Fashion Setup, false if not.</returns>
+    internal procedure GetItemCategoryFieldVisibility(PageID: Integer): Boolean
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        IsHandled: Boolean;
+    begin
+        OnBeforeGetItemCategoryFieldVisibility(PageID, IsHandled);
+        if IsHandled then
+            exit;
+
+        BETFNFashionSetup.Get();
+        exit(BETFNFashionSetup."Use Item Category");
     end;
 
     /// <summary>
@@ -1552,6 +1437,11 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterFashionChecks(ItemJournalLine: Record "Item Journal Line"; BETFNFashionSetup: Record "BET FN Fashion Setup")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetItemCategoryFieldVisibility(PageID: Integer; var IsHandled: Boolean)
     begin
     end;
 

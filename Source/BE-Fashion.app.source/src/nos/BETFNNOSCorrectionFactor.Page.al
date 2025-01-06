@@ -4,8 +4,6 @@
 /// </summary>
 page 5079225 "BET FN NOS Correction Factor"
 {
-    // Fashion NOS
-
     ApplicationArea = All;
     Caption = 'NOS Correction Factor';
     PageType = List;
@@ -29,6 +27,7 @@ page 5079225 "BET FN NOS Correction Factor"
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
+                    Visible = ItemCategoryCodeVisible;
                 }
                 field("Item No."; Rec."Item No.")
                 {
@@ -84,11 +83,13 @@ page 5079225 "BET FN NOS Correction Factor"
     var
         DivisionVisible: Boolean;
         MainWaregroupVisible: Boolean;
+        ItemCategoryCodeVisible: Boolean;
 
     trigger OnOpenPage()
     var
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
+        ItemCategoryCodeVisible := BETFNFashionCheckMgt.GetItemCategoryFieldVisibility(Page::"BET FN NOS Correction Factor");
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN NOS Correction Factor");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN NOS Correction Factor");
     end;

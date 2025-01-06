@@ -118,6 +118,7 @@ page 5407767 "BET FN OUT SLSRPT Entry List"
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
+                    Visible = ItemCategoryCodeVisible;
                 }
                 field("OUT Document Created"; Rec."OUT Document Created")
                 {
@@ -158,37 +159,38 @@ page 5407767 "BET FN OUT SLSRPT Entry List"
         Rec.SetRange("EDI Export Entry Type", Rec."EDI Export Entry Type"::"OUT SLSRPT");
         Rec.FilterGroup(0);
 
+        ItemCategoryCodeVisible := BETFNFashionCheckMgt.GetItemCategoryFieldVisibility(Page::"BET FN OUT SLSRPT Entry List");
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN OUT SLSRPT Entry List");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN OUT SLSRPT Entry List");
     end;
 
-    procedure SetTempRecord(var OUTSLSRPTEntry_PT: Record "BET FN EDI Export Entry")
+    procedure SetTempRecord(var BETFNEDIExportEntry: Record "BET FN EDI Export Entry")
     begin
-        Rec.Copy(OUTSLSRPTEntry_PT, true);
+        Rec.Copy(BETFNEDIExportEntry, true);
         if Rec.FindFirst() then;
     end;
 
-    procedure CalcEdiExportSlsrptLines(var EDIExportHeader_PT: Record "BET FN EDI Export Header")
+    procedure CalcEdiExportSlsrptLines(var BETFNEDIExportHeader: Record "BET FN EDI Export Header")
     var
-        TempOUTSLSRPTEntry_LTT: Record "BET FN EDI Export Entry" temporary;
-        OUTSLSRPTMgt_LC: Codeunit "BET FN OUT SLSRPT Mgt";
+        TempBETFNEDIExportEntry: Record "BET FN EDI Export Entry" temporary;
+        BETFNOUTSLSRPTMgt: Codeunit "BET FN OUT SLSRPT Mgt";
     begin
-        TempOUTSLSRPTEntry_LTT.Reset();
+        TempBETFNEDIExportEntry.Reset();
 
-        Clear(OUTSLSRPTMgt_LC);
-        TempOUTSLSRPTEntry_LTT.Copy(Rec, true);
-        CurrPage.SetSelectionFilter(TempOUTSLSRPTEntry_LTT);
-        // !! OUTSLSRPTMgt_LC.CreateEdiExportSlsrptLine(EDIExportHeader_PT,TempOUTSLSRPTEntry_LTT);
+        Clear(BETFNOUTSLSRPTMgt);
+        TempBETFNEDIExportEntry.Copy(Rec, true);
+        CurrPage.SetSelectionFilter(TempBETFNEDIExportEntry);
     end;
 
-    procedure GetFocusTempRec(var OUTSLSRPTEntry_PT: Record "BET FN EDI Export Entry")
+    procedure GetFocusTempRec(var BETFNEDIExportEntry: Record "BET FN EDI Export Entry")
     begin
-        OUTSLSRPTEntry_PT.Reset();
-        OUTSLSRPTEntry_PT.Copy(Rec, true);
-        CurrPage.SetSelectionFilter(OUTSLSRPTEntry_PT);
+        BETFNEDIExportEntry.Reset();
+        BETFNEDIExportEntry.Copy(Rec, true);
+        CurrPage.SetSelectionFilter(BETFNEDIExportEntry);
     end;
 
     var
         DivisionVisible: Boolean;
         MainWaregroupVisible: Boolean;
+        ItemCategoryCodeVisible: Boolean;
 }

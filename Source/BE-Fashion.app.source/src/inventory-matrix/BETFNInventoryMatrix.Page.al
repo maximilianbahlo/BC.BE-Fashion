@@ -22,7 +22,7 @@ page 5079316 "BET FN Inventory Matrix"
                 group("Item Filter")
                 {
                     Caption = 'Item Filter';
-                    field("Item No. Filter"; ItemNoFilter_G)
+                    field("Item No. Filter"; ItemNoFilterGlobal)
                     {
                         ToolTip = 'Specifies the Item No. Filter.';
                         Caption = 'Item No. Filter';
@@ -30,13 +30,13 @@ page 5079316 "BET FN Inventory Matrix"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            ItemList_LP: Page "Item List";
+                            ItemList: Page "Item List";
                         begin
-                            ItemList_LP.LookupMode(true);
-                            if not (ItemList_LP.RunModal() = Action::LookupOK) then
+                            ItemList.LookupMode(true);
+                            if not (ItemList.RunModal() = Action::LookupOK) then
                                 exit(false)
                             else
-                                Text := ItemList_LP.GetSelectionFilter();
+                                Text := ItemList.GetSelectionFilter();
                             exit(true);
                         end;
 
@@ -45,7 +45,7 @@ page 5079316 "BET FN Inventory Matrix"
                             ItemNoFilterGOnAfterValidate();
                         end;
                     }
-                    field("Item No.2 Filter"; ItemNo2Filter_G)
+                    field("Item No.2 Filter"; ItemNo2FilterGlobal)
                     {
                         ToolTip = 'Specifies the Item No. 2 Filter.';
                         Caption = 'Item No. 2 Filter';
@@ -64,7 +64,7 @@ page 5079316 "BET FN Inventory Matrix"
                                 Text := ItemLookup.BETFN_GetSelectionFilterItemNo2();
                                 Item.Reset();
                                 Item.SetFilter("No. 2", Text);
-                                ItemNoFilter_G := CopyStr(SelectionFilterManagement.GetSelectionFilterForItem(Item), 1, 250);
+                                ItemNoFilterGlobal := CopyStr(SelectionFilterManagement.GetSelectionFilterForItem(Item), 1, 250);
                                 exit(true);
                             end;
                         end;
@@ -74,7 +74,7 @@ page 5079316 "BET FN Inventory Matrix"
                             ItemNo2FilterGOnAfterValidate();
                         end;
                     }
-                    field("Division Filter"; DivisionFilter_G)
+                    field("Division Filter"; DivisionFilterGlobal)
                     {
                         ToolTip = 'Specifies the Division Filter.';
                         Caption = 'Division Filter';
@@ -83,14 +83,14 @@ page 5079316 "BET FN Inventory Matrix"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            Division_LT: Record "BET FN Division";
+                            BETFNDivision: Record "BET FN Division";
                         begin
-                            Division_LT.Reset();
-                            if Page.RunModal(0, Division_LT) = Action::LookupOK then
-                                if DivisionFilter_G = '' then
-                                    DivisionFilter_G := Division_LT.Code
+                            BETFNDivision.Reset();
+                            if Page.RunModal(0, BETFNDivision) = Action::LookupOK then
+                                if DivisionFilterGlobal = '' then
+                                    DivisionFilterGlobal := BETFNDivision.Code
                                 else
-                                    DivisionFilter_G := CopyStr(DivisionFilter_G + '|' + Division_LT.Code, 1, 250);
+                                    DivisionFilterGlobal := CopyStr(DivisionFilterGlobal + '|' + BETFNDivision.Code, 1, 250);
 
                             DivisionFilterGOnAfterValidate();
                         end;
@@ -100,7 +100,7 @@ page 5079316 "BET FN Inventory Matrix"
                             DivisionFilterGOnAfterValidate();
                         end;
                     }
-                    field("Main Waregroup Filter"; MainWaregroupFilter_G)
+                    field("Main Waregroup Filter"; MainWaregroupFilterGlobal)
                     {
                         ToolTip = 'Specifies the Main Waregroup Filter.';
                         Caption = 'Main Waregroup Filter';
@@ -109,14 +109,14 @@ page 5079316 "BET FN Inventory Matrix"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            MainWaregroup_LT: Record "BET FN Main Waregroup";
+                            BETFNMainWaregroup: Record "BET FN Main Waregroup";
                         begin
-                            MainWaregroup_LT.Reset();
-                            if Page.RunModal(0, MainWaregroup_LT) = Action::LookupOK then
-                                if MainWaregroupFilter_G = '' then
-                                    MainWaregroupFilter_G := MainWaregroup_LT.Code
+                            BETFNMainWaregroup.Reset();
+                            if Page.RunModal(0, BETFNMainWaregroup) = Action::LookupOK then
+                                if MainWaregroupFilterGlobal = '' then
+                                    MainWaregroupFilterGlobal := BETFNMainWaregroup.Code
                                 else
-                                    MainWaregroupFilter_G := CopyStr(MainWaregroupFilter_G + '|' + MainWaregroup_LT.Code, 1, 250);
+                                    MainWaregroupFilterGlobal := CopyStr(MainWaregroupFilterGlobal + '|' + BETFNMainWaregroup.Code, 1, 250);
 
                             MainWaregroupFilterGOnAfterVal();
                         end;
@@ -126,22 +126,23 @@ page 5079316 "BET FN Inventory Matrix"
                             MainWaregroupFilterGOnAfterVal();
                         end;
                     }
-                    field("Item Cat. Filter"; ItemCatFilter_G)
+                    field("Item Cat. Filter"; ItemCategoryFilterGlobal)
                     {
                         ToolTip = 'Specifies the item category filter.';
                         Caption = 'Item Category Filter';
                         QuickEntry = false;
+                        Visible = ItemCategoryCodeVisible;
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            ItemCat_LT: Record "Item Category";
+                            ItemCategory: Record "Item Category";
                         begin
-                            ItemCat_LT.Reset();
-                            if Page.RunModal(0, ItemCat_LT) = Action::LookupOK then
-                                if ItemCatFilter_G = '' then
-                                    ItemCatFilter_G := ItemCat_LT.Code
+                            ItemCategory.Reset();
+                            if Page.RunModal(0, ItemCategory) = Action::LookupOK then
+                                if ItemCategoryFilterGlobal = '' then
+                                    ItemCategoryFilterGlobal := ItemCategory.Code
                                 else
-                                    ItemCatFilter_G := CopyStr(ItemCatFilter_G + '|' + ItemCat_LT.Code, 1, 250);
+                                    ItemCategoryFilterGlobal := CopyStr(ItemCategoryFilterGlobal + '|' + ItemCategory.Code, 1, 250);
 
                             ItemCatFilterGOnAfterValidate();
                         end;
@@ -151,7 +152,7 @@ page 5079316 "BET FN Inventory Matrix"
                             ItemCatFilterGOnAfterValidate();
                         end;
                     }
-                    field("Brand Filter"; BrandFilter_G)
+                    field("Brand Filter"; BrandFilterGlobal)
                     {
                         ToolTip = 'Specifies the Brand Filter.';
                         Caption = 'Brand Filter';
@@ -159,14 +160,14 @@ page 5079316 "BET FN Inventory Matrix"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            Brand_LT: Record "BET FN Brand";
+                            BETFNBrand: Record "BET FN Brand";
                         begin
-                            Brand_LT.Reset();
-                            if Page.RunModal(0, Brand_LT) = Action::LookupOK then
-                                if BrandFilter_G = '' then
-                                    BrandFilter_G := Brand_LT.Code
+                            BETFNBrand.Reset();
+                            if Page.RunModal(0, BETFNBrand) = Action::LookupOK then
+                                if BrandFilterGlobal = '' then
+                                    BrandFilterGlobal := BETFNBrand.Code
                                 else
-                                    BrandFilter_G := CopyStr(BrandFilter_G + '|' + Brand_LT.Code, 1, 250);
+                                    BrandFilterGlobal := CopyStr(BrandFilterGlobal + '|' + BETFNBrand.Code, 1, 250);
 
                             BrandFilterGOnAfterValidate();
                         end;
@@ -176,7 +177,7 @@ page 5079316 "BET FN Inventory Matrix"
                             BrandFilterGOnAfterValidate();
                         end;
                     }
-                    field("Vendor Filter"; VendorFilter_G)
+                    field("Vendor Filter"; VendorFilterGlobal)
                     {
                         ToolTip = 'Specifies the Vendor Filter.';
                         Caption = 'Vendor Filter';
@@ -184,13 +185,13 @@ page 5079316 "BET FN Inventory Matrix"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            VendorList_LP: Page "Vendor List";
+                            VendorList: Page "Vendor List";
                         begin
-                            VendorList_LP.LookupMode(true);
-                            if not (VendorList_LP.RunModal() = Action::LookupOK) then
+                            VendorList.LookupMode(true);
+                            if not (VendorList.RunModal() = Action::LookupOK) then
                                 exit(false)
                             else
-                                Text := VendorList_LP.GetSelectionFilter();
+                                Text := VendorList.GetSelectionFilter();
                             exit(true);
 
                         end;
@@ -200,7 +201,7 @@ page 5079316 "BET FN Inventory Matrix"
                             VendorFilterGOnAfterValidate();
                         end;
                     }
-                    field("Colour Filter"; ColourFilter_G)
+                    field("Colour Filter"; ColourFilterGlobal)
                     {
                         ToolTip = 'Specifies the Colour Filter.';
                         Caption = 'Colour Filter';
@@ -213,9 +214,9 @@ page 5079316 "BET FN Inventory Matrix"
                             BETFNColours: Page "BET FN Colours";
                             BETFNModelAssignedColours: Page "BET FN Model Assigned Colours";
                         begin
-                            if Item.Get(ItemNoFilter_G) then begin // only if one item is specified
+                            if Item.Get(ItemNoFilterGlobal) then begin
                                 BETFNColoursAssigned.Reset();
-                                BETFNColoursAssigned.SetRange("Item No.", ItemNoFilter_G);
+                                BETFNColoursAssigned.SetRange("Item No.", ItemNoFilterGlobal);
 
                                 BETFNModelAssignedColours.SetTableView(BETFNColoursAssigned);
                                 BETFNModelAssignedColours.LookupMode(true);
@@ -240,7 +241,7 @@ page 5079316 "BET FN Inventory Matrix"
                             ColourFilterGOnAfterValidate();
                         end;
                     }
-                    field("Size Run Filter"; SizeRunFilter_G)
+                    field("Size Run Filter"; SizeRunFilterGlobal)
                     {
                         ToolTip = 'Specifies the Size Run Filter.';
                         Caption = 'Size Run Filter';
@@ -253,9 +254,9 @@ page 5079316 "BET FN Inventory Matrix"
                             BETFNAssigendSizeRuns: Page "BET FN Assigned Size Runs";
                             BETFNSizeRunList: Page "BET FN Size Run List";
                         begin
-                            if Item.Get(ItemNoFilter_G) then begin // only if one item is specified
+                            if Item.Get(ItemNoFilterGlobal) then begin
                                 BETFNSizeRunAssigend.Reset();
-                                BETFNSizeRunAssigend.SetRange("Item No.", ItemNoFilter_G);
+                                BETFNSizeRunAssigend.SetRange("Item No.", ItemNoFilterGlobal);
 
                                 BETFNAssigendSizeRuns.SetTableView(BETFNSizeRunAssigend);
                                 BETFNAssigendSizeRuns.LookupMode(true);
@@ -279,7 +280,7 @@ page 5079316 "BET FN Inventory Matrix"
                             SizeRunFilterGOnAfterValidate();
                         end;
                     }
-                    field("Location Filter"; LocationFilter_G)
+                    field("Location Filter"; LocationFilterGlobal)
                     {
                         ToolTip = 'Specifies the Location Filter.';
                         Caption = 'Location Filter';
@@ -287,13 +288,13 @@ page 5079316 "BET FN Inventory Matrix"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            LocationList_LP: Page "Location List";
+                            LocationList: Page "Location List";
                         begin
-                            LocationList_LP.LookupMode(true);
-                            if not (LocationList_LP.RunModal() = Action::LookupOK) then
+                            LocationList.LookupMode(true);
+                            if not (LocationList.RunModal() = Action::LookupOK) then
                                 exit(false);
 
-                            Text := LocationList_LP.GetSelectionFilter();
+                            Text := LocationList.GetSelectionFilter();
                             exit(true);
                         end;
 
@@ -302,7 +303,7 @@ page 5079316 "BET FN Inventory Matrix"
                             LocationFilterGOnAfterValidate();
                         end;
                     }
-                    field("Company Filter"; CompanyFilter_G)
+                    field("Company Filter"; CompanyFilterGlobal)
                     {
                         ToolTip = 'Specifies the Company Filter.';
                         Caption = 'Company Filter';
@@ -310,13 +311,13 @@ page 5079316 "BET FN Inventory Matrix"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            Company_LT: Record Company;
+                            Company: Record Company;
                         begin
-                            if Page.RunModal(Page::Companies, Company_LT) = Action::LookupOK then
-                                if CompanyFilter_G = '' then
-                                    CompanyFilter_G := Company_LT.Name
+                            if Page.RunModal(Page::Companies, Company) = Action::LookupOK then
+                                if CompanyFilterGlobal = '' then
+                                    CompanyFilterGlobal := Company.Name
                                 else
-                                    CompanyFilter_G := CompanyFilter_G + '|' + Company_LT.Name;
+                                    CompanyFilterGlobal := CompanyFilterGlobal + '|' + Company.Name;
 
                             CompanyFilterGOnAfterValidate();
                         end;
@@ -326,13 +327,13 @@ page 5079316 "BET FN Inventory Matrix"
                             CompanyFilterGOnAfterValidate();
                         end;
                     }
-                    field("Items With Inventory Only"; ItemsWithInventoryOnly_G)
+                    field("Items With Inventory Only"; ItemsWithInventoryOnlyGlobal)
                     {
                         ToolTip = 'Specifies if only items with inventory will be shown.';
                         Caption = 'Only show Items with Inventory';
                         QuickEntry = false;
                     }
-                    field("Season Filter"; SeasonFilter_G)
+                    field("Season Filter"; SeasonFilterGlobal)
                     {
                         ToolTip = 'Specifies the Season Filter.';
                         Caption = 'Season';
@@ -341,16 +342,16 @@ page 5079316 "BET FN Inventory Matrix"
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            Season_LT: Record "BET FN Season";
+                            BETFNSeason: Record "BET FN Season";
                         begin
-                            Season_LT.Reset();
-                            if Page.RunModal(0, Season_LT) = Action::LookupOK then
-                                if SeasonFilter_G = '' then
-                                    SeasonFilter_G := Season_LT.Code
+                            BETFNSeason.Reset();
+                            if Page.RunModal(0, BETFNSeason) = Action::LookupOK then
+                                if SeasonFilterGlobal = '' then
+                                    SeasonFilterGlobal := BETFNSeason.Code
                                 else
-                                    SeasonFilter_G := CopyStr(SeasonFilter_G + '|' + Season_LT.Code, 1, 250);
+                                    SeasonFilterGlobal := CopyStr(SeasonFilterGlobal + '|' + BETFNSeason.Code, 1, 250);
 
-                            SeasonFilterGOnAfterValidate(); // Damit Validate ausgelöst wird
+                            SeasonFilterGOnAfterValidate();
                         end;
 
                         trigger OnValidate()
@@ -362,7 +363,7 @@ page 5079316 "BET FN Inventory Matrix"
                 group("Date Filter")
                 {
                     Caption = 'Date Filter';
-                    field("Show Inventory"; ShowInventory_G)
+                    field("Show Inventory"; ShowInventoryGlobal)
                     {
                         ToolTip = 'Specifies if the inventory will be shown.';
                         Caption = 'Inventory';
@@ -373,7 +374,7 @@ page 5079316 "BET FN Inventory Matrix"
                             ShowOnPush();
                         end;
                     }
-                    field("Date Filter Inventory"; DateFilterInventory_G)
+                    field("Date Filter Inventory"; DateFilterInventoryGlobal)
                     {
                         ToolTip = 'Specifies the Date Filter for the Inventory.';
                         Caption = 'Date Filter Inventory';
@@ -384,7 +385,7 @@ page 5079316 "BET FN Inventory Matrix"
                             DateFilterInventoryGOnAfterVal();
                         end;
                     }
-                    field("Show Sale"; ShowSale_G)
+                    field("Show Sale"; ShowSaleGlobal)
                     {
                         ToolTip = 'Specifies if the sales will be shown.';
                         Caption = 'Sale';
@@ -395,7 +396,7 @@ page 5079316 "BET FN Inventory Matrix"
                             ShowOnPush();
                         end;
                     }
-                    field("Date Filter Sales"; DateFilterSales_G)
+                    field("Date Filter Sales"; DateFilterSalesGlobal)
                     {
                         ToolTip = 'Specifies the Date Filter for Sales.';
                         Caption = 'Date Filter Sales';
@@ -406,7 +407,7 @@ page 5079316 "BET FN Inventory Matrix"
                             DateFilterSalesGOnAfterValidat();
                         end;
                     }
-                    field("Show Purchase"; ShowPurchase_G)
+                    field("Show Purchase"; ShowPurchaseGlobal)
                     {
                         ToolTip = 'Specifies if the purchases will be shown.';
                         Caption = 'Purchase';
@@ -417,7 +418,7 @@ page 5079316 "BET FN Inventory Matrix"
                             ShowOnPush();
                         end;
                     }
-                    field("Date Filter Purchase"; DateFilterPurchase_G)
+                    field("Date Filter Purchase"; DateFilterPurchaseGlobal)
                     {
                         ToolTip = 'Specifies the Date Filter for Purchases.';
                         Caption = 'Date Filter Purchase';
@@ -428,7 +429,7 @@ page 5079316 "BET FN Inventory Matrix"
                             DateFilterPurchaseGOnAfterVali();
                         end;
                     }
-                    field("Sales Order"; ShowSalesOrder_G)
+                    field("Sales Order"; ShowSalesOrderGlobal)
                     {
                         ToolTip = 'Specifies if sales orders will be shown.';
                         Caption = 'Sales Order';
@@ -439,7 +440,7 @@ page 5079316 "BET FN Inventory Matrix"
                             ShowOnPush();
                         end;
                     }
-                    field("Sales Order Filter"; DateFilterSalesOrder_G)
+                    field("Sales Order Filter"; DateFilterSalesOrderGlobal)
                     {
                         ToolTip = 'Specifies the Sales Order Filter.';
                         Caption = 'Date Filter Sales Order';
@@ -450,7 +451,7 @@ page 5079316 "BET FN Inventory Matrix"
                             DateFilterSalesOrderGOnAfterVa();
                         end;
                     }
-                    field("Show Whse. Shipment"; ShowWhsShipment_G)
+                    field("Show Whse. Shipment"; ShowWarehouseShipmentGlobal)
                     {
                         ToolTip = 'Specifies if warehouse shipments will be shown.';
                         Caption = 'Warehouse Shipment';
@@ -461,7 +462,7 @@ page 5079316 "BET FN Inventory Matrix"
                             ShowOnPush();
                         end;
                     }
-                    field("Date Filter Whse. Shipment"; DateFilterWhsShipment_G)
+                    field("Date Filter Whse. Shipment"; DateFilterWarehouseShipmentGlobal)
                     {
                         ToolTip = 'Specifies the Date Filter for warehouse shipments.';
                         Caption = 'Datefilter Whs. Shipment';
@@ -472,7 +473,7 @@ page 5079316 "BET FN Inventory Matrix"
                             DateFilterWhsShipmentGOnAfterVa();
                         end;
                     }
-                    field("Show Purchase Order"; ShowPurchaseOrder_G)
+                    field("Show Purchase Order"; ShowPurchaseOrderGlobal)
                     {
                         ToolTip = 'Specifies if purchase orders will be shown.';
                         Caption = 'Purchase Order';
@@ -483,7 +484,7 @@ page 5079316 "BET FN Inventory Matrix"
                             ShowOnPush();
                         end;
                     }
-                    field("Date Filter Purchase Order"; DateFilterPurchaseOrder_G)
+                    field("Date Filter Purchase Order"; DateFilterPurchaseOrderGlobal)
                     {
                         ToolTip = 'Specifies the Date Filter for Purchase Orders.';
                         Caption = 'Date Filter Purchase Order';
@@ -494,7 +495,7 @@ page 5079316 "BET FN Inventory Matrix"
                             DateFilterPurchaseOrderGOnAfte();
                         end;
                     }
-                    field("Show Keep In Stock Qty."; ShowKeepInStockQty_G)
+                    field("Show Keep In Stock Qty."; ShowKeepInStockQtyGlobal)
                     {
                         Caption = 'Keep in Stock Quantity';
                         ToolTip = 'Specifies if the Keep In Stock quantity will be shown in the matrix. The line shows only the latest keep in stock qty!';
@@ -503,7 +504,7 @@ page 5079316 "BET FN Inventory Matrix"
                         trigger OnValidate()
                         begin
                             ShowOnPush();
-                            if ShowKeepInStockQty_G then begin
+                            if ShowKeepInStockQtyGlobal then begin
                                 Rec."Start Date Keep in Stock Qty." := Today();
                                 Rec."Ending Date Keep in Stock Qty." := 0D;
 
@@ -515,7 +516,7 @@ page 5079316 "BET FN Inventory Matrix"
                     }
                     group("")
                     {
-                        Visible = ShowKeepInStockQty_G;
+                        Visible = ShowKeepInStockQtyGlobal;
                         ShowCaption = false;
                         field("Start Date Keep in Stock Qty."; Rec."Start Date Keep in Stock Qty.")
                         {
@@ -541,29 +542,29 @@ page 5079316 "BET FN Inventory Matrix"
                 group(Item)
                 {
                     Caption = 'Item';
-                    field(ScanField; Barcode_G)
+                    field(ScanField; BarcodeGlobal)
                     {
                         ToolTip = 'Specifies the Scanfield.';
                         Caption = 'Scan';
 
                         trigger OnValidate()
                         var
-                            ItemVariant_LT: Record "Item Variant";
-                            BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
-                            VarCode_L: Code[10];
-                            ItemNo_L: Code[20];
+                            ItemVariant: Record "Item Variant";
+                            BETFNBarcodeScanMgt: Codeunit "BET FN Barcode Scan Mgt";
+                            ItemNo: Code[20];
+                            VariantCode: Code[10];
                         begin
 
-                            Clear(BarcodeScanMgt_LC);
-                            Clear(ItemNo_L);
-                            Clear(VarCode_L);
+                            Clear(BETFNBarcodeScanMgt);
+                            Clear(ItemNo);
+                            Clear(VariantCode);
 
-                            if BarcodeScanMgt_LC.CheckBarcode(Barcode_G, ItemNo_L, VarCode_L) <> 0 then begin
-                                ItemVariant_LT.Get(ItemNo_L, VarCode_L);
+                            if BETFNBarcodeScanMgt.CheckBarcode(BarcodeGlobal, ItemNo, VariantCode) <> 0 then begin
+                                ItemVariant.Get(ItemNo, VariantCode);
 
-                                ItemNoFilter_G := ItemVariant_LT."Item No.";
-                                ColourFilter_G := ItemVariant_LT."BET FN Colour";
-                                SizeRunFilter_G := ItemVariant_LT."BET FN Size Run";
+                                ItemNoFilterGlobal := ItemVariant."Item No.";
+                                ColourFilterGlobal := ItemVariant."BET FN Colour";
+                                SizeRunFilterGlobal := ItemVariant."BET FN Size Run";
 
                                 ItemNoFilterGOnAfterValidate();
                                 ColourFilterGOnAfterValidate();
@@ -572,7 +573,7 @@ page 5079316 "BET FN Inventory Matrix"
                                 StartCalcualtion();
                             end;
 
-                            Clear(Barcode_G);
+                            Clear(BarcodeGlobal);
 
                             CurrPage.Update(false);
                         end;
@@ -593,12 +594,12 @@ page 5079316 "BET FN Inventory Matrix"
             {
                 Provider = SubForm;
                 SubPageLink = "No." = field("Item No.");
-                Visible = not UseAssignedColours;
+                Visible = not UseAssignedColoursGlobal;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
                 Provider = SubForm;
-                Visible = UseAssignedColours;
+                Visible = UseAssignedColoursGlobal;
                 SubPageLink = "Item No." = field("Item No."),
                               "Colour Code" = field(Colour);
             }
@@ -613,7 +614,7 @@ page 5079316 "BET FN Inventory Matrix"
                 Provider = SubForm;
                 SubPageLink = "Item No." = field("Item No."), "Location Code" = field("Location Code"), Colour = field(Colour), "Size Run" = field("Size Run");
                 SubPageView = sorting("Item No.", Colour, "Size Run", Size, "Starting Date");
-                Visible = ShowKeepInStockQty_G;
+                Visible = ShowKeepInStockQtyGlobal;
             }
             systempart(Control1900383207; Links)
             {
@@ -665,21 +666,21 @@ page 5079316 "BET FN Inventory Matrix"
                 Caption = 'Copy Keep in Stock Qties.';
                 ToolTip = 'Copy Keep in Stock Qties.';
                 Image = Copy;
-                Enabled = ShowKeepInStockQty_G;
+                Enabled = ShowKeepInStockQtyGlobal;
 
                 trigger OnAction()
                 var
-                    TempInventoryMatrix_LTT: Record "BET FN Inventory Matrix" temporary;
+                    TempBETFNInventoryMatrix: Record "BET FN Inventory Matrix" temporary;
                     BETFNCopyKeepInStckQty: Report "BET FN Copy Keep In Stck Qty";
-                    CreateInventoryMatrix_LC: Codeunit "BET FN Create Inventory Matrix";
+                    BETFNCreateInventoryMatrix: Codeunit "BET FN Create Inventory Matrix";
                 begin
 
-                    Clear(CreateInventoryMatrix_LC);
-                    CurrPage.SubForm.Page.GetTmpRec(TempInventoryMatrix_LTT);
+                    Clear(BETFNCreateInventoryMatrix);
+                    CurrPage.SubForm.Page.GetTmpRec(TempBETFNInventoryMatrix);
 
-                    OnBeforeCopyKeepInStockQty(TempInventoryMatrix_LTT, Rec);
+                    OnBeforeCopyKeepInStockQty(TempBETFNInventoryMatrix, Rec);
 
-                    BETFNCopyKeepInStckQty.SetMatrix(Rec, TempInventoryMatrix_LTT);
+                    BETFNCopyKeepInStckQty.SetMatrix(Rec, TempBETFNInventoryMatrix);
                     BETFNCopyKeepInStckQty.RunModal();
                 end;
             }
@@ -688,16 +689,16 @@ page 5079316 "BET FN Inventory Matrix"
                 Caption = 'Save keep in stock quantity';
                 ToolTip = 'Save keep in stock quantity';
                 Image = Save;
-                Enabled = ShowKeepInStockQty_G;
+                Enabled = ShowKeepInStockQtyGlobal;
 
                 trigger OnAction()
                 var
-                    TempInventoryMatrix_LTT: Record "BET FN Inventory Matrix" temporary;
-                    CreateInventoryMatrix_LC: Codeunit "BET FN Create Inventory Matrix";
+                    TempBETFNInventoryMatrix: Record "BET FN Inventory Matrix" temporary;
+                    BETFNCreateInventoryMatrix: Codeunit "BET FN Create Inventory Matrix";
                 begin
-                    Clear(CreateInventoryMatrix_LC);
-                    CurrPage.SubForm.Page.GetTmpRec(TempInventoryMatrix_LTT);
-                    CreateInventoryMatrix_LC.WriteKeepInStockQty(TempInventoryMatrix_LTT, Rec, true);
+                    Clear(BETFNCreateInventoryMatrix);
+                    CurrPage.SubForm.Page.GetTmpRec(TempBETFNInventoryMatrix);
+                    BETFNCreateInventoryMatrix.WriteKeepInStockQty(TempBETFNInventoryMatrix, Rec, true);
                     StartCalcualtion();
                     CurrPage.SubForm.Page.ActivateFirstLine();
                 end;
@@ -759,6 +760,7 @@ page 5079316 "BET FN Inventory Matrix"
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
+        ItemCategoryCodeVisible := BETFNFashionCheckMgt.GetItemCategoryFieldVisibility(Page::"BET FN Inventory Matrix");
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Inventory Matrix");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Inventory Matrix");
 
@@ -773,99 +775,107 @@ page 5079316 "BET FN Inventory Matrix"
         if Rec.GetFilter("Size Run Filter") <> '' then
             SetSizeRunFilter(CopyStr(Rec.GetFilter("Size Run Filter"), 1, 250));
 
-        DateFilterInventory_G := '';
-        Rec.SetFilter("Date Filter Inventory", DateFilterInventory_G);
-        DateFilterSales_G := '';
-        Rec.SetFilter("Date Filter Sales", DateFilterSales_G);
-        DateFilterPurchase_G := '';
-        Rec.SetFilter("Date Filter Purchase", DateFilterPurchase_G);
-        DateFilterSalesOrder_G := '';
-        Rec.SetFilter("Date Filter Sales Order", DateFilterSalesOrder_G);
-        DateFilterPurchaseOrder_G := '';
-        Rec.SetFilter("Date Filter Purchase Order", DateFilterPurchaseOrder_G);
+        DateFilterInventoryGlobal := '';
+        Rec.SetFilter("Date Filter Inventory", DateFilterInventoryGlobal);
+        DateFilterSalesGlobal := '';
+        Rec.SetFilter("Date Filter Sales", DateFilterSalesGlobal);
+        DateFilterPurchaseGlobal := '';
+        Rec.SetFilter("Date Filter Purchase", DateFilterPurchaseGlobal);
+        DateFilterSalesOrderGlobal := '';
+        Rec.SetFilter("Date Filter Sales Order", DateFilterSalesOrderGlobal);
+        DateFilterPurchaseOrderGlobal := '';
+        Rec.SetFilter("Date Filter Purchase Order", DateFilterPurchaseOrderGlobal);
 
-        if not SetFilter_G then begin
+        if not SetFilterGlobal then begin
             Rec.Reset();
-            ShowInventory_G := true;
-            ColourFilter_G := '';
-            Rec.SetFilter("Colour Filter", ColourFilter_G);
-            SizeRunFilter_G := '';
-            Rec.SetFilter("Size Run Filter", SizeRunFilter_G);
+            ShowInventoryGlobal := true;
+            ColourFilterGlobal := '';
+            Rec.SetFilter("Colour Filter", ColourFilterGlobal);
+            SizeRunFilterGlobal := '';
+            Rec.SetFilter("Size Run Filter", SizeRunFilterGlobal);
         end else begin
             Rec.SetFilter("Colour Filter", '');
             Rec.SetFilter("Size Run Filter", '');
             Rec.SetFilter("Location Filter", '');
 
-            Rec.SetFilter("Item No. Filter", ItemNoFilter_G);
+            Rec.SetFilter("Item No. Filter", ItemNoFilterGlobal);
 
-            if ColourFilter_G <> '' then
-                Rec.SetFilter("Colour Filter", ColourFilter_G);
-            if SizeRunFilter_G <> '' then
-                Rec.SetFilter("Size Run Filter", SizeRunFilter_G);
-            if LocationFilter_G <> '' then
-                Rec.SetFilter("Location Filter", LocationFilter_G);
+            if ColourFilterGlobal <> '' then
+                Rec.SetFilter("Colour Filter", ColourFilterGlobal);
+            if SizeRunFilterGlobal <> '' then
+                Rec.SetFilter("Size Run Filter", SizeRunFilterGlobal);
+            if LocationFilterGlobal <> '' then
+                Rec.SetFilter("Location Filter", LocationFilterGlobal);
 
-            if not SkipSales_G then
-                ShowSale_G := true;
+            if not SkipSalesGlobal then
+                ShowSaleGlobal := true;
 
-            if not SkipPurchases_G then
-                ShowPurchase_G := true;
+            if not SkipPurchasesGlobal then
+                ShowPurchaseGlobal := true;
 
-            ShowInventory_G := true;
+            ShowInventoryGlobal := true;
             StartCalcualtion();
 
             CurrPage.SubForm.Page.ActivateFirstLine();
 
             BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
             if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
-                UseAssignedColours := true
+                UseAssignedColoursGlobal := true
             else
-                UseAssignedColours := false;
+                UseAssignedColoursGlobal := false;
         end;
     end;
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         DivisionVisible: Boolean;
-        ItemsWithInventoryOnly_G: Boolean;
+        ItemsWithInventoryOnlyGlobal: Boolean;
         MainWaregroupVisible: Boolean;
-        SetFilter_G: Boolean;
-        ShowInventory_G: Boolean;
-        ShowKeepInStockQty_G: Boolean;
-        ShowPurchase_G: Boolean;
-        ShowPurchaseOrder_G: Boolean;
-        ShowSale_G: Boolean;
-        ShowSalesOrder_G: Boolean;
-        ShowWhsShipment_G: Boolean;
-        SkipPurchases_G: Boolean;
-        SkipSales_G: Boolean;
-        UseAssignedColours: Boolean;
-        Barcode_G: Code[20];
-        BrandFilter_G: Code[250];
-        ColourFilter_G: Code[250];
-        DivisionFilter_G: Code[250];
-        ItemCatFilter_G: Code[250];
-        ItemNo2Filter_G: Code[250];
-        ItemNoFilter_G: Code[250];
-        LocationFilter_G: Code[250];
-        MainWaregroupFilter_G: Code[250];
-        SeasonFilter_G: Code[250];
-        SizeRunFilter_G: Code[250];
-        VendorFilter_G: Code[250];
-        CompanyFilter_G: Text;
-        DateFilterInventory_G: Text;
-        DateFilterPurchase_G: Text;
-        DateFilterPurchaseOrder_G: Text;
-        DateFilterSales_G: Text;
-        DateFilterSalesOrder_G: Text;
-        DateFilterWhsShipment_G: Text;
+        ItemCategoryCodeVisible: Boolean;
+        SetFilterGlobal: Boolean;
+        ShowInventoryGlobal: Boolean;
+        ShowKeepInStockQtyGlobal: Boolean;
+        ShowPurchaseGlobal: Boolean;
+        ShowPurchaseOrderGlobal: Boolean;
+        ShowSaleGlobal: Boolean;
+        ShowSalesOrderGlobal: Boolean;
+        ShowWarehouseShipmentGlobal: Boolean;
+        SkipPurchasesGlobal: Boolean;
+        SkipSalesGlobal: Boolean;
+        UseAssignedColoursGlobal: Boolean;
+        BarcodeGlobal: Code[20];
+        BrandFilterGlobal: Code[250];
+        ColourFilterGlobal: Code[250];
+        DivisionFilterGlobal: Code[250];
+        ItemCategoryFilterGlobal: Code[250];
+        ItemNo2FilterGlobal: Code[250];
+        ItemNoFilterGlobal: Code[250];
+        LocationFilterGlobal: Code[250];
+        MainWaregroupFilterGlobal: Code[250];
+        SeasonFilterGlobal: Code[250];
+        SizeRunFilterGlobal: Code[250];
+        VendorFilterGlobal: Code[250];
+        CompanyFilterGlobal: Text;
+        DateFilterInventoryGlobal: Text;
+        DateFilterPurchaseGlobal: Text;
+        DateFilterPurchaseOrderGlobal: Text;
+        DateFilterSalesGlobal: Text;
+        DateFilterSalesOrderGlobal: Text;
+        DateFilterWarehouseShipmentGlobal: Text;
 
     procedure StartCalcualtion()
     begin
         CurrPage.SaveRecord();
-        CurrPage.SubForm.Page.SetItemsWithInventoryOnly(ItemsWithInventoryOnly_G);
-        CurrPage.SubForm.Page.CallInventoryMatrixCreation(Rec, ShowInventory_G, ShowSale_G, ShowPurchase_G, ShowSalesOrder_G,
-                                                          ShowPurchaseOrder_G, ShowKeepInStockQty_G, ShowWhsShipment_G); //BEDAV SF 22.02.16 ShowWhsShipment_G
+        CurrPage.SubForm.Page.SetItemsWithInventoryOnly(ItemsWithInventoryOnlyGlobal);
+        CurrPage.SubForm.Page.CallInventoryMatrixCreation(Rec,
+                                                          ShowInventoryGlobal,
+                                                          ShowSaleGlobal,
+                                                          ShowPurchaseGlobal,
+                                                          ShowSalesOrderGlobal,
+                                                          ShowPurchaseOrderGlobal,
+                                                          ShowKeepInStockQtyGlobal,
+                                                          ShowWarehouseShipmentGlobal);
+
 
     end;
 
@@ -874,62 +884,62 @@ page 5079316 "BET FN Inventory Matrix"
         exit(CurrPage.SubForm.Page);
     end;
 
-    procedure SetItemFilter(ItemNo_P: Code[250])
+    procedure SetItemFilter(ItemNoFilter: Code[250])
     begin
-        if ItemNo_P <> '' then begin
-            ItemNoFilter_G := ItemNo_P;
-            SetFilter_G := true;
+        if ItemNoFilter <> '' then begin
+            ItemNoFilterGlobal := ItemNoFilter;
+            SetFilterGlobal := true;
         end;
     end;
 
     [Obsolete('#27083 replaced by SetItemFilter', '22.4.')]
-    procedure SetItemNoFilter(ItemNo_P: Code[20])
+    procedure SetItemNoFilter(ItemNo: Code[20])
     begin
-        if ItemNo_P <> '' then begin
-            ItemNoFilter_G := ItemNo_P;
-            SetFilter_G := true;
+        if ItemNo <> '' then begin
+            ItemNoFilterGlobal := ItemNo;
+            SetFilterGlobal := true;
         end;
     end;
 
-    procedure SetColourFilter(Colour_P: Code[250])
+    procedure SetColourFilter(ColourFilter: Code[250])
     begin
-        if Colour_P <> '' then begin
-            ColourFilter_G := Colour_P;
-            SetFilter_G := true;
+        if ColourFilter <> '' then begin
+            ColourFilterGlobal := ColourFilter;
+            SetFilterGlobal := true;
         end;
     end;
 
-    procedure SetLocationFilter(Location_P: Code[250])
+    procedure SetLocationFilter(LocationFilter: Code[250])
     begin
-        if Location_P <> '' then begin
-            LocationFilter_G := Location_P;
-            SetFilter_G := true;
+        if LocationFilter <> '' then begin
+            LocationFilterGlobal := LocationFilter;
+            SetFilterGlobal := true;
         end;
     end;
 
-    procedure SetSizeRunFilter(SizeRun_P: Code[250])
+    procedure SetSizeRunFilter(SizeRunFilter: Code[250])
     begin
-        if SizeRun_P <> '' then begin
-            SizeRunFilter_G := SizeRun_P;
-            SetFilter_G := true;
+        if SizeRunFilter <> '' then begin
+            SizeRunFilterGlobal := SizeRunFilter;
+            SetFilterGlobal := true;
         end;
     end;
 
-    procedure SetSkipSales(SkipSales_P: Boolean)
+    procedure SetSkipSales(SkipSales: Boolean)
     begin
-        SkipSales_G := SkipSales_P;
+        SkipSalesGlobal := SkipSales;
     end;
 
-    procedure SetSkipPurchases(SkipPurchases_P: Boolean)
+    procedure SetSkipPurchases(SkipPurchases: Boolean)
     begin
-        SkipPurchases_G := SkipPurchases_P;
+        SkipPurchasesGlobal := SkipPurchases;
     end;
 
     local procedure ItemNoFilterGOnAfterValidate()
     begin
         ShowOnPush();
-        Rec.SetFilter("Item No. Filter", ItemNoFilter_G);
-        ItemNoFilter_G := CopyStr(Rec.GetFilter("Item No. Filter"), 1, 250);
+        Rec.SetFilter("Item No. Filter", ItemNoFilterGlobal);
+        ItemNoFilterGlobal := CopyStr(Rec.GetFilter("Item No. Filter"), 1, 250);
     end;
 
     local procedure ItemNo2FilterGOnAfterValidate()
@@ -938,13 +948,13 @@ page 5079316 "BET FN Inventory Matrix"
         SelectionFilterManagement: Codeunit SelectionFilterManagement;
     begin
         ShowOnPush();
-        Rec.SetFilter("Item No. 2 Filter", ItemNo2Filter_G);
-        ItemNo2Filter_G := CopyStr(Rec.GetFilter("Item No. 2 Filter"), 1, 250);
+        Rec.SetFilter("Item No. 2 Filter", ItemNo2FilterGlobal);
+        ItemNo2FilterGlobal := CopyStr(Rec.GetFilter("Item No. 2 Filter"), 1, 250);
 
-        if ItemNo2Filter_G <> '' then begin
-            ItemNo2Filter_G := CopyStr(Rec.GetFilter("Item No. 2 Filter"), 1, 250);
+        if ItemNo2FilterGlobal <> '' then begin
+            ItemNo2FilterGlobal := CopyStr(Rec.GetFilter("Item No. 2 Filter"), 1, 250);
             Item2.Reset();
-            Item2.SetFilter("No. 2", ItemNo2Filter_G);
+            Item2.SetFilter("No. 2", ItemNo2FilterGlobal);
             SetItemFilter(CopyStr(SelectionFilterManagement.GetSelectionFilterForItem(Item2), 1, 250));
         end;
     end;
@@ -952,104 +962,104 @@ page 5079316 "BET FN Inventory Matrix"
     local procedure DivisionFilterGOnAfterValidate()
     begin
         ShowOnPush();
-        Rec.SetFilter("Division Filter", DivisionFilter_G);
-        DivisionFilter_G := CopyStr(Rec.GetFilter("Division Filter"), 1, 250);
+        Rec.SetFilter("Division Filter", DivisionFilterGlobal);
+        DivisionFilterGlobal := CopyStr(Rec.GetFilter("Division Filter"), 1, 250);
     end;
 
     local procedure MainWaregroupFilterGOnAfterVal()
     begin
         ShowOnPush();
-        Rec.SetFilter("Main Waregroup Filter", MainWaregroupFilter_G);
-        MainWaregroupFilter_G := CopyStr(Rec.GetFilter("Main Waregroup Filter"), 1, 250);
+        Rec.SetFilter("Main Waregroup Filter", MainWaregroupFilterGlobal);
+        MainWaregroupFilterGlobal := CopyStr(Rec.GetFilter("Main Waregroup Filter"), 1, 250);
     end;
 
     local procedure ItemCatFilterGOnAfterValidate()
     begin
         ShowOnPush();
-        Rec.SetFilter("Item Category Filter", ItemCatFilter_G);
-        ItemCatFilter_G := CopyStr(Rec.GetFilter("Item Category Filter"), 1, 250);
+        Rec.SetFilter("Item Category Filter", ItemCategoryFilterGlobal);
+        ItemCategoryFilterGlobal := CopyStr(Rec.GetFilter("Item Category Filter"), 1, 250);
     end;
 
     local procedure BrandFilterGOnAfterValidate()
     begin
         ShowOnPush();
-        Rec.SetFilter("Brand Filter", BrandFilter_G);
-        BrandFilter_G := CopyStr(Rec.GetFilter("Brand Filter"), 1, 250);
+        Rec.SetFilter("Brand Filter", BrandFilterGlobal);
+        BrandFilterGlobal := CopyStr(Rec.GetFilter("Brand Filter"), 1, 250);
     end;
 
     local procedure VendorFilterGOnAfterValidate()
     begin
         ShowOnPush();
-        Rec.SetFilter("Vendor Filter", VendorFilter_G);
-        VendorFilter_G := CopyStr(Rec.GetFilter("Vendor Filter"), 1, 250);
+        Rec.SetFilter("Vendor Filter", VendorFilterGlobal);
+        VendorFilterGlobal := CopyStr(Rec.GetFilter("Vendor Filter"), 1, 250);
     end;
 
     local procedure ColourFilterGOnAfterValidate()
     begin
         ShowOnPush();
-        Rec.SetFilter("Colour Filter", ColourFilter_G);
-        ColourFilter_G := CopyStr(Rec.GetFilter("Colour Filter"), 1, 250);
+        Rec.SetFilter("Colour Filter", ColourFilterGlobal);
+        ColourFilterGlobal := CopyStr(Rec.GetFilter("Colour Filter"), 1, 250);
     end;
 
     local procedure SizeRunFilterGOnAfterValidate()
     begin
         ShowOnPush();
-        Rec.SetFilter("Size Run Filter", SizeRunFilter_G);
-        SizeRunFilter_G := CopyStr(Rec.GetFilter("Size Run Filter"), 1, 250);
+        Rec.SetFilter("Size Run Filter", SizeRunFilterGlobal);
+        SizeRunFilterGlobal := CopyStr(Rec.GetFilter("Size Run Filter"), 1, 250);
     end;
 
     local procedure LocationFilterGOnAfterValidate()
     begin
         ShowOnPush();
-        Rec.SetFilter("Location Filter", LocationFilter_G);
-        LocationFilter_G := CopyStr(Rec.GetFilter("Location Filter"), 1, 250);
+        Rec.SetFilter("Location Filter", LocationFilterGlobal);
+        LocationFilterGlobal := CopyStr(Rec.GetFilter("Location Filter"), 1, 250);
     end;
 
     local procedure SeasonFilterGOnAfterValidate()
     begin
         ShowOnPush();
-        Rec.SetFilter("Season Filter", SeasonFilter_G);
-        SeasonFilter_G := CopyStr(Rec.GetFilter("Season Filter"), 1, 250);
+        Rec.SetFilter("Season Filter", SeasonFilterGlobal);
+        SeasonFilterGlobal := CopyStr(Rec.GetFilter("Season Filter"), 1, 250);
     end;
 
     local procedure DateFilterInventoryGOnAfterVal()
     begin
-        MakeDateFilter(DateFilterInventory_G);
+        MakeDateFilter(DateFilterInventoryGlobal);
         ShowOnPush();
-        Rec.SetFilter("Date Filter Inventory", DateFilterInventory_G);
+        Rec.SetFilter("Date Filter Inventory", DateFilterInventoryGlobal);
     end;
 
     local procedure DateFilterSalesGOnAfterValidat()
     begin
-        MakeDateFilter(DateFilterSales_G);
+        MakeDateFilter(DateFilterSalesGlobal);
         ShowOnPush();
-        Rec.SetFilter("Date Filter Sales", DateFilterSales_G);
+        Rec.SetFilter("Date Filter Sales", DateFilterSalesGlobal);
     end;
 
     local procedure DateFilterPurchaseGOnAfterVali()
     begin
-        MakeDateFilter(DateFilterPurchase_G);
+        MakeDateFilter(DateFilterPurchaseGlobal);
         ShowOnPush();
-        Rec.SetFilter("Date Filter Purchase", DateFilterPurchase_G);
+        Rec.SetFilter("Date Filter Purchase", DateFilterPurchaseGlobal);
     end;
 
     local procedure DateFilterSalesOrderGOnAfterVa()
     begin
-        MakeDateFilter(DateFilterSalesOrder_G);
+        MakeDateFilter(DateFilterSalesOrderGlobal);
         ShowOnPush();
-        Rec.SetFilter("Date Filter Sales Order", DateFilterSalesOrder_G);
+        Rec.SetFilter("Date Filter Sales Order", DateFilterSalesOrderGlobal);
     end;
 
     local procedure DateFilterPurchaseOrderGOnAfte()
     begin
-        MakeDateFilter(DateFilterPurchaseOrder_G);
+        MakeDateFilter(DateFilterPurchaseOrderGlobal);
         ShowOnPush();
-        Rec.SetFilter("Date Filter Purchase Order", DateFilterPurchaseOrder_G);
+        Rec.SetFilter("Date Filter Purchase Order", DateFilterPurchaseOrderGlobal);
     end;
 
-    procedure SetOnlyItemWithInv(ItemWithInventory_P: Boolean)
+    procedure SetOnlyItemWithInv(ItemsWithInventoryOnly: Boolean)
     begin
-        ItemsWithInventoryOnly_G := ItemWithInventory_P;
+        ItemsWithInventoryOnlyGlobal := ItemsWithInventoryOnly;
     end;
 
     local procedure ShowOnPush()
@@ -1060,30 +1070,30 @@ page 5079316 "BET FN Inventory Matrix"
     local procedure CompanyFilterGOnAfterValidate()
     begin
         ShowOnPush();
-        Rec.SetFilter("Company Filter", CompanyFilter_G);
-        CompanyFilter_G := CopyStr(Rec.GetFilter("Company Filter"), 1, 250);
+        Rec.SetFilter("Company Filter", CompanyFilterGlobal);
+        CompanyFilterGlobal := CopyStr(Rec.GetFilter("Company Filter"), 1, 250);
     end;
 
     local procedure DateFilterWhsShipmentGOnAfterVa()
     begin
-        MakeDateFilter(DateFilterWhsShipment_G);
+        MakeDateFilter(DateFilterWarehouseShipmentGlobal);
         ShowOnPush();
-        Rec.SetFilter("Date Filter Whs. Shipment", DateFilterWhsShipment_G);
+        Rec.SetFilter("Date Filter Whs. Shipment", DateFilterWarehouseShipmentGlobal);
     end;
 
-    local procedure MakeDateFilter(var Filter_P: Text)
+    local procedure MakeDateFilter(var DateFilter: Text)
     var
-        Date_LT: Record Date;
+        Date: Record Date;
     begin
-        Clear(Date_LT);
-        Date_LT.SetFilter("Period Start", Filter_P);
+        Clear(Date);
+        Date.SetFilter("Period Start", DateFilter);
 
-        Filter_P := Date_LT.GetFilter("Period Start");
+        DateFilter := Date.GetFilter("Period Start");
     end;
 
-    procedure SetShowKeepInStockQty(ShowKeepInStockQty_P: Boolean)
+    procedure SetShowKeepInStockQty(ShowKeepInStockQty: Boolean)
     begin
-        ShowKeepInStockQty_G := ShowKeepInStockQty_P;
+        ShowKeepInStockQtyGlobal := ShowKeepInStockQty;
     end;
 
     [IntegrationEvent(false, false)]

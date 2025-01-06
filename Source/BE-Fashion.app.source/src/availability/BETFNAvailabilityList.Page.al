@@ -5,9 +5,6 @@
 /// </summary>
 page 5232537 "BET FN Availability List"
 {
-    // BEDAV LT 20.04.15 Änderung PageType von Worksheet auf Liste wegen Filterung
-    // BEDAV LT 20.04.15 Lagerort, Artikelnr.2
-
     ApplicationArea = All;
     AutoSplitKey = true;
     Caption = 'Availability List';
@@ -31,7 +28,7 @@ page 5232537 "BET FN Availability List"
                 {
                     Editable = false;
                 }
-                field("Show Sizes"; ShowSizes_G)
+                field("Show Sizes"; ShowSizesGlobal)
                 {
                     ToolTip = 'Specifies the Show Sizes.';
                     Caption = 'Show Size Lines';
@@ -41,7 +38,7 @@ page 5232537 "BET FN Availability List"
                         ShowSizesGOnPush();
                     end;
                 }
-                field("Show Only Negatives"; ShowOnlyNegatives_G)
+                field("Show Only Negatives"; ShowOnlyNegatives)
                 {
                     ToolTip = 'Specifies if only negatives will be shown.';
                     Caption = 'Show only negatives';
@@ -64,7 +61,7 @@ page 5232537 "BET FN Availability List"
                 {
                     Editable = false;
                     Style = Attention;
-                    StyleExpr = "Item No.Attention";
+                    StyleExpr = ItemNoAttention;
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
@@ -78,7 +75,7 @@ page 5232537 "BET FN Availability List"
                 field("Main Waregroup"; Rec."Main Waregroup")
                 {
                     Style = Attention;
-                    StyleExpr = "Main WaregroupAttention";
+                    StyleExpr = MainWaregroupAttention;
                     Visible = MainWareGroupVisible;
                 }
                 field("Main Waregroup Description"; Rec."Main Waregroup Description")
@@ -87,19 +84,22 @@ page 5232537 "BET FN Availability List"
                     Editable = false;
                     Lookup = false;
                     Style = Attention;
-                    StyleExpr = MainWaregroupDescriptionAttent;
+                    StyleExpr = MainWaregroupDescriptionAttention;
+                    Visible = MainWareGroupVisible;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
                     Style = Attention;
-                    StyleExpr = "Item Category CodeAttention";
+                    StyleExpr = ItemCategoryCodeAttention;
+                    Visible = ItemCategoryCodeVisible;
                 }
                 field("Item Category Description"; Rec."Item Category Description")
                 {
                     DrillDown = false;
                     Lookup = false;
                     Style = Attention;
-                    StyleExpr = ItemCategoryDescriptionAttenti;
+                    StyleExpr = ItemCategoryDescriptionAttention;
+                    Visible = ItemCategoryCodeVisible;
                 }
                 field(Colour; Rec.Colour)
                 {
@@ -109,17 +109,17 @@ page 5232537 "BET FN Availability List"
                 field("Description 2"; Rec."Description 2")
                 {
                     Style = Attention;
-                    StyleExpr = "Description 2Attention";
+                    StyleExpr = Description2Attention;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
                     Style = Attention;
-                    StyleExpr = "Size RunAttention";
+                    StyleExpr = SizeRunAttention;
                 }
                 field("Unit Price"; Rec."Unit Price")
                 {
                     Style = Attention;
-                    StyleExpr = "Unit PriceAttention";
+                    StyleExpr = UnitPriceAttention;
                     Visible = false;
                 }
                 field("Suggested retail price"; Rec."Suggested retail price")
@@ -128,7 +128,7 @@ page 5232537 "BET FN Availability List"
                     StyleExpr = SuggestedretailpriceAttention;
                     Visible = false;
                 }
-                field(Date; Rec.Date)
+                field("Date"; Rec.Date)
                 {
                     Editable = false;
                     Style = Attention;
@@ -138,24 +138,24 @@ page 5232537 "BET FN Availability List"
                 {
                     Editable = false;
                     Style = Attention;
-                    StyleExpr = "Start DateAttention";
+                    StyleExpr = StartDateAttention;
                     Visible = false;
                 }
                 field("End Date"; Rec."End Date")
                 {
                     Editable = false;
                     Style = Attention;
-                    StyleExpr = "End DateAttention";
+                    StyleExpr = EndDateAttention;
                     Visible = false;
                 }
-                field(CW; CWText_G)
+                field(CW; CWText)
                 {
                     ToolTip = 'Specifies the CW.';
                     Caption = 'Week';
                     Style = Attention;
                     StyleExpr = CWAttention;
                 }
-                field(Text; Rec.Text)
+                field("Text"; Rec.Text)
                 {
                     Editable = false;
                     Style = Attention;
@@ -165,127 +165,127 @@ page 5232537 "BET FN Availability List"
                 {
                     BlankZero = true;
                     Style = Attention;
-                    StyleExpr = "Total QuantityAttention";
+                    StyleExpr = TotalQuantityAttention;
                 }
                 field("Field 1"; Rec."Field 1")
                 {
-                    CaptionClass = SizeCaptions_G[1];
+                    CaptionClass = SizeCaptionsGlobal[1];
                     Style = Strong;
-                    StyleExpr = "Field 1Emphasize";
+                    StyleExpr = Field1Emphasize;
                 }
                 field("Field 2"; Rec."Field 2")
                 {
-                    CaptionClass = SizeCaptions_G[2];
+                    CaptionClass = SizeCaptionsGlobal[2];
                     Style = Strong;
-                    StyleExpr = "Field 2Emphasize";
+                    StyleExpr = Field2Emphasize;
                 }
                 field("Field 3"; Rec."Field 3")
                 {
-                    CaptionClass = SizeCaptions_G[3];
+                    CaptionClass = SizeCaptionsGlobal[3];
                     Style = Strong;
-                    StyleExpr = "Field 3Emphasize";
+                    StyleExpr = Field3Emphasize;
                 }
                 field("Field 4"; Rec."Field 4")
                 {
-                    CaptionClass = SizeCaptions_G[4];
+                    CaptionClass = SizeCaptionsGlobal[4];
                     Style = Strong;
-                    StyleExpr = "Field 4Emphasize";
+                    StyleExpr = Field4Emphasize;
                 }
                 field("Field 5"; Rec."Field 5")
                 {
-                    CaptionClass = SizeCaptions_G[5];
+                    CaptionClass = SizeCaptionsGlobal[5];
                     Style = Strong;
-                    StyleExpr = "Field 5Emphasize";
+                    StyleExpr = Field5Emphasize;
                 }
                 field("Field 6"; Rec."Field 6")
                 {
-                    CaptionClass = SizeCaptions_G[6];
+                    CaptionClass = SizeCaptionsGlobal[6];
                     Style = Strong;
-                    StyleExpr = "Field 6Emphasize";
+                    StyleExpr = Field6Emphasize;
                 }
                 field("Field 7"; Rec."Field 7")
                 {
-                    CaptionClass = SizeCaptions_G[7];
+                    CaptionClass = SizeCaptionsGlobal[7];
                     Style = Strong;
-                    StyleExpr = "Field 7Emphasize";
+                    StyleExpr = Field7Emphasize;
                 }
                 field("Field 8"; Rec."Field 8")
                 {
-                    CaptionClass = SizeCaptions_G[8];
+                    CaptionClass = SizeCaptionsGlobal[8];
                     Style = Strong;
-                    StyleExpr = "Field 8Emphasize";
+                    StyleExpr = Field8Emphasize;
                 }
                 field("Field 9"; Rec."Field 9")
                 {
-                    CaptionClass = SizeCaptions_G[9];
+                    CaptionClass = SizeCaptionsGlobal[9];
                     Style = Strong;
-                    StyleExpr = "Field 9Emphasize";
+                    StyleExpr = Field9Emphasize;
                 }
                 field("Field 10"; Rec."Field 10")
                 {
-                    CaptionClass = SizeCaptions_G[10];
+                    CaptionClass = SizeCaptionsGlobal[10];
                     Style = Strong;
-                    StyleExpr = "Field 10Emphasize";
+                    StyleExpr = Field10Emphasize;
                 }
                 field("Field 11"; Rec."Field 11")
                 {
-                    CaptionClass = SizeCaptions_G[11];
+                    CaptionClass = SizeCaptionsGlobal[11];
                     Style = Strong;
-                    StyleExpr = "Field 11Emphasize";
+                    StyleExpr = Field11Emphasize;
                 }
                 field("Field 12"; Rec."Field 12")
                 {
-                    CaptionClass = SizeCaptions_G[12];
+                    CaptionClass = SizeCaptionsGlobal[12];
                     Style = Strong;
-                    StyleExpr = "Field 12Emphasize";
+                    StyleExpr = Field12Emphasize;
                 }
                 field("Field 13"; Rec."Field 13")
                 {
-                    CaptionClass = SizeCaptions_G[13];
+                    CaptionClass = SizeCaptionsGlobal[13];
                     Style = Strong;
-                    StyleExpr = "Field 13Emphasize";
+                    StyleExpr = Field13Emphasize;
                 }
                 field("Field 14"; Rec."Field 14")
                 {
-                    CaptionClass = SizeCaptions_G[14];
+                    CaptionClass = SizeCaptionsGlobal[14];
                     Style = Strong;
-                    StyleExpr = "Field 14Emphasize";
+                    StyleExpr = Field14Emphasize;
                 }
                 field("Field 15"; Rec."Field 15")
                 {
-                    CaptionClass = SizeCaptions_G[15];
+                    CaptionClass = SizeCaptionsGlobal[15];
                     Style = Strong;
-                    StyleExpr = "Field 15Emphasize";
+                    StyleExpr = Field15Emphasize;
                 }
                 field("Field 16"; Rec."Field 16")
                 {
-                    CaptionClass = SizeCaptions_G[16];
+                    CaptionClass = SizeCaptionsGlobal[16];
                     Style = Strong;
-                    StyleExpr = "Field 16Emphasize";
+                    StyleExpr = Field16Emphasize;
                 }
                 field("Field 17"; Rec."Field 17")
                 {
-                    CaptionClass = SizeCaptions_G[17];
+                    CaptionClass = SizeCaptionsGlobal[17];
                     Style = Strong;
-                    StyleExpr = "Field 17Emphasize";
+                    StyleExpr = Field17Emphasize;
                 }
                 field("Field 18"; Rec."Field 18")
                 {
-                    CaptionClass = SizeCaptions_G[18];
+                    CaptionClass = SizeCaptionsGlobal[18];
                     Style = Strong;
-                    StyleExpr = "Field 18Emphasize";
+                    StyleExpr = Field18Emphasize;
                 }
                 field("Field 19"; Rec."Field 19")
                 {
-                    CaptionClass = SizeCaptions_G[19];
+                    CaptionClass = SizeCaptionsGlobal[19];
                     Style = Strong;
-                    StyleExpr = "Field 19Emphasize";
+                    StyleExpr = Field19Emphasize;
                 }
                 field("Field 20"; Rec."Field 20")
                 {
-                    CaptionClass = SizeCaptions_G[20];
+                    CaptionClass = SizeCaptionsGlobal[20];
                     Style = Strong;
-                    StyleExpr = "Field 20Emphasize";
+                    StyleExpr = Field20Emphasize;
                 }
             }
         }
@@ -327,15 +327,14 @@ page 5232537 "BET FN Availability List"
 
                     trigger OnAction()
                     var
-                        AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
                         ConfirmManagement: Codeunit "Confirm Management";
                         RecalculateValuesQst: Label 'Would you like to recalculate the values?';
                     begin
                         if not ConfirmManagement.GetResponse(RecalculateValuesQst, false) then
                             exit;
 
-                        Clear(AvailabilityCalcMgt_LC);
-                        AvailabilityCalcMgt_LC.Run();
+                        Clear(BETFNAvailabilityCalcMgt);
+                        BETFNAvailabilityCalcMgt.Run();
                     end;
                 }
             }
@@ -407,82 +406,64 @@ page 5232537 "BET FN Availability List"
     begin
         SetupMatrixForm();
         MainWareGroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Availability List");
+        ItemCategoryCodeVisible := BETFNFashionCheckMgt.GetItemCategoryFieldVisibility(Page::"BET FN Availability List");
     end;
 
     var
-        AvailabilityCalcMgt_GC: Codeunit "BET FN Availability Calc Mgt";
+        BETFNAvailabilityCalcMgt: Codeunit "BET FN Availability Calc Mgt";
         ColourAttention: Boolean;
         CWAttention: Boolean;
         DateAttention: Boolean;
-        "Description 2Attention": Boolean;
+        Description2Attention: Boolean;
         DescriptionAttention: Boolean;
-        "End DateAttention": Boolean;
-        "Field 1Attention": Boolean;
-        "Field 1Emphasize": Boolean;
-        "Field 2Attention": Boolean;
-        "Field 2Emphasize": Boolean;
-        "Field 3Attention": Boolean;
-        "Field 3Emphasize": Boolean;
-        "Field 4Attention": Boolean;
-        "Field 4Emphasize": Boolean;
-        "Field 5Attention": Boolean;
-        "Field 5Emphasize": Boolean;
-        "Field 6Attention": Boolean;
-        "Field 6Emphasize": Boolean;
-        "Field 7Attention": Boolean;
-        "Field 7Emphasize": Boolean;
-        "Field 8Attention": Boolean;
-        "Field 8Emphasize": Boolean;
-        "Field 9Attention": Boolean;
-        "Field 9Emphasize": Boolean;
-        "Field 10Attention": Boolean;
-        "Field 10Emphasize": Boolean;
-        "Field 11Attention": Boolean;
-        "Field 11Emphasize": Boolean;
-        "Field 12Attention": Boolean;
-        "Field 12Emphasize": Boolean;
-        "Field 13Attention": Boolean;
-        "Field 13Emphasize": Boolean;
-        "Field 14Attention": Boolean;
-        "Field 14Emphasize": Boolean;
-        "Field 15Attention": Boolean;
-        "Field 15Emphasize": Boolean;
-        "Field 16Attention": Boolean;
-        "Field 16Emphasize": Boolean;
-        "Field 17Attention": Boolean;
-        "Field 17Emphasize": Boolean;
-        "Field 18Attention": Boolean;
-        "Field 18Emphasize": Boolean;
-        "Field 19Attention": Boolean;
-        "Field 19Emphasize": Boolean;
-        "Field 20Attention": Boolean;
-        "Field 20Emphasize": Boolean;
-        "Item Category CodeAttention": Boolean;
-        ItemCategoryDescriptionAttenti: Boolean;
-        "Item No.Attention": Boolean;
-        "Main WaregroupAttention": Boolean;
-        MainWaregroupDescriptionAttent: Boolean;
+        EndDateAttention: Boolean;
+        Field1Emphasize: Boolean;
+        Field2Emphasize: Boolean;
+        Field3Emphasize: Boolean;
+        Field4Emphasize: Boolean;
+        Field5Emphasize: Boolean;
+        Field6Emphasize: Boolean;
+        Field7Emphasize: Boolean;
+        Field8Emphasize: Boolean;
+        Field9Emphasize: Boolean;
+        Field10Emphasize: Boolean;
+        Field11Emphasize: Boolean;
+        Field12Emphasize: Boolean;
+        Field13Emphasize: Boolean;
+        Field14Emphasize: Boolean;
+        Field15Emphasize: Boolean;
+        Field16Emphasize: Boolean;
+        Field17Emphasize: Boolean;
+        Field18Emphasize: Boolean;
+        Field19Emphasize: Boolean;
+        Field20Emphasize: Boolean;
+        ItemCategoryCodeAttention: Boolean;
+        ItemCategoryDescriptionAttention: Boolean;
+        ItemNoAttention: Boolean;
+        MainWaregroupAttention: Boolean;
+        MainWaregroupDescriptionAttention: Boolean;
         MainWareGroupVisible: Boolean;
-        ShowOnlyNegatives_G: Boolean;
-        ShowSizes_G: Boolean;
-        "Size RunAttention": Boolean;
-        "Start DateAttention": Boolean;
+        ItemCategoryCodeVisible: Boolean;
+        ShowOnlyNegatives: Boolean;
+        ShowSizesGlobal: Boolean;
+        SizeRunAttention: Boolean;
+        StartDateAttention: Boolean;
         SuggestedretailpriceAttention: Boolean;
         TextAttention: Boolean;
-        "Total QuantityAttention": Boolean;
-        "Unit PriceAttention": Boolean;
-        SizeCaptions_G: array[40] of Code[30];
-        CWText_G: Text[30];
+        TotalQuantityAttention: Boolean;
+        UnitPriceAttention: Boolean;
+        SizeCaptionsGlobal: array[40] of Code[30];
+        CWText: Text[30];
 
-    procedure UpdateSizeCaptions(var SizeCaptions_P: array[20] of Code[30]; AvailMatrixLine_PT: Record "BET FN Availability Matrix Ln")
+    procedure UpdateSizeCaptions(var SizeCaptions: array[20] of Code[30]; BETFNAvailabilityMatrixLn: Record "BET FN Availability Matrix Ln")
     var
-        RecRef_L: RecordRef;
-        I_L: Integer;
+        RecordRef: RecordRef;
+        i: Integer;
     begin
-        Clear(SizeCaptions_P);
-        RecRef_L.GetTable(AvailMatrixLine_PT);
-        for I_L := 1 to 40 do
-            SizeCaptions_P[I_L] := '11,' + ConvertStr(AvailMatrixLine_PT."Size Run", ',', '.') + ',' + Format(I_L) + ',' + Format(RecRef_L.Field(199 + I_L));
+        Clear(SizeCaptions);
+        RecordRef.GetTable(BETFNAvailabilityMatrixLn);
+        for i := 1 to 40 do
+            SizeCaptions[i] := '11,' + ConvertStr(BETFNAvailabilityMatrixLn."Size Run", ',', '.') + ',' + Format(i) + ',' + Format(RecordRef.Field(199 + i));
     end;
 
     procedure SetCWText()
@@ -490,42 +471,42 @@ page 5232537 "BET FN Availability List"
         CurrWeekLbl: Label 'CW %1', Comment = '%1';
     begin
         if Rec.Date = 0D then
-            CWText_G := ''
+            CWText := ''
         else
-            CWText_G := StrSubstNo(CurrWeekLbl, Date2DWY(Rec.Date, 2));
+            CWText := StrSubstNo(CurrWeekLbl, Date2DWY(Rec.Date, 2));
     end;
 
     procedure SetupMatrixForm()
     begin
         Rec.FilterGroup(2);
-        if not ShowSizes_G then
+        if not ShowSizesGlobal then
             Rec.SetFilter("Line Type", '<>%1', Rec."Line Type"::Size)
         else
             Rec.SetRange("Line Type");
-        if ShowOnlyNegatives_G then
+        if ShowOnlyNegatives then
             Rec.SetRange(Negative, true)
         else
             Rec.SetRange(Negative);
         Rec.FilterGroup(0);
     end;
 
-    procedure IsBold(AvailMatrixLine_PT: Record "BET FN Availability Matrix Ln"): Boolean
+    procedure IsBold(BETFNAvailabilityMatrixLn: Record "BET FN Availability Matrix Ln"): Boolean
     begin
-        exit(AvailMatrixLine_PT."Line Type" = AvailMatrixLine_PT."Line Type"::Size);
+        exit(BETFNAvailabilityMatrixLn."Line Type" = BETFNAvailabilityMatrixLn."Line Type"::Size);
     end;
 
     local procedure CheckAvailability()
     var
-        AvailabilityMatrixLine_LT: Record "BET FN Availability Matrix Ln";
+        BETFNAvailabilityMatrixLn: Record "BET FN Availability Matrix Ln";
     begin
         xRec := Rec;
-        AvailabilityMatrixLine_LT.Reset();
-        AvailabilityMatrixLine_LT.SetCurrentKey("Item No.");
-        AvailabilityMatrixLine_LT.SetRange("Item No.", Rec."Item No.");
-        AvailabilityMatrixLine_LT.SetRange("Size Run", Rec."Size Run");
-        AvailabilityMatrixLine_LT.SetRange("Line Type", AvailabilityMatrixLine_LT."Line Type"::Size);
-        if AvailabilityMatrixLine_LT.FindFirst() then
-            UpdateSizeCaptions(SizeCaptions_G, AvailabilityMatrixLine_LT);
+        BETFNAvailabilityMatrixLn.Reset();
+        BETFNAvailabilityMatrixLn.SetCurrentKey("Item No.");
+        BETFNAvailabilityMatrixLn.SetRange("Item No.", Rec."Item No.");
+        BETFNAvailabilityMatrixLn.SetRange("Size Run", Rec."Size Run");
+        BETFNAvailabilityMatrixLn.SetRange("Line Type", BETFNAvailabilityMatrixLn."Line Type"::Size);
+        if BETFNAvailabilityMatrixLn.FindFirst() then
+            UpdateSizeCaptions(SizeCaptionsGlobal, BETFNAvailabilityMatrixLn);
     end;
 
     local procedure ShowSizesGOnPush()
@@ -543,9 +524,9 @@ page 5232537 "BET FN Availability List"
     local procedure ItemNoC1140000OnFormat()
     begin
         if Rec.Negative then
-            "Item No.Attention" := true
+            ItemNoAttention := true
         else
-            "Item No.Attention" := false;
+            ItemNoAttention := false;
     end;
 
     local procedure DescriptionC1140015OnFormat()
@@ -559,33 +540,33 @@ page 5232537 "BET FN Availability List"
     local procedure MainWaregroupOnFormat()
     begin
         if Rec.Negative then
-            "Main WaregroupAttention" := true
+            MainWaregroupAttention := true
         else
-            "Main WaregroupAttention" := false;
+            MainWaregroupAttention := false;
     end;
 
     local procedure MainWaregroupDescriptionOnForm()
     begin
         if Rec.Negative then
-            MainWaregroupDescriptionAttent := true
+            MainWaregroupDescriptionAttention := true
         else
-            MainWaregroupDescriptionAttent := false;
+            MainWaregroupDescriptionAttention := false;
     end;
 
     local procedure ItemCategoryCodeOnFormat()
     begin
         if Rec.Negative then
-            "Item Category CodeAttention" := true
+            ItemCategoryCodeAttention := true
         else
-            "Item Category CodeAttention" := false;
+            ItemCategoryCodeAttention := false;
     end;
 
     local procedure ItemCategoryDescriptionOnForma()
     begin
         if Rec.Negative then
-            ItemCategoryDescriptionAttenti := true
+            ItemCategoryDescriptionAttention := true
         else
-            ItemCategoryDescriptionAttenti := false;
+            ItemCategoryDescriptionAttention := false;
     end;
 
     local procedure ColourC1140004OnFormat()
@@ -599,25 +580,25 @@ page 5232537 "BET FN Availability List"
     local procedure Description2C1140017OnFormat()
     begin
         if Rec.Negative then
-            "Description 2Attention" := true
+            Description2Attention := true
         else
-            "Description 2Attention" := false;
+            Description2Attention := false;
     end;
 
     local procedure SizeRunC1140002OnFormat()
     begin
         if Rec.Negative then
-            "Size RunAttention" := true
+            SizeRunAttention := true
         else
-            "Size RunAttention" := false;
+            SizeRunAttention := false;
     end;
 
     local procedure UnitPriceOnFormat()
     begin
         if Rec.Negative then
-            "Unit PriceAttention" := true
+            UnitPriceAttention := true
         else
-            "Unit PriceAttention" := false;
+            UnitPriceAttention := false;
     end;
 
     local procedure SuggestedretailpriceOnFormat()
@@ -639,17 +620,17 @@ page 5232537 "BET FN Availability List"
     local procedure StartDateOnFormat()
     begin
         if Rec.Negative then
-            "Start DateAttention" := true
+            StartDateAttention := true
         else
-            "Start DateAttention" := false;
+            StartDateAttention := false;
     end;
 
     local procedure EndDateOnFormat()
     begin
         if Rec.Negative then
-            "End DateAttention" := true
+            EndDateAttention := true
         else
-            "End DateAttention" := false;
+            EndDateAttention := false;
     end;
 
     local procedure CWTextGOnFormat()
@@ -671,272 +652,172 @@ page 5232537 "BET FN Availability List"
     local procedure TotalQuantityOnFormat(TextParam: Text[1024])
     begin
         if Rec.Negative then
-            "Total QuantityAttention" := true
+            TotalQuantityAttention := true
         else
-            "Total QuantityAttention" := false;
+            TotalQuantityAttention := false;
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
+            BETFNAvailabilityCalcMgt.SetFullAvail(TextParam);
     end;
 
     local procedure Field1OnFormat(TextParam: Text[1024])
     begin
-        "Field 1Emphasize" := IsBold(Rec);
-
-        if Rec.Negative then
-            "Field 1Attention" := true
-        else
-            "Field 1Attention" := false;
+        Field1Emphasize := IsBold(Rec);
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
+            BETFNAvailabilityCalcMgt.SetFullAvail(TextParam);
     end;
 
     local procedure Field2OnFormat(TextParam: Text[1024])
     begin
-        "Field 2Emphasize" := IsBold(Rec);
-
-        if Rec.Negative then
-            "Field 2Attention" := true
-        else
-            "Field 2Attention" := false;
+        Field2Emphasize := IsBold(Rec);
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
+            BETFNAvailabilityCalcMgt.SetFullAvail(TextParam);
     end;
 
     local procedure Field3OnFormat(TextParam: Text[1024])
     begin
-        "Field 3Emphasize" := IsBold(Rec);
-
-        if Rec.Negative then
-            "Field 3Attention" := true
-        else
-            "Field 3Attention" := false;
+        Field3Emphasize := IsBold(Rec);
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
+            BETFNAvailabilityCalcMgt.SetFullAvail(TextParam);
     end;
 
     local procedure Field4OnFormat(TextParam: Text[1024])
     begin
-        "Field 4Emphasize" := IsBold(Rec);
-
-        if Rec.Negative then
-            "Field 4Attention" := true
-        else
-            "Field 4Attention" := false;
+        Field4Emphasize := IsBold(Rec);
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
+            BETFNAvailabilityCalcMgt.SetFullAvail(TextParam);
     end;
 
     local procedure Field5OnFormat(TextParam: Text[1024])
     begin
-        "Field 5Emphasize" := IsBold(Rec);
-
-        if Rec.Negative then
-            "Field 5Attention" := true
-        else
-            "Field 5Attention" := false;
+        Field5Emphasize := IsBold(Rec);
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
+            BETFNAvailabilityCalcMgt.SetFullAvail(TextParam);
     end;
 
     local procedure Field6OnFormat(TextParam: Text[1024])
     begin
-        "Field 6Emphasize" := IsBold(Rec);
-
-        if Rec.Negative then
-            "Field 6Attention" := true
-        else
-            "Field 6Attention" := false;
+        Field6Emphasize := IsBold(Rec);
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
+            BETFNAvailabilityCalcMgt.SetFullAvail(TextParam);
     end;
 
     local procedure Field7OnFormat(TextParam: Text[1024])
     begin
-        "Field 7Emphasize" := IsBold(Rec);
-
-        if Rec.Negative then
-            "Field 7Attention" := true
-        else
-            "Field 7Attention" := false;
+        Field7Emphasize := IsBold(Rec);
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
+            BETFNAvailabilityCalcMgt.SetFullAvail(TextParam);
     end;
 
     local procedure Field8OnFormat(TextParam: Text[1024])
     begin
-        "Field 8Emphasize" := IsBold(Rec);
-
-        if Rec.Negative then
-            "Field 8Attention" := true
-        else
-            "Field 8Attention" := false;
+        Field8Emphasize := IsBold(Rec);
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
+            BETFNAvailabilityCalcMgt.SetFullAvail(TextParam);
     end;
 
     local procedure Field9OnFormat(TextParam: Text[1024])
     begin
-        "Field 9Emphasize" := IsBold(Rec);
-
-        if Rec.Negative then
-            "Field 9Attention" := true
-        else
-            "Field 9Attention" := false;
+        Field9Emphasize := IsBold(Rec);
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
+            BETFNAvailabilityCalcMgt.SetFullAvail(TextParam);
     end;
 
     local procedure Field10OnFormat(TextParam: Text[1024])
     begin
-        "Field 10Emphasize" := IsBold(Rec);
-
-        if Rec.Negative then
-            "Field 10Attention" := true
-        else
-            "Field 10Attention" := false;
+        Field10Emphasize := IsBold(Rec);
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
+            BETFNAvailabilityCalcMgt.SetFullAvail(TextParam);
     end;
 
     local procedure Field11OnFormat(TextParam: Text[1024])
     begin
-        "Field 11Emphasize" := IsBold(Rec);
-
-        if Rec.Negative then
-            "Field 11Attention" := true
-        else
-            "Field 11Attention" := false;
+        Field11Emphasize := IsBold(Rec);
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
+            BETFNAvailabilityCalcMgt.SetFullAvail(TextParam);
     end;
 
     local procedure Field12OnFormat(TextParam: Text[1024])
     begin
-        "Field 12Emphasize" := IsBold(Rec);
-
-        if Rec.Negative then
-            "Field 12Attention" := true
-        else
-            "Field 12Attention" := false;
+        Field12Emphasize := IsBold(Rec);
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
+            BETFNAvailabilityCalcMgt.SetFullAvail(TextParam);
     end;
 
     local procedure Field13OnFormat(TextParam: Text[1024])
     begin
-        "Field 13Emphasize" := IsBold(Rec);
-
-        if Rec.Negative then
-            "Field 13Attention" := true
-        else
-            "Field 13Attention" := false;
+        Field13Emphasize := IsBold(Rec);
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
+            BETFNAvailabilityCalcMgt.SetFullAvail(TextParam);
     end;
 
     local procedure Field14OnFormat(TextParam: Text[1024])
     begin
-        "Field 14Emphasize" := IsBold(Rec);
-
-        if Rec.Negative then
-            "Field 14Attention" := true
-        else
-            "Field 14Attention" := false;
+        Field14Emphasize := IsBold(Rec);
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
+            BETFNAvailabilityCalcMgt.SetFullAvail(TextParam);
     end;
 
     local procedure Field15OnFormat(TextParam: Text[1024])
     begin
-        "Field 15Emphasize" := IsBold(Rec);
-
-        if Rec.Negative then
-            "Field 15Attention" := true
-        else
-            "Field 15Attention" := false;
+        Field15Emphasize := IsBold(Rec);
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
+            BETFNAvailabilityCalcMgt.SetFullAvail(TextParam);
     end;
 
     local procedure Field16OnFormat(TextParam: Text[1024])
     begin
-        "Field 16Emphasize" := IsBold(Rec);
-
-        if Rec.Negative then
-            "Field 16Attention" := true
-        else
-            "Field 16Attention" := false;
+        Field16Emphasize := IsBold(Rec);
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
+            BETFNAvailabilityCalcMgt.SetFullAvail(TextParam);
     end;
 
     local procedure Field17OnFormat(TextParam: Text[1024])
     begin
-        "Field 17Emphasize" := IsBold(Rec);
-
-        if Rec.Negative then
-            "Field 17Attention" := true
-        else
-            "Field 17Attention" := false;
+        Field17Emphasize := IsBold(Rec);
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
+            BETFNAvailabilityCalcMgt.SetFullAvail(TextParam);
     end;
 
     local procedure Field18OnFormat(TextParam: Text[1024])
     begin
-        "Field 18Emphasize" := IsBold(Rec);
-
-        if Rec.Negative then
-            "Field 18Attention" := true
-        else
-            "Field 18Attention" := false;
+        Field18Emphasize := IsBold(Rec);
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
+            BETFNAvailabilityCalcMgt.SetFullAvail(TextParam);
     end;
 
     local procedure Field19OnFormat(TextParam: Text[1024])
     begin
-        "Field 19Emphasize" := IsBold(Rec);
-
-        if Rec.Negative then
-            "Field 19Attention" := true
-        else
-            "Field 19Attention" := false;
+        Field19Emphasize := IsBold(Rec);
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
+            BETFNAvailabilityCalcMgt.SetFullAvail(TextParam);
     end;
 
     local procedure Field20OnFormat(TextParam: Text[1024])
     begin
-        "Field 20Emphasize" := IsBold(Rec);
-
-        if Rec.Negative then
-            "Field 20Attention" := true
-        else
-            "Field 20Attention" := false;
+        Field20Emphasize := IsBold(Rec);
 
         if Rec."Line Type" = Rec."Line Type"::Available then
-            AvailabilityCalcMgt_GC.SetFullAvail(TextParam);
+            BETFNAvailabilityCalcMgt.SetFullAvail(TextParam);
     end;
 }
 

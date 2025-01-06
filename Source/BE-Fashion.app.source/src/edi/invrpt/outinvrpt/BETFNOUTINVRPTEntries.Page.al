@@ -89,6 +89,7 @@ page 5407772 "BET FN OUT INVRPT Entries"
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
+                    Visible = ItemCategoryCodeVisible;
                 }
                 field("EDI Export Document Created"; Rec."EDI Export Document Created")
                 {
@@ -136,6 +137,7 @@ page 5407772 "BET FN OUT INVRPT Entries"
         Rec.SetRange("EDI Export Entry Type", Rec."EDI Export Entry Type"::"OUT INVRPT");
         Rec.FilterGroup(0);
 
+        ItemCategoryCodeVisible := BETFNFashionCheckMgt.GetItemCategoryFieldVisibility(Page::"BET FN OUT INVRPT Entries");
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN OUT INVRPT Entries");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN OUT INVRPT Entries");
     end;
@@ -143,4 +145,5 @@ page 5407772 "BET FN OUT INVRPT Entries"
     var
         DivisionVisible: Boolean;
         MainWaregroupVisible: Boolean;
+        ItemCategoryCodeVisible: Boolean;
 }

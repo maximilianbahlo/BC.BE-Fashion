@@ -7,6 +7,10 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
 
     layout
     {
+        modify("Item Category Code")
+        {
+            Visible = ItemCategoryVisible;
+        }
         addafter("No.")
         {
             field("BET FN No. 2"; Rec."No. 2")
@@ -29,6 +33,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             field("BET FN Item Category Desc"; Rec."BET FN Item Category Desc")
             {
                 ApplicationArea = All;
+                Visible = ItemCategoryVisible;
             }
             field("BET FN Country/Region of Origin Code"; Rec."Country/Region of Origin Code")
             {
@@ -70,6 +75,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             field("BET FN Division"; Rec."BET FN Division")
             {
                 ApplicationArea = All;
+                Visible = DivisionVisible;
             }
             field("BET FN Division Description"; Rec."BET FN Division Description")
             {
@@ -84,6 +90,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             field("BET FN Main Waregroup Desc"; Rec."BET FN Main Waregroup Desc")
             {
                 ApplicationArea = All;
+                Visible = MainWaregroupVisible;
             }
             field("BET FN Brand"; Rec."BET FN Brand")
             {
@@ -170,12 +177,12 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
 
                 trigger OnAction()
                 var
-                    AdvancedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
-                    RecordRef_LRR: RecordRef;
+                    BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
+                    RecordRef: RecordRef;
                 begin
                     // TB
-                    RecordRef_LRR.GetTable(Rec);
-                    AdvancedTextMgt_LC.EditAdvancedText(RecordRef_LRR, true);
+                    RecordRef.GetTable(Rec);
+                    BETFNAdvancedTextMgt.EditAdvancedText(RecordRef, true);
                 end;
             }
             action("BET FN &Picture")
@@ -249,10 +256,10 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
 
                 trigger OnAction()
                 var
-                    InventoryMatrixRestacking_LP: Page "BET FN Inventory Matrix Rstkg";
+                    BETFNInventoryMatrixRstkg: Page "BET FN Inventory Matrix Rstkg";
                 begin
-                    InventoryMatrixRestacking_LP.SetRecord(Rec);
-                    InventoryMatrixRestacking_LP.Run();
+                    BETFNInventoryMatrixRstkg.SetRecord(Rec);
+                    BETFNInventoryMatrixRstkg.Run();
                 end;
             }
         }
@@ -272,11 +279,11 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
 
                     trigger OnAction()
                     var
-                        InventoryMatrix_LP: Page "BET FN Inventory Matrix";
+                        BETFNInventoryMatrix: Page "BET FN Inventory Matrix";
                     begin
-                        Clear(InventoryMatrix_LP);
-                        InventoryMatrix_LP.SetItemFilter(Rec."No.");
-                        InventoryMatrix_LP.RunModal();
+                        Clear(BETFNInventoryMatrix);
+                        BETFNInventoryMatrix.SetItemFilter(Rec."No.");
+                        BETFNInventoryMatrix.RunModal();
                     end;
                 }
                 action("BET FN Advanced Inventory Information")
@@ -288,11 +295,11 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
 
                     trigger OnAction()
                     var
-                        AdvancedInventoryInformation_LP: Page "BET FN Advanced Invt Info";
+                        BETFNAdvancedInvtInfo: Page "BET FN Advanced Invt Info";
                     begin
-                        Clear(AdvancedInventoryInformation_LP);
-                        AdvancedInventoryInformation_LP.SetItemFilter(Rec."No.");
-                        AdvancedInventoryInformation_LP.Run();
+                        Clear(BETFNAdvancedInvtInfo);
+                        BETFNAdvancedInvtInfo.SetItemFilter(Rec."No.");
+                        BETFNAdvancedInvtInfo.Run();
                     end;
                 }
             }
@@ -319,11 +326,11 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
 
                 trigger OnAction()
                 var
-                    ItemAvailabilityMatrix_LP: Page "BET FN Item Availability Mtx";
+                    BETFNItemAvailabilityMtx: Page "BET FN Item Availability Mtx";
                 begin
-                    Clear(ItemAvailabilityMatrix_LP);
-                    ItemAvailabilityMatrix_LP.SetItemNoFilter(Rec."No.");
-                    ItemAvailabilityMatrix_LP.RunModal();
+                    Clear(BETFNItemAvailabilityMtx);
+                    BETFNItemAvailabilityMtx.SetItemNoFilter(Rec."No.");
+                    BETFNItemAvailabilityMtx.RunModal();
                 end;
             }
         }
@@ -394,6 +401,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
     var
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
+        ItemCategoryVisible := BETFNFashionCheckMgt.GetItemCategoryFieldVisibility(Page::"Item List");
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"Item List");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"Item List");
     end;
@@ -401,4 +409,5 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
     var
         DivisionVisible: Boolean;
         MainWaregroupVisible: Boolean;
+        ItemCategoryVisible: Boolean;
 }

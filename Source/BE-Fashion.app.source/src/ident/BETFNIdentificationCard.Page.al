@@ -4,8 +4,6 @@
 /// </summary>
 page 5079438 "BET FN Identification Card"
 {
-    // beterna DAN 27.09.17 #1011 Neu wiederhergestellt für Identnummern
-
     Caption = 'Ident-Card';
     DataCaptionFields = "No.";
     DeleteAllowed = false;
@@ -105,6 +103,7 @@ page 5079438 "BET FN Identification Card"
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
+                    Visible = ItemCategoryCodeVisible;
                 }
             }
             group(Dimensions)
@@ -112,52 +111,52 @@ page 5079438 "BET FN Identification Card"
                 Caption = 'Dimensions';
                 field(FDim1; Rec.FDim1)
                 {
-                    CaptionClass = DimCaption_G[1];
+                    CaptionClass = DimCaption[1];
                     Editable = false;
                 }
                 field(FDim2; Rec.FDim2)
                 {
-                    CaptionClass = DimCaption_G[2];
+                    CaptionClass = DimCaption[2];
                     Editable = false;
                 }
                 field(FDim3; Rec.FDim3)
                 {
-                    CaptionClass = DimCaption_G[3];
+                    CaptionClass = DimCaption[3];
                     Editable = false;
                 }
                 field(FDim4; Rec.FDim4)
                 {
-                    CaptionClass = DimCaption_G[4];
+                    CaptionClass = DimCaption[4];
                     Editable = false;
                 }
                 field(FDim5; Rec.FDim5)
                 {
-                    CaptionClass = DimCaption_G[5];
+                    CaptionClass = DimCaption[5];
                     Editable = false;
                 }
                 field(FDim6; Rec.FDim6)
                 {
-                    CaptionClass = DimCaption_G[6];
+                    CaptionClass = DimCaption[6];
                     Editable = false;
                 }
                 field(FDim7; Rec.FDim7)
                 {
-                    CaptionClass = DimCaption_G[7];
+                    CaptionClass = DimCaption[7];
                     Editable = false;
                 }
                 field(FDim8; Rec.FDim8)
                 {
-                    CaptionClass = DimCaption_G[8];
+                    CaptionClass = DimCaption[8];
                     Editable = false;
                 }
                 field(FDim9; Rec.FDim9)
                 {
-                    CaptionClass = DimCaption_G[9];
+                    CaptionClass = DimCaption[9];
                     Editable = false;
                 }
                 field(FDim10; Rec.FDim10)
                 {
-                    CaptionClass = DimCaption_G[10];
+                    CaptionClass = DimCaption[10];
                     Editable = false;
                 }
             }
@@ -249,6 +248,7 @@ page 5079438 "BET FN Identification Card"
     var
         BETFNFashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
     begin
+        ItemCategoryCodeVisible := BETFNFashionCheckMgt.GetItemCategoryFieldVisibility(Page::"BET FN Identification Card");
         MainWaregroupVisible := BETFNFashionCheckMgt.GetMainWaregroupFieldVisibility(Page::"BET FN Identification Card");
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Identification Card");
     end;
@@ -256,13 +256,14 @@ page 5079438 "BET FN Identification Card"
     var
         DivisionVisible: Boolean;
         MainWaregroupVisible: Boolean;
-        DimCaption_G: array[10] of Text[30];
+        ItemCategoryCodeVisible: Boolean;
+        DimCaption: array[10] of Text[30];
 
     procedure ShowDim()
     var
-        FashionDefDim_LT: Record "BET FN Fashion Default Dim";
+        BETFNFashionDefaultDim: Record "BET FN Fashion Default Dim";
     begin
-        FashionDefDim_LT.FashDimCaptions(DimCaption_G);
+        BETFNFashionDefaultDim.FashDimCaptions(DimCaption);
     end;
 }
 
